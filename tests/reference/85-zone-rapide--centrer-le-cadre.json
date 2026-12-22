@@ -1,0 +1,20 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "description": {
+   "bouton": true,
+   "memeLargeur": true,
+   "revenu": true
+  },
+  "effect": {
+   "bouton": true,
+   "memeLargeur": true,
+   "revenu": true
+  },
+  "flavor": {
+   "bouton": true,
+   "memeLargeur": true,
+   "revenu": true
+  }
+ }
+}

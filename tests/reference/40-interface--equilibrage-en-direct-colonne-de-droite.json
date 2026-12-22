@@ -41,6 +41,9 @@
    "Colonie de Recherche 20 M€ Colonies",
    "Lac Marineris 18 M€ Base",
    "Photosynthèse Artificielle 12 M€ Base",
+   "Colonie de la Lune de Glace 23 M€ Colonies",
+   "Étude du Soufre de Io 17 M€ Vénus",
+   "Poussière Noire Polaire 15 M€ Base",
    "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).",
    "Mode expert",
    "Pour régler à la main la valeur de chaque élément."
@@ -87,8 +90,11 @@
    "Guilde des inventeurs 9 M€ Base",
    "Centre de Développement 11 M€ Base",
    "Nomades de Mars 13 M€ Promo",
+   "Zone Interdite 11 M€ Base",
    "Mission Saint Joseph de Cupertino 7 M€ Promo",
    "Réseau Professionnel 4 M€ Base",
+   "Utilisation de chaleur directe 1 M€ Promo",
+   "Collecteurs Atmosphériques 15 M€ Colonies",
    "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).",
    "Mode expert",
    "Pour régler à la main la valeur de chaque élément."
@@ -168,6 +174,9 @@
    "Récession Prélude Prélude 2",
    "Prêt Prélude Prélude",
    "Banque Partenaire Prélude Prélude",
+   "Archives de l'entreprise Prélude Promo",
+   "Cargaison d'Azote Prélude Prélude",
+   "Prix Nobel Prélude Prélude 2",
    "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).",
    "Mode expert",
    "Pour régler à la main la valeur de chaque élément."
@@ -215,6 +224,9 @@
    "Main d'Œuvre Robotique 9 M€ Base",
    "Photosynthèse Artificielle 12 M€ Base",
    "Traces de Vie 3 M€ Base",
+   "Robots pollinisateurs 9 M€ Promo",
+   "Académies Sponsorisées 9 M€ Vénus",
+   "Conférence d'Olympus 10 M€ Base",
    "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).",
    "Mode expert",
    "Pour régler à la main la valeur de chaque élément."

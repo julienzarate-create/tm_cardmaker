@@ -1,0 +1,53 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avis": [
+   "Validé par Claude",
+   "ChatGPT propose",
+   "Baisser le coût de 13 à 11",
+   "Appliquer",
+   "Pourquoi ?",
+   "Tout le reste est validé."
+  ],
+  "avisPerimeApresLeCout": true,
+  "cout": "11",
+  "illustrations": 1,
+  "illustrationsApres": 1,
+  "origine": {
+   "gardee": true,
+   "poseeApres": true,
+   "poseeAvant": false
+  },
+  "perimesApresRetouche": [
+   false,
+   false
+  ],
+  "pourquoi": {
+   "adresse": "https://ssimeonoff.github.io/cards-list#033",
+   "lien": "Mangeurs de régolithe",
+   "texte": "Elle rapporte moins que les Mangeurs de régolithe."
+  },
+  "valider": {
+   "sousLaCarte": true,
+   "visibleSansDefiler": true
+  },
+  "zone": {
+   "aDroiteDeLaCarte": true,
+   "boutons": [
+    "10 titres",
+    "🎤",
+    "Validé par Claude",
+    "ChatGPT propose",
+    "Appliquer",
+    "Pourquoi ?",
+    "4 illustrations",
+    "Atelier d’images",
+    "Remplir les zones vides",
+    "Remettre l’image d’origine",
+    "Alertes",
+    "Zéro",
+    "10 textes d’ambiance"
+   ]
+  }
+ }
+}

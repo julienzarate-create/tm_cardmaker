@@ -190,9 +190,10 @@ function applyGroupResize(mouse) {
   var sx = g.h.indexOf("w") >= 0 ? -1 : 1, sy = g.h.indexOf("n") >= 0 ? -1 : 1;
   var nw = g.b.w + sx * (mouse.x - g.mx), nh = g.b.h + sy * (mouse.y - g.my);
   var k = Math.max(0.2, Math.min(4, (nw / g.b.w + nh / g.b.h) / 2));
+  var libre = window.TMErgo && TMErgo.magnetOff && TMErgo.magnetOff();   // point 259 : aimant coupé, chacun change de taille à sa place
   g.snap.forEach(function (s) {
     var l = s.l;
-    if (l.type === "block" && l._sm && l._sm.g) return;   // icône d'une boîte de production : la boîte la replace
+    if (!libre && l.type === "block" && l._sm && l._sm.g) return;   // icône d'une boîte de production : la boîte la replace
     if (l.type === "text") {
       l.x = Math.round(g.ax + (s.x - g.ax) * k); l.y = Math.round(g.ay + (s.y - g.ay) * k);
       return;
@@ -201,7 +202,7 @@ function applyGroupResize(mouse) {
     // Coin haut-gauche et taille mis à l'échelle autour du coin fixe.
     l.x = Math.round(g.ax + (s.x - g.ax) * k); l.y = Math.round(g.ay + (s.y - g.ay) * k);
     l.width = Math.max(4, Math.round(s.w * k)); l.height = Math.max(4, Math.round(s.h * k));
-    if (l.type === "production" && s.H) { l._H = Math.max(10, Math.round(s.H * k)); l._manual = true; l._auto = false; try { TMErgo.arrangeProd(l); } catch (e) { console.warn("[TM]", e); } }
+    if (l.type === "production" && s.H && !libre) { l._H = Math.max(10, Math.round(s.H * k)); l._manual = true; l._auto = false; try { TMErgo.arrangeProd(l); } catch (e) { console.warn("[TM]", e); } }
     if (l.type === "block") { l._auto = false; l._man = true; }
   });
   try { TMErgo.followAsterisks(); } catch (e) { console.warn("[TM]", e); }

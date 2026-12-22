@@ -29,11 +29,12 @@ body #opt-panneau .opt-asso { margin: 6px 0; padding: 7px 9px; border-radius: 5p
 body #opt-panneau .opt-titre { font-weight: 700; font-size: 14.5px; }
 body #opt-panneau .opt-amb { font-style: italic; }
 body #opt-panneau .opt-img { color: #C9C2B5; }
+body #opt-panneau .opt-conservee { color: #7fd68a; }
+body #opt-panneau .opt-reel { margin-top: 5px; padding: 5px 8px; border-radius: 5px; background: #2f7d3a40; }
 body #opt-panneau .opt-asso small { font: 600 11px Barlow, sans-serif; color: #ffb36b; }
 body #opt-panneau .opt-asso p { margin: 6px 0 0; }
 body #opt-panneau .opt-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 body #opt-panneau .opt-actions .as-btn { flex: 1 1 130px; width: auto; margin: 0; }
-body #opt-panneau .opt-actions .opt-valider { background: #2f7d3a; color: #fff; flex-basis: 100%; }
 body .opt-regl { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; cursor: pointer; }
 body #optim-avance { flex: 1; min-width: 0; }
 
@@ -64,3 +65,54 @@ body #memoire-alerte button:hover { background: #000000aa; }
 
 /* Écran avant / après : la barre au-dessus de la carte n'a que la moitié de la place, le curseur de zoom s'efface (« Auto » reste). */
 body.opt-vue .zoom-sidebar-bar label, body.opt-vue #zoom-slider, body.opt-vue #zoom-label { display: none !important; }
+
+/* Point 247 : « Valider la carte », sous la carte optimisée. */
+body #opt-valider { display: block; margin: 8px auto 0; padding: 7px 26px; border: 0; border-radius: 6px; background: #2f7d3a; color: #fff; font: 700 14px/18px Barlow, sans-serif; cursor: pointer; box-shadow: 0 2px 8px #0008; }
+body #opt-valider:hover { background: #38964a; }
+body #opt-valider.cache { display: none; }
+
+/* Points 240 à 242, 249, 252, 255 : zone rapide, dans l'espace libre à droite de la carte (js/zone-rapide.js). */
+body #zone-rapide { position: fixed; z-index: 25; color: #EEE8DC; font: 500 13px/1.35 Barlow, sans-serif; pointer-events: none; }
+body #zone-rapide.cache, body #zone-rapide .cache.cache.cache { display: none; }
+body #zone-rapide .zr-bloc { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px; pointer-events: auto; }
+body #zone-rapide .as-btn { width: 100%; margin: 0; }
+body #zone-rapide .zr-duo { display: flex; gap: 5px; }
+body #zone-rapide .zr-duo > * { flex: 1 1 0; min-width: 0; }
+body #zone-rapide .zr-idee { display: flex; gap: 4px; }
+body #zone-rapide .zr-idee input { flex: 1; min-width: 0; margin: 0; }
+body #zone-rapide .zr-reg { display: grid; grid-template-columns: 74px 1fr 32px; align-items: center; gap: 6px; min-height: 23px; font-size: 12px; color: #D9D4CA; }
+body #zone-rapide .zr-reg input { width: 100%; margin: 0; accent-color: #e07b2a; }
+body #zone-rapide .zr-reg b { text-align: right; font-variant-numeric: tabular-nums; }
+body #zone-rapide .zr-regs { padding: 6px 8px; border-radius: 6px; background: #0b0d12b8; box-shadow: inset 0 0 0 1px #ffffff1a; display: flex; flex-direction: column; gap: 3px; }
+body #zone-rapide .zr-regs.vise { box-shadow: inset 0 0 0 2px #e07b2a; }
+body #zone-rapide .zr-alv { font-size: 11.5px; color: #C9C2B5; min-height: 15px; }
+body #zone-rapide .zr-alv.haut, body #zone-rapide .zr-err { color: #ffb27a; font-weight: 600; }
+body #zone-rapide .as-btn.on { box-shadow: inset 0 0 0 2px #e07b2a; }
+body #zone-rapide .zr-avis { padding: 8px 10px; border-radius: 7px; background: #0b0d12d9; box-shadow: inset 0 0 0 1px #ffffff1f; }
+body #zone-rapide .zr-ligne { padding: 4px 0; } body #zone-rapide .zr-ligne + .zr-ligne { border-top: 1px solid #ffffff1a; }
+body #zone-rapide .zr-verdict { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: 600 13.5px/1.35 Barlow, sans-serif; text-align: left; cursor: pointer; }
+body #zone-rapide .zr-verdict:hover { text-decoration: underline; }
+body #zone-rapide .zr-ok { color: #7fd68a; } body #zone-rapide .zr-vieux { color: #9aa0aa; }
+body #zone-rapide .zr-chg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
+body #zone-rapide .zr-chg span { flex: 1 1 130px; } body #zone-rapide .zr-chg .as-btn { width: auto; flex: 0 0 auto; }
+body #zone-rapide .zr-pq { margin: 4px 0 0; padding: 5px 8px; border-radius: 5px; background: #ffffff12; font-size: 12.5px; }
+body #zone-rapide .zr-reste { color: #C9C2B5; font-size: 12px; margin-top: 3px; }
+body #zone-rapide .zr-props { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 8px; background: #0b0d12f5; box-shadow: inset 0 0 0 1px #e07b2a99, 0 6px 22px #000a; pointer-events: auto; }
+body #zone-rapide .zr-tete { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; } body #zone-rapide .zr-tete b { flex: 1; font-size: 14px; } body #zone-rapide .zr-tete .as-btn { width: auto; flex: 0 0 auto; }
+body #zone-rapide .zr-liste { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; justify-content: flex-start; gap: 3px; }
+body #zone-rapide .zr-prop { flex: 0 1 auto; border: 0; border-radius: 5px; padding: var(--zr-pad, 6px) 9px; background: #ffffff10; color: #EEE8DC; font: 600 13.5px/1.25 Barlow, sans-serif; text-align: left; cursor: pointer; }
+body #zone-rapide .zr-prop.amb { font-weight: 500; font-style: italic; font-size: 13px; }
+body #zone-rapide .zr-prop small { font: 600 11px Barlow, sans-serif; color: #ffb27a; font-style: normal; }
+body #zone-rapide .zr-prop:hover { background: #ffffff24; } body #zone-rapide .zr-prop.on, body #zone-rapide .zr-img.on { box-shadow: inset 0 0 0 2px #e07b2a; }
+body #zone-rapide .zr-imgs { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; }
+body #zone-rapide .zr-img { min-width: 0; min-height: 0; border: 0; border-radius: 5px; padding: 3px; background: #ffffff10; color: #C9C2B5; font: 500 11.5px/1.2 Barlow, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+body #zone-rapide .zr-img img { flex: 1 1 auto; min-height: 0; max-width: 100%; object-fit: contain; } body #zone-rapide .zr-img .zr-att { flex: 1; display: flex; align-items: center; justify-content: center; }
+body #zone-rapide .zr-img span.lg { flex: 0 0 auto; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+body #zr-alertes { position: absolute; pointer-events: none; image-rendering: pixelated; z-index: 3; }
+
+/* Point 236 : logos d'extension des nouvelles cartes (menu Fichier) */
+body #logos-nouvelles { margin-top: 8px; }
+body #logos-nouvelles .logos-titre { font-size: 12px; font-weight: 600; }
+body #logos-nouvelles .logos-titre span, body #logos-nouvelles .logos-vide { font-size: 11px; font-weight: 400; color: var(--muted); }
+body #logos-nouvelles .logos-titre span { display: block; }
+body #logos-nouvelles .mc-ic { width: 40px; height: 40px; }

@@ -193,6 +193,7 @@ function reflowFor(t) {
 }
 // Chaque astérisque suit son icône : en haut à droite, collée à elle.
 function followAsterisks() {
+  if (magnetOff()) return;   // point 259 (js/ergo/aimant-coupe.js)
   ids().forEach(function (id) {
     var a = L(id); if (!isAst(a) || !a._ast) return;
     var t = astTarget(a); if (!t) return;
@@ -391,6 +392,7 @@ var TOP_STEPS = [[1, 28, 4], [0.92, 28, 4], [0.85, 28, 4], [0.8, 28, 4], [0.75, 
 // Version « Grandes icônes » des rangées du haut : le texte rapetisse avant les icônes (point 70).
 var TOP_STEPS_BIG = [[1, 28, 4], [1, 28, 2], [1, 28, 0], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0], [0.92, 22, 0], [0.85, 22, 0],
   [0.8, 22, 0], [0.75, 22, 0], [0.7, 22, 0], [0.6, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
+var OU_GAP = 2, OU_GAP_LIGNE = 3.2;   // points 243 et 250 : écart autour de « OU », en nombre d'écarts normaux
 function topRowOf(l) { var rows = topRows(); for (var i = 0; i < rows.length; i++) if (rows[i].left.indexOf(l) >= 0 || rows[i].right.indexOf(l) >= 0) return rows[i]; return null; }
 function topTextFor(rows) {
   // Chaque texte d'effet / d'action appartient à la rangée juste au-dessus de lui.
@@ -437,12 +439,23 @@ E.layoutTopRows = function () {
   // pas rétrécir ses voisines : le texte d'action / d'effet se resserre d'abord (interligne, puis taille jusqu'à 22).
   else if (rows.some(function (rw) { return rw.left.concat(rw.right).some(grandeIconeHaut); }) && !MV.big)
     STEPS = [[1, 28, 4], [1, 28, 2], [1, 28, 0], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0]].concat(TOP_STEPS.slice(1));
+  // Points 231 et 239 (22 décembre 2026) : carte optimisée (« Optimiser la place ») : icônes à 100 % et texte à 28, TOUJOURS ;
+  // c'est l'image qui rétrécit. Seule une rangée plus large que la carte rapetisse ses icônes, jamais son texte.
+  var natif = !!(E._natif || (E.placeOptimisee && E.placeOptimisee()));
+  if (natif) STEPS = [[1, DESC_H, 4]].concat(PROP_F.map(function (f) { return [f, DESC_H, 4]; }));
   // Points 40 et 55 (après PR 43) : toutes les versions gardent les icônes à leur taille NATIVE (100 %, flèche comprise) ;
   // seul le manque de place les fait rapetisser.
   var modeF = 1;
   var uf = Math.min.apply(null, rows.map(function (rw) { return rw.a._rowF || 1; })) * modeF;
   function wOf(l) { return l.width + (l.obg ? 2 * (Number(l.obgSize) || 6) : 0) + astW(l) + preW(l); }
-  function gapOf(a, b, gap) { return adjOn(a, b, true) ? 0 : (isBarG(a) || isBarG(b)) ? Math.round(gap * 0.45) : gap; }
+  // Points 243 et 250 : « OU » nettement écarté des icônes, surtout quand il ouvre la deuxième ligne (écart d'avant si la
+  // rangée ne tient plus à la largeur de la carte).
+  var orK = 1;
+  function gapOf(a, b, gap) {
+    if (adjOn(a, b, true)) return 0;
+    if (orK && (isOrL(a) || isOrL(b))) return Math.round(gap * (isOrL(a) && a._lead ? OU_GAP_LIGNE : OU_GAP));
+    return (isBarG(a) || isBarG(b)) ? Math.round(gap * 0.45) : gap;
+  }
   function lineW(list, gap) { var w = 0; list.forEach(function (l, i) { w += wOf(l) + (i ? gapOf(list[i - 1], l, gap) : 0); }); return w; }
   function sizeAll(H) {
     rows.forEach(function (rw) {
@@ -488,9 +501,11 @@ E.layoutTopRows = function () {
     });
     return out;
   }
+  sizeAll(Math.round(baseH * uf));
+  if (plan(Math.round(baseH * uf), true).some(function (q) { return q.Lw + q.rw.a.width + q.Rw > 660; })) orK = 0;
   // Une ligne si elle tient à l'une des tailles prévues ; sinon seulement, la partie droite passe sur deux lignes.
   var oneLine = false;
-  for (var k0 = 0; k0 < STEPS.length && (STEPS[k0][0] >= 0.7 || MV.single) && (!prop || k0 === 0) && !oneLine; k0++) {
+  for (var k0 = 0; k0 < STEPS.length && (STEPS[k0][0] >= 0.7 || MV.single) && (!(prop || natif) || k0 === 0) && !oneLine; k0++) {
     var H0 = Math.round(baseH * STEPS[k0][0] * uf); sizeAll(H0);
     oneLine = plan(H0, true).every(function (q) { return q.Lw + q.rw.a.width + q.Rw <= 660; });
   }
@@ -578,11 +593,11 @@ E.layoutTopRows = function () {
     if (k === 0) E._topNeed = tooWide ? null : Math.round(need0 + 4);
     E._topStep = k;
     followAsterisks();
-    if (allFit || k === STEPS.length - 1) break;
+    if (allFit || natif || k === STEPS.length - 1) break;
   }
   // Session 7, point 229 : dès la pose, si les icônes devaient rapetisser, on passe au modèle bleu qui les garde à leur taille
   // (sauf si le modèle a été choisi à la main dans la liste « Modèle »).
-  if (E._topStep > 0 && E._topNeed && E._topNeed > bt[1] - bt[0] && !E._autoTplBusy && !MV.big && E.autoTemplate && !(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._tplManual)) {
+  if (!natif && E._topStep > 0 && E._topNeed && E._topNeed > bt[1] - bt[0] && !E._autoTplBusy && !MV.big && E.autoTemplate && !(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._tplManual)) {
     E._autoTplBusy = true;
     try { if (E.autoTemplate(true)) { E.layoutTopRows(); if (typeof relayoutAuto === "function") relayoutAuto(); } } catch (e) { console.warn(e); }
     E._autoTplBusy = false;

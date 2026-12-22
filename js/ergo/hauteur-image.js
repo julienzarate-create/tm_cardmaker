@@ -119,7 +119,9 @@
   function couvrir(art) {
     // L'illustration garde la fenêtre remplie : elle grandit (à partir de son centre en x) si la fenêtre devient plus haute.
     var win = geo.ART[tplName()]; if (!art || !win) return;
-    if (E.cadrerSujet && E.cadrerSujet(art)) return;   // sujet repéré par Claude : il reste au milieu de la fenêtre
+    // Sujet repéré par Claude : il reste au milieu de la fenêtre. Aimant coupé (point 259) : aucun recentrage ; l'image ne
+    // change que si une bande vide apparaissait.
+    if (!magnetOff() && E.cadrerSujet && E.cadrerSujet(art)) return;
     var top = win[1] - 3, bot = win[3] + 3;
     if (art.y > top) art.y = top;   // la fenêtre monte (carte bleue) : l'image remonte avec elle
     if (art.y + art.height < bot) {
@@ -184,7 +186,7 @@
       }
       var win = geo.ART[tpl], y = w === "b" ? win[3] : win[1], sc = (cv.offsetWidth || 826) / 826;
       h.style.display = "flex";
-      h.style.left = Math.round(cv.offsetLeft + 200 * sc - h.offsetWidth / 2) + "px";   // à gauche du bandeau FAN MADE (il reste lisible)
+      h.style.left = Math.round(cv.offsetLeft + 30 * sc - h.offsetWidth / 2) + "px";   // dans la marge, contre le bord de la carte : ne cache ni texte ni image (point 251)
       h.style.top = Math.round(cv.offsetTop + y * sc - h.offsetHeight / 2) + "px";
     });
     var bt = $("harmo-imgh"); if (bt) { bt.classList.toggle("on", actif); bt.style.display = B && vertical() ? "" : "none"; }

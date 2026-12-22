@@ -82,6 +82,7 @@
     lsSet(LS_COURANTE, courant);
     // Point 164 (habillage 10) : les propositions d'écriture de cette carte reviennent (colonne de droite).
     try { if (window.TMAssist && TMAssist.carteChangee) TMAssist.carteChangee(); } catch (e) { console.warn('[TM]', e); }
+    if (window.TMOrigine) TMOrigine.charger();
   }
   // Appelée par la sauvegarde automatique (autoSave) : enregistrement une seconde après la dernière modification.
   function planifier() {
@@ -338,10 +339,10 @@
   function styleSerie() { return null; }
   function iconesDe(s) { var l = Array.isArray(s && s.icones) ? s.icones.slice() : []; if (!l.length && s && s.icone) l.push(s.icone); return l; }
   // Nouvelle carte d'une série : l'icône d'extension de la fiche est posée toute seule.
-  // Point 45 (habillage 4) : seulement pour une carte DE la série (une carte « Hors série » n'a plus l'icône de la dernière
-  // série), plusieurs icônes possibles, rien pendant un import de cartes (elles gardent leurs propres icônes).
+  // Point 45 (habillage 4) : seulement pour une carte DE la série (une carte « Hors série » reçoit la liste hors série du menu
+  // Fichier, point 236), plusieurs icônes possibles, rien pendant un import de cartes (elles gardent leurs propres icônes).
   function apresNouvelleCarte() {
-    var s = serieCourante(), l = iconesDe(s); if (!s || !l.length || (window.TMSeries && TMSeries.enLot())) return;
+    var l = window.TMLogos ? TMLogos.nouvelles() : iconesDe(serieCourante()); if (!l.length || (window.TMSeries && TMSeries.enLot())) return;
     setTimeout(function () {
       try {
         var pose = false;

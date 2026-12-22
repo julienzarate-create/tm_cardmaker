@@ -294,7 +294,7 @@ E.balanceInput = function () {
         var r0 = a.ajoute.filter(function (x) { return b.retire.indexOf(x) >= 0; })[0]; if (!r0) return;
         var cy = Math.round((b.gR - a.spent) / 2 * 100) / 100;
         pris.push(a, b);
-        lies.push({ g: cy, keys: b.keys, lie: true, label: a.label + ", puis " + b.label + " (2 actions par cycle)" });
+        lies.push({ g: cy, keys: b.keys, tous: a.keys.concat(b.keys), lie: true, label: a.label + ", puis " + b.label + " (2 actions par cycle)" });
       });
     });
     acts = acts.filter(function (a) { return pris.indexOf(a) < 0; }).concat(lies);
@@ -304,10 +304,13 @@ E.balanceInput = function () {
     var gain = 0, lbl = [], keys = [];
     if (acts.length) { var ba = acts.slice().sort(function (a, b) { return b.g - a.g; })[0]; gain += ba.g; keys = keys.concat(ba.keys); lbl.push("action : " + ba.label); if (acts.length > 1) notes.push("Plusieurs actions : la meilleure est comptée."); }
     effs.forEach(function (e) { gain += e.g; keys = keys.concat(e.keys); lbl.push("effet : " + e.label); });
+    // Point 253 : tout ce que les actions rapportent (pas seulement la meilleure), pour trouver les cartes officielles proches.
+    var gains = {}; acts.concat(effs).forEach(function (a) { (a.tous || a.keys).forEach(function (k) { if (k && k !== "other") gains[k] = 1; }); });
     var T = 4; try { T = window.TMBalance.bareme().TARGET.uses[0]; } catch (e) { console.warn("[TM]", e); }
     // Lot B : l'effet ou l'action d'une corporation (ou d'un Prélude) sert dès la 1re génération : 8 utilisations conseillées.
     if (!vertical()) T = HZ_USES;
     r.engine = { kind: acts.length ? "action" : "effect", label: lbl.join(" ; "), gain: Math.round(gain * 100) / 100, uses: T, confident: true, reasoning: "", keys: keys.filter(function (k) { return k && k !== "other"; }) };
+    if (Object.keys(gains).some(function (k) { return r.engine.keys.indexOf(k) < 0; })) r.engine.gains = Object.keys(gains);
     // Point 92 : corporation : l'action compte 8 utilisations, l'effet un nombre de déclenchements propre à son badge
     // (fréquence du badge dans les cartes officielles × 25 cartes jouées). Deux curseurs séparés dans l'équilibrage.
     if (r.kind === "corporation") {
@@ -434,12 +437,32 @@ E.cardTexts = function () {
   function real(id, key) { if (!id) return ""; var d = String(L(id).data || "").trim(); return knownTexts(key).indexOf(d) >= 0 ? "" : d; }
   var desc = real(ro.description, "description");
   if (DESC_PLACEHOLDERS.indexOf(desc) >= 0) desc = "";
-  var eff = effectTexts().map(function (t) { return String(t.data || "").trim(); }).filter(function (d) { return d && EFFECT_PLACEHOLDERS.indexOf(d) < 0 && knownTexts("effect_action").indexOf(d) < 0; });
+  var eff = textesEffetLus().map(function (t) { return aPlat(t.data); }).filter(function (d) { return d && EFFECT_PLACEHOLDERS.indexOf(d) < 0 && knownTexts("effect_action").indexOf(d) < 0; });
   var tags = ids().map(L).filter(function (l) { return l && cat(l) === "tags" && !l._inReq && !l._inVP && inTagZone(l.x + l.width / 2, l.y + l.height / 2); }).map(function (l) { return tagName(src(l)); });
   var auto = ""; try { auto = E.generateDescription(); } catch (e) { console.warn("[TM]", e); }
   return { title: real(ro.title, "card_name"), flavor: real(ro.flavor, "flavor"), description: desc || auto, effects: eff, tags: tags,
     cost: ro.cost ? String(L(ro.cost).data || "").trim() : "", template: E.templateName(), kind: balKind(), titleId: ro.title || null, flavorId: ro.flavor || null };
 };
+// Point 252 (22 décembre) : signature du JEU de la carte : type, coût, icônes et quantités, PV, badges, prérequis, textes d'effet et
+// description. Ni positions, ni tailles, ni retours à la ligne, ni titre, ambiance ou dessin : une retouche de mise en page ne périme
+// plus un avis. Les avis rangés avant ce jour portent l'ancienne signature (le texte complet de la carte), encore comprise.
+E.jeuSig = function () {
+  function net(t) { return String(t || "").replace(/[\s ()]+/g, " ").trim().toLowerCase(); }
+  var t = E.cardTexts(), r = {}, ro = roles(), sans = {};
+  try { r = E.balanceInput().r || {}; } catch (e) { console.warn("[TM]", e); }
+  [ro.title, ro.flavor, ro.fanmade, ro.description].concat(textesEffetLus().map(idOf)).forEach(function (id) { if (id) sans[id] = 1; });
+  var q = r.requirement || {}, g = r.engine || {}, el = ids().filter(function (id) { return !sans[id]; }).map(L).map(function (l) {
+    if (!l) return "";
+    if (l.type === "text") return net(l.data);
+    if (l.type === "production") return "boite";
+    if (l.type !== "block" || cat(l) === "templates" || cat(l) === "icons_extensions") return "";
+    var s = l._sm || {};
+    return cat(l) + "/" + src(l) + "|" + (s.n || 1) + "|" + (s.v === undefined ? "" : s.v) + (s.g ? "|" + (s.row || "p") : "") + (s.neg ? "|-" : "") + (l.obg ? "|adv" : "") + (s.sub ? "|" + s.sub : "") + (l._inReq ? "|req" : "") + (l._inVP ? "|pv" : "");
+  }).filter(Boolean).sort();
+  return "J1:" + JSON.stringify([r.kind, r.cost, (r.items || []).map(function (x) { return x.key + x.qty; }).sort(), q.kind, q.amount, q.tag, g.kind, g.gain, t.effects.map(net), net(t.description), t.tags, el]);
+};
+// Un avis porte-t-il encore sur la carte affichée ? sig : signature rangée avec lui ; ancien : fonction qui rend l'ancienne.
+E.memeJeu = function (sig, ancien) { return /^J1:/.test(sig || "") ? sig === E.jeuSig() : sig === ancien(); };
 // Point 22 (habillage, tutoriel) : la carte a-t-elle un vrai texte de description (écrit, pas celui par défaut) ?
 E.texteEcrit = function () {
   var ro = roles(); if (!ro.description) return false;
@@ -464,21 +487,26 @@ E.applyTitle = function (txt) {
 E.applyFlavor = function (txt) {
   var ro = roles(); if (!ro.flavor) return false;
   L(ro.flavor).data = String(txt || "").replace(/\.\s*$/, "");
-  E._explicit++; try { E.layoutFlavor(); fixDescription(); } finally { E._explicit--; }
+  // Carte optimisée : l'ambiance garde sa mise en page ; si elle prend une ligne de plus, toute la carte est rangée à nouveau.
+  if (E.placeOptimisee && E.placeOptimisee() && E.replacerAmbiance) E.replacerAmbiance();
+  else { E._explicit++; try { E.layoutFlavor(); fixDescription(); } finally { E._explicit--; } }
   drawProject(); saveToHistory(); return true;
 };
 var DESC_PLACEHOLDERS = ["Description de carte (effet immédiat éventuel)."];
 var EFFECT_PLACEHOLDERS = ["Effet : lorsque… (texte de l’effet)", "Action : … (texte de l’action)", "Effet : … (texte de l’effet)", "Action : … OU … (texte de l’action)"];
+// Points 234 et 251 : les retours à la ligne posés par « Optimiser la place » (une action par ligne) ne changent pas le texte.
+function aPlat(t) { return String(t || "").replace(/\s*\n\s*/g, " ").trim(); }
 function isAutoable(t2, kind) {
   if (!t2 || t2.type !== "text") return false;
-  if (t2._autoText !== undefined && t2.data === t2._autoText) return true;
+  if (t2._autoText !== undefined && aPlat(t2.data) === aPlat(t2._autoText)) return true;
   var known = kind === "description" ? knownTexts("description").concat(DESC_PLACEHOLDERS) : knownTexts("effect_action").concat(EFFECT_PLACEHOLDERS);
   return known.indexOf(t2.data) >= 0;
 }
 // Point 216 : un texte écrit automatiquement d'après les icônes est entre parenthèses (règle officielle).
 // Les textes tapés à la main ne sont jamais touchés ; le texte d'ambiance n'en a jamais.
 E.paren = function (txt) { txt = String(txt || "").trim(); if (!txt || /^\(.*\)$/.test(txt)) return txt; return "(" + txt + ")"; };
-function setAuto(t2, txt) { if (!txt || t2.data === txt) return false; t2.data = txt; t2._autoText = txt; return true; }
+function kindPlat(t2) { return t2.role === "effect" || t2.role === "effect2"; }
+function setAuto(t2, txt) { if (!txt || (kindPlat(t2) ? aPlat(t2.data) === aPlat(txt) : t2.data === txt)) return false; t2.data = txt; t2._autoText = txt; return true; }
 // Textes d'effet / d'action : un par rangée (les deux actions « OU » partagent un seul texte).
 // Textes déjà rangés sous une rangée d'action / d'effet (voir layoutTopRows).
 // Marque non enregistrée (propriété non énumérable : absente des sauvegardes).
@@ -497,6 +525,12 @@ function effectTexts() {
     var lim = TOP_PLACED.has(l) && BODY_TOP[E.templateName()] ? Math.max(bt[1], BODY_TOP[E.templateName()]) : bt[1];
     return (g === "effect" || g === "effect2") && l.y >= bt[0] - 20 && l.y <= lim + 40;
   }).sort(function (a, b) { return a.y - b.y; });
+}
+// Textes d'effet à LIRE (avis, comparaisons) : aussi ceux descendus sous la zone habituelle quand la bande de l'image a bougé.
+function textesEffetLus() {
+  var l = effectTexts();
+  if (vertical()) ids().map(L).forEach(function (t) { if (t && t.type === "text" && (t.role === "effect" || t.role === "effect2") && l.indexOf(t) < 0) l.push(t); });
+  return l.sort(function (a, b) { return a.y - b.y; });
 }
 function orText() { return ids().map(L).filter(function (l) { return l && l.type === "text" && l.role === "or"; })[0] || null; }
 E.refreshTexts = function (force) {

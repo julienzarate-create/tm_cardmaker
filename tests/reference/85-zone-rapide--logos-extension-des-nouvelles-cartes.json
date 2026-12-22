@@ -1,0 +1,37 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "carteApresRetrait": [
+   "21_epic",
+   "off_prelude2"
+  ],
+  "carteImporteeEtOptimisee": [
+   "21_epic",
+   "off_prelude2"
+  ],
+  "carteOuverte": [
+   "21_epic",
+   "16_colony",
+   "off_prelude2"
+  ],
+  "choisis": {
+   "poses": [
+    "icons_extensions/21_epic",
+    "icons_extensions/16_colony",
+    "icons_extensions/off_prelude2"
+   ],
+   "zone": "série « Bio »"
+  },
+  "retire": {
+   "poses": [
+    "icons_extensions/21_epic",
+    "icons_extensions/off_prelude2"
+   ],
+   "zone": "série « Bio »"
+  },
+  "vide": {
+   "poses": [],
+   "zone": "série « Bio »"
+  }
+ }
+}

@@ -301,15 +301,16 @@ function buildSystemPrompt() {
 var st = { abort: null, result: null, calc: null, preview: null, uses: null, count: null, fromCurrent: false, applied: {}, busy: false, sig: null, sigOk: null, when: 0 };
 // Session 5, points 165, 166 et 169 : l'analyse de Claude tourne en arrière-plan (on continue à modifier la carte),
 // la dernière analyse reste gardée (rouvrir la fenêtre ne repaie pas), et on signale quand la carte a changé depuis.
-function cardSig() { try { return hasCardInProgress() ? currentCardText() : ''; } catch (e) { return ''; } }
+function cardSig() { try { return hasCardInProgress() ? TE().jeuSig() : ''; } catch (e) { return ''; } }
+function memeCarte(sig) { try { return hasCardInProgress() ? TE().memeJeu(sig, currentCardText) : !sig; } catch (e) { return false; } }
 // La carte a-t-elle changé depuis l'analyse ? (texte de Claude périmé, y compris après « Appliquer »)
 // Point 182 (habillage 13) : un avis est rattaché à SA carte (fiche de « Mes cartes ») : sur une autre carte, on ne le revoit
 // pas (un seul bouton « Avis Claude », qui lance un avis sur la carte affichée). En revenant sur la carte, il se rouvre.
 function carteId() { try { return window.TMCartes && TMCartes.courante ? (TMCartes.courante() || '') : ''; } catch (e) { return ''; } }
 function autreCarte() { return !!(st.result && st.fromCurrent && (st.carte || '') !== carteId()); }
-function isStale() { return !!(st.result && st.fromCurrent && st.sig !== null && cardSig() !== st.sig); }
+function isStale() { return !!(st.result && st.fromCurrent && st.sig !== null && !memeCarte(st.sig)); }
 // … et changé par l'utilisateur (pas par nos boutons « Appliquer ») : on grise alors « Appliquer ».
-function changedByUser() { return !!(st.result && st.fromCurrent && st.sigOk !== null && cardSig() !== st.sigOk); }
+function changedByUser() { return !!(st.result && st.fromCurrent && st.sigOk !== null && !memeCarte(st.sigOk)); }
 function overlayOpen() { var o = $('eq-overlay'); return !!o && !o.classList.contains('hidden'); }
 function notify() { try { document.dispatchEvent(new CustomEvent('tm-balance-state')); } catch (e) { console.warn("[TM]", e); } }
 // Aperçu affiché à gauche des critiques : copie du dessin de la carte en cours, ou l'image choisie.
@@ -818,7 +819,7 @@ function features(r) {
   if (r.engine) {
     f[{ action: 'eng_action', effect: 'eng_effect', resource_vp: 'vp_per_resource', discount: 'discount' }[r.engine.kind]] = 1;
     // Point 167 : ce que l'action RAPPORTE compte aussi (8 M€ → océan ressemble à Pompage de l'Aquifère, pas à Nomades de Mars).
-    (r.engine.keys || []).forEach(function (k) { if (FEAT_ITEM[k]) f[FEAT_ITEM[k]] = 1; else if (/^prod_/.test(k)) f[k] = 1; });
+    (r.engine.gains || r.engine.keys || []).forEach(function (k) { if (FEAT_ITEM[k]) f[FEAT_ITEM[k]] = 1; else if (/^prod_/.test(k)) f[k] = 1; });
   }
   return f;
 }
@@ -1200,8 +1201,9 @@ function applyChecked() {
 document.addEventListener('tm-avis-applique', function (ev) {
   if (!ev.detail || ev.detail.source !== 'claude' || !st.result || !st.fromCurrent) return;
   st.sigOk = cardSig(); 
+  st.sig = st.sigOk;   // point 252 : un changement proposé par l'avis ne le périme pas
   if (ev.detail.memeJeu) {   // seuls le titre, l'ambiance, le dessin ou la place ont changé : l'avis reste à jour, aussi en rouvrant la carte
-    st.sig = st.sigOk; if (window.TMAvisDernier) TMAvisDernier.garder('claude', st.carte, { res: st.result, sig: st.sig, when: st.when });
+    if (window.TMAvisDernier) TMAvisDernier.garder('claude', st.carte, { res: st.result, sig: st.sig, when: st.when });
   }
   try { st.preview = snapshotCurrent(); } catch (e) { console.warn("[TM]", e); }
   if (overlayOpen()) try { renderResult(st.result, st.calc, true); } catch (e) { console.warn("[TM]", e); }
@@ -1268,6 +1270,7 @@ function renderResult(r, c, keepScroll) {
   if (!st.fromCurrent) h.push('<details class="eq-sec"><summary class="eq-lab">Calcul du barème pour cette image</summary>' + panelHtml(r, c, {}) + '</details>');
 
   box.innerHTML = h.join('');
+  if (window.TMProches) TMProches.lier(box.querySelector('.eq-claude'), r.synthese);   // point 254 : cartes nommées = liens
   if (window.TMIcone) TMIcone.brancher(box);
   if (window.TMClarte) TMClarte.brancherSection(box, 'claude', r.clarity);
   if (!keepScroll) showPreview(); else box.scrollTop = sc;
@@ -1406,6 +1409,6 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
-  startBackground: startBackground, texteEffet: texteEffet, cancel: cancelAnalysis, bgState: bgState, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+  startBackground: startBackground, texteEffet: texteEffet, cancel: cancelAnalysis, bgState: bgState, avis: function () { return st.result && st.fromCurrent && !autreCarte() ? st.result : null; }, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

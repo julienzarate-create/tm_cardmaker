@@ -249,15 +249,19 @@ E.harmonize = function (delta) {
   // Point 222 (habillage 18) : le texte FAN MADE reprend la place de notre modèle (jamais celle de la carte scannée).
   if (whole && E.recalerFanMade) { try { E.recalerFanMade(); } catch (e) { console.warn("[TM]", e); } }
   if (defaite && E.artLayer && E.imgCouvrir) E.imgCouvrir(E.artLayer());
-  drawProject(); saveToHistory(); updateHarmoLabel();
-  // Point 25 : quand même le plus grand modèle ne suffit pas, le texte et les icônes rapetissent (dernier recours) : on le dit.
   var shrunk = whole && !delta && ((E._topStep || 0) > 0 || bodyF() < 0.99 || (r.description && L(r.description) && L(r.description).height < DESC_H));
-  if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/" + HM_N + " : " + hm().n + ")." + (shrunk ? " Pas assez de place même avec le plus grand modèle : texte et icônes un peu réduits." : "") : "Sélection harmonisée."));
+  // Points 231 et 239 : textes et icônes ne sont plus jamais réduits par « Harmoniser » : s'il manque de la place, c'est
+  // l'illustration qui rétrécit (mise en page de « Optimiser la place »).
+  var place = shrunk && !E._natif && E.optimiserPlace && vertical() ? E.optimiserPlace(true) : null;
+  drawProject(); if (place && E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory(); updateHarmoLabel();
+  // Point 25 : quand même le plus grand modèle ne suffit pas, le texte et les icônes rapetissent (dernier recours) : on le dit.
+  if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/" + HM_N + " : " + hm().n + ")." + (place ? " Il manquait de la place : l’illustration a été réduite, textes et icônes restent à 100 %." : shrunk ? " Pas assez de place même avec le plus grand modèle : texte et icônes un peu réduits." : "") : "Sélection harmonisée."));
 };
 // ◀ N/4 ▶ : quelques mises en page différentes, dans un ordre régulier (points 56, 185 ; point 39 après PR 43).
 E.harmoVersion = function (dir) {
   if (!vertical() && hzFam()) { E.hzVersion(dir); return; }
   var b = aLayers.dragdropdiv0; if (!b || !vertical()) return;
+  if (E.placeOptimisee && E.placeOptimisee()) { E.placeVariante(dir); return; }   // point 228
   // Point 39 (après PR 43) : ordre régulier 1, 2, 3, 4 dans les deux sens, retour au début après la dernière
   // (plus de version sautée quand elle donne la même carte : l'ordre restait irrégulier).
   var m = ((hmIndex() - 1 + dir + HM_N) % HM_N) + 1;
@@ -271,6 +275,8 @@ function updateHarmoLabel() {
   updateMagnetBtn();
   var lab = $("harmo-ver"); if (!lab) return;
   if (!vertical() && hzFam()) { lab.textContent = E.hzModeIndex() + "/" + E.hzModeCount; lab.title = "Variante de disposition : " + E.hzModeName(); return; }
+  var bL = aLayers.dragdropdiv0;
+  if (bL && bL._place && bL._placeN) { lab.textContent = (Number(bL._placeV) || 0) + 1 + "/" + bL._placeN; lab.title = "Disposition de la carte optimisée"; majVerrouModele(); return; }
   lab.textContent = hmIndex() + "/" + HM_N; lab.title = "Disposition (variante de mise en page) : " + hm().n;
   majVerrouModele();
 }
@@ -506,13 +512,13 @@ function setupResources() {
   sortResources();
 }
 
-// Boutons cliqués exprès : ils agissent même quand l'aimant est coupé (point 73).
-["harmonize", "harmoVersion", "changeN", "toggleSm", "setSm", "pickSub", "setSubs", "toggleAst"].forEach(function (n) { if (typeof E[n] === "function") E[n] = explicitly(E[n]); });
+// Boutons cliqués exprès : ils agissent même quand l'aimant est coupé (point 73) : voir js/ergo/aimant-coupe.js.
 E.toggleMagnet = function () {
   var b = aLayers.dragdropdiv0; if (!b) return;
   if (b._magOff) delete b._magOff; else b._magOff = true;
+  if (E.oublierPositions) E.oublierPositions();
   updateMagnetBtn(); saveToHistory();
-  toast(b._magOff ? "Aimant coupé : plus rien ne bouge ni ne s’écrit tout seul. Harmoniser et la barre sous une icône marchent toujours." : "Aimant remis : placement et textes automatiques.");
+  toast(b._magOff ? "Aimant coupé : chaque élément bouge seul, rien ne s’accroche ni ne se recentre. Une boîte emmène ce qu’elle contient. Harmoniser et la barre sous une icône marchent toujours." : "Aimant remis : placement et textes automatiques.");
 };
 function updateMagnetBtn() {
   var x = $("magnet-btn"); if (!x) return;

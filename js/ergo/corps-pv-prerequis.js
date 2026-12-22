@@ -28,6 +28,7 @@ function relayoutAuto() {
     if (isBarL(a) || isBarL(b)) return GAP_SLASH;
     if (b && isTriTile(b) && a && cat(a) === "tiles") return -wOf(b);   // audit des textes 16 : la 3ᵉ tuile du triangle va dessous
     if (b && b._sm && b._sm.adj && cat(a) === "tiles" && cat(b) === "tiles") return 0;   // tuiles collées = adjacence (point 61)
+    if (isOrL(a) || isOrL(b)) return Math.round(GAP * 1.7);   // points 243 et 250 : « OU » plus écarté
     return cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP;
   }
   function wOf(l) { return (Number(l.width) || 92) + astW(l) + preW(l) + (l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0); }
@@ -97,8 +98,12 @@ function relayoutAuto() {
     // Versions d'« Harmoniser » (point 56) : une seule ligne, ou une colonne d'icônes à gauche / à droite.
     if (HMo.single) maxW = 1e9; else if (HMo.col) maxW = Math.min(maxW, Math.max(wOf(L(u[0])) + 4, (z.right - z.left) * HMo.col));
     if (!row || row.w + g + w > maxW) {
-      var ny = row ? row.y + row.h + (row.extra || 0) + Math.round(14 * gF) : y;
-      row = { ids: [], w: 0, h: 0, y: ny }; rows.push(row); g = 0;
+      var ny = row ? row.y + row.h + (row.extra || 0) + Math.round(14 * gF) : y, ou = null;
+      // Point 243 : un « OU » ne finit jamais une ligne, il ouvre la suivante.
+      if (row && row.ids.length > 1 && isOrL(L(row.ids[row.ids.length - 1])) && !HMo.col) {
+        ou = row.ids.pop(); row.w -= wOf(L(ou)) + gapBetween(L(row.ids[row.ids.length - 1]), L(ou));
+      }
+      row = { ids: ou ? [ou] : [], w: ou ? wOf(L(ou)) : 0, h: ou ? Number(L(ou).height) || 0 : 0, y: ny }; rows.push(row); g = ou ? gapBetween(L(ou), L(u[0])) : 0;
     }
     row.ids = row.ids.concat(u); row.w += g + w; row.h = Math.max(row.h, h);
     if (u.length === 1 && isTriTile(L(u[0]))) row.extra = Math.max(row.extra || 0, Math.round(h * 0.75));
@@ -477,7 +482,7 @@ function reqIcons(box) {
     if (l._inReq) return true;
     if (l.type === "production") return false;
     var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
-    if (cy < 200 && inBox(box, cx, cy)) { l._inReq = true; return true; }
+    if (cy < 200 && inBox(box, cx, cy)) { if (!magnetOff()) l._inReq = true; return true; }   // point 259 : aimant coupé, lue mais pas rattachée
     return false;
   });
 }
@@ -622,6 +627,7 @@ function wrapReqButtons() {
   window.updateValue = function (th) {
     origUV.apply(this, arguments);
     try {
+      if (magnetOff()) return;   // point 259 : un texte tapé ou une place changée à la main ne déplace rien d'autre
       var id = th.parentNode.parentNode.parentNode.parentNode.id, l = L(id);
       if (l && (l.role === "req" || (cat(l) === "requisites" && th.id !== "inputwidth"))) { arrangeReq(); drawProject(); }
       // Description ou texte d'action tapé à la main : il reste en 27 et se replace (points 9 et 10).
@@ -652,7 +658,10 @@ function fitAllGradients() {
 // derrière le cadre, même après un changement de modèle (le nouveau cadre était posé dessous et l'image passait devant).
 function isArtImage(l, win) {
   if (!isImage(l)) return false;
-  if (l._art || l.filename === "illustration générée" || l.filename === "illustration importée") return true;
+  if (l._isReference || l._hzLogo || l._inconnu) return false;
+  // Point 248 : le nom suffit. L'illustration d'une carte importée n'était reconnue qu'à sa place : après un changement de modèle
+  // (fenêtre plus basse), elle passait devant le cadre et les illustrations proposées se glissaient dessous.
+  if (l._art || /^illustration (générée|importée|déposée|de la carte d.origine)$/.test(l.filename || "")) return true;
   win = win || artWin(); if (!win) return false;
   return Math.abs(l.x - win[0]) < 40 && Math.abs(l.y - win[1]) < 40 && Math.abs(l.width - (win[2] - win[0])) < 60;
 }

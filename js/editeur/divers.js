@@ -57,11 +57,12 @@ function zoomAjuste(wrap, maxi) {
   // La largeur de la carte dépend aussi de la fenêtre (règles CSS) : on essaie des zooms de plus en plus petits
   // jusqu'à ce que le bas de la carte tienne dans la fenêtre.
   try {
-    var z = maxi;
+    var z = maxi, vb = document.getElementById('opt-valider'), bas = window.innerHeight - 8;
+    if (vb && !vb.classList.contains('cache')) bas -= vb.offsetHeight + 10;   // point 247 : le bouton sous la carte se voit aussi
     for (var i = 0; i < 25; i++) {
       wrap.style.zoom = String(z);
       var r = wrap.getBoundingClientRect();
-      if (!(r.height > 50) || r.bottom <= window.innerHeight - 8 || z <= 0.45) break;
+      if (!(r.height > 50) || r.bottom <= bas || z <= 0.45) break;
       z = Math.round((z - 0.03) * 100) / 100;
     }
     return String(z);

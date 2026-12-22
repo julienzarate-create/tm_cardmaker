@@ -197,6 +197,67 @@ const S = [
     T.deselectionner(); T.clic('resources/heat');
     return { coupe: coupe, fin: await T.etat() };
   } },
+  // Points 258 et 259 : aimant coupé, chaque calque bouge SEUL (souris, flèches, champ X), sauf le contenu d'une boîte, qui la suit
+  // du même pas (sans recentrage). « suiveurs » = calques qui ont bougé avec lui ; « anomalies » doit rester vide.
+  { nom: 'aimant-coupe-rien-ne-bouge-tout-seul', noeud: async page => {
+    const cartes = {
+      verte: async () => {
+        await T.demarrer('green_normal'); T.clic('tags/science'); T.clic('tags/venus');
+        T.clic('requisites/min_medium'); T.clic('globalparameters/oxygen'); T.deselectionner();
+        const b = T.deposerBoite('production', 300, 800), p = T.deposer('resources/plant', 300, 800); T.deselectionner();
+        const cite = T.deposer('tiles/city', 560, 800); TMErgo.toggleAst(cite); T.deselectionner();
+        T.clic('VPs/1_for'); T.clic('resources/microbe'); T.deselectionner(); T.clic('resources/steel'); T.deselectionner();
+        TMErgo.toggleMagnet(); T.deposer('resources/heat', aLayers[b].x + 20, aLayers[b].y + 20); T.deselectionner();
+        return { boite: b, plante: p, cite: cite };
+      },
+      bleue: async () => {
+        await T.demarrer('blue_normal'); T.clic('misc/arrow'); T.clic('resources/microbe'); T.clic('resources/microbe'); T.deselectionner();
+        T.clic('resources/plant'); T.deselectionner(); T.clic('icons_extensions/' + blockList.filter(b => b.putUnder === 'icons_extensions')[0].src); T.deselectionner(); TMErgo.toggleMagnet(); return {};
+      }
+    };
+    await page.evaluate(() => {
+      window.G = {
+        nom: id => { const l = aLayers[id]; return l.type === 'block' ? blockList[l.iNum].putUnder + '/' + blockList[l.iNum].src : l.type === 'text' ? 'texte ' + (l.role || String(l.data).slice(0, 12)) : l.type; },
+        photo: () => { try { TMErgo.balanceInput(); } catch (e) {} const o = {}; T.ids().forEach(id => { const l = aLayers[id]; o[id] = [l.x, l.y, l.width, l.height, l.len, l.data, l.lineSpace].map(v => v === undefined ? null : v); }); return o; },
+        ecarts: (av, id) => {
+          const ap = G.photo(), d = [ap[id][0] - av[id][0], ap[id][1] - av[id][1]], suiveurs = [], anomalies = [];
+          Object.keys(ap).forEach(k => {
+            if (JSON.stringify(ap[k]) === JSON.stringify(av[k])) return;
+            const e = [ap[k][0] - av[k][0], ap[k][1] - av[k][1]], pareil = e[0] === d[0] && e[1] === d[1] && JSON.stringify(ap[k].slice(2)) === JSON.stringify(av[k].slice(2));
+            if (k === id) { if (!pareil || (!d[0] && !d[1])) anomalies.push(G.nom(k) + ' ' + JSON.stringify([av[k], ap[k]])); } else (pareil ? suiveurs : anomalies).push(G.nom(k));
+          });
+          return { d, suiveurs, anomalies };
+        }
+      };
+    });
+    const out = {};
+    for (const nom of Object.keys(cartes)) {
+      const cles = await page.evaluate(cartes[nom]), r = out[nom] = { suiveurs: {}, anomalies: [], immobiles: [] };
+      await page.waitForTimeout(100);
+      const mobiles = await page.evaluate(() => T.ids().filter(id => { const l = aLayers[id]; return l.type !== 'base' && !(l.type === 'block' && /^(templates|VPs)$/.test(blockList[l.iNum].putUnder)); }));
+      for (const id of mobiles) for (const geste of ['souris', 'fleches', 'champ']) {
+        const pos = await page.evaluate(([id, geste]) => {
+          TMErgo.deselectAll(); aLayers[id].locked = false; TMErgo.selectId(id); drawProject(); window._av = G.photo();
+          const l = aLayers[id], c = document.getElementById('cmcanvas').getBoundingClientRect(), k = c.width / 826;
+          if (geste === 'champ') { const e = document.getElementById('inputx'); if (e) { e.value = Number(l.x) + 13; updateValue(e); } return null; }
+          const x = l.type === 'text' ? l.x : l.x + (l.width || l.len) / 2, y = l.type === 'text' ? l.y - 8 : l.y + (l.height || 0) / 2; return [c.left + x * k, c.top + y * k];
+        }, [id, geste]);
+        if (geste === 'souris') { await page.mouse.move(pos[0], pos[1]); await page.mouse.down(); await page.mouse.move(pos[0] + 9, pos[1] - 5); await page.mouse.move(pos[0] + 15, pos[1] - 9); await page.mouse.up(); }
+        if (geste === 'fleches') { await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Shift+ArrowLeft'); await page.keyboard.press('Shift+ArrowRight'); }
+        // À la souris, l'élément saisi peut être celui posé au-dessus : c'est lui qui est suivi.
+        const e = await page.evaluate(([id, souris]) => G.ecarts(window._av, souris && selectedLayerId ? selectedLayerId : id), [id, geste === 'souris']);
+        const n = await page.evaluate(([id, s]) => G.nom(s && selectedLayerId ? selectedLayerId : id), [id, geste === 'souris']);
+        e.anomalies.forEach(a => r.anomalies.push(geste + ' de ' + n + ' : ' + a));
+        if (!e.d[0] && !e.d[1]) r.immobiles.push(geste + ' : ' + n);
+        if (e.suiveurs.length) r.suiveurs[n] = [...new Set((r.suiveurs[n] || []).concat(e.suiveurs))].sort();
+      }
+      if (cles.boite) r.plusUnePlante = await page.evaluate(c => {
+        const av = G.photo(), ce = T.centre(c.boite); TMErgo.changeN(c.plante, 1); const ap = G.photo(), c2 = T.centre(c.boite);
+        return { quantite: aLayers[c.plante]._sm.n, boiteCentree: Math.abs(ce.x - c2.x) < 2 && Math.abs(ce.y - c2.y) < 2, autresCalquesDeplaces: Object.keys(av).filter(k => k !== c.boite && !(aLayers[k]._sm && aLayers[k]._sm.g) && JSON.stringify(av[k].slice(0, 4)) !== JSON.stringify(ap[k].slice(0, 4))).map(G.nom) };
+      }, cles);
+    }
+    return out;
+  } },
   { nom: 'textes-prets-et-texte-ecrit-a-la-main', page: async () => {
     await T.demarrer('blue_normal');
     T.clic('resources/plant');
@@ -572,6 +633,7 @@ const S = [
 // Les scénarios qui finissent par T.etat() (ou { fin: T.etat() }) ont aussi leur image de référence.
 const AVEC_IMAGE = { 'prelude-et-corporation': false, 'tous-les-modeles-vides': false };
 const liste = S.map(function (s) {
+  if (s.noeud) return s;
   const corps = s.page;
   return { nom: s.nom, image: AVEC_IMAGE[s.nom] !== false, args: [aides.toString(), corps.toString()], page: async (a) => {
     (0, eval)('(' + a[0] + ')')();

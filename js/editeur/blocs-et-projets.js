@@ -100,6 +100,7 @@ function lireTete(t, nomFichierOuvert, depuisFichier) {
   if (window.TMNum) TMNum.depuisSauvegarde(t, nomFichierOuvert);
   // Point 198 (habillage 16) : derniers avis Claude / ChatGPT gardés dans le RAW (champ facultatif « avis »).
   if (window.TMAvisDernier && depuisFichier) TMAvisDernier.depuisRaw(t.avis);
+  if (window.TMOrigine && depuisFichier) TMOrigine.depuisRaw(t.imageOrigine);   // point 257 (champ facultatif)
 }
 // Point 198 : tête d'un RAW exporté = marque, version, série et numéro, et (facultatif) les derniers avis de la carte.
 function avisDansTete(tete) {
@@ -711,6 +712,8 @@ function rawBlob() {
   var tete = { _jz: 1, v: FORMAT_RAW }, num = window.TMNum ? TMNum.tete() : {};
   for (var nk in num) tete[nk] = num[nk];
   avisDansTete(tete);
+  // Point 257 : l'image d'origine remplacée, à part des calques (RAW seulement, jamais dans l'image exportée).
+  try { var orig = window.TMOrigine ? TMOrigine.tete() : null; if (orig) tete.imageOrigine = orig; } catch (e) { console.warn("[TM]", e); }
   var donnees = projectDataToJson([tete].concat(layersForSaving(calques)));
   var imgData = {container:{width:200, height:200}, pos:[]};
   if (imagesForSaving.length) {

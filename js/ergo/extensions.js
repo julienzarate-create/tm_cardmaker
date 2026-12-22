@@ -39,7 +39,15 @@ function extSlot(k) {
 // Point 115 : « Épique » plus bas (sur le bord du bas), pour ne plus toucher le texte d'ambiance.
 // Point 132 : 6 px plus haut sur les cartes verticales ; X 545, Y 725 sur les Préludes et les corporations.
 function extEpicPos() { return vertical() ? { x: 413 - 20, y: 1040 } : { x: 545, y: 725 }; }
-function extLayout() {
+// Aimant coupé (point 259) : les icônes déjà posées ne bougent pas ; la nouvelle prend la première place libre de la pile.
+function extSeule(l) {
+  var t = extSize(), k = 0, pris = extIcons().filter(function (o) { return o !== l; });
+  function libre(s) { return !pris.some(function (o) { return Math.abs(o.x - s.x) < t / 2 && Math.abs(o.y - s.y) < t / 2; }); }
+  while (k < EXT_MAX && !libre(extSlot(k))) k++;
+  var s = extSlot(k); l.x = s.x; l.y = s.y; l.width = t; l.height = t; l.lockedRatio = true;
+}
+function extLayout(nouvelle) {
+  if (magnetOff()) { if (nouvelle && !nouvelle._extFree) extSeule(nouvelle); return; }
   var k = 0;
   extIcons().forEach(function (l) {
     if (l._extFree) return;
@@ -49,6 +57,8 @@ function extLayout() {
   if (vertical() && !E.quiet && !magnetOff() && typeof avoidEdges === "function" && avoidEdges() && roles().description) E.autoDescription(null, true);   // point 291
 }
 E.extLayout = extLayout;
+// Point 236 : deux logos de la même extension (Prélude 1 et 2, Colonies 1 et 2…) : un seul à la fois.
+E.extMemeExtension = function (a, b) { return a === b || !!(EXT_GROUP[a] && EXT_GROUP[a] === EXT_GROUP[b]); };
 var _extOrdN = 0;
 function extNextOrd() { extIcons().forEach(function (l) { _extOrdN = Math.max(_extOrdN, l._extOrd || 0); }); return ++_extOrdN; }
 // Règles communes à un clic et à un dépôt : variantes exclusives, 3 au plus (la plus ancienne part).
@@ -79,7 +89,7 @@ E.extAfterAdd = function (id, layer, b) {
   }
   extRules(id, layer);
   if (E.dropping) layer._extFree = true;
-  extLayout();
+  extLayout(layer);
 };
 // Icône déplacée à la main : elle reste où on la lâche.
 E.extAfterMove = function (id) { var l = L(id); if (isExtL(l) && src(l) !== EXT_EPIC) { l._extFree = true; extLayout(); return true; } return false; };
@@ -108,7 +118,7 @@ function extPut(key) {
 }
 // Point 44 (habillage 4) : icône d'extension reconnue à l'import d'une image : posée comme un clic (variantes exclusives,
 // 3 au plus), à l'emplacement des règles du site (pas à la position dessinée sur l'image d'origine).
-E.extPoser = function (key) { var nl = extPut(key); if (nl) { delete nl._extAuto; extLayout(); } return nl; };
+E.extPoser = function (key) { var nl = extPut(key); if (nl) { delete nl._extAuto; extLayout(nl); } return nl; };
 // Emplacement de la k-ième icône d'extension en plus de celles déjà posées (icône inconnue découpée, rangée comme les autres).
 E.extSlotSuivant = function (k) { var n = extIcons().filter(function (l) { return !l._extFree; }).length; var s = extSlot(n + (k || 0)), t = extSize(); return { x: s.x, y: s.y, w: t, h: t }; };
 // Carte rouverte (RAW, sauvegarde, modèle) : sur une carte verticale, chaque icône d'extension rangée à une place de la
@@ -141,6 +151,7 @@ E.extAuto = function () {
   try {
     var t = extTriggers(), seen = _extMem.base === base ? _extMem.seen : null, ch = false;
     if (!seen) { _extMem.base = base; _extMem.seen = t; return false; }   // carte ouverte ou annulée : rien n'est ajouté
+    if (magnetOff()) { _extMem.seen = t; return false; }   // point 259 : aimant coupé, aucune icône posée toute seule
     ["venus", "colonies", "turmoil"].forEach(function (g) {
       var fresh = t[g].filter(function (u) { return (seen[g] || []).indexOf(u) < 0; });
       var mine = extIcons().filter(function (o) { return EXT_GROUP[src(o)] === g; });

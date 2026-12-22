@@ -1,0 +1,40 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancienAvis": [
+   [
+    "GHG Producing Bacteria",
+    [
+     "Bactéries GHG"
+    ]
+   ],
+   [
+    "Viral Enhancers",
+    [
+     "Améliorateurs de Virus"
+    ]
+   ]
+  ],
+  "html": "<p><span>Comme les <a class=\"tm-carte-off\" href=\"https://ssimeonoff.github.io/cards-list#034\" target=\"_blank\" rel=\"noopener\" title=\"Voir la carte officielle « Bactéries Productrices de GES » (nouvel onglet)\">Bactéries GHG</a>, </span><button>Bactéries GHG</button> &lt;b&gt;</p>",
+  "liste": [
+   "Regolith Eaters",
+   "GHG Producing Bacteria",
+   "Nitrite Reducing Bacteria",
+   "Physics Complex",
+   "Tardigrades",
+   "Ants",
+   "Thermophiles",
+   "Psychrophiles"
+  ],
+  "noms": {
+   "Améliorateur de virus": "Viral Enhancers",
+   "Bactéries GHG": "GHG Producing Bacteria",
+   "Bactéries productrices de GES": "GHG Producing Bacteria",
+   "Le Chant des mimes": null,
+   "Mangeurs de régolithe": "Regolith Eaters",
+   "Regolith Eaters": "Regolith Eaters",
+   "Tardigrades": "Tardigrades",
+   "Viande synthétique de luxe": null
+  }
+ }
+}

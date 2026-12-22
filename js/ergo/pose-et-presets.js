@@ -300,7 +300,7 @@ E.iconAt = function (x, y) {
   return out;
 };
 // Icône à laquelle une astérisque est collée (pour déplacer l'ensemble).
-E.astOwner = function (id) { var a = L(id); if (!isAst(a)) return null; var t = astTarget(a); return t ? idOf(t) : null; };
+E.astOwner = function (id) { var a = L(id); if (!isAst(a) || magnetOff()) return null; var t = astTarget(a); return t ? idOf(t) : null; };
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
   if (E.extAfterMove(id)) return;
@@ -312,7 +312,7 @@ E.afterMove = function (id) {
     E.hover = null; if (l._auto) l._auto = false;
     // Point 68 : sortie de la case du prérequis à la main (aimant coupé) : elle n'en fait plus partie.
     if (l._inReq && l.type !== "production") { var rq = reqBoxLayer(), r1 = rectOf(l); if (!inBox(rq, r1.x + r1.w / 2, r1.y + r1.h / 2)) l._inReq = false; }
-    followAsterisks(); return;
+    return;
   }
   // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
   if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block" && bodyIconIds().indexOf(id) >= 0) {
@@ -446,21 +446,22 @@ E.afterGroupMove = function (list) {
   list.forEach(function (id) {
     var l = L(id); if (!l) return;
     if (l.type === "block" || l.type === "production") { l._auto = false; l._man = true; l._ax = l.x; l._ay = l.y; }
-    if (l.type === "production") followBox(l);
+    if (l.type === "production" && !magnetOff()) followBox(l);
   });
+  if (magnetOff()) return;
   followAsterisks();
   E.refreshTexts();
 };
 E.afterDelete = function () {
   if (E.quiet) return;
   E.zone = null;
-  extLayout();   // point 97 : les icônes d'extension restantes se décalent
+  if (!magnetOff()) extLayout();   // point 97 : les icônes d'extension restantes se décalent
   // Boîte supprimée : ses icônes partent avec elle. Icône supprimée : la boîte se recale.
   var sids = {};
   ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid) sids[b._sid] = b; });
   ids().forEach(function (id) { var l = L(id); if (l && l._sm && l._sm.g && !sids[l._sm.g]) removeLayer(id); });
-  Object.keys(sids).forEach(function (k) { arrangeProd(sids[k]); });
   if (magnetOff()) return;
+  Object.keys(sids).forEach(function (k) { arrangeProd(sids[k]); });
   if (!vertical() && hzFam()) { E.hzAfterDelete(); return; }
   handleVPChange();
   // Pastille PV supprimée : ses icônes redeviennent des icônes du texte.
@@ -565,6 +566,14 @@ E.onSelect = function (id, layer) {
     } else domParams.insertBefore(div, domParams.firstChild);
   }
   if (hzCard) { if (withEvit) { div.appendChild(alignBtns()); put(); } return; }
+  // Point 246 : le cadre orange au milieu de la place libre, sans changer sa taille.
+  function centrerBtn() {
+    var c = document.createElement("button"); c.type = "button"; c.className = "btn btn-g"; c.id = "cadre-centrer"; c.style.cssText = "flex:1;white-space:nowrap;"; c.innerText = "Centrer le cadre";
+    c.title = "Place le cadre orange au milieu de la place libre à sa hauteur : milieu de la carte, ou entre une icône et le bord. Sa taille ne change pas, les icônes ne bougent pas.";
+    c.onclick = function (ev) { ev.stopPropagation(); E.centrerCadre(id); var x = $("inputx"); if (x) x.value = Math.round(layer.x); drawProject(); saveToHistory(); };
+    return c;
+  }
+  if (role === "effect" || role === "effect2") { div.style.flexWrap = "wrap"; div.appendChild(centrerBtn()); }
   if (role !== "description" && role !== "flavor" && role !== "req") { div.appendChild(alignBtns()); put(); return; }
   var b = document.createElement("button");
   b.className = "btn btn-p"; b.style.flex = "1";
@@ -590,6 +599,7 @@ E.onSelect = function (id, layer) {
     drawProject(); saveToHistory();
   };
   div.appendChild(b);
+  if (role !== "req") { div.style.flexWrap = "wrap"; div.appendChild(centrerBtn()); }
   div.appendChild(alignBtns());
   put();
 };

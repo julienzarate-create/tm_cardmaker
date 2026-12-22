@@ -38,14 +38,19 @@
   function schema() {
     var ctl = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['element', 'statut', 'note'],
       properties: { element: { type: 'string', enum: ELEMENTS }, statut: { type: 'string', enum: STATUTS }, note: { type: 'string' } } } };
-    return { type: 'object', additionalProperties: false, required: ['style', 'verdict', 'equilibrage', 'jouer', 'composition', 'coherence'],
+    return { type: 'object', additionalProperties: false, required: ['style', 'verdict', 'resume', 'cartes', 'equilibrage', 'jouer', 'composition', 'coherence'],
       properties: { style: { type: 'string', enum: STYLES }, verdict: { type: 'string' },
+        resume: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['changement', 'quoi', 'valeur', 'pourquoi'],
+          properties: { changement: { type: 'string' }, quoi: { type: 'string', enum: QUOI.concat(['autre']) }, valeur: { type: 'string' }, pourquoi: { type: 'string' } } } },
+        cartes: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['cite', 'anglais'], properties: { cite: { type: 'string' }, anglais: { type: 'string' } } } },
         equilibrage: sec(), jouer: sec(), composition: sec(), coherence: sec({ controles: ctl }) } };
   }
   function consigne() {
     return [
       'FORMAT DE L’AVIS ("synthese") : le créateur veut lire TRÈS VITE. Jamais de phrases : des puces télégraphiques de 3 à 12 mots.',
       '"synthese.verdict" : ton verdict d’ensemble en UNE ligne (12 mots au plus). "synthese.style" : atypique, originale, classique ou banale.',
+      '"synthese.resume" : ce que le créateur lit EN PREMIER à côté de sa carte. Tableau VIDE si tu valides la carte telle quelle (c’est le cas normal d’une bonne carte : ne cherche pas la petite bête). Sinon le SEUL changement qui compte vraiment (deux au grand maximum) : "changement" = l’ordre en 4 à 10 mots avec l’ancienne valeur (ex. « mettre le coût à 6 au lieu de 9 ») ; "quoi" = titre, cout, ambiance, ou autre si le site ne peut pas le faire d’un clic ; "valeur" = la nouvelle valeur seule (vide si autre) ; "pourquoi" = une ou deux phrases simples.',
+      '"synthese.cartes" : TOUTES les cartes et corporations officielles que tu nommes dans ton avis, une entrée par carte : "cite" = le nom exactement comme tu l’as écrit, "anglais" = son nom anglais officiel exact (ex. « Mangeurs de régolithe » → "Regolith Eaters"). Écris leur nom français complet, sans mélanger les langues ni abréger. Tableau vide si tu n’en nommes aucune.',
       'Quatre sections, chacune avec : "ok" = true (✔ rien d’important à corriger) ou false (✘ un vrai problème) ; "puces" = 1 à 3 puces d’une ligne, les plus importantes d’abord (jamais plus de 3) ;',
       '"solution" = TOUJOURS une solution concrète en une ligne qui commence par « Je mettrais » (ou « Je garderais tel quel, sauf… » si tout va bien) : quoi changer exactement (coût, icône, badge, prérequis, titre, texte, illustration) ;',
       '"appliquer" = 0 à 2 changements de ta solution que le site fait d’un clic : quoi = "titre" (valeur = le titre proposé seul, sans guillemets), "cout" (valeur = le nouveau coût en M€, un nombre entier) ou "ambiance" (valeur = le texte d’ambiance complet proposé, sans guillemets). Liste vide si la solution n’est aucun de ces changements (ex. « reformuler l’effet »).',
@@ -80,8 +85,24 @@
   }
   function nettoyer(s) {
     if (!s || typeof s !== 'object') return null;
-    return { style: STYLES.indexOf(s.style) >= 0 ? s.style : '', verdict: String(s.verdict || ''),
+    var o = { style: STYLES.indexOf(s.style) >= 0 ? s.style : '', verdict: String(s.verdict || ''),
       equilibrage: nettoyerSec(s.equilibrage), jouer: nettoyerSec(s.jouer), composition: nettoyerSec(s.composition), coherence: nettoyerSec(s.coherence, true) };
+    if (Array.isArray(s.cartes)) o.cartes = s.cartes.filter(function (x) { return x && (x.cite || x.anglais); }).map(function (x) { return { cite: String(x.cite || '').trim(), anglais: String(x.anglais || '').trim() }; });
+    if (Array.isArray(s.resume)) o.resume = s.resume.filter(function (x) { return x && String(x.changement || '').trim(); }).slice(0, 2).map(function (x) {
+      var a = nettoyerApp([{ quoi: x.quoi, valeur: x.valeur }])[0] || null;
+      return { changement: String(x.changement).trim().replace(/\.\s*$/, ''), quoi: a ? a.quoi : 'autre', valeur: a ? a.valeur : '', pourquoi: String(x.pourquoi || '').trim() };
+    });
+    return o;
+  }
+  // Point 255 : les changements demandés par un avis, en une ligne chacun ([] = la carte est validée). Un ancien avis n'a pas de
+  // « resume » : ses sections marquées ✘ en tiennent lieu.
+  function resume(s0) {
+    var s = nettoyer(s0); if (!s) return null;
+    if (s.resume) return s.resume;
+    return SECTIONS.map(function (d) { return s[d[0]]; }).filter(function (x) { return !x.ok && x.solution; }).slice(0, 2).map(function (x) {
+      var a = x.appliquer[0];
+      return { changement: a ? 'mettre ' + libApp(a) : x.solution.replace(/^Je mettrais\s+/i, '').replace(/\.\s*$/, ''), quoi: a ? a.quoi : 'autre', valeur: a ? a.valeur : '', pourquoi: x.puces.join(' ; ') };
+    });
   }
   function detailsHtml(t, extra) {
     var lignes = String(t || '').split(/\n+/).map(function (l) { return l.replace(/^\s*[-•·]\s*/, '').trim(); }).filter(Boolean);
@@ -163,5 +184,5 @@
     '.sy-apps { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; } .sy-app { font-size: 12px; padding: 3px 9px; text-align: left; white-space: normal; } .sy-app.on { opacity: .75; }';
   document.head.appendChild(css);
 
-  window.TMSynthese = { schema: schema, consigne: consigne, nettoyer: nettoyer, html: html, sections: SECTIONS, elements: ELEMENTS, appliquer: appliquer, QUOI: QUOI };
+  window.TMSynthese = { schema: schema, consigne: consigne, nettoyer: nettoyer, resume: resume, html: html, sections: SECTIONS, elements: ELEMENTS, appliquer: appliquer, QUOI: QUOI };
 })();

@@ -314,7 +314,28 @@ E.clampFrame = function (layer, f) {
   if (y1 - y0 < 30) { if (f.y < top) y1 = y0 + 30; else y0 = y1 - 30; }
   return { x: Math.round(x0), y: Math.round(y0), w: Math.round(x1 - x0), h: Math.round(y1 - y0), asc: f.asc };
 };
-E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(layer)); if (g === "description" || g === "effect" || g === "effect2") { delete layer._flow; fitFrame(layer, null, R ? E.clampFrame(layer, R) : R); } };
+E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(layer)); if (g === "description" || g === "effect" || g === "effect2") {
+  delete layer._flow; R = R ? E.clampFrame(layer, R) : R; fitFrame(layer, null, R);
+  // Point 231 : carte optimisée, cadre rendu plus étroit à la souris : le texte passe à la ligne et le cadre s'allonge vers le bas,
+  // le texte reste à 28. Seul un cadre raccourci exprès en hauteur le fait rétrécir.
+  if (!R || !E.placeOptimisee || !E.placeOptimisee() || typeof resizeStartFrame === "undefined" || !resizeStartFrame || R.h < resizeStartFrame.h - 8) return;
+  for (var h = R.h; h < 330 && (layer._overflow || Number(layer.height) < DESC_H || Number(layer.lineSpace) < 4); h += 4) fitFrame(layer, null, E.clampFrame(layer, { x: R.x, y: R.y, w: R.w, h: h }));
+} };
+// Point 246 : bouton « Centrer le cadre » : le cadre orange se place au milieu de la largeur libre à sa hauteur (toute la carte, ou
+// entre une icône, le rond des PV… et le bord). Sa taille, sa hauteur et les icônes ne changent pas.
+E.centrerCadre = function (id) {
+  var l = L(id); if (!l || l.type !== "text" || !vertical()) return false;
+  var f = E.frameRect(l, true), tb = E.textBounds(l), r = roles(), obs = obstacleIds([id]).map(L).filter(function (o) { return o.type !== "text"; }).map(rectOf).filter(Boolean).map(function (o) { return { x: o.x - 8, y: o.y, w: o.w + 16, h: o.h }; });
+  var y0 = Math.max(f.y, tb.y) + 2, y1 = Math.min(f.y + f.h, tb.y + tb.h) - 2, vp = vpCircleObs(6);
+  var sp = spansAt(SIDE_L, SIDE_R, y0, Math.max(y0 + 1, y1), obs.concat(edgeRects(6), vp ? [vp] : [])), best = null;
+  sp.forEach(function (s) { if (!best || s[1] - s[0] > best[1] - best[0]) best = s; });
+  if (!best || best[1] - best[0] < 60) best = [SIDE_L, SIDE_R];
+  var dx = Math.round((best[0] + best[1]) / 2 - (f.x + f.w / 2)); if (!dx) return true;
+  l.x += dx; l._ax = l.x;
+  if (l._frame && id !== r.flavor) { delete l._flow; fitFrame(l, id, { x: f.x + dx, y: f.y, w: f.w, h: f.h }); }
+  if (id === r.flavor && r.line && !magnetOff()) L(r.line).x = Math.round(Number(L(r.line).x) + dx);   // la ligne reste au-dessus de son texte
+  return true;
+};
 
 // Session 2, point 55 : ordre validé. Tailles officielles, texte en 28 et interligne 4, tout centré ;
 // puis icônes jusqu'à 75 % ; puis interligne 4 -> 0 ; puis texte jusqu'à 22 avec les icônes jusqu'à 60 %.

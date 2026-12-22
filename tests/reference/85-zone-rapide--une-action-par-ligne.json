@@ -1,0 +1,680 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_bodyF": 1,
+      "_ergoVP": false,
+      "_hmode": 1,
+      "_imgH": {
+       "b": 93,
+       "t": 158,
+       "tpl": "blue_normal"
+      },
+      "_place": 1,
+      "_placeAmb": 2,
+      "_placeN": 4,
+      "_t28": 1,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/blue_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Bleue",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Bleue"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "18",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_ajustCadre": true,
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "BACTÉRIES ANTIOXYDANTES",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 220
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 891
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_align": "left",
+      "_alignPlace": true,
+      "_evit": 4,
+      "_evitBord": -4,
+      "_evitPlace": -12,
+      "_flow": {
+       "key": "Gagnez 2 plantes.|28|4|Pagella|normal|normal|477|0",
+       "lines": [
+        {
+         "by": 942,
+         "cx": 378,
+         "t": "Gagnez 2 plantes."
+        }
+       ],
+       "x0": 269,
+       "y0": 942
+      },
+      "_frame": {
+       "dy": -3,
+       "h": 33.15999999999997,
+       "ty": -24
+      },
+      "_overflow": false,
+      "color": "#000000",
+      "data": "Gagnez 2 plantes.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 477,
+      "x": 269,
+      "y": 942
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "_man": true,
+      "_rowF": 1,
+      "_uid": "umxj3ei32931ez",
+      "element": "misc/arrow",
+      "height": 47,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 98,
+      "x": 440,
+      "y": 256
+     },
+     "id": "dragdropdiv7",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "_evit": 4,
+      "_evitBord": -4,
+      "_evitPlace": -12,
+      "_flow": {
+       "key": "(Action : Ajoutez 1 microbe sur cette carte\nou retirez 2 microbes de cette carte pour augmenter l’oxygène de 1 cran.)|28|4|Pagella|normal|normal|616|0",
+       "lines": [
+        {
+         "by": 478,
+         "cx": 413,
+         "t": "(Action : Ajoutez 1 microbe sur cette carte"
+        },
+        {
+         "by": 510,
+         "cx": 413,
+         "t": "ou retirez 2 microbes de cette carte pour"
+        },
+        {
+         "by": 542,
+         "cx": 413,
+         "t": "augmenter l’oxygène de 1 cran.)"
+        }
+       ],
+       "x0": 413,
+       "y0": 478
+      },
+      "_frame": {
+       "dy": -3,
+       "h": 97.15999999999997,
+       "ty": -24
+      },
+      "_overflow": false,
+      "color": "#000000",
+      "data": "(Action : Ajoutez 1 microbe sur cette carte\nou retirez 2 microbes de cette carte pour augmenter l’oxygène de 1 cran.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 616,
+      "x": 413,
+      "y": 478
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 2 lignes",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 247,
+      "y": 980
+     },
+     "id": "dragdropdiv9",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "_frame": {
+       "h": 61,
+       "ty": -24
+      },
+      "_overflow": false,
+      "color": "#000000",
+      "data": "Elles rouillent à notre place, et elles ont l’air d’adorer cela",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 366,
+      "x": 413,
+      "y": 1005
+     },
+     "id": "dragdropdiv10",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "_man": true,
+      "_rowF": 1,
+      "_uid": "umxj3ei3g367k8",
+      "element": "misc/arrow",
+      "height": 47,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 98,
+      "x": 440,
+      "y": 367
+     },
+     "id": "dragdropdiv11",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1.608433734939759,
+      "_auto": false,
+      "_lead": true,
+      "_man": true,
+      "_rowA": "umxj3ei3g367k8",
+      "_top": true,
+      "element": "misc/or",
+      "height": 39,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 63,
+      "x": 151,
+      "y": 371
+     },
+     "id": "dragdropdiv12",
+     "nom": "OU"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_auto": false,
+      "_tagSrc": true,
+      "element": "tags/microbe",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv13",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_auto": false,
+      "_tagSrc": true,
+      "element": "tags/science",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv14",
+     "nom": "Science"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_man": true,
+      "_resSrc": "microbe",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021001,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "R"
+      },
+      "element": "resources/microbe",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 555,
+      "y": 240
+     },
+     "id": "dragdropdiv15",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_man": true,
+      "_resSrc": "microbe",
+      "_rowA": "umxj3ei3g367k8",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000035002,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei3g367k8",
+       "s": "L"
+      },
+      "element": "resources/microbe",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 164,
+      "x": 259,
+      "y": 351
+     },
+     "id": "dragdropdiv16",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte (Oxygen)",
+      "_ar": 0.9978991596638656,
+      "_auto": false,
+      "_gpSrc": "oxygen",
+      "_hidePresetMenu": true,
+      "_man": true,
+      "_rowA": "umxj3ei3g367k8",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000042003,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei3g367k8",
+       "s": "R"
+      },
+      "element": "globalparameters/oxygen",
+      "height": 120,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 120,
+      "x": 555,
+      "y": 330
+     },
+     "id": "dragdropdiv17",
+     "nom": "Oxygène"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_ax": 84,
+      "_ay": 892,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_ord": 0,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000049004,
+       "row": "pos"
+      },
+      "_sw": 165,
+      "element": "resources/plant",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 165,
+      "x": 84,
+      "y": 892
+     },
+     "id": "dragdropdiv18",
+     "nom": "Plante"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "big": 0.05,
+     "cost": 26,
+     "count": 0,
+     "ecart": 8,
+     "gain": 10.75,
+     "gain1": 5,
+     "gainNeeded": 2.838815789473684,
+     "gainUses": 20,
+     "gained": 30.75,
+     "headline": "Avec 4 utilisations : valeur 29 M€ · prix réel 21 M€ · écart +8 M€. Rentable au bout de 3 utilisations.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "2 × 2,38 M€",
+       "id": "dragdropdiv18",
+       "key": "plants",
+       "label": "2 plantes",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 4.75,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Microbe",
+       "tag": "microbe",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Science",
+       "tag": "science",
+       "v": 5
+      }
+     ],
+     "loss": 0,
+     "mode": "engine",
+     "net": 8.212499999999999,
+     "netMinus": -1.2875000000000014,
+     "netPlus": 17.7125,
+     "paid": 21,
+     "price": 21,
+     "redBig": 1.5375,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "target": [
+      2,
+      4,
+      6
+     ],
+     "uncounted": [],
+     "unknown": [],
+     "uses": 4,
+     "usesDef": 4,
+     "usesRange": false,
+     "usesTest": false,
+     "value": 29.2125,
+     "valueRaw": 30.75,
+     "variance": true,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5,
+     "x": 3
+    },
+    "entree": {
+     "notes": [
+      "Deux actions liées (la 1re ajoute la ressource que la 2de dépense) : comptées ensemble, (gain − dépense) ÷ 2 par utilisation."
+     ],
+     "r": {
+      "cardRes": [
+       "microbe",
+       "science"
+      ],
+      "cost": 18,
+      "costId": "dragdropdiv2",
+      "engine": {
+       "confident": true,
+       "gain": 5,
+       "gains": [
+        "microbe",
+        "oxygen"
+       ],
+       "keys": [
+        "oxygen"
+       ],
+       "kind": "action",
+       "label": "action : 1 microbe, puis 2 microbes → 1 cran de oxygène (2 actions par cycle)",
+       "reasoning": "",
+       "uses": 4
+      },
+      "items": [
+       {
+        "id": "dragdropdiv18",
+        "key": "plants",
+        "label": "2 plantes",
+        "qty": 2
+       }
+      ],
+      "kind": "active",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "microbe",
+       "science"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "blue_normal",
+   "textes": {
+    "cost": "18",
+    "description": "Gagnez 2 plantes.",
+    "effects": [
+     "(Action : Ajoutez 1 microbe sur cette carte ou retirez 2 microbes de cette carte pour augmenter l’oxygène de 1 cran.)"
+    ],
+    "flavor": "Elles rouillent à notre place, et elles ont l’air d’adorer cela",
+    "flavorId": "dragdropdiv10",
+    "kind": "active",
+    "tags": [
+     "Microbe",
+     "Science"
+    ],
+    "template": "blue_normal",
+    "title": "BACTÉRIES ANTIOXYDANTES",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "variante 0": {
+   "flechesSurDeuxLignes": true,
+   "microbes": [
+    78
+   ],
+   "ouOuvreLaLigne": true,
+   "texte": 28
+  },
+  "variante 1": {
+   "flechesSurDeuxLignes": true,
+   "microbes": [
+    78
+   ],
+   "ouOuvreLaLigne": true,
+   "texte": 28
+  },
+  "variante 2": {
+   "flechesSurDeuxLignes": true,
+   "microbes": [
+    78
+   ],
+   "ouOuvreLaLigne": true,
+   "texte": 28
+  }
+ }
+}

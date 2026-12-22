@@ -6,9 +6,17 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 0.72,
+      "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_imgH": {
+       "b": -96,
+       "t": -32,
+       "tpl": "blue_normal"
+      },
+      "_place": 1,
+      "_placeAmb": 1,
+      "_placeN": 4,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -21,18 +29,18 @@
     },
     {
      "calque": {
-      "element": "templates/blue_big_bottom",
+      "element": "templates/blue_normal",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Bleue Grand bas",
+      "name": "Cadre : Carte Bleue",
       "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv22",
-     "nom": "Cadre : Bleue Grand bas"
+     "id": "dragdropdiv23",
+     "nom": "Cadre : Carte Bleue"
     },
     {
      "calque": {
@@ -124,7 +132,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 221
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -146,59 +154,55 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 753
+      "y": 702
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
     },
     {
      "calque": {
-      "_evit": -12,
+      "_evit": 4,
       "_evitBord": -4,
+      "_evitPlace": -12,
       "_flow": {
-       "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|22|0|Pagella|normal|normal|256|0",
+       "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 910,
-         "cx": 306,
-         "t": "Requiert 13 % d’oxygène."
+         "by": 897,
+         "cx": 308,
+         "t": "Requiert 13 % d’oxygène. Diminuez"
         },
         {
-         "by": 932,
-         "cx": 306,
-         "t": "Diminuez la production"
+         "by": 929,
+         "cx": 308,
+         "t": "la production de plantes de"
         },
         {
-         "by": 954,
-         "cx": 306,
-         "t": "de plantes de n’importe"
+         "by": 961,
+         "cx": 308,
+         "t": "n’importe quel joueur de 2. 1 PV par"
         },
         {
-         "by": 976,
-         "cx": 306,
-         "t": "quel joueur de 2. 1 PV par"
-        },
-        {
-         "by": 998,
-         "cx": 306,
+         "by": 993,
+         "cx": 308,
          "t": "animal sur cette carte."
         }
        ],
-       "x0": 306,
-       "y0": 910
+       "x0": 414,
+       "y0": 897
       },
       "_frame": {
-       "dy": -4.5,
-       "h": 218,
-       "ty": -21
+       "dy": -3,
+       "h": 129.15999999999997,
+       "ty": -24
       },
       "_overflow": false,
       "color": "#000000",
       "data": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
       "font": "Pagella",
-      "height": 22,
+      "height": 28,
       "justify": "center",
-      "lineSpace": 0,
+      "lineSpace": 4,
       "locked": false,
       "name": "Description",
       "params": "allimages color alltext allpreset",
@@ -206,9 +210,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 256,
-      "x": 306,
-      "y": 910
+      "width": 664,
+      "x": 414,
+      "y": 897
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -216,25 +220,45 @@
     {
      "calque": {
       "_appliedPreset": "Arrow",
+      "_man": true,
       "_rowF": 1,
       "_uid": "umxj3ei3g931ez",
       "element": "misc/arrow",
-      "height": 43,
+      "height": 47,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 91,
-      "x": 332,
-      "y": 271
+      "width": 98,
+      "x": 325,
+      "y": 255
      },
      "id": "dragdropdiv7",
      "nom": "Action"
     },
     {
      "calque": {
-      "_evit": -12,
+      "_evit": 4,
       "_evitBord": -4,
+      "_evitPlace": -12,
+      "_flow": {
+       "key": "(Action : Ajoutez 1 animal sur cette carte.)|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 346,
+         "cx": 414,
+         "t": "(Action : Ajoutez 1 animal sur cette carte.)"
+        }
+       ],
+       "x0": 413,
+       "y0": 346
+      },
+      "_frame": {
+       "dy": -3,
+       "h": 33.160000000000025,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "(Action : Ajoutez 1 animal sur cette carte.)",
       "font": "Pagella",
@@ -250,7 +274,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 358
+      "y": 346
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -267,7 +291,7 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 160,
+      "x": 156,
       "y": 1012
      },
      "id": "dragdropdiv9",
@@ -275,6 +299,11 @@
     },
     {
      "calque": {
+      "_frame": {
+       "h": 28,
+       "ty": -23
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "Cui-cui !",
       "font": "Pagella",
@@ -288,8 +317,8 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 487,
-      "x": 326,
+      "width": 484,
+      "x": 322,
       "y": 1037
      },
      "id": "dragdropdiv10",
@@ -346,6 +375,7 @@
       "_ar": 1,
       "_auto": false,
       "_hidePresetMenu": true,
+      "_man": true,
       "_resSrc": "animal",
       "_rowA": "umxj3ei3g931ez",
       "_sm": {
@@ -360,40 +390,40 @@
        "s": "R"
       },
       "element": "resources/animal",
-      "height": 72,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 72,
-      "x": 439,
-      "y": 257
+      "width": 78,
+      "x": 440,
+      "y": 240
      },
      "id": "dragdropdiv15",
      "nom": "Animal"
     },
     {
      "calque": {
-      "_H": 56,
-      "_ah": 98,
-      "_auto": true,
-      "_aw": 211,
-      "_ax": 201,
-      "_ay": 777,
+      "_H": 78,
+      "_ah": 132,
+      "_auto": false,
+      "_aw": 279,
+      "_ax": 192,
+      "_ay": 732,
       "_deco": [
        {
-        "cy": 49,
+        "cy": 66,
         "k": "sgn",
         "s": "-",
-        "w": 22.400000000000002,
-        "x": 17.19999999999999
+        "w": 31.200000000000003,
+        "x": 21.6
        }
       ],
       "_geo": [
        {
-        "cy": 49,
-        "h": 56,
+        "cy": 66,
+        "h": 78,
         "items": [
          "dragdropdiv17",
          "dragdropdiv18"
@@ -408,17 +438,17 @@
       "_nLines": 1,
       "_nNeg": 1,
       "_ord": 0,
-      "_px": 201,
-      "_py": 777,
+      "_px": 192,
+      "_py": 732,
       "_sid": "pbmxj3ei3u367k",
       "_splitRel": null,
       "_uf": 1,
-      "height": 98,
+      "height": 132,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 211,
-      "x": 201,
-      "y": 777
+      "width": 279,
+      "x": 192,
+      "y": 732
      },
      "id": "dragdropdiv16",
      "nom": "Production"
@@ -431,8 +461,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 55,
-      "_ry": 21,
+      "_rx": 71,
+      "_ry": 27,
       "_sm": {
        "g": "pbmxj3ei3u367k",
        "n": 1,
@@ -442,15 +472,15 @@
        "row": "neg"
       },
       "element": "resources/plant",
-      "height": 56,
+      "height": 78,
       "name": "",
       "obg": true,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 56,
-      "x": 256,
-      "y": 798
+      "width": 78,
+      "x": 263,
+      "y": 759
      },
      "id": "dragdropdiv17",
      "nom": "Plante"
@@ -463,8 +493,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 132,
-      "_ry": 21,
+      "_rx": 174,
+      "_ry": 27,
       "_sm": {
        "g": "pbmxj3ei3u367k",
        "n": 1,
@@ -474,15 +504,15 @@
        "row": "neg"
       },
       "element": "resources/plant",
-      "height": 56,
+      "height": 78,
       "name": "",
       "obg": true,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 56,
-      "x": 333,
-      "y": 798
+      "width": 78,
+      "x": 366,
+      "y": 759
      },
      "id": "dragdropdiv18",
      "nom": "Plante"
@@ -676,7 +706,7 @@
      "production de plantes d’un adversaire (0, barème)"
     ]
    },
-   "modele": "blue_big_bottom",
+   "modele": "blue_normal",
    "textes": {
     "cost": "10",
     "description": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
@@ -689,7 +719,7 @@
     "tags": [
      "Animal"
     ],
-    "template": "blue_big_bottom",
+    "template": "blue_normal",
     "title": "OISEAUX",
     "titleId": "dragdropdiv4"
    }

@@ -63,6 +63,10 @@
    "moteur": {
     "confident": true,
     "gain": 2,
+    "gains": [
+     "asteroid",
+     "tr"
+    ],
     "keys": [
      "tr"
     ],
@@ -138,6 +142,10 @@
    "moteur": {
     "confident": true,
     "gain": 2,
+    "gains": [
+     "asteroid",
+     "temperature"
+    ],
     "keys": [
      "temperature"
     ],

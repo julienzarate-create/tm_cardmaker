@@ -6,9 +6,17 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 0.9,
+      "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_imgH": {
+       "b": -64,
+       "t": 0,
+       "tpl": "red_normal"
+      },
+      "_place": 1,
+      "_placeAmb": 1,
+      "_placeN": 3,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -93,7 +101,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 221
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -115,15 +123,49 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 685
+      "y": 621
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
     },
     {
      "calque": {
-      "_evit": -12,
+      "_evit": 4,
       "_evitBord": -4,
+      "_evitPlace": -12,
+      "_flow": {
+       "key": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 897,
+         "cx": 308,
+         "t": "Placez une tuile Océan et piochez"
+        },
+        {
+         "by": 929,
+         "cx": 308,
+         "t": "2 cartes. Gagnez 5 plantes ou"
+        },
+        {
+         "by": 961,
+         "cx": 308,
+         "t": "ajoutez 4 animaux sur UNE AUTRE"
+        },
+        {
+         "by": 993,
+         "cx": 308,
+         "t": "carte."
+        }
+       ],
+       "x0": 414,
+       "y0": 897
+      },
+      "_frame": {
+       "dy": -3,
+       "h": 129.15999999999997,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.",
       "font": "Pagella",
@@ -137,9 +179,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 448,
-      "x": 306,
-      "y": 877
+      "width": 664,
+      "x": 414,
+      "y": 897
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -156,7 +198,7 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 160,
+      "x": 159,
       "y": 1012
      },
      "id": "dragdropdiv7",
@@ -164,6 +206,11 @@
     },
     {
      "calque": {
+      "_frame": {
+       "h": 29,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "Une énorme livraison venue de la Terre",
       "font": "Pagella",
@@ -177,8 +224,8 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 487,
-      "x": 326,
+      "width": 490,
+      "x": 325,
       "y": 1037
      },
      "id": "dragdropdiv8",
@@ -245,9 +292,9 @@
      "calque": {
       "_appliedPreset": "Corps de carte",
       "_ar": 0.865424430641822,
-      "_auto": true,
-      "_ax": 106,
-      "_ay": 733,
+      "_auto": false,
+      "_ax": 120,
+      "_ay": 641,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
@@ -260,18 +307,18 @@
        "o": 1797000000014001,
        "row": "pos"
       },
-      "_sw": 94,
+      "_sw": 105,
       "_tileSrc": "ocean",
       "element": "tiles/ocean",
-      "height": 109,
+      "height": 121,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 94,
-      "x": 106,
-      "y": 733
+      "width": 105,
+      "x": 120,
+      "y": 641
      },
      "id": "dragdropdiv12",
      "nom": "Océan"
@@ -280,9 +327,9 @@
      "calque": {
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
-      "_auto": true,
-      "_ax": 220,
-      "_ay": 741,
+      "_auto": false,
+      "_ax": 245,
+      "_ay": 650,
       "_defH": 104,
       "_defW": 75,
       "_hidePresetMenu": true,
@@ -294,17 +341,17 @@
        "o": 1797000000021002,
        "row": "pos"
       },
-      "_sw": 143,
+      "_sw": 158,
       "element": "resources/card",
-      "height": 94,
+      "height": 104,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 143,
-      "x": 220,
-      "y": 741
+      "width": 158,
+      "x": 245,
+      "y": 650
      },
      "id": "dragdropdiv13",
      "nom": "Carte"
@@ -313,9 +360,9 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
-      "_auto": true,
-      "_ax": 383,
-      "_ay": 753,
+      "_auto": false,
+      "_ax": 423,
+      "_ay": 663,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -327,17 +374,17 @@
        "o": 1797000000028003,
        "row": "pos"
       },
-      "_sw": 107,
+      "_sw": 119,
       "element": "resources/plant",
-      "height": 70,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 107,
-      "x": 383,
-      "y": 753
+      "width": 119,
+      "x": 423,
+      "y": 663
      },
      "id": "dragdropdiv14",
      "nom": "Plante"
@@ -345,22 +392,22 @@
     {
      "calque": {
       "_appliedPreset": null,
-      "_auto": true,
-      "_ax": 510,
-      "_ay": 770,
+      "_auto": false,
+      "_ax": 207,
+      "_ay": 806,
       "_defH": 39,
       "_defW": 62,
       "_ord": 3,
-      "_sw": 56,
+      "_sw": 62,
       "_uid": "umxj3ei3n931ez",
       "element": "misc/or",
-      "height": 35,
+      "height": 39,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 56,
-      "x": 510,
-      "y": 770
+      "width": 62,
+      "x": 207,
+      "y": 806
      },
      "id": "dragdropdiv15",
      "nom": "OU"
@@ -369,9 +416,9 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
-      "_auto": true,
-      "_ax": 586,
-      "_ay": 753,
+      "_auto": false,
+      "_ax": 303,
+      "_ay": 786,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -383,18 +430,18 @@
        "o": 1797000000042004,
        "row": "pos"
       },
-      "_sw": 106,
+      "_sw": 119,
       "_uid": "umxj3ei41367k8",
       "element": "resources/animal",
-      "height": 70,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 106,
-      "x": 586,
-      "y": 753
+      "width": 119,
+      "x": 303,
+      "y": 786
      },
      "id": "dragdropdiv16",
      "nom": "Animal"
@@ -415,8 +462,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 686,
-      "y": 741
+      "x": 416,
+      "y": 774
      },
      "id": "dragdropdiv17",
      "nom": "Astérisque"
