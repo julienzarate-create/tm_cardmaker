@@ -115,9 +115,11 @@
     if (which === "b") return { min: Math.max(-(B.A[1] - B.A[0]) + MIN_A + d.t, -400), max: BAS_MAX - B.G[0] };
     return { min: -(B.T[1] - B.T[0]) + MIN_T, max: (B.A[1] - B.A[0]) - MIN_A + d.b };
   }
+  E.imgBornes = function (tpl) { return { b: bornes(tpl, "b", { b: 0, t: 0 }), t: BANDES[tpl].T ? bornes(tpl, "t", { b: 0, t: 0 }) : null }; };
   function couvrir(art) {
     // L'illustration garde la fenêtre remplie : elle grandit (à partir de son centre en x) si la fenêtre devient plus haute.
     var win = geo.ART[tplName()]; if (!art || !win) return;
+    if (E.cadrerSujet && E.cadrerSujet(art)) return;   // sujet repéré par Claude : il reste au milieu de la fenêtre
     var top = win[1] - 3, bot = win[3] + 3;
     if (art.y > top) art.y = top;   // la fenêtre monte (carte bleue) : l'image remonte avec elle
     if (art.y + art.height < bot) {
@@ -126,6 +128,7 @@
       art.width = Math.round(art.width * f); art.height = Math.round(art.height * f); art.x = Math.round(cx - art.width / 2);
     }
   }
+  E.imgCouvrir = couvrir;
   // Applique un nouveau décalage (which = "b" bas, "t" haut) : le modèle, les calques et les textes suivent.
   E.setImgH = function (which, v, quiet) {
     var f = fond(), tpl = tplName(); if (!f || !BANDES[tpl]) return;

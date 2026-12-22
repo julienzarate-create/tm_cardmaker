@@ -4,7 +4,7 @@
 
 function aides() {
   // Tout le texte visible d'un morceau de page, ligne par ligne.
-  T.lignes = function (el) { if (typeof el === 'string') el = document.querySelector(el); return el ? el.innerText.replace(/\n{2,}/g, '\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean) : null; };
+  T.lignes = function (el) { if (typeof el === 'string') el = document.querySelector(el); return el ? el.innerText.replace(/\n{2,}/g, '\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) { return /Mo utilisés sur/.test(x) ? '(mémoire du navigateur)' : x; }) : null; };
   // Barre de gauche : chaque bouton dans l'ordre, avec sa rubrique, son nom, son info-bulle, et s'il est caché.
   T.barre = function () {
     const out = [];

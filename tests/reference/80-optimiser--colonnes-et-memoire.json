@@ -1,0 +1,27 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "alerte": "L’illustration de cette carte n’a pas pu être enregistrée : la mémoire du navigateur est pleine. Enregistre tout de suite la carte sur ton ordinateur (Fichier, Exporter en RAW), puis supprime des cartes déjà exportées dans « Mes cartes ». Ouvrir « Mes cartes » ✕",
+  "alerteAvant": false,
+  "colonnes": {
+   "apresF5": [
+    false,
+    false
+   ],
+   "cartePasPlusPetite": true,
+   "ouvertes": [
+    true,
+    true
+   ],
+   "pliees": [
+    false,
+    false
+   ],
+   "rouvertes": [
+    true,
+    true
+   ]
+  },
+  "jauge": true
+ }
+}

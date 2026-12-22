@@ -2282,6 +2282,11 @@
    "Changer de modèle de carte",
    "▼",
    "Hors série",
+   "Ajouter une carte et l’optimiser",
+   "≈ 0,36 €",
+   "Titre",
+   "Ambiance",
+   "Illustration",
    "Ajouter une carte",
    "Dupliquer pour la carte suivante",
    "Zoom",
@@ -2291,6 +2296,7 @@
    "Harmoniser",
    "1/4",
    "▶",
+   "Optimiser la place",
    "⇕",
    "◀",
    "1",
@@ -2298,6 +2304,7 @@
    "−",
    "+",
    "✱",
+   "▶",
    "Calques",
    "Allégé",
    "Complet",
@@ -2358,7 +2365,8 @@
    "Herbe 11 M€ Base",
    "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).",
    "Mode expert",
-   "Pour régler à la main la valeur de chaque élément."
+   "Pour régler à la main la valeur de chaque élément.",
+   "◀"
   ]
  }
 }

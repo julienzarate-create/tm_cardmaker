@@ -1,0 +1,44 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "prelude": {
+   "ambiance": "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
+   "avisPerimes": [
+    false,
+    false
+   ],
+   "avisPrets": [
+    true,
+    true
+   ],
+   "ecran": [
+    "opt-vue",
+    "tm-gauche-pliee",
+    "tm-calques-plies"
+   ],
+   "illustration": {
+    "centree": true,
+    "luminosite": {
+     "c": 0,
+     "l": 40
+    },
+    "sujet": [
+     0.156,
+     0.234,
+     0.391,
+     0.703
+    ]
+   },
+   "position": 0,
+   "propositions": [
+    "Caméléons moléculaires : prete",
+    "Le Chant des mimes : prete"
+   ],
+   "titre": "CAMÉLÉONS MOLÉCULAIRES",
+   "validee": false
+  },
+  "sansCle": [
+   "Place optimisée. Pour les propositions de titre, d’ambiance et d’illustration, ajoute ta clé API OpenAI dans Paramètres."
+  ]
+ }
+}

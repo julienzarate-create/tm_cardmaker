@@ -400,7 +400,7 @@ function currentCardText() {
       if (l._inReq) extra += ', dans la case de prérequis';
       out.push('- ' + (bl.putUnder === 'templates' ? 'Modèle de carte ' : 'Icône ') + bl.putUnder + '/' + bl.src + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + extra);
     } else if (l.type === 'production') out.push('- Boîte de production' + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + (l._inReq ? ', dans la case de prérequis' : ''));
-    else if (l.type === 'userFile') out.push('- Image importée (illustration)' + pos);
+    else if (l.type === 'userFile' || l.type === 'embedded') out.push('- Image importée (illustration)' + pos);   // embedded : la même image, carte rouverte depuis « Mes cartes »
   }
   // Point 185 : ajouts manuels du créateur, déjà comptés dans le résultat du site.
   var aj = TE() && TE().ajouts ? TE().ajouts() : [];
@@ -825,7 +825,36 @@ function features(r) {
 var KIND_CODE = { automated: 'P', event: 'E', active: 'A', prelude: 'R', corporation: 'C' };
 // Session 4, point 136 : on ne compare qu'avec les extensions officielles en boîte (pas Underworld, Pathfinders, la Lune, Ares).
 var OFFICIAL_SETS = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
-function similar(r, nMax) {
+// Flux de création de séries (G1) : l'effet permanent compte vraiment. On lit dans les deux textes QUAND l'effet se déclenche
+// (« Lorsque vous jouez une carte avec un badge Plante, Animal ou Microbe… ») et ce qu'il RAPPORTE (« ajoutez 1 microbe à
+// n'importe quelle carte »). Bactéries mimétiques → Améliorateurs de virus. Textes officiels en français ou en anglais.
+var MOTS_DECL = { plante: /\bplantes?\b|\bplants?\b/, microbe: /\bmicrobes?\b/, animal: /\banim(?:al|als|aux)\b/, science: /\bsciences?\b/, terre: /\bterre\b|\bearth\b/, venus: /\bv[eé]nus\b/, jovien: /\bjovi(?:en|ens|an)\b/,
+  espace: /\bespace\b|\bspatial|\bspace\b/, construction: /\bconstruction\b|\bbuilding\b/, evenement: /\b[eé]v[eè]nements?\b|\bevents?\b/, energie: /\b[eé]nergie\b|\bpower\b/, cite: /\bcit[eé]s?\b|\bvilles?\b|\bcity\b/, ocean: /\boc[eé]ans?\b/, foret: /\bfor[eê]ts?\b|\bgreenery\b/,
+  colonie: /\bcolon(?:ie|ies|y)\b/, projet: /\bprojets? standard|\bstandard projects?/, flotteur: /\bflott?eurs?\b|\bfloaters?\b/, temperature: /\btemp[eé]rature\b/, oxygene: /\boxyg[eè]ne?\b/, nt: /\bnt\b|\btr\b|terraform/ };
+var MOTS_GAIN = { plante: MOTS_DECL.plante, microbe: MOTS_DECL.microbe, animal: MOTS_DECL.animal, flotteur: MOTS_DECL.flotteur, argent: /m€|m\$|megacredits?/, carte: /\bpioche|\bdraw/, chaleur: /\bchaleur\b|\bheat\b/, energie: /\b[eé]nergies?\b|\benergy\b/, acier: /\bacier\b|\bsteel\b/, titane: /\btitan(?:e|ium)\b/, prod: /\bproduction\b/, nt: MOTS_DECL.nt,
+  autreCarte: /(?:une autre|n[’' ]importe quelle|that|another|any|other) card\b|sur (?:une autre|n[’' ]importe quelle) carte/, ici: /cette carte|this card|\bici\b/ };
+function lireEffet(texte) {
+  var t = String(texte || '').toLowerCase().replace(/\s+/g, ' '), out = null;
+  t.split(/(?:^|[.(] ?|: ?)(?=(?:lorsque|quand|chaque fois|when|whenever|each time)\b)/).slice(0, 6).forEach(function (p) {
+    if (!/^(?:lorsque|quand|chaque fois|when|whenever|each time)\b/.test(p)) return;
+    p = p.split('.')[0];
+    var m = /(?:[,:] ?(?:au choix|vous (?:pouvez|gagnez|piochez)|you (?:may|gain|draw|pay)|ajoutez|gagnez|piochez|recevez|augmentez|gain|add|draw|increase|either)\b)/.exec(p), k = m ? m.index : p.length;
+    var d = p.slice(0, k), g = p.slice(k);
+    out = out || { d: {}, g: {} };
+    Object.keys(MOTS_DECL).forEach(function (x) { if (MOTS_DECL[x].test(d)) out.d[x] = 1; });
+    Object.keys(MOTS_GAIN).forEach(function (x) { if (MOTS_GAIN[x].test(g)) out.g[x] = 1; });
+  });
+  return out && Object.keys(out.d).length ? out : null;
+}
+function part(a, b) {
+  var ka = Object.keys(a), kb = Object.keys(b), n = ka.filter(function (x) { return b[x]; }).length, u = ka.length + kb.length - n;
+  return u ? n / u : 0;
+}
+// Texte de l'effet et de la description de la carte affichée (pour comparer les déclencheurs).
+function texteEffet() { try { var ct = window.TMErgo && TMErgo.cardTexts ? TMErgo.cardTexts() : null; return ct ? ct.effects.join('. ') + '. ' + (ct.description || '') : ''; } catch (e) { return ''; } }
+// texte : effets de la carte (facultatif).
+function similar(r, nMax, texte) {
+  var eff = lireEffet(texte);
   var db = (window.TM_OFFICIAL_CARDS || []).filter(function (c) { return OFFICIAL_SETS[c.m]; });
   var f = features(r), fk = Object.keys(f), code = KIND_CODE[r.kind];
   if (!fk.length) return [];
@@ -836,6 +865,10 @@ function similar(r, nMax) {
     var score = union ? inter / union : 0;
     if (c.k === code) score += 0.1;
     if (r.cost !== null && c.c !== null) score -= Math.min(0.15, Math.abs(c.c - r.cost) / 100);
+    if (eff) {
+      var ec = c._eff === undefined ? (c._eff = lireEffet(c.d)) : c._eff;
+      if (ec) { var pd = part(eff.d, ec.d); score += 0.4 * pd + 0.15 * (pd ? part(eff.g, ec.g) : 0); }
+    }
     return { c: c, s: score, inter: inter };
   }).filter(function (o) { return o.inter > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, nMax || 3);
 }
@@ -1166,7 +1199,10 @@ function applyChecked() {
 // l'avis reste valable (pas d'alerte « la carte a changé »), l'aperçu suit.
 document.addEventListener('tm-avis-applique', function (ev) {
   if (!ev.detail || ev.detail.source !== 'claude' || !st.result || !st.fromCurrent) return;
-  st.sigOk = cardSig();
+  st.sigOk = cardSig(); 
+  if (ev.detail.memeJeu) {   // seuls le titre, l'ambiance, le dessin ou la place ont changé : l'avis reste à jour, aussi en rouvrant la carte
+    st.sig = st.sigOk; if (window.TMAvisDernier) TMAvisDernier.garder('claude', st.carte, { res: st.result, sig: st.sig, when: st.when });
+  }
   try { st.preview = snapshotCurrent(); } catch (e) { console.warn("[TM]", e); }
   if (overlayOpen()) try { renderResult(st.result, st.calc, true); } catch (e) { console.warn("[TM]", e); }
 });
@@ -1370,6 +1406,6 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
-  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+  startBackground: startBackground, texteEffet: texteEffet, cancel: cancelAnalysis, bgState: bgState, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

@@ -1,0 +1,106 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresF5": {
+   "avisPerimes": [
+    false,
+    false
+   ],
+   "propositions": [
+    "Caméléons moléculaires : prete",
+    "Le Chant des mimes : prete"
+   ],
+   "titre": "CAMÉLÉONS MOLÉCULAIRES"
+  },
+  "autreCarteIntacte": {
+   "ambiance": "Préparez-vous à être servis !",
+   "ecran": [],
+   "illustration": null,
+   "titre": "PLUIE DE GLACE"
+  },
+  "avisCoteACote": true,
+  "boutons": [
+   "Quitter l’écran avant / après",
+   "◀",
+   "▶ (gris)",
+   "Autre proposition",
+   "Revenir à l’original",
+   "Masquer la carte d’origine",
+   "Valider la carte"
+  ],
+  "cocheOuvreLaSuivante": "PLUIE DE GLACE",
+  "indicateur": "Proposition 2 en préparation… dessin de l’illustration",
+  "retour": {
+   "ambiance": "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
+   "avisPerimes": [
+    false,
+    false
+   ],
+   "avisPrets": [
+    true,
+    true
+   ],
+   "ecran": [
+    "opt-vue",
+    "tm-gauche-pliee",
+    "tm-calques-plies"
+   ],
+   "illustration": {
+    "centree": true,
+    "luminosite": {
+     "c": 0,
+     "l": 40
+    },
+    "sujet": [
+     0.156,
+     0.234,
+     0.391,
+     0.703
+    ]
+   },
+   "position": 0,
+   "propositions": [
+    "Caméléons moléculaires : prete",
+    "Le Chant des mimes : prete"
+   ],
+   "titre": "CAMÉLÉONS MOLÉCULAIRES",
+   "validee": false
+  },
+  "rienDAvance": {
+   "ambiance": "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
+   "avisPerimes": [
+    false,
+    false
+   ],
+   "avisPrets": [
+    true,
+    true
+   ],
+   "ecran": [
+    "opt-vue",
+    "tm-gauche-pliee",
+    "tm-calques-plies"
+   ],
+   "illustration": {
+    "centree": true,
+    "luminosite": {
+     "c": 0,
+     "l": 40
+    },
+    "sujet": [
+     0.156,
+     0.234,
+     0.391,
+     0.703
+    ]
+   },
+   "position": 0,
+   "propositions": [
+    "Caméléons moléculaires : prete",
+    "Le Chant des mimes : idee"
+   ],
+   "titre": "CAMÉLÉONS MOLÉCULAIRES",
+   "validee": false
+  }
+ }
+}

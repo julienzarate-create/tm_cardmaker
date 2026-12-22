@@ -1,0 +1,149 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "appels": [
+   "ChatGPT : associations (avec l’image de la carte entière)",
+   "ChatGPT : avis_joueur",
+   "Claude : avis",
+   "Claude : classement",
+   "Claude : lecture de la carte",
+   "Claude : sujet",
+   "image : a colony Caméléons moléculaires. Art style: old engraving. C",
+   "image : a colony Le Chant des mimes. Art style: old engraving. Card "
+  ],
+  "coteACote": {
+   "aGauche": true,
+   "dansLaPage": true,
+   "memeHauteur": true
+  },
+  "fini": {
+   "aVerifier": false,
+   "carteOriginaleMasquee": true
+  },
+  "original": {
+   "ambiance": "En mimant la génétique environnante, elles augmentent leurs chances d’adaptation",
+   "avisPerimes": [
+    false,
+    false
+   ],
+   "avisPrets": [
+    true,
+    true
+   ],
+   "ecran": [
+    "opt-vue",
+    "tm-gauche-pliee",
+    "tm-calques-plies"
+   ],
+   "illustration": {
+    "centree": false
+   },
+   "position": -1,
+   "propositions": [
+    "Caméléons moléculaires : prete",
+    "Le Chant des mimes : prete",
+    "Caméléons moléculaires 2 : prete",
+    "Le Chant des mimes 2 : idee"
+   ],
+   "titre": "BACTÉRIES MIMÉTIQUES",
+   "validee": false
+  },
+  "originalMasque": true,
+  "panneau": [
+   "Optimisation de la carte",
+   "Quitter l’écran avant / après",
+   "◀",
+   "Proposition 1",
+   "▶",
+   "Caméléons moléculaires",
+   "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
+   "colonie qui change de peau Gravure ancienne",
+   "Chaque badge joué devient un costume.",
+   "Carte d’origine : titre 6/10, ambiance 4/10. Le titre dit le mimétisme, pas la récolte.",
+   "Revenir à l’original",
+   "Masquer la carte d’origine",
+   "Valider la carte"
+  ],
+  "premiere": {
+   "ambiance": "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
+   "avisPerimes": [
+    false,
+    false
+   ],
+   "avisPrets": [
+    true,
+    true
+   ],
+   "ecran": [
+    "opt-vue",
+    "tm-gauche-pliee",
+    "tm-calques-plies"
+   ],
+   "illustration": {
+    "centree": true,
+    "luminosite": {
+     "c": 0,
+     "l": 40
+    },
+    "sujet": [
+     0.156,
+     0.234,
+     0.391,
+     0.703
+    ]
+   },
+   "position": 0,
+   "propositions": [
+    "Caméléons moléculaires : prete",
+    "Le Chant des mimes : prete"
+   ],
+   "titre": "CAMÉLÉONS MOLÉCULAIRES",
+   "validee": false
+  },
+  "suivante": {
+   "ambiance": "Elles ont appris à chanter comme les autres",
+   "avisPerimes": [
+    false,
+    false
+   ],
+   "avisPrets": [
+    true,
+    true
+   ],
+   "ecran": [
+    "opt-vue",
+    "tm-gauche-pliee",
+    "tm-calques-plies"
+   ],
+   "illustration": {
+    "centree": true,
+    "luminosite": {
+     "c": 0,
+     "l": 40
+    },
+    "sujet": [
+     0.156,
+     0.234,
+     0.391,
+     0.703
+    ]
+   },
+   "position": 1,
+   "propositions": [
+    "Caméléons moléculaires : prete",
+    "Le Chant des mimes : prete",
+    "Caméléons moléculaires 2 : prete",
+    "Le Chant des mimes 2 : idee"
+   ],
+   "titre": "LE CHANT DES MIMES",
+   "validee": false
+  },
+  "uneSeuleAnnulation": 1,
+  "validee": {
+   "ecran": [],
+   "titre": "CAMÉLÉONS MOLÉCULAIRES",
+   "validee": true
+  },
+  "vignette": "à vérifier"
+ }
+}

@@ -169,7 +169,7 @@
         (deja ? '• ' + deja + ' carte' + (deja > 1 ? 's' : '') + ' déjà dans « Mes cartes », sautée' + (deja > 1 ? 's' : '') + ' (pas payée' + (deja > 1 ? 's' : '') + ' deux fois)\n' : '') +
         'Les cartes sont lues dans l’ordre des fichiers et rangées une à une dans « Mes cartes ». Tu peux arrêter à tout moment.';
       // Point 82 (habillage 6) : bouton orange (payant), prix en euros en bas à droite du bouton.
-      var go = claude ? TMDialogue.confirmer(txt, { oui: 'Lancer la lecture', non: 'Annuler', prix: window.TMCost ? prix * claude : null }) : Promise.resolve(true);
+      var go = claude && !opts.sansQuestion ? TMDialogue.confirmer(txt, { oui: 'Lancer la lecture', non: 'Annuler', prix: window.TMCost ? prix * claude : null }) : Promise.resolve(true);
       return go.then(function (ok) {
         if (!ok) { lot.fini = true; fermerPanneau(); lot = null; majBande(); return; }
         if (code && window.TMNum) { TMNum.choisirSerie(code); if (opts.aLaSuite && maxNum && TMNum.auMoins) TMNum.auMoins(code, maxNum); }
@@ -426,6 +426,8 @@
       var dansSerie = !!(fiche && rec && liste.some(function (c) { return c.id === rec.id; }));
       var gen = window.TMSerieGen ? TMSerieGen.etat() : null;
       var h = '<span class="sb-serie' + (code ? '' : ' hors') + '">' + (code ? 'Série : <b>' + esc(fiche ? (fiche.nom || fiche.code) : code) + '</b>' + (nCarte ? ' · ' + esc(nCarte) : '') : 'Hors série') + '</span>' +
+        // Flux de création de séries : import + optimisation complète, tout en haut (js/optimiser-carte.js).
+        (window.TMOptim ? TMOptim.bandeauHtml(typeof aLayers !== 'undefined' && Object.keys(aLayers).length > 1) : '') +
         // Point 134 (habillage 9) : « Valider la carte » passe dans le menu Fichier (le V de la vignette reste cliquable).
         // Point 139 : « Ajouter une carte » (image de carte ou RAW) aussi hors série : il remplace les deux liens de Fichier.
         '<button type="button" class="sb-b sb-ajout" data-a="ajouter" title="' + (fiche ? 'Ajouter à la série une carte existante : une image de carte ou un fichier RAW. Elle prend le dernier numéro + 1. Tu peux aussi glisser-déposer des cartes sur la bande.' : 'Ouvrir une carte existante : une image de carte ou un fichier RAW (elle reste hors série)') + '">Ajouter une carte</button>' +
@@ -491,7 +493,7 @@
     var en = rec.id === vue.courant;
     // Point 96 : une carte pas encore ouverte s'ouvre toute seule : petit logo qui tourne (plus de « à ouvrir »).
     return '<button type="button" class="lb-v' + (en ? ' en-cours' : '') + (rec.attente ? ' attente' : '') + (rec.valide ? ' valide' : '') + '" data-id="' + esc(rec.id) + '" title="' + esc((code(rec) ? code(rec) + ' · ' : '') + (rec.titre || 'Sans titre')) + (rec.attente ? ' (ouverture automatique en cours)' : '') + '">' +
-      '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '<b class="lb-ok' + (rec.valide ? '' : ' non') + '" data-v="1" title="' + (rec.valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Clic : valider la carte (finie)') + '">' + (rec.valide ? '✓' : '') + '</b>' + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
+      '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '<b class="lb-ok' + (rec.valide ? '' : ' non') + '" data-v="1" title="' + (rec.valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Clic : valider la carte (finie)') + '">' + (rec.valide ? '✓' : '') + '</b>' + (rec.aVerifier && !rec.valide ? '<b class="lb-verif" title="Carte optimisée automatiquement, à vérifier (la coche verte retire cette marque)">à vérifier</b>' : '') + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
       // Point 153 (habillage 9) : légende = nom de la carte seul (le numéro est dans l'info-bulle et le champ Numéro de Fichier).
       '<span class="lb-nom">' + esc(rec.titre || 'Sans titre') + '</span></button>';   // point 62 : plus de pastilles
   }
@@ -515,10 +517,21 @@
     id = id || C().courante(); if (!id) return Promise.resolve();
     return C().lire(id).then(function (r) {
       if (!r) return;
-      if (id === C().courante()) return C().marquer({ valide: r.valide ? null : true });
-      if (r.valide) delete r.valide; else r.valide = true;
+      var oui = !r.valide, ici = id === C().courante();
+      if (oui && window.TMOptim) TMOptim.validee(id);   // propositions pas encore commencées : annulées
+      if (ici) return C().marquer(oui ? { valide: true, aVerifier: null } : { valide: null }).then(function () { if (oui && window.TMOptim && TMOptim.cocheSuivante()) return ouvrirProchaine(id); });
+      if (r.valide) delete r.valide; else { r.valide = true; delete r.aVerifier; }
       return C().ecrireCarte(r);
     }).then(majBande);
+  }
+  // A2 (option de Paramètres) : après la coche verte, la prochaine carte non cochée de la série s'ouvre (en repartant du début
+  // de la bande s'il n'y en a plus après).
+  function ouvrirProchaine(id) {
+    var l = vue.cartes || [], i = -1; l.forEach(function (c, k) { if (c.id === id) i = k; });
+    var ordre = l.slice(i + 1).concat(l.slice(0, Math.max(0, i))), p = ordre.filter(function (c) { return !c.valide && c.id !== id; })[0];
+    if (!p) { if (l.length > 1) toast('Toutes les cartes de la série sont cochées.'); return; }
+    if (lot) lot.dernierAuto = null;
+    return construire(p.id).then(function () { if (window.TMErgo && TMErgo.deselectAll) { TMErgo.deselectAll(); drawProject(); } });
   }
   function clicZone(ev) {
     var ok = ev.target.closest('.lb-ok[data-v]');
@@ -535,6 +548,8 @@
     else if (a === 'plier') { lsSet(LS_PLIE, lsGet(LS_PLIE) === '1' ? null : '1'); reserver(); majBande(); }
     else if (a === 'analyser') analyserSerie();
     else if (a === 'ajouter') ajouterUneCarte();
+    else if (a === 'optimiser-ajout') TMOptim.ajouter();
+    else if (a === 'optimiser') TMOptim.demarrer();
     else if (a === 'supprimer') supprimerCarte();
     else if (a === 'generer') { if (window.TMSerieGen && vue.serie) TMSerieGen.fenetreUne(vue.serie); }
     else if (a === 'gen-stop') { if (window.TMSerieGen) TMSerieGen.arreter(); }

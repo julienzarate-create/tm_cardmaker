@@ -235,9 +235,12 @@ function fitFrame(d, id, R) {
     flowR = { x: gx0, y: R.y, w: Math.max(40, gx1 - gx0), h: R.h };
     if (g === "description") {
       var bt = bodyTop(), rl = roles();
-      if (flowR.y < bt + 2) { flowR.h -= bt + 2 - flowR.y; flowR.y = bt + 2; }
-      obs.push({ x: TAB_L, y: bt - 60, w: TAB_R - TAB_L, h: 60 + 42 });          // onglet FAN MADE
-      obs.push({ x: NOTCH_X0, y: bt - 60, w: 400, h: 60 + NOTCH_H });            // petit rectangle de numérotation
+      // Carte optimisée (« Optimiser la place ») : bords exacts de la zone grise, mesurés sur les modèles.
+      var exact = E.placeOptimisee && E.placeOptimisee(), hTab = exact ? E.grisBas(TAB_L, TAB_R) + 4 - bt : 42, hNum = exact ? E.grisBas(NOTCH_X0 + 6, 735) + 4 - bt : NOTCH_H;
+      var bt2 = exact ? bt - 30 : bt + 2;
+      if (flowR.y < bt2) { flowR.h -= bt2 - flowR.y; flowR.y = bt2; }
+      obs.push({ x: TAB_L, y: bt - 60, w: TAB_R - TAB_L, h: 60 + hTab });          // onglet FAN MADE
+      obs.push({ x: NOTCH_X0, y: bt - 60, w: 400, h: 60 + hNum });            // petit rectangle de numérotation
       var fl = rl.flavor ? L(rl.flavor) : null, ln = rl.line ? L(rl.line) : null;
       var yb = Math.min(ln ? ln.y - 4 : 1e4, fl && String(fl.data || "").trim() ? E.textBounds(fl).y - 6 : 1e4);
       if (flowR.y + flowR.h > yb) flowR.h = Math.max(30, yb - flowR.y);

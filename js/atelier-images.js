@@ -524,7 +524,7 @@
       var c = document.createElement('canvas'); c.width = w; c.height = h;
       var g = c.getContext('2d');
       g.scale(s, s); g.translate(-clip.x, -clip.y);
-      var fl = filtreDe(it); if (fl) g.filter = fl;
+      var fl = it.direct ? lumFiltre(it.lum) : filtreDe(it); if (fl) g.filter = fl;
       g.drawImage(im, R.x, R.y, R.w, R.h); g.filter = 'none';
       if (typeof vignetteDessin === 'function') vignetteDessin(g, R.x, R.y, R.w, R.h, it.lum);
       var p = g.getImageData(0, 0, w, h).data, mk = document.createElement('canvas'); mk.width = w; mk.height = h;
@@ -1485,6 +1485,6 @@
   // Point 159 (habillage 10) : « Peaufiner » du calque d'une image de la carte.
   function ouvrirCouche(id) { open({ couche: id }); }
   window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer,
-    remplir: remplir, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee };
+    remplir: remplir, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

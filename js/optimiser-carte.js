@@ -1,0 +1,483 @@
+// ============================================================
+// Flux de création de séries (22 décembre 2026) : « AJOUTER UNE CARTE ET L'OPTIMISER »
+//  - Boutons du bandeau au-dessus de la carte : « Ajouter une carte et l'optimiser » (choix de l'image, import habituel, puis tout
+//    s'enchaîne) et « Optimiser cette carte » (carte déjà dans la série). Cases mémorisées : Titre, Ambiance, Illustration.
+//  - Enchaînement : place (textes et icônes natifs), avis d'équilibrage de Claude et de ChatGPT lancés tout seuls, puis
+//    ASSOCIATIONS titre + ambiance + illustration. ChatGPT, dans la peau d'un auteur, regarde l'IMAGE ENTIÈRE de la carte
+//    d'origine (jamais le résultat de l'import) ; Claude classe les propositions ; OpenAI dessine ; Claude repère le sujet.
+//  - Écran avant / après : carte d'origine (simple image) à gauche, carte optimisée à droite, colonnes repliées.
+//  - Flèches ◀ ▶ : l'association s'applique tout de suite, puis toute la carte se remet en forme.
+//  - « Propositions d'avance » (Paramètres) : 0, 1, 2 ou 4, une après l'autre, seulement pour la carte affichée.
+// Mémoire : base du navigateur « tm_optim » (une fiche par carte de « Mes cartes ») ; l'original est gardé après validation.
+// Fiche de « Mes cartes » : champ facultatif aVerifier (vrai jusqu'à la coche verte). Rien de nouveau dans le RAW.
+// ============================================================
+(function () {
+  'use strict';
+  var E = window.TMErgo;
+  function C() { return window.TMCartes; }
+  function A() { return window.TMAssist && TMAssist.img; }
+  function toast(m) { if (E.toast) E.toast(m); }
+  function courante() { return C() ? C().courante() : null; }
+  function el(id) { return document.getElementById(id); }
+
+  // ---------- Réglages ----------
+  var LS_CASES = 'tm_optim_cases', LS_AVANCE = 'tm_optim_avance', LS_SUIVANTE = 'tm_coche_suivante';
+  function cases() {
+    var c = null; try { c = JSON.parse(lsGet(LS_CASES) || 'null'); } catch (e) { c = null; }
+    c = c || {}; return { titre: c.titre !== false, ambiance: c.ambiance !== false, illustration: c.illustration !== false };
+  }
+  function avance() { var v = Number(lsGet(LS_AVANCE)); return lsGet(LS_AVANCE) !== null && [0, 1, 2, 4].indexOf(v) >= 0 ? v : 1; }
+  function cocheSuivante() { return lsGet(LS_SUIVANTE) === '1'; }
+
+  // ---------- Mémoire (IndexedDB) ----------
+  var _db = null, memoire = {};   // memoire : fiches déjà lues pendant la session
+  function base() {
+    return _db || (_db = new Promise(function (ok, ko) {
+      var r = indexedDB.open('tm_optim', 1);
+      r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('cartes')) r.result.createObjectStore('cartes', { keyPath: 'id' }); };
+      r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); };
+    }));
+  }
+  function bdd(mode, fn) {
+    return base().then(function (d) {
+      return new Promise(function (ok, ko) { var t = d.transaction('cartes', mode), q = fn(t.objectStore('cartes')); t.oncomplete = function () { ok(q && q.result); }; t.onerror = t.onabort = function () { ko(t.error); }; });
+    });
+  }
+  function garder(s) {
+    var c = {}; Object.keys(s).forEach(function (k) { if (k.charAt(0) !== '_') c[k] = s[k]; });
+    return bdd('readwrite', function (o) { return o.put(c); }).catch(function (e) { console.warn('[TM] optimisation non gardée :', e); if (window.TMMemoire) TMMemoire.echec(e); });
+  }
+  function fiche(id) {
+    if (!id) return Promise.resolve(null);
+    if (id in memoire) return Promise.resolve(memoire[id]);
+    return bdd('readonly', function (o) { return o.get(id); }).then(function (s) { if (!(id in memoire)) memoire[id] = s || null; return memoire[id]; }, function (e) { console.warn('[TM]', e); return null; });
+  }
+  // Fiches de cartes supprimées de « Mes cartes » : effacées (une fois par ouverture du site).
+  function nettoyer() {
+    if (!C()) return;
+    Promise.all([C().liste(), bdd('readonly', function (o) { return o.getAllKeys(); })]).then(function (r) {
+      var la = {}; r[0].forEach(function (c) { la[c.id] = 1; });
+      var perdues = (r[1] || []).filter(function (k) { return !la[k] && k !== courante() && !memoire[k]; });
+      if (C().nettoyerImages) C().nettoyerImages();   // illustrations remplacées, que plus aucune carte n'utilise
+      if (perdues.length) return bdd('readwrite', function (o) { perdues.forEach(function (k) { o.delete(k); }); });
+    }).catch(function (e) { console.warn('[TM]', e); });
+  }
+
+  // ---------- La carte d'origine ----------
+  function reference() { return Object.keys(aLayers).map(function (k) { return aLayers[k]; }).filter(function (l) { return l && l._isReference; })[0] || null; }
+  function enJpeg(im, q, coupe) {
+    var w = coupe ? coupe.w : im.naturalWidth || im.width, h = coupe ? coupe.h : im.naturalHeight || im.height, c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+    var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    if (coupe) g.drawImage(im, coupe.x, coupe.y, coupe.w, coupe.h, 0, 0, c.width, c.height); else g.drawImage(im, 0, 0);
+    return c.toDataURL('image/jpeg', q);
+  }
+  function photoOriginale() {
+    var r = reference(), im = r && userImageList[r.iNum];
+    if (im) return enJpeg(im, 0.9);
+    return 'data:image/jpeg;base64,' + TMBalance.currentCardB64();   // carte sans image d'origine : la carte telle qu'elle est
+  }
+  function original() {
+    var t = E.cardTexts(), a = E.artLayer(), im = a && userImageList[a.iNum], o = { titre: t.title, ambiance: t.flavor, carte: photoOriginale(), illustration: null };
+    if (im) o.illustration = { url: enJpeg(im, 0.95, { x: a.sx || 0, y: a.sy || 0, w: a.swidth, h: a.sheight }), nom: a.filename || 'illustration importée', lum: a._lum || null, idee: a._artIdea || '', prompt: a._artPrompt || '', sujet: a._sujet || null };
+    return o;
+  }
+
+  // ---------- Appliquer (titre, ambiance, illustration) puis tout remettre en forme ----------
+  function carteStable(id) { return courante() === id && !(window.TMSeries && TMSeries.ouvertureEnCours && TMSeries.ouvertureEnCours()) && !(el('start-screen') && el('start-screen').style.display !== 'none'); }
+  function poserIllustration(im, it) {
+    var tpl = E.templateName();
+    for (var g = 0; g < 12; g++) {
+      var v = E.artLayer(), id = v && Object.keys(aLayers).filter(function (k) { return aLayers[k] === v; })[0]; if (!id) break;
+      E.removeLayer(id);
+    }
+    // L'image elle-même (JPEG), pas une copie : « Mes cartes » la garde une seule fois, sans la regonfler en PNG.
+    var idN = TMImport.placeArt(im, tpl, it.nom || 'illustration générée', 'entiere'), l = idN && aLayers[idN];
+    if (!l) return null;
+    if (it.fr) l._artIdea = it.fr;
+    if (it.prompt) l._artPrompt = it.prompt;
+    if (it.sujet) { l._sujet = it.sujet; TMFinitions.cadrer(l, true); }
+    if (it.lum) l._lum = it.lum;
+    return l;
+  }
+  // Une seule image par proposition pendant la session (les flèches ◀ ▶ ne la recréent pas).
+  var _images = {};
+  function imageDe(url) {
+    var k = url.length + ':' + url.slice(-60), s = _images[k];
+    return s || (_images[k] = TMFinitions.chargerImage(url).catch(function (e) { delete _images[k]; throw e; }));
+  }
+  // p = { titre, ambiance, image: { url, fr, prompt, sujet, nom, lum } } ; champ absent = élément laissé tel quel.
+  // Un seul « Annuler » revient à la carte d'avant.
+  var _enAppli = Promise.resolve();
+  function appliquer(s, p) {
+    _enAppli = _enAppli.catch(function () { }).then(function () {
+      return (p.image && p.image.url ? imageDe(p.image.url) : Promise.resolve(null)).then(function (im) {
+        if (!carteStable(s.id)) return false;
+        var av = jugeAvis(), hist = undoHistory.slice(), i = undoIndex, l = null;
+        E.deselectAll();
+        try {
+          if (p.titre != null && p.titre !== E.cardTexts().title) E.applyTitle(p.titre);
+          if (p.ambiance != null && p.ambiance !== E.cardTexts().flavor) {
+            if (!E.applyFlavor(p.ambiance) && p.ambiance) { E.addReadyText('flavor'); E.applyFlavor(p.ambiance); }
+          }
+          if (im) l = poserIllustration(im, p.image);
+          E.deselectAll();
+          E.optimiserPlace(true);
+          if (l ? !p.image.lum : p.lumiere) TMFinitions.luminosite(l || E.artLayer());
+        } finally { undoHistory = hist; undoIndex = i; }
+        E.deselectAll(); drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory();
+        avisGardes(av);
+        return true;
+      });
+    });
+    return _enAppli;
+  }
+
+  // ---------- Équilibrage : les deux avis partent tout seuls ----------
+  // Le titre, l'ambiance et l'illustration ne changent rien à l'équilibrage : tant que le jeu de la carte est le même, les avis
+  // restent valables d'une association à l'autre.
+  function jeu() {
+    try {
+      var r = E.balanceInput().r, t = E.cardTexts(), q = r.requirement || {}, g = r.engine || {};
+      return JSON.stringify([r.kind, r.cost, (r.items || []).map(function (x) { return x.key + x.qty; }).sort(), q.kind, q.amount, q.tag, g.kind, g.gain, t.effects, t.description, t.tags]);
+    }
+    catch (e) { return ''; }
+  }
+  var _avisJeu = {};   // jeu de la carte au moment où chaque avis a été demandé
+  function etats() { return { claude: TMBalance.bgState(), gpt: window.TMAvisGPT ? TMAvisGPT.etat() : {} }; }
+  function jugeAvis() { var e = etats(); return { jeu: jeu(), claude: e.claude.has && !e.claude.stale, gpt: e.gpt.has && !e.gpt.stale }; }
+  function avisGardes(av) {
+    if (av.jeu !== jeu()) return;
+    ['claude', 'gpt'].forEach(function (x) { if (av[x]) document.dispatchEvent(new CustomEvent('tm-avis-applique', { detail: { source: x, memeJeu: true } })); });
+  }
+  function lancerAvis(s) {
+    var sh = TMImport.shared, e = etats(), j = jeu();
+    if (lsGet(sh.lsKey) && !e.claude.busy && !(e.claude.has && !e.claude.stale)) { _avisJeu.claude = { id: s.id, jeu: j }; TMBalance.startBackground(); }
+    if (A() && A().keyOai() && window.TMAvisGPT && !e.gpt.busy && !(e.gpt.has && !e.gpt.stale)) { _avisJeu.gpt = { id: s.id, jeu: j }; TMAvisGPT.lancer(); }
+  }
+  document.addEventListener('tm-balance-state', function () {
+    if (!_avisJeu.claude && !_avisJeu.gpt) return;
+    setTimeout(function () {
+      var e = etats();
+      ['claude', 'gpt'].forEach(function (x) {
+        var a = _avisJeu[x]; if (!a || e[x].busy) return;
+        if (a.id !== courante()) return;
+        delete _avisJeu[x];
+        if (e[x].has && e[x].stale && a.jeu === jeu()) document.dispatchEvent(new CustomEvent('tm-avis-applique', { detail: { source: x, memeJeu: true } }));
+        if (window.TMAssist) TMAssist.tick();
+      });
+    }, 0);
+  });
+
+  // ---------- Les associations : ChatGPT auteur, Claude lecteur ----------
+  function normal(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  var _officiels = null;
+  function officiels() {
+    if (!_officiels) { _officiels = {}; (window.TM_OFFICIAL_CARDS || []).forEach(function (c) { [c.n, c.f].forEach(function (x) { if (x) _officiels[normal(x)] = 1; }); }); }
+    return _officiels;
+  }
+  function titresSerie(id) {
+    var num = window.TMNum ? TMNum.etat() : {}, code = String(num.serie || '').toUpperCase();
+    if (!code || !C()) return Promise.resolve([]);
+    return C().liste().then(function (l) { return l.filter(function (c) { return c.id !== id && String(c.serie || '').toUpperCase() === code && c.titre; }).map(function (c) { return c.titre; }); });
+  }
+  var AUTEUR = [
+    'Tu es un auteur. Tu écris des romans de science-fiction et tu crées des jeux de société. Tu connais Terraforming Mars par cœur, et tout autant les autres univers : romans, films et séries de science-fiction, jeux vidéo, mythes, histoire des sciences, exploration spatiale, villes réelles ou inventées.',
+    'On pose devant toi une carte créée par un joueur pour Terraforming Mars. Tu la regardes en entier, comme un lecteur : ses icônes, son effet, son prix, ses badges, ses points, son titre, son texte d’ambiance, son dessin. L’effet de jeu ne change pas. Tu vas donner à cette carte la forme qu’elle aurait dû avoir : un titre, une phrase d’ambiance et un dessin nés de la même idée, qui racontent l’effet.',
+    'Une carte réussie est ICONIQUE : en lisant seulement le titre, ou en voyant seulement le dessin, on devine ce que fait la carte, et on s’en souvient après la partie. Cherche LE titre, celui qui donne l’impression que la carte a toujours porté ce nom.',
+    'Tu es totalement libre : référence à une œuvre, un personnage, un lieu, une ville, une expression détournée, un mot savant, un mot forgé, une image forte, de l’humour, tout est permis si cela colle à l’effet.',
+    'Ton seul critère sévère : la SPÉCIFICITÉ. Relis chaque titre en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon titre : continue à chercher.',
+    'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (90 caractères au plus en général), qui a une voix, liée au titre et au dessin, sans point final.',
+    'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
+    'Pour le dessin, tu es aussi directeur artistique : une idée claire, un seul sujet principal, lisible d’un coup d’œil sur une carte tenue en main ; le style que tu veux, sans aucune liste, choisi pour CETTE carte. Le dessin ne montre jamais un personnage, une créature, un logo ou un vaisseau protégés, et sa description ne cite aucune œuvre, marque, studio ni artiste : même si le titre fait une référence, le dessin invente son propre sujet. Pas de texte ni d’icône de jeu dans le dessin.'
+  ].join('\n');
+  function ch() { return { type: 'string' }; }
+  function objet(p) { return { type: 'object', additionalProperties: false, required: Object.keys(p), properties: p }; }
+  var SCHEMA = objet({
+    origine: objet({ titre: ch(), ambiance: ch(), effet: ch(), noteTitre: { type: 'number' }, noteAmbiance: { type: 'number' }, avis: ch() }),
+    associations: { type: 'array', items: objet({ titre: ch(), titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, synthese: ch(),
+      image: objet({ idee: ch(), description: ch(), style: ch(), styleConsigne: ch() }) }) }
+  });
+  function demande(s, serie) {
+    var o = s.options, l = [], vus = s.associations;
+    l.push('Voici la carte d’origine, en entier. Lis-la (ne te fie à rien d’autre), puis propose exactement 4 associations COMPLÈTES titre + ambiance + dessin, très différentes les unes des autres, la meilleure en premier.');
+    l.push('"origine" : ce que tu lis sur la carte (titre, ambiance, effet en une phrase) ; "noteTitre" et "noteAmbiance" = à quel point ils sont déjà iconiques pour cet effet, de 0 à 10 ; "avis" = une phrase simple qui explique ces notes.');
+    if (o.titre) l.push('Titre : si le titre d’origine est déjà excellent (8 ou plus), garde-le dans la première association ("titreGarde" = true) ; ne le remplace que par nettement mieux.');
+    else l.push('Titre : l’auteur garde son titre d’origine. Recopie-le dans chaque association ("titreGarde" = true) et construis l’ambiance et le dessin autour de lui.');
+    if (o.ambiance) l.push('Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true).');
+    else l.push('Ambiance : l’auteur garde son texte d’origine. Recopie-le dans chaque association ("ambianceGardee" = true).');
+    if (o.illustration) l.push('Dessin : TOUJOURS nouveau, jamais celui de la carte d’origine. "idee" = l’idée en 6 à 12 mots en français. "description" = la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans parler du style. "style" = nom du style en français (2 à 5 mots). "styleConsigne" = consigne de style EN ANGLAIS (15 à 35 mots : technique, matière, trait, lumière, palette).');
+    else l.push('Dessin : l’auteur garde l’illustration de sa carte ; décris-la telle quelle dans "image" et tiens-en compte.');
+    l.push('"synthese" = 2 ou 3 phrases simples adressées au créateur, en un seul texte : pourquoi ce titre, cette ambiance et ce dessin vont ensemble et font comprendre l’effet.');
+    if (serie.length) l.push('Titres déjà pris par les autres cartes de la série : ' + serie.join(' ; ') + '.');
+    if (vus.length) l.push('Déjà proposé pour cette carte (trouve complètement autre chose, autres idées de dessin et autres styles) : ' + vus.map(function (a) { return '« ' + a.titre + ' » (' + a.image.fr + ', ' + a.image.style.nom + ')'; }).join(' ; ') + '.');
+    return l.join('\n');
+  }
+  // Claude relit : il classe les propositions et écarte un titre passe-partout. Sans clé Claude ou en cas d'échec : ordre de ChatGPT.
+  function juger(s, l) {
+    var sh = TMImport.shared, key = lsGet(sh.lsKey); if (!key || l.length < 2) return Promise.resolve(l);
+    var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+    var sch = objet({ classement: { type: 'array', items: objet({ numero: { type: 'integer' }, specifique: { type: 'boolean' } }) } });
+    var txt = 'Un auteur propose ' + l.length + ' associations titre + ambiance + dessin pour la carte de jeu ci-dessus :\n' + l.map(function (a, i) { return (i + 1) + '. « ' + a.titre + ' » | ' + a.ambiance + ' | dessin : ' + a.image.fr; }).join('\n') +
+      '\nClasse-les de la plus iconique à la moins iconique : on devine l’effet de la carte rien qu’avec le titre, et titre, ambiance et dessin racontent la même idée. "specifique" = false seulement si le titre irait aussi bien à dix autres cartes du jeu. Donne tous les numéros, une seule fois chacun.';
+    return TMClaude.appeler({ key: key, model: model, maxTokens: 2000, effort: 'low', system: function () { return 'Tu relis des propositions pour un créateur de cartes Terraforming Mars. Tu juges l’iconicité et la cohérence, sans rien réécrire.'; }, schema: function () { return sch; },
+      content: function (avec) { return [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: s.original.carte.split(',')[1] } }, { type: 'text', text: txt + (avec ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(sch)) }]; }
+    }).then(function (r) {
+      if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
+      var c = sh.usageCost(model, r.data.usage); sh.addStats(c); TMCost.noter('associations', c);
+      var j = sh.extractJson((r.data.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join('')), out = [], faibles = [], pris = {};
+      (j.classement || []).forEach(function (x) { var a = l[x.numero - 1]; if (!a || pris[x.numero]) return; pris[x.numero] = 1; (x.specifique === false && !a.titreGarde ? faibles : out).push(a); });
+      l.forEach(function (a, i) { if (!pris[i + 1]) out.push(a); });
+      return out.length ? out : faibles;
+    }).catch(function (e) { console.warn('[TM] classement des propositions :', e); return l; });
+  }
+  function chercher(s, encore) {
+    return titresSerie(s.id).then(function (serie) {
+      return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie) }, { type: 'image_url', image_url: { url: s.original.carte } }], SCHEMA, 'associations', 'associations').then(function (r) {
+        if (r.origine) s.lecture = r.origine;
+        var pris = {}, off = officiels(); serie.forEach(function (t) { pris[normal(t)] = 1; }); s.associations.forEach(function (a) { if (!a.titreGarde) pris[normal(a.titre)] = 1; });
+        var l = (r.associations || []).filter(function (a) { return a && a.image; }).map(function (a) {
+          var tg = !s.options.titre || !!a.titreGarde || !a.titre, ag = !s.options.ambiance || !!a.ambianceGardee;
+          return { titre: tg ? s.original.titre || a.titre : String(a.titre).trim(), titreGarde: tg, ambiance: ag ? s.original.ambiance : String(a.ambiance || '').trim().replace(/\.$/, ''), ambianceGardee: ag, pourquoi: String(a.synthese || ''),
+            image: { fr: String(a.image.idee || ''), prompt: String(a.image.description || ''), style: { nom: String(a.image.style || 'Style libre'), consigne: String(a.image.styleConsigne || '') } }, etat: 'idee' };
+        }).filter(function (a) { var n = normal(a.titre); if (a.titreGarde) return true; if (!n || pris[n] || off[n]) return false; pris[n] = 1; return true; });
+        if (!l.length) { if (!encore) return chercher(s, true); throw new Error('Tous les titres proposés existent déjà : demande une autre proposition.'); }
+        return juger(s, l);
+      });
+    }).then(function (l) { if (l.length && l[0].etat) { s.associations = s.associations.concat(l.filter(function (a) { return s.associations.indexOf(a) < 0; })); } return l; });
+  }
+
+  // ---------- Préparation, une proposition après l'autre ----------
+  function dessiner(s, a) {
+    if (!s.options.illustration) { a.etat = 'prete'; return Promise.resolve(); }
+    a.etat = 'dessin'; rendre();
+    var im = a.image, prompt = im.prompt + '. Art style: ' + im.style.consigne + '. ' + s.cadrage.regles;
+    return A().drawOne(A().keyOai(), prompt, s.cadrage.taille).then(function (url) {
+      A().galAdd({ url: url, fr: im.fr, prompt: im.prompt, style: im.style });
+      return Promise.all([TMFinitions.chargerImage(url).then(function (x) { im.url = enJpeg(x, 0.93); }), TMFinitions.localiser(url).then(function (b) { if (b) im.sujet = b; })]);
+    }).then(function () { a.etat = 'prete'; });
+  }
+  // Combien de propositions doivent être prêtes : celle affichée + les propositions d'avance (4 = les 4 premières d'emblée).
+  function voulu(s) { var v = avance(); return Math.max(1, s.pos + 1 + (s.pos < 0 ? 0 : v === 4 ? 3 : v), v === 4 ? 4 : 1, s.attendue || 0); }
+  function prete(s, i) { return !!(s.associations[i] && s.associations[i].etat === 'prete'); }
+  function avancer(s) {
+    if (s._occupe || s.validee || s.erreur || courante() !== s.id) return;
+    var k = 0; while (prete(s, k)) k++;
+    if (k >= voulu(s)) { rendre(); return; }
+    s._occupe = true; s._rang = k; rendre();
+    var a = s.associations[k];
+    (a ? dessiner(s, a) : chercher(s)).then(function () { return null; }, function (e) {
+      if (a) a.etat = 'idee';
+      s.erreur = (e && e.message) || String(e);
+    }).then(function () {
+      s._occupe = false;
+      if (s.validee) { garder(purger(s)); rendre(); return; }
+      garder(s);
+      // La première arrive toute seule sur la carte ; « Autre proposition » aussi.
+      if (prete(s, k) && ((s.pos < 0 && !s.surOriginal && k === 0) || (s.attendue === k + 1 && s.pos === k - 1))) return aller(s, k);
+      avancer(s);
+    });
+  }
+  function aller(s, i) {
+    var o = s.original, p;
+    if (i < 0) p = { titre: o.titre, ambiance: o.ambiance, image: o.illustration && s.options.illustration ? { url: o.illustration.url, nom: o.illustration.nom, fr: o.illustration.idee, prompt: o.illustration.prompt, sujet: o.illustration.sujet, lum: o.illustration.lum } : null };
+    else {
+      if (!prete(s, i)) return Promise.resolve();
+      var a = s.associations[i], im = a.image; p = { image: im.url ? { url: im.url, fr: im.fr, prompt: im.prompt, sujet: im.sujet } : null };
+      if (s.options.titre) p.titre = a.titre;
+      if (s.options.ambiance) p.ambiance = a.ambiance;
+    }
+    s._applique = true; rendre();
+    return appliquer(s, p).catch(function (e) { console.warn('[TM]', e); toast('Cette proposition n’a pas pu être appliquée.'); return null; }).then(function (ok) {
+      s._applique = false;
+      if (ok) {
+        s.pos = i; s.surOriginal = i < 0; if (s.attendue && s.attendue <= i + 1) s.attendue = 0;
+        garder(s);
+        if (i >= 0) C().marquer({ aVerifier: true });
+      }
+      rendre(); avancer(s);
+    });
+  }
+
+  // ---------- Démarrer ----------
+  function demarrer() {
+    var id = courante(); if (!id || !Object.keys(aLayers).length) { toast('Ouvre d’abord une carte.'); return Promise.resolve(); }
+    return fiche(id).then(function (av) {
+      if (av && av._occupe) return;
+      var opt = cases(), s = { id: id, options: opt, original: av ? av.original : original(), associations: [], pos: -1, attendue: 0, erreur: null, validee: false, surOriginal: false };
+      memoire[id] = s; vue(true);
+      var utile = opt.titre || opt.ambiance || opt.illustration, pas = utile && !(A() && A().keyOai());
+      if (opt.titre || opt.ambiance || opt.illustration) s.actif = !pas;
+      return appliquer(s, { lumiere: true }).then(function (ok) {
+        if (!ok) return;
+        s.cadrage = { regles: A().artRules(), taille: A().artSize() };
+        lancerAvis(s);
+        C().marquer({ aVerifier: true });
+        garder(s);
+        if (pas) { s.erreur = 'Place optimisée. Pour les propositions de titre, d’ambiance et d’illustration, ajoute ta clé API OpenAI dans Paramètres.'; rendre(); return; }
+        rendre();
+        if (utile) avancer(s);
+      });
+    });
+  }
+  function purger(s) {
+    var garde = s.associations[s.pos];
+    s.associations = garde ? [garde] : []; s.pos = garde ? 0 : -1; s.attendue = 0; s.erreur = null;
+    if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet };   // l'image choisie est déjà dans la carte
+    return s;
+  }
+  // Valider = coche verte : ce qui n'est pas commencé est annulé, les colonnes reviennent.
+  function valider() {
+    var s = memoire[courante()]; if (!s) return;
+    C().lire(s.id).then(function (r) { if (r && !r.valide) return TMSeries.basculerValide(s.id); });
+  }
+  // Appelé par js/series.js quand une carte reçoit sa coche verte.
+  function validee(id) {
+    fiche(id).then(function (s) { if (!s || s.validee) return; s.validee = true; if (!s._occupe) garder(purger(s)); if (id === courante()) vue(false); rendre(); });
+  }
+
+  // ---------- Écran avant / après ----------
+  var _vue = false, _montrer = true;
+  function vue(on) {
+    if (on === _vue) return; _vue = on;
+    document.body.classList.toggle('opt-vue', on);
+    if (window.TMColonnes) TMColonnes.degager(on);
+    rendre(); if (window.TMZoomAuto) TMZoomAuto.plusTard();
+  }
+  function rendreOriginal(s) {
+    var o = el('opt-original'), st = el('canvas-stage'), voir = _vue && _montrer && !!s;
+    if (!o) { o = document.createElement('div'); o.id = 'opt-original'; o.className = 'cache'; o.innerHTML = '<div class="opt-leg">Carte d’origine</div><img alt="Carte d’origine">'; if (st) st.parentNode.insertBefore(o, st); }
+    var change = o.classList.contains('cache') === voir;
+    o.classList.toggle('cache', !voir);
+    if (voir) { var im = o.querySelector('img'); if (im.getAttribute('src') !== s.original.carte) im.src = s.original.carte; ajuster(); }
+    if (change && window.TMZoomAuto) TMZoomAuto.plusTard();
+  }
+  // La carte d'origine a exactement la taille affichée de la carte optimisée, à la même hauteur (appelé aussi par le zoom « Auto »).
+  function ajuster() {
+    var o = el('opt-original'), cv = el('cmcanvas'); if (!o || o.classList.contains('cache') || !cv) return;
+    var r = cv.getBoundingClientRect(), im = o.querySelector('img'); if (!(r.width > 20)) return;
+    im.style.width = Math.round(r.width) + 'px'; im.style.height = Math.round(r.height) + 'px';
+    o.style.paddingTop = Math.max(0, Math.round(r.top - el('canvas-stage').getBoundingClientRect().top - 20)) + 'px';
+  }
+
+  // ---------- Panneau (en haut de la colonne de droite) ----------
+  function panneau() {
+    var p = el('opt-panneau'), h = el('assist-panel'); if (p || !h) return p;
+    p = document.createElement('div'); p.id = 'opt-panneau'; p.className = 'cache'; h.insertBefore(p, h.firstChild);
+    p.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-o]'), s = memoire[courante()]; if (!b || b.disabled || !s) return;
+      var a = b.getAttribute('data-o');
+      if (a === 'prec') aller(s, s.pos - 1);
+      else if (a === 'suiv') aller(s, s.pos + 1);
+      else if (a === 'autre' || a === 'encore') { s.erreur = null; s.validee = false; if (a === 'autre') s.attendue = s.pos + 2; if (!s.cadrage) s.cadrage = { regles: A().artRules(), taille: A().artSize() }; avancer(s); }
+      else if (a === 'original') aller(s, -1);
+      else if (a === 'montrer') { _montrer = !_montrer; if (!_vue) { _montrer = true; vue(true); } rendre(); }
+      else if (a === 'vue') { s.vueFermee = _vue; vue(!_vue); garder(s); }
+      else if (a === 'valider') valider();
+    });
+    return p;
+  }
+  function etatTexte(s) {
+    if (s.erreur) return '<div class="as-status err">' + esc(s.erreur) + '</div>';
+    if (s._applique) return '<div class="opt-prep"><span class="as-spin"></span>Mise en forme de la carte…</div>';
+    if (!s._occupe) return '';
+    var a = s.associations[s._rang];
+    return '<div class="opt-prep"><span class="as-spin"></span>Proposition ' + (s._rang + 1) + ' en préparation… <small>' + (a ? 'dessin de l’illustration' : 'recherche du titre, de l’ambiance et de l’idée du dessin') + '</small></div>';
+  }
+  function prixProposition() { return (A() && A().priceOne() || TMCost.moyenne('images')) + TMCost.moyenne('cadrage') + TMCost.moyenne('associations') / 2; }
+  function note(v) { v = Number(v); return isFinite(v) ? Math.round(v) + '/10' : '?'; }
+  function rendre() {
+    var p = panneau(), id = courante(), s = memoire[id] || null;
+    if (!p) return;
+    p.classList.toggle('cache', !s);
+    rendreOriginal(s);
+    if (!s) { p.innerHTML = ''; return; }
+    var n = s.associations.length, a = s.associations[s.pos], suiv = prete(s, s.pos + 1), h = '';
+    h += '<div class="opt-tete"><b>Optimisation de la carte</b><button type="button" class="as-btn alt as-compact" data-o="vue">' + (_vue ? 'Quitter l’écran avant / après' : 'Écran avant / après') + '</button></div>';
+    if (s.actif && !s.validee) {
+      h += '<div class="opt-nav"><button type="button" class="as-btn alt" data-o="prec" title="' + (s.pos > 0 ? 'Proposition précédente' : 'Carte d’origine') + '"' + (s.pos < 0 || s._applique ? ' disabled' : '') + '>◀</button>' +
+        '<span class="opt-pos">' + (s.pos < 0 ? (s.surOriginal ? 'Contenu d’origine' : 'En attente de la 1<sup>re</sup> proposition') : 'Proposition <b>' + (s.pos + 1) + '</b>') + '</span>' +
+        '<button type="button" class="as-btn alt" data-o="suiv" title="' + (suiv ? 'Proposition suivante' : 'La proposition suivante n’est pas encore prête') + '"' + (suiv && !s._applique ? '' : ' disabled') + '>▶</button></div>';
+    }
+    h += etatTexte(s);
+    if (a) {
+      h += '<div class="opt-asso"><div class="opt-titre">' + esc(a.titre) + (a.titreGarde ? ' <small>titre gardé</small>' : '') + '</div>' + (a.ambiance ? '<div class="opt-amb">' + esc(a.ambiance) + (a.ambianceGardee ? ' <small>ambiance gardée</small>' : '') + '</div>' : '') +
+        (s.options.illustration ? '<div class="opt-img">' + esc(a.image.fr) + ' <small>' + esc(a.image.style.nom) + '</small></div>' : '') + '<p>' + esc(a.pourquoi) + '</p></div>';
+    }
+    if (s.lecture && !s.validee) h += '<div class="as-muted">Carte d’origine : titre ' + note(s.lecture.noteTitre) + ', ambiance ' + note(s.lecture.noteAmbiance) + '. ' + esc(s.lecture.avis) + '</div>';
+    h += '<div class="opt-actions">';
+    if (s.erreur && s.actif) h += '<button type="button" class="as-btn" data-o="encore">Réessayer' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
+    else if (s.actif && !s._occupe && !suiv && !s.validee) h += '<button type="button" class="as-btn" data-o="autre" title="Prépare une nouvelle association titre + ambiance + illustration">Autre proposition' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
+    if (s.pos >= 0) h += '<button type="button" class="as-btn alt" data-o="original" title="Remet le titre, l’ambiance et l’illustration de la carte d’origine (la place reste optimisée)">Revenir à l’original</button>';
+    if (!(_vue && _montrer)) h += '<button type="button" class="as-btn alt" data-o="montrer">Afficher la carte d’origine</button>';
+    else h += '<button type="button" class="as-btn alt" data-o="montrer">Masquer la carte d’origine</button>';
+    if (!s.validee) h += '<button type="button" class="as-btn opt-valider" data-o="valider" title="Coche verte : la carte est terminée. Les propositions pas encore commencées sont annulées.">Valider la carte</button>';
+    h += '</div>';
+    if (p._h !== h) { p.innerHTML = h; p._h = h; }
+  }
+
+  // Changement de carte : la fiche de la nouvelle carte s'affiche ; sa préparation reprend là où elle en était.
+  var _vu = null;
+  function suivre() {
+    var id = courante(); if (id === _vu || !id || !carteStable(id)) return;
+    _vu = id;
+    fiche(id).then(function (s) {
+      if (id !== courante()) return;
+      vue(!!(s && s.actif && !s.validee && !s.vueFermee));   // l'écran avant / après revient avec une carte en cours d'optimisation
+      rendre();
+      if (!s || !s.actif || s.validee) return;
+      if (s.pos < 0 && !s.surOriginal && prete(s, 0)) aller(s, 0); else if (_vue || (s.pos < 0 && !s.surOriginal)) avancer(s);
+    });
+  }
+
+  // ---------- Bandeau : boutons et cases ----------
+  function prixTout() {
+    var c = cases(), p = TMCost.moyenne('equilibrage') + TMCost.moyenne('avis_chatgpt');
+    if (c.titre || c.ambiance || c.illustration) p += TMCost.moyenne('associations') * 2 + (c.illustration ? (1 + avance()) * ((A() && A().priceOne()) || TMCost.moyenne('images')) + (1 + avance()) * TMCost.moyenne('cadrage') : 0);
+    return p;
+  }
+  function bandeauHtml(carteOuverte) {
+    var c = cases();
+    return '<button type="button" class="sb-b opt-b" data-a="optimiser-ajout" title="Tu choisis la carte (image ou RAW) ; le site la lit, range la place, puis propose un titre, une ambiance et une nouvelle illustration. Les avis de Claude et de ChatGPT partent tout seuls.">Ajouter une carte et l’optimiser' + TMCost.indice('associations', 1, prixTout() + TMCost.moyenne('import')) + '</button>' +
+      (carteOuverte ? '<button type="button" class="sb-b opt-b" data-a="optimiser" title="Même chose sur la carte affichée">Optimiser cette carte' + TMCost.indice('associations', 1, prixTout()) + '</button>' : '') +
+      '<span class="opt-cases" title="Ce que l’optimisation a le droit de changer (choix gardé)">' + [['titre', 'Titre'], ['ambiance', 'Ambiance'], ['illustration', 'Illustration']].map(function (x) {
+        return '<label><input type="checkbox" data-opt-case="' + x[0] + '"' + (c[x[0]] ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</span>';
+  }
+  document.addEventListener('change', function (ev) {
+    var k = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-opt-case'); if (!k) return;
+    var c = cases(); c[k] = ev.target.checked; lsSet(LS_CASES, JSON.stringify(c)); if (window.TMSeries) TMSeries.majBande();
+  });
+  function ajouter() {
+    var fi = document.createElement('input'); fi.type = 'file'; fi.id = 'opt-fichier'; fi.accept = 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp'; fi.style.display = 'none';
+    fi.onchange = function () { var f = fi.files && fi.files[0]; fi.remove(); if (f) importer(f); };
+    document.body.appendChild(fi); fi.click();
+  }
+  function importer(f) {
+    var s = TMSeries.serieVue();
+    return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers([f], s ? { serie: s, aLaSuite: true, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
+      var lot = TMSeries.lot(), it = lot && lot.items && lot.items[0];
+      if (!it || !it.id || it.etat === 'erreur') return;
+      return (courante() === it.id ? Promise.resolve() : TMSeries.construire(it.id)).then(demarrer);
+    });
+  }
+
+  // ---------- Paramètres ----------
+  function reglages() {
+    var host = el('stab-params'); if (!host || el('optim-section')) return;
+    var d = document.createElement('div'); d.className = 'smod-section'; d.id = 'optim-section';
+    d.innerHTML = '<div class="smod-section-title">Optimisation des cartes</div>' +
+      '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[0, '0 : seulement la première'], [1, '1 : la suivante se prépare pendant que tu regardes'], [2, '2 d’avance'], [4, '4 : les quatre premières, l’une après l’autre']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="smod-label">Titre, ambiance et illustration préparés à l’avance pour la carte affichée. Valider la carte annule ce qui n’est pas commencé.</div>' +
+      '<label class="smod-label opt-regl"><input type="checkbox" id="optim-suivante"> La coche verte (« terminée ») ouvre tout de suite la prochaine carte non cochée de la série</label>';
+    host.appendChild(d);
+    el('optim-avance').value = String(avance());
+    el('optim-avance').onchange = function () { lsSet(LS_AVANCE, this.value); var s = memoire[courante()]; if (s && s.actif && _vue) avancer(s); if (window.TMSeries) TMSeries.majBande(); };
+    el('optim-suivante').checked = cocheSuivante();
+    el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? '1' : null); };
+  }
+  function init() { panneau(); reglages(); setInterval(suivre, 700); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  window.TMOptim = { demarrer: demarrer, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
+    cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
+})();

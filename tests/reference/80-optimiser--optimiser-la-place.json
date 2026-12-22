@@ -1,0 +1,801 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "annulations": 1,
+  "annule": true,
+  "apres": {
+   "image": 290,
+   "textes": [
+    66,
+    46,
+    24,
+    28,
+    28,
+    28
+   ]
+  },
+  "avant": {
+   "image": 303,
+   "textes": [
+    66,
+    46,
+    24,
+    27,
+    22,
+    28
+   ]
+  },
+  "deuxiemeClicIdentique": true,
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_bodyF": 1,
+      "_ergoVP": true,
+      "_hmode": 1,
+      "_imgH": {
+       "b": -16,
+       "t": 43,
+       "tpl": "blue_normal"
+      },
+      "_place": 1,
+      "_t28": 1,
+      "color": "#ffffff",
+      "height": 1126,
+      "name": "Base",
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "element": "templates/blue_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Bleue",
+      "params": "allimages",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv27",
+     "nom": "Cadre : Carte Bleue"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "Sans prérequis",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "13",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_ajustCadre": true,
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "BACTÉRIES MIMÉTIQUES",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 220
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 782
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_align": "left",
+      "_alignPlace": true,
+      "_evit": 4,
+      "_evitBord": -4,
+      "_evitPlace": -12,
+      "_flow": {
+       "key": "Gagnez 2 plantes. 1 PV par groupe de 3 microbes sur cette carte.|28|4|Pagella|normal|normal|564|0",
+       "lines": [
+        {
+         "by": 833,
+         "cx": 349,
+         "t": "Gagnez 2 plantes. 1 PV par"
+        },
+        {
+         "by": 865,
+         "cx": 338,
+         "t": "groupe de 3 microbes sur"
+        },
+        {
+         "by": 897,
+         "cx": 246,
+         "t": "cette carte."
+        }
+       ],
+       "x0": 182,
+       "y0": 833
+      },
+      "_frame": {
+       "dy": -3,
+       "h": 97.15999999999997,
+       "ty": -24
+      },
+      "_overflow": false,
+      "color": "#000000",
+      "data": "Gagnez 2 plantes. 1 PV par groupe de 3 microbes sur cette carte.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 564,
+      "x": 182,
+      "y": 833
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_evit": 4,
+      "_evitBord": -4,
+      "_evitPlace": -12,
+      "_flow": {
+       "key": "(Effet : Lorsque vous jouez une carte avec un badge Plante, Animal ou Microbe, y compris celui-ci, ajoutez 1 microbe à N’IMPORTE QUELLE carte.)|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 346,
+         "cx": 414,
+         "t": "(Effet : Lorsque vous jouez une carte avec un badge"
+        },
+        {
+         "by": 378,
+         "cx": 414,
+         "t": "Plante, Animal ou Microbe, y compris celui-ci,"
+        },
+        {
+         "by": 410,
+         "cx": 414,
+         "t": "ajoutez 1 microbe à N’IMPORTE QUELLE carte.)"
+        }
+       ],
+       "x0": 413,
+       "y0": 346
+      },
+      "_frame": {
+       "dy": -3,
+       "h": 97.16000000000003,
+       "ty": -24
+      },
+      "_overflow": false,
+      "color": "#000000",
+      "data": "(Effet : Lorsque vous jouez une carte avec un badge Plante, Animal ou Microbe, y compris celui-ci, ajoutez 1 microbe à N’IMPORTE QUELLE carte.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 413,
+      "y": 346
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 2 lignes + PV",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 150,
+      "y": 948
+     },
+     "id": "dragdropdiv9",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "_frame": {
+       "h": 99,
+       "ty": -24
+      },
+      "_overflow": false,
+      "color": "#000000",
+      "data": "En mimant la génétique environnante, elles augmentent leurs chances d’adaptation",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 472,
+      "x": 316,
+      "y": 973
+     },
+     "id": "dragdropdiv10",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Colon",
+      "_man": true,
+      "_rowF": 1,
+      "_uid": "umxj3ei32931ez",
+      "element": "misc/colon",
+      "height": 47,
+      "locked": false,
+      "name": "Deux-points",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 9,
+      "x": 513,
+      "y": 255
+     },
+     "id": "dragdropdiv11",
+     "nom": "Deux-points"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_auto": false,
+      "_tagSrc": true,
+      "element": "tags/microbe",
+      "height": 110,
+      "name": "Microbe",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv12",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_auto": false,
+      "_tagSrc": true,
+      "element": "tags/science",
+      "height": 110,
+      "name": "Science",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv13",
+     "nom": "Science"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Third Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_man": true,
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021001,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "L"
+      },
+      "element": "tags/plant",
+      "height": 78,
+      "name": "Plante",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 180,
+      "y": 240
+     },
+     "id": "dragdropdiv14",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Slash",
+      "_auto": false,
+      "_man": true,
+      "_rowA": "umxj3ei32931ez",
+      "_top": true,
+      "element": "misc/bar",
+      "height": 78,
+      "name": "Slash",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 29,
+      "x": 264,
+      "y": 240
+     },
+     "id": "dragdropdiv15",
+     "nom": "Slash"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_man": true,
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000028002,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "_top": true,
+      "element": "tags/animal",
+      "height": 78,
+      "name": "Animal",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 299,
+      "y": 240
+     },
+     "id": "dragdropdiv16",
+     "nom": "Animal"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Slash",
+      "_auto": false,
+      "_man": true,
+      "_rowA": "umxj3ei32931ez",
+      "_top": true,
+      "element": "misc/bar",
+      "height": 78,
+      "name": "Slash",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 29,
+      "x": 383,
+      "y": 240
+     },
+     "id": "dragdropdiv17",
+     "nom": "Slash"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_man": true,
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000035003,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "_top": true,
+      "element": "tags/microbe",
+      "height": 78,
+      "name": "Microbe",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 418,
+      "y": 240
+     },
+     "id": "dragdropdiv18",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_man": true,
+      "_resSrc": "microbe",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000042004,
+       "row": "pos"
+      },
+      "_top": true,
+      "_uid": "umxj3ei41367k8",
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "R"
+      },
+      "element": "resources/microbe",
+      "height": 78,
+      "name": "Microbe",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 539,
+      "y": 240
+     },
+     "id": "dragdropdiv19",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Asterisk",
+      "_ast": {
+       "m": "after",
+       "rule": "",
+       "t": "umxj3ei41367k8"
+      },
+      "_auto": false,
+      "element": "misc/asterisc",
+      "height": 39,
+      "lockedRatio": true,
+      "name": "Astérisque",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 39,
+      "x": 611,
+      "y": 228
+     },
+     "id": "dragdropdiv21",
+     "nom": "Astérisque"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_ax": 84,
+      "_ay": 770,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_ord": 0,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000056005,
+       "row": "pos",
+       "vert": true,
+       "vk": 2.15
+      },
+      "_sw": 165,
+      "_vertPlace": true,
+      "element": "resources/plant",
+      "height": 168,
+      "name": "Plante",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 84,
+      "y": 770
+     },
+     "id": "dragdropdiv22",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "Fond PV",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv23",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inVP": true,
+      "_resSrc": "microbe",
+      "_sm": {
+       "g": "",
+       "n": 3,
+       "o": 1797000000063006,
+       "row": "pos"
+      },
+      "_vpSig": "1_for",
+      "_vpx": 542,
+      "_vpy": 836,
+      "element": "resources/microbe",
+      "height": 58,
+      "name": "Microbe",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 112,
+      "x": 634,
+      "y": 916
+     },
+     "id": "dragdropdiv25",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1_for",
+      "element": "VPs/1_for",
+      "height": 223,
+      "locked": true,
+      "name": "1 PV par…",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv24",
+     "nom": "1 PV par…"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "big": 0.05,
+     "cost": 14,
+     "count": 0,
+     "ecart": 1,
+     "gain": 10.75,
+     "gain1": 1.67,
+     "gainNeeded": 1.5230263157894735,
+     "gainUses": 6.68,
+     "gained": 17.43,
+     "headline": "Avec 4 utilisations : valeur 17 M€ · prix réel 16 M€ · écart +1 M€. Rentable au bout de 4 utilisations.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "2 × 2,38 M€",
+       "id": "dragdropdiv22",
+       "key": "plants",
+       "label": "2 plantes",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 4.75,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Microbe",
+       "tag": "microbe",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Science",
+       "tag": "science",
+       "v": 5
+      }
+     ],
+     "loss": 0,
+     "mode": "engine",
+     "net": 0.5584999999999987,
+     "netMinus": -2.6145000000000014,
+     "netPlus": 3.731499999999997,
+     "paid": 16,
+     "price": 16,
+     "redBig": 0.8715,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "target": [
+      2,
+      4,
+      6
+     ],
+     "uncounted": [],
+     "unknown": [],
+     "uses": 4,
+     "usesDef": 4,
+     "usesRange": false,
+     "usesTest": false,
+     "value": 16.5585,
+     "valueRaw": 17.43,
+     "variance": false,
+     "verdict": [
+      "ok",
+      "Équilibrée"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5,
+     "x": 4
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cardRes": [
+       "microbe",
+       "science",
+       "animal"
+      ],
+      "cost": 13,
+      "costId": "dragdropdiv2",
+      "engine": {
+       "confident": true,
+       "gain": 1.67,
+       "keys": [
+        "vp"
+       ],
+       "kind": "effect",
+       "label": "effet : 1 microbe sur cette carte (0,33 PV chacun)",
+       "reasoning": "",
+       "uses": 4
+      },
+      "items": [
+       {
+        "id": "dragdropdiv22",
+        "key": "plants",
+        "label": "2 plantes",
+        "qty": 2
+       }
+      ],
+      "kind": "active",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "microbe",
+       "science"
+      ],
+      "vpPerRes": true
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "blue_normal",
+   "textes": {
+    "cost": "13",
+    "description": "Gagnez 2 plantes. 1 PV par groupe de 3 microbes sur cette carte.",
+    "effects": [
+     "(Effet : Lorsque vous jouez une carte avec un badge Plante, Animal ou Microbe, y compris celui-ci, ajoutez 1 microbe à N’IMPORTE QUELLE carte.)"
+    ],
+    "flavor": "En mimant la génétique environnante, elles augmentent leurs chances d’adaptation",
+    "flavorId": "dragdropdiv10",
+    "kind": "active",
+    "tags": [
+     "Microbe",
+     "Science"
+    ],
+    "template": "blue_normal",
+    "title": "BACTÉRIES MIMÉTIQUES",
+    "titleId": "dragdropdiv4"
+   }
+  }
+ }
+}

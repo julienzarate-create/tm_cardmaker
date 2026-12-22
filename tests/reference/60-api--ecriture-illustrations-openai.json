@@ -22,9 +22,25 @@
       "_artIdea": "Idée 2",
       "_artPrompt": "A scene number 2",
       "_atlId": "i1",
+      "_lum": {
+       "c": 0,
+       "l": 40
+      },
+      "_sujet": [
+       0.1,
+       0.2,
+       0.5,
+       0.8
+      ],
+      "_sujetPos": [
+       76,
+       149,
+       676,
+       508
+      ],
       "alpha": 100,
       "filename": "illustration générée",
-      "height": 506,
+      "height": 508,
       "iNum": 0,
       "params": "allimages clipimages",
       "sheight": 300,
@@ -32,9 +48,9 @@
       "sx": 0,
       "sy": 0,
       "type": "userFile",
-      "width": 675,
+      "width": 676,
       "x": 76,
-      "y": 163
+      "y": 149
      },
      "id": "dragdropdiv10",
      "nom": "Local:illustration générée"
@@ -364,19 +380,19 @@
    "Atelier d’imagesAutres styles",
    "≈ 0,072 €",
    "Environ 0,018 € par image + quelques centimes de Claude pour les idées.",
-   "Charte officielle (photo réaliste)",
+   "Style inventé 1",
    "Idée 1",
    "Peaufiner",
-   "Peinture sur velours noir",
+   "Style inventé 2",
    "Idée 2",
    "Peaufiner",
-   "Pixel art 16 bits façon Super Nintendo",
+   "Style inventé 3",
    "Idée 3",
    "Peaufiner",
-   "Rendu en argile blanche",
+   "Style inventé 4",
    "Idée 4",
    "Peaufiner",
-   "Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).",
+   "Clic sur une image = elle remplace tout de suite l’illustration de la carte, quelle qu’elle soit, avec son sujet centré et sa luminosité réglée (Ctrl+Z pour annuler).",
    "Toutes mes images (4)",
    "4 images prêtes : clique sur celle que tu veux.",
    "Claude : 1 appel(s), 0,073 € au total (import, équilibrage et écriture)."
@@ -390,7 +406,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : aucun\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : SERRE\nTexte d’ambiance actuel : (vide)\n\nImagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. Chacune doit être ICONIQUE (règles ci-dessous). Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : Charte officielle (photo réaliste), Peinture sur velours noir, Pixel art 16 bits façon Super Nintendo, Rendu en argile blanche. Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit. Jamais de texte ni de chiffre dans l’image. Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des 4 idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. Le DÉCOR et la PALETTE suivent le sujet de la carte (Terre, campagne, mer, ville, intérieur, espace, lune…) : la planète Mars et ses tons rouille seulement si le sujet l’appelle. RÉFÉRENCES PROTÉGÉES : si l’auteur cite un personnage, une créature, une mascotte ou une œuvre de marque (ex. un Pokémon, un héros de dessin animé), ne la nomme JAMAIS dans \"prompt\" et ne reproduis pas son apparence exacte ni ses signes distinctifs (couleurs exactes, marques sur les joues, forme de queue, costume, logo). Invente à la place une créature ou un personnage ORIGINAL qui en garde l’esprit, décrit en détail : animal réel d’inspiration (ex. écureuil, chinchilla), morphologie, couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor. PERSONNES RÉELLES : si l’idée de l’auteur nomme une personne réelle (ex. une personnalité publique), garde son NOM tel quel dans CHAQUE idée, en français dans \"fr\" et en anglais dans \"prompt\" (ex. « Barack Obama giving a speech under a dome »), sans le remplacer par « un dirigeant » ou « un orateur ». Cette exception ne vaut que pour les personnes réelles, jamais pour un personnage de fiction, une mascotte ou une marque. \"fr\" = l’idée en 6 à 12 mots en français. \"prompt\" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste (une personne réelle nommée par l’auteur garde son nom), sans texte écrit dans l’image.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : aucun\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : SERRE\nTexte d’ambiance actuel : (vide)\n\nImagine 4 illustrations pour cette carte, à partir du titre, du type de carte, des effets et du texte d’ambiance. Les 4 dessins doivent être VRAIMENT différents : 4 idées différentes (autre sujet, autre moment, autre point de vue), pas quatre fois le même sujet habillé autrement, et 4 styles pertinents pour la carte. On doit comprendre le sujet au premier coup d’œil, sur une carte tenue en main. Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit. Jamais de texte ni de chiffre dans l’image. Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des 4 idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. Le DÉCOR et la PALETTE suivent le sujet de la carte (Terre, campagne, mer, ville, intérieur, espace, lune…) : la planète Mars et ses tons rouille seulement si le sujet l’appelle. RÉFÉRENCES PROTÉGÉES : si l’auteur cite un personnage, une créature, une mascotte ou une œuvre de marque (ex. un Pokémon, un héros de dessin animé), ne la nomme JAMAIS dans \"prompt\" et ne reproduis pas son apparence exacte ni ses signes distinctifs (couleurs exactes, marques sur les joues, forme de queue, costume, logo). Invente à la place une créature ou un personnage ORIGINAL qui en garde l’esprit, décrit en détail : animal réel d’inspiration (ex. écureuil, chinchilla), morphologie, couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor. PERSONNES RÉELLES : si l’idée de l’auteur nomme une personne réelle (ex. une personnalité publique), garde son NOM tel quel dans CHAQUE idée, en français dans \"fr\" et en anglais dans \"prompt\" (ex. « Barack Obama giving a speech under a dome »), sans le remplacer par « un dirigeant » ou « un orateur ». Cette exception ne vaut que pour les personnes réelles, jamais pour un personnage de fiction, une mascotte ou une marque. \"fr\" = l’idée en 6 à 12 mots en français. \"prompt\" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image, sans parler du style. \"style\" = le nom du style en français (2 à 5 mots). \"styleConsigne\" = la consigne de style EN ANGLAIS pour le générateur d’images (15 à 35 mots : technique, matière, trait, lumière, palette). Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). Jamais le nom d’un artiste, d’un studio, d’une marque ou d’une œuvre dans la consigne. ",
          "type": "text"
         }
        ],
@@ -413,11 +429,19 @@
             },
             "prompt": {
              "type": "string"
+            },
+            "style": {
+             "type": "string"
+            },
+            "styleConsigne": {
+             "type": "string"
             }
            },
            "required": [
             "fr",
-            "prompt"
+            "prompt",
+            "style",
+            "styleConsigne"
            ],
            "type": "object"
           },
@@ -455,7 +479,7 @@
     "corps": {
      "model": "gpt-image-2.6-flare",
      "n": 1,
-     "prompt": "A scene number 1. Art style: realistic photograph, like a real photo, natural light, true-to-life colors. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Group the whole main subject in the middle of that 1.83:1 area, small enough to fill only its central half, with plain background scenery all around it: the image will often be zoomed in about 2x, so nothing important may be placed outside the central half.",
+     "prompt": "A scene number 1. Art style: invented style number 1. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
      "quality": "medium",
      "size": "1536x1024"
     },
@@ -470,7 +494,7 @@
     "corps": {
      "model": "gpt-image-2.6-flare",
      "n": 1,
-     "prompt": "A scene number 2. Art style: kitsch painting on black velvet, glowing saturated colors on a deep black background, soft airbrushed glow. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Group the whole main subject in the middle of that 1.83:1 area, small enough to fill only its central half, with plain background scenery all around it: the image will often be zoomed in about 2x, so nothing important may be placed outside the central half.",
+     "prompt": "A scene number 2. Art style: invented style number 2. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
      "quality": "medium",
      "size": "1536x1024"
     },
@@ -485,7 +509,7 @@
     "corps": {
      "model": "gpt-image-2.6-flare",
      "n": 1,
-     "prompt": "A scene number 3. Art style: detailed 16-bit pixel art, limited palette, crisp visible pixels, retro video game look. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Group the whole main subject in the middle of that 1.83:1 area, small enough to fill only its central half, with plain background scenery all around it: the image will often be zoomed in about 2x, so nothing important may be placed outside the central half.",
+     "prompt": "A scene number 3. Art style: invented style number 3. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
      "quality": "medium",
      "size": "1536x1024"
     },
@@ -500,13 +524,89 @@
     "corps": {
      "model": "gpt-image-2.6-flare",
      "n": 1,
-     "prompt": "A scene number 4. Art style: white clay render, every object in matte unpainted white clay, soft ambient occlusion, monochrome sculpture look. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Group the whole main subject in the middle of that 1.83:1 area, small enough to fill only its central half, with plain background scenery all around it: the image will often be zoomed in about 2x, so nothing important may be placed outside the central half.",
+     "prompt": "A scene number 4. Art style: invented style number 4. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
      "quality": "medium",
      "size": "1536x1024"
     },
     "entetes": {
      "authorization": "Bearer cle-de-test-openai",
      "content-type": "application/json"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.anthropic.com/v1/messages",
+    "corps": {
+     "max_tokens": 2000,
+     "messages": [
+      {
+       "content": [
+        {
+         "source": {
+          "data": "(image 5284 car., sha256 ef11fe78497017a6)",
+          "media_type": "image/jpeg",
+          "type": "base64"
+         },
+         "type": "image"
+        },
+        {
+         "text": "Où est le sujet principal ?",
+         "type": "text"
+        }
+       ],
+       "role": "user"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "output_config": {
+      "effort": "low",
+      "format": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "sujet": {
+          "type": "string"
+         },
+         "x0": {
+          "type": "number"
+         },
+         "x1": {
+          "type": "number"
+         },
+         "y0": {
+          "type": "number"
+         },
+         "y1": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "sujet",
+         "x0",
+         "y0",
+         "x1",
+         "y1"
+        ],
+        "type": "object"
+       },
+       "type": "json_schema"
+      }
+     },
+     "system": [
+      {
+       "cache_control": {
+        "type": "ephemeral"
+       },
+       "text": "Tu regardes une illustration de carte de jeu de société. Donne le rectangle qui contient le SUJET PRINCIPAL ENTIER (ce que l’œil regarde en premier : personnage, animal, objet, bâtiment, vaisseau, planète…), avec ce qu’il tient ou touche s’il fait partie de l’action. Le décor (ciel, sol, paysage, foule au loin, lueurs) n’en fait pas partie. S’il y a un petit groupe qui forme le sujet, prends le groupe entier. Coordonnées de 0 à 1000 : x de gauche à droite, y de haut en bas.",
+       "type": "text"
+      }
+     ]
+    },
+    "entetes": {
+     "anthropic-dangerous-direct-browser-access": "true",
+     "anthropic-version": "2026-10-21",
+     "content-type": "application/json",
+     "x-api-key": "cle-de-test-claude"
     },
     "methode": "POST"
    }

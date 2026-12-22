@@ -7,7 +7,7 @@ function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 // Mémoire du navigateur (localStorage) sans jamais planter : lsSet(k, null) efface ; renvoie false si l'écriture échoue (mémoire pleine).
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { if (v !== null && window.TMMemoire && /quota/i.test(e && e.name)) TMMemoire.echec(e); return false; } }
 // Textes par défaut connus pour un rôle (« description », « flavor », « card_name », « effect_action »), en français et en anglais.
 function knownTexts(key) {
   var out = [];
@@ -87,9 +87,9 @@ var TMErreurApi = {
 var TMCost = {
   LS: 'tm_depenses_api', MAX: 400,
   NOMS: { import: 'Import d’une carte', equilibrage: 'Avis Claude (équilibrage)', avis_chatgpt: 'Avis ChatGPT (OpenAI)', generateur: 'Générateur de cartes', titres: 'Titres', ambiance: 'Textes d’ambiance',
-    verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', serie: 'Analyse de série (pistes de Claude)', images: 'Illustrations (OpenAI)', clarte: 'Clarté du texte', autre: 'Autre' },
+    verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', serie: 'Analyse de série (pistes de Claude)', images: 'Illustrations (OpenAI)', clarte: 'Clarté du texte', associations: 'Propositions titre + ambiance + illustration', cadrage: 'Centrage du sujet d’une illustration', autre: 'Autre' },
   // Estimation par défaut d'un clic (en $), utilisée tant qu'il n'y a pas d'historique pour ce bouton.
-  DEFAUT: { import: 0.08, equilibrage: 0.12, avis_chatgpt: 0.04, generateur: 0.1, titres: 0.03, ambiance: 0.02, verification: 0.02, idees: 0.02, serie: 0.06, images: 0.02, clarte: 0.05 },
+  DEFAUT: { import: 0.08, equilibrage: 0.12, avis_chatgpt: 0.04, generateur: 0.1, titres: 0.03, ambiance: 0.02, verification: 0.02, idees: 0.02, serie: 0.06, images: 0.02, clarte: 0.05, associations: 0.05, cadrage: 0.01 },
   liste: function () { try { var l = JSON.parse(localStorage.getItem(TMCost.LS) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } },
   noter: function (genre, usd, n) {
     if (!(usd >= 0)) return;

@@ -88,15 +88,19 @@ var TMZoomAuto = (function () {
   // carte) : seule la hauteur comptait et la carte pouvait rapetisser sans raison.
   function espaceLibre(st) {
     var area = document.getElementById('canvas-area'); if (!area) return null;
-    var ar = area.getBoundingClientRect(), autres = 0;
+    var ar = area.getBoundingClientRect(), autres = 0, deux = false;
     Array.prototype.forEach.call(area.children, function (el) {
       if (el === st) return;
+      // Écran avant / après (js/optimiser-carte.js) : la carte d'origine a la même largeur que la carte : l'espace est partagé en deux.
+      if (el.id === 'opt-original') { deux = getComputedStyle(el).display !== 'none'; return; }
       var cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') return;
-      autres += el.getBoundingClientRect().width + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0);
+      // La poignée des Calques est poussée à droite (margin-left: auto) : cette marge est justement l'espace LIBRE, pas une largeur prise.
+      autres += el.getBoundingClientRect().width + (el.id === 'resize-far-right' ? 6 : parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0);
     });
     var sc = getComputedStyle(st), ac = getComputedStyle(area);
     var larg = ar.width - (parseFloat(ac.paddingLeft) || 0) - (parseFloat(ac.paddingRight) || 0) - autres - (parseFloat(sc.paddingLeft) || 0) - (parseFloat(sc.paddingRight) || 0) - 14;
+    if (deux) larg = (larg - 14) / 2;
     var bas = Math.min(window.innerHeight, ar.bottom > ar.top + 100 ? ar.bottom : window.innerHeight);
     var haut = bas - Math.max(ar.top, st.getBoundingClientRect().top) - (parseFloat(sc.paddingTop) || 0) - (parseFloat(sc.paddingBottom) || 0) - 8;
     return { l: larg, h: haut };
@@ -119,6 +123,7 @@ var TMZoomAuto = (function () {
       z = Math.max(0.3, Math.min(2, Math.floor(z * 100) / 100));
       w.style.zoom = String(z);
       _syncZoomSlider();
+      if (window.TMOptim) TMOptim.ajusterOriginal();
       if (window._saveLayoutFn) window._saveLayoutFn();
       return true;
     } catch (e) { console.warn('[TM]', e); return false; }
