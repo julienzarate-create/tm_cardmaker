@@ -1,0 +1,24 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "3": [
+   {
+    "n": 3
+   }
+  ],
+  "-1": [
+   {
+    "n": 1,
+    "neg": true,
+    "negIn": true
+   }
+  ],
+  "-2": [
+   {
+    "n": 2,
+    "neg": true,
+    "negIn": true
+   }
+  ]
+ }
+}

@@ -478,7 +478,7 @@ E.setAstValue = function (id, v) {
 E.applyTitle = function (txt) {
   var ro = roles(); if (!ro.title) return false;
   var l = L(ro.title), up = String(txt || "").toLocaleUpperCase("fr-FR");
-  if (!l._titleH) l._titleH = l.width > 700 ? 48 : 46;
+  if (!l._titleH) l._titleH = Number(l.height) === 50 ? 50 : l.width > 700 ? 48 : 46;   // point 275 : 50 sur les nouvelles cartes
   // Points 301 et 303 : le calque garde sa taille native ; un titre long est réduit au dessin (E.titreVue), sur une ligne.
   // Point 158 : sans « Taille automatique du titre », la taille choisie à la main est gardée.
   l.data = up; if (E.titreAuto && E.titreAuto()) l.height = l._titleH;

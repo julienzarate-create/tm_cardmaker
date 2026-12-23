@@ -7,6 +7,8 @@
 //  - Les propositions (les mêmes que dans la colonne Écriture) s'affichent ici, toutes visibles ; un clic = sur la carte.
 //  - Avis de Claude et de ChatGPT : une ligne chacun (« Validé par Claude » ou le changement demandé, avec « Appliquer » et
 //    « Pourquoi ? ») ; un clic sur la ligne ouvre l'avis complet.
+//  - Point 277 (23 décembre) : un texte de la carte est sélectionné : ses réglages rapides apparaissent sous les avis (taille du
+//    titre et de l'ambiance, taille par défaut, centrer, cadre de l'effet et de la description) ; ils partent avec la sélection.
 // Rien n'est écrit dans la carte ni dans le RAW par ce fichier : il se sert des outils existants. La zone disparaît quand la
 // place manque (moins de 200 px) : tout reste dans la colonne de droite.
 // ============================================================
@@ -39,6 +41,7 @@
         '<div class="zr-duo"><button type="button" class="as-btn alt as-compact" data-zr="alertes" title="Zébrures rouges = blancs cramés, bleues = noirs bouchés. Seulement à l’écran, jamais sur l’image exportée">Alertes</button>' +
         '<button type="button" class="as-btn alt as-compact" data-zr="zero" title="Luminosité, contraste et vignettage remis à 0">Zéro</button></div><div class="zr-alv" id="zr-alv"></div></div></div>' +
       '<div class="zr-bloc" data-z="ambiance"><button type="button" class="as-btn" data-zr="f"></button></div>' +
+      '<div class="zr-bloc cache" data-z="texte"></div>' +
       '<div class="zr-props cache" id="zr-props"></div>' + modifHtml();
     document.body.appendChild(z);
     // La zone n'est pas la carte : ni sélection perdue, ni glisser, ni touche de l'éditeur.
@@ -76,12 +79,72 @@
     else if (a === 'avis') { if (k === 'gpt') TMAvisGPT.lancer(); else TMBalance.startBackground(); }
     else if (a === 'voir') { if (k === 'gpt') TMAvisGPT.revoir(); else TMBalance.revoir(); }
     else if (a === 'pourquoi') pourquoi[k] = !pourquoi[k];
+    else if (a.indexOf('tx-') === 0) reglerTexte(a.slice(3));
     sigs = {}; maj();
   }
   function remplir() {
     if (remplit) return;
     remplit = true; errRempl = ''; maj();
     TMAtelier.remplirCarte().catch(function (e) { return (e && e.message) || String(e); }).then(function (m) { remplit = false; errRempl = m || ''; if (m) E.toast(m); sigs = {}; maj(); });
+  }
+
+  // ---------- Réglages rapides du texte sélectionné (277) ----------
+  var AMBIANCE_H = 28, NOMS_TEXTE = { titre: 'Titre', ambiance: 'Texte d’ambiance', effet: 'Texte d’effet', description: 'Description', libre: 'Zone de texte' };
+  // { id, l, genre } du texte sélectionné, ou null (coût, FAN MADE, prérequis : rien à régler ici).
+  function texteChoisi() {
+    var id = typeof selectedLayerId !== 'undefined' ? selectedLayerId : null, l = id && aLayers[id]; if (!l || l.type !== 'text') return null;
+    if (E.isTitle(l)) return { id: id, l: l, genre: 'titre' };
+    if (!E.textHasHandles(l)) return null;
+    var g = l.role || guessRole(l);
+    return { id: id, l: l, genre: g === 'flavor' ? 'ambiance' : g === 'effect' || g === 'effect2' ? 'effet' : g === 'description' ? 'description' : 'libre' };
+  }
+  // Tailles : r = réglée, v = celle qu'on voit (un texte trop long est réduit pour tenir), d = par défaut.
+  function tailles(t) {
+    if (t.genre === 'titre') return { r: Number(t.l.height), v: Number(E.titreVue(t.l).height), d: E.titreDefaut(t.l) };
+    var h = Number(t.l.height) || AMBIANCE_H; return { r: vertical() ? h : Number(t.l._hzH0) || h, v: h, d: AMBIANCE_H };
+  }
+  function poserTaille(t, h) {
+    h = Math.max(t.genre === 'titre' ? 20 : 18, Math.min(t.genre === 'titre' ? 90 : 48, Math.round(h)));
+    t.l.height = h;
+    if (t.genre === 'ambiance') { if (vertical()) E.layoutFlavor(); else { t.l._hzH0 = h; E.hzLayoutAll(); } }
+  }
+  function centrer(t) {
+    if (t.genre === 'effet' || t.genre === 'description') E.setAlign(t.id, 'center');
+    else if (t.l.justify !== 'center') { var f = E.frameRect(t.l, true); t.l.justify = 'center'; t.l.x = f.x + f.w / 2; }
+    if (t.genre === 'ambiance' && !t.l._frame) { delete t.l._hzW; if (vertical()) E.layoutFlavor(); else E.hzLayoutAll(); }
+    else if (vertical()) E.centrerCadre(t.id);
+  }
+  // Même calcul qu'une poignée tirée à la souris ; en largeur, le cadre garde son milieu.
+  function cadre(t, dw, dh) {
+    var f = E.frameRect(t.l), asc = Number(t.l.y) - E.textBounds(t.l).y;
+    var g = { x: Math.round(f.x - dw / 2), y: f.y, w: Math.max(60, f.w + dw), h: Math.max(30, f.h + dh) };
+    E.setFrame(t.l, { x: g.x, y: g.y, w: g.w, h: g.h, asc: asc }); E.fitFrame(t.l, g);
+  }
+  function reglerTexte(a) {
+    var t = texteChoisi(); if (!t) return;
+    var n = tailles(t);
+    // Un texte réduit pour tenir : « − » part de la taille qu'on voit, sinon le bouton semblerait ne rien faire.
+    if (a === 'moins') poserTaille(t, (n.v < n.r - 0.05 ? Math.ceil(n.v) : n.r) - 1);
+    else if (a === 'plus') poserTaille(t, n.r + 1);
+    else if (a === 'defaut') poserTaille(t, n.d);
+    else if (a === 'centrer') centrer(t);
+    else cadre(t, a === 'etroit' ? -20 : a === 'large' ? 20 : 0, a === 'bas' ? -16 : a === 'haut' ? 16 : 0);
+    ['x', 'y', 'width', 'height'].forEach(function (k) { var i = el('input' + k); if (i && t.l[k] !== undefined) i.value = Math.round(t.l[k] * 10) / 10; });
+    drawProject(); saveToHistory();
+  }
+  function px(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
+  function barreTexte(t) {
+    var b = q('[data-z="texte"]'); b.classList.toggle('cache', !t); if (!t) { ecrire(b, ''); return; }
+    function bt(a, nom, titre, off) { return '<button type="button" class="as-btn alt as-compact" data-zr="tx-' + a + '" title="' + titre + '"' + (off ? ' disabled' : '') + '>' + nom + '</button>'; }
+    var h = '<b class="zr-tx-nom">' + NOMS_TEXTE[t.genre] + '</b>', centre = bt('centrer', 'Centrer', t.genre === 'ambiance' ? 'Remet le texte d’ambiance et sa ligne au milieu de la place libre' : 'Texte centré, et son cadre au milieu de la place libre (les icônes ne bougent pas)');
+    if (t.genre === 'titre' || t.genre === 'ambiance') {
+      var n = tailles(t), reduit = n.v < n.r - 0.05;
+      h += '<div class="zr-tx-taille">' + bt('moins', '−', 'Plus petit') + '<span title="' + (reduit ? 'Réglé à ' + px(n.r) + ' px, réduit pour tenir sur la carte' : 'Taille du texte') + '">' + px(n.v) + ' px' + (reduit ? '<small>réduit pour tenir</small>' : '') + '</span>' +
+        bt('plus', '+', reduit ? 'Le texte touche déjà les bords : raccourcis-le pour l’agrandir' : 'Plus grand', reduit) + '</div>' + bt('defaut', 'Taille par défaut (' + n.d + ')', 'Remet le texte à sa taille normale', n.r === n.d) + (t.genre === 'ambiance' ? centre : '');
+    } else h += centre + '<div class="zr-alv">Cadre : tire ses coins orange, ou</div>' +
+      '<div class="zr-duo">' + bt('etroit', 'Moins large', 'Cadre moins large, son milieu ne bouge pas') + bt('large', 'Plus large', 'Cadre plus large, son milieu ne bouge pas') + '</div>' +
+      '<div class="zr-duo">' + bt('bas', 'Moins haut', 'Cadre moins haut') + bt('haut', 'Plus haut', 'Cadre plus haut') + '</div>';
+    ecrire(b, h);
   }
 
   // ---------- Modifier l'illustration (260) ----------
@@ -224,7 +287,7 @@
   // ---------- Propositions (241) ----------
   function propositions() {
     var p = el('zr-props'); p.classList.toggle('cache', !ouvert || ouvert === 'm'); panneauModif();
-    ['titre', 'avis', 'image', 'ambiance'].forEach(function (n) { q('[data-z="' + n + '"]').style.visibility = ouvert ? 'hidden' : ''; });
+    ['titre', 'avis', 'image', 'ambiance', 'texte'].forEach(function (n) { q('[data-z="' + n + '"]').style.visibility = ouvert ? 'hidden' : ''; });
     if (!ouvert || ouvert === 'm') return;
     var k = ouvert, l = R().liste(k), occ = R().occupe(k), m = R().message(), h = '';
     h += '<div class="zr-tete"><b>' + (k === 't' ? 'Titres' : k === 'f' ? 'Textes d’ambiance' : 'Illustrations') + '</b>' +
@@ -257,12 +320,15 @@
     var ro = roles(), f = null; try { f = TMFinitions.fenetre(); } catch (e) { f = null; }
     var yt = haut(ro.title && L(ro.title)), yf = haut(ro.flavor && L(ro.flavor)), yi = f ? cv.top - y0 + f.V.y * k : null;
     if (yt === null) yt = 0; if (yi === null) yi = yt + 80; if (yf === null) yf = H;
-    var col = (deux ? [['titre', yt], ['image', yi], ['ambiance', yf]] : [['titre', yt], ['avis', yt], ['image', yi], ['ambiance', yf]]).map(function (c) { var e = q('[data-z="' + c[0] + '"]'); e.style.left = '0px'; e.style.width = wg + 'px'; return { e: e, y: Math.max(0, c[1]), h: 0 }; });
+    // Zone étroite (une seule colonne) : les réglages du texte prennent la place de ceux de l'illustration.
+    var tx = texteChoisi(); barreTexte(tx); q('[data-z="image"]').classList.toggle('cache', !!tx && !deux);
+    var col = (deux ? [['titre', yt], ['image', yi], ['ambiance', yf]] : [['titre', yt], ['avis', yt], [tx ? 'texte' : 'image', yi], ['ambiance', yf]]).map(function (c) { var e = q('[data-z="' + c[0] + '"]'); e.style.left = '0px'; e.style.width = wg + 'px'; return { e: e, y: Math.max(0, c[1]), h: 0 }; });
     // À la hauteur de l'élément, sans que deux blocs se touchent : poussés vers le bas, puis vers le haut si le bas dépasse.
     col.forEach(function (c, i) { c.h = c.e.offsetHeight; if (i) c.y = Math.max(c.y, col[i - 1].y + col[i - 1].h + 8); });
     for (var i = col.length - 1, lim = H; i >= 0; i--) { col[i].y = Math.min(col[i].y, lim - col[i].h); lim = col[i].y - 8; }
     col.forEach(function (c) { c.e.style.top = Math.max(0, Math.round(c.y)) + 'px'; });
-    if (deux) { var av = q('[data-z="avis"]'); av.style.left = wg + 12 + 'px'; av.style.width = Math.round(w - wg - 12) + 'px'; av.style.top = Math.round(Math.max(0, Math.min(yt, H - av.offsetHeight))) + 'px'; }
+    if (deux) { var av = q('[data-z="avis"]'); av.style.left = wg + 12 + 'px'; av.style.width = Math.round(w - wg - 12) + 'px'; av.style.top = Math.round(Math.max(0, Math.min(yt, H - av.offsetHeight))) + 'px';
+      if (tx) { var bx = q('[data-z="texte"]'); bx.style.left = av.style.left; bx.style.width = av.style.width; bx.style.top = Math.round(Math.max(0, Math.min(av.offsetTop + av.offsetHeight + 10, H - bx.offsetHeight))) + 'px'; } }
     return true;
   }
   // Point 264 : la zone reste collée à la carte. Dès que la carte, l'écran avant / après, une colonne, le zoom ou le défilement
@@ -292,6 +358,7 @@
     if (!el('canvas-area') || !E) return;
     bati();
     ['tm-ecriture', 'tm-balance-state', 'tm-image-origine'].forEach(function (n) { document.addEventListener(n, bientot); });
+    ['pointerup', 'keyup'].forEach(function (n) { document.addEventListener(n, bientot, true); });   // point 277 : texte sélectionné ou désélectionné
     window.addEventListener('resize', suivreCarte);
     document.addEventListener('scroll', suivreCarte, { capture: true, passive: true });
     if (window.ResizeObserver) {

@@ -321,7 +321,10 @@
       var el = { x: t.x, y: t.y, w: t.w, h: t.h, boite: t.boite, ok: e.ok, alts: e.alts || [], score: e.best ? Math.round(e.best.s) : 999, apercu: apercu(R, t) };
       if (c) { el.cle = c.cle; el.lx = t.x - c.r.x * t.w / c.r.w; el.ly = t.y - c.r.y * t.h / c.r.h; el.lw = c.r.W * t.w / c.r.w; el.lh = c.r.H * t.h / c.r.h; }
       else if (e.best && e.best.nb !== undefined) { el.nombre = e.best.nb; el.ok = false; }
-      if (c && c.b.src === 'megacredit') el.n = mcValeur(R, fondC, el) || e.n;
+      if (c && c.b.src === 'megacredit') {
+        el.n = mcValeur(R, fondC, el, t.boite === undefined && !e.neg) || e.n;
+        if (typeof el.n === 'number' && el.n < 0) { el.n = -el.n; el.neg = true; el.negIn = true; }   // point 279 : « −1 » écrit dans la pièce
+      }
       else if (e.n) el.n = e.n;
       if (e.neg) el.neg = true;
       if (!el.ok) out.inconnus++;
@@ -366,10 +369,11 @@
     return true;
   }
   // Valeur écrite dans une icône M€ (même dessin que le site : chiffre centré, police Prototype).
-  function mcValeur(R, fondC, el) {
+  // signe : essayer aussi les valeurs négatives (point 279, « −1 » à « −10 » dans la pièce, hors boîte de production).
+  function mcValeur(R, fondC, el, signe) {
     var mc = R.cands.filter(function (c) { return c.b.src === 'megacredit' && c.b.putUnder === 'misc'; })[0]; if (!mc) return null;
     var r = { x: Math.round(el.lx), y: Math.round(el.ly), w: Math.round(el.lw), h: Math.round(el.lh) }, vraie = vignette(R.carte, r), best = null;
-    [''].concat(NOMBRES).forEach(function (s) {
+    [''].concat(NOMBRES, signe ? ['–1', '–2', '–3', '–4', '–5', '–6', '–7', '–8', '–9', '–10'] : []).forEach(function (s) {
       var c = toile(r.w, r.h), x = c.getContext('2d');
       x.drawImage(fondC, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h); x.drawImage(mc.im, 0, 0, r.w, r.h);
       if (s) {
@@ -380,7 +384,7 @@
       var e = ecart(vraie, vignette(c, { x: 0, y: 0, w: r.w, h: r.h }));
       if (!best || e < best.e) best = { s: s, e: e };
     });
-    return best && best.s && best.s !== 'X' ? Number(best.s) : best && best.s === 'X' ? 'X' : null;
+    return best && best.s && best.s !== 'X' ? Number(best.s.replace('–', '-')) : best && best.s === 'X' ? 'X' : null;
   }
   // PV : forme sombre (le chiffre noir) au centre de la pastille, comparée aux chiffres du site.
   var _pvForme = {};
@@ -511,7 +515,7 @@
       if (e.n !== undefined && e.n !== null && e.n !== 'X') sm.n = Number(e.n) || 1;
       if (e.n === 'X') sm.x = 'X';
       if (e.boite !== undefined && sids[e.boite]) { sm.g = sids[e.boite]; if (e.neg) sm.psg = '-'; }
-      else if (e.neg) sm.neg = true;
+      else if (e.neg) { sm.neg = true; if (e.negIn) sm.negIn = true; }
       if (Object.keys(sm).length) l._sm = sm;
       L.push(l);
     });

@@ -156,7 +156,7 @@ function basePromptLines() {
     '  short = a French title of your own, SHORT so it keeps the native title size: ideally 18 characters or fewer, never more than 22, 1 to 3 words, punchy like official Terraforming Mars titles (e.g. "Comète", "Forêt protégée", "Mines de titane"). If the original title is not coherent, invent ONE fictional explanation that ties all the effects and the art together, and title it accordingly: it may be radically different from the original. Example: "Directed Sabotage Impact" (place an ocean, raise the temperature, remove up to 6 M€ from any player, art of an explosive impact) -> an ice comet deliberately diverted onto a rival: the ice gives the ocean, the impact heats Mars, the target loses money -> short "Comète déviée".',
     '  reason = one short French sentence explaining how the proposed title justifies every effect (e.g. "La glace de la comète crée l\u2019océan, l\u2019impact réchauffe Mars, et la cible y perd des M€."). shortFlavor = a French flavor text that matches the proposed title and story, same rules as flavor (no final period, under 85 characters with VP, under 100 without), witty and in the tone of the game (e.g. "Un accident ? Personne ne pourra le prouver"); "" if the faithful flavor already fits the proposed title well.',
     '- tags: the round tag icons in the top-right corner, left to right, from the closed list only. An event card has the "event" tag (down arrow).',
-    '- requirement: the box next to the cost (null if none). mode "max" when the box is red or says max/maximum, else "min". valueText = the value printed in the box, normalised with NO space before % or °C: "+4°C", "-10°C", "6%", "max 4%", "3" (number before repeated icons), "" when only icons. icons = the icons in the box from the closed list, one entry per drawn icon (two microbe tags -> two entries). source = what the box shows, in words.',
+    '- requirement: the box next to the cost (null if none). mode "max" when the box is red or says max/maximum, else "min". valueText = the value printed in the box, normalised with NO space before % or °C: "+4°C", "-10°C", "6%", "max 4%", "3" (number before repeated icons), "" when only icons. A small empty yellow strip next to the cost is NOT a requirement: then requirement is null. Never move icons of the effect row here. icons = the icons in the box from the closed list, one entry per drawn icon (two microbe tags -> two entries). source = what the box shows, in words.',
     '- vp: victory points in the circle (usually a Mars planet) at the bottom right. fixed: value = number. per_resource: value = VP gained, per = how many resources per VP (1 if one each), resource = icon id. negative: value = absolute number. null if no VP.',
     '- effectAction: only the text starting with Effect:/Action: (blue cards). fr must start with "Effet : " or "Action : ".',
     '- description: keep the French concise (same rules, no padding words) so it fits the card at its normal size, especially when the card also has icon rows.',
@@ -164,7 +164,7 @@ function basePromptLines() {
     '- flavor: the italic lore text. Fix obvious source typos in the French. Like on the printed cards, the flavor text never ends with a final period (keep ! ? or … if present). The French flavor must fit in 2 short lines on the card: keep it under 85 characters (under 100 if the card has no VP). Rephrase freely and naturally to reach that length while keeping the meaning and tone; never leave a single word alone on a last line.',
     '- artBox: the rectangle of the ILLUSTRATION (the picture only, inside its frame, without the title banner, text boxes or borders), in thousandths of the image width/height (0 = left/top edge of the image, 1000 = right/bottom edge). Be tight rather than loose. null if the card has no illustration.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
-    '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""), "number" (a number or X printed next to an icon, value "2", "-1", "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
+    '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""; a minus sign printed INSIDE the M€ square stays in its value: "-1", never a separate "-" symbol), "number" (a number or X printed next to an icon, value "2", "-1", "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). A row such as "icon / icon / icon : gain" is ONE row: keep every icon and exactly one "/" between two icons, in the printed order. Icons of an effect row are never tags (tags are only the round icons at the very top right) and never a requirement. Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
     '- body, tiles: a brown hexagon with a radio tower/antenna (arcs around it) is tiles/special_antenna; a plain brown hexagon is tiles/special. Other special tiles (brown, blue, red or white hexagons with an icon, and the red hazard tiles) have their own ids tiles/sp_*: pick the one whose description matches the icon. Never use the special-tile ids for the ordinary city, greenery or ocean tiles. A small resource square attached under a tile is its adjacency bonus: put it in the same row, right after the tile. When a tile or a resource is surrounded by a YELLOW outline/border, set yellowOutline true on that item (else false).',
     '- ignored: everything visible you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", unknown icons), each with a short reason in French.',
     '- uncertain: fields you could not read with confidence.',
@@ -527,6 +527,15 @@ function normBox(b) {
   l = c(l); t = c(t); r = c(r); bt = c(bt);
   return (r - l >= 3 && bt - t >= 3) ? { left: l, top: t, right: r, bottom: bt } : null;
 }
+// Points 276 et 278 : une seule barre oblique entre deux icônes, jamais au début ni à la fin d'un côté de la rangée (une icône
+// écartée ou lue deux fois laissait « // »).
+function barresPropres(items) {
+  function sy(it, v) { return !!it && it.type === 'symbol' && it.value === v; }
+  function borne(it) { return !it || sy(it, ':') || sy(it, '=') || sy(it, 'arrow') || sy(it, 'OR'); }
+  var out = [];
+  items.forEach(function (it) { if (sy(it, '/') && sy(out[out.length - 1], '/')) return; out.push(it); });
+  return out.filter(function (it, i) { return !(sy(it, '/') && !it.production && (borne(out[i - 1]) || borne(out[i + 1]))); });
+}
 function sanitize(f, opts) {
   f = f && typeof f === 'object' ? f : {};
   var imp = !!(opts && opts.import);
@@ -608,8 +617,13 @@ function sanitize(f, opts) {
       if (box) o.box = box;
       items.push(o);
     });
+    items = barresPropres(items);
     if (items.length) out.body.push({ zone: row.zone === 'effect' ? 'effect' : 'body', items: items });
   });
+  // Points 276 et 278 : sur une carte bleue, la rangée qui porte les deux-points d'un effet est TOUJOURS celle du haut, même
+  // si la lecture l'a rangée dans le bas de la carte (ses badges partaient alors dans les cases du haut).
+  if (out.cardType === 'blue' && !out.body.some(function (r) { return r.zone === 'effect'; }))
+    out.body.some(function (r) { if (!r.items.some(function (it) { return it.type === 'symbol' && it.value === ':'; })) return false; r.zone = 'effect'; return true; });
   // Nom officiel français si la carte existe dans le corpus
   var official = NAME_INDEX[norm(out.title.source)];
   if (official) { out.title.fr = official; out.title.official = true; }
@@ -623,16 +637,16 @@ function templateKey(f) {
   var l = allowed[c].indexOf(f.layout) >= 0 ? f.layout : 'normal';
   return c + '_' + l;
 }
-// Le titre garde la police native (Prototype 46 px) s'il tient dans la largeur utile du bandeau (600 px).
+// Le titre garde la police native (Prototype 50 px, point 275) s'il tient dans la largeur utile du bandeau (600 px).
 function titleWidth(txt) {
   var c = document.createElement('canvas').getContext('2d');
-  c.font = 'normal normal 46px Prototype';
+  c.font = 'normal normal 50px Prototype';
   return c.measureText(String(txt || '').toLocaleUpperCase('fr-FR')).width;
 }
 function titleFitLabel(txt) {
   if (!txt) return '';
   var w = titleWidth(txt);
-  return w <= 600 ? '✓ taille native' : '⚠ police réduite à ' + Math.max(24, Math.floor(46 * 600 / w)) + ' px';
+  return w <= 600 ? '✓ taille native' : '⚠ police réduite à ' + Math.max(24, Math.floor(50 * 600 / w)) + ' px';
 }
 
 // ---------- Géométrie : positions de la carte d'origine -> coordonnées de la carte du site ----------

@@ -12,7 +12,7 @@
   "ou": 100,
   "tailleParDefaut": {
    "autoOff": false,
-   "calque": 46,
+   "calque": 50,
    "dessin": 22.8
   },
   "titre": {
@@ -20,14 +20,14 @@
     "Taille par défaut (allumé)",
     "Désactiver les automatismes"
    ],
-   "calque": 46,
+   "calque": 50,
    "dessin": 22.8,
-   "info": "Taille par défaut : 46 px · affichée : 22,8 px (ajustée au cadre)"
+   "info": "Taille par défaut : 50 px · affichée : 22,8 px (ajustée au cadre)"
   },
   "titreSansAuto": {
    "autoOff": true,
-   "dessin": 46,
-   "info": "Taille par défaut : 46 px"
+   "dessin": 50,
+   "info": "Taille par défaut : 50 px"
   },
   "verrous": {
    "ajust": true,

@@ -158,7 +158,21 @@ function drawSign(ctx, s, x, cy, w) {
 }
 // Point 289 : dans une boîte de production posée dans la pastille PV (« 1 / N [production de M€] »), ◀ n ▶ ne règle que le
 // N écrit à gauche de la boîte : la pièce reste à 1 (une unité de production).
-function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : l._vpOne ? "1" : String(Math.max(1, sm.n | 0)); }
+// Point 279 (23 décembre) : « − » écrit DANS la pièce M€ (−1, −2…), comme les cartes officielles de réduction de coût. Champ
+// facultatif _sm.negIn, toujours AVEC _sm.neg : tout ce qui lit le signe (textes automatiques, équilibrage, avis) traite donc
+// « −1 » dans la pièce et « − » devant la pièce exactement de la même façon ; seul le dessin change. (Le signe dessiné est « – » : la police Prototype n'a pas de « − ».)
+function mcNegIn(l) { var sm = l && l._sm; return !!(sm && sm.neg && sm.negIn && !sm.x && !sm.g && !l._inReq && !l._inVP && smKind(l) === "mc"); }
+// Seulement une pièce du corps de carte ou d'une rangée action / effet (dans une boîte de production : inchangé).
+function mcNegInOk(l) { return !!l && smKind(l) === "mc" && !l._inReq && !l._inVP && !boxOf(l); }
+E.mcNegIn = mcNegIn;
+// Écrit la valeur de la pièce en négatif (lecture d'une carte dont la pièce porte « −1 »).
+E.mcMettreNegIn = function (id) {
+  var l = L(id); if (!mcNegInOk(l)) return false;
+  ensureSm(l); delete l._sm.x; l._sm.neg = true; l._sm.negIn = true; delete l._sm.pos;
+  reflow(l); if (topRowOf(l)) E.layoutTopRows();
+  E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); return true;
+};
+function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : l._vpOne ? "1" : (mcNegIn(l) ? "–" : "") + String(Math.max(1, sm.n | 0)); }
 // Petits symboles posés sur une icône : en haut à droite (badge, carte bleue…), coût minimal en haut à gauche.
 // Session 2, point 59 : place officielle du symbole (jeu en ligne, cards_v2.less .card-icon : 20×20 px, right −9 px,
 // top −8 px) : tuile de 40 px -> taille 0,5 L, gauche 0,725 L, haut −0,2 L ; carte de 30 px -> 0,67 L, 0,63 L, −0,27 L.
@@ -272,6 +286,7 @@ function smParts0(l, h) {
   }
   var neg = !!(sm.neg && !sm.g && !l._inReq), pos = !!(sm.pos && !sm.neg && !sm.g && !l._inReq);
   if (k === "mc") {
+    if (neg && mcNegIn(l)) neg = false;   // point 279 : le signe est écrit dans la pièce, rien devant
     // Signes « − » / « + » officiels (minus.png 12×8, plus.png 12×12 pour une ressource de 30 : 40 % de sa hauteur),
     // posés devant la pièce, jamais dans la pièce (session 2, points 42 et 51).
     if (pos || neg) { var sr0 = signRef(l, h); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: sr0 * SIGN_F }); x = sr0 * (SIGN_F + SIGN_GAP); }
@@ -841,7 +856,7 @@ function adoptInto(box, except) {
     var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
     if (cx < b.x || cx > b.x + b.w || cy < b.y || cy > b.y + b.h) return;
     ensureSm(l);
-    l._sm.g = sid(box); l._sm.row = l._sm.neg ? "neg" : "pos"; l._sm.neg = false; l._sm.o = l.x + l.y * 10;
+    l._sm.g = sid(box); l._sm.row = l._sm.neg ? "neg" : "pos"; l._sm.neg = false; delete l._sm.negIn; l._sm.o = l.x + l.y * 10;
   });
 }
 // sign : signe de l'icône qui arrive (session 4, point 113) ; sans signe donné, une nouvelle icône n'en a pas.
@@ -864,7 +879,7 @@ function joinProd(id, box, row, sign, ln, pl) {
   })[0];
   if (same) { same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); }
   else {
-    l._sm.g = box._sid; l._sm.row = row; l._sm.neg = false; if (l._sm.pos) delete l._sm.pos; l._sm.o = nextO(); l._inReq = false; l._auto = false;
+    l._sm.g = box._sid; l._sm.row = row; l._sm.neg = false; delete l._sm.negIn; if (l._sm.pos) delete l._sm.pos; l._sm.o = nextO(); l._inReq = false; l._auto = false;
     // Point 212 : ligne de la boîte (0 = première ligne de la rangée ; « + ligne » ou dépôt sur une barre « nouvelle ligne »).
     if (ln !== undefined) l._sm.ln = ln; else if (box._nextLn !== undefined) l._sm.ln = box._nextLn; else if (!old || old !== box) delete l._sm.ln;
     delete box._nextLn;
@@ -1115,6 +1130,13 @@ E.changeN = function (id, d) {
   } else if (smKind(l) === "vp") {
     l._sm.v = Math.max(-20, Math.min(40, vpValue(l) + d));
     arrangeReq();
+  } else if (mcNegInOk(l) && !l._sm.x && (mcNegIn(l) || (!l._sm.neg && (l._sm.n || 1) + d <= 0))) {
+    // Point 279 : la pièce M€ continue sous 1 : 1, −1, −2, −3… (pas de 0), le nombre négatif écrit dans la pièce.
+    var v0 = mcNegIn(l) ? -(l._sm.n || 1) : (l._sm.n || 1), v1 = v0 + d;
+    if (v0 > 0 && v1 <= 0) v1--; else if (v0 < 0 && v1 >= 0) v1++;
+    l._sm.n = Math.min(99, Math.abs(v1));
+    if (v1 < 0) { l._sm.neg = true; l._sm.negIn = true; delete l._sm.pos; } else { l._sm.neg = false; delete l._sm.negIn; }
+    reflow(l); if (topRowOf(l)) E.layoutTopRows();
   } else if ((smKind(l) === "mc" || smKind(l) === "icon") && !l._inReq && !l._inVP && (l._sm.x || ((l._sm.n || 1) + d <= 0 && d < 0))) {
     // En dessous de 1 on passe à X (puis le menu propose 2X, X+2, ?, −X) ; au-dessus de X on revient à 1.
     // M€ (point 32), puis toutes les icônes : ressources, tuiles, cartes, badges, dans une boîte ou une rangée (point 44).
@@ -1158,6 +1180,7 @@ document.addEventListener("keydown", function (ev) {
   if (k === "gen") { E.changeN(id, v - genValue(l)); return; }
   if (v < 1) return;   // « 0 » seul ne supprime pas l'icône
   if (l._sm.x) { delete l._sm.x; l._sm.n = 1; }
+  if (mcNegIn(l)) { E.changeN(id, (l._sm.n || 1) - v); return; }   // point 279 : le signe reste, le nombre change
   E.changeN(id, v - (l._sm.n || 1));
 });
 E.toggleSm = function (id, what) {
@@ -1176,8 +1199,9 @@ E.toggleSm = function (id, what) {
     arrangeProd(pbx); if (pbx._inReq) arrangeReq();
     E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); return;
   }
-  if (what === "neg") { l._sm.neg = !l._sm.neg; if (l._sm.neg) l._sm.pos = false; }
-  else if (what === "pos") { l._sm.pos = !l._sm.pos; if (l._sm.pos) l._sm.neg = false; }
+  if (what === "neg" && mcNegIn(l)) delete l._sm.negIn;   // point 279 : le moins sort de la pièce et passe devant
+  else if (what === "neg") { l._sm.neg = !l._sm.neg; delete l._sm.negIn; if (l._sm.neg) l._sm.pos = false; }
+  else if (what === "pos") { delete l._sm.negIn; l._sm.pos = !l._sm.pos; if (l._sm.pos) l._sm.neg = false; }
   else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = 6; syncCardObg(l); }
   reflow(l);
   E.refreshTexts(); fixDescription();
@@ -1195,6 +1219,7 @@ E.setFondJaune = function (id, on) {
 E.setSm = function (id, key, val) {
   var l = L(id); if (!l) return;
   ensureSm(l);
+  if (key === "x" && val && l._sm.negIn) { delete l._sm.negIn; delete l._sm.neg; }   // point 279
   if (val === "" || val === null || val === undefined || val === 0) delete l._sm[key]; else l._sm[key] = val;
   if (key === "aff") delete l._affPlace;   // choisi à la main : « Harmoniser » ne le défait plus (point 243)
   // Tuile marquée X (une de vos tuiles) : l'astérisque « Ordre Hermétique » posée d'office n'a plus lieu d'être (points 78 et 79).
@@ -1333,11 +1358,13 @@ E.updateStepper = function () {
     var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
     var trFixed = !!(l._inReq && l._sm && (l._sm.trRef === "top" || l._sm.trRef === "bottom"));   // point 253 : pas de nombre
     if (canSmart(l) && k !== "one" && !trFixed) {
-      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
+      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" && mcNegInOk(l) && !(l._sm && (l._sm.x || (l._sm.neg && !l._sm.negIn))) ? "Une de moins (sous 1 : −1, −2… écrit dans la pièce)" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
       var lab = document.createElement("span"); lab.className = "sm-n";
       lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" && !l._vpOne ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
       el.appendChild(lab);
       btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
+      // Point 279 : sous 1, la pièce passe à −1 : la valeur X a donc son propre bouton.
+      if (mcNegInOk(l) && !(l._sm && l._sm.x)) btn("X", "Valeur en lettres : X, 2X, X+2, ?…", function () { E.setSm(id, "x", "X"); }).classList.add("sm-x");
       // Valeurs en lettres du M€ (point 32)
       if ((k === "mc" || k === "icon") && l._sm && l._sm.x && l._sm.x !== "0" && !l._inReq) sel(MC_X.map(function (v) { return [v, v === "-X" ? "−X" : v]; }), l._sm.x, "Valeur en lettres", function (v) { E.setSm(id, "x", v); });
     }
@@ -1372,8 +1399,8 @@ E.updateStepper = function () {
     // Signes « − » et « + » : l'un ou l'autre (point 22), aussi devant une boîte de production (point 40 m).
     var inBx = !!boxOf(l) && !perItem(l) && k !== "gen";
     if (isBox || inBx || (canSmart(l) && !inBoxOrReq && !l._inVP && cat(l) !== "tags" && k !== "vp" && k !== "one" && k !== "gen")) {
-      var on1 = isBox ? l._sign === "-" : inBx ? prodSign(l) === "-" : l._sm && l._sm.neg, on2 = isBox ? l._sign === "+" : inBx ? prodSign(l) === "+" : l._sm && l._sm.pos;
-      btn("−", isBox ? "Signe moins devant la boîte" : inBx ? "Baisse de cette production (signe moins)" : "Perte : la ressource est retirée (signe moins)", function () { E.toggleSm(id, "neg"); }, on1);
+      var on1 = isBox ? l._sign === "-" : inBx ? prodSign(l) === "-" : l._sm && l._sm.neg && !mcNegIn(l), on2 = isBox ? l._sign === "+" : inBx ? prodSign(l) === "+" : l._sm && l._sm.pos;
+      btn("−", isBox ? "Signe moins devant la boîte" : inBx ? "Baisse de cette production (signe moins)" : mcNegIn(l) ? "Écrire le moins devant la pièce plutôt que dedans" : "Perte : la ressource est retirée (signe moins)", function () { E.toggleSm(id, "neg"); }, on1);
       btn("+", isBox ? "Signe plus devant la boîte" : inBx ? "Hausse de cette production (signe plus)" : "Gain : signe plus devant l’icône", function () { E.toggleSm(id, "pos"); }, on2);
     }
     // Fond rouge « autre joueur » partout où l'icône peut l'avoir : corps, boîte, après un « / », case de prérequis (points 25 et 27).

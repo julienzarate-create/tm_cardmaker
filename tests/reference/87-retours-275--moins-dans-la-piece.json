@@ -1,0 +1,33 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "boite": "X plus",
+  "boutonX": "X plus",
+  "corps": {
+   "dehors": "3 dehors",
+   "description": "(Perdez 3 M€.)",
+   "etat": "3 dedans",
+   "pareil": true
+  },
+  "effet": {
+   "dehors": "2 dehors",
+   "etat": "2 dedans",
+   "fin": "1 dedans",
+   "pareil": true,
+   "textes": [
+    "(Action : Dépensez 1 badge Plante pour perdre 2 M€.)"
+   ]
+  },
+  "plante": "X plus",
+  "suite": [
+   "1 plus",
+   "1 dedans",
+   "2 dedans",
+   "3 dedans",
+   "2 dedans",
+   "1 dedans",
+   "1 plus",
+   "2 plus"
+  ]
+ }
+}

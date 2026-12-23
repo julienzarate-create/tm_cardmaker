@@ -103,11 +103,11 @@
    {
     "calque": {
      "_ajustCadre": true,
-     "_titleH": 46,
+     "_titleH": 50,
      "color": "#000000",
      "data": "VÉTÉRANS",
      "font": "Prototype",
-     "height": 46,
+     "height": 50,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,

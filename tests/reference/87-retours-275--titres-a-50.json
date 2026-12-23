@@ -1,0 +1,48 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancienneTaille": 46,
+  "blue_big_top": [
+   50,
+   50
+  ],
+  "blue_normal": [
+   50,
+   50
+  ],
+  "green_big_bottom": [
+   50,
+   50
+  ],
+  "green_normal": [
+   50,
+   50
+  ],
+  "prelude": [
+   50,
+   50
+  ],
+  "red_normal": [
+   50,
+   50
+  ],
+  "red_small_bottom": [
+   50,
+   50
+  ],
+  "titres": {
+   "Centre de recherche génétique": [
+    50,
+    38.2
+   ],
+   "Contrat de biodiversité": [
+    50,
+    49.9
+   ],
+   "Remise": [
+    50,
+    50
+   ]
+  }
+ }
+}

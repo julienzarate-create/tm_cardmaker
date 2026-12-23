@@ -12724,8 +12724,9 @@
      "_sm": {
       "g": "",
       "n": 1,
-      "row": "pos",
-      "x": "X"
+      "neg": true,
+      "negIn": true,
+      "row": "pos"
      },
      "_sw": 78,
      "height": 78,
@@ -12738,15 +12739,15 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez X M€.)",
+    "description": "(Perdez 1 M€.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
      "elements": [
       [
        "megacredits",
-       3,
-       "X M€ (X = 3)"
+       -1,
+       "− 1 M€"
       ]
      ],
      "erreur": null,
@@ -12758,7 +12759,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 3,
+     "valeur": -1,
      "zeros": []
     },
     "nbCalques": 10,

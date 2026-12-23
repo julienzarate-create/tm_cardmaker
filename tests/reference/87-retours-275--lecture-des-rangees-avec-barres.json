@@ -1,0 +1,73 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "barresDoublees": {
+   "ailleurs": 0,
+   "badges": 2,
+   "modeGarde": true,
+   "prerequis": 0,
+   "rangee": [
+    "tags/microbe",
+    "misc/bar",
+    "tags/animal",
+    "misc/colon",
+    "misc/megacredit -2"
+   ]
+  },
+  "barresDoublees (body)": "pareil",
+  "barresDoublees (req)": "pareil",
+  "barresDoublees (vp)": "pareil",
+  "biodiversite": {
+   "ailleurs": 0,
+   "badges": 1,
+   "modeGarde": true,
+   "prerequis": 0,
+   "rangee": [
+    "resources/microbe",
+    "misc/asterisc",
+    "misc/bar",
+    "resources/animal",
+    "misc/asterisc",
+    "misc/colon",
+    "misc/megacredit"
+   ]
+  },
+  "biodiversite (body)": "pareil",
+  "biodiversite (req)": "pareil",
+  "biodiversite (vp)": "pareil",
+  "rangeeMalClassee": {
+   "ailleurs": 0,
+   "badges": 2,
+   "modeGarde": true,
+   "prerequis": 0,
+   "rangee": [
+    "tags/plant",
+    "misc/bar",
+    "tags/animal",
+    "misc/colon",
+    "misc/megacredit -1"
+   ]
+  },
+  "rangeeMalClassee (body)": "pareil",
+  "rangeeMalClassee (req)": "pareil",
+  "rangeeMalClassee (vp)": "pareil",
+  "recherche": {
+   "ailleurs": 0,
+   "badges": 2,
+   "modeGarde": true,
+   "prerequis": 0,
+   "rangee": [
+    "tags/plant",
+    "misc/bar",
+    "tags/animal",
+    "misc/bar",
+    "tags/microbe",
+    "misc/colon",
+    "misc/megacredit -1"
+   ]
+  },
+  "recherche (body)": "pareil",
+  "recherche (req)": "pareil",
+  "recherche (vp)": "pareil"
+ }
+}
