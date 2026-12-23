@@ -94,6 +94,7 @@ function wrapLines(layer) {
   return out;
 }
 function countLines(layer) { return wrapLines(layer).length; }
+E.countLines = countLines;
 
 // Cadre réel d'un texte : toutes ses lignes, largeur de la plus longue (point 6).
 E.textBounds = function (layer) {
@@ -147,6 +148,7 @@ E.setFrame = function (layer, f) {
   if (E.clampFrame) f = E.clampFrame(layer, f);
   var g = layer.role || guessRole(layer);
   if (g === "description" || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 27, même si l'encadré est petit
+  var suit = g === "flavor" && E.ligneSuit ? E.ligneSuit(layer) : undefined;   // point 283
   layer.width = f.w;
   if (layer.justify === "center") layer.x = f.x + f.w / 2; else if (layer.justify === "right") layer.x = f.x + f.w; else layer.x = f.x;
   var asc = f.asc !== undefined ? f.asc : (layer.y - E.textBounds(layer).y);
@@ -155,7 +157,7 @@ E.setFrame = function (layer, f) {
   // Point 261 : texte libre : le cadre n'est jamais plus petit que son texte (il s'allonge vers le bas).
   if (!g) { var tb = E.textBounds(layer); layer._frame.h = Math.max(f.h, Math.ceil(tb.y + tb.h - f.y)); }
   // Point 201 (habillage 16) : texte d'ambiance : calé en bas du cadre réglé à la main.
-  if (g === "flavor" && E.flavorFrameFit) E.flavorFrameFit(layer, f);
+  if (g === "flavor" && E.flavorFrameFit) E.flavorFrameFit(layer, f, suit);
 };
 // Rectangle occupé par n'importe quel calque.
 function rectOf(layer) {

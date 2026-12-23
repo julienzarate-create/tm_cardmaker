@@ -370,13 +370,16 @@
   }
   // Valeur écrite dans une icône M€ (même dessin que le site : chiffre centré, police Prototype).
   // signe : essayer aussi les valeurs négatives (point 279, « −1 » à « −10 » dans la pièce, hors boîte de production).
+  // Point 284 : « - » = trait court dessiné par le site ; « – » = tiret de la police des images exportées avant le 23 décembre 2026.
+  var SIGNES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   function mcValeur(R, fondC, el, signe) {
     var mc = R.cands.filter(function (c) { return c.b.src === 'megacredit' && c.b.putUnder === 'misc'; })[0]; if (!mc) return null;
     var r = { x: Math.round(el.lx), y: Math.round(el.ly), w: Math.round(el.lw), h: Math.round(el.lh) }, vraie = vignette(R.carte, r), best = null;
-    [''].concat(NOMBRES, signe ? ['–1', '–2', '–3', '–4', '–5', '–6', '–7', '–8', '–9', '–10'] : []).forEach(function (s) {
+    [''].concat(NOMBRES, signe ? SIGNES.map(function (n) { return '–' + n; }).concat(SIGNES.map(function (n) { return '-' + n; })) : []).forEach(function (s) {
       var c = toile(r.w, r.h), x = c.getContext('2d');
       x.drawImage(fondC, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h); x.drawImage(mc.im, 0, 0, r.w, r.h);
-      if (s) {
+      if (s.charAt(0) === '-') TMErgo.moinsPiece(x, s.slice(1), 0, 0, r.w, r.h);
+      else if (s) {
         var fs = r.h * 0.5; x.font = 'normal normal ' + Math.round(fs) + 'px Prototype';
         while (fs > 8 && x.measureText(s).width > r.w * 0.78) { fs--; x.font = 'normal normal ' + Math.round(fs) + 'px Prototype'; }
         x.fillStyle = '#000000'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, r.w / 2, r.h / 2 + fs * 0.06);

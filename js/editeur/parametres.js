@@ -69,11 +69,15 @@ function updateValue(th) {
       if (ihEl) ihEl.disabled = th.checked;
     }
   } else {
-    if (th.id === "inputfont") aLayers[layerName].filename = fontList[th.value];
+    if (th.id === "inputfont") { choisirPolice(aLayers[layerName], th.value); drawProject(); debounceSaveHistory(); return; }
     // Point 2 (13 décembre) : alignement de la description / du texte d'action, gardé par la mise en page automatique.
     if (th.id === "inputjustify" && window.TMErgo && TMErgo.setAlign && TMErgo.setAlign(layerName, th.value)) { drawProject(); debounceSaveHistory(); return; }
     if (th.id === "inputdata" && !reloading && aLayers[layerName].type === "text") noterSauts(aLayers[layerName], aLayers[layerName].data, th.value);
-    aLayers[layerName][fieldName] = th.value;
+    // Point 283 : le texte d'ambiance passe de 2 lignes à 1 (ou l'inverse) : il se cale et sa petite ligne le suit.
+    if (th.id === "inputdata" && !reloading && window.TMErgo && TMErgo.poserTexteAmbiance && TMErgo.roles().flavor === layerName) {
+      TMErgo.poserTexteAmbiance(aLayers[layerName], th.value);
+      var iyA = document.getElementById("inputy"); if (iyA) iyA.value = aLayers[layerName].y;
+    } else aLayers[layerName][fieldName] = th.value;
   }
   drawProject();
   // saveToHistory est appelé uniquement sur les actions structurelles, pas à chaque valeur
@@ -740,6 +744,14 @@ function syncCapsBtn(layer) {
   b.textContent = layer.caps ? "MAJUSCULES" : "Normal"; b.classList.toggle("on", !!layer.caps);
   var f = document.getElementById("inputfont"); if (f) f.value = layer.font;
   var w = document.getElementById("inputweight"); if (w) w.value = layer.weight;
+}
+// Point 295 : change la police d'un texte ; taille, couleur, place et casse ne changent pas.
+function choisirPolice(layer, nom) {
+  if (!layer || layer.type !== "text" || !(nom in fontList)) return;
+  layer.font = nom; layer.filename = fontList[nom]; if (layer._capsPrev) layer._capsPrev.font = nom;
+  syncCapsBtn(layer);
+  // Police pas encore chargée par le navigateur : la carte est redessinée dès qu'elle arrive.
+  if (document.fonts && document.fonts.load) document.fonts.load((layer.style || "normal") + " " + (layer.weight || "normal") + " 28px \"" + nom + "\"").then(function (l) { if (l.length) drawProject(); }).catch(function (e) { console.warn("[TM]", e); });
 }
 function toggleCaps(btn) {
   var id = selectedLayerId, layer = id ? aLayers[id] : null; if (!layer || layer.type !== "text") return;

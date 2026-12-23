@@ -12,36 +12,20 @@
     "selection": true
    },
    "centre": {
-    "aligne": "center",
+    "aligne": "left",
     "hauteur": 97,
     "largeur": 564,
-    "milieu": 361,
-    "police": 28,
-    "selection": true
-   },
-   "etroit": {
-    "aligne": "center",
-    "hauteur": 97,
-    "largeur": 524,
-    "milieu": 361,
-    "police": 28,
-    "selection": true
-   },
-   "haut": {
-    "aligne": "center",
-    "hauteur": 113,
-    "largeur": 544,
-    "milieu": 361,
+    "milieu": 413,
     "police": 28,
     "selection": true
    },
    "vue": {
     "boutons": [
+     "Mettre à jour le texte",
      "Centrer",
-     "Moins large",
-     "Plus large",
-     "Moins haut",
-     "Plus haut"
+     "Aligné à gauche",
+     "Centré",
+     "Aligné à droite"
     ],
     "sousLesAvis": true
    }
@@ -60,33 +44,17 @@
     "aligne": "center",
     "hauteur": 97,
     "largeur": 664,
-    "milieu": 414,
-    "police": 28,
-    "selection": true
-   },
-   "etroit": {
-    "aligne": "center",
-    "hauteur": 97,
-    "largeur": 624,
-    "milieu": 414,
-    "police": 27,
-    "selection": true
-   },
-   "haut": {
-    "aligne": "center",
-    "hauteur": 113,
-    "largeur": 644,
-    "milieu": 414,
+    "milieu": 413,
     "police": 28,
     "selection": true
    },
    "vue": {
     "boutons": [
+     "Mettre à jour le texte",
      "Centrer",
-     "Moins large",
-     "Plus large",
-     "Moins haut",
-     "Plus haut"
+     "Aligné à gauche",
+     "Centré",
+     "Aligné à droite"
     ],
     "sousLesAvis": true
    }
@@ -104,7 +72,7 @@
     "aligne": "center",
     "hauteur": 99,
     "largeur": 392,
-    "milieu": 312,
+    "milieu": 413,
     "police": 28,
     "selection": true
    },
@@ -123,7 +91,11 @@
      "−",
      "+",
      "Taille par défaut (28) (grisé)",
-     "Centrer"
+     "Centrer",
+     "Aligné à gauche",
+     "Centré",
+     "Aligné à droite",
+     "Adapter la ligne d’ambiance"
     ],
     "sousLesAvis": true,
     "taille": "28 px"
@@ -132,6 +104,14 @@
   "rien": "absente",
   "title": {
    "avant": {
+    "aligne": "center",
+    "hauteur": 48,
+    "largeur": 665,
+    "milieu": 414,
+    "police": 50,
+    "selection": true
+   },
+   "centre": {
     "aligne": "center",
     "hauteur": 48,
     "largeur": 665,
@@ -153,7 +133,8 @@
     "boutons": [
      "−",
      "+",
-     "Taille par défaut (50) (grisé)"
+     "Taille par défaut (50) (grisé)",
+     "Centrer le titre"
     ],
     "sousLesAvis": true,
     "taille": "50 px"

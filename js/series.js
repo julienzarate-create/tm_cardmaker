@@ -497,7 +497,7 @@
     return '<button type="button" class="lb-v' + (en ? ' en-cours' : '') + (rec.attente ? ' attente' : '') + (rec.valide ? ' valide' : '') + '" data-id="' + esc(rec.id) + '" title="' + esc((code(rec) ? code(rec) + ' · ' : '') + (rec.titre || 'Sans titre')) + (rec.attente ? ' (ouverture automatique en cours)' : '') + '">' +
       '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '<b class="lb-ok' + (rec.valide ? '' : ' non') + '" data-v="1" title="' + (rec.valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Clic : valider la carte (finie)') + '">' + (rec.valide ? '✓' : '') + '</b>' + (rec.aVerifier && !rec.valide ? '<b class="lb-verif" title="Carte optimisée automatiquement, à vérifier (la coche verte retire cette marque)">à vérifier</b>' : '') + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
       // Point 153 (habillage 9) : légende = nom de la carte seul (le numéro est dans l'info-bulle et le champ Numéro de Fichier).
-      '<span class="lb-nom">' + esc(rec.titre || 'Sans titre') + '</span></button>';   // point 62 : plus de pastilles
+      '<span class="lb-nom">' + esc(rec.titre ? String(rec.titre).toLocaleUpperCase('fr-FR') : 'Sans titre') + '</span></button>';   // point 62 : plus de pastilles
   }
   function placeHtml(it) {
     var c = window.TMNum && typeof it.num === 'number' ? TMNum.codePour(lot.code, it.num) : '';

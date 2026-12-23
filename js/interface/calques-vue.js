@@ -106,11 +106,21 @@ function majRangeeOrdre(l) {
   else if (row.parentNode !== domParams) domParams.appendChild(row);
   row.style.display = l && l.type !== "base" ? "" : "none";
 }
+// Point 289 : l'ensemble des éléments sélectionnés au milieu de la carte.
+function boutonCentrerGroupe() {
+  var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-g"; b.id = "groupe-centrer"; b.textContent = "Centrer";
+  b.title = "L’ensemble au milieu de la carte. Chaque élément garde sa place dans le groupe, et sa hauteur.";
+  b.addEventListener("click", function (e) {
+    e.preventDefault(); e.stopPropagation(); var m = groupMembers();
+    if (window.TMErgo && TMErgo.centrerGroupe(groupSelection.filter(function (id) { return m.indexOf(aLayers[id]) >= 0; }))) { drawProject(); saveToHistory(); }
+  });
+  return b;
+}
 function majBarreOrdreGroupe() {
   var ll = document.getElementById("layerlist"); if (!ll) return;
   var bar = document.getElementById("ordre-groupe"), gm = document.getElementById("groupmode");
   var on = !!(gm && gm.checked && groupSelection.length > 1);
-  if (!bar) { if (!on) return; bar = rangeeOrdre("ordre-groupe"); ll.parentNode.insertBefore(bar, ll); }
+  if (!bar) { if (!on) return; bar = rangeeOrdre("ordre-groupe"); bar.appendChild(boutonCentrerGroupe()); ll.parentNode.insertBefore(bar, ll); }
   bar.style.display = on ? "" : "none";
   if (on) { var lab = bar.querySelector(".ordre-lab"); if (lab) lab.textContent = groupSelection.length + " calques sélectionnés, ordre :"; }
 }

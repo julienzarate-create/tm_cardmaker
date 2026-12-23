@@ -8,7 +8,8 @@
 //  - Avis de Claude et de ChatGPT : une ligne chacun (« Validé par Claude » ou le changement demandé, avec « Appliquer » et
 //    « Pourquoi ? ») ; un clic sur la ligne ouvre l'avis complet.
 //  - Point 277 (23 décembre) : un texte de la carte est sélectionné : ses réglages rapides apparaissent sous les avis (taille du
-//    titre et de l'ambiance, taille par défaut, centrer, cadre de l'effet et de la description) ; ils partent avec la sélection.
+//    titre, de l'ambiance et d'un texte libre, police d'un texte libre, centrer, aligner, mettre à jour le texte d'après les
+//    icônes, ligne d'ambiance) ; ils partent avec la sélection. Plusieurs éléments sélectionnés : « Centrer » l'ensemble (289).
 // Rien n'est écrit dans la carte ni dans le RAW par ce fichier : il se sert des outils existants. La zone disparaît quand la
 // place manque (moins de 200 px) : tout reste dans la colonne de droite.
 // ============================================================
@@ -47,6 +48,7 @@
     // La zone n'est pas la carte : ni sélection perdue, ni glisser, ni touche de l'éditeur.
     ['mousedown', 'pointerdown', 'click', 'keydown', 'wheel'].forEach(function (n) { z.addEventListener(n, function (ev) { if (!(n === 'click' && ev.target.closest('.sy-app'))) ev.stopPropagation(); }, n === 'wheel' ? { passive: true } : false); });
     z.addEventListener('click', clic);
+    z.addEventListener('change', function (ev) { if (ev.target.hasAttribute('data-zr-police')) { reglerTexte('police', ev.target.value); sigs = {}; maj(); } });   // point 295
     z.querySelectorAll('[data-reg]').forEach(function (e) { e.oninput = function () { regler(e.getAttribute('data-reg'), Number(e.value) || 0); }; e.onchange = function () { saveToHistory(); }; });
     var i = el('zr-idee'); i.oninput = function () { R().idee(i.value); };
     brancherModif();
@@ -90,8 +92,11 @@
 
   // ---------- Réglages rapides du texte sélectionné (277) ----------
   var AMBIANCE_H = 28, NOMS_TEXTE = { titre: 'Titre', ambiance: 'Texte d’ambiance', effet: 'Texte d’effet', description: 'Description', libre: 'Zone de texte' };
-  // { id, l, genre } du texte sélectionné, ou null (coût, FAN MADE, prérequis : rien à régler ici).
+  var ALIGNER = { left: 'Aligné à gauche', center: 'Centré', right: 'Aligné à droite' };
+  // { id, l, genre } du texte sélectionné, ou null (coût, FAN MADE, prérequis : rien à régler ici). Plusieurs éléments sélectionnés
+  // (point 289) : { genre: 'groupe', liste }.
   function texteChoisi() {
+    if (groupActive() && groupMembers().length > 1) { var gm = groupMembers(); return { genre: 'groupe', liste: groupSelection.filter(function (i) { return gm.indexOf(aLayers[i]) >= 0; }) }; }
     var id = typeof selectedLayerId !== 'undefined' ? selectedLayerId : null, l = id && aLayers[id]; if (!l || l.type !== 'text') return null;
     if (E.isTitle(l)) return { id: id, l: l, genre: 'titre' };
     if (!E.textHasHandles(l)) return null;
@@ -104,46 +109,52 @@
     var h = Number(t.l.height) || AMBIANCE_H; return { r: vertical() ? h : Number(t.l._hzH0) || h, v: h, d: AMBIANCE_H };
   }
   function poserTaille(t, h) {
+    if (t.genre === 'libre') {   // point 293 : le haut du texte ne bouge pas, son cadre s'allonge s'il le faut
+      var f = E.frameRect(t.l, true); t.l.height = Math.max(8, Math.min(200, Math.round(h)));
+      var y = E.textBounds(t.l); t.l.y = Math.round(Number(t.l.y) + f.y - y.y); y = E.textBounds(t.l);
+      if (t.l._frame) t.l._frame = { h: Math.max(f.h, Math.ceil(y.h)), ty: f.y - t.l.y };
+      return;
+    }
     h = Math.max(t.genre === 'titre' ? 20 : 18, Math.min(t.genre === 'titre' ? 90 : 48, Math.round(h)));
     t.l.height = h;
     if (t.genre === 'ambiance') { if (vertical()) E.layoutFlavor(); else { t.l._hzH0 = h; E.hzLayoutAll(); } }
   }
-  function centrer(t) {
-    if (t.genre === 'effet' || t.genre === 'description') E.setAlign(t.id, 'center');
-    else if (t.l.justify !== 'center') { var f = E.frameRect(t.l, true); t.l.justify = 'center'; t.l.x = f.x + f.w / 2; }
-    if (t.genre === 'ambiance' && !t.l._frame) { delete t.l._hzW; if (vertical()) E.layoutFlavor(); else E.hzLayoutAll(); }
-    else if (vertical()) E.centrerCadre(t.id);
-  }
-  // Même calcul qu'une poignée tirée à la souris ; en largeur, le cadre garde son milieu.
-  function cadre(t, dw, dh) {
-    var f = E.frameRect(t.l), asc = Number(t.l.y) - E.textBounds(t.l).y;
-    var g = { x: Math.round(f.x - dw / 2), y: f.y, w: Math.max(60, f.w + dw), h: Math.max(30, f.h + dh) };
-    E.setFrame(t.l, { x: g.x, y: g.y, w: g.w, h: g.h, asc: asc }); E.fitFrame(t.l, g);
-  }
-  function reglerTexte(a) {
+  function reglerTexte(a, v) {
     var t = texteChoisi(); if (!t) return;
+    if (t.genre === 'groupe') { if (a === 'centrer') E.centrerGroupe(t.liste); drawProject(); saveToHistory(); return; }
     var n = tailles(t);
     // Un texte réduit pour tenir : « − » part de la taille qu'on voit, sinon le bouton semblerait ne rien faire.
     if (a === 'moins') poserTaille(t, (n.v < n.r - 0.05 ? Math.ceil(n.v) : n.r) - 1);
     else if (a === 'plus') poserTaille(t, n.r + 1);
     else if (a === 'defaut') poserTaille(t, n.d);
-    else if (a === 'centrer') centrer(t);
-    else cadre(t, a === 'etroit' ? -20 : a === 'large' ? 20 : 0, a === 'bas' ? -16 : a === 'haut' ? 16 : 0);
+    else if (a === 'centrer') { if (t.genre === 'titre') E.centrerTitre(t.id); else E.centrerCadre(t.id); }
+    else if (ALIGNER[a]) { E.setAlign(t.id, a); var m = el('inputjustify'); if (m) m.value = a; }
+    else if (a === 'ligne') E.adapterLigneAmbiance();
+    else if (a === 'police') choisirPolice(t.l, v);
+    else if (a === 'maj' && !E.majTexte(t.id)) { E.toast('Aucune icône de la carte ne donne de phrase pour ce texte : il n’a pas changé.'); return; }
+    var d = el('inputdata'); if (a === 'maj' && d) d.value = t.l.data;
     ['x', 'y', 'width', 'height'].forEach(function (k) { var i = el('input' + k); if (i && t.l[k] !== undefined) i.value = Math.round(t.l[k] * 10) / 10; });
     drawProject(); saveToHistory();
   }
   function px(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
   function barreTexte(t) {
     var b = q('[data-z="texte"]'); b.classList.toggle('cache', !t); if (!t) { ecrire(b, ''); return; }
-    function bt(a, nom, titre, off) { return '<button type="button" class="as-btn alt as-compact" data-zr="tx-' + a + '" title="' + titre + '"' + (off ? ' disabled' : '') + '>' + nom + '</button>'; }
-    var h = '<b class="zr-tx-nom">' + NOMS_TEXTE[t.genre] + '</b>', centre = bt('centrer', 'Centrer', t.genre === 'ambiance' ? 'Remet le texte d’ambiance et sa ligne au milieu de la place libre' : 'Texte centré, et son cadre au milieu de la place libre (les icônes ne bougent pas)');
-    if (t.genre === 'titre' || t.genre === 'ambiance') {
+    function bt(a, nom, titre, off, on) { return '<button type="button" class="as-btn alt as-compact' + (on ? ' on' : '') + '" data-zr="tx-' + a + '" title="' + titre + '"' + (off ? ' disabled' : '') + '>' + nom + '</button>'; }
+    var libre = t.genre === 'libre', g = t.genre, h = '<b class="zr-tx-nom">' + (g === 'groupe' ? t.liste.length + ' éléments sélectionnés' : NOMS_TEXTE[g]) + '</b>';
+    if (g === 'groupe') { ecrire(b, h + bt('centrer', 'Centrer', 'L’ensemble au milieu de la carte. Chaque élément garde sa place dans le groupe, et sa hauteur')); return; }
+    if (g === 'effet' || g === 'description') h += bt('maj', 'Mettre à jour le texte', 'Réécrit seulement ce texte d’après les icônes actuelles. Rien d’autre ne change');
+    if (g === 'titre' || g === 'ambiance' || libre) {
       var n = tailles(t), reduit = n.v < n.r - 0.05;
       h += '<div class="zr-tx-taille">' + bt('moins', '−', 'Plus petit') + '<span title="' + (reduit ? 'Réglé à ' + px(n.r) + ' px, réduit pour tenir sur la carte' : 'Taille du texte') + '">' + px(n.v) + ' px' + (reduit ? '<small>réduit pour tenir</small>' : '') + '</span>' +
-        bt('plus', '+', reduit ? 'Le texte touche déjà les bords : raccourcis-le pour l’agrandir' : 'Plus grand', reduit) + '</div>' + bt('defaut', 'Taille par défaut (' + n.d + ')', 'Remet le texte à sa taille normale', n.r === n.d) + (t.genre === 'ambiance' ? centre : '');
-    } else h += centre + '<div class="zr-alv">Cadre : tire ses coins orange, ou</div>' +
-      '<div class="zr-duo">' + bt('etroit', 'Moins large', 'Cadre moins large, son milieu ne bouge pas') + bt('large', 'Plus large', 'Cadre plus large, son milieu ne bouge pas') + '</div>' +
-      '<div class="zr-duo">' + bt('bas', 'Moins haut', 'Cadre moins haut') + bt('haut', 'Plus haut', 'Cadre plus haut') + '</div>';
+        bt('plus', '+', reduit ? 'Le texte touche déjà les bords : raccourcis-le pour l’agrandir' : 'Plus grand', reduit) + '</div>' + bt('defaut', 'Taille par défaut (' + n.d + ')', 'Remet le texte à sa taille normale', n.r === n.d);
+    }
+    if (libre) h += '<label class="zr-tx-police"><span>Police</span><select class="as-in" data-zr-police>' + [].map.call(el('inputfont').options, function (o) { return '<option value="' + esc(o.value) + '"' + (o.value === t.l.font ? ' selected' : '') + '>' + esc(o.textContent) + '</option>'; }).join('') + '</select></label>';
+    if (g === 'titre') h += bt('centrer', 'Centrer le titre', 'Remet le titre au milieu de la carte. Sa taille et sa hauteur ne changent pas');
+    else {
+      h += bt('centrer', 'Centrer', 'Glisse le cadre du texte au milieu de la carte. Sa taille, ses lignes et son alignement ne changent pas') +
+        '<div class="zr-tx-align">' + Object.keys(ALIGNER).map(function (k) { return bt(k, ALIGNER[k], 'Lignes du texte à l’intérieur de son cadre. Le cadre ne bouge pas', false, (t.l.justify || 'left') === k); }).join('') + '</div>';
+    }
+    if (g === 'ambiance' && vertical()) h += bt('ligne', 'Adapter la ligne d’ambiance', 'Remet la petite ligne à sa place, juste au-dessus du texte d’ambiance');
     ecrire(b, h);
   }
 

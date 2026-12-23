@@ -381,6 +381,12 @@
     ""
    ],
    [
+    "inputfont",
+    "Police",
+    "RobotoCondensed",
+    "Prototype | Palatino | Times New Roman | Gras sans empattement (texte officiel)"
+   ],
+   [
     "inputcolor",
     "Couleur",
     "#000000",

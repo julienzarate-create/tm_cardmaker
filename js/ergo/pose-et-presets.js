@@ -131,17 +131,25 @@ E.afterAddBlock = function (id, layer, b) {
   // Point 281 (18 décembre) : le « / » cliqué juste après une icône de la rangée Action / Effet (ou la flèche, les deux-points)
   // entre dans la rangée comme un badge ou une ressource : il suit l'élément sélectionné, l'élément suivant vient après lui,
   // et le cadre s'adapte (avant, il partait en bas de la carte).
-  if ((canSmart(layer) || isOrL(layer) || isBarG(layer)) && prevSel && vertical() && !E.dropping && BLUE_TOP[E.templateName()]) {
+  // Point 286 : « = » cliqué quand une icône d'une rangée (flèche ou deux-points) est sélectionnée : il entre dans la rangée, juste
+  // après elle (« plante : plante = 3 M€ »).
+  var egalIci = isEgalG(layer) && prevSel && vertical() && !E.dropping && BLUE_TOP[E.templateName()] ? topRowOf(prevSel) : null;
+  if (egalIci && isEgalG(egalIci.a)) egalIci = null;
+  if ((canSmart(layer) || isOrL(layer) || isBarG(layer) || egalIci) && prevSel && vertical() && !E.dropping && BLUE_TOP[E.templateName()]) {
     var isAnchor = cat(prevSel) === "misc" && (src(prevSel) === "arrow" || src(prevSel) === "colon" || src(prevSel) === "equals");
     var rowOfPrev = isAnchor ? null : topRowOf(prevSel);
     var anc = isAnchor ? prevSel : rowOfPrev ? rowOfPrev.a : null;
     if (anc) {
-      if (!isBarG(layer)) ensureSm(layer); if (!layer.width) layer.width = 80; if (!layer.height) layer.height = 80;
+      if (!isBarG(layer) && !egalIci) ensureSm(layer); if (!layer.width) layer.width = 80; if (!layer.height) layer.height = 80;
       // À gauche de la flèche, l'icône reste à gauche (juste après celle sélectionnée) ; sinon elle suit à droite.
       var onLeft = rowOfPrev && rowOfPrev.left.indexOf(prevSel) >= 0;
-      if (isBarG(layer)) { var hb = Math.round((prevSel && !isAnchor && prevSel.height) || BODY_H); layer.height = hb; layer.width = Math.max(4, Math.round(hb * SLASH_AR)); }
+      // Point 280 : « tuile vide » ajoutée à côté d'une tuile du déclencheur : elle passe d'abord devant (« une tuile adjacente à une
+      // Forêt »). Glissée de l'autre côté, elle dit « une Forêt adjacente à une tuile ».
+      var devant = onLeft && rowOfPrev.a && src(rowOfPrev.a) === "colon" && rowOfPrev.left.filter(function (l) { return l !== layer; }).length === 1 && cat(layer) === "tiles" && cat(prevSel) === "tiles" && /^(empty|any_tile)$/.test(src(layer)) && !/^(empty|any_tile|trade)$/.test(src(prevSel));
+      if (egalIci) { layer.height = Math.round(30 * BODY_H / 92); layer.width = Math.round(46 * BODY_H / 92); }
+      else if (isBarG(layer)) { var hb = Math.round((prevSel && !isAnchor && prevSel.height) || BODY_H); layer.height = hb; layer.width = Math.max(4, Math.round(hb * SLASH_AR)); }
       else if (onLeft && !isOrL(layer) && prevSel.height) { layer.height = Math.round(prevSel.height); layer.width = smartWidth(layer); }
-      layer.x = Math.round(onLeft ? prevSel.x + 1 : prevSel.x + prevSel.width + 1); layer.y = Math.round(anc.y + anc.height / 2 - layer.height / 2); layer._auto = false;
+      layer.x = Math.round(devant ? prevSel.x - 1 : onLeft ? prevSel.x + 1 : prevSel.x + prevSel.width + 1); layer.y = Math.round(anc.y + anc.height / 2 - layer.height / 2); layer._auto = false;
       if (rowOfPrev && !onLeft) layer._rowA = uidOf(anc);
       if (isOrL(layer)) { if (onLeft) layer.x = Math.round(prevSel.x + prevSel.width + 1); layer._zone = { k: uidOf(anc), s: onLeft ? "L" : "R" }; orToMiddle(layer); }
       E.layoutTopRows(); E.refreshTexts(); E.layoutTopRows(); fixDescription(); return;
@@ -493,6 +501,8 @@ E.afterPreset = function (id, dName, preset) {
 };
 E.onSelect = function (id, layer) {
   var old = $("ergo-auto-btns"); if (old) old.remove();
+  // Point 295 : la police se choisit aussi dans le panneau d'une zone de texte libre (ailleurs, seulement en mode expert).
+  var pol = $("pr-police"); if (pol) pol.classList.toggle("expert-only", !(layer && E.textHasHandles(layer) && !(layer.role || guessRole(layer))));
   if (layer && layer.type === "production") { prodPanel(id, layer); return; }
   if (layer && E.hzPanelButtons && E.hzPanelButtons(id, layer)) return;   // lot B : cadre EFFET / ACTION
   if (!layer || layer.type !== "text") return;
@@ -566,14 +576,24 @@ E.onSelect = function (id, layer) {
     } else domParams.insertBefore(div, domParams.firstChild);
   }
   if (hzCard) { if (withEvit) { div.appendChild(alignBtns()); put(); } return; }
-  // Point 246 : le cadre orange au milieu de la place libre, sans changer sa taille.
-  function centrerBtn() {
-    var c = document.createElement("button"); c.type = "button"; c.className = "btn btn-g"; c.id = "cadre-centrer"; c.style.cssText = "flex:1;white-space:nowrap;"; c.innerText = "Centrer le cadre";
-    c.title = "Place le cadre orange au milieu de la place libre à sa hauteur : milieu de la carte, ou entre une icône et le bord. Sa taille ne change pas, les icônes ne bougent pas.";
-    c.onclick = function (ev) { ev.stopPropagation(); E.centrerCadre(id); var x = $("inputx"); if (x) x.value = Math.round(layer.x); drawProject(); saveToHistory(); };
-    return c;
+  function bouton(nom, aide, fn, ident) {
+    var c = document.createElement("button"); c.type = "button"; c.className = "btn btn-g"; if (ident) c.id = ident; c.style.cssText = "flex:1 1 100%;white-space:nowrap;"; c.innerText = nom; c.title = aide;
+    c.onclick = function (ev) {
+      ev.stopPropagation(); if (fn() === false) return;
+      ["x", "y", "data"].forEach(function (k) { var e = $("input" + k); if (e) e.value = k === "data" ? layer.data : Math.round(layer[k]); });
+      drawProject(); saveToHistory();
+    };
+    div.style.flexWrap = "wrap"; div.appendChild(c);
   }
-  if (role === "effect" || role === "effect2") { div.style.flexWrap = "wrap"; div.appendChild(centrerBtn()); }
+  // Points 282 et 294 : le cadre (ou le titre) glisse au milieu de la carte, rien d'autre ne change.
+  function centrerBtn() {
+    if (role === "title" || E.isTitle(layer)) bouton("Centrer le titre", "Remet le titre au milieu de la carte. Sa taille et sa hauteur ne changent pas.", function () { E.centrerTitre(id); }, "titre-centrer");
+    else if (E.textHasHandles(layer)) bouton("Centrer le cadre", "Glisse le cadre du texte au milieu de la carte. Sa taille, ses lignes et son alignement ne changent pas.", function () { E.centrerCadre(id); }, "cadre-centrer");
+  }
+  // Point 288.
+  function majBtn() { bouton("Mettre à jour le texte", "Réécrit seulement ce texte d’après les icônes actuelles. Rien d’autre ne change.", function () { if (E.majTexte(id)) return true; toast("Aucune icône de la carte ne donne de phrase pour ce texte : il n’a pas changé."); return false; }, "texte-maj"); }
+  if (role === "effect" || role === "effect2") majBtn();
+  if (role !== "description" && role !== "flavor" && role !== "req") centrerBtn();
   if (role !== "description" && role !== "flavor" && role !== "req") { div.appendChild(alignBtns()); put(); return; }
   var b = document.createElement("button");
   b.className = "btn btn-p"; b.style.flex = "1";
@@ -599,7 +619,9 @@ E.onSelect = function (id, layer) {
     drawProject(); saveToHistory();
   };
   div.appendChild(b);
-  if (role !== "req") { div.style.flexWrap = "wrap"; div.appendChild(centrerBtn()); }
+  if (role === "description") majBtn();
+  if (role === "flavor") bouton("Adapter la ligne d’ambiance", "Remet la petite ligne à sa place, juste au-dessus du texte d’ambiance.", function () { E.adapterLigneAmbiance(); }, "ligne-adapter");
+  if (role !== "req") centrerBtn();
   div.appendChild(alignBtns());
   put();
 };

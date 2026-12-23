@@ -259,7 +259,7 @@ E.balanceInput = function () {
   // Cartes bleues : actions et effets (rangées du haut). Valeur d'une utilisation = gain − dépense.
   var acts = [], effs = [];
   rows.forEach(function (rw) {
-    if (rw.kind === "equals") { notes.push("Rangée « = » non chiffrée."); return; }
+    if (rw.kind === "equals" || rw.right.some(isEgalG)) { notes.push("Rangée « = » non chiffrée."); return; }
     // « OU » dans une case (point 99) : le gain compte la meilleure option, le coût l'option la moins chère.
     function orRuns(list) { var rr = [[]]; list.forEach(function (l) { if (isOrL(l) && !l._lead) rr.push([]); else if (!isOrL(l)) rr[rr.length - 1].push(l); }); return rr.filter(function (r) { return r.length; }); }
     var rightIts = [], rOpts = orRuns(rw.right).map(function (run) { var its = []; run.forEach(function (l) { its = its.concat(balItems(l, ctx, { discount: rw.kind === "effect" })); }); return its; });
@@ -486,10 +486,12 @@ E.applyTitle = function (txt) {
 };
 E.applyFlavor = function (txt) {
   var ro = roles(); if (!ro.flavor) return false;
+  E.garderLigneMain(function () {   // point 283
   L(ro.flavor).data = String(txt || "").replace(/\.\s*$/, "");
   // Carte optimisée : l'ambiance garde sa mise en page ; si elle prend une ligne de plus, toute la carte est rangée à nouveau.
   if (E.placeOptimisee && E.placeOptimisee() && E.replacerAmbiance) E.replacerAmbiance();
   else { E._explicit++; try { E.layoutFlavor(); fixDescription(); } finally { E._explicit--; } }
+  });
   drawProject(); saveToHistory(); return true;
 };
 var DESC_PLACEHOLDERS = ["Description de carte (effet immédiat éventuel)."];
@@ -533,6 +535,34 @@ function textesEffetLus() {
   return l.sort(function (a, b) { return a.y - b.y; });
 }
 function orText() { return ids().map(L).filter(function (l) { return l && l.type === "text" && l.role === "or"; })[0] || null; }
+// Une phrase par texte d'effet / d'action, dans l'ordre des rangées.
+function phrasesRangees(rows) {
+  var or = orText(), groups = [];
+  rows.forEach(function (rw, i) {
+    // Deux actions séparées par « OU » : une seule phrase.
+    var lead = rw.left.length && isOrL(rw.left[0]);   // « OU » posé en début de ligne (point 27)
+    if (i > 0 && rw.kind === "action" && rows[i - 1].kind === "action" && (lead || (or && or.y > rows[i - 1].a.y && or.y < rw.a.y + rw.a.height))) {
+      var g0 = groups[groups.length - 1]; g0.txt = g0.txt && rowText(rw) ? g0.txt + ", OU " + low(rowText(rw).replace(/^Action : /, "")) : g0.txt || rowText(rw); return;
+    }
+    groups.push({ txt: rowText(rw) });
+  });
+  return groups;
+}
+// Point 288 : « Mettre à jour le texte » : seul le texte cliqué est réécrit d'après les icônes actuelles. Sa taille, son cadre et tout
+// le reste de la carte (autre texte, icônes, illustration) ne bougent pas. Rend false si aucune icône ne donne de phrase.
+E.majTexte = function (id) {
+  var l = L(id), r = roles(), txt = "", d = id === r.description; if (!l || l.type !== "text") return false;
+  if (d) txt = E.paren(E.generateDescription());
+  else if (vertical()) { var g = phrasesRangees(topRows())[effectTexts().indexOf(l)]; txt = g && g.txt ? E.paren(g.txt + ".") : ""; }
+  else txt = E.hzPhrase(l);
+  if (!txt) return false;
+  var suivi = !!E.flowLines(l), y = l.y, x = l.x, w = l.width, h = l.height, ls = l.lineSpace;
+  l.data = txt; l._autoText = txt; if (d) { l._autoFull = txt; delete l._autoShort; }
+  delete l._fmt; delete l._sautsMain; delete l._flow;
+  if (l._frame) fitFrame(l, id);
+  else if (suivi && d && vertical() && !flowDesc(l, bodyZone(), id)) { l.x = x; l.y = y; l.width = w; l.height = h; l.lineSpace = ls; delete l._flow; }
+  return true;
+};
 E.refreshTexts = function (force) {
   if (!E.quiet && !vertical() && hzFam()) return hzRefresh(force);   // lot B : Prélude et corporation
   if (E.quiet || !vertical() || (magnetOff() && !force)) return false;
@@ -548,16 +578,7 @@ E.refreshTexts = function (force) {
       d.data = DESC_PLACEHOLDERS[0]; d._autoText = d.data; d._autoFull = undefined; d._autoShort = undefined; changed = true; E.autoDescription(r.description, true);
     }
   }
-  var rows = topRows(), texts = effectTexts(), or = orText();
-  var groups = [];
-  rows.forEach(function (rw, i) {
-    // Deux actions séparées par « OU » : une seule phrase.
-    var lead = rw.left.length && isOrL(rw.left[0]);   // « OU » posé en début de ligne (point 27)
-    if (i > 0 && rw.kind === "action" && rows[i - 1].kind === "action" && (lead || (or && or.y > rows[i - 1].a.y && or.y < rw.a.y + rw.a.height))) {
-      var g0 = groups[groups.length - 1]; g0.txt = g0.txt && rowText(rw) ? g0.txt + ", OU " + low(rowText(rw).replace(/^Action : /, "")) : g0.txt || rowText(rw); return;
-    }
-    groups.push({ txt: rowText(rw) });
-  });
+  var rows = topRows(), texts = effectTexts(), groups = phrasesRangees(rows);
   groups.forEach(function (g, i) {
     var t2 = texts[i]; if (!t2 || !g.txt) return;
     if (force || isAutoable(t2, "effect")) { if (setAuto(t2, E.paren(g.txt + "."))) { changed = true; if (t2.width > 700) { t2.width = TEXT_W; t2.x = 413; } } }

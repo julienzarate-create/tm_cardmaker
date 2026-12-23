@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "corporation": [
+   "plant [colon] plant equals megacredit"
+  ],
+  "egalAuClic": [
+   [
+    "[colon] plant equals megacredit"
+   ],
+   "(Effet : Les plantes peuvent être utilisées comme 1 M€ chacune.)"
+  ],
+  "foretPuisXAuClic": [
+   [
+    "empty greenery [colon] megacredit"
+   ],
+   "(Effet : Lorsque vous placez une tuile adjacente à une Forêt, gagnez 1 M€.)"
+  ],
+  "prelude": [
+   "plant [colon] plant equals megacredit"
+  ]
+ }
+}

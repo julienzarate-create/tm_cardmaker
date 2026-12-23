@@ -268,21 +268,21 @@ function fitFrame(d, id, R) {
   if (d._overflow && !wasOver && !E.quiet && !E._silentHarmo && typeof toast === "function") toast("Le texte ne tient pas dans son cadre, même serré et réduit : raccourcis la phrase ou agrandis le cadre.");
   return !d._overflow;
 }
-// Point 2 (13 décembre) : le menu « Alignement » du panneau fonctionne sur la description et les textes d'action / d'effet :
-// le choix est gardé (_align) et la mise en page automatique le respecte ; le cadre du texte ne bouge pas.
+// Point 2 (13 décembre), revu au point 281 : l'alignement (menu du panneau, trois boutons, raccourcis à droite de la carte) ne
+// change que les lignes à l'intérieur du cadre : le cadre, les autres textes et les icônes ne bougent pas. Le choix est gardé
+// (_align) et la mise en page automatique le respecte.
 E.setAlign = function (id, v) {
-  var l = L(id); if (!l || l.type !== "text") return false;
-  var g = l.role || guessRole(l);
-  if (g !== "description" && g !== "effect" && g !== "effect2") return false;
-  var f = E.frameRect(l, true);
-  l._align = v; l.justify = v;
-  l.x = v === "left" ? f.x : v === "right" ? f.x + f.w : f.x + f.w / 2;   // point 239 : sans arrondi (le cadre ne bouge pas)
+  var l = L(id); if (!l || !E.textHasHandles(l)) return false;
+  var g = l.role || guessRole(l), f = E.frameRect(l, true), suivi = !l._frame && g === "description" && vertical() && !!E.flowLines(l), y = l.y;
+  if (g === "description" || g === "effect" || g === "effect2" || g === "flavor") l._align = v;
+  poserJustify(l, v, f);
   delete l._flow;
-  if (l._frame) fitFrame(l, id);
-  else if (g === "description") E.autoDescription(id, true);
-  else { try { E.layoutTopRows(); } catch (e) { console.warn("[TM]", e); } }
+  if (l._frame && g !== "flavor" && g) fitFrame(l, id);
+  // Texte qui contourne les icônes, sans cadre réglé à la main : mêmes lignes, chacune calée dans sa place libre.
+  else if (suivi && !flowDesc(l, bodyZone(), id)) { poserJustify(l, v, f); l.y = y; delete l._flow; }
   return true;
 };
+function poserJustify(l, v, f) { l.justify = v; l.x = v === "left" ? f.x : v === "right" ? f.x + f.w : f.x + f.w / 2; }   // point 239 : sans arrondi (le cadre ne bouge pas)
 // Point 13 (13 décembre) : un cadre de texte réglé à la main reste dans SA zone grise : jamais sur le bandeau du titre,
 // l'onglet FAN MADE ou l'illustration, jamais sur le texte d'ambiance et sa ligne, jamais hors de la carte.
 // Cartes bleues : la zone du haut (action / effet) et celle du bas (description) ont chacune leur limite.
@@ -321,19 +321,28 @@ E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(lay
   if (!R || !E.placeOptimisee || !E.placeOptimisee() || typeof resizeStartFrame === "undefined" || !resizeStartFrame || R.h < resizeStartFrame.h - 8) return;
   for (var h = R.h; h < 330 && (layer._overflow || Number(layer.height) < DESC_H || Number(layer.lineSpace) < 4); h += 4) fitFrame(layer, null, E.clampFrame(layer, { x: R.x, y: R.y, w: R.w, h: h }));
 } };
-// Point 246 : bouton « Centrer le cadre » : le cadre orange se place au milieu de la largeur libre à sa hauteur (toute la carte, ou
-// entre une icône, le rond des PV… et le bord). Sa taille, sa hauteur et les icônes ne changent pas.
+// Point 294 : bouton « Centrer » d'un texte : le cadre glisse au milieu de la carte, et RIEN d'autre ne change (largeur, hauteur,
+// lignes, alignement, taille). Aucun évitement des icônes n'est recalculé ici (avant, point 246 : le cadre visait la place libre, puis
+// son texte repassait à la ligne).
+function milieuCarte() { var b = aLayers.dragdropdiv0; return vertical() ? 413 : Math.round((b && Number(b.width) || 1126) / 2); }
+E.milieuCarte = milieuCarte;
 E.centrerCadre = function (id) {
-  var l = L(id); if (!l || l.type !== "text" || !vertical()) return false;
-  var f = E.frameRect(l, true), tb = E.textBounds(l), r = roles(), obs = obstacleIds([id]).map(L).filter(function (o) { return o.type !== "text"; }).map(rectOf).filter(Boolean).map(function (o) { return { x: o.x - 8, y: o.y, w: o.w + 16, h: o.h }; });
-  var y0 = Math.max(f.y, tb.y) + 2, y1 = Math.min(f.y + f.h, tb.y + tb.h) - 2, vp = vpCircleObs(6);
-  var sp = spansAt(SIDE_L, SIDE_R, y0, Math.max(y0 + 1, y1), obs.concat(edgeRects(6), vp ? [vp] : [])), best = null;
-  sp.forEach(function (s) { if (!best || s[1] - s[0] > best[1] - best[0]) best = s; });
-  if (!best || best[1] - best[0] < 60) best = [SIDE_L, SIDE_R];
-  var dx = Math.round((best[0] + best[1]) / 2 - (f.x + f.w / 2)); if (!dx) return true;
-  l.x += dx; l._ax = l.x;
-  if (l._frame && id !== r.flavor) { delete l._flow; fitFrame(l, id, { x: f.x + dx, y: f.y, w: f.w, h: f.h }); }
+  var l = L(id); if (!l || l.type !== "text") return false;
+  var f = E.frameRect(l, true), r = roles(), dx = milieuCarte() - (f.x + f.w / 2); if (Math.abs(dx) < 0.01) return true;
+  l.x = Number(l.x) + dx; if (l._ax !== undefined) l._ax = l.x;
+  if (id === r.flavor && !vertical()) l._hzW = { x: milieuCarte(), w: Math.round(f.w) };   // Prélude, corporation : la place choisie est gardée
   if (id === r.flavor && r.line && !magnetOff()) L(r.line).x = Math.round(Number(L(r.line).x) + dx);   // la ligne reste au-dessus de son texte
+  return true;
+};
+// Point 282 : le titre revient au milieu de la carte ; sa hauteur, sa taille et ses lettres ne changent pas.
+E.centrerTitre = function (id) { var l = L(id); if (!l || !E.isTitle(l)) return false; l.x = milieuCarte(); return true; };
+// Point 289 : plusieurs éléments sélectionnés : leur cadre commun glisse au milieu de la carte, chacun garde sa place dans le groupe.
+E.centrerGroupe = function (list) {
+  if (list.length < 2) return false;
+  var x0 = 1e9, x1 = -1e9;
+  list.forEach(function (id) { var r = getLayerDisplayRect(L(id)); x0 = Math.min(x0, r.sx); x1 = Math.max(x1, r.sx + r.sw); });
+  var dx = Math.round(milieuCarte() - (x0 + x1) / 2);
+  if (dx) { list.forEach(function (id) { L(id).x = Number(L(id).x) + dx; }); E.afterGroupMove(list); }
   return true;
 };
 
@@ -620,8 +629,40 @@ E.flavorInfo = function () {
 // le texte passe à la ligne à sa largeur et reste calé en BAS du cadre ; sa ligne suit, au même écart qu'en automatique.
 // Champs : _frame = { h, ty } (comme la description) ; absent = mise en page automatique, comme avant.
 var FLAVOR_FRAME_Y1 = 1088, FLAVOR_FRAME_PAD = 3;
-E.flavorFrameFit = function (fl, f) {
+// Point 283 : la petite ligne suit le texte d'ambiance tant qu'elle est à sa place au-dessus de lui (à 12 px près) ; déplacée plus
+// loin à la main, elle reste où elle est. « Adapter la ligne d'ambiance » (E.adapterLigneAmbiance) la remet en place.
+var ECART_LIGNE = LINE_Y - FLAVOR_Y;
+function ligneDe() { var r = roles(); return r.line ? L(r.line) : null; }
+function ligneSuit(fl, ln) { return !!(fl && ln && Math.abs(Number(ln.y) - Number(fl.y) - ECART_LIGNE) <= 12); }
+E.ligneSuit = function (fl) { return ligneSuit(fl, ligneDe()); };
+// Exécute fn (mise en page de l'ambiance) sans ramener une ligne déplacée à la main.
+E.garderLigneMain = function (fn) {
+  var r = roles(), fl = r.flavor ? L(r.flavor) : null, ln = ligneDe(), garde = fl && ln && !ligneSuit(fl, ln) ? [ln.x, ln.y] : null;
+  try { return fn(); } finally { if (garde) { ln.x = garde[0]; ln.y = garde[1]; } }
+};
+E.adapterLigneAmbiance = function () {
+  var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl || !vertical()) return false;
+  var ln = ligneDe(); if (!ln) { var sel = selectedLayerId; addLine(); ln = ligneDe(); if (sel) selectId(sel); } if (!ln) return false;
+  var b = E.textBounds(fl);
+  ln.y = Math.round(Number(fl.y) + ECART_LIGNE); ln.x = Math.max(SIDE_L, Math.round(b.x + b.w / 2 - ln.len / 2));
+  return true;
+};
+// Nouveau texte d'ambiance : le bas du bloc ne bouge pas ; une ligne de plus le fait monter, une ligne de moins le fait descendre, sa
+// petite ligne avec lui. Largeur, taille et alignement ne changent pas.
+E.poserTexteAmbiance = function (fl, txt) {
+  var ln = ligneDe(), suit = ligneSuit(fl, ln), n0 = countLines(fl), f = fl._frame ? E.frameRect(fl, true) : null, colle = f && f.h - E.textBounds(fl).h < 16;
+  // Carte optimisée, ambiance encore là où le site l'a mise : elle est rangée à nouveau (largeur équilibrée pour ce texte).
+  var auto = vertical() && !magnetOff() && E.ambianceAuto && E.ambianceAuto();
+  fl.data = txt; delete fl._flow;
+  if (!vertical() || magnetOff()) return;
+  if (auto && String(txt || "").trim()) { E.garderLigneMain(E.placerAmbiance); return; }
+  var pas = (Number(fl.height) || FLAVOR_H) + (Number(fl.lineSpace) || 0), dy = (n0 - countLines(fl)) * pas; if (!dy) return;
+  fl.y = Number(fl.y) + dy; if (suit) ln.y = Number(ln.y) + dy;
+  if (f) { var haut = colle ? f.y + dy : Math.min(f.y, E.textBounds(fl).y - FLAVOR_FRAME_PAD); fl._frame = { h: f.y + f.h - haut, ty: haut - fl.y }; delete fl._overflow; }
+};
+E.flavorFrameFit = function (fl, f, suit) {
   if (!fl || !vertical()) return false;
+  var ln = ligneDe(); if (suit === undefined) suit = ligneSuit(fl, ln);
   f = f || E.frameRect(fl, true);
   var al = fl.justify || "center";
   fl.width = Math.round(f.w);
@@ -632,8 +673,7 @@ E.flavorFrameFit = function (fl, f) {
   fl.y = Math.round(f.y + f.h - FLAVOR_FRAME_PAD - desc - (n - 1) * (h + ls));
   fl._frame = { h: Math.round(f.h), ty: Math.round(f.y) - fl.y };
   fl._overflow = E.textBounds(fl).y < f.y - 1;   // le texte dépasse en haut du cadre : contour rouge
-  var ln = roles().line ? L(roles().line) : null;
-  if (ln && !magnetOff()) ln.y = fl.y + (LINE_Y - FLAVOR_Y);
+  if (suit && !magnetOff()) ln.y = fl.y + ECART_LIGNE;
   return true;
 };
 E.layoutFlavor = function () {
@@ -654,7 +694,7 @@ E.layoutFlavor = function () {
     fl.width = TEXT_W; fl.x = 413;
     if (ln) ln.x = 254;
   }
-  fl.justify = "center";
+  poserJustify(fl, fl._align || "center", { x: fl.x - fl.width / 2, w: fl.width });
   var n = countLines(fl), shift = (n - 1) * (Number(fl.height) + Number(fl.lineSpace || 0));
   fl.y = FLAVOR_Y - shift;
   if (ln) { ln.y = LINE_Y - shift; ln._appliedPreset = (n > 1 ? "Flavor 2 lignes" : "Flavor 1 ligne") + (v ? " + PV" : ""); }

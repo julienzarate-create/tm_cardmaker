@@ -102,13 +102,14 @@
     var y2 = placerAmbianceA(80, 3);
     return countLines(fl) < n ? y2 : placerAmbianceA(80, 8);
   }
+  var AMB_H = FLAVOR_H;   // point 291 : taille essayée (une proposition trop longue est réduite), 28 partout ailleurs
   function placerAmbianceA(bord, marge) {
     FL_X0 = bord; FL_MARGE = marge;
     var r = roles(), fl = r.flavor ? L(r.flavor) : null, ln = r.line ? L(r.line) : null;
     if (!fl || !String(fl.data || "").trim()) return ln ? ln.y : null;
-    delete fl._frame; delete fl._overflow; fl.height = FLAVOR_H; fl.justify = "center";
+    delete fl._frame; delete fl._overflow; fl.height = AMB_H; fl.justify = "center";
     if (!fl._sautsMain && String(fl.data).indexOf("\n") >= 0) fl.data = String(fl.data).replace(/\s*\n\s*/g, " ");
-    var h = FLAVOR_H, pas = h + (Number(fl.lineSpace) || 0), best = null;
+    var h = AMB_H, pas = h + (Number(fl.lineSpace) || 0), best = null;
     for (var x1 = Math.round(limiteDroite(FLAVOR_Y - h * 0.75, FLAVOR_Y + h * 0.22)); x1 >= 300; x1 -= 4) {
       fl.width = x1 - FL_X0; fl.x = (FL_X0 + x1) / 2;
       var lines = wrapLines(fl), n = lines.length, ok = true;
@@ -139,30 +140,45 @@
     E.flavorFrameFit(fl, { x: fl.x - fl.width / 2, y: y0, w: fl.width, h: Math.max(haut, y1 - y0) });
     if (fl.y !== FLAVOR_Y - (nb - 1) * pas) { var dy = FLAVOR_Y - (nb - 1) * pas - fl.y; fl.y += dy; if (fl._frame) fl._frame.ty = Math.round((y0 - fl.y) * 100) / 100; }
     if (ln) { ln.y = fl.y + (LINE_Y - FLAVOR_Y); ln.x = Math.max(SIDE_L, Math.round(fl.x - ln.len / 2)); }
+    if (fl._align) poserJustify(fl, fl._align, { x: fl.x - fl.width / 2, w: fl.width });   // point 281
     return ln ? ln.y : fl.y - h;
   }
 
+  E.placerAmbiance = placerAmbiance;
+  // L'ambiance est-elle exactement là où « Optimiser la place » la mettrait ? (calculé puis remis tel quel)
+  E.ambianceAuto = function () {
+    var r = roles(), l = r.flavor && L(r.flavor), ln = r.line ? L(r.line) : null; if (!l || !E.placeOptimisee()) return false;
+    var c = ["x", "y", "width", "height", "justify", "data", "_frame", "_overflow"], av = {}, p = ln && [ln.x, ln.y]; c.forEach(function (k) { av[k] = l[k]; });
+    placerAmbiance();
+    var ok = ["x", "y", "width", "height"].every(function (k) { return Math.abs(Number(l[k]) - Number(av[k])) < 1.5; });
+    c.forEach(function (k) { if (av[k] === undefined) delete l[k]; else l[k] = av[k]; }); if (p) { ln.x = p[0]; ln.y = p[1]; }
+    return ok;
+  };
+
   E.replacerAmbiance = function () {
     var f = base(), av = Number(f._placeAmb) || 0, id = roles().flavor, n;
-    E._explicit++; try { placerAmbiance(); } finally { E._explicit--; if (E.oublierPositions) E.oublierPositions(); }
+    E._explicit++; try { E.garderLigneMain(placerAmbiance); } finally { E._explicit--; if (E.oublierPositions) E.oublierPositions(); }
     n = id ? countLines(L(id)) : 0;
     if (n > av && !E._natif) E.optimiserPlace(true, f._placeV);
   };
 
   // Point 271 : passer d'une proposition à l'autre change le texte d'ambiance et RIEN d'autre : même largeur, même taille, bas du
-  // texte à la même place ; seule sa petite ligne le suit s'il prend une ligne de plus. S'il touche alors un autre élément, il est
-  // rangé sur la largeur libre ; s'il ne tient toujours pas, il reste à sa place et l'appelant le signale (rien n'est décalé).
+  // texte à la même place ; seule sa petite ligne le suit s'il prend une ligne de plus.
+  // Point 291 : il doit toujours tenir. Plus de deux lignes, élément touché ou sortie de la carte : il est rangé sur la largeur libre,
+  // en deux lignes si possible (28, puis un peu plus petit), sinon trois, puis plus petit encore. S'il ne tient vraiment pas, il prend
+  // la place la moins gênante et l'appelant le signale (rien d'autre n'est décalé).
   // memo : { avant, apres } rendu par l'appel précédent (l'ambiance rangée autrement reprend sa place d'avant à l'appel suivant).
   var AMB = ["x", "y", "width", "height", "lineSpace", "justify", "_frame", "_overflow"];
   E.changerAmbiance = function (txt, memo) {
     var r = roles(), id = r.flavor, l = id && L(id), ln = r.line ? L(r.line) : null; if (!l) return null;
-    function etat() { var o = {}; AMB.forEach(function (k) { if (l[k] !== undefined) o[k] = l[k]; }); return JSON.parse(JSON.stringify({ t: o, l: ln ? [ln.x, ln.y] : null })); }
+    function etat() { var o = {}; AMB.forEach(function (k) { if (l[k] !== undefined) o[k] = l[k]; }); return JSON.parse(JSON.stringify({ t: o, l: ln ? [ln.x, ln.y] : null, d: String(l.data || "") })); }
     function remettre(e) { AMB.forEach(function (k) { if (e.t[k] === undefined) delete l[k]; else l[k] = e.t[k]; }); if (ln && e.l) { ln.x = e.l[0]; ln.y = e.l[1]; } }
     // Éléments touchés par le texte d'ambiance (une entrée par élément).
     function touches() {
       var o = {}, h = Number(l.height) || FLAVOR_H, pas = h + (Number(l.lineSpace) || 0);
       if (!String(l.data || "").trim()) return o;
       var rs = wrapLines(l).map(function (t, i) { setFont(l); var w = _mctx.measureText(t).width, b = Number(l.y) + i * pas, x = l.justify === "left" ? l.x : l.justify === "right" ? l.x - w : l.x - w / 2; return { x: x, y: b - h * 0.7, w: w, h: h * 0.9 }; });
+      if (rs.some(function (q) { return vertical() ? q.x < 40 || q.x + q.w > 786 || q.y + q.h > 1054 : q.y + q.h > 735; })) o.hors = 1;   // bord de la carte
       if (vertical()) {
         if (rs[0].y < bodyTop()) o.bande = 1;
         rs.forEach(function (q) { var c = cordeVP(q.y, q.y + q.h, -4); if (c !== null && q.x + q.w > c) o.pv = 1; });
@@ -175,21 +191,36 @@
       });
       return o;
     }
-    if (memo && memo.apres === JSON.stringify(etat())) remettre(memo.avant);
-    var avant = etat(), deja = touches(), h0 = Number(l.height) || FLAVOR_H, pas0 = h0 + (Number(l.lineSpace) || 0), n0 = countLines(l), f0 = l._frame ? E.frameRect(l, true) : null;
-    function genent() { var t = touches(); return Object.keys(t).some(function (k) { return !deja[k]; }); }
+    // Le texte revient avec sa place : sinon le nombre de lignes comparé plus bas n'était pas celui de cette place, et le nouveau texte
+    // descendait sous la carte (point 291).
+    if (memo && memo.apres === JSON.stringify(etat())) { remettre(memo.avant); if (memo.avant.d !== undefined) l.data = memo.avant.d; }
+    var avant = etat(), deja = touches(), suit = vertical() && E.ligneSuit(l), h0 = Number(l.height) || FLAVOR_H, pas0 = h0 + (Number(l.lineSpace) || 0), n0 = countLines(l), f0 = l._frame ? E.frameRect(l, true) : null;
+    delete deja.hors;
+    function genent() { var t = touches(); return Object.keys(t).filter(function (k) { return !deja[k]; }).length; }
     l.data = String(txt || "").replace(/\.\s*$/, ""); delete l._sautsMain; delete l._fmt; delete l._flow;
     var dn = String(l.data).trim() ? countLines(l) - n0 : 0;
-    l.y = Number(l.y) - dn * pas0; if (ln) ln.y -= dn * pas0;
+    l.y = Number(l.y) - dn * pas0; if (ln && (suit || !vertical())) ln.y -= dn * pas0;
     if (f0) { var haut = Math.min(f0.y, l.y - h0 * 0.8); l._frame = { h: f0.y + f0.h - haut, ty: haut - l.y }; delete l._overflow; }
-    if (!genent()) return { tropLongue: false, memo: null };
-    if (vertical() && E.placeOptimisee()) {
-      var garde = etat();
-      E._explicit++; try { placerAmbiance(); } finally { E._explicit--; if (E.oublierPositions) E.oublierPositions(); }
-      if (!genent()) return { tropLongue: false, memo: { avant: avant, apres: JSON.stringify(etat()) } };
-      remettre(garde);
+    if (!genent() && countLines(l) <= 2) return { tropLongue: false, memo: null };
+    function rendre(gene) { return { tropLongue: !!gene, memo: { avant: avant, apres: JSON.stringify(etat()) } }; }
+    if (!vertical()) {   // Prélude, corporation : le calcul habituel (le bloc monte, puis l'interligne, puis la taille)
+      E._explicit++; try { l._hzH0 = l._hzH0 || h0; E.hzFlavorFit(); } finally { E._explicit--; }
+      return rendre(genent());
     }
-    return { tropLongue: true, memo: null };
+    var essais = [], moins = null;
+    [28, 27, 26, 25, 24].forEach(function (h) { essais.push([h, 2]); });
+    [28, 27, 26, 25, 24, 23, 22].forEach(function (h) { essais.push([h, 3]); });
+    [23, 22, 21, 20].forEach(function (h) { essais.push([h, 2]); });
+    [21, 20, 19, 18, 17, 16].forEach(function (h) { essais.push([h, 4]); });
+    for (var e = 0; e < essais.length; e++) {
+      AMB_H = Math.min(essais[e][0], Math.max(16, FLAVOR_H));
+      E._explicit++; try { if (suit) placerAmbiance(); else E.garderLigneMain(placerAmbiance); } finally { AMB_H = FLAVOR_H; E._explicit--; if (E.oublierPositions) E.oublierPositions(); }
+      if (countLines(l) > essais[e][1]) continue;
+      var g = genent(); if (!g) return rendre(0);
+      if (!moins || g < moins.g) moins = { g: g, e: etat() };
+    }
+    if (moins) remettre(moins.e);
+    return rendre(1);
   };
 
   // ---------- Déplacement d'un bloc d'icônes ----------
