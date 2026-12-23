@@ -299,7 +299,7 @@
         try { if (window.TMImport && TMImport.appliquerDecisions) TMImport.appliquerDecisions(); } catch (e) { console.warn('[TM]', e); }   // point 60
         if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
         return C().marquer({ attente: null, contenu: null, src: null, fichier: rec.fichier || null });
-      }).then(function () { _enLot--; majBande(); ajusterZoom(); }, function (e) { _enLot--; console.warn(e); toast('Carte non ouverte : ' + (e && e.message || e)); });
+      }).then(function () { _enLot--; majBande(); ajusterZoom(); }, function (e) { _enLot--; console.warn(e); toast('Carte non ouverte : ' + (e && e.message || e)); return false; });
     });
   }
 
@@ -791,7 +791,7 @@
     if (changerDeCarte(e.key === 'ArrowLeft' ? -1 : 1)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
 
-  // ---------- Point 61 : enregistrer toutes les cartes de la série (2 ZIP : RAW et images) ----------
+  // ---------- Point 61 : enregistrer toutes les cartes de la série ----------
   // Point 83 : cartes de la FICHE de la série (identifiant), pas seulement de la même lettre.
   function cartesDeLaSerie(codeS) {
     return Promise.all([C().liste(), fichesSeries()]).then(function (r) {
@@ -806,20 +806,8 @@
     if (enLot() || (lot && !lot.fini)) { toast('Attends la fin de la lecture des cartes.'); return Promise.resolve(); }
     return C().enregistrer(true).then(function () { return cartesDeLaSerie(codeS); }).then(function (l) {
       if (!l.length) { toast('La série ' + codeS + ' n’a pas encore de carte.'); return; }
-      var nonValidees = l.filter(function (c) { return !c.valide; });
-      var go = Promise.resolve(true);
-      if (nonValidees.length) {
-        var noms = nonValidees.slice(0, 6).map(function (c) { return (code(c) || '') + (c.titre ? ' « ' + c.titre + ' »' : ''); }).join(', ') + (nonValidees.length > 6 ? '…' : '');
-        go = TMDialogue.confirmer((nonValidees.length === 1 ? 'La carte ' + noms + ' n’est pas validée.' : nonValidees.length + ' cartes ne sont pas validées : ' + noms + '.') + '\nSûr de vouloir tout exporter ?', { oui: 'Tout exporter', non: 'Annuler' });
-      }
-      return go.then(function (ok) {
-        if (!ok) return;
-        // Cartes lues mais pas encore ouvertes : construites d'abord (sinon elles n'ont ni image ni RAW).
-        var att = l.filter(function (c) { return c.attente; });
-        return att.reduce(function (p, c) { return p.then(function () { return construire(c.id); }); }, Promise.resolve()).then(function () {
-          return C().exporter(l.map(function (c) { return c.id; }), 'SERIE_' + codeS, false, { deuxZip: true });
-        });
-      });
+      // Point 296 : dossiers choisis au début, cartes dessinées en coulisses (js/export-serie.js).
+      return TMExportSerie.serie(codeS, l);
     });
   }
   // Points 92 et 98 (habillage 6) : actions de la série dans la rubrique Fichier (visibles seulement dans une série).
@@ -837,7 +825,7 @@
       ni.addEventListener('change', function () { renommerEn(ni.value); });
     }
     var d = document.createElement('div'); d.id = 'ligne-export-serie'; d.style.display = 'none';
-    d.innerHTML = '<button type="button" class="btn btn-g" id="btn-export-serie" title="Toutes les cartes de la série en cours, d’un coup : un fichier ZIP avec les RAW, un autre avec les images (600 DPI)">Enregistrer toutes les cartes de la série</button>' +
+    d.innerHTML = '<button type="button" class="btn btn-g" id="btn-export-serie" title="Toutes les cartes de la série en cours, d’un coup : les images (600 DPI) dans un dossier, les RAW dans un autre. Tu peux continuer à travailler pendant ce temps">Enregistrer toutes les cartes de la série</button>' +
       '<button type="button" class="btn btn-g" id="btn-serie-renum" title="Renumérote 1, 2, 3… dans l’ordre de la bande (après confirmation)">Renuméroter la série</button>' +
       '<div class="sb-trou" id="serie-trous" style="display:none"></div>';
     var bl = $('num-bloc'); bl.appendChild(d);

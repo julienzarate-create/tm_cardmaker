@@ -1,33 +1,67 @@
 {
  "erreursJs": [],
  "resultat": {
-  "description": "(Diminuez l’oxygène de 1, même au maximum.)",
-  "nbRequetes": 1,
-  "onglets": 0,
+  "ancienAvis": "✍️ Clarté du texte À revoir Ancien. Texte proposé (Diminuez l’oxygène de 1.) Copier Mettre sur la carte",
+  "boutons": [
+   "✓ Sur la carte (éteint)",
+   "Mettre sur la carte",
+   "Mettre sur la carte"
+  ],
+  "conforme": "✍️ Clarté du texte Texte clair Le texte est clair, court et écrit comme sur les cartes officielles.",
+  "derniere": "(Gagnez 3 M€. Placez 2 tuiles Cité ADJACENTES ENTRE ELLES. Piochez une carte.)",
+  "lexique": [
+   "- Placez une tuile Cité ADJACENTE À AUCUNE AUTRE TUILE [Poste de Recherche]",
+   "- Placez une tuile Cité ADJACENTE À AU MOINS DEUX AUTRES TUILES CITÉ [Zone Urbanisée]",
+   "- Placez une tuile Cité [Cratère Couvert]",
+   "- Placez la tuile \"centre industriel\" ADJACENTE À N'IMPORTE QUELLE TUILE CITÉ [Centre Industriel]",
+   "- Placez une tuile Cité SUR UNE ZONE VOLCANIQUE, quelles que soient les Cités adjacentes [Camp du Tunnel de Lave]",
+   "- Placez une colonie et une tuile Cité [Base stratégique]",
+   "- Augmentez votre production de M€ de 2 et votre production d'énergie de 1, gagnez 3 plantes et placez une tuile Cité [Cité aux toits cultivés]",
+   "- Placez une tuile Cité SUR LA ZONE RÉSERVÉE [Refuge Spatial de Phobos]",
+   "- Placez cette tuile ADJACENTE À AUCUNE AUTRE TUILE [Préservation de la Nature]",
+   "- Gagnez 1 M€ pour chaque ZONE VIDE ADJACENTE A L'UNE DE VOS TUILES [Ruée vers le Rouge]",
+   "- Placez 1 tuile Cité [Premiers Colons]",
+   "- Placez la tuile Mine sur une zone offrant un bonus d'acier ou de titane, adjacent à l'une de vos tuiles [Carrière]"
+  ],
+  "lexiqueEnvoye": {
+   "modele": true,
+   "titre": true
+  },
+  "officiellesSignaleesATort": [
+   "Action : Dépensez 1 M€ pour révéler et défausser la première carte de la pioche. Si cette carte a un symbole Microbe, placez 1 symbole science sur cette carte",
+   "Action : Ajoutez 1 microbe sur cette carte OU Action : retirez 2 microbes de cette carte pour augmenter le niveau d'oxygène de 1",
+   "Augmentez le niveau d'O2 de 1",
+   "Action : Dépensez 4 énergies pour gagner 2 aciers et augmenter le niveau d'oxygène de 1",
+   "Augmentez le niveau d'oxygène de 2",
+   "Action : Ajoutez 1 microbe à cette carte, ou retirez 3 microbes de cette carte pour augmenter votre niveau de NT de 1",
+   "Action : Dépensez 3 énergies pour augmenter le niveau d'oxygène de 1"
+  ],
+  "premiere": "(Gagnez 3 M€. Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. Piochez une carte.)",
   "schema": [
-   "cardFound",
-   "name",
-   "kind",
-   "cost",
-   "tags",
-   "items",
-   "requirement",
-   "scaling",
-   "engine",
-   "synthese",
-   "iconography",
-   "clarity",
-   "proposals"
+   "verdict",
+   "remarques",
+   "phrases"
   ],
   "section": [
    "✍️ Clarté du texte À revoir",
-   "Le texte ne dit pas si la carte se joue au maximum d’oxygène.",
-   "Ce que Claude a tranché",
-   "Jouable au maximum ? Oui.",
-   "Texte proposé",
-   "(Diminuez l’oxygène de 1, même au maximum.)",
+   "« Placez 2 tuiles Cité côte à côte mais seules »",
+   "« Seules » ne dit pas de quelles tuiles.",
+   "Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ.",
+   "Dit que seules les Cités comptent.",
+   "Tournure officielle : Poste de Recherche",
+   "Mettre sur la carte",
    "Copier",
-   "Mettre sur la carte"
+   "Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, à deux crans des mégalopoles.",
+   "Plus vague.",
+   "Tournure neutre : pas de phrase officielle équivalente",
+   "À vérifier, hors du lexique des cartes : « crans », « mégalopoles »",
+   "Mettre sur la carte",
+   "Copier",
+   "Placez 2 tuiles Cité ADJACENTES ENTRE ELLES.",
+   "La plus courte.",
+   "Tournure neutre : pas de phrase officielle équivalente",
+   "Mettre sur la carte",
+   "Copier"
   ]
  }
 }

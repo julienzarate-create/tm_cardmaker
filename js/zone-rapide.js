@@ -64,6 +64,8 @@
       // Des propositions existent déjà : le premier clic les montre, « 10 autres… » (dans la liste) en demande de nouvelles.
       ouvert = a; if (!R().liste(a).length && !R().occupe(a)) R().demander(a);
     } else if (a === 'encore') R().demander(ouvert);
+    else if (a === 'regen') R().regenerer(ouvert, R().consigne(ouvert));   // point 297
+    else if (a === 'revoir') R().revoir(ouvert);
     else if (a === 'fermer') ouvert = null;
     else if (a === 'poser') {
       var i = Number(b.getAttribute('data-i')), x = R().liste(ouvert)[i]; if (!x) return;
@@ -311,7 +313,20 @@
       return '<button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + '</button>';
     }).join('') + '</div>';
     if (m.m && (occ || m.err || !l.length)) h += '<div class="' + (m.err ? 'zr-err' : 'zr-alv') + '">' + esc(m.m) + '</div>';
+    // Point 297 : consigne sous les propositions ; le texte tapé et le curseur survivent quand la liste est redessinée.
+    if (l.length) h += '<div class="zr-idee zr-cons"><textarea class="as-in" id="zr-consigne" rows="2" placeholder="' + esc(R().exemple(k)) + '"></textarea>' + (TMMicro.possible() ? '<button type="button" class="as-mic" id="zr-cons-mic" title="Dicter la consigne : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div>' +
+      '<div class="zr-duo zr-cons"><button type="button" class="as-btn tm-paye" data-zr="regen"' + (occ ? ' disabled' : '') + ' title="Les propositions affichées restent là jusqu’à l’arrivée des nouvelles">' + (occ ? 'En cours…' : 'Régénérer avec cette consigne' + R().cout(k)) + '</button>' +
+      (R().precedentes(k).length ? '<button type="button" class="as-btn alt" data-zr="revoir" title="Remet les propositions d’avant (un nouveau clic revient à celles-ci)">Revoir les précédentes</button>' : '') + '</div>';
+    var tc = el('zr-consigne'), foc = tc && document.activeElement === tc ? [tc.selectionStart, tc.selectionEnd] : null;
     ecrire(p, h);
+    tc = el('zr-consigne');
+    if (tc && !tc._pret) {
+      tc._pret = true; tc.value = R().consigne(k);
+      tc.oninput = function () { R().consigne(ouvert, tc.value); };
+      tc.onkeydown = function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); R().regenerer(ouvert, tc.value); } };
+      var mc = el('zr-cons-mic'); if (mc) mc.onclick = function () { TMAssist.dicter(mc, function (t) { var c = el('zr-consigne'); if (c) TMMicro.ajouter(c, t); }); };
+      if (foc) { tc.focus({ preventScroll: true }); tc.setSelectionRange(foc[0], foc[1]); }
+    } else if (tc && document.activeElement !== tc && tc.value !== R().consigne(k)) tc.value = R().consigne(k);
     // Toute la liste visible sans défiler : les lignes se resserrent si la zone est basse.
     var li = p.querySelector('.zr-liste'); if (li) { li.style.setProperty('--zr-pad', '7px'); for (var d = 6; d >= 1 && li.scrollHeight > li.clientHeight + 1; d--) li.style.setProperty('--zr-pad', d + 'px'); }
   }

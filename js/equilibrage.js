@@ -440,6 +440,7 @@ function callClaude(key, model, src, signal) {
   var content = [];
   if (src.b64) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: src.b64 } });
   if (src.text) content.push({ type: 'text', text: src.text });
+  var lex = window.TMClarte ? TMClarte.lexique(!src.text) : ''; if (lex) content.push({ type: 'text', text: lex });   // point 298
   return TMClaude.appeler({ key: key, model: model, maxTokens: 12000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema,
     content: function (useSchema) { return content.concat([
       { type: 'text', text: useSchema ? 'Analyse l’équilibrage de cette carte.'

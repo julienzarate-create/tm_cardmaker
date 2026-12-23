@@ -1,0 +1,188 @@
+// Point 296 (23 décembre 2026) : « Enregistrer toutes les cartes de la série » et « Exporter (n) » EN COULISSES. Les cartes sont
+// dessinées dans une copie cachée du site (js/coulisses.js) : la carte affichée ne bouge pas et on continue à travailler.
+//  - Série : les deux dossiers (images, RAW) sont demandés au début, puis chaque fichier y est écrit directement, sans ZIP
+//    (Chrome et Edge). Les deux derniers dossiers choisis sont reproposés.
+//  - Navigateur sans accès aux dossiers : deux ZIP (SERIE_B_IMAGES.zip et SERIE_B_RAW.zip), comme avant.
+//  - Les cartes gardées ne sont jamais modifiées par l'export. Un fichier déjà présent n'est jamais remplacé sans réponse.
+(function () {
+  'use strict';
+  var DEMARRAGE_MS = 60000, CARTE_MS = 60000, enCours = null;   // enCours : { annule, arreter } pendant un export
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pl(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+  function C() { return window.TMCartes; }
+  function nomDe(c) { return ([TMNum.codePour(c.serie, c.num), c.titre].filter(Boolean).join(' ')) || 'carte sans titre'; }
+  function avecDelai(p, ms, message) { var t; return Promise.race([p, new Promise(function (ok, ko) { t = setTimeout(function () { ko(new Error(message)); }, ms); })]).finally(function () { clearTimeout(t); }); }
+
+  // ---------- La copie cachée ----------
+  function ouvrirCoulisses(creee) {
+    var f = document.createElement('iframe'); creee(f); f.id = 'tm-coulisses'; f.title = 'Dessin des cartes en coulisses';
+    f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;left:0;top:0;width:1600px;height:1000px;border:0;visibility:hidden;pointer-events:none;z-index:-1';
+    return avecDelai(new Promise(function (ok, ko) {
+      f.onload = function () { var w = f.contentWindow; if (!w || !w.TMCoulisses) { ko(new Error('le site ne s’est pas chargé en entier')); return; } w.TMCoulisses.pret().then(function () { ok(f); }, ko); };
+      f.src = location.pathname; document.body.appendChild(f);
+    }), DEMARRAGE_MS, 'la préparation est trop longue').catch(function (e) { f.remove(); throw e; });
+  }
+
+  // ---------- Avancement et résultat ----------
+  function panneau() {
+    var p = el('export-serie');
+    if (!p) {
+      p = document.createElement('div'); p.id = 'export-serie'; document.body.appendChild(p);
+      p.addEventListener('click', function (e) { var b = e.target.closest('[data-es]'); if (!b) return; if (b.getAttribute('data-es') === 'annuler') { if (enCours) enCours.arreter(); } else p.remove(); });
+    }
+    return p;
+  }
+  function avancer(n, total, texte) {
+    var p = panneau();
+    if (!p.querySelector('.es-barre')) p.innerHTML = '<b></b><div class="es-carte"></div><div class="es-barre" role="progressbar" aria-valuemin="0"><i></i></div><button type="button" class="btn btn-g" data-es="annuler">Annuler</button>';
+    p.className = ''; p.querySelector('b').textContent = n ? 'Carte ' + n + ' sur ' + total : 'Préparation…'; p.querySelector('.es-carte').textContent = texte || '';
+    var b = p.querySelector('.es-barre'); b.setAttribute('aria-valuemax', total); b.setAttribute('aria-valuenow', Math.max(0, n - 1)); b.firstChild.style.width = Math.round(100 * Math.max(0, n - 1) / total) + '%';
+  }
+  function resultat(titre, lignes, erreurs) {
+    var p = panneau(); p.className = erreurs.length ? 'erreur' : 'fini';
+    p.innerHTML = '<div role="' + (erreurs.length ? 'alert' : 'status') + '"><b>' + esc(titre) + '</b>' + lignes.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') +
+      (erreurs.length ? '<div class="es-erreurs"><b>' + pl(erreurs.length, 'problème') + '</b><ul>' + erreurs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') + '</div><button type="button" class="btn btn-g" data-es="fermer">Fermer</button>';
+  }
+
+  // Dessine les cartes l'une après l'autre ; traiter(fichiers, carte) range chaque paire de fichiers. Rend { ok, erreurs, annule }.
+  // Une erreur marquée « fatale » (dossier supprimé, autorisation retirée) arrête tout ; les autres passent à la carte suivante.
+  function dessiner(cartes, traiter) {
+    var moi = enCours = { annule: false, arreter: null }, cadre = null, prete = false, res = { ok: 0, erreurs: [], annule: false };
+    var arret = new Promise(function (ok) { moi.arreter = function () { moi.annule = true; ok('arret'); }; });
+    function fermer() { if (cadre) cadre.remove(); cadre = null; prete = false; }   // même si elle se charge encore (annulation)
+    function coulisses() { return prete ? Promise.resolve(cadre) : ouvrirCoulisses(function (f) { cadre = f; }).then(function (f) { prete = !moi.annule; return f; }); }
+    function une(i) {
+      if (i >= cartes.length || moi.annule) return Promise.resolve();
+      var c = cartes[i];
+      avancer(prete || i ? i + 1 : 0, cartes.length, nomDe(c));
+      return coulisses().catch(function (e) { e.fatale = true; throw e; }).then(function (f) {
+        if (moi.annule) return;
+        avancer(i + 1, cartes.length, nomDe(c));
+        return avecDelai(f.contentWindow.TMCoulisses.rendre(c.id), CARTE_MS, 'le dessin de la carte est trop long').catch(function (e) { fermer(); throw e; }).then(function (r) {   // copie neuve après une erreur
+          if (moi.annule) return;
+          return traiter(r, c).then(function () { res.ok++; r.alertes.forEach(function (a) { res.erreurs.push(nomDe(c) + ' : enregistrée, mais ' + a); }); });
+        });
+      }).catch(function (e) {
+        if (moi.annule) return;
+        console.warn('[TM] carte non enregistrée', e); res.erreurs.push(nomDe(c) + ' : ' + (e && e.message || e));
+        if (e && e.fatale) { var reste = cartes.length - i - 1; if (reste) res.erreurs.push('Export arrêté : ' + pl(reste, 'carte') + ' non traitée' + (reste > 1 ? 's' : '')); moi.fin = true; }
+      }).then(function () { return moi.fin ? null : une(i + 1); });
+    }
+    // « Annuler » n'attend pas la fin du dessin ; l'écriture d'un fichier commencé se termine (jamais de fichier à moitié écrit).
+    return Promise.race([une(0), arret]).then(function (r) { return r === 'arret' && moi.ecriture ? moi.ecriture.catch(function () {}) : null; }).then(function () { fermer(); res.annule = moi.annule; enCours = null; return res; });
+  }
+  function occupe() { if (!enCours) return false; TMErgo.toast('Un export est déjà en cours.'); return true; }
+
+  // ---------- Fichiers ZIP ----------
+  function octets(n, b) { return C().versOctets(b).then(function (o) { return { nom: n + '.png', octets: o }; }); }
+  function unique(pris, r) { var k = 1, v = ''; while (pris.has(cle(r.nom + v)) || pris.has(cle(r.nomRaw + v))) v = '_v' + (++k); pris.add(cle(r.nom + v)); pris.add(cle(r.nomRaw + v)); return v; }
+  function cle(n) { return String(n).normalize('NFC').toLowerCase(); }   // Windows ne distingue pas les majuscules
+  function titreFin(res, total) { return res.annule ? 'Export annulé' : res.ok === total ? 'Export terminé' : 'Export terminé, avec des erreurs'; }
+  // Un seul ZIP (images, RAW, planche A4), ou deux (separes) : NOM_IMAGES.zip et NOM_RAW.zip.
+  function lancerZip(cartes, nom, planche, separes) {
+    var imgs = [], raws = [], blobs = [], pris = new Set();
+    return dessiner(cartes, function (r) {
+      var v = unique(pris, r);
+      return Promise.all([octets(r.nom + v, r.image), octets(r.nomRaw + v, r.raw)]).then(function (o) { imgs.push(o[0]); raws.push(o[1]); if (planche) blobs.push(new Blob([o[0].octets], { type: 'image/png' })); });
+    }).then(function (res) {
+      if (res.annule || !imgs.length) { resultat(res.annule ? 'Export annulé' : 'Aucun fichier enregistré', [], res.erreurs); return res; }
+      return (planche ? C().planchesA4(blobs) : Promise.resolve([])).then(function (pages) {
+        if (separes) { telecharger(C().zip(imgs), nom + '_IMAGES.zip'); setTimeout(function () { telecharger(C().zip(raws), nom + '_RAW.zip'); }, 400); }
+        else telecharger(C().zip(imgs.concat(raws, pages)), nom + '.zip');
+        resultat(titreFin(res, cartes.length), separes ? [pl(imgs.length, 'image') + ' dans ' + nom + '_IMAGES.zip', raws.length + ' RAW dans ' + nom + '_RAW.zip'] : [pl(imgs.length, 'image') + ', ' + raws.length + ' RAW' + (pages.length ? ' et la planche A4' : '') + ' dans ' + nom + '.zip'], res.erreurs);
+        return res;
+      });
+    });
+  }
+  function enZip(ids, nom, planche) {
+    if (occupe()) return Promise.resolve();
+    return Promise.all(ids.map(function (id) { return C().lire(id); })).then(function (l) { return lancerZip(l.filter(Boolean), nom, planche, false); });
+  }
+
+  // ---------- Dossiers ----------
+  var CLES = { images: 'serieImages', raw: 'serieRaw' };
+  function noms(d) { return (async function () { var s = new Set(); for await (var k of d.keys()) s.add(cle(k.replace(/\.png$/i, ''))); return s; })(); }
+  function lancerDossiers(cartes, d, dedans, remplacer) {
+    // Déjà présent : remplacé seulement si c'est la réponse donnée ; deux cartes du même nom gardent chacune leur fichier.
+    var pris = new Set(remplacer ? [] : dedans), nImg = 0, nRaw = 0;
+    return dessiner(cartes, function (r) {
+      var v = unique(pris, r);
+      var p = TMNum.disque.ecrire(d.images, r.nom + v + '.png', r.image).then(function () { nImg++; return TMNum.disque.ecrire(d.raw, r.nomRaw + v + '.png', r.raw); }).then(function () { nRaw++; }).catch(function (e) {
+        var n = e && e.name, x = new Error(n === 'NotFoundError' ? 'le dossier est introuvable' : n === 'NotAllowedError' ? 'le navigateur refuse l’écriture dans le dossier' : n === 'QuotaExceededError' ? 'le disque est plein' : 'fichier non écrit (' + (e && e.message || e) + ')');
+        x.fatale = n === 'NotFoundError' || n === 'NotAllowedError' || n === 'QuotaExceededError'; throw x;
+      });
+      if (enCours) enCours.ecriture = p;
+      return p;
+    }).then(function (res) {
+      resultat(titreFin(res, cartes.length), [pl(nImg + nRaw, 'fichier') + ' enregistré' + (nImg + nRaw > 1 ? 's' : '') + ' :', pl(nImg, 'image') + ' dans « ' + d.images.name + ' »', nRaw + ' RAW dans « ' + d.raw.name + ' »'], res.erreurs);
+      return res;
+    });
+  }
+  // Fenêtre du départ : les deux dossiers, puis « Enregistrer ». Tout est demandé ici, plus rien ensuite.
+  function fenetre(code, cartes) {
+    var d = { images: null, raw: null }, dedans = null, o = document.createElement('div'), nv = cartes.filter(function (c) { return !c.valide; });
+    o.className = 'overlay'; o.id = 'es-fenetre';
+    function ligne(k, t, aide) { return '<div class="es-dossier"><div><b>' + t + '</b><small>' + aide + '</small></div><span data-nom="' + k + '"></span><button type="button" class="btn btn-g" data-choix="' + k + '">Choisir…</button></div>'; }
+    o.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-label="Enregistrer toutes les cartes de la série"><h3>Enregistrer ' + (cartes.length > 1 ? 'les ' + cartes.length + ' cartes' : 'la carte') + ' de la série ' + esc(code) + '</h3>' +
+      '<p>Choisis les deux dossiers, puis continue à travailler : les fichiers s’enregistrent tout seuls.</p>' +
+      (nv.length ? '<p class="es-alerte">' + (nv.length === 1 ? 'La carte ' + esc(nomDe(nv[0])) + ' n’est pas validée.' : nv.length + ' cartes ne sont pas validées : ' + esc(nv.slice(0, 6).map(nomDe).join(', ')) + (nv.length > 6 ? '…' : '.')) + '</p>' : '') +
+      ligne('images', 'Dossier des images', 'à imprimer, 600 DPI') + ligne('raw', 'Dossier des RAW', 'pour rouvrir les cartes') +
+      '<p class="es-message" role="alert"></p><div class="mact"></div></div>';
+    document.body.appendChild(o);
+    function message(t) { o.querySelector('.es-message').textContent = t || ''; }
+    function rendre() {
+      ['images', 'raw'].forEach(function (k) { var s = o.querySelector('[data-nom="' + k + '"]'); s.textContent = d[k] ? d[k].name : 'pas encore choisi'; s.classList.toggle('vide', !d[k]); o.querySelector('[data-choix="' + k + '"]').textContent = d[k] ? 'Changer…' : 'Choisir…'; });
+      var deja = dedans ? dedans.deja : 0, pret = d.images && d.raw;
+      message(deja ? (deja === 1 ? '1 fichier existe déjà dans ces dossiers.' : deja + ' fichiers existent déjà dans ces dossiers.') : '');
+      o.querySelector('.mact').innerHTML = '<button type="button" class="btn btn-g" data-a="annuler">Annuler</button>' + (deja ? '<button type="button" class="btn btn-g" data-a="garder" title="Les nouveaux fichiers finissent par _v2">Garder les deux</button><button type="button" class="btn btn-p" data-a="remplacer">Remplacer</button>' :
+        '<button type="button" class="btn btn-p" data-a="go"' + (pret ? '' : ' disabled') + '>Enregistrer</button>');
+    }
+    // Autorisation d'écrire : le navigateur peut demander un nouveau clic après sa première question.
+    function autoriser() {
+      return ['images', 'raw'].reduce(function (p, k) { return p.then(function (ok) { return ok && TMNum.disque.permission(d[k]).then(function (x) {
+        if (x === 'granted') return true; message('Le navigateur n’a pas l’autorisation d’écrire dans « ' + d[k].name + ' ». Clique encore sur « Enregistrer » et accepte, ou choisis un autre dossier.'); return false;
+      }, function (e) {
+        if (e && e.name === 'SecurityError') message('Clique encore une fois sur « Enregistrer » pour autoriser « ' + d[k].name + ' ».');
+        else { message('Le dossier « ' + d[k].name + ' » n’est plus utilisable : choisis-le à nouveau.'); }
+        return false;
+      }); }); }, Promise.resolve(true));
+    }
+    return new Promise(function (fini) {
+      function fermer(r) { o.remove(); fini(r); }
+      function partir(remplacer) { fermer({ d: d, dedans: dedans.tous, remplacer: remplacer }); }
+      o.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || b.disabled) return;
+        var k = b.getAttribute('data-choix'), a = b.getAttribute('data-a');
+        if (k) window.showDirectoryPicker({ id: 'tm-serie-' + k, mode: 'readwrite' }).then(function (h) { d[k] = h; dedans = null; TMNum.disque.garder(CLES[k], h); rendre(); }, function (x) { if (x && x.name !== 'AbortError') message('Dossier impossible à utiliser : ' + (x.message || x)); });
+        else if (a === 'annuler') fermer(null);
+        else if (a === 'garder' || a === 'remplacer') partir(a === 'remplacer');
+        else if (a === 'go') {
+          b.disabled = true;
+          autoriser().then(function (ok) {
+            if (!ok) { b.disabled = false; return; }
+            return Promise.all([noms(d.images), noms(d.raw)]).then(function (l) {
+              var deja = 0; cartes.forEach(function (c) { if (l[0].has(cle(TMNum.nomPour('CARTE', c.serie, c.num, c.titre)))) deja++; if (l[1].has(cle(TMNum.nomPour('RAW', c.serie, c.num, c.titre)))) deja++; });
+              dedans = { tous: new Set(Array.from(l[0]).concat(Array.from(l[1]))), deja: deja };
+              if (deja) rendre(); else partir(false);
+            });
+          }).catch(function (x) { b.disabled = false; message('Dossier impossible à lire : ' + (x && x.message || x) + '. Choisis-le à nouveau.'); });
+        }
+      });
+      rendre();
+      Promise.all([TMNum.disque.lire(CLES.images), TMNum.disque.lire(CLES.raw)]).then(function (l) { d.images = d.images || l[0]; d.raw = d.raw || l[1]; if (o.isConnected && !dedans) rendre(); });
+    });
+  }
+
+  // « Enregistrer toutes les cartes de la série » : cartes = fiches de la série, dans l'ordre.
+  function serie(code, cartes) {
+    if (occupe()) return Promise.resolve();
+    if (TMNum.disque.possible()) return fenetre(code, cartes).then(function (r) { if (r && !occupe()) return lancerDossiers(cartes, r.d, r.dedans, r.remplacer); });
+    var nv = cartes.filter(function (c) { return !c.valide; });
+    return (nv.length ? TMDialogue.confirmer((nv.length === 1 ? 'La carte ' + nomDe(nv[0]) + ' n’est pas validée.' : nv.length + ' cartes ne sont pas validées : ' + nv.slice(0, 6).map(nomDe).join(', ') + (nv.length > 6 ? '…' : '.')) + '\nSûr de vouloir tout exporter ?', { oui: 'Tout exporter', non: 'Annuler' }) : Promise.resolve(true))
+      .then(function (ok) { if (ok && !occupe()) return lancerZip(cartes, 'SERIE_' + code, false, true); });
+  }
+
+  window.TMExportSerie = { serie: serie, enZip: enZip, enCours: function () { return !!enCours; } };
+})();

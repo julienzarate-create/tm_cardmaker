@@ -1,0 +1,59 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "arret": {
+   "affiche": "none",
+   "champ": "une serre",
+   "champEntoure": false,
+   "ouverts": 0,
+   "rouge": "rgba(0, 0, 0, 0)",
+   "texte": null
+  },
+  "ecoute": {
+   "affiche": "\"J’écoute…\"",
+   "champ": "",
+   "champEntoure": "rgb(255, 59, 47)",
+   "ouverts": 1,
+   "rouge": "rgb(211, 38, 26)",
+   "texte": "J’écoute…"
+  },
+  "fenetreFermee": {
+   "actif": false,
+   "ouverts": 0
+  },
+  "generateur": {
+   "affiche": "\"J’écoute…\"",
+   "champ": "",
+   "champEntoure": "rgb(255, 59, 47)",
+   "ouverts": 1,
+   "rouge": "rgb(211, 38, 26)",
+   "texte": "J’écoute…"
+  },
+  "message": "Micro non autorisé : clique sur l’icône à gauche de l’adresse du site, puis Micro : Autoriser.",
+  "panneauRedessine": {
+   "affiche": "\"J’écoute…\"",
+   "champ": "une serre",
+   "champEntoure": "rgb(255, 59, 47)",
+   "ouverts": 1,
+   "rouge": "rgb(211, 38, 26)",
+   "texte": "J’écoute…"
+  },
+  "premierArrete": false,
+  "refus": {
+   "affiche": "\"Micro non autorisé\"",
+   "champ": "une serre",
+   "champEntoure": false,
+   "ouverts": 0,
+   "rouge": "rgb(122, 59, 18)",
+   "texte": "Micro non autorisé"
+  },
+  "repos": {
+   "affiche": "none",
+   "champ": "",
+   "champEntoure": false,
+   "ouverts": 0,
+   "rouge": "rgba(0, 0, 0, 0)",
+   "texte": null
+  }
+ }
+}

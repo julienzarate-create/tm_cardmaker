@@ -150,6 +150,16 @@
 .cl-texte { background: rgba(255,255,255,0.05); border: 1px solid rgba(213,218,224,0.2); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
 .cl-texte p { margin: 4px 0; white-space: pre-wrap; }
 .cl-desc { font-family: Pagella, Georgia, serif; }
+.cl-phrase { margin: 10px 0 14px; }
+.cl-avant { font-family: Pagella, Georgia, serif; margin: 0 0 2px; }
+.cl-form { background: rgba(255,255,255,0.05); border: 1px solid rgba(213,218,224,0.2); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.cl-form.on { border-color: rgba(111,208,140,0.7); }
+.cl-form p { margin: 0 0 4px; }
+.cl-sec .cl-phrase .cl-avant, .cl-sec .cl-form .cl-desc { font-size: 15px; color: #fff; }
+.cl-change { font-size: 13px; }
+.cl-source { font-size: 12px; color: #b9c0c8; }
+#eq-result .cl-hors, #gpt-body .cl-hors, .cl-hors { font-size: 12px; color: #f0b070; }
+.cl-actions { display: flex; gap: 8px; margin-top: 6px; }
 .cl-choix p { margin: 3px 0; font-size: 13px; }
 .cl-ok { margin-left: 10px; color: #8fd18f; font-size: 13px; align-self: center; }
 .cl-attente { text-align: center; padding: 14px; }

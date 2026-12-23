@@ -276,6 +276,9 @@
       r.onerror = function () { ko(r.error); };
     });
   }
+  // Point 296 : dossiers retenus sous un autre nom (export d'une série : « serieImages », « serieRaw »).
+  function dossierGarde(cle) { return base().then(function (db) { return new Promise(function (ok) { var r = db.transaction('h', 'readonly').objectStore('h').get(cle); r.onsuccess = function () { ok(r.result || null); }; r.onerror = function () { ok(null); }; }); }).catch(function () { return null; }); }
+  function garderDossier(cle, d) { return base().then(function (db) { return new Promise(function (ok) { var t = db.transaction('h', 'readwrite'); t.objectStore('h').put(d, cle); t.oncomplete = t.onerror = t.onabort = function () { ok(); }; }); }).catch(function (e) { console.warn('[TM]', e); }); }
   function garderDossiers() {
     return base().then(function (db) { return new Promise(function (ok) { var tx = db.transaction('h', 'readwrite'); tx.objectStore('h').put(dossiers.raw, 'raw'); tx.objectStore('h').put(dossiers.image, 'image'); tx.oncomplete = function () { ok(); }; tx.onerror = function () { ok(); }; }); }).catch(function () {});
   }
@@ -402,5 +405,6 @@
   window.TMNum = { nouvelleCarte: nouvelleCarte, reserve: reserve, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
     nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie, fixerProchain: fixerProchain, auMoins: auMoins,
     etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
+    disque: { possible: possible, lire: dossierGarde, garder: garderDossier, permission: permission, ecrire: ecrire },
     activerOption: activerOption, majChamps: majChamps };
 })();

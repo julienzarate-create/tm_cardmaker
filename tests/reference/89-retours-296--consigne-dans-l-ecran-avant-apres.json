@@ -1,0 +1,18 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": {
+   "ambiance": "Chaque génome voisin devient un costume neuf pour la soirée",
+   "lignes": 2,
+   "titre": "CAMÉLÉONS MOLÉCULAIRES"
+  },
+  "boutonEcrit": "Régénérer avec cette consigne",
+  "boutonVide": "Variante de celle-ci",
+  "consigne": "CONSIGNE DU CRÉATEUR, prioritaire sur tout le reste, même sur les règles de longueur et de ton : « ambiance sur 2 lignes »",
+  "demandes": 2,
+  "dessinsEnPlus": 0,
+  "memeImage": true,
+  "relance": true,
+  "revenir": "Elles ont appris à chanter comme les autres"
+ }
+}

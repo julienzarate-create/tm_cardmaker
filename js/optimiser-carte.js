@@ -214,10 +214,14 @@
     origine: objet({ titre: ch(), ambiance: ch(), effet: ch(), noteTitre: { type: 'number' }, noteAmbiance: { type: 'number' }, avis: ch(),
       dessin: objet({ bon: { type: 'boolean' }, avis: ch(), titre: ch(), titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, synthese: ch() }) }),
     ancrage: objet({ possible: { type: 'boolean' }, explication: ch() }),
-    associations: { type: 'array', items: objet({ ancree: { type: 'boolean' }, reel: ch(), titre: ch(), titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, synthese: ch(),
+    associations: { type: 'array', items: objet({ ancree: { type: 'boolean' }, reel: ch(), titre: ch(), titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, dessinGarde: { type: 'boolean' }, synthese: ch(),
       image: objet({ idee: ch(), description: ch(), style: ch(), styleConsigne: ch() }) }) }
   });
   // d (points 272 et 274) : null = les 4 premières ; { type: 'autre' } = une nouvelle, très différente ; { type: 'variante', de: association }.
+  // Point 297 : un commentaire écrit sous la proposition est la consigne de « Régénérer avec cette consigne ».
+  function consigneDe(d) { return d && d.type === 'variante' ? String(d.de.commentaire || '').trim() : ''; }
+  function lignesDe(d) { return R() ? R().lignesVoulues(consigneDe(d)) : null; }
+  function R() { return window.TMAssist && TMAssist.rapide; }
   function demande(s, serie, d) {
     var o = s.options, l = [], vus = s.associations, une = !!d;
     l.push('Voici la carte d’origine, en entier. Lis-la (ne te fie à rien d’autre), puis propose exactement ' + (une ? '1 association COMPLÈTE titre + ambiance + dessin.' : '4 associations COMPLÈTES titre + ambiance + dessin, très différentes les unes des autres, la meilleure en premier.'));
@@ -242,7 +246,11 @@
         return (i + 1) + '. « ' + a.titre + ' » | ' + (a.ambiance || 'sans ambiance') + ' | dessin : ' + a.image.fr + ' (' + a.image.style.nom + ')' + (String(a.commentaire || '').trim() ? ' | COMMENTAIRE DU CRÉATEUR : « ' + String(a.commentaire).trim() + ' »' : ''); }).join('\n'));
       if (vus.some(function (a) { return String(a.commentaire || '').trim(); })) l.push('Tiens compte de TOUS ces commentaires : ce qu’il a aimé, garde-le comme direction ; le défaut précis qu’il signale, corrige-le, sans en faire une règle générale.');
     }
-    if (une && d.type === 'variante') l.push('Ta réponse est une VARIANTE de la proposition ' + (vus.indexOf(d.de) + 1) + ' (« ' + d.de.titre + ' ») : garde son idée et son esprit, garde tel quel ce que le créateur aime (même le titre, si c’est le reste qui le gêne), et change seulement ce qui corrige le défaut signalé' + (String(d.de.commentaire || '').trim() ? '.' : ' ; sans commentaire, cherche une autre façon, meilleure, de dire la même idée.'));
+    var cons = consigneDe(d), lv = lignesDe(d);
+    l.push('"dessinGarde" : ' + (cons && s.options.illustration ? 'true si la consigne du créateur ne parle que du titre ou du texte d’ambiance : le dessin de la proposition ' + (vus.indexOf(d.de) + 1) + ' est alors gardé tel quel (recopie-le dans "image"). false si le dessin doit changer.' : 'toujours false.'));
+    if (cons) l.push('CONSIGNE DU CRÉATEUR, prioritaire sur tout le reste, même sur les règles de longueur et de ton : « ' + cons + ' ». Elle répond à la proposition ' + (vus.indexOf(d.de) + 1) + ' (« ' + d.de.titre + ' »). Ta réponse est une VARIANTE de la proposition ' + (vus.indexOf(d.de) + 1) + ' : la même, corrigée exactement comme il le demande : ce dont la consigne ne parle pas reste tel quel (même titre, même ambiance si elle n’est pas visée).' +
+      (lv && s.options.ambiance ? ' Le texte d’ambiance fait ' + R().longueurRegle(lv) + '. Le site le mesure.' + (d.rates && d.rates.length ? ' Essais écartés, mauvaise longueur : ' + d.rates.map(function (t) { return '« ' + t + ' » (' + R().lignes(t) + ' l., ' + t.length + ' caractères)'; }).join(' ; ') + '.' : '') : ''));
+    else if (une && d.type === 'variante') l.push('Ta réponse est une VARIANTE de la proposition ' + (vus.indexOf(d.de) + 1) + ' (« ' + d.de.titre + ' ») : garde son idée et son esprit, garde tel quel ce que le créateur aime (même le titre, si c’est le reste qui le gêne), et change seulement ce qui corrige le défaut signalé' + (String(d.de.commentaire || '').trim() ? '.' : ' ; sans commentaire, cherche une autre façon, meilleure, de dire la même idée.'));
     else if (vus.length) l.push('Trouve complètement autre chose que ce qui a déjà été proposé : autre angle, autre titre, autre idée de dessin, autre style.');
     return l.join('\n');
   }
@@ -264,7 +272,7 @@
       return out.length ? out : faibles;
     }).catch(function (e) { console.warn('[TM] classement des propositions :', e); return l; });
   }
-  function chercher(s, d, encore) {
+  function chercher0(s, d, encore) {
     return titresSerie(s.id).then(function (serie) {
       return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie, d) }, { type: 'image_url', image_url: { url: s.original.carte } }], SCHEMA, 'associations', 'associations').then(function (r) {
         if (r.origine && !(d && s.lecture)) s.lecture = r.origine;
@@ -273,6 +281,8 @@
         function asso(a, image) {
           var tg = !s.options.titre || !!a.titreGarde || !a.titre, ag = !s.options.ambiance || !!a.ambianceGardee;
           var o = { titre: tg ? s.original.titre || a.titre : String(a.titre).trim(), titreGarde: tg, ambiance: ag ? s.original.ambiance : String(a.ambiance || '').trim().replace(/\.$/, ''), ambianceGardee: ag, pourquoi: String(a.synthese || ''), image: image, etat: 'idee' };
+          // La consigne ne vise que les textes : le dessin déjà fait est repris (rien à redessiner, rien à payer).
+          if (a.dessinGarde && consigneDe(d) && d.de.image && d.de.image.url) { o.image = JSON.parse(JSON.stringify(d.de.image)); o.etat = 'prete'; }
           if (a.ancree && String(a.reel || '').trim()) o.reel = String(a.reel).trim();
           return o;
         }
@@ -285,11 +295,22 @@
           garde = asso(o0, { conservee: true, fr: 'Illustration d’origine', prompt: '', style: { nom: 'Image conservée', consigne: '' } });
           if (!garde.titreGarde && (off[normal(garde.titre)] || serie.some(function (t) { return normal(t) === normal(garde.titre); }))) { garde.titre = s.original.titre; garde.titreGarde = true; }
         }
-        if (!l.length) { if (!encore) return chercher(s, d, true); throw new Error('Tous les titres proposés existent déjà : demande une autre proposition.'); }
-        if (d) return [l[0]];
+        if (!l.length) { if (!encore) return chercher0(s, d, true); throw new Error('Tous les titres proposés existent déjà : demande une autre proposition.'); }
+        if (d) {
+          // Nombre de lignes demandé : vérifié sur la carte, redemandé tout seul (3 demandes au plus).
+          var lv = lignesDe(d); d.rates = d.rates || [];
+          if (lv && s.options.ambiance && !R().tientLignes('f', l[0].ambiance, lv) ) {
+            if (d.rates.length < 2) { d.rates.push(l[0].ambiance); return chercher0(s, d); }
+            toast('Texte d’ambiance : la longueur demandée n’a pas été obtenue après 3 essais.');
+          }
+          return [l[0]];
+        }
         return juger(s, l).then(function (x) { return garde ? [garde].concat(x) : x; });
       });
-    }).then(function (l) {
+    });
+  }
+  function chercher(s, d) {
+    return chercher0(s, d).then(function (l) {
       var neuves = l.filter(function (a) { return s.associations.indexOf(a) < 0; }), k = 0; while (prete(s, k)) k++;
       if (neuves.length) s.associations.splice.apply(s.associations, [d ? k : s.associations.length, 0].concat(neuves));   // une nouvelle demandée passe avant les idées pas encore dessinées
       return l;
@@ -464,7 +485,7 @@
   function panneau() {
     var p = el('opt-panneau'), h = el('assist-panel'); if (p || !h) return p;
     p = document.createElement('div'); p.id = 'opt-panneau'; p.className = 'cache'; h.insertBefore(p, h.firstChild);
-    p.innerHTML = '<div></div><div class="opt-comm cache"><textarea class="as-in" id="opt-commentaire" rows="2" placeholder="Ton commentaire : ce que tu aimes, ce qui ne va pas"></textarea>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="opt-comm-mic" title="Dicter : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div><div></div>';
+    p.innerHTML = '<div></div><div class="opt-comm cache"><textarea class="as-in" id="opt-commentaire" rows="2" placeholder="Ta consigne ou ton commentaire : « ambiance sur 2 lignes », « plus humoristique », « parle plutôt de… », ce qui ne va pas"></textarea>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="opt-comm-mic" title="Dicter : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div><div></div>';
     brancherCommentaire(p);
     p.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-o]'), s = memoire[courante()]; if (!b || b.disabled || !s) return;
@@ -491,11 +512,11 @@
     var libre = type === 'autre' && s.associations[k] && !s.associations.some(function (a) { return String(a.commentaire || '').trim(); });
     if (libre) { s.attendue = k + 1; s._depuis = s.pos; } else s._demande = { type: type, de: s.associations[s.pos], pos: s.pos };
   }
-  var _commT = null;
+  var _commT = null, _avecConsigne = false;
   function brancherCommentaire(p) {
     var t = p.querySelector('textarea'), m = p.querySelector('.as-mic');
     // Rangé avec la proposition affichée (fiche « tm_optim »), donc relu après ◀ ▶ ou en rouvrant la carte.
-    function noter() { var s = memoire[courante()], a = s && s.associations[s.pos]; if (!a) return; if (t.value.trim()) a.commentaire = t.value; else delete a.commentaire; clearTimeout(_commT); _commT = setTimeout(function () { garder(s); }, 400); }
+    function noter() { var s = memoire[courante()], a = s && s.associations[s.pos]; if (!a) return; if (t.value.trim()) a.commentaire = t.value; else delete a.commentaire; if (!!a.commentaire !== _avecConsigne) rendre(); clearTimeout(_commT); _commT = setTimeout(function () { garder(s); }, 400); }
     t.addEventListener('input', noter); t.addEventListener('keydown', function (ev) { ev.stopPropagation(); });
     if (m) m.onclick = function () { TMAssist.dicter(m, function (x) { t.value = (t.value.trim() ? t.value.trim() + ' ' : '') + x; noter(); }); };
   }
@@ -519,7 +540,8 @@
     p.classList.toggle('cache', !s);
     rendreOriginal(s); rendreValider(s);
     if (!s) return;
-    var a = s.associations[s.pos], suiv = prete(s, s.pos + 1), neuve = !suiv && suivDemande(s), h = '';
+    var a = s.associations[s.pos]; _avecConsigne = !!(a && String(a.commentaire || '').trim());
+    var suiv = prete(s, s.pos + 1), neuve = !suiv && suivDemande(s), h = '';
     h += '<div class="opt-tete"><b>Optimisation de la carte</b><button type="button" class="as-btn alt as-compact" data-o="vue">' + (_vue ? 'Quitter l’écran avant / après' : 'Écran avant / après') + '</button></div>';
     if (s.actif && !s.validee) {
       h += '<div class="opt-nav"><button type="button" class="as-btn alt" data-o="prec" title="' + (s.pos > 0 ? 'Proposition précédente' : 'Carte d’origine') + '"' + (s.pos < 0 || s._applique ? ' disabled' : '') + '>◀</button>' +
@@ -537,7 +559,7 @@
     var b = '', sansPiste = s.ancrage && s.ancrage.possible === false && s.ancrage.explication, dispo = s.actif && !s.validee && !s._demande && !s._applique;
     if (s.erreur && s.actif) b += '<button type="button" class="as-btn" data-o="encore">Réessayer' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
     if (s.actif && !s.validee && !s.erreur && a) {
-      b += '<button type="button" class="as-btn" data-o="variante"' + (dispo ? '' : ' disabled') + ' title="Garde l’idée de cette proposition et corrige ce que dit ton commentaire. Elle s’ajoute à la suite">Variante de celle-ci' + TMCost.indice('associations', 1, prixProposition()) + '</button>' +
+      b += '<button type="button" class="as-btn" data-o="variante"' + (dispo ? '' : ' disabled') + ' title="' + (_avecConsigne ? 'Refait cette proposition en suivant ton texte ci-dessus. Elle s’ajoute à la suite : ◀ revient à celle-ci' : 'Garde l’idée de cette proposition et cherche une meilleure façon de la dire. Elle s’ajoute à la suite') + '">' + (_avecConsigne ? 'Régénérer avec cette consigne' : 'Variante de celle-ci') + TMCost.indice('associations', 1, prixProposition()) + '</button>' +
         '<button type="button" class="as-btn" data-o="autre"' + (dispo ? '' : ' disabled') + ' title="Une proposition très différente, qui tient compte de tous tes commentaires. Elle s’ajoute à la suite">Autre proposition' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
     }
     if (s.pos >= 0) b += '<button type="button" class="as-btn alt" data-o="original" title="Remet le titre, l’ambiance et l’illustration de la carte d’origine (la mise en page ne bouge pas)">Revenir à l’original</button>';

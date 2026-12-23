@@ -53,7 +53,7 @@ function majSeries() {
   remplir([]);
   if (window.TMCartes && TMCartes.series) TMCartes.series().then(function (l) { l.sort(function (a, b) { return (a.cree || 0) - (b.cree || 0); }); remplir(l); }).catch(function (e) { console.warn('[TM]', e); });
 }
-function closeGen() { if (st.abort) st.abort.abort(); if (mic.r) micStop(); $('gen-overlay').classList.add('hidden'); }
+function closeGen() { if (st.abort) st.abort.abort(); if (TMMicro.actif() === $('gen-mic')) TMMicro.arreter(); $('gen-overlay').classList.add('hidden'); }
 
 // ---------- Demande à Claude ----------
 // Session 6, point 188 : une seule version à la fois (plus de simple / moyenne / complexe).
@@ -343,35 +343,8 @@ function init() {
   var mb = $('gen-mic');
   if (mb) { if (window.SpeechRecognition || window.webkitSpeechRecognition) mb.onclick = function (ev) { ev.preventDefault(); dictate(mb); }; else mb.style.display = 'none'; }
 }
-// ---------- Dictée de la description (point 189) : même fonctionnement que les autres micros ----------
-// Le micro reste ouvert jusqu'au second clic, ou jusqu'à 5 secondes de silence ; relancé tout seul si le navigateur le coupe.
-var mic = { r: null, stop: false, t: null };
-function micStop(msg) {
-  mic.stop = true; clearTimeout(mic.t);
-  var r = mic.r; mic.r = null; if (r) { try { r.stop(); } catch (e) { console.warn("[TM]", e); } }
-  var b = $('gen-mic'); if (b) b.classList.remove('on');
-  if (msg) status(msg);
-}
-function dictate(btn) {
-  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (mic.r) { micStop('Description notée.'); return; }
-  mic.stop = false; btn.classList.add('on');
-  status('🎤 Je t’écoute… (reclique sur 🎤 pour arrêter ; arrêt tout seul après 5 secondes de silence)');
-  function arm() { clearTimeout(mic.t); mic.t = setTimeout(function () { micStop('Arrêt après 5 secondes de silence : description notée.'); }, 5000); }
-  function start() {
-    var r = new R(); r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; mic.r = r;
-    r.onresult = function (e) {
-      arm();
-      var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
-      t = t.trim(); if (!t) return;
-      var ta = $('gen-theme'); ta.value = (ta.value.trim() ? ta.value.trim() + ' ' : '') + t;
-    };
-    r.onerror = function (e) { if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { micStop(); status('Micro refusé : autorise-le dans le navigateur.', true); } };
-    r.onend = function () { if (mic.stop || mic.r !== r) return; try { start(); } catch (e2) { micStop('Dictée interrompue.'); } };
-    try { r.start(); } catch (e) { micStop(); status('Impossible d’ouvrir le micro.', true); }
-  }
-  arm(); start();
-}
+// ---------- Dictée de la description (point 189) : le micro commun (js/dictee.js) ----------
+function dictate(btn) { TMMicro.dicter({ bouton: btn, dire: status, texte: function (t) { TMMicro.ajouter($('gen-theme'), t); } }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMGenerator = { makeItem: makeItem, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt, constraintsText: constraintsText, open: openGen, genererFiche: genererFiche, construire: construire, TAG_FR: TAG_FR, TYPE_FR: TYPE_FR };
