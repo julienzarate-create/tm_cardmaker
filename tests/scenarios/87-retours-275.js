@@ -73,8 +73,7 @@ module.exports = [
     for (const r of ['title', 'flavor', 'effect', 'description']) {
       await page.evaluate(r => T.selectionner(TMErgo.roles()[r]), r); await page.waitForTimeout(600); const o = out[r] = { vue: await vue(), avant: await mesure(r) };
       if (r === 'title' || r === 'flavor') { await clic('moins'); await clic('moins'); o.moins2 = (await mesure(r)).police; await clic('plus'); o.plus1 = (await mesure(r)).police; await clic('defaut'); o.defaut = await mesure(r); }
-      if (r !== 'title') { await clic('centrer'); o.centre = await mesure(r); }
-      if (r === 'effect' || r === 'description') { await clic('etroit'); await clic('etroit'); o.etroit = await mesure(r); await clic('large'); await clic('haut'); o.haut = await mesure(r); }
+      { await clic('centrer'); o.centre = await mesure(r); }
     }
     await page.evaluate(() => { T.selectionner(TMErgo.roles().cost); }); await page.waitForTimeout(600); out.cout = await vue();
     await page.evaluate(() => { T.selectionner(TMErgo.roles().title); }); await page.waitForTimeout(600); await page.evaluate(() => T.deselectionner()); await page.waitForTimeout(600); out.deselection = await vue(); return out;

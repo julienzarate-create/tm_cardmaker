@@ -114,7 +114,7 @@ function buildBodyRow(items, report) {
 // ici la place lue sur la carte (« plante / animal / microbe ») avant que la rangée ne se mette en page.
 function rangerDansLOrdre(suite, anchor, cote) {
   var liste = suite.filter(function (id) { return exists(id); });
-  if (!liste.some(function (id) { return cat(aLayers[id]) === 'misc' && (src(aLayers[id]) === 'bar' || src(aLayers[id]) === 'or'); })) return;
+  if (liste.length < 2) return;   // point 286 : toujours, pour que la rangée garde exactement l'ordre imprimé
   var cy = anchor.y + anchor.height / 2;
   liste.forEach(function (id, i) {
     var l = aLayers[id];
@@ -145,6 +145,7 @@ function buildTopRow(items, anchor, report) {
         if (t.v === 'OR') { if (last) suite.push(add('misc/or', last)); }
         else if (t.v === '*') add('misc/asterisc', last);
         else if (t.v === '/') suite.push(add('misc/bar', last));
+        else if (t.v === '=' && last) suite.push(add('misc/equals', last));   // point 286 : « plante : plante = 3 M€ »
         return;
       }
       var id2 = add(t.key, last && sd[0] === 'L' ? last : null, last && sd[0] === 'L' ? null : zone);
@@ -186,16 +187,19 @@ function buildPanelRow(items, panel, report) {
           lastProd = exists(id) ? id : lastProd;
         } else {
           box = null; lastProd = null;
-          if (t.k === 'sym') { if (t.v === '/') add('misc/bar', null); else if (t.v === '*') add('misc/asterisc', null); return; }
+          if (t.k === 'sym') { if (t.v === '/') add('misc/bar', null); else if (t.v === '*') add('misc/asterisc', null); else if (t.v === '=' && anc) { add('misc/equals', null); marquer(); } return; }
           var id2 = add(t.key, null);
           if (!id2) { report.push('Icône ' + t.key + ' non créée'); return; }
           if (t.sign === '-') E().toggleSm(id2, 'neg');
           decorate(id2, t); made.push(id2);
         }
         // Côté de la flèche : chaque nouvel élément de la zone (pas les icônes rangées dans une boîte).
-        if (anc) for (var n2 = b0; n2 < ddcount; n2++) {
-          var l2 = aLayers['dragdropdiv' + n2];
-          if (l2 && l2._hz === zu && !boxOf(l2)) l2._hzRow = { a: uidOf(aLayers[anc]), s: sd[0] };
+        marquer();
+        function marquer() {
+          if (anc) for (var n2 = b0; n2 < ddcount; n2++) {
+            var l2 = aLayers['dragdropdiv' + n2];
+            if (l2 && l2._hz === zu && !boxOf(l2)) l2._hzRow = { a: uidOf(aLayers[anc]), s: sd[0] };
+          }
         }
       });
     });

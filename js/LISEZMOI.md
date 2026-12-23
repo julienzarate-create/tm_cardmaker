@@ -188,6 +188,13 @@ toujours avec `_sm.neg` : un code qui lit le signe lit seulement `_sm.neg`, donc
 le moins soit dedans ou devant (absent = « − » devant, comme avant). Titres à 50 seulement dans les modèles (`editeur/donnees.js`) :
 la taille enregistrée d’une carte (46, 48) n’est jamais changée. Témoin : `projet-moins-dans-la-piece-titre-50.png`.
 
+Points 280 à 295 (23 décembre 2026), `FORMAT_RAW` inchangé, aucun champ neuf : l'ordre des icônes d'une rangée fait foi pour le
+texte (« X » puis Forêt = « une tuile adjacente à une Forêt ») ; un « = » peut être membre d'une rangée flèche ou deux-points
+(`_rowA`, comme une icône). `TMErgo.moinsPiece` dessine le « − » court de la pièce M€ ; la lecture d'images
+(`reconnaissance-image.js`) compare ce dessin ET l'ancien tiret, pour relire les images déjà exportées. `TMErgo.setAlign` ne bouge
+jamais le cadre, `TMErgo.centrerCadre` ne fait que le glisser. La ligne au-dessus de l'ambiance suit le nombre de lignes, sauf si
+elle a été déplacée à la main (écart de plus de 12 px) : « Adapter la ligne d'ambiance » la ramène.
+
 **Version 4 (18 décembre 2026, points 281 à 299)** : champs facultatifs nouveaux (un RAW de version 1 à 3 s'ouvre
 comme avant) : `_imgH = { tpl, b, t }` sur la base (point 284, hauteur de l'image réglée à la main, valable seulement
 pour le modèle `tpl` ; `b` = décalage du bas de l'image, `t` = du haut, cartes bleues) ; `_fmt = { t, r }` sur un texte

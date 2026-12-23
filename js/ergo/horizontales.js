@@ -88,11 +88,13 @@ function hzNextOrder(zid, after) {
 }
 // Rangées d'un cadre : une par flèche / deux-points (gauche, symbole, droite).
 function panelLines(items) {
-  var anchors = items.filter(isAnchorL);
+  // Point 286 : « = » rangé d'un côté d'une flèche ou de deux-points : un élément de cette rangée.
+  var egaux = items.filter(function (l) { return isEgalG(l) && l._hzRow && items.some(function (a) { return a !== l && isAnchorL(a) && !isEgalG(a) && a._uid === l._hzRow.a; }); });
+  var anchors = items.filter(function (l) { return isAnchorL(l) && egaux.indexOf(l) < 0; });
   if (!anchors.length) return [items];
   var lines = anchors.map(function (a) { uidOf(a); return { a: a, L: [], R: [] }; });
   items.forEach(function (l) {
-    if (isAnchorL(l)) return;
+    if (anchors.indexOf(l) >= 0) return;
     var ln = null, side = "R";
     if (l._hzRow) { ln = lines.filter(function (x) { return x.a._uid === l._hzRow.a; })[0] || null; side = l._hzRow.s === "L" ? "L" : "R"; }
     if (!ln) {
@@ -101,7 +103,7 @@ function panelLines(items) {
     }
     (side === "L" ? ln.L : ln.R).push(l);
   });
-  return lines.map(function (x) { return x.L.concat([x.a], x.R); });
+  return lines.map(function (x) { var s = x.L.concat([x.a], x.R); s.ancre = x.a; return s; });
 }
 // Lecture des cadres pour la description et l'équilibrage (même forme que les rangées du haut des cartes bleues).
 function hzRows() {
@@ -111,7 +113,7 @@ function hzRows() {
     var kind = p.titre === "ACTION" ? "action" : "effect";
     if (!its.some(isAnchorL)) { rows.push({ a: p, kind: kind, left: [], right: its.slice(), panel: p }); return; }
     panelLines(its).forEach(function (line) {
-      var a = line.filter(isAnchorL)[0], k = line.indexOf(a);
+      var a = line.ancre, k = line.indexOf(a);
       rows.push({ a: a, kind: src(a) === "arrow" ? "action" : src(a) === "equals" ? "equals" : "effect", left: line.slice(0, k), right: line.slice(k + 1), panel: p });
     });
   });
@@ -293,6 +295,7 @@ function hzFlavorFit() {
     if (ls > 0) ls--; else if (h > 18) h--; else break;
   }
   fl.y = Math.round(HZ_FL_BOTTOM - (n - 1) * (h + ls));
+  if (fl._align) poserJustify(fl, fl._align, { x: fl.x - fl.width / 2, w: fl.width });   // point 281
   return true;
 }
 E.hzFlavorFit = hzFlavorFit;
@@ -632,6 +635,20 @@ function hzRefresh(force) {
   return ch;
 }
 E.hzRefresh = hzRefresh;
+function hzPhraseCadre(p, rows) {
+  // Le titre du cadre (EFFET / ACTION) décide du mot en tête du texte.
+  var pre = p.titre === "ACTION" ? "Action : " : p.titre === "EFFET" ? "Effet : " : null;
+  var parts = rows.filter(function (rw) { return rw.panel === p; }).map(rowText).filter(Boolean)
+    .map(function (s) { return pre ? s.replace(/^(Action|Effet) : /, pre) : s; });
+  var txt = parts.length ? E.paren(parts.map(function (s) { return s.replace(/\.$/, ""); }).join(". ") + ".") : (HZ_PANEL_PLACEHOLDER[p.titre] || "(Texte de l’effet.)");
+  txt = txt.replace(/(\d) (?=\S)/g, "$1\u00a0");   // « 1 énergie » ne se coupe pas en fin de ligne
+  return txt;
+}
+// Point 288 : phrase du cadre auquel appartient ce texte (vide s'il n'a pas d'icône).
+E.hzPhrase = function (l) {
+  var p = l._hzP ? panelByUid(l._hzP) : null, rows = hzRows(); if (!p || !rows.some(function (rw) { return rw.panel === p && rowText(rw); })) return "";
+  return hzPhraseCadre(p, rows);
+};
 function hzTexts(force) {
   var changed = false, r = roles(), d = r.description ? L(r.description) : null;
   if (d && (force || isAutoable(d, "description"))) {
@@ -647,12 +664,7 @@ function hzTexts(force) {
   hzPanels().forEach(function (p) {
     var u = uidOf(p), t2 = textOfZone(u); if (!t2) return;
     if (!(force || isAutoable(t2, "effect") || t2.data === t2._autoText)) return;
-    // Le titre du cadre (EFFET / ACTION) décide du mot en tête du texte.
-    var pre = p.titre === "ACTION" ? "Action : " : p.titre === "EFFET" ? "Effet : " : null;
-    var parts = rows.filter(function (rw) { return rw.panel === p; }).map(rowText).filter(Boolean)
-      .map(function (s) { return pre ? s.replace(/^(Action|Effet) : /, pre) : s; });
-    var txt = parts.length ? E.paren(parts.map(function (s) { return s.replace(/\.$/, ""); }).join(". ") + ".") : (HZ_PANEL_PLACEHOLDER[p.titre] || "(Texte de l’effet.)");
-    txt = txt.replace(/(\d) (?=\S)/g, "$1\u00a0");   // « 1 énergie » ne se coupe pas en fin de ligne
+    var txt = hzPhraseCadre(p, rows);
     if (t2.data !== txt) { t2.data = txt; t2._autoText = txt; changed = true; }
   });
   return changed;

@@ -1,0 +1,84 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bande": [
+   "LE CHANT DES MIMES 3",
+   true
+  ],
+  "cinquieme": [
+   "Proposition 5/5",
+   "▶",
+   "▶ demande une nouvelle proposition"
+  ],
+  "debut": [
+   "Proposition 1/4",
+   "▶",
+   ""
+  ],
+  "derniereAmbiance": {
+   "ecartLigne": 25,
+   "lignes": 3,
+   "taille": 22,
+   "tient": true,
+   "y": 985
+  },
+  "dessins": 4,
+  "dessinsEnsuite": 5,
+  "quatrieme": [
+   "Proposition 4/4",
+   "▶",
+   "▶ demande une nouvelle proposition"
+  ],
+  "retour": [
+   "Proposition 3/4",
+   "▶",
+   ""
+  ],
+  "vues": [
+   [
+    "Sous le verre, les fougères poussent plus vite que la peur, plus vite que la poussière, plus vite que nous",
+    {
+     "ecartLigne": 25,
+     "lignes": 3,
+     "taille": 28,
+     "tient": true,
+     "y": 973
+    },
+    false
+   ],
+   [
+    "Chaque dôme est un morceau de printemps arraché au désert",
+    {
+     "ecartLigne": 25,
+     "lignes": 2,
+     "taille": 28,
+     "tient": true,
+     "y": 1005
+    },
+    false
+   ],
+   [
+    "Chaque dôme est un morceau de printemps arraché au désert",
+    {
+     "ecartLigne": 25,
+     "lignes": 2,
+     "taille": 28,
+     "tient": true,
+     "y": 1005
+    },
+    false
+   ],
+   [
+    "Court",
+    {
+     "ecartLigne": 25,
+     "lignes": 1,
+     "taille": 28,
+     "tient": true,
+     "y": 1037
+    },
+    false
+   ]
+  ]
+ }
+}

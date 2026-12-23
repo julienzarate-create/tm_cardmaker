@@ -1,0 +1,44 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "adaptee": {
+   "ecartLigne": 25,
+   "lignes": 1,
+   "taille": 28,
+   "tient": true,
+   "y": 1037
+  },
+  "depart": {
+   "ecartLigne": 25,
+   "lignes": 3,
+   "taille": 28,
+   "tient": true,
+   "y": 973
+  },
+  "deplacee": {
+   "apresProposition": true,
+   "ligneImmobile": true
+  },
+  "longue": {
+   "ecartLigne": 25,
+   "lignes": 3,
+   "taille": 28,
+   "tient": true,
+   "y": 973
+  },
+  "retour": {
+   "ecartLigne": 25,
+   "lignes": 1,
+   "taille": 28,
+   "tient": true,
+   "y": 1037
+  },
+  "uneLigne": {
+   "ecartLigne": 25,
+   "lignes": 1,
+   "taille": 28,
+   "tient": true,
+   "y": 1037
+  }
+ }
+}

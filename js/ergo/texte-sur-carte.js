@@ -175,6 +175,10 @@
     alerte.title = reduit ? "Le texte est trop long pour tenir à sa taille normale (" + nat + " px) : la police est réduite, comme sur la carte exportée."
       : "Le texte tient à sa taille normale.";
   }
+  // Point 283 : place de l'ambiance et de sa ligne avant l'écriture : chaque lettre repart de là (jamais de décalage qui s'ajoute).
+  var geoAvant = null;
+  function photoGeo(l) { var r = E.roles(), ln = r.line ? aLayers[r.line] : null; return { x: l.x, w: l.width, y: l.y, f: l._frame ? JSON.stringify(l._frame) : null, ln: ln, lx: ln && ln.x, ly: ln && ln.y }; }
+  function remettreGeo(l) { var g = geoAvant; if (!g) return; l.data = dataAvant; l.x = g.x; l.width = g.w; l.y = g.y; if (g.f) l._frame = JSON.parse(g.f); else delete l._frame; if (g.ln) { g.ln.x = g.lx; g.ln.y = g.ly; } }
   function enDirect() {
     var l = aLayers[editId]; if (!l || !genre) return;
     var txt = lire(ed, baseFlags(l)).t;
@@ -182,10 +186,10 @@
     clearTimeout(_vivT);
     _vivT = setTimeout(function () {
       var l2 = aLayers[editId]; if (!l2 || l2 !== l) return;
-      l.data = txt;
+      if (genre !== "ambiance") l.data = txt;
       try {
         if (genre === "description" && E.autoDescription) E.autoDescription(editId, true);
-        else if (genre === "ambiance") { if (vertical()) E.layoutFlavor(); else if (E.hzFlavorFit && E.hzFlavorFit()) E.hzLayoutAll(); }
+        else if (genre === "ambiance") { remettreGeo(l); E.poserTexteAmbiance(l, txt); if (vertical()) { /* point 283 : calé, sa ligne le suit */ } else if (E.hzFlavorFit && E.hzFlavorFit()) E.hzLayoutAll(); }
       } catch (e) { console.warn("[TM]", e); }
       drawProject(); poser(l);
     }, 90);
@@ -330,7 +334,7 @@
     estTitre = !!(E.isTitle && E.isTitle(l));
     var rr = E.roles ? E.roles() : {};
     genre = estTitre ? "titre" : id === rr.description ? "description" : id === rr.flavor ? "ambiance" : null;
-    dataAvant = l.data;
+    dataAvant = l.data; geoAvant = genre === "ambiance" && vertical() ? photoGeo(l) : null;
     capsVoulu = !!l.caps; majOn = estTitre || capsVoulu;
     ed.innerHTML = htmlOf(l);
     poser(l);
@@ -352,10 +356,10 @@
     // Point 32 : la mise en page en direct a pu écrire le texte en cours dans le calque : on repart du texte d'avant, puis le
     // chemin habituel (champ « Contenu ») enregistre le nouveau texte et refait la mise en page.
     var vivant = l && genre && genre !== "titre" && l.data !== dataAvant;
-    if (l && genre && genre !== "titre") l.data = dataAvant;
+    if (l && genre && genre !== "titre") { l.data = dataAvant; remettreGeo(l); }
     genre = null;
     if (!l || !garder) {
-      if (vivant) try { var r0 = E.roles(); if (id === r0.description && E.autoDescription) E.autoDescription(id, true); else if (vertical()) E.layoutFlavor(); } catch (e) { console.warn("[TM]", e); }
+      if (vivant) try { var r0 = E.roles(); if (id === r0.description && E.autoDescription) E.autoDescription(id, true); } catch (e) { console.warn("[TM]", e); }
       drawProject(); return;
     }
     var res = lire(ed, baseFlags(l)), avant = String(l.data || ""), fmtAvant = JSON.stringify(l._fmt || null);
@@ -364,7 +368,7 @@
       // Même chemin que le champ « Contenu » : le texte est « tapé à la main » (il n'est plus réécrit tout seul).
       var ta = selectedLayerId === id ? $("inputdata") : null;
       if (ta) { ta.value = res.t; try { updateValue(ta); } catch (e) { l.data = res.t; console.warn("[TM]", e); } }
-      else { noterSauts(l, avant, res.t); l.data = res.t; }
+      else { noterSauts(l, avant, res.t); if (E.roles().flavor === id) E.poserTexteAmbiance(l, res.t); else l.data = res.t; }
     }
     if (res.r.length) l._fmt = { t: String(l.data || ""), r: res.r }; else delete l._fmt;
     var capsChange = !estTitre && capsVoulu !== !!l.caps;

@@ -1,0 +1,188 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "description": {
+   "boutons": [
+    "Mettre à jour le texte",
+    "Centrer",
+    "Aligné à gauche",
+    "Centré",
+    "Aligné à droite"
+   ],
+   "center": [
+    {
+     "description": "_align _flow justify x"
+    },
+    true
+   ],
+   "centrer": {
+    "description": "cadre x"
+   },
+   "left": [
+    {
+     "description": "_flow"
+    },
+    true
+   ],
+   "lignes": [
+    3,
+    3
+   ],
+   "maj": [
+    {
+     "description": "_autoFull _autoText _flow data lignes"
+    },
+    "(Gagnez 2 plantes. 1 PV par groupe de 3 microbes sur cette carte.)"
+   ],
+   "milieu": 413,
+   "right": [
+    {
+     "description": "_align _flow justify x"
+    },
+    true
+   ]
+  },
+  "effect": {
+   "boutons": [
+    "Mettre à jour le texte",
+    "Centrer",
+    "Aligné à gauche",
+    "Centré",
+    "Aligné à droite"
+   ],
+   "center": [
+    {
+     "effect": "_align _flow justify x"
+    },
+    true
+   ],
+   "centrer": {
+    "effect": "cadre x"
+   },
+   "left": [
+    {
+     "effect": "_align _flow justify x"
+    },
+    true
+   ],
+   "lignes": [
+    4,
+    4
+   ],
+   "maj": [
+    {
+     "effect": "_autoText _flow _frame data height lignes y"
+    },
+    "(Effet : Lorsque vous jouez un badge Plante, Animal ou Microbe, y compris celui-ci, ajoutez 1 microbe sur cette carte.)"
+   ],
+   "milieu": 413,
+   "right": [
+    {
+     "effect": "_align _flow justify x"
+    },
+    true
+   ]
+  },
+  "flavor": {
+   "boutons": [
+    "−",
+    "+",
+    "Taille par défaut (28)",
+    "Centrer",
+    "Aligné à gauche",
+    "Centré",
+    "Aligné à droite",
+    "Adapter la ligne d’ambiance"
+   ],
+   "center": [
+    {
+     "flavor": "_align justify x"
+    },
+    true
+   ],
+   "centrer": {
+    "flavor": "cadre x",
+    "line": "x"
+   },
+   "left": [
+    {
+     "flavor": "_align justify x"
+    },
+    true
+   ],
+   "lignes": [
+    3,
+    3
+   ],
+   "milieu": 413,
+   "right": [
+    {
+     "flavor": "_align justify x"
+    },
+    true
+   ]
+  },
+  "groupe": {
+   "deplacements": [
+    "62 / 0"
+   ],
+   "milieu": 414,
+   "zone": [
+    "8 éléments sélectionnés\nCentrer"
+   ]
+  },
+  "libre": {
+   "boutons": [
+    "−",
+    "+",
+    "Taille par défaut (28)",
+    "Centrer",
+    "Aligné à gauche",
+    "Centré",
+    "Aligné à droite"
+   ],
+   "centrer": {
+    "text": "cadre x"
+   },
+   "defaut": 28,
+   "moins": 23,
+   "panneau": {
+    "boutons": [
+     "Centrer le cadre"
+    ],
+    "police": true
+   },
+   "plus": [
+    24,
+    0
+   ],
+   "police": [
+    {
+     "text": "cadre filename font"
+    },
+    "times"
+   ],
+   "right": [
+    {
+     "text": "justify x"
+    },
+    true
+   ]
+  },
+  "policeAilleurs": false,
+  "titre": {
+   "boutons": [
+    "−",
+    "+",
+    "Taille par défaut (50)",
+    "Centrer le titre"
+   ],
+   "centrer": [
+    {
+     "title": "cadre x"
+    },
+    413
+   ]
+  }
+ }
+}

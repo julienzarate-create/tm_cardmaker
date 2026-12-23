@@ -8650,13 +8650,16 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_auto": false,
+     "_rowA": "umxj3ejng2s4ae",
+     "_top": true,
      "height": 25,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 358,
-     "y": 410
+     "x": 292,
+     "y": 315
     },
     "description": "",
     "effets": [
@@ -8677,9 +8680,7 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Rangée « = » non chiffrée."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
@@ -8696,13 +8697,16 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 25,
+     "_auto": false,
+     "_rowA": "umxj3ejo1tq50r",
+     "_top": true,
+     "height": 23,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 39,
-     "x": 433,
-     "y": 401
+     "width": 36,
+     "x": 493,
+     "y": 281
     },
     "description": "",
     "effets": [
@@ -8712,18 +8716,9 @@
      "echelle": null,
      "elements": [],
      "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": -1,
-      "keys": [],
-      "kind": "action",
-      "label": "action : 1 M€ → ",
-      "reasoning": "",
-      "uses": 4
-     },
+     "moteur": null,
      "notes": [
-      "Rangée « = » non chiffrée.",
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+      "Rangée « = » non chiffrée."
      ],
      "prerequis": {
       "amount": null,
@@ -8906,13 +8901,16 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 25,
+     "_auto": false,
+     "_rowA": "umxj3ejo8z8fol",
+     "_top": true,
+     "height": 23,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 39,
-     "x": 355,
-     "y": 401
+     "width": 36,
+     "x": 339,
+     "y": 281
     },
     "description": "",
     "effets": [
@@ -8933,9 +8931,7 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Rangée « = » non chiffrée."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
@@ -8952,13 +8948,16 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 25,
+     "_auto": false,
+     "_rowA": "umxj3ejotssew8",
+     "_top": true,
+     "height": 23,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 39,
-     "x": 433,
-     "y": 401
+     "width": 36,
+     "x": 452,
+     "y": 281
     },
     "description": "",
     "effets": [],
@@ -8966,18 +8965,9 @@
      "echelle": null,
      "elements": [],
      "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": 0,
-      "keys": [],
-      "kind": "effect",
-      "label": "effet : ",
-      "reasoning": "",
-      "uses": 4
-     },
+     "moteur": null,
      "notes": [
-      "Rangée « = » non chiffrée.",
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+      "Rangée « = » non chiffrée."
      ],
      "prerequis": {
       "amount": null,

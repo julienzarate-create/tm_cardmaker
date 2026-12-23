@@ -1,0 +1,62 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "actionPlusMoins": {
+   "harmonise": "megacredit [arrow] plant heat",
+   "icones": [
+    "201/78/78",
+    "296/98/47",
+    "411/122/78",
+    "547/78/78"
+   ],
+   "imprime": "(Action : x)",
+   "ordre": "megacredit [arrow] plant heat",
+   "placeOptimisee": "megacredit [arrow] plant heat",
+   "rangees": 1,
+   "texte": "(Action : Dépensez 8 M€ pour perdre 1 plante et gagner 1 chaleur.)"
+  },
+  "contratEcologique": {
+   "harmonise": "plant [colon] plant equals megacredit",
+   "icones": [
+    "242/78/78",
+    "337/9/47",
+    "363/78/78",
+    "455/39/25",
+    "508/78/78"
+   ],
+   "imprime": "(Effet : Lorsque vous jouez un badge Plante, vous pouvez utiliser des plantes pour 3 M€ chacune.)",
+   "ordre": "plant [colon] plant equals megacredit",
+   "placeOptimisee": "plant [colon] plant equals megacredit",
+   "rangees": 1,
+   "texte": "(Effet : Lorsque vous jouez un badge Plante, les plantes peuvent être utilisées comme 3 M€ chacune.)"
+  },
+  "foretPuisX": {
+   "harmonise": "greenery empty [colon] megacredit",
+   "icones": [
+    "239/124/120",
+    "363/104/120",
+    "484/9/47",
+    "510/78/78"
+   ],
+   "imprime": "(Effet : x)",
+   "ordre": "greenery empty [colon] megacredit",
+   "placeOptimisee": "greenery empty [colon] megacredit",
+   "rangees": 1,
+   "texte": "(Effet : Lorsque vous placez une Forêt adjacente à une tuile, gagnez 1 M€.)"
+  },
+  "xPuisForet": {
+   "harmonise": "empty greenery [colon] megacredit",
+   "icones": [
+    "239/104/120",
+    "343/124/120",
+    "484/9/47",
+    "510/78/78"
+   ],
+   "imprime": "(Effet : x)",
+   "ordre": "empty greenery [colon] megacredit",
+   "placeOptimisee": "empty greenery [colon] megacredit",
+   "rangees": 1,
+   "texte": "(Effet : Lorsque vous placez une tuile adjacente à une Forêt, gagnez 1 M€.)"
+  }
+ }
+}

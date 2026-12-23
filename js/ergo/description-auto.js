@@ -528,9 +528,14 @@ function topRows() {
     if (cat(l) !== "misc" || (src(l) !== "arrow" && src(l) !== "colon" && src(l) !== "equals")) return false;
     var cy = l.y + l.height / 2; return cy >= bt[0] - 10 && cy <= bt[1];
   }).sort(function (a, b) { return a.y - b.y; });
+  // Point 286 : « = » posé dans une rangée qui a déjà sa flèche ou ses deux-points (« plante : plante = 3 M€ ») : un élément de
+  // cette rangée, pas une rangée de plus.
+  var forts = anchors.filter(function (a) { return src(a) !== "equals"; });
+  var egaux = anchors.filter(function (l) { return src(l) === "equals" && forts.some(function (a) { return (l._rowA && l._rowA === a._uid) || Math.abs(a.y + a.height / 2 - (l.y + l.height / 2)) < 40; }); });
+  anchors = anchors.filter(function (l) { return egaux.indexOf(l) < 0; });
   var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : src(a) === "equals" ? "equals" : "effect", left: [], right: [] }; });
   ids().forEach(function (id) {
-    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isBarG(l) && !isSteal(l) && !isMiscAct(l) && !isDiversRow(l)) || (l._sm && l._sm.g) || l._inReq) return;
+    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isBarG(l) && !isSteal(l) && !isMiscAct(l) && !isDiversRow(l) && egaux.indexOf(l) < 0) || (l._sm && l._sm.g) || l._inReq) return;
     if (E._corps && E._corps[id]) return;   // « Optimiser la place » en cours : icône du bas, même si la zone provisoire du haut la touche
     if (l._inVP || (isBarG(l) && boxOf(l))) return;
     var r = rectOf(l), cy = r.y + r.h / 2, cx = r.x + r.w / 2, best = null;
@@ -552,6 +557,7 @@ function topRows() {
 }
 E.topRows = function () { return topRows(); };
 // « / » posé dans une rangée d'effet (session 2, point 71) : rangé et mis à l'échelle avec les icônes, sans texte propre.
+function isEgalG(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "equals"); }
 function isBarG(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "bar"); }
 function inTopRow(l, rows) { return rows.some(function (rw) { return rw.left.indexOf(l) >= 0 || rw.right.indexOf(l) >= 0; }); }
 // ---------- Zones des liens (session 3, points 87-88) ----------
@@ -857,6 +863,12 @@ function xSpend(cost, gain) {
 }
 function rowText(rw) { return finMax(rowText0(rw)); }   // point 304
 function rowText0(rw) {
+  // Point 286 : « déclencheur : ressource = valeur ». Tournure officielle (Martian Lumber Corp) : « Lorsque vous jouez un badge
+  // Plante, les plantes peuvent être utilisées comme 3 M€ chacune ».
+  var iE = -1, egal = ""; rw.right.some(function (l, i) { if (isEgalG(l)) { iE = i; return true; } return false; });
+  if (iE >= 0 && rw.kind === "effect") egal = rowText0({ a: rw.a, kind: "equals", left: rw.right.slice(0, iE), right: rw.right.slice(iE + 1) }).replace(/^Effet : /, "");
+  if (iE >= 0 || rw.left.some(isEgalG)) rw = { a: rw.a, kind: rw.kind, panel: rw.panel, egal: egal, left: rw.left.filter(function (l) { return !isEgalG(l); }), right: rw.right.filter(function (l) { return !isEgalG(l); }) };
+  else egal = rw.egal || "";
   // Point 281 (18 décembre) : « / » dans la rangée, à droite de la flèche ou des deux-points : ce qui suit est le « par … »
   // (« Gagnez 1 M€ pour chaque badge Science que vous avez »), comme dans le corps de la carte.
   var rBar = -1; rw.right.some(function (l, i) { if (isBarG(l)) { rBar = i; return true; } return false; });
@@ -908,7 +920,7 @@ function rowText0(rw) {
   rw.left.forEach(function (l) { if (isOrL(l) && !l._lead) tRuns.push([]); else if (!isOrL(l) && !isBarG(l)) tRuns[tRuns.length - 1].push(l); });
   tRuns = tRuns.filter(function (r) { return r.length; });
   if (tRuns.length > 1 && !left.every(function (l) { return cat(l) === "tags"; })) {
-    var parts = tRuns.map(function (r) { return rowText({ a: rw.a, kind: rw.kind, left: r, right: rw.right }); }).filter(Boolean);
+    var parts = tRuns.map(function (r) { return rowText({ a: rw.a, kind: rw.kind, egal: egal, left: r, right: rw.right }); }).filter(Boolean);
     if (parts.length > 1) {
       var suf = parts[0]; parts.forEach(function (p) { while (suf && p.slice(-suf.length) !== suf) suf = suf.slice(1); });
       var ci = suf.indexOf(", "); suf = ci >= 0 ? suf.slice(ci) : "";
@@ -933,11 +945,12 @@ function rowText0(rw) {
     else trig = "Lorsque vous jouez un badge " + nm + (rl ? "" : selfTag(tg));
     if (rl && rl.rule) trig += ", " + rl.rule;
   } else if (left.length) {
-    // Session 2, point 80 : paire de tuiles collées. On pose la tuile de droite (à côté du « : »), sauf si seule celle de
-    // gauche a le fond rouge (HydroSol) ; l'autre est la voisine. Tuile vide rouge en voisine = Martian Natural Mechanics.
+    // Point 280 : paire de tuiles collées : le texte suit l'ordre des icônes. On pose la PREMIÈRE, la seconde est sa voisine
+    // (« une tuile adjacente à une Forêt », « une Forêt adjacente à une tuile »). Tuile vide rouge en voisine = Martian Natural
+    // Mechanics (plus bas).
     var pairNb = null, pl0 = left[0], pl1 = left[1];
     if (left.length === 2 && adjOn(pl0, pl1, true) && !((src(pl1) === "empty" || src(pl1) === "any_tile") && pl1.obg && !pl0.obg)) {
-      if (pl0.obg && !pl1.obg) { pairNb = pl1; } else { pairNb = pl0; left = [pl1, pl0]; }
+      pairNb = pl1;
     }
     var l0 = left[0], c0 = cat(l0), s0 = src(l0);
     if (s0 === "standard_projects") {
@@ -955,7 +968,7 @@ function rowText0(rw) {
       if (s0 === "trade") trig = "Lorsque vous commercez";
       else if (l0.obg) trig = s0 === "city" || s0 === "off-world_city" ? "Lorsqu’une Cité est placée" : (s0 === "colony" || s0 === "colony_tile") ? "Lorsqu’une colonie est placée"
         : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une tuile spéciale ou Cité est placée" : "Lorsqu’une tuile spéciale est placée";
-      else trig = "Lorsque vous placez " + tileNoun(l0, 1);
+      else trig = "Lorsque vous placez " + (pairNb && /^(ocean|greenery|greenery_no_O2|city)$/.test(s0) && !(l0._sm && l0._sm.sub) ? shortTile(l0) : tileNoun(l0, 1));
     }
     else if (c0 === "globalparameters") trig = "Lorsque vous " + (l0._sm && l0._sm.neg ? "diminuez " : "augmentez ") + gpNom(s0);
     // Audit des textes 13 (20 décembre) : carte seule = achat (phase de recherche) ; ×2 / ×3 = « si vous achetez 2 cartes » ;
@@ -984,7 +997,8 @@ function rowText0(rw) {
     }
   }
   var res, first = realR[0];
-  if (only && isMcL(only) && only._sm && only._sm.neg) { res = "vous payez " + qtyL(only, nOf(only)) + " de moins"; trig = trig.replace(/, y compris (celui-ci|ces [a-z0-9]+-là)/, ""); if (!trig) trig = "Lorsque vous jouez une carte"; }
+  if (egal) { res = low(egal); trig = trig.replace(/, y compris (celui-ci|ces [a-z0-9]+-là)/, ""); }
+  else if (only && isMcL(only) && only._sm && only._sm.neg) { res = "vous payez " + qtyL(only, nOf(only)) + " de moins"; trig = trig.replace(/, y compris (celui-ci|ces [a-z0-9]+-là)/, ""); if (!trig) trig = "Lorsque vous jouez une carte"; }
   else if (first && isMcL(first) && first._sm && first._sm.neg && realR.length > 1) {
     // « − 5 M€ + gains » : paiement facultatif (Neptunian Power Consultants, point 40 l).
     var rest = right.slice(right.indexOf(first) + 1);

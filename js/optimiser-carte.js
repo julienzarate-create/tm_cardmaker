@@ -139,11 +139,15 @@
           }
           if (im) l = poserIllustration(im, p.image);
           E.deselectAll();
-          if (ranger) E.optimiserPlace(true);
+          if (ranger) {
+            E.optimiserPlace(true);
+            // Point 291 : trois lignes ou plus à la taille normale : deux lignes un peu plus petites, comme l'original.
+            if (r.flavor && p.ambiance && E.countLines(aLayers[r.flavor]) > 2) { var am2 = E.changerAmbiance(p.ambiance, null); if (am2) { s.memoAmbiance = am2.memo; s.ambianceLongue = am2.tropLongue; } }
+          }
           else { remettrePlace(fixe); if (titre0) { var ti = aLayers[r.title]; ti.x = titre0[0]; ti.y = titre0[1]; ti.height = titre0[2]; } }
           if (l ? !p.image.lum : p.lumiere) TMFinitions.luminosite(l || E.artLayer());
         } finally { undoHistory = hist; undoIndex = i; }
-        if (s.ambianceLongue) toast('Texte d’ambiance trop long pour sa place : rien n’a été décalé, à toi de l’ajuster.');
+        if (s.ambianceLongue) toast('Texte d’ambiance trop long : même réduit, il touche un autre élément. Rien d’autre n’a été décalé, à toi de l’ajuster.');
         E.deselectAll(); drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory();
         avisGardes(av);
         return true;
@@ -200,7 +204,7 @@
     'Une carte réussie est ICONIQUE : en lisant seulement le titre, ou en voyant seulement le dessin, on devine ce que fait la carte, et on s’en souvient après la partie. Cherche LE titre, celui qui donne l’impression que la carte a toujours porté ce nom.',
     'Tu es totalement libre : référence à une œuvre, un personnage, un lieu, une ville, une expression détournée, un mot savant, un mot forgé, une image forte, de l’humour, tout est permis si cela colle à l’effet.',
     'Ton seul critère sévère : la SPÉCIFICITÉ. Relis chaque titre en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon titre : continue à chercher.',
-    'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (90 caractères au plus en général), qui a une voix, liée au titre et au dessin, sans point final.',
+    'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (90 caractères au plus en général : deux lignes sur la carte), qui a une voix, liée au titre et au dessin, sans point final.',
     'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
     'Pour le dessin, tu es aussi directeur artistique : une idée claire, un seul sujet principal, lisible d’un coup d’œil sur une carte tenue en main ; le style que tu veux, sans aucune liste, choisi pour CETTE carte. Le dessin ne montre jamais un personnage, une créature, un logo ou un vaisseau protégés, et sa description ne cite aucune œuvre, marque, studio ni artiste : même si le titre fait une référence, le dessin invente son propre sujet. Pas de texte ni d’icône de jeu dans le dessin.'
   ].join('\n');
@@ -315,7 +319,12 @@
     }).then(function () { a.etat = 'prete'; });
   }
   // Combien de propositions doivent être prêtes : celle affichée + les propositions d'avance (4 = les 4 premières d'emblée).
-  function voulu(s) { var v = avance(); return Math.max(1, s.pos + 1 + (s.pos < 0 ? 0 : v === 4 ? 3 : v), v === 4 ? 4 : 1, s.attendue || 0); }
+  // Point 290 : jamais plus de 4 toutes seules ; la suite se demande (▶ sur la dernière, « Autre proposition », « Variante »).
+  var AUTO_MAX = 4;
+  function voulu(s) { var v = avance(); return Math.max(1, Math.min(AUTO_MAX, Math.max(s.pos + 1 + (s.pos < 0 ? 0 : v === 4 ? 3 : v), v === 4 ? 4 : 1)), s.attendue || 0); }
+  function nbPretes(s) { var k = 0; while (prete(s, k)) k++; return k; }
+  // ▶ sur la dernière proposition, quand plus rien n'arrive tout seul : il en demande une nouvelle.
+  function suivDemande(s) { return s.pos >= 0 && s.pos === nbPretes(s) - 1 && !s._occupe && !s._applique && !s._demande && !s.erreur && nbPretes(s) >= voulu(s); }
   function prete(s, i) { return !!(s.associations[i] && s.associations[i].etat === 'prete'); }
   function avancer(s) {
     if (s._occupe || s.validee || s.erreur || courante() !== s.id) return;
@@ -461,7 +470,8 @@
       var b = ev.target.closest('[data-o]'), s = memoire[courante()]; if (!b || b.disabled || !s) return;
       var a = b.getAttribute('data-o');
       if (a === 'prec') aller(s, s.pos - 1);
-      else if (a === 'suiv') aller(s, s.pos + 1);
+      else if (a === 'suiv' && prete(s, s.pos + 1)) aller(s, s.pos + 1);
+      else if (a === 'suiv') { if (!suivDemande(s)) return; if (!s.cadrage) s.cadrage = { regles: A().artRules(), taille: A().artSize() }; demander(s, 'autre'); avancer(s); rendre(); }
       else if (a === 'autre' || a === 'variante' || a === 'encore') {
         s.erreur = null; s.validee = false; if (a !== 'encore') demander(s, a);
         if (!s.cadrage) s.cadrage = { regles: A().artRules(), taille: A().artSize() };
@@ -509,12 +519,13 @@
     p.classList.toggle('cache', !s);
     rendreOriginal(s); rendreValider(s);
     if (!s) return;
-    var a = s.associations[s.pos], suiv = prete(s, s.pos + 1), h = '';
+    var a = s.associations[s.pos], suiv = prete(s, s.pos + 1), neuve = !suiv && suivDemande(s), h = '';
     h += '<div class="opt-tete"><b>Optimisation de la carte</b><button type="button" class="as-btn alt as-compact" data-o="vue">' + (_vue ? 'Quitter l’écran avant / après' : 'Écran avant / après') + '</button></div>';
     if (s.actif && !s.validee) {
       h += '<div class="opt-nav"><button type="button" class="as-btn alt" data-o="prec" title="' + (s.pos > 0 ? 'Proposition précédente' : 'Carte d’origine') + '"' + (s.pos < 0 || s._applique ? ' disabled' : '') + '>◀</button>' +
-        '<span class="opt-pos">' + (s.pos < 0 ? (s.surOriginal ? 'Contenu d’origine' : 'En attente de la 1<sup>re</sup> proposition') : 'Proposition <b>' + (s.pos + 1) + '</b>') + '</span>' +
-        '<button type="button" class="as-btn alt" data-o="suiv" title="' + (suiv ? 'Proposition suivante' : 'La proposition suivante n’est pas encore prête') + '"' + (suiv && !s._applique ? '' : ' disabled') + '>▶</button></div>';
+        '<span class="opt-pos">' + (s.pos < 0 ? (s.surOriginal ? 'Contenu d’origine' : 'En attente de la 1<sup>re</sup> proposition') : 'Proposition <b>' + (s.pos + 1) + '/' + Math.max(nbPretes(s), avance() === 4 ? AUTO_MAX : 0) + '</b>') + '</span>' +
+        '<button type="button" class="as-btn alt" data-o="suiv" title="' + (suiv ? 'Proposition suivante' : neuve ? 'Demande une nouvelle proposition, ajoutée à la suite' : 'La proposition suivante n’est pas encore prête') + '"' + ((suiv || neuve) && !s._applique ? '' : ' disabled') + '>▶</button></div>' +
+        (neuve ? '<div class="opt-neuve">▶ demande une nouvelle proposition' + TMCost.indice('associations', 1, prixProposition()) + '</div>' : '');
     }
     h += etatTexte(s);
     // Point 273 : titre, ambiance et dessin se voient déjà sur la carte : le panneau dit seulement « pourquoi ça colle ».
@@ -522,7 +533,7 @@
       h += '<div class="opt-asso">' + (a.pourquoi ? '<p>' + esc(a.pourquoi) + '</p>' : '') + (a.reel ? '<div class="opt-reel"><b>Ancrée dans la réalité</b> : ' + esc(a.reel) + '</div>' : '') +
         (s.options.illustration && a.image.conservee ? '<div class="opt-img"><b class="opt-conservee">Image conservée</b>' + (a.image.agr ? ' <small>résolution améliorée (400 dpi visés)</small>' : a.image.sansAgr ? ' <small>résolution inchangée : l’IA d’agrandissement n’a pas répondu</small>' : '') + '</div>' : '') + '</div>';
     }
-    if (a && s.ambianceLongue) h += '<div class="opt-long">Texte d’ambiance trop long pour sa place : rien n’a été décalé.</div>';
+    if (a && s.ambianceLongue) h += '<div class="opt-long">Texte d’ambiance trop long : même réduit, il touche un autre élément.</div>';
     var b = '', sansPiste = s.ancrage && s.ancrage.possible === false && s.ancrage.explication, dispo = s.actif && !s.validee && !s._demande && !s._applique;
     if (s.erreur && s.actif) b += '<button type="button" class="as-btn" data-o="encore">Réessayer' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
     if (s.actif && !s.validee && !s.erreur && a) {

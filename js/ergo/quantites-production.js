@@ -465,6 +465,19 @@ function drawTrRef(ctx, kind, x, y, w, h) {
   }
   ctx.restore();
 }
+// Point 284 : montant négatif écrit DANS une pièce M€, comme le « −4 » de Warp Drive (mesuré sur la carte officielle : trait de
+// 12 % de la pièce, épais de 5,5 %, presque collé au chiffre) : le tiret de la police était deux fois trop long. Dessin seulement :
+// les cartes déjà enregistrées en profitent à l'ouverture (point 285), leur fichier ne change pas.
+function moinsPiece(ctx, txt, x, y0, w, hh) {
+  var fs = hh * 0.56, tr = 0, ec = 0;
+  function mesure() { tr = fs * 0.23; ec = fs * 0.05; return tr + ec + protoW(txt, fs); }
+  while (mesure() > w * 0.76 && fs > 8) fs--;
+  fs = Math.round(fs); var tot = mesure(), x0 = x + (w - tot) / 2, yc = y0 + hh / 2, ep = Math.max(1.5, fs * 0.105);
+  ctx.font = "normal normal " + fs + "px Prototype"; ctx.fillStyle = "#000000"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  ctx.fillRect(x0, yc - ep / 2 + fs * 0.03, tr, ep);
+  ctx.fillText(txt, x0 + tr + ec, yc + fs * 0.06);
+}
+E.moinsPiece = moinsPiece;
 // Contour du chiffre des PV (orange puis jaune, comme le « 1 » de la pastille) ; le remplissage noir vient après.
 E.drawSmart = function (ctx, l, img) {
   if (!needsSmartDraw(l)) return false;
@@ -510,6 +523,8 @@ E.drawSmart = function (ctx, l, img) {
       var cf = ch * 0.5; while (cf > 6 && protoW(p.s, cf) > w * 0.8) cf--;
       ctx.font = "normal normal " + Math.round(cf) + "px Prototype"; ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(p.s, x + w / 2, cy0 + ch / 2 + cf * 0.06);
+    } else if (p.k === "in" && !p.nt && !p.vp && /^[-−–]./.test(p.s) && smKind(l) === "mc") {
+      moinsPiece(ctx, p.s.slice(1), x, y0, w, hh);
     } else {
       var fs = p.k === "in" ? hh * (p.nt ? 0.78 : p.vp ? 0.56 : 0.5) : p.size * s;
       if (p.k === "in") { while (fs > 8 && protoW(p.s, fs) > w * (p.vp ? 0.62 : 0.78)) fs--; }
