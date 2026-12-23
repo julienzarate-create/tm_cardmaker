@@ -107,7 +107,7 @@
     var r = roles(), fl = r.flavor ? L(r.flavor) : null, ln = r.line ? L(r.line) : null;
     if (!fl || !String(fl.data || "").trim()) return ln ? ln.y : null;
     delete fl._frame; delete fl._overflow; fl.height = FLAVOR_H; fl.justify = "center";
-    if (String(fl.data).indexOf("\n") >= 0) fl.data = String(fl.data).replace(/\s*\n\s*/g, " ");
+    if (!fl._sautsMain && String(fl.data).indexOf("\n") >= 0) fl.data = String(fl.data).replace(/\s*\n\s*/g, " ");
     var h = FLAVOR_H, pas = h + (Number(fl.lineSpace) || 0), best = null;
     for (var x1 = Math.round(limiteDroite(FLAVOR_Y - h * 0.75, FLAVOR_Y + h * 0.22)); x1 >= 300; x1 -= 4) {
       fl.width = x1 - FL_X0; fl.x = (FL_X0 + x1) / 2;
@@ -147,6 +147,49 @@
     E._explicit++; try { placerAmbiance(); } finally { E._explicit--; if (E.oublierPositions) E.oublierPositions(); }
     n = id ? countLines(L(id)) : 0;
     if (n > av && !E._natif) E.optimiserPlace(true, f._placeV);
+  };
+
+  // Point 271 : passer d'une proposition à l'autre change le texte d'ambiance et RIEN d'autre : même largeur, même taille, bas du
+  // texte à la même place ; seule sa petite ligne le suit s'il prend une ligne de plus. S'il touche alors un autre élément, il est
+  // rangé sur la largeur libre ; s'il ne tient toujours pas, il reste à sa place et l'appelant le signale (rien n'est décalé).
+  // memo : { avant, apres } rendu par l'appel précédent (l'ambiance rangée autrement reprend sa place d'avant à l'appel suivant).
+  var AMB = ["x", "y", "width", "height", "lineSpace", "justify", "_frame", "_overflow"];
+  E.changerAmbiance = function (txt, memo) {
+    var r = roles(), id = r.flavor, l = id && L(id), ln = r.line ? L(r.line) : null; if (!l) return null;
+    function etat() { var o = {}; AMB.forEach(function (k) { if (l[k] !== undefined) o[k] = l[k]; }); return JSON.parse(JSON.stringify({ t: o, l: ln ? [ln.x, ln.y] : null })); }
+    function remettre(e) { AMB.forEach(function (k) { if (e.t[k] === undefined) delete l[k]; else l[k] = e.t[k]; }); if (ln && e.l) { ln.x = e.l[0]; ln.y = e.l[1]; } }
+    // Éléments touchés par le texte d'ambiance (une entrée par élément).
+    function touches() {
+      var o = {}, h = Number(l.height) || FLAVOR_H, pas = h + (Number(l.lineSpace) || 0);
+      if (!String(l.data || "").trim()) return o;
+      var rs = wrapLines(l).map(function (t, i) { setFont(l); var w = _mctx.measureText(t).width, b = Number(l.y) + i * pas, x = l.justify === "left" ? l.x : l.justify === "right" ? l.x - w : l.x - w / 2; return { x: x, y: b - h * 0.7, w: w, h: h * 0.9 }; });
+      if (vertical()) {
+        if (rs[0].y < bodyTop()) o.bande = 1;
+        rs.forEach(function (q) { var c = cordeVP(q.y, q.y + q.h, -4); if (c !== null && q.x + q.w > c) o.pv = 1; });
+      }
+      if (ln) rs.push({ x: ln.x, y: ln.y - 1, w: ln.len, h: 2 });
+      ids().forEach(function (i) {
+        var e = L(i); if (!e || i === id || i === r.line || e.type === "base" || e.type === "line" || e.type === "effect" || isImage(e) || isGradient(e) || isFrame(e) || (vertical() && cat(e) === "VPs")) return;
+        if (e.type === "text" && !String(e.data || "").trim()) return;
+        (e.type === "text" ? lignes(e) : [rectOf(e)]).forEach(function (q) { if (q && rs.some(function (a) { return inter(a, q); })) o[i] = 1; });
+      });
+      return o;
+    }
+    if (memo && memo.apres === JSON.stringify(etat())) remettre(memo.avant);
+    var avant = etat(), deja = touches(), h0 = Number(l.height) || FLAVOR_H, pas0 = h0 + (Number(l.lineSpace) || 0), n0 = countLines(l), f0 = l._frame ? E.frameRect(l, true) : null;
+    function genent() { var t = touches(); return Object.keys(t).some(function (k) { return !deja[k]; }); }
+    l.data = String(txt || "").replace(/\.\s*$/, ""); delete l._sautsMain; delete l._fmt; delete l._flow;
+    var dn = String(l.data).trim() ? countLines(l) - n0 : 0;
+    l.y = Number(l.y) - dn * pas0; if (ln) ln.y -= dn * pas0;
+    if (f0) { var haut = Math.min(f0.y, l.y - h0 * 0.8); l._frame = { h: f0.y + f0.h - haut, ty: haut - l.y }; delete l._overflow; }
+    if (!genent()) return { tropLongue: false, memo: null };
+    if (vertical() && E.placeOptimisee()) {
+      var garde = etat();
+      E._explicit++; try { placerAmbiance(); } finally { E._explicit--; if (E.oublierPositions) E.oublierPositions(); }
+      if (!genent()) return { tropLongue: false, memo: { avant: avant, apres: JSON.stringify(etat()) } };
+      remettre(garde);
+    }
+    return { tropLongue: true, memo: null };
   };
 
   // ---------- Déplacement d'un bloc d'icônes ----------
@@ -192,6 +235,7 @@
   // Coupe logique d'un texte d'action ou d'effet : chaque « ou » qui ouvre une autre action (« … ou retirez… », « …, OU dépensez… »)
   // et chaque nouvelle phrase commencent une ligne.
   var choixTexte = 0;
+  function aPlatSauf(l) { return l._sautsMain ? String(l.data) : String(l.data).replace(/\s*\n\s*/g, " "); }   // point 263 : retours tapés à la main gardés
   function coupeActions(txt) {
     return txt.replace(/ (ou (?:bien )?(?:n[’']importe |[a-zà-ÿ]+[’'])?[a-zà-ÿ]{2,}ez(?![a-zà-ÿ]))/gi, "\n$1").replace(/([a-zà-ÿ)0-9]\.) (?=[A-ZÀ-Ý][a-zà-ÿ]+ez(?![a-zà-ÿ]))/g, "$1\n");
   }
@@ -213,7 +257,7 @@
       // possible ; à quelques pixels près, celle dont les lignes ont des longueurs proches. Cadre toujours assez haut : aucune
       // ligne n'est coupée par l'image.
       var y0 = Math.round(y + 7), dernier = !txts.slice(i + 1).some(Boolean) && i === rows.length - 1, essais = [];
-      var plat = String(t.data).replace(/\s*\n\s*/g, " "), coupe = coupeActions(plat);
+      var plat = aPlatSauf(t), coupe = t._sautsMain ? plat : coupeActions(plat);   // point 263
       [plat].concat(coupe !== plat ? [coupe] : []).forEach(function (txt, avecCoupe) {
         t.data = txt;
         [664, 640, 616, 592, 568, 544, 520, 496, 472, 448].forEach(function (w) {
@@ -328,7 +372,7 @@
     if (d && !String(d.data || "").trim()) d = null;
     if (d) d.role = "description";
     var gx = SIDE_L; edgeRects(8).forEach(function (e) { gx = Math.max(gx, e.x + e.w); });
-    var data0 = d ? String(d.data) : "", data1 = data0.replace(/\s*\n\s*/g, " "), cands = [], alignJ = d && d._align && !d._alignPlace ? d._align : null;
+    var data0 = d ? String(d.data) : "", data1 = d ? aPlatSauf(d) : "", cands = [], alignJ = d && d._align && !d._alignPlace ? d._align : null;
     if (!rgs.length && !d) return null;
     // Où finit une rangée d'icônes : avant la pastille PV si elle est à cette hauteur.
     function droite(y0, y1) { var c = cordeVP(y0, y1, 6), x = SIDE_R; if (c !== null) x = Math.min(x, c); rectsVP().forEach(function (q) { if (q.y < y1 && q.y + q.h > y0) x = Math.min(x, q.x - 8); }); return x; }

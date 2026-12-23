@@ -455,6 +455,7 @@ function loadFrom(saved, autoload, origine) {
           break;
         case "embedded":
           if (autoload) { unreloadable = true; break; }
+          if (layer._isReference) layer.alpha = 0;   // point 265 : plus de bouton « Avant / après » : la carte d'origine reste masquée
           addLayer(layer.name || ("embed" + layer.iNum), layer);
           break;
         case "webFile":

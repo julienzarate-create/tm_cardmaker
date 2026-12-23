@@ -1,0 +1,17 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avec": [
+   200,
+   120
+  ],
+  "sans": [
+   200,
+   120
+  ],
+  "sansHarmonise": [
+   200,
+   120
+  ]
+ }
+}

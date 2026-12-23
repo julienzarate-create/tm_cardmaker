@@ -1,0 +1,58 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "corrigee": {
+   "cadrage": [
+    19,
+    82,
+    209,
+    140
+   ],
+   "essais": [
+    "-",
+    "posée"
+   ],
+   "fenetreAtelier": false,
+   "image": "colonie qui change de peau (modifiée : ajoute un rover au loin)",
+   "proposition": "colonie qui change de peau (modifiée : ajoute un rover au loin)"
+  },
+  "deZero": {
+   "cadrage": [
+    19,
+    90,
+    169,
+    113
+   ],
+   "essais": [
+    "-",
+    "-",
+    "posée"
+   ],
+   "fenetreAtelier": false,
+   "image": "un volcan",
+   "proposition": "un volcan"
+  },
+  "demandes": [
+   "Edit this card illustration following this request (it may be written in French): ajoute un rover au loin"
+  ],
+  "placeIntacte": true,
+  "revenue": {
+   "cadrage": [
+    19,
+    82,
+    209,
+    140
+   ],
+   "essais": [
+    "posée",
+    "-",
+    "-"
+   ],
+   "fenetreAtelier": false,
+   "image": "colonie qui change de peau",
+   "proposition": "colonie qui change de peau"
+  },
+  "styles": true,
+  "vide": "Dis d’abord ce que tu veux changer, ou choisis un style."
+ }
+}

@@ -9,6 +9,12 @@ var arAlt = {
   sheight: ["swidth",  "slar"]
 };
 
+// Point 263 : retours à la ligne tapés à la main (calque._sautsMain, facultatif) : « Optimiser la place » et la remise en place du
+// texte d'ambiance les gardent ; ils n'effacent que ceux qu'ils ont ajoutés eux-mêmes.
+function noterSauts(layer, avant, apres) {
+  function coupes(s) { return String(s == null ? "" : s).split("\n").length; }
+  if (coupes(apres) === 1) delete layer._sautsMain; else if (coupes(apres) !== coupes(avant)) layer._sautsMain = true;
+}
 function updateValue(th) {
   var layer = th.parentNode.parentNode.parentNode.parentNode;
   var layerName = layer.id;
@@ -66,6 +72,7 @@ function updateValue(th) {
     if (th.id === "inputfont") aLayers[layerName].filename = fontList[th.value];
     // Point 2 (13 décembre) : alignement de la description / du texte d'action, gardé par la mise en page automatique.
     if (th.id === "inputjustify" && window.TMErgo && TMErgo.setAlign && TMErgo.setAlign(layerName, th.value)) { drawProject(); debounceSaveHistory(); return; }
+    if (th.id === "inputdata" && !reloading && aLayers[layerName].type === "text") noterSauts(aLayers[layerName], aLayers[layerName].data, th.value);
     aLayers[layerName][fieldName] = th.value;
   }
   drawProject();

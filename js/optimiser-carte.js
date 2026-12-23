@@ -6,7 +6,9 @@
 //    ASSOCIATIONS titre + ambiance + illustration. ChatGPT, dans la peau d'un auteur, regarde l'IMAGE ENTIÈRE de la carte
 //    d'origine (jamais le résultat de l'import) ; Claude classe les propositions ; OpenAI dessine ; Claude repère le sujet.
 //  - Écran avant / après : carte d'origine (simple image) à gauche, carte optimisée à droite, colonnes repliées.
-//  - Flèches ◀ ▶ : l'association s'applique tout de suite, puis toute la carte se remet en forme.
+//  - Flèches ◀ ▶ : seuls le titre, l'ambiance et l'illustration changent (point 271) ; la mise en page n'est faite qu'au départ.
+//  - Commentaire par proposition (point 272), « Autre proposition » et « Variante de celle-ci » : ChatGPT reçoit tout ce qui a
+//    été proposé et tous les commentaires ; la nouvelle proposition s'ajoute à la suite.
 //  - « Propositions d'avance » (Paramètres) : 0, 1, 2 ou 4, une après l'autre, seulement pour la carte affichée.
 // Mémoire : base du navigateur « tm_optim » (une fiche par carte de « Mes cartes ») ; l'original est gardé après validation.
 // Fiche de « Mes cartes » : champ facultatif aVerifier (vrai jusqu'à la coche verte). Rien de nouveau dans le RAW.
@@ -107,23 +109,41 @@
   }
   // p = { titre, ambiance, image: { url, fr, prompt, sujet, nom, lum } } ; champ absent = élément laissé tel quel.
   // Un seul « Annuler » revient à la carte d'avant.
+  // ranger = true : toute la carte est rangée (« Optimiser la place »), au départ seulement. Sinon (point 271) : icônes, textes,
+  // cadres, retours à la ligne et hauteur de l'illustration restent exactement où ils sont.
+  var PLACE = ['x', 'y', 'width', 'height', 'lineSpace', 'justify', 'data', '_frame', '_flow', '_imgH', 'alpha'];
+  function photoPlace(sauf) {
+    var o = {}; Object.keys(aLayers).forEach(function (k) {
+      var l = aLayers[k]; if (!l || sauf.indexOf(k) >= 0 || (/^(userFile|webFile|embedded)$/.test(l.type) && !l._isReference)) return;
+      o[k] = {}; PLACE.forEach(function (c) { if (l[c] !== undefined) o[k][c] = JSON.stringify(l[c]); });
+    });
+    return o;
+  }
+  function remettrePlace(o) { Object.keys(o).forEach(function (k) { var l = aLayers[k]; if (!l) return; PLACE.forEach(function (c) { if (o[k][c] === undefined) delete l[c]; else if (JSON.stringify(l[c]) !== o[k][c]) l[c] = JSON.parse(o[k][c]); }); }); }
+  function signePlace() { return JSON.stringify(photoPlace([])); }
   var _enAppli = Promise.resolve();
-  function appliquer(s, p) {
+  function appliquer(s, p, ranger) {
     _enAppli = _enAppli.catch(function () { }).then(function () {
       return (p.image && p.image.url ? imageDe(p.image.url) : Promise.resolve(null)).then(function (im) {
         if (!carteStable(s.id)) return false;
         var av = jugeAvis(), hist = undoHistory.slice(), i = undoIndex, l = null;
         E.deselectAll();
+        var r = E.roles(), fixe = ranger ? null : photoPlace([r.title, r.flavor, r.line]), titre0 = fixe && r.title ? [aLayers[r.title].x, aLayers[r.title].y, aLayers[r.title].height] : null;
+        s.ambianceLongue = false;
         try {
           if (p.titre != null && p.titre !== E.cardTexts().title) E.applyTitle(p.titre);
           if (p.ambiance != null && p.ambiance !== E.cardTexts().flavor) {
-            if (!E.applyFlavor(p.ambiance) && p.ambiance) { E.addReadyText('flavor'); E.applyFlavor(p.ambiance); }
+            if (!r.flavor && p.ambiance) E.addReadyText('flavor');
+            if (ranger) E.applyFlavor(p.ambiance);
+            else { var am = E.changerAmbiance(p.ambiance, s.memoAmbiance); if (am) { s.memoAmbiance = am.memo; s.ambianceLongue = am.tropLongue; } }
           }
           if (im) l = poserIllustration(im, p.image);
           E.deselectAll();
-          E.optimiserPlace(true);
+          if (ranger) E.optimiserPlace(true);
+          else { remettrePlace(fixe); if (titre0) { var ti = aLayers[r.title]; ti.x = titre0[0]; ti.y = titre0[1]; ti.height = titre0[2]; } }
           if (l ? !p.image.lum : p.lumiere) TMFinitions.luminosite(l || E.artLayer());
         } finally { undoHistory = hist; undoIndex = i; }
+        if (s.ambianceLongue) toast('Texte d’ambiance trop long pour sa place : rien n’a été décalé, à toi de l’ajuster.');
         E.deselectAll(); drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory();
         avisGardes(av);
         return true;
@@ -176,7 +196,7 @@
   }
   var AUTEUR = [
     'Tu es un auteur. Tu écris des romans de science-fiction et tu crées des jeux de société. Tu connais Terraforming Mars par cœur, et tout autant les autres univers : romans, films et séries de science-fiction, jeux vidéo, mythes, histoire des sciences, exploration spatiale, villes réelles ou inventées.',
-    'On pose devant toi une carte créée par un joueur pour Terraforming Mars. Tu la regardes en entier, comme un lecteur : ses icônes, son effet, son prix, ses badges, ses points, son titre, son texte d’ambiance, son dessin. L’effet de jeu ne change pas. Tu vas donner à cette carte la forme qu’elle aurait dû avoir : un titre, une phrase d’ambiance et un dessin nés de la même idée, qui racontent l’effet.',
+    'On pose devant toi une carte créée par un joueur pour Terraforming Mars. Tu la regardes en entier, comme un lecteur : son coût, son prérequis, ses badges, ses points de victoire, ses effets, toutes ses icônes, son titre, son texte d’ambiance, son dessin. C’est l’ensemble qui compte, pas un seul élément. L’effet de jeu ne change pas. Tu vas donner à cette carte la forme qu’elle aurait dû avoir : un titre, une phrase d’ambiance et un dessin nés de la même idée, qui racontent l’effet.',
     'Une carte réussie est ICONIQUE : en lisant seulement le titre, ou en voyant seulement le dessin, on devine ce que fait la carte, et on s’en souvient après la partie. Cherche LE titre, celui qui donne l’impression que la carte a toujours porté ce nom.',
     'Tu es totalement libre : référence à une œuvre, un personnage, un lieu, une ville, une expression détournée, un mot savant, un mot forgé, une image forte, de l’humour, tout est permis si cela colle à l’effet.',
     'Ton seul critère sévère : la SPÉCIFICITÉ. Relis chaque titre en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon titre : continue à chercher.',
@@ -193,24 +213,33 @@
     associations: { type: 'array', items: objet({ ancree: { type: 'boolean' }, reel: ch(), titre: ch(), titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, synthese: ch(),
       image: objet({ idee: ch(), description: ch(), style: ch(), styleConsigne: ch() }) }) }
   });
-  function demande(s, serie) {
-    var o = s.options, l = [], vus = s.associations;
-    l.push('Voici la carte d’origine, en entier. Lis-la (ne te fie à rien d’autre), puis propose exactement 4 associations COMPLÈTES titre + ambiance + dessin, très différentes les unes des autres, la meilleure en premier.');
+  // d (points 272 et 274) : null = les 4 premières ; { type: 'autre' } = une nouvelle, très différente ; { type: 'variante', de: association }.
+  function demande(s, serie, d) {
+    var o = s.options, l = [], vus = s.associations, une = !!d;
+    l.push('Voici la carte d’origine, en entier. Lis-la (ne te fie à rien d’autre), puis propose exactement ' + (une ? '1 association COMPLÈTE titre + ambiance + dessin.' : '4 associations COMPLÈTES titre + ambiance + dessin, très différentes les unes des autres, la meilleure en premier.'));
+    l.push('Prends TOUTE la carte en compte : coût, prérequis, badges, points de victoire, effets, chaque icône. Le titre, l’ambiance et le dessin vont avec l’ensemble de la carte.');
     l.push('"origine" : ce que tu lis sur la carte (titre, ambiance, effet en une phrase) ; "noteTitre" et "noteAmbiance" = à quel point ils sont déjà iconiques pour cet effet, de 0 à 10 ; "avis" = une phrase simple qui explique ces notes.');
     // Point 232 : une piste ancrée dans la réalité ; point 256 : le dessin d'origine peut être gardé.
-    l.push('UNE des 4 associations (une seule, à la place que tu veux) est ANCRÉE DANS LA RÉALITÉ : elle part d’un organisme, d’une technique, d’un phénomène, d’un lieu ou d’un projet qui existe vraiment et qui colle à l’effet ("ancree" = true ; "reel" = une ou deux phrases simples et exactes qui disent ce qui est vrai). Les trois autres ont "ancree" = false et "reel" vide. "ancrage" : "possible" = false si rien de réel ne colle vraiment à cet effet (ne force jamais, n’invente jamais un fait) ; "explication" dit alors pourquoi en une phrase, et les 4 associations sont libres.');
-    l.push('Les 4 associations sont RADICALEMENT différentes : ni le même angle, ni le même sujet dessiné, ni la même construction de titre.');
-    if (o.illustration) l.push('"origine.dessin" : juge l’illustration de la carte d’origine. "bon" = true seulement si elle est belle, lisible, et fait comprendre l’effet : le créateur pourra alors la garder. "avis" = une phrase. "titre" et "ambiance" = ceux qui vont le mieux avec CE dessin (mêmes règles que plus bas ; "titreGarde" et "ambianceGardee" = true si ce sont ceux d’origine), "synthese" = pourquoi garder ce dessin.');
+    if (une) l.push('Si ton association part d’un organisme, d’une technique, d’un phénomène, d’un lieu ou d’un projet qui existe vraiment : "ancree" = true et "reel" = une ou deux phrases simples et exactes qui disent ce qui est vrai. Sinon "ancree" = false et "reel" vide. "ancrage" : "possible" = true, "explication" vide.');
+    else l.push('UNE des 4 associations (une seule, à la place que tu veux) est ANCRÉE DANS LA RÉALITÉ : elle part d’un organisme, d’une technique, d’un phénomène, d’un lieu ou d’un projet qui existe vraiment et qui colle à l’effet ("ancree" = true ; "reel" = une ou deux phrases simples et exactes qui disent ce qui est vrai). Les trois autres ont "ancree" = false et "reel" vide. "ancrage" : "possible" = false si rien de réel ne colle vraiment à cet effet (ne force jamais, n’invente jamais un fait) ; "explication" dit alors pourquoi en une phrase, et les 4 associations sont libres.');
+    if (!une) l.push('Les 4 associations sont RADICALEMENT différentes : ni le même angle, ni le même sujet dessiné, ni la même construction de titre.');
+    if (o.illustration && !une) l.push('"origine.dessin" : juge l’illustration de la carte d’origine. "bon" = true seulement si elle est belle, lisible, et fait comprendre l’effet : le créateur pourra alors la garder. "avis" = une phrase. "titre" et "ambiance" = ceux qui vont le mieux avec CE dessin (mêmes règles que plus bas ; "titreGarde" et "ambianceGardee" = true si ce sont ceux d’origine), "synthese" = pourquoi garder ce dessin.');
     else l.push('"origine.dessin" : "bon" = false et textes vides.');
-    if (o.titre) l.push('Titre : si le titre d’origine est déjà excellent (8 ou plus), garde-le dans la première association ("titreGarde" = true) ; ne le remplace que par nettement mieux.');
+    if (o.titre) l.push('Titre : si le titre d’origine est déjà excellent (8 ou plus), ' + (une ? 'tu peux le garder' : 'garde-le dans la première association') + ' ("titreGarde" = true) ; ne le remplace que par nettement mieux.');
     else l.push('Titre : l’auteur garde son titre d’origine. Recopie-le dans chaque association ("titreGarde" = true) et construis l’ambiance et le dessin autour de lui.');
     if (o.ambiance) l.push('Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true).');
     else l.push('Ambiance : l’auteur garde son texte d’origine. Recopie-le dans chaque association ("ambianceGardee" = true).');
     if (o.illustration) l.push('Dessin : TOUJOURS nouveau, jamais celui de la carte d’origine. "idee" = l’idée en 6 à 12 mots en français. "description" = la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans parler du style. "style" = nom du style en français (2 à 5 mots). "styleConsigne" = consigne de style EN ANGLAIS (15 à 35 mots : technique, matière, trait, lumière, palette).');
     else l.push('Dessin : l’auteur garde l’illustration de sa carte ; décris-la telle quelle dans "image" et tiens-en compte.');
-    l.push('"synthese" = 2 ou 3 phrases simples adressées au créateur, en un seul texte : pourquoi ce titre, cette ambiance et ce dessin vont ensemble et font comprendre l’effet.');
+    l.push('"synthese" = UNE seule ligne simple adressée au créateur (20 mots au plus) : pourquoi ça colle à la carte.');
     if (serie.length) l.push('Titres déjà pris par les autres cartes de la série : ' + serie.join(' ; ') + '.');
-    if (vus.length) l.push('Déjà proposé pour cette carte (trouve complètement autre chose, autres idées de dessin et autres styles) : ' + vus.map(function (a) { return '« ' + a.titre + ' » (' + a.image.fr + ', ' + a.image.style.nom + ')'; }).join(' ; ') + '.');
+    if (vus.length) {
+      l.push('Déjà proposé pour cette carte :\n' + vus.map(function (a, i) {
+        return (i + 1) + '. « ' + a.titre + ' » | ' + (a.ambiance || 'sans ambiance') + ' | dessin : ' + a.image.fr + ' (' + a.image.style.nom + ')' + (String(a.commentaire || '').trim() ? ' | COMMENTAIRE DU CRÉATEUR : « ' + String(a.commentaire).trim() + ' »' : ''); }).join('\n'));
+      if (vus.some(function (a) { return String(a.commentaire || '').trim(); })) l.push('Tiens compte de TOUS ces commentaires : ce qu’il a aimé, garde-le comme direction ; le défaut précis qu’il signale, corrige-le, sans en faire une règle générale.');
+    }
+    if (une && d.type === 'variante') l.push('Ta réponse est une VARIANTE de la proposition ' + (vus.indexOf(d.de) + 1) + ' (« ' + d.de.titre + ' ») : garde son idée et son esprit, garde tel quel ce que le créateur aime (même le titre, si c’est le reste qui le gêne), et change seulement ce qui corrige le défaut signalé' + (String(d.de.commentaire || '').trim() ? '.' : ' ; sans commentaire, cherche une autre façon, meilleure, de dire la même idée.'));
+    else if (vus.length) l.push('Trouve complètement autre chose que ce qui a déjà été proposé : autre angle, autre titre, autre idée de dessin, autre style.');
     return l.join('\n');
   }
   // Claude relit : il classe les propositions et écarte un titre passe-partout. Sans clé Claude ou en cas d'échec : ordre de ChatGPT.
@@ -231,12 +260,12 @@
       return out.length ? out : faibles;
     }).catch(function (e) { console.warn('[TM] classement des propositions :', e); return l; });
   }
-  function chercher(s, encore) {
+  function chercher(s, d, encore) {
     return titresSerie(s.id).then(function (serie) {
-      return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie) }, { type: 'image_url', image_url: { url: s.original.carte } }], SCHEMA, 'associations', 'associations').then(function (r) {
-        if (r.origine) s.lecture = r.origine;
-        var pris = {}, off = officiels(); serie.forEach(function (t) { pris[normal(t)] = 1; }); s.associations.forEach(function (a) { if (!a.titreGarde) pris[normal(a.titre)] = 1; });
-        if (r.ancrage) s.ancrage = r.ancrage;
+      return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie, d) }, { type: 'image_url', image_url: { url: s.original.carte } }], SCHEMA, 'associations', 'associations').then(function (r) {
+        if (r.origine && !(d && s.lecture)) s.lecture = r.origine;
+        var pris = {}, off = officiels(); serie.forEach(function (t) { pris[normal(t)] = 1; }); s.associations.forEach(function (a) { if (!a.titreGarde && !(d && d.de === a)) pris[normal(a.titre)] = 1; });
+        if (r.ancrage && !d) s.ancrage = r.ancrage;
         function asso(a, image) {
           var tg = !s.options.titre || !!a.titreGarde || !a.titre, ag = !s.options.ambiance || !!a.ambianceGardee;
           var o = { titre: tg ? s.original.titre || a.titre : String(a.titre).trim(), titreGarde: tg, ambiance: ag ? s.original.ambiance : String(a.ambiance || '').trim().replace(/\.$/, ''), ambianceGardee: ag, pourquoi: String(a.synthese || ''), image: image, etat: 'idee' };
@@ -247,15 +276,20 @@
           return asso(a, { fr: String(a.image.idee || ''), prompt: String(a.image.description || ''), style: { nom: String(a.image.style || 'Style libre'), consigne: String(a.image.styleConsigne || '') } });
         }).filter(function (a) { var n = normal(a.titre); if (a.titreGarde) return true; if (!n || pris[n] || off[n]) return false; pris[n] = 1; return true; });
         // Point 256 : l'illustration d'origine est bonne : la garder (résolution améliorée) est la PREMIÈRE proposition.
-        var d = r.origine && r.origine.dessin, garde = null;
-        if (d && d.bon && s.options.illustration && s.original.illustration && !s.associations.length) {
-          garde = asso(d, { conservee: true, fr: 'Illustration d’origine', prompt: '', style: { nom: 'Image conservée', consigne: '' } });
+        var o0 = r.origine && r.origine.dessin, garde = null;
+        if (o0 && o0.bon && s.options.illustration && s.original.illustration && !s.associations.length) {
+          garde = asso(o0, { conservee: true, fr: 'Illustration d’origine', prompt: '', style: { nom: 'Image conservée', consigne: '' } });
           if (!garde.titreGarde && (off[normal(garde.titre)] || serie.some(function (t) { return normal(t) === normal(garde.titre); }))) { garde.titre = s.original.titre; garde.titreGarde = true; }
         }
-        if (!l.length) { if (!encore) return chercher(s, true); throw new Error('Tous les titres proposés existent déjà : demande une autre proposition.'); }
+        if (!l.length) { if (!encore) return chercher(s, d, true); throw new Error('Tous les titres proposés existent déjà : demande une autre proposition.'); }
+        if (d) return [l[0]];
         return juger(s, l).then(function (x) { return garde ? [garde].concat(x) : x; });
       });
-    }).then(function (l) { if (l.length && l[0].etat) { s.associations = s.associations.concat(l.filter(function (a) { return s.associations.indexOf(a) < 0; })); } return l; });
+    }).then(function (l) {
+      var neuves = l.filter(function (a) { return s.associations.indexOf(a) < 0; }), k = 0; while (prete(s, k)) k++;
+      if (neuves.length) s.associations.splice.apply(s.associations, [d ? k : s.associations.length, 0].concat(neuves));   // une nouvelle demandée passe avant les idées pas encore dessinées
+      return l;
+    });
   }
 
   // Point 256 : image d'origine gardée, portée à 400 dpi par l'IA d'agrandissement du navigateur (gratuit) quand elle est en dessous.
@@ -286,10 +320,14 @@
   function avancer(s) {
     if (s._occupe || s.validee || s.erreur || courante() !== s.id) return;
     var k = 0; while (prete(s, k)) k++;
-    if (k >= voulu(s)) { rendre(); return; }
-    s._occupe = true; s._rang = k; rendre();
-    var a = s.associations[k];
-    (a ? dessiner(s, a) : chercher(s)).then(function () { return null; }, function (e) {
+    var d = s._demande || null;   // point 272 : « Autre proposition » ou « Variante de celle-ci »
+    if (!d && k >= voulu(s)) { rendre(); return; }
+    s._occupe = true; s._rang = k; s._cherche = !!d || !s.associations[k]; rendre();
+    var a = d ? null : s.associations[k];
+    (a ? dessiner(s, a) : chercher(s, d)).then(function () {
+      // Une proposition demandée est dessinée puis montrée dès qu'elle est prête, sauf si une autre a été choisie entre-temps.
+      if (d) { s._demande = null; s.attendue = k + 1; s._depuis = d.pos; }
+    }, function (e) {
       if (a) a.etat = 'idee';
       s.erreur = (e && e.message) || String(e);
     }).then(function () {
@@ -297,7 +335,7 @@
       if (s.validee) { garder(purger(s)); rendre(); return; }
       garder(s);
       // La première arrive toute seule sur la carte ; « Autre proposition » aussi.
-      if (prete(s, k) && ((s.pos < 0 && !s.surOriginal && k === 0) || (s.attendue === k + 1 && s.pos === k - 1))) return aller(s, k);
+      if (prete(s, k) && ((s.pos < 0 && !s.surOriginal && k === 0) || (s.attendue === k + 1 && s.pos === (s._depuis === undefined ? k - 1 : s._depuis)))) return aller(s, k);
       avancer(s);
     });
   }
@@ -310,16 +348,28 @@
       if (s.options.titre) p.titre = a.titre;
       if (s.options.ambiance) p.ambiance = a.ambiance;
     }
+    // La toute première proposition arrive seule : la carte est rangée avec elle, sauf si elle a été retouchée entre-temps.
+    var ranger = i >= 0 && s.pos < 0 && !s.surOriginal && !!s._place && s._place === signePlace();
     s._applique = true; rendre();
-    return appliquer(s, p).catch(function (e) { console.warn('[TM]', e); toast('Cette proposition n’a pas pu être appliquée.'); return null; }).then(function (ok) {
+    return appliquer(s, p, ranger).catch(function (e) { console.warn('[TM]', e); toast('Cette proposition n’a pas pu être appliquée.'); return null; }).then(function (ok) {
       s._applique = false;
       if (ok) {
-        s.pos = i; s.surOriginal = i < 0; if (s.attendue && s.attendue <= i + 1) s.attendue = 0;
+        s.pos = i; s.surOriginal = i < 0; if (s.attendue && s.attendue <= i + 1) { s.attendue = 0; delete s._depuis; }
         garder(s);
         if (i >= 0) C().marquer({ aVerifier: true });
       }
       rendre(); avancer(s);
     });
+  }
+
+  // Point 260 : illustration retouchée à côté de la carte : elle devient celle de la proposition affichée (elle revient avec ◀ ▶).
+  function imageRetouchee(it) {
+    var s = memoire[courante()], a = s && !s.validee && s.associations[s.pos]; if (!a || !it || !it.url) return;
+    TMFinitions.chargerImage(it.url).then(function (im) {
+      a.image.url = enJpeg(im, 0.93); a.image.fr = it.fr || a.image.fr; a.image.prompt = it.prompt || a.image.prompt; a.image.retouchee = true;
+      delete a.image.conservee; delete a.image.agr; if (it.sujet) a.image.sujet = it.sujet; else if (!it.cad) delete a.image.sujet;
+      garder(s); rendre();
+    }).catch(function (e) { console.warn('[TM]', e); });
   }
 
   // ---------- Démarrer ----------
@@ -332,8 +382,9 @@
       if (window.TMLogos) TMLogos.poser();   // point 236 : logos d'extension des nouvelles cartes
       var utile = opt.titre || opt.ambiance || opt.illustration, pas = utile && !(A() && A().keyOai());
       if (opt.titre || opt.ambiance || opt.illustration) s.actif = !pas;
-      return appliquer(s, { lumiere: true }).then(function (ok) {
+      return appliquer(s, { lumiere: true }, true).then(function (ok) {
         if (!ok) return;
+        s._place = signePlace();
         s.cadrage = { regles: A().artRules(), taille: A().artSize() };
         lancerAvis(s);
         C().marquer({ aVerifier: true });
@@ -347,6 +398,8 @@
   function purger(s) {
     var garde = s.associations[s.pos];
     s.associations = garde ? [garde] : []; s.pos = garde ? 0 : -1; s.attendue = 0; s.erreur = null;
+    delete s.memoAmbiance;
+    if (garde) delete garde.commentaire;   // point 272 : les commentaires servent jusqu'à la coche verte
     if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet, conservee: garde.image.conservee, agr: garde.image.agr };   // l'image choisie est déjà dans la carte
     return s;
   }
@@ -402,23 +455,50 @@
   function panneau() {
     var p = el('opt-panneau'), h = el('assist-panel'); if (p || !h) return p;
     p = document.createElement('div'); p.id = 'opt-panneau'; p.className = 'cache'; h.insertBefore(p, h.firstChild);
+    p.innerHTML = '<div></div><div class="opt-comm cache"><textarea class="as-in" id="opt-commentaire" rows="2" placeholder="Ton commentaire : ce que tu aimes, ce qui ne va pas"></textarea>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="opt-comm-mic" title="Dicter : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div><div></div>';
+    brancherCommentaire(p);
     p.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-o]'), s = memoire[courante()]; if (!b || b.disabled || !s) return;
       var a = b.getAttribute('data-o');
       if (a === 'prec') aller(s, s.pos - 1);
       else if (a === 'suiv') aller(s, s.pos + 1);
-      else if (a === 'autre' || a === 'encore') { s.erreur = null; s.validee = false; if (a === 'autre') s.attendue = s.pos + 2; if (!s.cadrage) s.cadrage = { regles: A().artRules(), taille: A().artSize() }; avancer(s); }
+      else if (a === 'autre' || a === 'variante' || a === 'encore') {
+        s.erreur = null; s.validee = false; if (a !== 'encore') demander(s, a);
+        if (!s.cadrage) s.cadrage = { regles: A().artRules(), taille: A().artSize() };
+        avancer(s); rendre();
+      }
+      else if (a === 'critique') { s._critique = !s._critique; rendre(); }
       else if (a === 'original') aller(s, -1);
       else if (a === 'montrer') { _montrer = !_montrer; if (!_vue) { _montrer = true; vue(true); } rendre(); }
       else if (a === 'vue') { s.vueFermee = _vue; vue(!_vue); garder(s); }
     });
     return p;
   }
+  // Point 272 : une seule proposition est demandée à la fois ; elle s'ajoute à la suite. Une idée des 4 premières, pas encore
+  // dessinée, sert d'abord à « Autre proposition » tant qu'aucun commentaire n'a été écrit.
+  function demander(s, type) {
+    var k = 0; while (prete(s, k)) k++;
+    var libre = type === 'autre' && s.associations[k] && !s.associations.some(function (a) { return String(a.commentaire || '').trim(); });
+    if (libre) { s.attendue = k + 1; s._depuis = s.pos; } else s._demande = { type: type, de: s.associations[s.pos], pos: s.pos };
+  }
+  var _commT = null;
+  function brancherCommentaire(p) {
+    var t = p.querySelector('textarea'), m = p.querySelector('.as-mic');
+    // Rangé avec la proposition affichée (fiche « tm_optim »), donc relu après ◀ ▶ ou en rouvrant la carte.
+    function noter() { var s = memoire[courante()], a = s && s.associations[s.pos]; if (!a) return; if (t.value.trim()) a.commentaire = t.value; else delete a.commentaire; clearTimeout(_commT); _commT = setTimeout(function () { garder(s); }, 400); }
+    t.addEventListener('input', noter); t.addEventListener('keydown', function (ev) { ev.stopPropagation(); });
+    if (m) m.onclick = function () { TMAssist.dicter(m, function (x) { t.value = (t.value.trim() ? t.value.trim() + ' ' : '') + x; noter(); }); };
+  }
+  function commentaire(s, a) {
+    var c = el('opt-commentaire'), voir = !!a && s.actif && !s.validee; c.parentNode.classList.toggle('cache', !voir);
+    var v = (voir && a.commentaire) || '', k = s.id + '|' + s.pos; if (c._k !== k || c.value.trim() !== v.trim()) { c.value = v; c._k = k; }
+  }
+  function ecrirePartie(e, h) { if (e._h !== h) { e.innerHTML = h; e._h = h; } }
   function etatTexte(s) {
     if (s.erreur) return '<div class="as-status err">' + esc(s.erreur) + '</div>';
     if (s._applique) return '<div class="opt-prep"><span class="as-spin"></span>Mise en forme de la carte…</div>';
     if (!s._occupe) return '';
-    var a = s.associations[s._rang];
+    var a = s._cherche ? null : s.associations[s._rang];
     return '<div class="opt-prep"><span class="as-spin"></span>Proposition ' + (s._rang + 1) + ' en préparation… <small>' + (a ? (a.image.conservee ? 'amélioration de la résolution de l’image d’origine' : 'dessin de l’illustration') : 'recherche du titre, de l’ambiance et de l’idée du dessin') + '</small></div>';
   }
   function prixProposition() { return (A() && A().priceOne() || TMCost.moyenne('images')) + TMCost.moyenne('cadrage') + TMCost.moyenne('associations') / 2; }
@@ -428,8 +508,8 @@
     if (!p) return;
     p.classList.toggle('cache', !s);
     rendreOriginal(s); rendreValider(s);
-    if (!s) { p.innerHTML = ''; return; }
-    var n = s.associations.length, a = s.associations[s.pos], suiv = prete(s, s.pos + 1), h = '';
+    if (!s) return;
+    var a = s.associations[s.pos], suiv = prete(s, s.pos + 1), h = '';
     h += '<div class="opt-tete"><b>Optimisation de la carte</b><button type="button" class="as-btn alt as-compact" data-o="vue">' + (_vue ? 'Quitter l’écran avant / après' : 'Écran avant / après') + '</button></div>';
     if (s.actif && !s.validee) {
       h += '<div class="opt-nav"><button type="button" class="as-btn alt" data-o="prec" title="' + (s.pos > 0 ? 'Proposition précédente' : 'Carte d’origine') + '"' + (s.pos < 0 || s._applique ? ' disabled' : '') + '>◀</button>' +
@@ -437,21 +517,27 @@
         '<button type="button" class="as-btn alt" data-o="suiv" title="' + (suiv ? 'Proposition suivante' : 'La proposition suivante n’est pas encore prête') + '"' + (suiv && !s._applique ? '' : ' disabled') + '>▶</button></div>';
     }
     h += etatTexte(s);
-    if (a) {
-      h += '<div class="opt-asso"><div class="opt-titre">' + esc(a.titre) + (a.titreGarde ? ' <small>titre gardé</small>' : '') + '</div>' + (a.ambiance ? '<div class="opt-amb">' + esc(a.ambiance) + (a.ambianceGardee ? ' <small>ambiance gardée</small>' : '') + '</div>' : '') +
-        (s.options.illustration ? '<div class="opt-img">' + (a.image.conservee ? '<b class="opt-conservee">Image conservée</b>' + (a.image.agr ? ' <small>résolution améliorée (400 dpi visés)</small>' : a.image.sansAgr ? ' <small>résolution inchangée : l’IA d’agrandissement n’a pas répondu</small>' : '') : esc(a.image.fr) + ' <small>' + esc(a.image.style.nom) + '</small>') + '</div>' : '') +
-        (a.reel ? '<div class="opt-reel"><b>Ancrée dans la réalité</b> : ' + esc(a.reel) + '</div>' : '') + '<p>' + esc(a.pourquoi) + '</p></div>';
+    // Point 273 : titre, ambiance et dessin se voient déjà sur la carte : le panneau dit seulement « pourquoi ça colle ».
+    if (a && (a.pourquoi || a.reel || a.image.conservee)) {
+      h += '<div class="opt-asso">' + (a.pourquoi ? '<p>' + esc(a.pourquoi) + '</p>' : '') + (a.reel ? '<div class="opt-reel"><b>Ancrée dans la réalité</b> : ' + esc(a.reel) + '</div>' : '') +
+        (s.options.illustration && a.image.conservee ? '<div class="opt-img"><b class="opt-conservee">Image conservée</b>' + (a.image.agr ? ' <small>résolution améliorée (400 dpi visés)</small>' : a.image.sansAgr ? ' <small>résolution inchangée : l’IA d’agrandissement n’a pas répondu</small>' : '') + '</div>' : '') + '</div>';
     }
-    if (s.ancrage && s.ancrage.possible === false && s.ancrage.explication && !s.validee) h += '<div class="as-muted">Pas de piste ancrée dans la réalité : ' + esc(s.ancrage.explication) + '</div>';
-    if (s.lecture && !s.validee) h += '<div class="as-muted">Carte d’origine : titre ' + note(s.lecture.noteTitre) + ', ambiance ' + note(s.lecture.noteAmbiance) + '. ' + esc(s.lecture.avis) + '</div>';
-    h += '<div class="opt-actions">';
-    if (s.erreur && s.actif) h += '<button type="button" class="as-btn" data-o="encore">Réessayer' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
-    else if (s.actif && !s._occupe && !suiv && !s.validee) h += '<button type="button" class="as-btn" data-o="autre" title="Prépare une nouvelle association titre + ambiance + illustration">Autre proposition' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
-    if (s.pos >= 0) h += '<button type="button" class="as-btn alt" data-o="original" title="Remet le titre, l’ambiance et l’illustration de la carte d’origine (la place reste optimisée)">Revenir à l’original</button>';
-    if (!(_vue && _montrer)) h += '<button type="button" class="as-btn alt" data-o="montrer">Afficher la carte d’origine</button>';
-    else h += '<button type="button" class="as-btn alt" data-o="montrer">Masquer la carte d’origine</button>';
-    h += '</div>';
-    if (p._h !== h) { p.innerHTML = h; p._h = h; }
+    if (a && s.ambianceLongue) h += '<div class="opt-long">Texte d’ambiance trop long pour sa place : rien n’a été décalé.</div>';
+    var b = '', sansPiste = s.ancrage && s.ancrage.possible === false && s.ancrage.explication, dispo = s.actif && !s.validee && !s._demande && !s._applique;
+    if (s.erreur && s.actif) b += '<button type="button" class="as-btn" data-o="encore">Réessayer' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
+    if (s.actif && !s.validee && !s.erreur && a) {
+      b += '<button type="button" class="as-btn" data-o="variante"' + (dispo ? '' : ' disabled') + ' title="Garde l’idée de cette proposition et corrige ce que dit ton commentaire. Elle s’ajoute à la suite">Variante de celle-ci' + TMCost.indice('associations', 1, prixProposition()) + '</button>' +
+        '<button type="button" class="as-btn" data-o="autre"' + (dispo ? '' : ' disabled') + ' title="Une proposition très différente, qui tient compte de tous tes commentaires. Elle s’ajoute à la suite">Autre proposition' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
+    }
+    if (s.pos >= 0) b += '<button type="button" class="as-btn alt" data-o="original" title="Remet le titre, l’ambiance et l’illustration de la carte d’origine (la mise en page ne bouge pas)">Revenir à l’original</button>';
+    b += '<button type="button" class="as-btn alt" data-o="montrer">' + (_vue && _montrer ? 'Masquer la carte d’origine' : 'Afficher la carte d’origine') + '</button>';
+    b = '<div class="opt-actions">' + b + '</div>';
+    if (s.lecture && !s.validee) {
+      b += '<button type="button" class="opt-lien" data-o="critique" aria-expanded="' + !!s._critique + '">' + (s._critique ? 'Masquer la critique de l’original' : 'Voir la critique de l’original') + '</button>';
+      if (s._critique) b += '<div class="as-muted">Carte d’origine : titre ' + note(s.lecture.noteTitre) + ', ambiance ' + note(s.lecture.noteAmbiance) + '. ' + esc(s.lecture.avis) + (sansPiste ? '<br>Pas de piste ancrée dans la réalité : ' + esc(s.ancrage.explication) : '') + '</div>';
+    }
+    // Le champ du commentaire est entre les deux parties réécrites : ni le texte en cours ni le curseur ne sont perdus.
+    ecrirePartie(p.children[0], h); ecrirePartie(p.children[2], b); commentaire(s, a);
   }
 
   // Changement de carte : la fiche de la nouvelle carte s'affiche ; sa préparation reprend là où elle en était.
@@ -516,6 +602,6 @@
   function init() { panneau(); reglages(); setInterval(suivre, 700); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMOptim = { demarrer: demarrer, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
+  window.TMOptim = { demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
     cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
 })();

@@ -1,0 +1,16 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "accueil": 0,
+  "apres": {
+   "hauteur": true,
+   "verrou": true
+  },
+  "bleue": 2,
+  "cachees": 0,
+  "choixGarde": 0,
+  "prelude": 0,
+  "verrouAvant": false,
+  "verte": 1
+ }
+}

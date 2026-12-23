@@ -173,11 +173,9 @@ module.exports = Object.keys(FICHES).map(function (nom) {
     T.clic('tags/space');
     await T.pause(100);
     const remplacee = { aCibler: TMImport.pendingUnknowns().length, bandeau: document.querySelector('#imp-banner span').textContent, badges: T.calques().filter(function (l) { return l.calque && /^tags\//.test(l.calque.element || ''); }).map(function (l) { return l.calque.element + ' ' + l.calque.x + ',' + l.calque.y; }) };
-    const ref = TMImport.toggleReference();
     const html = TMJournal.buildHtml();
-    TMImport.toggleReference();
     const etat = await T.etat();
-    return { apres: apres, encadre: encadre, remplacee: remplacee, referenceAffichee: ref,
+    return { apres: apres, encadre: encadre, remplacee: remplacee,
       journal: TMJournal.entries().map(function (e) { return [e.type, e.quoi || e.titre || '', e.devient || '', e.cle || '', e.img ? 'image' : '', e.carte ? 'carte' : ''].filter(Boolean).join(' | '); }),
       journalHtml: { titre: /Journal du créateur de cartes/.test(html), donnees: /id="donnees-journal"/.test(html), decision: /existait déjà : Espace/.test(html) }, etat: etat };
   } }

@@ -672,10 +672,13 @@ function arrangeProd(box) {
   if (box._inVP && !vpc) { delete box._inVP; delete box._H; mem.forEach(function (l) { delete l._vpOne; }); }
   mem.forEach(function (l) { if (vpc) l._vpOne = true; else delete l._vpOne; });
   if (vpc) { box._H = Math.max(12, Math.round(vpc.width * 0.25)); delete box._manual; }
-  // Fond rouge « autre joueur » : la boîte grandit pour garder sa marge marron autour du cadre rouge.
+  // Fond rouge « autre joueur » : il tient dans la marge marron de la boîte, qui garde sa taille (point 266). La boîte ne
+  // grandit que si cette marge est trop petite (petite boîte) : 8 px restent toujours entre le fond rouge et le bord.
   var obgPad = 0; mem.forEach(function (l) { if (l.obg) obgPad = Math.max(obgPad, Number(l.obgSize) || 6); });
+  function marge(base) { return obgPad ? Math.max(base, obgPad + 8) : base; }
+  function ecart(H, a, b) { return Math.max(H * 0.16, a.op || b.op ? (a.op || 0) + (b.op || 0) + 3 : 0); }   // entre deux éléments d'une ligne
   function build(H) {
-    function item(l, hf) { l.height = Math.round(H * hf); l.width = smartWidth(l); var op = l.obg ? (Number(l.obgSize) || 6) : 0; return { k: "item", l: l, w: l.width + 2 * op + astW(l), op: op }; }
+    function item(l, hf) { l.height = Math.round(H * hf); l.width = smartWidth(l); return { k: "item", l: l, w: l.width + astW(l), op: l.obg ? (Number(l.obgSize) || 6) : 0 }; }
     // Une rangée (baisse ou hausse) donne une ou deux lignes. Comme sur les cartes officielles (Advanced Power Grid,
     // Gyropolis) : la production fixe sur une ligne, la production « par badge » (ressource / badge) sur la suivante.
     // Session 4, point 113 : chaque icône porte son signe ; un signe n'est dessiné qu'au changement de signe dans la ligne.
@@ -728,7 +731,7 @@ function arrangeProd(box) {
     // forment une colonne : une ligne sans signe en tête commence à la hauteur de la 1re icône des lignes signées.
     lines = lines.map(function (els) {
       var w = 0, ov = 0;
-      els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); if (e.k === "item") ov = Math.max(ov, (e.l.height - H) / 2); });
+      els.forEach(function (e, i) { w += e.w + (i ? ecart(H, els[i - 1], e) : 0); if (e.k === "item") ov = Math.max(ov, (e.l.height - H) / 2); });
       return { els: els, w: w, row: els._row, ln: els._ln, per: !!els._per, pl: !!els._pl, lead: !!(els[0] && els[0].k === "sign"), ov: Math.max(0, ov) };
     });
     var col = lines.some(function (ln) { return ln.lead; }) ? H * SIGN_F + H * 0.16 : 0;
@@ -737,7 +740,7 @@ function arrangeProd(box) {
     // Audit F3 : une icône plus haute qu'une ressource (carte, température) agrandit la boîte au lieu d'en déborder.
     var bord = box._prodAncien || !lines.length ? 0 : 1;
     var y = bord ? Math.max(0, lines[0].ov - PROD_PADY * H) : 0;
-    lines.forEach(function (ln, i) { if (i) y += H * 0.22 + 2 * obgPad + Math.max(0, lines[i - 1].ov - PROD_PADY * H) + Math.max(0, ln.ov - PROD_PADY * H); ln.cy = y + H / 2; y += H; });
+    lines.forEach(function (ln, i) { if (i) y += Math.max(H * 0.22, obgPad ? 2 * obgPad + 3 : 0) + Math.max(0, lines[i - 1].ov - PROD_PADY * H) + Math.max(0, ln.ov - PROD_PADY * H); ln.cy = y + H / 2; y += H; });
     if (bord) y += Math.max(0, lines[lines.length - 1].ov - PROD_PADY * H);
     return { lines: lines, W: W, Hc: lines.length ? y : 0, H: H };
   }
@@ -747,7 +750,7 @@ function arrangeProd(box) {
     var m0 = mem.filter(function (l) { return !isOrL(l); })[0]; vpN = m0 ? Math.max(1, m0._sm.n | 0) : 1;
     vpRoom = vpc.width * 0.46;   // de la fin du « 1/ » au bord intérieur du rond (point 5 : plus près du « / »)
     var lr0 = typeof vpLayout === "function" ? vpLayout(0) : null; if (lr0 && lr0.room > 0) vpRoom = lr0.room;   // points 35-38 : place réelle
-    var vpNeed = function (h, W) { vpDs = h * 1.4; vpDw = vpN > 1 ? protoW(String(vpN), vpDs) + vpDs * 0.16 : 0; vpGap = vpN > 1 ? h * 0.1 : 0; return vpDw + vpGap + W + 2 * (h * PROD_PADX + obgPad); };
+    var vpNeed = function (h, W) { vpDs = h * 1.4; vpDw = vpN > 1 ? protoW(String(vpN), vpDs) + vpDs * 0.16 : 0; vpGap = vpN > 1 ? h * 0.1 : 0; return vpDw + vpGap + W + 2 * marge(h * PROD_PADX); };
     var need = vpNeed(H, lay.W);
     if (need > vpRoom) { H = Math.max(10, Math.floor(H * vpRoom / need)); lay = build(H); vpNeed(H, lay.W); }
   }
@@ -756,10 +759,10 @@ function arrangeProd(box) {
     var avail = box.height - 2 * H * 0.12;
     if (lay.Hc > avail && lay.lines.length) lay = build(Math.max(10, Math.floor(H * avail / lay.Hc)));
   }
-  var padX = lay.H * PROD_PADX + obgPad, padY = lay.H * PROD_PADY + obgPad;
+  var padX = marge(lay.H * PROD_PADX), padY = marge(lay.H * PROD_PADY);
   if (box._manual && !inReq && lay.lines.length) {
     var f = Math.min(1, (box.width - 2 * padX) / Math.max(1, lay.W), (box.height - 2 * padY) / Math.max(1, lay.Hc));
-    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = lay.H * PROD_PADX + obgPad; padY = lay.H * PROD_PADY + obgPad; }
+    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = marge(lay.H * PROD_PADX); padY = marge(lay.H * PROD_PADY); }
   } else if (!lay.lines.length) {
     if (!box._manual && !inReq) { var c0 = box.x + box.width / 2; box.width = 110; box.height = 110; box.x = Math.round(c0 - 55); }
     if (inReq) box.width = box.height;
@@ -783,9 +786,9 @@ function arrangeProd(box) {
     // Session 7, point 223 : géométrie de chaque ligne, pour déposer une icône sur une ligne précise (à gauche / à droite d'une icône).
     if (box._lay !== "h") geo.push({ row: ln.row || "pos", ln: ln.ln || 0, per: ln.per, pl: ln.pl, cy: cy - box.y, h: lay.H, items: ln.els.filter(function (e) { return e.k === "item"; }).map(function (e) { return idOf(e.l); }) });
     ln.els.forEach(function (e, j) {
-      if (j) x += lay.H * 0.16;
+      if (j) x += ecart(lay.H, ln.els[j - 1], e);
       if (e.k === "item") {
-        e.l.x = Math.round(x + (e.op || 0)); e.l.y = Math.round(cy - e.l.height / 2);
+        e.l.x = Math.round(x); e.l.y = Math.round(cy - e.l.height / 2);
         e.l._rx = e.l.x - box.x; e.l._ry = e.l.y - box.y; e.l._auto = false; e.l._inReq = false;
       } else if (e.k === "sign") deco.push({ k: "sgn", s: e.s, x: x - box.x, cy: cy - box.y, w: lay.H * SIGN_F });
       else if (e.k === "slash") deco.push({ k: "slash", x: x - box.x, cy: cy - box.y, w: e.w, h: lay.H });

@@ -10,7 +10,7 @@
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": -96,
+       "b": -84,
        "t": -32,
        "tpl": "blue_normal"
       },
@@ -154,7 +154,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 702
+      "y": 714
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -406,23 +406,23 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 132,
+      "_ah": 120,
       "_auto": false,
-      "_aw": 279,
-      "_ax": 192,
-      "_ay": 732,
+      "_aw": 246,
+      "_ax": 208,
+      "_ay": 744,
       "_deco": [
        {
-        "cy": 66,
+        "cy": 60,
         "k": "sgn",
         "s": "-",
         "w": 31.200000000000003,
-        "x": 21.6
+        "x": 15.599999999999994
        }
       ],
       "_geo": [
        {
-        "cy": 66,
+        "cy": 60,
         "h": 78,
         "items": [
          "dragdropdiv17",
@@ -438,17 +438,17 @@
       "_nLines": 1,
       "_nNeg": 1,
       "_ord": 0,
-      "_px": 192,
-      "_py": 732,
+      "_px": 208,
+      "_py": 744,
       "_sid": "pbmxj3ei3u367k",
       "_splitRel": null,
       "_uf": 1,
-      "height": 132,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 279,
-      "x": 192,
-      "y": 732
+      "width": 246,
+      "x": 208,
+      "y": 744
      },
      "id": "dragdropdiv16",
      "nom": "Production"
@@ -461,8 +461,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 71,
-      "_ry": 27,
+      "_rx": 59,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei3u367k",
        "n": 1,
@@ -479,8 +479,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 263,
-      "y": 759
+      "x": 267,
+      "y": 765
      },
      "id": "dragdropdiv17",
      "nom": "Plante"
@@ -493,8 +493,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 174,
-      "_ry": 27,
+      "_rx": 152,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei3u367k",
        "n": 1,
@@ -511,8 +511,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 366,
-      "y": 759
+      "x": 360,
+      "y": 765
      },
      "id": "dragdropdiv18",
      "nom": "Plante"

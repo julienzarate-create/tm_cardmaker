@@ -6,7 +6,7 @@
 var I18N = {
   fr: {
     // Écran de démarrage
-    start_subtitle: "Crée tes propres cartes pour Terraforming Mars",
+    start_subtitle: "Outil fan made, non officiel",
     start_load: "📦 Charger un fichier RAW",
     start_choose: "Choisir un type de carte",
     tpl_green_name: "Carte Verte", tpl_green_sub: "Standard",

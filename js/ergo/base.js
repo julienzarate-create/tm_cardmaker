@@ -136,12 +136,12 @@ E.frameRect = function (layer, exact) {
   if (exact) return { x: x, y: y, w: w, h: h };
   return { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
 };
-// Poignées sur les textes « longs » : description, textes d'action et d'effet, texte d'ambiance, textes libres en Pagella.
+// Poignées sur tous les textes, sauf le titre, le coût, « FAN MADE » et le prérequis (une seule ligne, à leur place fixe).
+// Point 261 : la « Zone de texte libre » en MAJUSCULES (police RobotoCondensed) n'en avait pas.
 E.textHasHandles = function (layer) {
   if (!layer || layer.type !== "text") return false;
   var g = layer.role || guessRole(layer);
-  if (g === "cost" || g === "title" || g === "fanmade" || g === "req") return false;
-  return g === "description" || g === "effect" || g === "effect2" || g === "flavor" || layer.font === "Pagella";
+  return !(g === "cost" || g === "title" || g === "fanmade" || g === "req" || E.isTitle(layer));
 };
 E.setFrame = function (layer, f) {
   if (E.clampFrame) f = E.clampFrame(layer, f);
@@ -152,6 +152,8 @@ E.setFrame = function (layer, f) {
   var asc = f.asc !== undefined ? f.asc : (layer.y - E.textBounds(layer).y);
   layer.y = Math.round(f.y + asc);
   layer._frame = { h: f.h };
+  // Point 261 : texte libre : le cadre n'est jamais plus petit que son texte (il s'allonge vers le bas).
+  if (!g) { var tb = E.textBounds(layer); layer._frame.h = Math.max(f.h, Math.ceil(tb.y + tb.h - f.y)); }
   // Point 201 (habillage 16) : texte d'ambiance : calé en bas du cadre réglé à la main.
   if (g === "flavor" && E.flavorFrameFit) E.flavorFrameFit(layer, f);
 };

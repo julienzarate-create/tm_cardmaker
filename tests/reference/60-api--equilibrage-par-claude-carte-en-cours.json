@@ -3,7 +3,6 @@
  "resultat": {
   "memoire": {
    "tm_import_key": "cle-de-test-claude",
-   "tm_import_model": "claude-sonnet-5-5",
    "tm_import_stats": "{\"count\":1,\"usd\":0.0405}"
   },
   "requetes": [

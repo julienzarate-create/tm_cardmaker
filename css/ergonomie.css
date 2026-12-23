@@ -8,8 +8,9 @@ body #mySidebar .sb-head { display: flex; align-items: center; gap: 8px; padding
 body #mySidebar .sb-accueil { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; padding: 2px 6px 2px 0; margin: 0;
   background: transparent; border: 0; box-shadow: none; cursor: pointer; text-align: left; border-radius: 8px; color: inherit; }
 body #mySidebar .sb-accueil:hover { background: #ffffff10; }
-body #mySidebar .sb-accueil:hover .sb-planet { filter: drop-shadow(0 0 14px #ff8a4acc); }
-body #mySidebar .sb-accueil .sb-planet { width: 42px; height: 42px; }
+/* Point 270 : logo compact « TM » (clic = Accueil). */
+body #mySidebar .sb-accueil .sb-logo { width: 46px; height: 46px; border-radius: 9px; flex: 0 0 auto; }
+body #mySidebar .sb-accueil:hover .sb-logo { box-shadow: 0 0 12px #ff8a4a99; }
 body #mySidebar .sb-accueil .sb-title { font-size: 22px; }
 body #mySidebar .sb-accueil .sb-title span { font-size: 12px; }
 body #mySidebar .sb-head .undo-bar { display: flex; gap: 6px; padding: 0; margin: 0 0 0 auto; flex: 0 0 auto; }
@@ -130,9 +131,5 @@ body .overlay.tm-cote #eq-preview, body .overlay.tm-cote #gpt-preview { display:
   body:has(#gpt-overlay.tm-cote:not(.hidden)) #eq-overlay.tm-cote { padding-right: calc(min(480px, 31vw) + 16px); }
 }
 @media (max-width: 900px) { body .overlay.tm-cote > .modal { width: 96vw; } }
-/* Points 172 et 173 (habillage 12) : bouton « Avant / après » (carte importée) et curseur d'opacité vertical, sous l'aimant. */
-body #harmo-bar #carte-outils #carte-avant-apres-reglage { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 4px; width: 34px; border-radius: 6px; background: var(--tm-metal, #2a2f38); box-shadow: 0 0 0 1px #000; }
-body #harmo-bar #carte-outils #carte-avant-apres-opacite { writing-mode: vertical-lr; direction: rtl; width: 18px; height: 110px; margin: 0; accent-color: #e07b2a; cursor: pointer; }
-body #harmo-bar #carte-outils #carte-avant-apres-val { font: 600 10px Barlow, sans-serif; color: #E9E4DA; white-space: nowrap; }
 /* Point 198 (habillage 16) : petit bouton « Revoir le dernier avis » sous chaque avis (Claude, ChatGPT). */
 body .as-avis-duo .as-btn.as-revoir { width: 100% !important; max-width: none; margin: 5px 0 0; padding: 4px 8px; font-size: 12px; opacity: 0.9; }

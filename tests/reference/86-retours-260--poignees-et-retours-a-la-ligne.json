@@ -1,0 +1,33 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresOptimiserLaPlace": [
+   "Gagnez une plante.\nPuis une autre",
+   "Gagnez une plante.\nPuis une autre",
+   "Gagnez une plante.\nPuis une autre"
+  ],
+  "description": {
+   "poignees": true,
+   "texte": "Gagnez une plante.\nPuis une autre"
+  },
+  "effect": {
+   "poignees": true,
+   "texte": "Gagnez une plante.\nPuis une autre"
+  },
+  "flavor": {
+   "poignees": true,
+   "texte": "Gagnez une plante.\nPuis une autre"
+  },
+  "libre": {
+   "cadrePlusEtroit": true,
+   "poignees": true,
+   "police": "RobotoCondensed",
+   "texte": "LES ADVERSAIRES NE PEUVENT PAS\nRETIRER D’ANIMAUX DE CETTE CARTE",
+   "texteDansLeCadre": true
+  },
+  "titreEtCout": [
+   false,
+   false
+  ]
+ }
+}
