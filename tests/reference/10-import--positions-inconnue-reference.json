@@ -542,16 +542,13 @@
    }
   },
   "journal": [
-   "import | Comète",
-   "action | carte d’origine",
-   "action | carte d’origine"
+   "import | Comète"
   ],
   "journalHtml": {
    "decision": false,
    "donnees": true,
    "titre": true
   },
-  "referenceAffichee": true,
   "remplacee": {
    "aCibler": 0,
    "badges": [

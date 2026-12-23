@@ -1,7 +1,7 @@
 "use strict";
 // ============================================================
 // Point 284 (18 décembre) : HAUTEUR DE L'ILLUSTRATION RÉGLABLE sur un seul modèle de carte.
-// Bouton « ↕ Régler la hauteur de l'image » (barre au-dessus de la carte) : montre une poignée (cartes vertes, rouges…)
+// Bouton « ↕ Régler la hauteur de l'image » (à gauche de la carte) : cache ou remontre une poignée (cartes vertes, rouges…)
 // pour la limite basse de l'image, ou deux poignées (cartes bleues : haut et bas). Les poignées ne sont jamais dessinées
 // dans l'image exportée (ce sont des éléments de la page, pas du dessin).
 // Le modèle est redessiné en tranches : la fenêtre de l'image s'allonge (ou rétrécit), le bandeau FAN MADE descend
@@ -152,7 +152,9 @@
   };
 
   // ---------- Bouton et poignées (éléments de la page, jamais dans l'image exportée) ----------
-  var actif = false, poignees = {};
+  // Point 262 : poignées visibles d'office sur la carte ouverte (discrètes ; pleines au survol). Le bouton ⇕ les cache ou les
+  // remontre ; choix gardé dans le navigateur.
+  var LS_POIGNEES = "tm_poignees_image", actif = lsGet(LS_POIGNEES) !== "0", poignees = {};
   function canvas() { return $("cmcanvas"); }
   function creer(which) {
     var h = document.createElement("div"); h.className = "imgh-poignee"; h.setAttribute("data-imgh", which);
@@ -160,10 +162,12 @@
     h.innerHTML = "<span>⇕</span>";
     h.addEventListener("mousedown", function (e) {
       e.preventDefault(); e.stopPropagation();
-      var cv = canvas(), sc = cv.getBoundingClientRect().height / 1126 || 1, y0 = e.clientY, v0 = decal()[which];
+      var cv = canvas(), sc = cv.getBoundingClientRect().height / 1126 || 1, y0 = e.clientY, v0 = decal()[which], f0 = fond();
       document.body.classList.add("imgh-glisse");
       function mv(ev) { E.setImgH(which, v0 + (ev.clientY - y0) / sc); }
       function up() {
+        // Point 73 (habillage 5) : une hauteur réglée verrouille le modèle (il ne change plus tout seul).
+        if (f0 && f0 === fond() && decal()[which] !== v0) f0._tplVerrou = true;
         document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up);
         document.body.classList.remove("imgh-glisse");
         try { saveToHistory(); } catch (er) { console.warn("[TM]", er); }
@@ -176,7 +180,7 @@
   function placer() {
     var cv = canvas(), tpl = tplName(), B = BANDES[tpl];
     ["b", "t"].forEach(function (w) {
-      var h = poignees[w], on = actif && B && (w === "b" || B.T) && cv && vertical();
+      var h = poignees[w], on = actif && B && (w === "b" || B.T) && cv && vertical() && Object.keys(aLayers).length > 1;
       if (!on) { if (h) h.style.display = "none"; return; }
       if (!h) {
         h = poignees[w] = creer(w);
@@ -194,9 +198,7 @@
   E.placerPoigneesImage = placer;
   E.basculerHauteurImage = function () {
     if (!BANDES[tplName()]) { toast("Ce modèle de carte n’a pas de hauteur d’image réglable."); return; }
-    actif = !actif;
-    // Point 73 (habillage 5) : régler la hauteur de l'image verrouille le modèle (il ne change plus tout seul).
-    var f0 = fond(); if (actif && f0 && !f0._tplVerrou) { f0._tplVerrou = true; if (typeof saveToHistory === "function") saveToHistory(); }
+    actif = !actif; lsSet(LS_POIGNEES, actif ? null : "0");
     placer();
     if (actif) toast(BANDES[tplName()].T ? "Glisse les poignées ⇕ pour régler le haut et le bas de l’image (double-clic : hauteur d’origine)." : "Glisse la poignée ⇕ pour régler le bas de l’image (double-clic : hauteur d’origine).");
   };
@@ -205,7 +207,7 @@
     if (!bar) { setTimeout(brancher, 300); return; }
     if ($("harmo-imgh")) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "harmo-imgh"; b.textContent = "⇕"; b.className = "harmo-ico"; b.setAttribute("aria-label", "Régler la hauteur de l’image");   // point 72
-    b.title = "Régler la hauteur de l’image : montre (ou cache) la poignée ⇕ qui règle la hauteur de l’illustration ; le bandeau FAN MADE suit ; les icônes et les textes ne bougent pas. Le modèle de carte est alors verrouillé (il ne change plus tout seul). Les poignées ne sont jamais dans l’image exportée.";
+    b.title = "Régler la hauteur de l’image : montre (ou cache) les flèches ⇕ qui règlent la hauteur de l’illustration, contre le bord gauche de la carte ; le bandeau FAN MADE suit ; les icônes et les textes ne bougent pas. Une hauteur réglée verrouille le modèle de carte (il ne change plus tout seul). Les poignées ne sont jamais dans l’image exportée.";
     b.onclick = function (e) { e.stopPropagation(); E.basculerHauteurImage(); };
     var ref = $("magnet-btn"); (ref ? ref.parentNode : bar).insertBefore(b, ref || null);   // point 72 : entre « Écrire les textes » et l'aimant (point 147 : à gauche de la carte)
     placer();

@@ -775,8 +775,8 @@ body:not(.mode-expert) .expert-only { display: none !important; }
 /* Point 284 : poignées « hauteur de l'image » (éléments de la page, jamais dans l'image exportée). */
 .imgh-poignee { position: absolute; z-index: 45; display: none; align-items: center; justify-content: center; width: 64px; height: 22px;
   background: #ff8a3d; color: #fff; border: 2px solid #fff; border-radius: 11px; box-shadow: 0 2px 8px rgba(0,0,0,.5); cursor: ns-resize;
-  font: 700 14px Roboto, sans-serif; user-select: none; }
-.imgh-poignee:hover { background: #ff6a10; }
+  font: 700 14px Roboto, sans-serif; user-select: none; opacity: .55; transition: opacity .15s; }   /* point 262 : toujours là, discrète */
+.imgh-poignee:hover, body.imgh-glisse .imgh-poignee { background: #ff6a10; opacity: 1; }
 body.imgh-glisse, body.imgh-glisse * { cursor: ns-resize !important; }
 #harmo-imgh.on { box-shadow: inset 0 0 0 2px #ff8a3d; color: #ff8a3d; }
 

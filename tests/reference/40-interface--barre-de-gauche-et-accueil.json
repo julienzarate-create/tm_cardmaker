@@ -2,9 +2,7 @@
  "erreursJs": [],
  "resultat": {
   "accueil": [
-   "Créateur de cartes TM",
-   "Terraforming Mars — outil fan made",
-   "Crée tes propres cartes pour Terraforming Mars",
+   "Outil fan made, non officiel",
    "Créer une carte",
    "Revenir à la carte en cours",
    "Mes cartes",
@@ -2159,7 +2157,7 @@
   ],
   "page": [
    "⚙️",
-   "Créateur de cartes TM",
+   "Créateur de cartes",
    "Accueil",
    "↩",
    "↪",
@@ -2304,6 +2302,7 @@
    "1/4",
    "▶",
    "Optimiser la place",
+   "⇕",
    "⇕",
    "◀",
    "1",

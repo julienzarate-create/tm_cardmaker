@@ -786,6 +786,36 @@
       $('atl-use').onclick(); return '';
     });
   }
+  // Point 260 : « Modifier l'illustration » depuis la zone à droite de la carte (js/zone-rapide.js), sans ouvrir la fenêtre.
+  // o = { texte, style (identifiant ou null), zero }. zero = nouvelle image d'après la description ; sinon l'image de la carte est
+  // corrigée. Rend { avant, apres } (images de l'Atelier, avant = null sans illustration) ; l'erreur porte un message clair.
+  function retoucherCarte(o) {
+    var a = A(), l = window.TMErgo && TMErgo.artLayer(), zero = !!o.zero || !l, txt = String(o.texte || '').trim();
+    if (!a.keyOai()) { a.openKeys(); return Promise.reject(new Error('Ajoute ta clé API OpenAI dans Paramètres.')); }
+    if (l) ouvrirCouche(Object.keys(aLayers).filter(function (k) { return aLayers[k] === l; })[0]); else open(null);
+    $('atl-overlay').classList.add('hidden');
+    if (ST.busy) return Promise.reject(new Error('L’Atelier d’images travaille déjà : attends la fin.'));
+    var base = l ? ST.cur : null, etat = ST, p;
+    if (zero) {
+      var sty = o.style || { nom: 'Style libre', consigne: 'the art style that best serves this scene' };
+      var pr = (txt ? 'Card illustration. Scene (the description may be written in French): ' + txt : sansStyle(base || {})) + '. Art style: ' + a.styleText(sty) + '. ' + regles();
+      p = serie(1, 'OpenAI dessine la nouvelle image (20 à 60 secondes)…', function () { return a.drawOne(a.keyOai(), pr); }, function () { return { fr: txt || (base && base.fr) || '', prompt: pr, style: sty }; });
+    } else {
+      // Même moteur que « Modifier cette image » : une seule image ; les styles cochés de l'Atelier sont remis aussitôt.
+      var g = { styles: ST.s.styles, nb: ST.nb };
+      ST.zone = null; ST.modif = txt || 'change only the art style'; ST.s.styles = o.style ? [o.style] : []; ST.nb = 1;
+      try { p = modifier(); } finally { ST.s.styles = g.styles; ST.nb = g.nb; }
+    }
+    return p.then(function (ok) {
+      if (!ok) throw new Error($('atl-status').textContent || 'Aucune image reçue.');
+      var it = etat.cur, t = a.artSize().split('x'), r = l ? Number(l.swidth) / Number(l.sheight) : 0;
+      // Image corrigée : même cadrage (si elle a les mêmes proportions) et mêmes réglages de lumière que celle d'avant.
+      if (!zero && base) { if (base.lum) it.lum = { l: base.lum.l, c: base.lum.c, v: base.lum.v }; if (base.cad && Math.abs(r / (t[0] / t[1]) - 1) < 0.03) it.cad = { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy }; }
+      return { avant: base, apres: it };
+    });
+  }
+  // Cadrage et lumière actuels de l'image posée, gardés avec elle avant qu'une autre la remplace.
+  function noterCadrage(it) { var l = coucheDe(it); if (l) etatDepuisCouche(it, l); }
   // Agrandit la partie de l'image visible dans le cadre, jusqu'à 400 dpi. Le cadrage est gardé ; l'originale reste.
   function ameliorer() {
     var a = A(), base = ST.cur; if (!base || ST.busy || logo()) return Promise.resolve(false);
@@ -1523,6 +1553,6 @@
   // Point 159 (habillage 10) : « Peaufiner » du calque d'une image de la carte.
   function ouvrirCouche(id) { open({ couche: id }); }
   window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer,
-    remplir: remplir, remplirCarte: remplirCarte, agrandirEntiere: agrandirEntiere, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
+    remplir: remplir, remplirCarte: remplirCarte, retoucherCarte: retoucherCarte, noterCadrage: noterCadrage, agrandirEntiere: agrandirEntiere, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

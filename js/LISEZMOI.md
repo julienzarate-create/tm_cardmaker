@@ -81,7 +81,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `ergo/texte-28.js` | conversion d'une carte ouverte : textes de description / action / effet / ambiance à 27 exactement -> 28, nouvelle mise en page de ces textes, repère `_t28` sur la base, détection des textes qui débordent ou touchent une icône (`E.texte28`, habillage 17) |
 | `ergo/pv-libre.js` | icône PV libre (habillage 7, points 120-121) : un élément PV GLISSÉ sur la carte = nouveau PV libre (clé `VPs/blank` + champ facultatif `_pvLibre = { v, per, icone }`), non verrouillé, sans consigne de ligne ; le PV natif n'est pas touché. Petite barre : valeur, −, « / », icône dedans, fond rouge |
 | `ergo/illustration.js` | illustration de la carte : pastille de qualité d’impression (dpi) dans la zone du dessin, image glissée depuis l’ordinateur ou collée (Ctrl+V) qui devient l’illustration |
-| `ergo/hauteur-image.js` | ↕ hauteur de l’illustration réglable (point 284) : bouton « Régler la hauteur de l’image », poignées (éléments de la page, jamais exportées), modèle redessiné en tranches (bandes sans motif étirées), géométrie `ART` / `BODY_TOP` / `BLUE_TOP` recalculée à chaque dessin |
+| `ergo/hauteur-image.js` | ↕ hauteur de l’illustration réglable (point 284) : bouton « Régler la hauteur de l’image », poignées visibles d'office, cachées par le bouton (éléments de la page, jamais exportées), modèle redessiné en tranches (bandes sans motif étirées), géométrie `ART` / `BODY_TOP` / `BLUE_TOP` recalculée à chaque dessin |
 | `ergo/optimiser-place.js` | bouton « Optimiser la place » à côté d'Harmoniser (22 décembre 2026) : textes et icônes toujours en taille native, badges et effet remontés, bas de carte tassé sur les bords et les lignes, image la plus haute possible ; plusieurs dispositions essayées, la meilleure gardée, une seule annulation (`E.optimiserPlace(muet)`, `E.placeOptimisee`) |
 | `ergo/aimant-coupe.js` | aimant désactivé (points 258 et 259) : aucun automatisme ne déplace ni ne redimensionne un élément ; seule une demande explicite (bouton, glissement) agit |
 | `ergo/texte-sur-carte.js` | ✏️ texte modifié directement sur la carte au double-clic (point 290) : zone d’écriture à la place du texte, barre Gras / Italique / Casse, sortie par Échap ou clic dehors ; dessin des textes mis en forme en partie (`_fmt`) |
@@ -103,7 +103,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `finitions-image.js` | finitions automatiques d'une illustration : sujet trouvé par Claude (`_sujet`) puis mis au centre de la fenêtre visible, luminosité montée jusqu'à la limite des blancs cramés (+40 au plus) (`TMFinitions`, `E.cadrerSujet`) |
 | `optimiser-carte.js` | « Ajouter une carte et l'optimiser » et « Optimiser cette carte » : associations titre + ambiance + illustration écrites par ChatGPT à partir de l'image de la carte d'origine, classées par Claude, préparées d'avance (0, 1, 2 ou 4), flèches ◀ ▶, écran avant / après, avis Claude et ChatGPT lancés tout seuls ; session de chaque carte dans IndexedDB `tm_optim`, jamais dans le RAW (`TMOptim`) |
 | `image-origine.js` | image d'origine de la carte mise de côté à son premier remplacement, « Remettre l'image d'origine » (`TMOrigine`, IndexedDB `tm_origines`, champ RAW facultatif `imageOrigine`) |
-| `zone-rapide.js` | zone à droite de la carte sur l'écran avant / après : titres, illustrations, luminosité, textes d'ambiance, résumé des avis (`TMZone`) |
+| `zone-rapide.js` | zone toujours collée à droite de la carte (point 264 : replacée dès que la carte, une colonne ou le zoom bouge) : titres, illustrations, « Modifier l'illustration » (point 260 : même moteur que l'Atelier, `TMAtelier.retoucherCarte`, 4 dernières images essayées), luminosité, textes d'ambiance, résumé des avis (`TMZone`) |
 | `cartes-proches.js` | cartes officielles proches et cartes citées par les avis : noms approchés, liste, liens (`TMProches`) |
 | `logos-extension.js` | menu Fichier : logos d'extension des nouvelles cartes, posés aussi à l'import et à l'optimisation (`TMLogos` ; champ `icones` de la série, `tm_logos_hors_serie` hors série) |
 | `memoire-navigateur.js` | jauge de mémoire dans Paramètres, alerte visible seulement si un enregistrement échoue ou si la limite approche (`TMMemoire`) |
@@ -178,6 +178,10 @@ Points 226 à 259 (22 décembre 2026), champs facultatifs, `FORMAT_RAW` inchang�
 lum, idee, prompt, sujet }`, image mise de côté) ; `_origine` sur l'illustration = c'est l'image d'origine ; `_sujet` peut avoir
 6 valeurs (`fx, fy` = point que l'œil regarde) ; `_placeAmb` sur la base = lignes d'ambiance prévues ; `_affPlace` = rangement
 « un chiffre + une icône » choisi par « Optimiser la place ». Témoin : `projet-image-origine-sujet-deux-actions.png`.
+Points 260 à 274 (23 décembre 2026), champ facultatif : `_sautsMain` sur un texte = retours à la ligne tapés à la main, que « Optimiser
+la place » et le texte d'ambiance gardent. Témoin : `projet-retours-tapes-cadre-libre.png`. Rien de neuf dans le RAW pour les
+commentaires des propositions (IndexedDB `tm_optim`, effacés à la coche verte) ni pour les images essayées (mémoire de la page).
+Passer d'une proposition à l'autre ne change que le titre, l'ambiance et l'illustration (`E.changerAmbiance`, `photoPlace`).
 
 **Version 4 (18 décembre 2026, points 281 à 299)** : champs facultatifs nouveaux (un RAW de version 1 à 3 s'ouvre
 comme avant) : `_imgH = { tpl, b, t }` sur la base (point 284, hauteur de l'image réglée à la main, valable seulement

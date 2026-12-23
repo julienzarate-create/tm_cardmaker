@@ -1,0 +1,60 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresCoche": {
+   "champ": false,
+   "commentaires": 0
+  },
+  "champNeuf": "",
+  "commentaireGarde": "J’aime le caméléon, mais le dessin est trop sombre",
+  "critique": [
+   "Masquer la critique de l’original",
+   "Carte d’origine : titre 6/10, ambiance 4/10. Le titre dit le mimétisme, pas la récolte."
+  ],
+  "demandeAutre": {
+   "derniere": "Trouve complètement autre chose que ce qui a déjà été proposé : autre angle, autre titre, autre idée de dessin, autre style.",
+   "lesDeuxCommentaires": true
+  },
+  "demandeVariante": {
+   "commentaire": true,
+   "derniere": "Ta réponse est une VARIANTE de la proposition 1 (« Caméléons moléculaires ») : garde son idée et son esprit, garde tel quel ce que le créateur aime (même le titre, si c’est le reste qui le gêne), et change seulement ce qui corrige le défaut signalé.",
+   "une": true
+  },
+  "original": {
+   "placeIntacte": true,
+   "titre": "BACTÉRIES MIMÉTIQUES"
+  },
+  "panneau": [
+   "Quitter l’écran avant / après",
+   "◀",
+   "Proposition 1",
+   "▶",
+   "Chaque badge joué devient un costume.",
+   "🎤",
+   "Variante de celle-ci",
+   "Autre proposition",
+   "Revenir à l’original",
+   "Masquer la carte d’origine",
+   "Voir la critique de l’original"
+  ],
+  "placeApresTout": true,
+  "placeApresTropLongue": true,
+  "precedente": {
+   "placeIntacte": true,
+   "titre": "CAMÉLÉONS MOLÉCULAIRES"
+  },
+  "retour": {
+   "placeIntacte": true,
+   "titre": "CAMÉLÉONS MOLÉCULAIRES"
+  },
+  "suivante": {
+   "placeIntacte": true,
+   "titre": "LE CHANT DES MIMES"
+  },
+  "tropLongue": true,
+  "variante": {
+   "placeIntacte": true,
+   "titre": "LE CHANT DES MIMES 3"
+  }
+ }
+}

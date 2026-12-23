@@ -163,7 +163,7 @@ const CONSTRUIRE = {
       T.clic('resources/power'); T.deselectionner(); T.clic('tags/power');
       T.habiller(14, 'Générateur atmosphérique', 'Le vent de Mars ne dort jamais');
       const t = Object.keys(aLayers).filter(k => TMErgo.isTitle(aLayers[k]))[0]; aLayers[t].y = 226;
-      TMErgo.basculerHauteurImage(); TMErgo.basculerHauteurImage();
+      aLayers.dragdropdiv0._tplVerrou = true;
       aLayers.dragdropdiv0._prixCible = 14; aLayers.dragdropdiv0._autoCost = false;
       TMNum.changeSerie('H'); TMNum.changeNumero(5);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
@@ -235,6 +235,18 @@ const CONSTRUIRE = {
       l._artIdea = 'Rouille'; l._artPrompt = 'p'; l._sujet = [0.15, 0.2, 0.5, 0.8, 0.3, 0.45];
       TMErgo.extPoser('16_colony'); TMErgo.optimiserPlace(true); TMErgo.cadrerSujet(l); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
       if (!TMOrigine.tete()) throw new Error('image d’origine absente du témoin');
+    });
+  },
+  // Points 260 à 274 (23 décembre) : retours à la ligne tapés à la main (_sautsMain) dans la description et l'ambiance d'une carte
+  // optimisée, zone de texte libre avec son cadre (_frame), icône à fond rouge dans une boîte de production.
+  'retours-tapes-cadre-libre': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal'); const b = T.deposerBoite('production', 413, 800), p = aLayers[b], e = T.deposer('resources/titanium', Math.round(p.x + p.width / 2), Math.round(p.y + p.height * 0.8)); aLayers[e].obg = true; T.deselectionner();
+      TMErgo.optimiserPlace(true); const r = TMErgo.roles(), ecrire = (id, t) => { T.selectionner(id); const i = document.getElementById('inputdata'); i.value = t; updateValue(i); };
+      ecrire(r.description, 'Diminuez une production de titane de 1.\nN’importe quel joueur.'); ecrire(r.flavor, 'Rien ne se perd\ntout se prend'); await T.pause(500); TMErgo.optimiserPlace(true);
+      addTextBox(); const l = aLayers[selectedLayerId]; l.data = 'RETIRÉ DE CETTE CARTE'; TMErgo.setFrame(l, { x: 200, y: 420, w: 300, h: 90 });
+      TMErgo.applyCost(9); TMErgo.applyTitle('Prise de titane'); TMNum.changeSerie('S'); TMNum.changeNumero(3); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+      if (!aLayers[r.description]._sautsMain || !/\n/.test(aLayers[r.flavor].data)) throw new Error('retours tapés absents du témoin');
     });
   }
 };

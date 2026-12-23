@@ -353,14 +353,20 @@ function openFromButton(b) {
   if (st.busy || (st.result && st.fromCurrent && !isStale() && !autreCarte())) { openBalance(); return; }
   openBalance({ choix: true }); analyzeCurrentCard();
 }
+// Point 267 : l'avis de Claude a SON modèle (Claude Sonnet 5.5 par défaut, plus rapide), gardé à part de celui de l'import et du
+// générateur ; la liste « Modèle » permet toujours d'en changer.
+var LS_MODELE_AVIS = 'tm_avis_modele', MODELE_AVIS = 'claude-sonnet-5-5';
+function listeModeles(sel, sh) {
+  var noms = { 'claude-sonnet-5-5': 'Claude Sonnet 5.5 (rapide, recommandé pour les avis)', 'claude-opus-5-5': 'Claude Opus 5.5 (plus lent, plus cher)' };
+  sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(noms[k] || sh.models[k].label) + '</option>'; }).join('');
+  sel.value = sh.models[lsGet(LS_MODELE_AVIS)] ? lsGet(LS_MODELE_AVIS) : MODELE_AVIS;
+}
 function openBalance(opt) {
   opt = opt || {};
   var sh = S();
   if (!sh) { TMDialogue.alerte('Le module d’import n’est pas chargé.'); return; }
   $('eq-key').value = lsGet(sh.lsKey) || '';
-  var sel = $('eq-model');
-  sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
-  sel.value = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  listeModeles($('eq-model'), sh);
   renderStats(); status('');
   // Point 165 : on rouvre sur la dernière analyse (ou sur l'analyse en cours), sans repayer Claude.
   if (st.busy && !(opt.dernier && st.result)) showStep('busy');
@@ -445,7 +451,7 @@ function analyze(src) {
   var key = ($('eq-key').value || '').trim();
   if (!key) { status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('eq-settings').open = true; return; }
   lsSet(sh.lsKey, key);
-  var model = $('eq-model').value; lsSet(sh.lsModel, model);
+  var model = $('eq-model').value; lsSet(LS_MODELE_AVIS, model);
   showStep('busy'); status('');
   st.abort = new AbortController(); st.busy = true;
   var signal = st.abort.signal, fromCurrent = st.fromCurrent, sig = fromCurrent ? cardSig() : null, preview = st.preview;
@@ -1367,9 +1373,7 @@ function analyzeCurrentCard() {
 function startBackground() {
   var sh = S(); if (!sh) return;
   $('eq-key').value = lsGet(sh.lsKey) || '';
-  var sel = $('eq-model');
-  if (!sel.options.length) sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
-  sel.value = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  listeModeles($('eq-model'), sh);
   if (!$('eq-key').value.trim()) { openBalance(); showStep('pick'); status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('eq-settings').open = true; return; }
   analyzeCurrentCard();
 }

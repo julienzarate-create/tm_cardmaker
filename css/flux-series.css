@@ -26,13 +26,16 @@ body #opt-panneau .opt-pos { flex: 1; text-align: center; font-size: 14px; }
 body #opt-panneau .opt-prep { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; color: #ffd27a; font-weight: 600; }
 body #opt-panneau .opt-prep small { flex: 1 1 100%; color: #C9C2B5; font-weight: 500; }
 body #opt-panneau .opt-asso { margin: 6px 0; padding: 7px 9px; border-radius: 5px; background: #ffffff0d; }
-body #opt-panneau .opt-titre { font-weight: 700; font-size: 14.5px; }
-body #opt-panneau .opt-amb { font-style: italic; }
 body #opt-panneau .opt-img { color: #C9C2B5; }
 body #opt-panneau .opt-conservee { color: #7fd68a; }
 body #opt-panneau .opt-reel { margin-top: 5px; padding: 5px 8px; border-radius: 5px; background: #2f7d3a40; }
 body #opt-panneau .opt-asso small { font: 600 11px Barlow, sans-serif; color: #ffb36b; }
-body #opt-panneau .opt-asso p { margin: 6px 0 0; }
+body #opt-panneau .opt-asso p { margin: 0; }
+body #opt-panneau .opt-comm { display: flex; gap: 5px; margin-top: 6px; } body #opt-panneau .opt-comm.cache { display: none; }
+body #opt-panneau .opt-comm textarea { flex: 1; min-width: 0; margin: 0; resize: vertical; font: 500 13px/1.35 Barlow, sans-serif; }
+body #opt-panneau .opt-long { margin: 5px 0; color: #ffb27a; font-weight: 600; }
+body #opt-panneau .opt-lien { margin-top: 7px; padding: 0; border: 0; background: none; color: #C9C2B5; font: 500 12.5px/1.3 Barlow, sans-serif; text-decoration: underline; cursor: pointer; }
+body #opt-panneau .opt-lien:hover { color: #fff; } body #opt-panneau .opt-actions .as-btn:disabled { opacity: .5; cursor: default; }
 body #opt-panneau .opt-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 body #opt-panneau .opt-actions .as-btn { flex: 1 1 130px; width: auto; margin: 0; }
 body .opt-regl { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; cursor: pointer; }
@@ -108,6 +111,16 @@ body #zone-rapide .zr-imgs { flex: 1 1 auto; min-height: 0; display: grid; grid-
 body #zone-rapide .zr-img { min-width: 0; min-height: 0; border: 0; border-radius: 5px; padding: 3px; background: #ffffff10; color: #C9C2B5; font: 500 11.5px/1.2 Barlow, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
 body #zone-rapide .zr-img img { flex: 1 1 auto; min-height: 0; max-width: 100%; object-fit: contain; } body #zone-rapide .zr-img .zr-att { flex: 1; display: flex; align-items: center; justify-content: center; }
 body #zone-rapide .zr-img span.lg { flex: 0 0 auto; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Point 260 : « Modifier l'illustration » */
+body #zone-rapide #zr-modif textarea { flex: 1; min-width: 0; margin: 0; resize: none; font: 500 13px/1.35 Barlow, sans-serif; }
+body #zone-rapide #zr-modif > * { flex: 0 0 auto; } body #zone-rapide #zr-modif > .zr-styles { flex: 1 1 120px; min-height: 80px; overflow-y: auto; scrollbar-width: thin; }
+body #zone-rapide .zr-fam { margin: 5px 0 3px; font-size: 12px; font-weight: 600; color: #C9C2B5; }
+body #zone-rapide .zr-vgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 5px; }
+body #zone-rapide .zr-vg, body #zone-rapide .zr-essai { min-width: 0; border: 0; border-radius: 5px; padding: 3px; background: #ffffff10; color: #C9C2B5; font: 500 11px/1.2 Barlow, sans-serif; cursor: pointer; overflow: hidden; }
+body #zone-rapide .zr-vg img, body #zone-rapide .zr-vg .vg-ph { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; font-size: 18px; }
+body #zone-rapide .zr-vg span:last-child { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-top: 2px; }
+body #zone-rapide .zr-vg:hover, body #zone-rapide .zr-essai:hover { background: #ffffff24; } body #zone-rapide .zr-vg.on, body #zone-rapide .zr-essai.on { box-shadow: inset 0 0 0 2px #e07b2a; color: #fff; }
+body #zone-rapide .zr-essais-l { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; } body #zone-rapide .zr-essai img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
 body #zr-alertes { position: absolute; pointer-events: none; image-rendering: pixelated; z-index: 3; }
 
 /* Point 236 : logos d'extension des nouvelles cartes (menu Fichier) */

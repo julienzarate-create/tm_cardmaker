@@ -100,11 +100,13 @@ var TMZoomAuto = (function () {
     });
     var sc = getComputedStyle(st), ac = getComputedStyle(area);
     var larg = ar.width - (parseFloat(ac.paddingLeft) || 0) - (parseFloat(ac.paddingRight) || 0) - autres - (parseFloat(sc.paddingLeft) || 0) - (parseFloat(sc.paddingRight) || 0) - 14;
-    if (deux) larg = (larg - 14) / 2;
+    // Point 264 : la zone rapide (js/zone-rapide.js) garde sa largeur minimale à droite de la carte (voir calculer).
+    var zone = window.TMZone ? larg - TMZone.PLACE : larg;
+    if (deux) { larg = (larg - 14) / 2; zone = (zone - 14) / 2; }
     var bas = Math.min(window.innerHeight, ar.bottom > ar.top + 100 ? ar.bottom : window.innerHeight);
     var haut = bas - Math.max(ar.top, st.getBoundingClientRect().top) - (parseFloat(sc.paddingTop) || 0) - (parseFloat(sc.paddingBottom) || 0) - 8;
     var vb = document.getElementById('opt-valider'); if (vb && !vb.classList.contains('cache')) haut -= vb.offsetHeight + 10;   // point 247 : bouton sous la carte
-    return { l: larg, h: haut };
+    return { l: larg, h: haut, zone: zone };
   }
   function calculer() {
     if (!actif() || enCours) return false;
@@ -121,10 +123,13 @@ var TMZoomAuto = (function () {
       var r1 = w.getBoundingClientRect();
       if (!(r1.width > 20) || !(r1.height > 20)) { w.style.zoom = avant; return false; }
       var z = Math.min(e.l / r1.width, e.h / r1.height);
+      // Point 264 : la carte cède la place de la zone rapide quand cela lui coûte peu (15 % de sa taille au plus).
+      var zz = Math.min(z, e.zone / r1.width); if (zz >= z * 0.85) z = zz;
       z = Math.max(0.3, Math.min(2, Math.floor(z * 100) / 100));
       w.style.zoom = String(z);
       _syncZoomSlider();
       if (window.TMOptim) TMOptim.ajusterOriginal();
+      if (window.TMZone) TMZone.suivreCarte();
       if (window._saveLayoutFn) window._saveLayoutFn();
       return true;
     } catch (e) { console.warn('[TM]', e); return false; }

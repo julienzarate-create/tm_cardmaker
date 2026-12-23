@@ -31,6 +31,7 @@
         ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="zr-mic" title="Dicter ton idée : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div></div>' +
       '<div class="zr-bloc" data-z="avis"><div class="zr-avis" id="zr-avis"></div></div>' +
       '<div class="zr-bloc" data-z="image"><button type="button" class="as-btn" data-zr="i"></button>' +
+        '<button type="button" class="as-btn alt" data-zr="modif" title="Dis ce que tu veux changer sur l’image de la carte, ou choisis un autre style, sans quitter cet écran"></button>' +
         '<div class="zr-duo"><button type="button" class="as-btn alt" data-zr="atelier" title="Grande fenêtre : retouches précises, styles, historique">Atelier d’images</button></div>' +
         '<button type="button" class="as-btn alt" data-zr="remplir"></button>' +
         '<button type="button" class="as-btn alt" data-zr="origine" title="Remet sur la carte l’illustration qu’elle avait avant d’être remplacée">Remettre l’image d’origine</button>' +
@@ -38,13 +39,14 @@
         '<div class="zr-duo"><button type="button" class="as-btn alt as-compact" data-zr="alertes" title="Zébrures rouges = blancs cramés, bleues = noirs bouchés. Seulement à l’écran, jamais sur l’image exportée">Alertes</button>' +
         '<button type="button" class="as-btn alt as-compact" data-zr="zero" title="Luminosité, contraste et vignettage remis à 0">Zéro</button></div><div class="zr-alv" id="zr-alv"></div></div></div>' +
       '<div class="zr-bloc" data-z="ambiance"><button type="button" class="as-btn" data-zr="f"></button></div>' +
-      '<div class="zr-props cache" id="zr-props"></div>';
+      '<div class="zr-props cache" id="zr-props"></div>' + modifHtml();
     document.body.appendChild(z);
     // La zone n'est pas la carte : ni sélection perdue, ni glisser, ni touche de l'éditeur.
     ['mousedown', 'pointerdown', 'click', 'keydown', 'wheel'].forEach(function (n) { z.addEventListener(n, function (ev) { if (!(n === 'click' && ev.target.closest('.sy-app'))) ev.stopPropagation(); }, n === 'wheel' ? { passive: true } : false); });
     z.addEventListener('click', clic);
     z.querySelectorAll('[data-reg]').forEach(function (e) { e.oninput = function () { regler(e.getAttribute('data-reg'), Number(e.value) || 0); }; e.onchange = function () { saveToHistory(); }; });
     var i = el('zr-idee'); i.oninput = function () { R().idee(i.value); };
+    brancherModif();
     var m = el('zr-mic'); if (m) m.onclick = function () { TMAssist.dicter(m, function (t) { i.value = (i.value ? i.value + ' ' : '') + t; R().idee(i.value); }); };
   }
 
@@ -61,7 +63,12 @@
     else if (a === 'poser') {
       var i = Number(b.getAttribute('data-i')), x = R().liste(ouvert)[i]; if (!x) return;
       if (R().poser(ouvert, i)) choisi[ouvert] = x;
-    } else if (a === 'atelier') TMAtelier.open(null);
+    } else if (a === 'modif') ouvert = ouvert === 'm' ? null : 'm';
+    else if (a === 'modif-go') modifier();
+    else if (a === 'modif-mode') M.zero = b.getAttribute('data-v') === '1';
+    else if (a === 'modif-style') { var y = b.getAttribute('data-v'); M.style = M.style === y ? null : y; }
+    else if (a === 'modif-essai') { var x2 = lesEssais()[Number(b.getAttribute('data-i'))]; if (x2) poserEssai(x2); }
+    else if (a === 'atelier') TMAtelier.open(null);
     else if (a === 'remplir') remplir();
     else if (a === 'origine') TMOrigine.remettre();
     else if (a === 'alertes') { alerteOn = !alerteOn; sigs.al = ''; }
@@ -75,6 +82,63 @@
     if (remplit) return;
     remplit = true; errRempl = ''; maj();
     TMAtelier.remplirCarte().catch(function (e) { return (e && e.message) || String(e); }).then(function (m) { remplit = false; errRempl = m || ''; if (m) E.toast(m); sigs = {}; maj(); });
+  }
+
+  // ---------- Modifier l'illustration (260) ----------
+  // M : ce qui est tapé ou choisi. essais : par carte, les 4 dernières images essayées (celle d'avant comprise), le temps de la
+  // session ; un clic remet l'image avec son cadrage et sa lumière.
+  var M = { style: null, zero: false, enCours: null, err: '' }, essais = {};
+  function carteId() { return (window.TMCartes && TMCartes.courante()) || 'sans-fiche'; }
+  function lesEssais() { return essais[carteId()] || []; }
+  function modifHtml() {
+    return '<div class="zr-props cache" id="zr-modif"><div class="zr-tete"><b>Modifier l’illustration</b><button type="button" class="as-btn alt" data-zr="fermer" title="Fermer (rien n’est perdu)">✕</button></div>' +
+      '<div class="zr-idee"><textarea class="as-in" id="zr-modif-txt" rows="3" placeholder="Dis ce que tu veux changer"></textarea><button type="button" class="as-mic" id="zr-modif-mic" title="Dicter : clic pour parler, reclic pour arrêter">🎤</button></div>' +
+      '<div class="zr-duo"><button type="button" class="as-btn alt as-compact" data-zr="modif-mode" data-v="0" title="L’image de la carte est gardée, seul ce que tu demandes change">Corriger l’image</button>' +
+      '<button type="button" class="as-btn alt as-compact" data-zr="modif-mode" data-v="1" title="Nouvelle image, dessinée seulement d’après ta description">Repartir de zéro</button></div>' +
+      '<button type="button" class="as-btn" data-zr="modif-go"></button><div id="zr-modif-etat"></div>' +
+      '<div class="zr-essais" id="zr-essais"></div><div class="zr-alv">Style (facultatif) : <b id="zr-modif-sty"></b></div><div class="zr-styles" id="zr-styles"></div></div>';
+  }
+  function brancherModif() {
+    var t = el('zr-modif-txt'), m = el('zr-modif-mic');
+    t.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); modifier(); } });
+    if (window.SpeechRecognition || window.webkitSpeechRecognition) m.onclick = function () { TMAssist.dicter(m, function (x) { t.value = (t.value ? t.value + ' ' : '') + x; }); }; else m.remove();
+  }
+  function retenir(it) {
+    var id = carteId(), l = essais[id] || (essais[id] = []);
+    if (it && !l.some(function (x) { return x.url === it.url; })) l.push(it);
+    while (l.length > 4) l.shift();
+  }
+  function poserEssai(it) {
+    lesEssais().forEach(TMAtelier.noterCadrage);
+    TMAssist.img.useImage(it, { proposition: !it.cad });
+    if (window.TMOptim) TMOptim.imageRetouchee(it);
+  }
+  function modifier() {
+    var t = el('zr-modif-txt'), txt = t.value.trim(), id = carteId();
+    if (M.enCours) return;
+    M.err = !txt && !M.style ? 'Dis d’abord ce que tu veux changer, ou choisis un style.' : '';
+    if (M.err) { sigs = {}; maj(); return; }
+    M.enCours = id;
+    TMAtelier.retoucherCarte({ texte: txt, style: M.style, zero: M.zero }).then(function (r) {
+      if (carteId() !== id) { essais[id] = (essais[id] || []).concat(r.avant || [], r.apres).filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(-4); E.toast('L’image modifiée est prête : elle t’attend dans « Modifier l’illustration » de l’autre carte.'); return; }
+      retenir(r.avant); retenir(r.apres); poserEssai(r.apres);
+      if (t.value.trim() === txt) t.value = '';
+    }).catch(function (e) { M.err = (e && e.message) || String(e); }).then(function () { M.enCours = null; sigs = {}; maj(); });
+    maj();
+  }
+  function panneauModif() {
+    var p = el('zr-modif'), l = art(), A = TMAssist.img, zero = M.zero || !l; p.classList.toggle('cache', ouvert !== 'm'); if (ouvert !== 'm') return;
+    p.querySelectorAll('[data-zr="modif-mode"]').forEach(function (b) { var z1 = b.getAttribute('data-v') === '1'; b.classList.toggle('on', z1 === zero); b.disabled = !z1 && !l; });
+    var t = el('zr-modif-txt'), ph = zero ? 'Décris l’image que tu veux' : 'Dis ce que tu veux changer : « ajoute un rover au loin »'; if (t.placeholder !== ph) t.placeholder = ph;
+    var g = q('[data-zr="modif-go"]'); g.disabled = !!M.enCours; g.classList.toggle('tm-paye', !M.enCours);
+    ecrire(g, M.enCours ? '<span class="as-spin"></span>Image en cours (20 à 60 secondes)…' : (zero ? 'Dessiner la nouvelle image' : 'Modifier l’image') + A.coutImg(1, false));
+    ecrire(el('zr-modif-etat'), M.err ? '<div class="zr-err">' + esc(M.err) + '</div>' : '');
+    ecrire(el('zr-modif-sty'), M.style ? esc(A.styleName(M.style)) : zero ? 'libre' : 'celui de l’image');
+    var es = lesEssais();
+    ecrire(el('zr-essais'), es.length > 1 ? '<div class="zr-alv">Dernières images essayées : un clic la remet sur la carte</div><div class="zr-essais-l">' + es.map(function (x, i) { return '<button type="button" class="zr-essai' + (l && l._atlId === x.id ? ' on' : '') + '" data-zr="modif-essai" data-i="' + i + '" title="' + esc(x.fr || '') + '"><img src="' + x.url + '" alt=""></button>'; }).join('') + '</div>' : '');
+    var s = el('zr-styles');
+    if (!s._h) { ecrire(s, A.stylesParFamille().map(function (f) { return '<div class="zr-fam">' + esc(f.nom) + '</div><div class="zr-vgs">' + f.styles.map(function (st) { return '<button type="button" class="zr-vg" data-zr="modif-style" data-v="' + st[2] + '" title="' + esc(st[0]) + '">' + A.vignetteHtml(st) + '<span>' + esc(st[0]) + '</span></button>'; }).join('') + '</div>'; }).join('')); }
+    s.querySelectorAll('.zr-vg').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === M.style); });
   }
   function regler(k, v) {
     var l = art(); if (!l) return;
@@ -95,6 +159,7 @@
     ecrire(im, remplit ? '<span class="as-spin"></span>Remplissage en cours…' : 'Remplir les zones vides' + A.coutImg(1, false));
     im.classList.toggle('tm-paye', !remplit); im.disabled = remplit || !l;
     im.title = errRempl || 'OpenAI prolonge l’illustration là où elle ne couvre pas la fenêtre de la carte (dézoome ou déplace-la d’abord)';
+    ecrire(q('[data-zr="modif"]'), M.enCours ? '<span class="as-spin"></span>Image en cours…' : 'Modifier l’illustration');
     q('[data-zr="origine"]').classList.toggle('cache', !(window.TMOrigine && TMOrigine.lire() && !TMOrigine.posee()));
     var i = el('zr-idee'), v = R().idee(); if (document.activeElement !== i && i.value !== v) i.value = v;
   }
@@ -158,9 +223,9 @@
 
   // ---------- Propositions (241) ----------
   function propositions() {
-    var p = el('zr-props'); p.classList.toggle('cache', !ouvert);
+    var p = el('zr-props'); p.classList.toggle('cache', !ouvert || ouvert === 'm'); panneauModif();
     ['titre', 'avis', 'image', 'ambiance'].forEach(function (n) { q('[data-z="' + n + '"]').style.visibility = ouvert ? 'hidden' : ''; });
-    if (!ouvert) return;
+    if (!ouvert || ouvert === 'm') return;
     var k = ouvert, l = R().liste(k), occ = R().occupe(k), m = R().message(), h = '';
     h += '<div class="zr-tete"><b>' + (k === 't' ? 'Titres' : k === 'f' ? 'Textes d’ambiance' : 'Illustrations') + '</b>' +
       (occ ? '<span class="as-spin"></span>' : '<button type="button" class="as-btn tm-paye" data-zr="encore">' + titreBouton(k, l.length) + R().cout(k) + '</button>') +
@@ -184,7 +249,7 @@
   }
   function placer() {
     var cv = el('cmcanvas').getBoundingClientRect(), a = el('canvas-area').getBoundingClientRect(), d = el('layer-panel').getBoundingClientRect();
-    var x0 = cv.right + MARGE, x1 = d.left - 14, y0 = Math.max(4, a.top), y1 = Math.min(window.innerHeight, a.bottom > y0 + 100 ? a.bottom : window.innerHeight) - 6, w = x1 - x0;
+    var x0 = cv.right + MARGE, x1 = d.left - 14, y0 = Math.max(4, a.top, cv.top), y1 = Math.min(window.innerHeight, a.bottom > y0 + 100 ? a.bottom : window.innerHeight) - 6, w = x1 - x0;
     if (!(cv.width > 20) || w < LARGEUR_MIN || y1 - y0 < 260) return false;
     w = Math.min(w, 640); z.style.left = Math.round(x0) + 'px'; z.style.top = Math.round(y0) + 'px'; z.style.width = Math.round(w) + 'px'; z.style.height = Math.round(y1 - y0) + 'px';
     var k = cv.height / el('cmcanvas').height, H = y1 - y0, deux = w >= DEUX_COL, wg = deux ? Math.min(236, Math.round(w * 0.47)) : Math.min(w, 260);
@@ -199,6 +264,14 @@
     col.forEach(function (c) { c.e.style.top = Math.max(0, Math.round(c.y)) + 'px'; });
     if (deux) { var av = q('[data-z="avis"]'); av.style.left = wg + 12 + 'px'; av.style.width = Math.round(w - wg - 12) + 'px'; av.style.top = Math.round(Math.max(0, Math.min(yt, H - av.offsetHeight))) + 'px'; }
     return true;
+  }
+  // Point 264 : la zone reste collée à la carte. Dès que la carte, l'écran avant / après, une colonne, le zoom ou le défilement
+  // bouge, elle est replacée AVANT l'affichage (avant : jusqu'à une demi-seconde de retard, zone laissée au milieu de l'écran).
+  var cle = '';
+  function suivreCarte() {
+    if (!z || document.hidden) return;
+    var k = ['cmcanvas', 'canvas-area', 'layer-panel'].map(function (i) { var r = el(i).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); }).join() + '|' + window.innerHeight;
+    if (k !== cle) { cle = k; maj(); }
   }
   function maj() {
     if (!z) return;
@@ -219,9 +292,15 @@
     if (!el('canvas-area') || !E) return;
     bati();
     ['tm-ecriture', 'tm-balance-state', 'tm-image-origine'].forEach(function (n) { document.addEventListener(n, bientot); });
-    window.addEventListener('resize', bientot);
+    window.addEventListener('resize', suivreCarte);
+    document.addEventListener('scroll', suivreCarte, { capture: true, passive: true });
+    if (window.ResizeObserver) {
+      var ro = new window.ResizeObserver(suivreCarte), vus = [];
+      var suivis = function () { ['cmcanvas', 'canvas-area', 'canvas-stage', 'layer-panel', 'opt-original', 'mySidebar', 'assist-panel'].forEach(function (i) { var e = el(i); if (e && vus.indexOf(e) < 0) { vus.push(e); ro.observe(e); } }); };
+      suivis(); new window.MutationObserver(function () { suivis(); suivreCarte(); }).observe(el('canvas-area'), { childList: true });
+    }
     setInterval(suivre, 500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.TMZone = { maj: maj, ouvrir: function (k) { ouvert = k; maj(); } };
+  window.TMZone = { PLACE: LARGEUR_MIN - 8, suivreCarte: suivreCarte, maj: maj, ouvrir: function (k) { ouvert = k; maj(); } };
 })();

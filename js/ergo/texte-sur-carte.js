@@ -364,7 +364,7 @@
       // Même chemin que le champ « Contenu » : le texte est « tapé à la main » (il n'est plus réécrit tout seul).
       var ta = selectedLayerId === id ? $("inputdata") : null;
       if (ta) { ta.value = res.t; try { updateValue(ta); } catch (e) { l.data = res.t; console.warn("[TM]", e); } }
-      else l.data = res.t;
+      else { noterSauts(l, avant, res.t); l.data = res.t; }
     }
     if (res.r.length) l._fmt = { t: String(l.data || ""), r: res.r }; else delete l._fmt;
     var capsChange = !estTitre && capsVoulu !== !!l.caps;
