@@ -1,0 +1,163 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cout": "absente",
+  "description": {
+   "avant": {
+    "aligne": "left",
+    "hauteur": 97,
+    "largeur": 564,
+    "milieu": 464,
+    "police": 28,
+    "selection": true
+   },
+   "centre": {
+    "aligne": "center",
+    "hauteur": 97,
+    "largeur": 564,
+    "milieu": 361,
+    "police": 28,
+    "selection": true
+   },
+   "etroit": {
+    "aligne": "center",
+    "hauteur": 97,
+    "largeur": 524,
+    "milieu": 361,
+    "police": 28,
+    "selection": true
+   },
+   "haut": {
+    "aligne": "center",
+    "hauteur": 113,
+    "largeur": 544,
+    "milieu": 361,
+    "police": 28,
+    "selection": true
+   },
+   "vue": {
+    "boutons": [
+     "Centrer",
+     "Moins large",
+     "Plus large",
+     "Moins haut",
+     "Plus haut"
+    ],
+    "sousLesAvis": true
+   }
+  },
+  "deselection": "absente",
+  "effect": {
+   "avant": {
+    "aligne": "center",
+    "hauteur": 97,
+    "largeur": 664,
+    "milieu": 413,
+    "police": 28,
+    "selection": true
+   },
+   "centre": {
+    "aligne": "center",
+    "hauteur": 97,
+    "largeur": 664,
+    "milieu": 414,
+    "police": 28,
+    "selection": true
+   },
+   "etroit": {
+    "aligne": "center",
+    "hauteur": 97,
+    "largeur": 624,
+    "milieu": 414,
+    "police": 27,
+    "selection": true
+   },
+   "haut": {
+    "aligne": "center",
+    "hauteur": 113,
+    "largeur": 644,
+    "milieu": 414,
+    "police": 28,
+    "selection": true
+   },
+   "vue": {
+    "boutons": [
+     "Centrer",
+     "Moins large",
+     "Plus large",
+     "Moins haut",
+     "Plus haut"
+    ],
+    "sousLesAvis": true
+   }
+  },
+  "flavor": {
+   "avant": {
+    "aligne": "center",
+    "hauteur": 99,
+    "largeur": 392,
+    "milieu": 316,
+    "police": 28,
+    "selection": true
+   },
+   "centre": {
+    "aligne": "center",
+    "hauteur": 99,
+    "largeur": 392,
+    "milieu": 312,
+    "police": 28,
+    "selection": true
+   },
+   "defaut": {
+    "aligne": "center",
+    "hauteur": 99,
+    "largeur": 392,
+    "milieu": 316,
+    "police": 28,
+    "selection": true
+   },
+   "moins2": 26,
+   "plus1": 27,
+   "vue": {
+    "boutons": [
+     "−",
+     "+",
+     "Taille par défaut (28) (grisé)",
+     "Centrer"
+    ],
+    "sousLesAvis": true,
+    "taille": "28 px"
+   }
+  },
+  "rien": "absente",
+  "title": {
+   "avant": {
+    "aligne": "center",
+    "hauteur": 48,
+    "largeur": 665,
+    "milieu": 414,
+    "police": 50,
+    "selection": true
+   },
+   "defaut": {
+    "aligne": "center",
+    "hauteur": 48,
+    "largeur": 665,
+    "milieu": 414,
+    "police": 50,
+    "selection": true
+   },
+   "moins2": 48,
+   "plus1": 49,
+   "vue": {
+    "boutons": [
+     "−",
+     "+",
+     "Taille par défaut (50) (grisé)"
+    ],
+    "sousLesAvis": true,
+    "taille": "50 px"
+   }
+  }
+ }
+}

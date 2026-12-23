@@ -16,7 +16,7 @@
       },
       "_place": 1,
       "_placeAmb": 1,
-      "_placeN": 2,
+      "_placeN": 3,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -84,11 +84,11 @@
     {
      "calque": {
       "_ajustCadre": true,
-      "_titleH": 46,
+      "_titleH": 50,
       "color": "#000000",
       "data": "ASTÉROÏDE RICHE EN AZOTE",
       "font": "Prototype",
-      "height": 46,
+      "height": 50,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -425,26 +425,32 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Third Tag",
+      "_appliedPreset": "Small Tag",
       "_ar": 1,
       "_auto": false,
+      "_ax": 203,
+      "_ay": 797,
+      "_defH": 78,
+      "_defW": 78,
+      "_ord": 4,
       "_sm": {
        "g": "",
        "n": 3,
        "o": 1797000000056005,
        "row": "pos"
       },
+      "_sw": 253,
       "_tagSrc": true,
       "element": "tags/plant",
-      "height": 110,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
-      "width": 356,
-      "x": 297,
-      "y": 67
+      "width": 253,
+      "x": 203,
+      "y": 797
      },
      "id": "dragdropdiv16",
      "nom": "Plante"
@@ -455,7 +461,7 @@
       "_ah": 120,
       "_auto": false,
       "_aw": 150,
-      "_ax": 339,
+      "_ax": 476,
       "_ay": 776,
       "_deco": [],
       "_geo": [
@@ -474,8 +480,8 @@
       "_manual": false,
       "_nLines": 1,
       "_nNeg": 0,
-      "_ord": 4,
-      "_px": 339,
+      "_ord": 5,
+      "_px": 476,
       "_py": 776,
       "_sid": "pbmxj3ei4fks5m",
       "_splitRel": null,
@@ -484,7 +490,7 @@
       "params": "allimages allpreset",
       "type": "production",
       "width": 150,
-      "x": 339,
+      "x": 476,
       "y": 776
      },
      "id": "dragdropdiv17",
@@ -516,7 +522,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 119,
-      "x": 355,
+      "x": 492,
       "y": 797
      },
      "id": "dragdropdiv18",
@@ -581,13 +587,6 @@
        "rouge": true,
        "tag": "space",
        "v": 0
-      },
-      {
-       "detail": "",
-       "label": "Badge Plante",
-       "rouge": true,
-       "tag": "plant",
-       "v": 0
       }
      ],
      "loss": 0,
@@ -647,8 +646,7 @@
       "scaling": null,
       "tags": [
        "event",
-       "space",
-       "plant"
+       "space"
       ]
      }
     },
@@ -665,8 +663,7 @@
     "kind": "event",
     "tags": [
      "Événement",
-     "Espace",
-     "Plante"
+     "Espace"
     ],
     "template": "red_normal",
     "title": "ASTÉROÏDE RICHE EN AZOTE",

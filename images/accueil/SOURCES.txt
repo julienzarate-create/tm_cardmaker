@@ -1,0 +1,3 @@
+Images de la planète Mars de l'écran d'accueil (domaine public, NASA / USGS Astrogeology Science Center) :
+- mars-couleur.jpg : Mars Viking Colorized Global Mosaic 925m, réduite à 2048 x 1024, contraste légèrement renforcé.
+- mars-relief.jpg : Mars MGS MOLA DEM 463m, réduit à 2048 x 1024. Gris = altitude de -8200 m (0) à +4300 m (255), coupé au-dessus.

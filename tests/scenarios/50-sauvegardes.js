@@ -248,6 +248,15 @@ const CONSTRUIRE = {
       TMErgo.applyCost(9); TMErgo.applyTitle('Prise de titane'); TMNum.changeSerie('S'); TMNum.changeNumero(3); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
       if (!aLayers[r.description]._sautsMain || !/\n/.test(aLayers[r.flavor].data)) throw new Error('retours tapés absents du témoin');
     });
+  },
+  // Points 275 et 279 (23 décembre) : titre à 50, « −2 » écrit dans la pièce M€ de l'effet (_sm.negIn) et « − » devant la pièce du corps.
+  'moins-dans-la-piece-titre-50': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('blue_normal'); const a = T.ancre('arrow'); T.gaucheDe(a, 'tags/plant'); const m = T.droiteDe(a, 'misc/megacredit'); TMErgo.changeN(m, -1); TMErgo.changeN(m, -1);
+      T.deselectionner(); const d = T.clic('misc/megacredit'); TMErgo.changeN(d, 2); TMErgo.toggleSm(d, 'neg'); T.deselectionner(); T.clic('tags/science');
+      T.habiller(11, 'Contrat de biodiversité', 'Chaque espèce compte'); TMNum.changeSerie('S'); TMNum.changeNumero(4); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+      if (!aLayers[m]._sm.negIn || aLayers[d]._sm.negIn || aLayers[TMErgo.roles().title].height !== 50) throw new Error('réglages absents du témoin');
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

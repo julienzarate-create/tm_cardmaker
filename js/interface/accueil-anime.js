@@ -35,10 +35,10 @@
   ciel.className = 'ac-ciel';
   ciel.setAttribute('aria-hidden', 'true');
   ciel.innerHTML = '<canvas class="ac-etoiles-cv"></canvas>' +
-    '<div class="ac-soleil"><div class="ac-soleil-halo"></div><div class="ac-soleil-rayons"></div><div class="ac-soleil-coeur"></div></div>' +
+    '<div class="ac-soleil"><div class="ac-soleil-halo"></div><div class="ac-soleil-rayons"></div><div class="ac-soleil-coeur"></div><canvas class="ac-soleil-gl" width="480" height="480"></canvas></div>' +
     '<canvas class="ac-lune" width="160" height="160"></canvas>' +
-    '<div class="ac-mars-boite"><div class="ac-mars-atmo"></div><canvas class="ac-mars" width="440" height="440"></canvas></div>' +
-    '';
+    '<div class="ac-mars-boite"><div class="ac-mars-atmo"></div><canvas class="ac-mars" width="440" height="440"></canvas><canvas class="ac-mars-gl" width="480" height="480"></canvas></div>' +
+    '<canvas class="ac-impacts" width="1" height="1"></canvas>';
   ecran.insertBefore(ciel, ecran.firstChild);
   var cvE = ciel.querySelector('.ac-etoiles-cv'), cvM = ciel.querySelector('.ac-mars'), cvL = ciel.querySelector('.ac-lune');
 
@@ -81,7 +81,7 @@
   var nM = bruit3(4242), nL = bruit3(77);
   function melange(a, b, t) { t = Math.max(0, Math.min(1, t)); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
   // Mars : sol rouille, grandes régions sombres, poussière claire, canyon, cratères, calottes polaires.
-  var texMars = carte(512, 256, function (X, Y, Z, lat) {
+  function texMars() { return carte(512, 256, function (X, Y, Z, lat) {
     var k = 2.2, g = nM(X * k + 5, Y * k + 5, Z * k + 5, 6), fin = nM(X * 9 + 1, Y * 9, Z * 9, 4), sombre = nM(X * 1.3 + 9, Y * 1.3, Z * 1.3 + 3, 4);
     var c = melange([196, 98, 52], [226, 146, 88], g * 1.6 - 0.35);
     c = melange(c, [104, 50, 32], (sombre - 0.5) * 3.2);
@@ -98,7 +98,7 @@
     var pol = Math.abs(lat) / (Math.PI / 2) + (nM(X * 6, Y * 6, Z * 6, 3) - 0.5) * 0.12;
     if (pol > 0.86) c = melange(c, [246, 240, 232], (pol - 0.86) * 9);
     return c;
-  });
+  }); }
   var texLune = carte(256, 128, function (X, Y, Z) {
     var g = nL(X * 2.5, Y * 2.5, Z * 2.5, 6), m = nL(X * 1.2 + 4, Y * 1.2, Z * 1.2, 3), cr = nL(X * 16, Y * 16, Z * 16, 2);
     var c = melange([150, 148, 144], [204, 202, 196], g * 1.5 - 0.3);
@@ -132,9 +132,23 @@
       g.putImageData(img, 0, 0);
     };
   }
-  var dessinMars = sphere(cvM, texMars, [0.55, 0.5, 0.67]), dessinLune = sphere(cvL, texLune, [0.6, 0.45, 0.66]);
-  var rotMars = 0.12;
-  dessinMars(rotMars); dessinLune(0.3);
+  var dessinLune = sphere(cvL, texLune, [0.6, 0.45, 0.66]); dessinLune(0.3);
+  // 23 décembre : Mars (vraie photo, vrai relief) et le Soleil passent par la carte graphique (accueil-astres.js). Sans elle,
+  // l'ancienne Mars dessinée ici est fabriquée à ce moment-là seulement.
+  // secTerra : secondes de terraformation (Mars devient habitable en 2 minutes si on laisse l'accueil affiché) ; elle repart
+  // de zéro quand on revient à l'accueil depuis l'éditeur.
+  var rotMars = 0.30, secTerra = 0, TOUR_MARS = 0.0044, dessinMars = null, marsGL = null, soleilGL = null, A = window.TMAstres || null;
+  function peindreMars(t) {
+    if (marsGL) marsGL(rotMars, secTerra, t / 1000);
+    else if (dessinMars) dessinMars(rotMars);
+  }
+  soleilGL = A ? A.soleil(ciel.querySelector('.ac-soleil-gl')) : null;
+  if (soleilGL) { ciel.querySelector('.ac-soleil').classList.add('ac-gl'); soleilGL(0); }
+  var marsPrete = (A ? A.mars(ciel.querySelector('.ac-mars-gl')) : Promise.resolve(null)).then(function (f) {
+    if (f) { marsGL = f; ciel.querySelector('.ac-mars-boite').classList.add('ac-gl'); }
+    else dessinMars = sphere(cvM, texMars(), [0.55, 0.5, 0.67]);
+    peindreMars(0);
+  });
 
   // Étoiles : un ciel fixe, une partie scintille. Les mêmes étoiles servent au voyage (elles filent vers les bords).
   var etoiles = [];
@@ -237,18 +251,80 @@
     cvL.style.setProperty('--ac-lune-k', k.toFixed(4));
     cvL.style.zIndex = prof > 0 ? '3' : '1';
   }
-  var derniere = 0;
+  // 23 décembre : de temps en temps, un astéroïde file vers Mars et s'écrase : petit éclair, boule de feu, onde de choc,
+  // poussière, puis une trace qui refroidit et tourne avec la planète. Plus aucun impact quand la vie s'installe (~90 s).
+  var cvI = ciel.querySelector('.ac-impacts'), impact = null, prochainImpact = 0, VOL = 1500, VIE = 9000, FIN_IMPACTS = 90;
+  function lancerImpact(t) {
+    // Point visé : sur la face visible, plutôt éclairé, dans la partie de Mars qui est à l'écran.
+    var B = marsRect(), x, y, k = 0;
+    do { var an = Math.random() * 6.2832, r = Math.sqrt(Math.random()) * 0.72; x = Math.cos(an) * r; y = Math.sin(an) * r; k++; }
+    while (k < 60 && (B.x + x * B.R > window.innerWidth - 30 || B.y - y * B.R > window.innerHeight - 30 || x * 0.72 + y * 0.48 < -0.1));
+    var z = Math.sqrt(1 - x * x - y * y), eclats = [];
+    for (var i = 0; i < 12; i++) eclats.push({ a: Math.random() * 6.2832, v: 0.35 + Math.random() * 0.65 });
+    impact = { t0: t, y: y, lon: Math.atan2(x, z) + rotMars * 6.2832, c: Math.sqrt(1 - y * y), ang: Math.PI * (1.12 + Math.random() * 0.26), L: 0.75 * Math.min(window.innerWidth, window.innerHeight), eclats: eclats, taille: 0.8 + Math.random() * 0.5 };
+  }
+  function marsRect() { return { x: boiteMars.offsetLeft + boiteMars.offsetWidth / 2, y: boiteMars.offsetTop + boiteMars.offsetHeight / 2, R: boiteMars.offsetWidth / 2 }; }
+  function lueur(g, x, y, r, arrets) { if (!(r > 0)) return; var q = g.createRadialGradient(x, y, 0, x, y, r); arrets.forEach(function (a) { q.addColorStop(a[0], a[1]); }); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }
+  function dessinerImpact(t) {
+    var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1), g = cvI.getContext('2d');
+    if (!impact) return;
+    if (cvI.width !== Math.round(W * dpr) || cvI.height !== Math.round(H * dpr)) { cvI.width = Math.round(W * dpr); cvI.height = Math.round(H * dpr); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    var dt = t - impact.t0, B = marsRect(), lon = impact.lon - rotMars * 6.2832, nx = Math.sin(lon) * impact.c, nz = Math.cos(lon) * impact.c;
+    if (dt > VOL + VIE || nz < 0.05) { impact = null; return; }
+    var x = B.x + nx * B.R, y = B.y - impact.y * B.R, u = B.R * 0.058 * impact.taille;   // u : taille de l'explosion
+    if (dt < VOL) {   // le vol : il vient de vers nous (il rapetisse), de plus en plus vite
+      var p = dt / VOL, f = 1 - Math.pow(p, 1.7), dx = Math.cos(impact.ang), dy = Math.sin(impact.ang);
+      var ax = x + dx * impact.L * f, ay = y + dy * impact.L * f, r = (1.6 + 3.4 * f) * impact.taille * B.R / 230, q = Math.min(1, p * 5), tr = (50 + 110 * p) * B.R / 230;
+      var gr = g.createLinearGradient(ax, ay, ax + dx * tr, ay + dy * tr); gr.addColorStop(0, 'rgba(255,214,150,' + 0.95 * q + ')'); gr.addColorStop(0.3, 'rgba(255,132,48,' + 0.55 * q + ')'); gr.addColorStop(1, 'rgba(255,80,20,0)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(ax - dy * r, ay + dx * r); g.lineTo(ax + dx * tr, ay + dy * tr); g.lineTo(ax + dy * r, ay - dx * r); g.fill();
+      lueur(g, ax, ay, r * 3.2, [[0, 'rgba(255,190,110,' + 0.8 * q + ')'], [1, 'rgba(255,110,30,0)']]);
+      g.fillStyle = 'rgba(92,72,60,' + q + ')'; g.beginPath();
+      for (var i = 0; i < 8; i++) { var b = i / 8 * 6.2832 + dt / 260, rr = r * (0.82 + 0.3 * ((i * 37) % 10) / 10); g[i ? 'lineTo' : 'moveTo'](ax + Math.cos(b) * rr, ay + Math.sin(b) * rr); }
+      g.fill(); return;
+    }
+    // L'explosion, posée à plat sur la sphère (écrasée vers le bord du disque).
+    var s = (dt - VOL) / 1000, an = Math.atan2(-impact.y, nx), plat = Math.max(0.3, nz);
+    g.save(); g.translate(x, y); g.rotate(an); g.scale(plat, 1);
+    var cr = Math.max(0, 1 - s / (VIE / 1000));
+    lueur(g, 0, 0, u * 0.75, [[0, 'rgba(24,10,6,' + 0.9 * cr * Math.min(1, s * 3) + ')'], [0.6, 'rgba(50,20,10,' + 0.6 * cr * Math.min(1, s * 3) + ')'], [1, 'rgba(50,20,10,0)']]);
+    var br = Math.max(0, 1 - s / 4); lueur(g, 0, 0, u * 0.6, [[0, 'rgba(255,120,30,' + 0.9 * br + ')'], [1, 'rgba(255,60,10,0)']]);   // la roche fondue refroidit
+    var po = Math.min(1, s * 2) * Math.max(0, 1 - s / 3.4); lueur(g, 0, 0, u * (0.9 + 1.3 * Math.sqrt(s)), [[0, 'rgba(214,150,104,' + 0.7 * po + ')'], [0.6, 'rgba(200,130,86,' + 0.45 * po + ')'], [1, 'rgba(190,120,80,0)']]);
+    if (s < 1.1) { var o = s / 1.1; g.strokeStyle = 'rgba(255,226,184,' + 0.7 * (1 - o) + ')'; g.lineWidth = Math.max(0.8, u * 0.12 * (1 - o)); g.beginPath(); g.arc(0, 0, u * (0.3 + 2.1 * Math.sqrt(o)), 0, 6.2832); g.stroke(); }
+    g.restore();
+    if (s < 1) impact.eclats.forEach(function (e) { var d = u * 2.3 * e.v * Math.sqrt(s), a = 1 - s; g.fillStyle = 'rgba(255,190,110,' + a + ')'; g.beginPath(); g.arc(x + Math.cos(e.a) * d, y + Math.sin(e.a) * d * 0.8 - u * 1.2 * e.v * s * (1 - s) * 2, Math.max(0.6, u * 0.07 * a), 0, 6.2832); g.fill(); });
+    if (s < 0.9) { var c = Math.pow(1 - s / 0.9, 1.6); lueur(g, x, y, u * (1.1 + 1.6 * Math.min(1, s * 7)), [[0, 'rgba(255,252,236,' + c + ')'], [0.3, 'rgba(255,206,120,' + 0.85 * c + ')'], [1, 'rgba(255,110,30,0)']]); }
+  }
+  // Ordinateur lent (moins de 14 images par seconde pendant 15 images) : Mars et le Soleil sont calculés moins finement.
+  var lentes = 0;
+  function surveiller(dt) {
+    if (dt > 400) return;   // onglet caché, page occupée : ne compte pas
+    lentes = dt > 70 ? lentes + 1 : Math.max(0, lentes - 1);
+    if (lentes >= 15 && window.TMAstres && TMAstres.finesse > 0.4) { TMAstres.finesse = Math.max(0.4, TMAstres.finesse * 0.7); lentes = 0; }
+  }
+  var derniere = 0, tVu = 0, tFin = 0;
   function boucle(t) {
     if (ecran.style.display !== 'none') {
       dessinerEtoiles(t);
       dessinerFilantes(t);
       placerLune(tLune ? t - tLune : 0); tLune = t;
-      if (t - derniere > 50) { derniere = t; rotMars += 0.00022; dessinMars(rotMars); }
-    } else tLune = 0;
+      // Le temps d'arrière-plan (onglet caché) ne compte pas : au plus 0,25 s par image.
+      if (fini && tVu) { secTerra = Math.min(600, secTerra + Math.min(0.25, (t - tVu) / 1000)); if (!tFin) tFin = t; } tVu = t;
+      if (t - derniere > 40) {
+        if (derniere && fini) surveiller(t - derniere);
+        rotMars += TOUR_MARS * Math.min(0.25, derniere ? (t - derniere) / 1000 : 0); derniere = t;
+        peindreMars(t); if (soleilGL) soleilGL(t / 1000);
+      }
+      if (fini && tFin && !impact) {
+        if (!prochainImpact) prochainImpact = t + 5000 + Math.random() * 4000;
+        if (t > prochainImpact) { prochainImpact = t + 14000 + Math.random() * 12000; if (secTerra < FIN_IMPACTS) lancerImpact(t); }
+      }
+      dessinerImpact(t);
+    } else if (tVu) { tLune = 0; tVu = 0; derniere = 0; secTerra = 0; prochainImpact = 0; impact = null; cvI.width = 1; cvI.height = 1; }
     requestAnimationFrame(boucle);
   }
   if (calme) {
-    var fixe = function () { dessinerEtoiles(0); placerLune(0); };
+    var fixe = function () { dessinerEtoiles(0); placerLune(0); peindreMars(0); if (soleilGL) soleilGL(0); };
     fixe(); window.addEventListener('resize', fixe); window.addEventListener('load', fixe);
   }
   else requestAnimationFrame(boucle);
@@ -261,7 +337,7 @@
     if (!calme) intro();
   }
   function quandPret() {
-    var attentes = [new Promise(function (ok) { if (document.readyState === 'complete') ok(); else window.addEventListener('load', ok); })];
+    var attentes = [marsPrete, new Promise(function (ok) { if (document.readyState === 'complete') ok(); else window.addEventListener('load', ok); })];
     try { if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready); } catch (e) { console.warn('[TM]', e); }
     Promise.all(attentes).then(pret, pret);
     setTimeout(pret, 4000);   // jamais bloqué plus de 4 secondes
@@ -375,5 +451,7 @@
   }
   // Point 55 (habillage 5) : un type de carte ouvre l'éditeur tout de suite, sans animation.
   function partir(fn) { fn(); }
-  window.TMAccueilAnime = { finir: finir, vue: vue, partir: partir, calme: calme };
+  window.TMAccueilAnime = { finir: finir, vue: vue, partir: partir, calme: calme,
+    // Pour les essais : une image fixe de l'accueil à `sec` secondes de terraformation, `dtImpact` ms après le départ d'un astéroïde.
+    apercu: function (sec, dtImpact, rot) { secTerra = sec; if (rot !== undefined) rotMars = rot; peindreMars(sec * 1000); if (soleilGL) soleilGL(sec); if (dtImpact !== undefined) { if (!impact) lancerImpact(0); dessinerImpact(dtImpact); } return { webgl: !!marsGL, impact: !!impact }; } };
 })();

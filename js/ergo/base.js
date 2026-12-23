@@ -214,14 +214,15 @@ E.titreAuto = function () { try { return localStorage.getItem("tm_titre_auto") =
 // bouton « Désactiver les automatismes » du calque (`_autoOff` : taille et place réglées à la main, sans ajustement, sans
 // aimant). Une carte enregistrée sans ces champs garde l'ancien réglage (case « Taille automatique du titre »).
 E.titreAutoDe = function (l) { return !!l && !l._autoOff && (!!l._ajustCadre || E.titreAuto()); };
-// Taille par défaut du titre : celle du modèle de carte (46 sur les cartes projet, 48 sur les Préludes et corporations).
+// Taille par défaut du titre : celle du modèle de carte. Point 275 (23 décembre) : 50 sur les cartes projet et les
+// Préludes (avant 46 et 48). Une carte déjà enregistrée garde sa taille : « Taille par défaut » la passe à 50 quand on le demande.
 E.titreDefaut = function (l) {
   try {
     var tp = typeof megaTemplates !== "undefined" && megaTemplates[E.templateName()];
     var t0 = tp && tp.layers ? tp.layers.filter(function (x) { return x && x.type === "text" && knownTexts("card_name").indexOf(String(x.data || "")) >= 0; })[0] : null;
     if (t0 && Number(t0.height)) return Number(t0.height);
   } catch (e) { console.warn("[TM]", e); }
-  return l && Math.abs(Number(l.x) - 563) < 30 ? 48 : 46;
+  return l && Math.abs(Number(l.x) - 563) < 30 && !/^prelude/.test(E.templateName() || "") ? 48 : 50;
 };
 E.titreVue = function (l) {
   if (!l || l.type !== "text" || !E.isTitle(l)) return l;

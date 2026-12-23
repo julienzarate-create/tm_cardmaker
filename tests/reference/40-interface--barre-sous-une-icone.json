@@ -36,9 +36,10 @@
    "button « ▶ » (Prix plus haut (+1 M€))"
   ],
   "coutAction": [
-   "button « ◀ » (Une de moins (sous 1 : valeur X))",
+   "button « ◀ » (Une de moins (sous 1 : −1, −2… écrit dans la pièce))",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
+   "button.sm-x « X » (Valeur en lettres : X, 2X, X+2, ?…)",
    "button « − » (Perte : la ressource est retirée (signe moins))",
    "button « + » (Gain : signe plus devant l’icône)",
    "button «  » (Autre joueur (fond rouge))",
@@ -74,9 +75,10 @@
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "megacredit": [
-   "button « ◀ » (Une de moins (sous 1 : valeur X))",
+   "button « ◀ » (Une de moins (sous 1 : −1, −2… écrit dans la pièce))",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
+   "button.sm-x « X » (Valeur en lettres : X, 2X, X+2, ?…)",
    "button « − » (Perte : la ressource est retirée (signe moins))",
    "button « + » (Gain : signe plus devant l’icône)",
    "button «  » (Autre joueur (fond rouge))",

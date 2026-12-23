@@ -84,11 +84,11 @@
     {
      "calque": {
       "_ajustCadre": true,
-      "_titleH": 46,
+      "_titleH": 50,
       "color": "#000000",
       "data": "QUAI FLOTTANT DE TITAN",
       "font": "Prototype",
-      "height": 46,
+      "height": 50,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -100,7 +100,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 224
+      "y": 223
      },
      "id": "dragdropdiv4",
      "nom": "Titre"

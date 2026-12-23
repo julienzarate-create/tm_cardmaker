@@ -7,7 +7,7 @@
    "image": 290,
    "textes": [
     66,
-    46,
+    50,
     24,
     28,
     28,
@@ -18,7 +18,7 @@
    "image": 290,
    "textes": [
     66,
-    46,
+    50,
     24,
     28,
     28,
@@ -109,11 +109,11 @@
     {
      "calque": {
       "_ajustCadre": true,
-      "_titleH": 46,
+      "_titleH": 50,
       "color": "#000000",
       "data": "BACTÉRIES MIMÉTIQUES",
       "font": "Prototype",
-      "height": 46,
+      "height": 50,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -125,7 +125,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 220
+      "y": 219
      },
      "id": "dragdropdiv4",
      "nom": "Titre"

@@ -1,0 +1,56 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "astres": [
+   ".ac-mars-gl true",
+   ".ac-soleil-gl true",
+   ".ac-impacts true"
+  ],
+  "etapes": [
+   {
+    "air": 0,
+    "gel": 1,
+    "mer": 0,
+    "nuages": 0,
+    "vert": 0,
+    "villes": 0
+   },
+   {
+    "air": 0.42,
+    "gel": 1,
+    "mer": 0.18,
+    "nuages": 0,
+    "vert": 0,
+    "villes": 0
+   },
+   {
+    "air": 1,
+    "gel": 0.01,
+    "mer": 0.34,
+    "nuages": 0.6,
+    "vert": 0.06,
+    "villes": 0
+   },
+   {
+    "air": 1,
+    "gel": 0,
+    "mer": 0.44,
+    "nuages": 1,
+    "vert": 0.76,
+    "villes": 0.17
+   },
+   {
+    "air": 1,
+    "gel": 0,
+    "mer": 0.44,
+    "nuages": 1,
+    "vert": 1,
+    "villes": 1
+   }
+  ],
+  "logo": [
+   "images/logos/logo-accueil.png",
+   "images/logos/logo-complet-horizontal.png"
+  ]
+ }
+}

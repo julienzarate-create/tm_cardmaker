@@ -7,6 +7,7 @@
 var E = function () { return window.TMErgo; };
 var DESC_PH = 'Description de carte (effet immédiat éventuel).';
 var LS_IMG = 'tm_gen_image';
+var _import = false;   // construction d'une carte LUE sur une image (carte fidèle), pas d'une carte inventée
 
 function exists(id) { return !!(id && aLayers[id]); }
 // Clic sur un élément de la barre de gauche (sel = calque sélectionné avant le clic, zone = zone active).
@@ -29,6 +30,7 @@ function decorate(id, t) {
   if (t.x) E().setSm(id, 'x', t.x);
   else setN(id, t.n);
   if (t.obg && l.type === 'block' && blockList[l.iNum] && blockList[l.iNum].otherbg && !l.obg) E().toggleSm(id, 'obg');
+  if (t.dedans && _import && exists(id)) E().mcMettreNegIn(id);   // point 279 : « −1 » écrit dans la pièce M€
   if (t.marker && exists(id)) E().setSubs(id, [t.marker]);
   // Point 197 : tuile spéciale entourée de jaune = Fond jaune ; les ressources entourées de jaune juste après = son bonus d'adjacence.
   if (t.yob && exists(id) && typeof isTuileSpeciale === 'function' && isTuileSpeciale(aLayers[id])) {
@@ -42,7 +44,7 @@ function tokens(items) {
   var out = [], num = null, sign = '';
   (items || []).forEach(function (it) {
     if (it.type === 'number') {
-      var v = String(it.value || '').trim();
+      var v = String(it.value || '').trim().replace(/^[−–]\s*/, '-');
       if (/^[+-]?\d+$/.test(v)) { num = Math.abs(parseInt(v, 10)); if (v.charAt(0) === '-') sign = '-'; }
       else if (/x/i.test(v)) num = 'X';
       return;
@@ -60,8 +62,8 @@ function tokens(items) {
       var rk = it.icon === 'misc/megacredit' ? 'megacredit:' + (parseInt(it.value, 10) || 1) : it.icon.replace('resources/', '');
       (pt.adj = pt.adj || []).push(rk); num = null; sign = ''; return;
     }
-    var v2 = String(it.value || '').trim();
-    if (/^[+-]?\d+$/.test(v2)) { t.n = Math.abs(parseInt(v2, 10)) || 1; if (v2.charAt(0) === '-') t.sign = '-'; }
+    var v2 = String(it.value || '').trim().replace(/^[−–]\s*/, '-');
+    if (/^[+-]?\d+$/.test(v2)) { t.n = Math.abs(parseInt(v2, 10)) || 1; if (v2.charAt(0) === '-') { t.sign = '-'; if (t.key === 'misc/megacredit' && !t.prod) t.dedans = true; } }
     else if (/x/i.test(v2)) t.x = 'X';
     if (num === 'X') t.x = 'X'; else if (num) t.n = num;
     var p = out[out.length - 1];
@@ -254,7 +256,16 @@ function presetFor(f, tpl) {
 // automatique), pas d'« Harmoniser » (Julien le lance lui-même). opts.onRow(rangée, premier n°, dernier n°) : calques
 // créés pour chaque rangée du corps, pour les recaler ensuite à leur position d'origine.
 function build(f, opts) {
-  opts = opts || {};
+  // Points 276 et 278 (23 décembre) : le sélecteur « Un clic place dans : » de la colonne de gauche (retenu d'une visite à
+  // l'autre) détournait la construction : réglé sur « Prérequis », toutes les icônes de l'effet après la première barre
+  // partaient dans l'encadré à droite du coût, et les barres restées seules se suivaient (« // »). La construction ne dépend
+  // plus du réglage de l'utilisateur : badges du haut, prérequis et rangées reçoivent chacun leurs icônes, rien d'autre.
+  var mode0 = tagMode; _import = !!(opts && opts.import);
+  try { tagMode = 'top'; return construire(f, opts || {}); } finally { tagMode = mode0; _import = false; }
+}
+// Icônes d'une rangée : un badge y reste un badge de la rangée, jamais un badge du haut de la carte.
+function dansLaRangee(fn) { var m = tagMode; tagMode = 'body'; try { return fn(); } finally { tagMode = m; } }
+function construire(f, opts) {
   var imp = !!opts.import;
   var report = [], tpl = TMImport.templateKey(f), Er = E();
   // Point 90 : la carte construite (import, générateur) apporte ses propres M€ de départ : pas d'icône M€ ajoutée d'office.
@@ -275,7 +286,7 @@ function build(f, opts) {
   if ((f.tags || []).length > 3) report.push('Plus de 3 badges : les suivants sont ignorés');
   function bodyRow(row) {
     var s = ddcount;
-    buildBodyRow(row.items || [], report);
+    dansLaRangee(function () { buildBodyRow(row.items || [], report); });
     if (opts.onRow) opts.onRow(row, s, ddcount);
   }
   if (vertical()) {
@@ -283,7 +294,7 @@ function build(f, opts) {
     var top = (f.body || []).filter(function (row) { return row.zone === 'effect'; }), an = anchors();
     // Ordre des rangées : les actions d'abord, comme les modèles « Action + effet ».
     if (top.length >= 2 && rowKind(top[0]) === 'e' && rowKind(top[1]) === 'a') top = [top[1], top[0]];
-    top.forEach(function (row, i) { if (an[i]) buildTopRow(row.items || [], an[i], report); else report.push('Rangée d’effet en trop ignorée'); });
+    top.forEach(function (row, i) { if (an[i]) dansLaRangee(function () { buildTopRow(row.items || [], an[i], report); }); else report.push('Rangée d’effet en trop ignorée'); });
     (f.body || []).filter(function (row) { return row.zone !== 'effect'; }).forEach(bodyRow);
     buildVP(f.vp, report);
   } else {
@@ -306,7 +317,7 @@ function build(f, opts) {
     effRows.forEach(function (row, i) {
       var p = pans[Math.min(i, pans.length - 1)];
       if (!p) { E().hzZone = 'body'; try { bodyRow(row); } finally { E().hzZone = null; } return; }
-      buildPanelRow(row.items || [], p, report);
+      dansLaRangee(function () { buildPanelRow(row.items || [], p, report); });
     });
   }
   r = Er.roles();
