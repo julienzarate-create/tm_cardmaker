@@ -764,8 +764,9 @@
   }
   // Point 256 : une image ENTIÈRE portée à 400 dpi sur la carte (gratuit, dans le navigateur). Rend { url, f } ; f = 1 si elle
   // y est déjà.
-  function agrandirEntiere(url, dire) {
-    var W = A().artFrameRect(); if (!W) return Promise.resolve({ url: url, f: 1 });
+  // fenetre (facultatif) : celle d'une autre carte que la carte affichée (point 321).
+  function agrandirEntiere(url, dire, fenetre) {
+    var W = fenetre || A().artFrameRect(); if (!W) return Promise.resolve({ url: url, f: 1 });
     return charger(url).then(function (im) {
       var f = DPI_CIBLE / dpiDe(im, A().cadRect(im.naturalWidth, im.naturalHeight, { z: 1, dx: 0, dy: 0 }, W)); if (f <= 1.02) return { url: url, f: 1 };
       var scale = f <= 2 ? 2 : f <= 3 ? 3 : 4, c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);

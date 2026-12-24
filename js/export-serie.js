@@ -30,7 +30,7 @@
     var p = el('export-serie');
     if (!p) {
       p = document.createElement('div'); p.id = 'export-serie'; document.body.appendChild(p);
-      p.addEventListener('click', function (e) { var b = e.target.closest('[data-es]'); if (!b) return; if (b.getAttribute('data-es') === 'annuler') { if (enCours) enCours.arreter(); } else p.remove(); });
+      p.addEventListener('click', function (e) { var b = e.target.closest('[data-es]'); if (!b) return; var a = b.getAttribute('data-es'); if (a === 'annuler') { if (enCours) enCours.arreter(); return; } p.remove(); if (a === 'ouvrir') TMSeries.ouvrirDepuisBilan(b.getAttribute('data-id')); });
     }
     return p;
   }
@@ -40,10 +40,11 @@
     p.className = ''; p.querySelector('b').textContent = n ? 'Carte ' + n + ' sur ' + total : 'Préparation…'; p.querySelector('.es-carte').textContent = texte || '';
     var b = p.querySelector('.es-barre'); b.setAttribute('aria-valuemax', total); b.setAttribute('aria-valuenow', Math.max(0, n - 1)); b.firstChild.style.width = Math.round(100 * Math.max(0, n - 1) / total) + '%';
   }
+  // erreurs : [{ id, nom, texte }] ; point 320 : le nom de la carte est un bouton qui l'ouvre (id absent = simple phrase).
   function resultat(titre, lignes, erreurs) {
     var p = panneau(); p.className = erreurs.length ? 'erreur' : 'fini';
     p.innerHTML = '<div role="' + (erreurs.length ? 'alert' : 'status') + '"><b>' + esc(titre) + '</b>' + lignes.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') +
-      (erreurs.length ? '<div class="es-erreurs"><b>À regarder (' + erreurs.length + ')</b><ul>' + erreurs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') + '</div><button type="button" class="btn btn-g" data-es="fermer">Fermer</button>';
+      (erreurs.length ? '<div class="es-erreurs"><b>À regarder (' + erreurs.length + ')</b><ul>' + erreurs.map(function (x) { return '<li>' + (x.id ? '<button type="button" class="es-ouvrir" data-es="ouvrir" data-id="' + esc(x.id) + '" title="Ferme ce bilan et ouvre la carte dans l’éditeur">' + esc(x.nom) + '</button> : ' : '') + esc(x.texte) + '</li>'; }).join('') + '</ul></div>' : '') + '</div><button type="button" class="btn btn-g" data-es="fermer">Fermer</button>';
   }
 
   // Dessine les cartes l'une après l'autre ; traiter(fichiers, carte) range chaque paire de fichiers. Rend { ok, sures, erreurs, annule }
@@ -67,12 +68,12 @@
         return dessin(f).then(function (r) { return r.ecart ? encore().catch(function () { return r; }) : r; }, encore).then(function (r) {
           if (moi.annule || !r) return;
           if (r.ecart) r.alertes.push('la vignette de « Mes cartes » montre autre chose ' + r.ecart + ' (vignette peut-être ancienne : ouvre la carte pour vérifier)');
-          return traiter(r, c).then(function () { res.ok++; if (!r.alertes.length) res.sures++; r.alertes.forEach(function (a) { res.erreurs.push(nomDe(c) + ' : enregistrée, mais ' + a); }); });
+          return traiter(r, c).then(function () { res.ok++; if (!r.alertes.length) res.sures++; r.alertes.forEach(function (a) { res.erreurs.push({ id: c.id, nom: nomDe(c), texte: 'enregistrée, mais ' + a }); }); });
         });
       }).catch(function (e) {
         if (moi.annule) return;
-        console.warn('[TM] carte non enregistrée', e); res.erreurs.push(nomDe(c) + ' : ' + (e && e.message || e));
-        if (e && e.fatale) { var reste = cartes.length - i - 1; if (reste) res.erreurs.push('Export arrêté : ' + pl(reste, 'carte') + ' non traitée' + (reste > 1 ? 's' : '')); moi.fin = true; }
+        console.warn('[TM] carte non enregistrée', e); res.erreurs.push({ id: c.id, nom: nomDe(c), texte: String(e && e.message || e) });
+        if (e && e.fatale) { var reste = cartes.length - i - 1; if (reste) res.erreurs.push({ texte: 'Export arrêté : ' + pl(reste, 'carte') + ' non traitée' + (reste > 1 ? 's' : '') }); moi.fin = true; }
       }).then(function () { return moi.fin ? null : une(i + 1); });
     }
     // « Annuler » n'attend pas la fin du dessin ; l'écriture d'un fichier commencé se termine (jamais de fichier à moitié écrit).

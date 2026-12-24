@@ -2,7 +2,7 @@
 // Sert à la vérification de fin de « Enregistrer toutes les cartes de la série » et du dossier de backup : la carte écrite dans le
 // fichier RAW est relue et comparée, calque par calque, à la carte de « Mes cartes ». Lecture seule : rien n'est jamais corrigé ici.
 //  - TMComparaison.differences(avant, apres) → liste de phrases (vide = même carte) ; calques au format RAW, tête comprise ou non.
-//  - TMComparaison.manques(calques) → ce qui manque déjà dans la carte elle-même (encadré du prérequis perdu par une ancienne version).
+//  - TMComparaison.manques(calques) → ce qui manque déjà dans la carte elle-même (encadré du prérequis perdu par une ancienne version, son contenu encore visible).
 //  - TMComparaison.lireRaw(blob) → promesse des calques écrits dans un fichier RAW.
 (function () {
   'use strict';
@@ -60,7 +60,15 @@
   function manques(calques) {
     var l = sansTete(calques), base = l.filter(function (x) { return x.type === 'base'; })[0] || {};
     if (n(base.width) > n(base.height) || l.some(encadreDuHaut)) return [];
-    var trace = l.some(function (x) { return encadre(x) || (x._inReq && n(x.y) < 200) || (x.role === 'req' && String(x.data || '').trim()); });
+    // Point 318 : un prérequis retiré exprès n'est pas une anomalie. Seul un reste VISIBLE à la place de l'encadré du haut (icône du
+    // prérequis ou son texte, sans encadré derrière) en est une ; un encadré posé à la main ailleurs, un texte vide ou un badge rangé
+    // en haut à droite ne disent rien.
+    function visible(x) { return x.alpha === undefined || n(x.alpha) > 0; }
+    var trace = l.some(function (x) {
+      if (!visible(x)) return false;
+      if (x.role === 'req') return !!String(x.data || '').trim() && n(x.y) < 200;
+      return !!x._inReq && n(x.y) + n(x.height) / 2 < 200 && n(x.x) + n(x.width) / 2 <= 390;
+    });
     return trace ? ['l’encadré du prérequis du haut manque déjà dans la carte de « Mes cartes »'] : [];
   }
 

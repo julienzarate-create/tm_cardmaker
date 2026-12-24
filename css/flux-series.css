@@ -6,6 +6,7 @@
 body #serie-bandeau .opt-cases { display: inline-flex; align-items: center; gap: 9px; font: 600 12px Barlow, sans-serif; color: #D9D4CA; }
 body #serie-bandeau .opt-cases label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 body #serie-bandeau .opt-cases input { margin: 0; accent-color: #e07b2a; }
+body .lb-optim { position: absolute; left: 0; right: 0; bottom: 0; font: 700 10px/14px Barlow, sans-serif; background: #2b4a63; color: #fff; border-radius: 0 0 3px 3px; text-align: center; }
 body .lb-verif { position: absolute; left: 0; right: 0; bottom: 0; font: 700 10px/14px Barlow, sans-serif; background: #e07020; color: #1a0d00; border-radius: 0 0 3px 3px; text-align: center; }
 
 /* Carte d'origine à gauche de la carte. */
@@ -160,4 +161,6 @@ body #export-serie .es-carte { overflow: hidden; text-overflow: ellipsis; white-
 body #export-serie .es-barre { height: 9px; border-radius: 5px; background: #0006; margin: 8px 0; overflow: hidden; box-shadow: inset 0 0 0 1px #ffffff1a; }
 body #export-serie .es-barre i { display: block; height: 100%; width: 0; background: #f08a2a; transition: width .35s; }
 body #export-serie .es-erreurs { margin-top: 8px; color: #ffb0a0; } body #export-serie .es-erreurs ul { margin: 4px 0 0; padding-left: 18px; max-height: 180px; overflow-y: auto; }
+body #export-serie .es-ouvrir { padding: 0; border: 0; background: none; color: #ffd257; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+body #export-serie .es-ouvrir:hover, body #export-serie .es-ouvrir:focus-visible { color: #fff; }
 body #export-serie .btn { display: block; margin: 8px 0 0 auto; }

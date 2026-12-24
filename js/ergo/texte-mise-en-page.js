@@ -347,7 +347,10 @@ E.centrerCadre = function (id) {
   var f = E.frameRect(l, true), r = roles(), dx = milieuCarte() - (f.x + f.w / 2); if (Math.abs(dx) < 0.01) return true;
   l.x = Number(l.x) + dx; if (l._ax !== undefined) l._ax = l.x;
   if (id === r.flavor && !vertical()) l._hzW = { x: milieuCarte(), w: Math.round(f.w) };   // Prélude, corporation : la place choisie est gardée
-  if (id === r.flavor && r.line && !magnetOff()) L(r.line).x = Math.round(Number(L(r.line).x) + dx);   // la ligne reste au-dessus de son texte
+  // Point 323 : la petite ligne déjà au milieu de la carte ne bouge pas (le cadre avait seul été élargi ou rétréci) ; sinon elle revient
+  // au milieu avec son texte, sauf si elle a été éloignée de lui à la main.
+  var ln = id === r.flavor && r.line && !magnetOff() ? L(r.line) : null;
+  if (ln) { var m = milieuCarte(), c = Number(ln.x) + Number(ln.len) / 2; if (Math.abs(c - m) > 12 && (Math.abs(c - (f.x + f.w / 2)) <= 12 || (vertical() && ligneSuit(l, ln)))) ln.x = Math.round(m - ln.len / 2); }
   return true;
 };
 // Point 282 : le titre revient au milieu de la carte ; sa hauteur, sa taille et ses lettres ne changent pas.

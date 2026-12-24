@@ -120,8 +120,9 @@
     if (lot && !lot.fini) { TMDialogue.alerte('Une lecture de cartes est déjà en cours : arrête-la ou attends la fin.'); return Promise.resolve(); }
     var serie = opts.serie || null, code = serie ? serie.code : '';
     // Une seule image, hors série, qui n'est pas au format d'une carte : la fenêtre d'import (recadrage des 4 coins).
-    var liste = trier(fichiers);
-    lot = { serie: serie, code: code, horsSerie: opts.horsSerie || '', items: liste.map(function (f) { return { f: f, nom: f.name, num: null, etat: 'attente' }; }), i: 0, stop: false, cout: 0, premier: true, fini: false, ids: [], erreurs: [] };
+    // Point 321 : « Ajouter une carte et l'optimiser » avec plusieurs images : l'ordre du choix est gardé.
+    var liste = opts.optimiser ? fichiers.slice() : trier(fichiers);
+    lot = { serie: serie, code: code, optimiser: !!opts.optimiser, horsSerie: opts.horsSerie || '', items: liste.map(function (f) { return { f: f, nom: f.name, num: null, etat: 'attente' }; }), i: 0, stop: false, cout: 0, premier: true, fini: false, ids: [], erreurs: [] };
     panneau();
     majPanneau('Préparation des fichiers…');
     var existants = {};
@@ -147,6 +148,7 @@
       else lot.items.forEach(function (it) {
         var n = numeroDe(it.nom, code && code.length === 1 ? code : '');
         if (n === null && code) n = prec + 1;
+        if (opts.optimiser) n = null;   // hors série, sans numéro : la bande garde l'ordre du choix
         it.num = n; if (typeof n === 'number') prec = n;
         if (code && typeof n === 'number' && existants[n] && it.etat !== 'erreur') { it.etat = 'deja'; it.id = existants[n]; }
       });
@@ -169,7 +171,11 @@
         (deja ? '• ' + deja + ' carte' + (deja > 1 ? 's' : '') + ' déjà dans « Mes cartes », sautée' + (deja > 1 ? 's' : '') + ' (pas payée' + (deja > 1 ? 's' : '') + ' deux fois)\n' : '') +
         'Les cartes sont lues dans l’ordre des fichiers et rangées une à une dans « Mes cartes ». Tu peux arrêter à tout moment.';
       // Point 82 (habillage 6) : bouton orange (payant), prix en euros en bas à droite du bouton.
-      var go = claude && !opts.sansQuestion ? TMDialogue.confirmer(txt, { oui: 'Lancer la lecture', non: 'Annuler', prix: window.TMCost ? prix * claude : null }) : Promise.resolve(true);
+      if (opts.optimiser) txt = lot.items.length + ' cartes à ajouter' + (code ? ' à la série « ' + (serie.nom || code) + ' »' : '') + ' et à optimiser, dans cet ordre :\n' +
+        lot.items.slice(0, 12).map(function (it, k) { return (k + 1) + '. ' + it.nom; }).join('\n') + (lot.items.length > 12 ? '\n… et ' + (lot.items.length - 12) + ' de plus' : '') +
+        '\nToutes les cartes sont lues d’abord. Les propositions se préparent ensuite une carte après l’autre, ' + opts.optimiser.avance + ' cartes d’avance au plus : la suite reprend quand tu avances. Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.';
+      var go = opts.optimiser ? TMDialogue.confirmer(txt, { oui: 'Ajouter et optimiser', non: 'Annuler', prix: window.TMCost ? prix * claude + opts.optimiser.prix * aLire.length : null }) :
+        claude && !opts.sansQuestion ? TMDialogue.confirmer(txt, { oui: 'Lancer la lecture', non: 'Annuler', prix: window.TMCost ? prix * claude : null }) : Promise.resolve(true);
       return go.then(function (ok) {
         if (!ok) { lot.fini = true; fermerPanneau(); lot = null; majBande(); return; }
         if (code && window.TMNum) { TMNum.choisirSerie(code); if (opts.aLaSuite && maxNum && TMNum.auMoins) TMNum.auMoins(code, maxNum); }
@@ -222,7 +228,7 @@
       // Rangée tout de suite dans « Mes cartes » (à ouvrir), puis construite si on ne travaille pas sur une autre carte.
       return garderEnAttente(it, contenu).then(function (id) {
         it.id = id; it.etat = 'lue'; lot.ids.push(id);
-        if (libre()) return construire(id).then(function () { if (lot.premier) voile(false); lot.premier = false; lot.dernierAuto = C() ? C().courante() : null; });
+        if (lot.optimiser ? lot.premier : libre()) return construire(id).then(function () { if (lot.premier) voile(false); lot.premier = false; lot.dernierAuto = C() ? C().courante() : null; });
       });
     }).catch(function (e) {
       lot.abort = null;
@@ -240,7 +246,7 @@
     if (!err) fermerPanneau();
     majBande();
     // Point 96 : les cartes restées « en attente » (lues pendant que tu travaillais) s'ouvrent toutes seules.
-    if (lot.code) setTimeout(function () { ouvrirEnAttente(lot && lot.code); }, 300);
+    if (lot.code) setTimeout(function () { ouvrirEnAttente(lot && lot.code, true); }, 300);
     return Promise.resolve();
   }
 
@@ -249,6 +255,7 @@
     var code = lot.code, rec = { attente: true, contenu: contenu, src: it.src, vignette: it.vignette, titre: titreDe(contenu, it), serie: code || '', num: typeof it.num === 'number' ? it.num : null, fichier: it.nom, p: {} };
     if (lot.serie && lot.serie.id) rec.serieId = lot.serie.id;   // point 83
     if (lot.horsSerie) rec.horsSerie = lot.horsSerie;   // point 168 : « Hors série » choisi à l'import
+    if (lot.optimiser) rec.aOptimiser = true;   // point 321 : préparée en coulisses par js/optimiser-carte.js, jamais ouverte toute seule
     return C().ajouterAttente(rec);
   }
   function titreDe(contenu, it) {
@@ -491,11 +498,12 @@
     return t.length === 1 ? 'Attention : la carte n° ' + t[0] + ' n’existe pas' : 'Attention : les cartes n° ' + plages(t) + ' n’existent pas';
   }
   function code(rec) { return window.TMNum && typeof rec.num === 'number' ? TMNum.codePour(rec.serie, rec.num) : ''; }
+  function optim(rec) { return window.TMOptim ? TMOptim.etatFond(rec.id) : ''; }
   function vignetteHtml(rec) {
     var en = rec.id === vue.courant;
     // Point 96 : une carte pas encore ouverte s'ouvre toute seule : petit logo qui tourne (plus de « à ouvrir »).
-    return '<button type="button" class="lb-v' + (en ? ' en-cours' : '') + (rec.attente ? ' attente' : '') + (rec.valide ? ' valide' : '') + '" data-id="' + esc(rec.id) + '" title="' + esc((code(rec) ? code(rec) + ' · ' : '') + (rec.titre || 'Sans titre')) + (rec.attente ? ' (ouverture automatique en cours)' : '') + '">' +
-      '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '<b class="lb-ok' + (rec.valide ? '' : ' non') + '" data-v="1" title="' + (rec.valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Clic : valider la carte (finie)') + '">' + (rec.valide ? '✓' : '') + '</b>' + (rec.aVerifier && !rec.valide ? '<b class="lb-verif" title="Carte optimisée automatiquement, à vérifier (la coche verte retire cette marque)">à vérifier</b>' : '') + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
+    return '<button type="button" class="lb-v' + (en ? ' en-cours' : '') + (rec.attente ? ' attente' : '') + (rec.valide ? ' valide' : '') + '" data-id="' + esc(rec.id) + '" title="' + esc((code(rec) ? code(rec) + ' · ' : '') + (rec.titre || 'Sans titre')) + (rec.aOptimiser ? ' (' + (optim(rec) || 'à optimiser') + ')' : rec.attente ? ' (ouverture automatique en cours)' : '') + '">' +
+      '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '<b class="lb-ok' + (rec.valide ? '' : ' non') + '" data-v="1" title="' + (rec.valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Clic : valider la carte (finie)') + '">' + (rec.valide ? '✓' : '') + '</b>' + (rec.aVerifier && !rec.valide ? '<b class="lb-verif" title="Carte optimisée automatiquement, à vérifier (la coche verte retire cette marque)">à vérifier</b>' : '') + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.aOptimiser && !rec.valide ? '<b class="lb-optim" title="Les propositions se préparent en arrière-plan, une carte après l’autre">' + (optim(rec) || 'à optimiser') + '</b>' : rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
       // Point 153 (habillage 9) : légende = nom de la carte seul (le numéro est dans l'info-bulle et le champ Numéro de Fichier).
       '<span class="lb-nom">' + esc(rec.titre ? String(rec.titre).toLocaleUpperCase('fr-FR') : 'Sans titre') + '</span></button>';   // point 62 : plus de pastilles
   }
@@ -534,6 +542,16 @@
     if (!p) { if (l.length > 1) toast('Toutes les cartes de la série sont cochées.'); return; }
     if (lot) lot.dernierAuto = null;
     return construire(p.id).then(function () { if (window.TMErgo && TMErgo.deselectAll) { TMErgo.deselectAll(); drawProject(); } });
+  }
+  // Point 320 : carte ouverte depuis le bilan de « Enregistrer toutes les cartes de la série » ; sa bande se déplie pour la montrer.
+  function ouvrirDepuisBilan(id) {
+    return C().lire(id).then(function (r) {
+      if (!r) { toast('Cette carte n’existe plus.'); return; }
+      lsSet(LS_FERMEE, null); lsSet(LS_PLIE, null);
+      if (window.TMErgo && TMErgo.deselectAll) TMErgo.deselectAll();
+      if (lot) lot.dernierAuto = null;
+      return (id === C().courante() ? Promise.resolve(typeof hideStart === 'function' && hideStart()) : construire(id)).then(function () { reserver(); majBande(); if (window.TMErgo && TMErgo.deselectAll) { TMErgo.deselectAll(); drawProject(); } });
+    });
   }
   function clicZone(ev) {
     var ok = ev.target.closest('.lb-ok[data-v]');
@@ -620,7 +638,7 @@
     return cartesDeLaSerie(s.code).then(function (l) {
       if (!l.length) { if (typeof showStart === 'function') showStart('types'); toast('La série « ' + (s.nom || s.code) + ' » n’a pas encore de carte : choisis un type de carte.'); return; }
       var pret = l.filter(function (c) { return !c.attente; })[0] || l[0];
-      return construire(pret.id).then(function () { majBande(); return ouvrirEnAttente(s.code); });
+      return construire(pret.id).then(function () { majBande(); return ouvrirEnAttente(s.code, true); });
     }).then(majBande);
   }
 
@@ -642,14 +660,15 @@
     $('sv-texte').textContent = texte || '';
     v.classList.remove('cache');
   }
-  function ouvrirEnAttente(codeS) {
+  // saufOptim (point 321) : les cartes qui attendent leur optimisation restent fermées, elles se préparent en coulisses.
+  function ouvrirEnAttente(codeS, saufOptim) {
     if (_ouvr) return _ouvr;
     codeS = codeS || (window.TMNum ? TMNum.etat().serie : '');
     if (!codeS || !C()) return Promise.resolve(0);
     if (lot && !lot.fini) return Promise.resolve(0);   // la lecture en cours construit elle-même ses cartes
     var retour = null, histo = null, faites = 0;
     _ouvr = cartesDeLaSerie(codeS).then(function (l) {
-      var att = l.filter(function (c) { return c.attente; });
+      var att = l.filter(function (c) { return c.attente && !(saufOptim && c.aOptimiser); });
       if (!att.length) return;
       var s = $('start-screen'), surAccueil = !!(s && s.style.display !== 'none');
       retour = C().courante();
@@ -683,12 +702,12 @@
   // Toutes les ~1,5 s : une carte en attente dans la série en cours, et personne n'a touché à rien depuis 4 secondes.
   function ouvertureAuto() {
     if (_ouvr || enLot() || (lot && !lot.fini) || !vue.serie) return;
-    if (!vue.cartes || !vue.cartes.some(function (c) { return c.attente; })) return;
+    if (!vue.cartes || !vue.cartes.some(function (c) { return c.attente && !c.aOptimiser; })) return;
     if (performance.now() - _derniereAction < 4000) return;
     if (document.querySelector('.overlay:not(.hidden)')) return;
     if (window.TMErgo && TMErgo.texteEnEdition && TMErgo.texteEnEdition()) return;
     var cv = $('cmcanvas'); if (cv && cv.classList.contains('dragging')) return;
-    ouvrirEnAttente(vue.serie.code);
+    ouvrirEnAttente(vue.serie.code, true);
   }
 
   // ---------- Point 92 : supprimer la carte en cours de la série ----------
@@ -1065,5 +1084,5 @@
     numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande, ouvertureEnCours: function () { return !!_ouvr || _enLot > 0; },
     enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie,
     ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, surligner: surligner, trous: trous,
-    ajouterUneCarte: ajouterUneCarte, serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); }, MIN_ANALYSE: MIN_ANALYSE };
+    ouvrirDepuisBilan: ouvrirDepuisBilan, ajouterUneCarte: ajouterUneCarte, serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); }, MIN_ANALYSE: MIN_ANALYSE };
 })();

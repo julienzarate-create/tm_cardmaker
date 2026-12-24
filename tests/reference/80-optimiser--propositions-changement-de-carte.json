@@ -49,8 +49,8 @@
    "illustration": {
     "centree": true,
     "luminosite": {
-     "c": 0,
-     "l": 40
+     "c": 20,
+     "l": 8
     },
     "sujet": [
      0.156,
@@ -85,8 +85,8 @@
    "illustration": {
     "centree": true,
     "luminosite": {
-     "c": 0,
-     "l": 40
+     "c": 20,
+     "l": 8
     },
     "sujet": [
      0.156,
