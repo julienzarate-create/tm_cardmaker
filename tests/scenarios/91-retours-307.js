@@ -116,7 +116,7 @@ module.exports = [
       let lacher; const attente = new Promise(ok => { lacher = ok; }); await p.route('**/images/accueil/mars-*', async r => { await attente; await r.continue(); });
       await p.goto(page.url().split('?')[0]); await p.waitForFunction(() => document.documentElement.classList.contains('tm-pret'));
       out.afficheSansMars = await p.evaluate(() => !document.querySelector('.ac-astres-prets')); lacher();
-      await p.waitForSelector('.ac-astres-prets', { state: 'attached', timeout: 30000 }); await p.waitForTimeout(1200);
+      await p.waitForSelector('.ac-astres-prets', { state: 'attached', timeout: 30000 }); await p.waitForFunction(() => !document.querySelector('.ac-intro')); await p.waitForTimeout(500);   // arrivée finie
       const compte = async ms => { const a = await p.evaluate(() => window.__raf); await p.waitForTimeout(ms); return (await p.evaluate(() => window.__raf)) - a > 0; };
       out.menuHorsDeMars = await p.evaluate(() => { const m = document.querySelector('.ac-mars-boite').getBoundingClientRect(); return [...document.querySelectorAll('.ac-menu .sbtn')].every(b => b.getBoundingClientRect().right < m.left) && document.querySelector('.start-grand-logo').getBoundingClientRect().left < 60; });
       out.tourneSurLAccueil = await compte(800);
