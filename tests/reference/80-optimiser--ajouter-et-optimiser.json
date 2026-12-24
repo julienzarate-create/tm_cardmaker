@@ -36,7 +36,11 @@
     "tm-calques-plies"
    ],
    "illustration": {
-    "centree": false
+    "centree": false,
+    "luminosite": {
+     "c": 3,
+     "l": -19
+    }
    },
    "position": -1,
    "propositions": [
@@ -83,8 +87,8 @@
    "illustration": {
     "centree": true,
     "luminosite": {
-     "c": 0,
-     "l": 40
+     "c": 20,
+     "l": 8
     },
     "sujet": [
      0.156,
@@ -119,8 +123,8 @@
    "illustration": {
     "centree": true,
     "luminosite": {
-     "c": 0,
-     "l": 40
+     "c": 20,
+     "l": 8
     },
     "sujet": [
      0.156,

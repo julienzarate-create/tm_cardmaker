@@ -1,0 +1,81 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "animal": [
+   "(Nécessite un badge Animal.)",
+   "(Nécessite 2 badges Animal.)"
+  ],
+  "building": [
+   "(Nécessite un badge Construction.)",
+   "(Nécessite 2 badges Construction.)"
+  ],
+  "city": [
+   "(Nécessite un badge Cité.)",
+   "(Nécessite 2 badges Cité.)"
+  ],
+  "earth": [
+   "(Nécessite un badge Terre.)",
+   "(Nécessite 2 badges Terre.)"
+  ],
+  "galactic": [
+   "(Nécessite un badge Galactique.)",
+   "(Nécessite 2 badges Galactique.)"
+  ],
+  "infrastructure": [
+   "(Nécessite un badge Infrastructure.)",
+   "(Nécessite 2 badges Infrastructure.)"
+  ],
+  "jovian": [
+   "(Nécessite un badge Jovien.)",
+   "(Nécessite 2 badges Jovien.)"
+  ],
+  "mars": [
+   "(Nécessite un badge Mars.)",
+   "(Nécessite 2 badges Mars.)"
+  ],
+  "mercury": [
+   "(Nécessite un badge Mercure.)",
+   "(Nécessite 2 badges Mercure.)"
+  ],
+  "microbe": [
+   "(Nécessite un badge Microbe.)",
+   "(Nécessite 2 badges Microbe.)"
+  ],
+  "moon": [
+   "(Nécessite un badge Lune.)",
+   "(Nécessite 2 badges Lune.)"
+  ],
+  "planetary": [
+   "(Nécessite un badge Planète.)",
+   "(Nécessite 2 badges Planète.)"
+  ],
+  "plant": [
+   "(Nécessite un badge Plante.)",
+   "(Nécessite 2 badges Plante.)"
+  ],
+  "power": [
+   "(Nécessite un badge Énergie.)",
+   "(Nécessite 2 badges Énergie.)"
+  ],
+  "radioactive": [
+   "(Nécessite un badge Radioactif.)",
+   "(Nécessite 2 badges Radioactif.)"
+  ],
+  "science": [
+   "(Nécessite un badge Science.)",
+   "(Nécessite 2 badges Science.)"
+  ],
+  "space": [
+   "(Nécessite un badge Espace.)",
+   "(Nécessite 2 badges Espace.)"
+  ],
+  "venus": [
+   "(Nécessite un badge Vénus.)",
+   "(Nécessite 2 badges Vénus.)"
+  ],
+  "wild": [
+   "(Nécessite un badge Joker.)",
+   "(Nécessite 2 badges Joker.)"
+  ]
+ }
+}

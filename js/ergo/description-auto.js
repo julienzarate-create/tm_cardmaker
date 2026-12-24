@@ -396,9 +396,8 @@ var GEN_PER = " pour chaque génération jouée, y compris celle-ci";
 // Session 4 (points 104, 105, 109, 110, 126) : tournures relevées dans les textes officiels français
 // (projet terraforming-mars, src/locales/fr) : « Nécessite 3 tuiles Océan », « Nécessite 3 tuiles Océan ou moins »,
 // « Nécessite que vous possédiez une tuile Forêt », « Nécessite au moins 2 Cités en jeu », « Nécessite 2 badges Science »,
-// « un badge Microbes », « un badge Animaux ».
-var REQ_TAG = { microbe: "Microbes", animal: "Animaux" };
-function reqTagName(s) { return REQ_TAG[s] || tagName(s); }
+// Point 324 (24 décembre) : le nom d'un badge reste au singulier, comme partout ailleurs (« un badge Microbe », « 2 badges Animal ») ;
+// une seule carte officielle écrit « un badge Microbes et un badge Animaux », Julien ne garde pas ce pluriel.
 // Session 8, point 253 (validé par Julien) : prérequis de NT par rapport aux autres joueurs. Encadré jaune = minimum,
 // rouge = maximum. Vocabulaire officiel (Turmoil, politique des Rouges) : « le joueur avec le plus faible NT ».
 var TR_REFS = [["", "un nombre"], ["top", "le plus fort NT"], ["bottom", "le plus faible NT"], ["gapTop", "écart avec le plus fort NT"], ["gapBottom", "écart avec le plus faible NT"], ["each", "écart avec chaque autre joueur"]];
@@ -438,7 +437,7 @@ function reqSentence() {
         else extra.push("Nécessite que vous ayez joué " + most + ev);   // point 24
         return;
       }
-      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n !== 1 ? n + " badges " : "un badge ") + reqTagName(s);
+      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n !== 1 ? n + " badges " : "un badge ") + tagName(s);
       if (red) inPlay.push(tg.replace(/^un badge/, "1 badge"));
       else if (isMax) extra.push("Nécessite " + tg.replace(/^un badge/, "1 badge") + " ou moins");   // session 7, point 228
       else need.push(tg);

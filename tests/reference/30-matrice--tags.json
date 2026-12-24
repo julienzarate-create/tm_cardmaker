@@ -639,7 +639,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 badge Animaux ou moins.)",
+    "description": "(Nécessite 1 badge Animal ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -650,7 +650,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 badge Animaux ou moins",
+      "label": "Nécessite 1 badge Animal ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -682,7 +682,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite 2 badges Animaux.)",
+    "description": "(Nécessite 2 badges Animal.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -693,7 +693,7 @@
      "prerequis": {
       "amount": 2,
       "kind": "tag_min",
-      "label": "Nécessite 2 badges Animaux",
+      "label": "Nécessite 2 badges Animal",
       "tag": "animal"
      },
      "valeur": 0,
@@ -9359,7 +9359,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 badge Microbes ou moins.)",
+    "description": "(Nécessite 1 badge Microbe ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9370,7 +9370,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 badge Microbes ou moins",
+      "label": "Nécessite 1 badge Microbe ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -9402,7 +9402,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite 2 badges Microbes.)",
+    "description": "(Nécessite 2 badges Microbe.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9413,7 +9413,7 @@
      "prerequis": {
       "amount": 2,
       "kind": "tag_min",
-      "label": "Nécessite 2 badges Microbes",
+      "label": "Nécessite 2 badges Microbe",
       "tag": "microbe"
      },
      "valeur": 0,

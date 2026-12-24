@@ -9,6 +9,9 @@
 //  - Flèches ◀ ▶ : seuls le titre, l'ambiance et l'illustration changent (point 271) ; la mise en page n'est faite qu'au départ.
 //  - Commentaire par proposition (point 272), « Autre proposition » et « Variante de celle-ci » : ChatGPT reçoit tout ce qui a
 //    été proposé et tous les commentaires ; la nouvelle proposition s'ajoute à la suite.
+//  - Plusieurs images choisies (point 321) : la première s'ouvre et s'optimise ; les suivantes se préparent en coulisses, une à la
+//    fois et seulement quand la carte affichée n'attend plus rien, AVANCE_CARTES au plus après elle dans la bande. Leur place, leur
+//    première proposition et leurs avis sont posés à l'ouverture. Fiche : champ facultatif aOptimiser jusqu'à cette ouverture.
 //  - « Propositions d'avance » (Paramètres) : 0, 1, 2 ou 4, une après l'autre, seulement pour la carte affichée.
 // Mémoire : base du navigateur « tm_optim » (une fiche par carte de « Mes cartes ») ; l'original est gardé après validation.
 // Fiche de « Mes cartes » : champ facultatif aVerifier (vrai jusqu'à la coche verte). Rien de nouveau dans le RAW.
@@ -47,7 +50,7 @@
   }
   function garder(s) {
     var c = {}; Object.keys(s).forEach(function (k) { if (k.charAt(0) !== '_') c[k] = s[k]; });
-    return bdd('readwrite', function (o) { return o.put(c); }).catch(function (e) { console.warn('[TM] optimisation non gardée :', e); if (window.TMMemoire) TMMemoire.echec(e); });
+    return bdd('readwrite', function (o) { return o.put(c); }).then(function () { return true; }, function (e) { console.warn('[TM] optimisation non gardée :', e); if (window.TMMemoire) TMMemoire.echec(e); return false; });
   }
   function fiche(id) {
     if (!id) return Promise.resolve(null);
@@ -145,7 +148,7 @@
             if (r.flavor && p.ambiance && E.countLines(aLayers[r.flavor]) > 2) { var am2 = E.changerAmbiance(p.ambiance, null); if (am2) { s.memoAmbiance = am2.memo; s.ambianceLongue = am2.tropLongue; } }
           }
           else { remettrePlace(fixe); if (titre0) { var ti = aLayers[r.title]; ti.x = titre0[0]; ti.y = titre0[1]; ti.height = titre0[2]; } }
-          if (l ? !p.image.lum : p.lumiere) TMFinitions.luminosite(l || E.artLayer());
+          if (l ? !p.image.lum : p.lumiere) TMFinitions.reglageAuto(l || E.artLayer());   // point 322 : exactement le bouton « Réglage auto »
         } finally { undoHistory = hist; undoIndex = i; }
         if (s.ambianceLongue) toast('Texte d’ambiance trop long : même réduit, il touche un autre élément. Rien d’autre n’a été décalé, à toi de l’ajuster.');
         E.deselectAll(); drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory();
@@ -321,7 +324,7 @@
   // Sans connexion à l'IA, l'image est gardée telle quelle et le panneau le dit.
   function conserver(s, a) {
     var im = a.image, src = s.original.illustration;
-    return TMAtelier.agrandirEntiere(src.url).catch(function (e) { console.warn('[TM] agrandissement :', e); im.sansAgr = true; return { url: src.url, f: 1 }; }).then(function (r) {
+    return TMAtelier.agrandirEntiere(src.url, null, s.id === courante() ? null : (s.cadrage || {}).fenetre).catch(function (e) { console.warn('[TM] agrandissement :', e); im.sansAgr = true; return { url: src.url, f: 1 }; }).then(function (r) {
       im.url = r.url; if (r.f > 1) im.agr = r.f;
       if (src.sujet) { im.sujet = src.sujet; return null; }
       return TMFinitions.localiser(r.url).then(function (b) { if (b) im.sujet = b; });
@@ -335,7 +338,8 @@
     if (a.image.conservee) return conserver(s, a);
     var im = a.image, prompt = im.prompt + '. Art style: ' + im.style.consigne + '. ' + s.cadrage.regles;
     return A().drawOne(A().keyOai(), prompt, s.cadrage.taille).then(function (url) {
-      A().galAdd({ url: url, fr: im.fr, prompt: im.prompt, style: im.style });
+      if (s.id === courante()) A().galAdd({ url: url, fr: im.fr, prompt: im.prompt, style: im.style });
+      else im.galerie = true;   // carte préparée en coulisses : rangée dans l'Atelier à son ouverture
       return Promise.all([TMFinitions.chargerImage(url).then(function (x) { im.url = enJpeg(x, 0.93); }), TMFinitions.localiser(url).then(function (b) { if (b) im.sujet = b; })]);
     }).then(function () { a.etat = 'prete'; });
   }
@@ -347,14 +351,15 @@
   // ▶ sur la dernière proposition, quand plus rien n'arrive tout seul : il en demande une nouvelle.
   function suivDemande(s) { return s.pos >= 0 && s.pos === nbPretes(s) - 1 && !s._occupe && !s._applique && !s._demande && !s.erreur && nbPretes(s) >= voulu(s); }
   function prete(s, i) { return !!(s.associations[i] && s.associations[i].etat === 'prete'); }
-  function avancer(s) {
-    if (s._occupe || s.validee || s.erreur || courante() !== s.id) return;
+  // fond (point 321) : carte préparée en coulisses : une seule proposition, rien n'est posé. Rend une promesse (fin de l'étape).
+  function avancer(s, fond) {
+    if (s._occupe || s.validee || s.erreur || (!fond && courante() !== s.id)) return Promise.resolve();
     var k = 0; while (prete(s, k)) k++;
     var d = s._demande || null;   // point 272 : « Autre proposition » ou « Variante de celle-ci »
-    if (!d && k >= voulu(s)) { rendre(); return; }
+    if (!d && k >= (fond ? 1 : voulu(s))) { rendre(); return Promise.resolve(); }
     s._occupe = true; s._rang = k; s._cherche = !!d || !s.associations[k]; rendre();
     var a = d ? null : s.associations[k];
-    (a ? dessiner(s, a) : chercher(s, d)).then(function () {
+    return (a ? dessiner(s, a) : chercher(s, d)).then(function () {
       // Une proposition demandée est dessinée puis montrée dès qu'elle est prête, sauf si une autre a été choisie entre-temps.
       if (d) { s._demande = null; s.attendue = k + 1; s._depuis = d.pos; }
     }, function (e) {
@@ -363,7 +368,9 @@
     }).then(function () {
       s._occupe = false;
       if (s.validee) { garder(purger(s)); rendre(); return; }
-      garder(s);
+      var ecrite = garder(s);
+      if (s.id !== courante()) return fond ? ecrite.then(function (ok) { return s._occupe || s.id === courante() ? null : avancer(s, true).then(function () { return ok; }); }) : undefined;
+      if (s.aInstaller || s._installe) return;   // en cours d'ouverture : installer() pose la première proposition
       // La première arrive toute seule sur la carte ; « Autre proposition » aussi.
       if (prete(s, k) && ((s.pos < 0 && !s.surOriginal && k === 0) || (s.attendue === k + 1 && s.pos === (s._depuis === undefined ? k - 1 : s._depuis)))) return aller(s, k);
       avancer(s);
@@ -403,27 +410,95 @@
   }
 
   // ---------- Démarrer ----------
+  function cadrageIci() { return { regles: A().artRules(), taille: A().artSize(), fenetre: A().artFrameRect() }; }
+  function nouvelle(id, opt, orig) { return { id: id, options: opt, original: orig, associations: [], pos: -1, attendue: 0, erreur: null, validee: false, surOriginal: false }; }
   function demarrer() {
     var id = courante(); if (!id || !Object.keys(aLayers).length) { toast('Ouvre d’abord une carte.'); return Promise.resolve(); }
     return fiche(id).then(function (av) {
+      if (av && av.aInstaller) return installer(av);
       if (av && av._occupe) return;
-      var opt = cases(), s = { id: id, options: opt, original: av ? av.original : original(), associations: [], pos: -1, attendue: 0, erreur: null, validee: false, surOriginal: false };
-      memoire[id] = s; vue(true);
+      var s = nouvelle(id, cases(), av ? av.original : original());
+      memoire[id] = s;
+      return installer(s);
+    });
+  }
+  // Carte affichée : place, lumière, avis, puis les propositions (déjà prêtes si la carte a été préparée en coulisses).
+  function installer(s) {
+      if (s._installe) return Promise.resolve();
+      var opt = s.options;
+      delete s.aInstaller; s._installe = true; s.erreur = null; vue(true);
       if (window.TMLogos) TMLogos.poser();   // point 236 : logos d'extension des nouvelles cartes
       var utile = opt.titre || opt.ambiance || opt.illustration, pas = utile && !(A() && A().keyOai());
-      if (opt.titre || opt.ambiance || opt.illustration) s.actif = !pas;
+      if (utile) s.actif = !pas;
       return appliquer(s, { lumiere: true }, true).then(function (ok) {
-        if (!ok) return;
+        s._installe = false;
+        if (!ok) { s.aInstaller = true; if (_vu === s.id) _vu = null; return; }   // carte quittée entre-temps : reprise à sa prochaine ouverture
         s._place = signePlace();
-        s.cadrage = { regles: A().artRules(), taille: A().artSize() };
+        s.cadrage = cadrageIci();
         lancerAvis(s);
-        C().marquer({ aVerifier: true });
+        s.associations.forEach(function (a) { var im = a.image; if (im.galerie && im.url) { A().galAdd({ url: im.url, fr: im.fr, prompt: im.prompt, style: im.style }); delete im.galerie; } });
+        C().marquer({ aVerifier: true, aOptimiser: null });
         garder(s);
         if (pas) { s.erreur = 'Place optimisée. Pour les propositions de titre, d’ambiance et d’illustration, ajoute ta clé API OpenAI dans Paramètres.'; rendre(); return; }
         rendre();
-        if (utile) avancer(s);
-      });
+        if (!utile) return;
+        if (prete(s, 0) && s.pos < 0) return aller(s, 0);
+        avancer(s);
+      }, function (e) { s._installe = false; throw e; });
+  }
+
+  // ---------- Point 321 : les cartes suivantes, préparées en coulisses ----------
+  var AVANCE_CARTES = 4, _fond = null, _etats = {};   // _etats : id → 'prepa' | 'prete' | 'erreur'
+  function etatFond(id) { return { prepa: 'en préparation…', prete: 'prête', erreur: 'à optimiser' }[_etats[id]] || ''; }
+  function noterFond(id, e) { if (_etats[id] === e) return; _etats[id] = e; if (window.TMSeries) TMSeries.majBande(); }
+  // Appelé DANS la copie cachée du site (js/coulisses.js) : la carte y est construite et rangée, rien n'est écrit.
+  function lireIci(id, opt) {
+    return TMSeries.construire(id).then(function (r) {
+      if (r === false) throw new Error('la carte n’a pas pu être construite');
+      return C().attendrePret(20000);
+    }).then(function () {
+      if (window.TMLogos) TMLogos.poser();
+      var s = nouvelle(id, opt, original());
+      return appliquer(s, {}, true).then(function (ok) { if (!ok) throw new Error('la carte n’a pas pu être rangée'); s.cadrage = cadrageIci(); return JSON.stringify(s); });
     });
+  }
+  function lireEnCoulisses(id) {
+    var cadre = null;
+    function fermer() { if (cadre) cadre.remove(); cadre = null; }
+    return TMExportSerie.ouvrirCoulisses(function (f) { cadre = f; }).then(function (f) {
+      return Promise.race([f.contentWindow.TMOptim.lireIci(id, cases()), new Promise(function (ok, ko) { setTimeout(function () { ko(new Error('la lecture de la carte est trop longue')); }, 60000); })]);
+    }).then(function (t) { fermer(); return JSON.parse(t); }, function (e) { fermer(); throw e; });
+  }
+  function occupee() {
+    var id = courante(), s = memoire[id];
+    return !carteStable(id) || _vu !== id || !!(s && s.actif && !s.validee && !s.erreur && (s._occupe || s._applique || s._demande || s._installe || (s.pos < 0 && !s.surOriginal)));
+  }
+  // La prochaine carte à préparer : parmi les AVANCE_CARTES cartes à optimiser qui suivent la carte affichée dans la bande.
+  function suivante() {
+    if (_fond || window.TM_COULISSES || !C() || !A() || !A().keyOai() || occupee()) return;
+    if (window.TMExportSerie.enCours() || (window.TMBackup && TMBackup.enCours())) return;   // une seule copie cachée à la fois
+    var l = TMSeries.cartesVue(), i = l.map(function (c) { return c.id; }).indexOf(courante()); if (i < 0) return;
+    var c = l.slice(i + 1).filter(function (x) { return x.aOptimiser && !x.valide; }).slice(0, AVANCE_CARTES).filter(function (x) { return !_etats[x.id]; })[0];
+    if (c) preparer(c.id);
+  }
+  function preparer(id) {
+    _fond = id;
+    return fiche(id).then(function (s) {
+      if (s && (prete(s, 0) || !s.actif)) return s;   // déjà prête (site rouvert)
+      noterFond(id, 'prepa');
+      return (s ? Promise.resolve(s) : lireEnCoulisses(id).then(function (n) {
+        if (memoire[id] || id === courante()) return null;   // ouverte pendant la lecture : elle s'optimise à l'écran
+        var o = n.options; n.actif = !!(o.titre || o.ambiance || o.illustration); n.aInstaller = true;
+        return (memoire[id] = n);
+      })).then(function (n) {
+        if (!n || !n.actif || id === courante()) return n;
+        n.erreur = null; return avancer(n, true).then(function () { return n; });
+      });
+    }).then(function (s) {
+      noterFond(id, !s ? null : s.erreur ? 'erreur' : 'prete');
+      // Les images attendent dans la base du navigateur, pas dans la mémoire de la page.
+      if (s && id !== courante() && !s._occupe) return garder(s).then(function (ok) { if (ok && id !== courante() && !s._occupe && !s._installe) delete memoire[id]; });
+    }).catch(function (e) { console.warn('[TM] préparation en arrière-plan :', e); noterFond(id, 'erreur'); }).then(function () { _fond = null; });
   }
   function purger(s) {
     var garde = s.associations[s.pos];
@@ -492,10 +567,10 @@
       var a = b.getAttribute('data-o');
       if (a === 'prec') aller(s, s.pos - 1);
       else if (a === 'suiv' && prete(s, s.pos + 1)) aller(s, s.pos + 1);
-      else if (a === 'suiv') { if (!suivDemande(s)) return; if (!s.cadrage) s.cadrage = { regles: A().artRules(), taille: A().artSize() }; demander(s, 'autre'); avancer(s); rendre(); }
+      else if (a === 'suiv') { if (!suivDemande(s)) return; if (!s.cadrage) s.cadrage = cadrageIci(); demander(s, 'autre'); avancer(s); rendre(); }
       else if (a === 'autre' || a === 'variante' || a === 'encore') {
         s.erreur = null; s.validee = false; if (a !== 'encore') demander(s, a);
-        if (!s.cadrage) s.cadrage = { regles: A().artRules(), taille: A().artSize() };
+        if (!s.cadrage) s.cadrage = cadrageIci();
         avancer(s); rendre();
       }
       else if (a === 'critique') { s._critique = !s._critique; rendre(); }
@@ -582,7 +657,9 @@
       if (id !== courante()) return;
       vue(!!(s && s.actif && !s.validee && !s.vueFermee));   // l'écran avant / après revient avec une carte en cours d'optimisation
       rendre();
-      if (!s || !s.actif || s.validee) return;
+      if (s && s.aInstaller && !s.validee) return installer(s);
+      if (!s) return C().lire(id).then(function (r) { if (r && r.aOptimiser && !r.valide && id === courante()) return demarrer(); });   // ouverte avant d'être préparée
+      if (!s.actif || s.validee) return;
       if (s.pos < 0 && !s.surOriginal && prete(s, 0)) aller(s, 0); else if (_vue || (s.pos < 0 && !s.surOriginal)) avancer(s);
     });
   }
@@ -595,7 +672,7 @@
   }
   function bandeauHtml(carteOuverte) {
     var c = cases();
-    return '<button type="button" class="sb-b opt-b" data-a="optimiser-ajout" title="Tu choisis la carte (image ou RAW) ; le site la lit, range la place, puis propose un titre, une ambiance et une nouvelle illustration. Les avis de Claude et de ChatGPT partent tout seuls.">Ajouter une carte et l’optimiser' + TMCost.indice('associations', 1, prixTout() + TMCost.moyenne('import')) + '</button>' +
+    return '<button type="button" class="sb-b opt-b" data-a="optimiser-ajout" title="Tu choisis une ou plusieurs cartes (image ou RAW) ; le site les lit, range la place, puis propose un titre, une ambiance et une nouvelle illustration. Les avis de Claude et de ChatGPT partent tout seuls.">Ajouter une carte et l’optimiser' + TMCost.indice('associations', 1, prixTout() + TMCost.moyenne('import')) + '</button>' +
       (carteOuverte ? '<button type="button" class="sb-b opt-b" data-a="optimiser" title="Même chose sur la carte affichée">Optimiser cette carte' + TMCost.indice('associations', 1, prixTout()) + '</button>' : '') +
       '<span class="opt-cases" title="Ce que l’optimisation a le droit de changer (choix gardé)">' + [['titre', 'Titre'], ['ambiance', 'Ambiance'], ['illustration', 'Illustration']].map(function (x) {
         return '<label><input type="checkbox" data-opt-case="' + x[0] + '"' + (c[x[0]] ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</span>';
@@ -605,13 +682,20 @@
     var c = cases(); c[k] = ev.target.checked; lsSet(LS_CASES, JSON.stringify(c)); if (window.TMSeries) TMSeries.majBande();
   });
   function ajouter() {
-    var fi = document.createElement('input'); fi.type = 'file'; fi.id = 'opt-fichier'; fi.accept = 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp'; fi.style.display = 'none';
-    fi.onchange = function () { var f = fi.files && fi.files[0]; fi.remove(); if (f) importer(f); };
+    var fi = document.createElement('input'); fi.type = 'file'; fi.id = 'opt-fichier'; fi.multiple = true; fi.accept = 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp'; fi.style.display = 'none';
+    fi.onchange = function () { var l = Array.prototype.slice.call(fi.files || []); fi.remove(); if (l.length) importer(l); };
     document.body.appendChild(fi); fi.click();
   }
+  // f : un fichier, ou plusieurs (point 321). Plusieurs : la première carte s'ouvre et s'optimise dès qu'elle est lue (suivre()).
   function importer(f) {
-    var s = TMSeries.serieVue();
-    return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers([f], s ? { serie: s, aLaSuite: true, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
+    var s = TMSeries.serieVue(), l = [].concat(f);
+    if (l.length > 1) return Promise.all([C().series(), C().enregistrer(true)]).then(function (r) {
+      // Aucune carte affichée : la série choisie est celle de la prochaine carte.
+      if (!s && Object.keys(aLayers).length < 2 && window.TMNum) s = C().ficheDeCode(r[0], TMNum.etat().compteurs.serie || '') || null;
+      var o = { sansQuestion: true, optimiser: { avance: AVANCE_CARTES, prix: prixTout() } }; if (s) { o.serie = s; o.aLaSuite = true; }
+      return TMSeries.importerFichiers(l, o);
+    });
+    return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers(l, s ? { serie: s, aLaSuite: true, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
       var lot = TMSeries.lot(), it = lot && lot.items && lot.items[0];
       if (!it || !it.id || it.etat === 'erreur') return;
       return (courante() === it.id ? Promise.resolve() : TMSeries.construire(it.id)).then(demarrer);
@@ -632,9 +716,9 @@
     el('optim-suivante').checked = cocheSuivante();
     el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? '1' : null); };
   }
-  function init() { panneau(); reglages(); setInterval(suivre, 700); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
+  function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMOptim = { demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
+  window.TMOptim = { lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
     cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
 })();

@@ -1,0 +1,92 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "appels": {
+   "associations": 5,
+   "images": 5,
+   "lectures": 7
+  },
+  "apres": [
+   "à vérifier",
+   "à vérifier (affichée)",
+   "prête",
+   "prête",
+   "prête",
+   "prête",
+   "à optimiser"
+  ],
+  "apresF5": [
+   [
+    "à vérifier",
+    "à vérifier (affichée)",
+    "prête",
+    "prête",
+    "prête",
+    "prête",
+    "à optimiser"
+   ],
+   0
+  ],
+  "associationsEnPlus": 1,
+  "carteAfficheeIntacte": true,
+  "derniere": [
+   [
+    "à vérifier",
+    "à vérifier",
+    "prête",
+    "prête",
+    "prête",
+    "prête",
+    "à vérifier (affichée)"
+   ],
+   1
+  ],
+  "deuxieme": {
+   "dessin": true,
+   "ecran": true,
+   "place": true,
+   "position": 0,
+   "propositions": [
+    "prete",
+    "idee"
+   ],
+   "titre": "CAMÉLÉONS MOLÉCULAIRES 2"
+  },
+  "fichiers": [
+   "B01 zebre.jpg",
+   "B02 b2.jpg",
+   "B03 a1.jpg",
+   "B04 c9.jpg",
+   "B05 d.jpg",
+   "B06 e.jpg",
+   "B07 f.jpg"
+  ],
+  "plusieurs": true,
+  "quatreDavance": [
+   "à vérifier (affichée)",
+   "prête",
+   "prête",
+   "prête",
+   "prête",
+   "à optimiser",
+   "à optimiser"
+  ],
+  "question": [
+   "✕",
+   "Confirmation",
+   "7 cartes à ajouter à la série « Bio » et à optimiser, dans cet ordre :",
+   "1. zebre.jpg",
+   "2. b2.jpg",
+   "3. a1.jpg",
+   "4. c9.jpg",
+   "5. d.jpg",
+   "6. e.jpg",
+   "7. f.jpg",
+   "Toutes les cartes sont lues d’abord. Les propositions se préparent ensuite une carte après l’autre, 4 cartes d’avance au plus : la suite reprend quand tu avances. Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.",
+   "Ajouter et optimiser",
+   "≈ 2,33 €",
+   "Annuler"
+  ],
+  "rienAvantOui": 0
+ }
+}

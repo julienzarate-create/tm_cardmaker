@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avec un encadré posé à la main": {
+   "avecPrerequis": [],
+   "encadreSeulRetire": [
+    "l’encadré du prérequis du haut manque déjà dans la carte de « Mes cartes »"
+   ],
+   "reste": [
+    "requisites/min_medium"
+   ],
+   "toutRetire": []
+  },
+  "simple": {
+   "avecPrerequis": [],
+   "encadreSeulRetire": [
+    "l’encadré du prérequis du haut manque déjà dans la carte de « Mes cartes »"
+   ],
+   "reste": [],
+   "toutRetire": []
+  }
+ }
+}
