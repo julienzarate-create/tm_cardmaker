@@ -118,12 +118,12 @@
    },
    {
     "calque": {
-     "_autoFull": "(Gagnez 1 plante. Placez une tuile Océan.)",
-     "_autoText": "(Gagnez 1 plante. Placez une tuile Océan.)",
+     "_autoFull": "(Gagnez 1 plante et placez une tuile Océan.)",
+     "_autoText": "(Gagnez 1 plante et placez une tuile Océan.)",
      "_evit": -12,
      "_evitBord": -4,
      "color": "#000000",
-     "data": "(Gagnez 1 plante. Placez une tuile Océan.)",
+     "data": "(Gagnez 1 plante et placez une tuile Océan.)",
      "font": "Pagella",
      "height": 28,
      "justify": "left",
@@ -394,7 +394,7 @@
   "modele": "green_normal",
   "textes": {
    "cost": "10",
-   "description": "(Gagnez 1 plante. Placez une tuile Océan.)",
+   "description": "(Gagnez 1 plante et placez une tuile Océan.)",
    "effects": [],
    "flavor": "",
    "flavorId": "dragdropdiv8",

@@ -534,7 +534,7 @@
       "requirement": {
        "amount": 4,
        "kind": "oxygen_min",
-       "label": "Nécessite un niveau d’oxygène d’au moins 4%",
+       "label": "Nécessite au moins 4% d’oxygène",
        "tag": null
       },
       "scaling": null,

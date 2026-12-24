@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avant": {
+   "bandeau": false,
+   "devant": true,
+   "fichier": "Valider la carte rgb(185, 223, 189)",
+   "sousLaCarte": true
+  },
+  "devalidee": {
+   "bandeau": false,
+   "devant": true,
+   "fichier": "Valider la carte rgb(185, 223, 189)",
+   "sousLaCarte": true
+  },
+  "revalidee": {
+   "bandeau": false,
+   "devant": true,
+   "fichier": "Carte validée ✓ rgb(31, 107, 44)",
+   "sousLaCarte": false
+  },
+  "validee": {
+   "bandeau": false,
+   "devant": true,
+   "fichier": "Carte validée ✓ rgb(31, 107, 44)",
+   "sousLaCarte": false
+  }
+ }
+}

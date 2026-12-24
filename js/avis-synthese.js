@@ -35,14 +35,16 @@
     if (extra) Object.keys(extra).forEach(function (k) { p[k] = extra[k]; req.push(k); });
     return { type: 'object', additionalProperties: false, required: req, properties: p };
   }
+  function s1() { return { type: 'string' }; }
   function schema() {
     var ctl = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['element', 'statut', 'note'],
       properties: { element: { type: 'string', enum: ELEMENTS }, statut: { type: 'string', enum: STATUTS }, note: { type: 'string' } } } };
-    return { type: 'object', additionalProperties: false, required: ['style', 'verdict', 'resume', 'cartes', 'equilibrage', 'jouer', 'composition', 'coherence'],
+    return { type: 'object', additionalProperties: false, required: ['style', 'verdict', 'resume', 'cartes', 'proche', 'equilibrage', 'jouer', 'composition', 'coherence'],
       properties: { style: { type: 'string', enum: STYLES }, verdict: { type: 'string' },
         resume: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['changement', 'quoi', 'valeur', 'pourquoi'],
           properties: { changement: { type: 'string' }, quoi: { type: 'string', enum: QUOI.concat(['autre']) }, valeur: { type: 'string' }, pourquoi: { type: 'string' } } } },
         cartes: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['cite', 'anglais'], properties: { cite: { type: 'string' }, anglais: { type: 'string' } } } },
+        proche: { type: 'object', additionalProperties: false, required: ['effet', 'differences', 'prix'], properties: { effet: s1(), differences: { type: 'array', items: s1() }, prix: s1() } },
         equilibrage: sec(), jouer: sec(), composition: sec(), coherence: sec({ controles: ctl }) } };
   }
   function consigne() {
@@ -51,6 +53,7 @@
       '"synthese.verdict" : ton verdict d’ensemble en UNE ligne (12 mots au plus). "synthese.style" : atypique, originale, classique ou banale.',
       '"synthese.resume" : ce que le créateur lit EN PREMIER à côté de sa carte. Tableau VIDE si tu valides la carte telle quelle (c’est le cas normal d’une bonne carte : ne cherche pas la petite bête). Sinon le SEUL changement qui compte vraiment (deux au grand maximum) : "changement" = l’ordre en 4 à 10 mots avec l’ancienne valeur (ex. « mettre le coût à 6 au lieu de 9 ») ; "quoi" = titre, cout, ambiance, ou autre si le site ne peut pas le faire d’un clic ; "valeur" = la nouvelle valeur seule (vide si autre) ; "pourquoi" = une ou deux phrases simples.',
       '"synthese.cartes" : TOUTES les cartes et corporations officielles que tu nommes dans ton avis, une entrée par carte : "cite" = le nom exactement comme tu l’as écrit, "anglais" = son nom anglais officiel exact (ex. « Mangeurs de régolithe » → "Regolith Eaters"). Écris leur nom français complet, sans mélanger les langues ni abréger. Tableau vide si tu n’en nommes aucune.',
+      '"synthese.proche" : ma carte comparée à la CARTE OFFICIELLE LA PLUS PROCHE donnée avec la carte (elle seule, avec ses données exactes ; c’est ainsi que je fixe mes coûts). "effet" = ce que fait cette carte officielle, en français, 4 à 14 mots. "differences" = 1 à 4 différences de MA carte avec elle, une par ligne, 3 à 10 mots, chacune avec ce qu’elle vaut (ex. « 1 plante de plus : +2 M€ », « prérequis plus dur : −1 M€ ») ; dis-le si elle n’est pas vraiment proche. "prix" = le coût qui en découle, en une ligne (ex. « 11 + 2 − 1 : 12 M€ »). Si le changement de "resume" est un coût, il doit être cohérent avec ce prix. Textes et tableau vides si aucune carte n’est donnée.',
       'Quatre sections, chacune avec : "ok" = true (✔ rien d’important à corriger) ou false (✘ un vrai problème) ; "puces" = 1 à 3 puces d’une ligne, les plus importantes d’abord (jamais plus de 3) ;',
       '"solution" = TOUJOURS une solution concrète en une ligne qui commence par « Je mettrais » (ou « Je garderais tel quel, sauf… » si tout va bien) : quoi changer exactement (coût, icône, badge, prérequis, titre, texte, illustration) ;',
       '"appliquer" = 0 à 2 changements de ta solution que le site fait d’un clic : quoi = "titre" (valeur = le titre proposé seul, sans guillemets), "cout" (valeur = le nouveau coût en M€, un nombre entier) ou "ambiance" (valeur = le texte d’ambiance complet proposé, sans guillemets). Liste vide si la solution n’est aucun de ces changements (ex. « reformuler l’effet »).',
@@ -87,6 +90,8 @@
     if (!s || typeof s !== 'object') return null;
     var o = { style: STYLES.indexOf(s.style) >= 0 ? s.style : '', verdict: String(s.verdict || ''),
       equilibrage: nettoyerSec(s.equilibrage), jouer: nettoyerSec(s.jouer), composition: nettoyerSec(s.composition), coherence: nettoyerSec(s.coherence, true) };
+    // Point 325 (facultatif : un avis plus ancien n'en a pas) ; « carte » = nom anglais de la carte choisie par le site.
+    if (s.proche && typeof s.proche === 'object') o.proche = { carte: String(s.proche.carte || ''), effet: String(s.proche.effet || '').trim(), differences: (Array.isArray(s.proche.differences) ? s.proche.differences : []).map(function (d) { return String(d || '').trim(); }).filter(Boolean).slice(0, 4), prix: String(s.proche.prix || '').trim() };
     if (Array.isArray(s.cartes)) o.cartes = s.cartes.filter(function (x) { return x && (x.cite || x.anglais); }).map(function (x) { return { cite: String(x.cite || '').trim(), anglais: String(x.anglais || '').trim() }; });
     if (Array.isArray(s.resume)) o.resume = s.resume.filter(function (x) { return x && String(x.changement || '').trim(); }).slice(0, 2).map(function (x) {
       var a = nettoyerApp([{ quoi: x.quoi, valeur: x.valeur }])[0] || null;
@@ -130,6 +135,7 @@
       }
       if (x.solution) h.push('<div class="sy-sol">→ ' + esc(x.solution) + '</div>');
       if (opt.appliquer && x.appliquer && x.appliquer.length) h.push('<div class="sy-apps">' + x.appliquer.map(function (a) { return boutonApp(a, opt.source); }).join('') + '</div>');
+      if (d[0] === 'equilibrage' && window.TMProches) h.push(TMProches.encadre(s, opt.proche));   // point 325
       h.push(detailsHtml(x.details, (opt.extra || {})[d[0]]));
       h.push('</div>');
       if (d[0] === 'coherence' && opt.apres) h.push(opt.apres);

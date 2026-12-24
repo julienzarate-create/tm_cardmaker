@@ -40,6 +40,14 @@
     "Fermer"
    ]
   },
+  "question": [
+   "✕",
+   "Confirmation",
+   "La carte B02 PLUIE DE GLACE n’est pas validée.",
+   "Sûr de vouloir tout exporter ?",
+   "Tout exporter",
+   "Annuler"
+  ],
   "secours": {
    "role": "alert",
    "texte": [

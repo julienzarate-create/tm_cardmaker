@@ -190,7 +190,7 @@
      "x": 207,
      "y": 716
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -847,7 +847,7 @@
      "x": 181,
      "y": 667
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2265,7 +2265,7 @@
      "x": 195,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2931,7 +2931,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Devenez Président.)",
+    "description": "(Gagnez 1 acier et devenez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2987,7 +2987,7 @@
      "x": 207,
      "y": 698
     },
-    "description": "(Placez une tuile Cité. Devenez Président. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, devenez Président et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3823,7 +3823,7 @@
      "x": 207,
      "y": 716
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4579,7 +4579,7 @@
      "x": 207,
      "y": 713
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5308,7 +5308,7 @@
      "x": 207,
      "y": 716
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5946,7 +5946,7 @@
      "x": 285,
      "y": 519
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6596,7 +6596,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans n’importe quel parti.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6652,7 +6652,7 @@
      "x": 207,
      "y": 698
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans n’importe quel parti. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans n’importe quel parti, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7471,7 +7471,7 @@
      "x": 240,
      "y": 545
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8829,7 +8829,7 @@
      "x": 207,
      "y": 727
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9459,7 +9459,7 @@
      "x": 180,
      "y": 693
     },
-    "description": "(Gagnez 1 acier. Devenez le premier joueur à la génération suivante.)",
+    "description": "(Gagnez 1 acier et devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9507,7 +9507,7 @@
      "x": 389,
      "y": 714
     },
-    "description": "(Placez une tuile Cité. Devenez le premier joueur à la génération suivante. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, devenez le premier joueur à la génération suivante et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10289,7 +10289,7 @@
      "x": 207,
      "y": 710
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11164,7 +11164,7 @@
      "x": 207,
      "y": 687
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 influence et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 influence et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12083,7 +12083,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 M€ et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 M€ et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14403,7 +14403,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Devenez chef d’un parti.)",
+    "description": "(Gagnez 1 acier et devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14459,7 +14459,7 @@
      "x": 207,
      "y": 698
     },
-    "description": "(Placez une tuile Cité. Devenez chef d’un parti. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, devenez chef d’un parti et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15349,7 +15349,7 @@
      "x": 207,
      "y": 716
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16121,7 +16121,7 @@
      "x": 207,
      "y": 706
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16819,7 +16819,7 @@
      "x": 207,
      "y": 710
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17601,7 +17601,7 @@
      "x": 353,
      "y": 705
     },
-    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire). Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire). Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18375,7 +18375,7 @@
      "x": 312,
      "y": 709
     },
-    "description": "(Placez une tuile Cité. Volez 1 plante à n’importe quel joueur.)",
+    "description": "(Placez une tuile Cité et volez 1 plante à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

@@ -327,6 +327,60 @@ function applyAst(l, c) {
   var sep = /^(Y COMPRIS|SAUF)\b/i.test(t) ? ", " : " ";
   return { imp: c.imp + sep + t, inf: c.inf + sep + t };
 }
+// ---------- Point 331 (24 décembre 2026) : la règle choisie change TOUJOURS le texte ----------
+// Une astérisque posée aimant coupé n'était reliée à aucune icône : elle est reliée à l'icône à côté de laquelle elle est posée.
+// astVoisine(a) : l'icône reliée, sinon celle à côté de laquelle l'astérisque est posée.
+function astVoisine(a) {
+  if (!isAst(a) || !vertical()) return null;
+  var lie = astTarget(a); if (lie) return lie;
+  var r = rectOf(a), t = nearestIcon(r.x + r.w / 2, r.y + r.h / 2, idOf(a)); if (!t || astsOf(t).length) return null;
+  var b = rectOf(t);
+  // Seulement près du bord droit de l'icône, à la hauteur de sa moitié haute (la place d'une astérisque) ; ailleurs elle reste libre.
+  if (Math.abs(r.x + r.w / 2 - b.x - b.w) > 45 || r.y + r.h / 2 < b.y - 45 || r.y + r.h / 2 > b.y + b.h * 0.6) return null;
+  return t;
+}
+function rattacher(a) {
+  var t = astVoisine(a); if (!t || astTarget(a)) return;
+  a._ast = Object.assign({ rule: "", m: "after" }, a._ast, { t: uidOf(t) });
+}
+function motif(txt) { return txt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[’']/g, "[’']").replace(/\s+/g, "\\s+"); }
+// Texte repris d'une image ou tapé à la main (jamais réécrit d'office), ou aimant coupé : seuls les mots de la règle y changent.
+// avant, apres : phrase de l'icône avec l'ancienne et la nouvelle règle. Rend le nouveau texte, ou null si la phrase n'y est pas.
+function changerPhrase(txt, avant, apres, mots) {
+  var paires = [["imp", "imp"], ["inf", "inf"]], out = null;
+  paires.some(function (p) {
+    if (!avant[p[0]] || !apres[p[1]]) return false;
+    var re = new RegExp(motif(avant[p[0]]) + "(?![\\wà-ÿ])", "i"), m = re.exec(txt); if (!m) return false;
+    var neuf = apres[p[1]]; if (m[0].charAt(0) === m[0].charAt(0).toLowerCase()) neuf = neuf.charAt(0).toLowerCase() + neuf.slice(1);
+    out = txt.slice(0, m.index) + neuf + txt.slice(m.index + m[0].length); return true;
+  });
+  if (out !== null || !mots) return out;
+  // Tournure différente : dans la phrase qui pose ou retire cette ressource, seul l'endroit (« sur cette carte ») change.
+  var lieu = /((?:sur|de|à)\s+)(?:cette\s+carte|(?:une\s+autre|n[’']importe\s+quelle)\s+carte(?:\s+(?:v[ée]nus|animal|avec\s+une\s+ressource))?)/i;
+  var neuf2 = /(?:sur|de) ((?:cette carte|UNE AUTRE|N’IMPORTE QUELLE).*)$/.exec(apres.imp || ""); if (!neuf2) return null;
+  var re2 = new RegExp("\\b(?:ajout|plac|retir|dépens|gagn)[^.]*?(?:" + mots.map(motif).join("|") + ")(?![\\wà-ÿ])[^.]*?" + lieu.source, "i"), m2 = re2.exec(txt); if (!m2) return null;
+  var bout = lieu.exec(m2[0]); while (lieu.exec(m2[0].slice(bout.index + bout[0].length))) { var s = lieu.exec(m2[0].slice(bout.index + bout[0].length)); s.index += bout.index + bout[0].length; bout = s; }
+  var i = m2.index + bout.index;
+  return txt.slice(0, i) + bout[1] + neuf2[1] + txt.slice(i + bout[0].length);
+}
+// Change la règle d'une astérisque de l'icône t (fn), puis le texte : réécrit s'il est automatique, sinon seulement la phrase concernée.
+function ecrireRegle(t, fn) {
+  var bloc = t && t.type === "block", avant = bloc ? clauseFor(t) : null;
+  function textes() { var r = roles(), l = effectTexts().map(idOf); if (r.description) l.unshift(r.description); return l; }
+  var lus = textes().map(function (id) { return L(id).data; });
+  fn();
+  E.refreshTexts(); fixDescription();
+  var apres = bloc ? clauseFor(t) : null, change = !!(avant && apres && avant.imp !== apres.imp);
+  if (change && !textes().some(function (id, i) { return aPlat(L(id).data) !== aPlat(lus[i]); })) {
+    var liste = textes(); if (topRowOf(t)) liste.push(liste.shift());
+    var fait = liste.some(function (id) {
+      var neuf = changerPhrase(String(L(id).data || ""), avant, apres, CARD_RES[src(t)] ? motRes(src(t)) : null);
+      return neuf !== null && E.majTexte(id, neuf);
+    });
+    if (!fait) toast("Le texte de la carte ne contient pas la phrase de cette icône : clique sur « Écrire les textes » pour le réécrire avec la règle de l’astérisque.");
+  }
+  drawProject(); saveToHistory();
+}
 // Menu de l'astérisque sélectionnée : sous l'astérisque, comme la pastille ◀ n ▶.
 function astMenuEl() {
   var el = $("ast-menu");
@@ -342,8 +396,8 @@ function updateAstMenu() {
   var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
   if (!isAst(a) || dragging || !vertical()) { if (el) el.style.display = "none"; return; }
   el = astMenuEl();
-  var t = astTarget(a), kind = astKind(t), rules = AST_RULES[kind] || [];
-  var key = id + "|" + (a._ast ? a._ast.t + a._ast.rule : "") + "|" + kind;
+  var t = astVoisine(a), kind = astKind(t), rules = AST_RULES[kind] || [];
+  var key = id + "|" + (a._ast ? a._ast.t + a._ast.rule : "") + "|" + kind + (t ? idOf(t) : "");
   if (el._key !== key) {
     el._key = key; el.innerHTML = "";
     var sel = document.createElement("select");
@@ -357,20 +411,27 @@ function updateAstMenu() {
       sel.value = known ? "r" + rules.map(function (r) { return r.t; }).indexOf(a._ast.rule) : "cur";
     }
     sel.onchange = function () {
+      rattacher(a);   // reliée au moment du choix : tant qu'on n'a rien choisi, elle reste où elle est
       if (!a._ast) a._ast = { t: t ? uidOf(t) : "", rule: "" };
       var oldRule = a._ast.rule || "";
       if (sel.value === "free") {
         TMDialogue.demander("Règle de l’astérisque (elle sera écrite en MAJUSCULES dans la description) :", a._ast.rule || "", "Astérisque").then(function (v) {
           if (v === null) { el._key = ""; return; }
-          a._ast.rule = v.trim().toUpperCase(); a._ast.m = "after";
-          syncAstIcon(a, oldRule);
-          E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+          ecrireRegle(t, function () {
+            a._ast.rule = v.trim().toUpperCase(); a._ast.m = "after";
+            // « SUR UNE AUTRE CARTE » tapé à la main vaut la règle du menu : il remplace « sur cette carte ».
+            var ou = kind === "cardres" && /^(?:SUR |DE |À )?((?:UNE AUTRE|N[’']IMPORTE QUELLE)(?: AUTRE)? CARTE.*)$/.exec(a._ast.rule);
+            if (ou) { a._ast.rule = ou[1].replace("'", "’"); a._ast.m = "where"; }
+            syncAstIcon(a, oldRule);
+          });
         });
         return;
-      } else if (sel.value.charAt(0) === "r") { var r = rules[Number(sel.value.slice(1))]; a._ast.rule = r.t; a._ast.m = r.m || "after"; }
-      else if (sel.value === "") a._ast.rule = "";
-      syncAstIcon(a, oldRule);
-      E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+      }
+      ecrireRegle(t, function () {
+        if (sel.value.charAt(0) === "r") { var r = rules[Number(sel.value.slice(1))]; a._ast.rule = r.t; a._ast.m = r.m || "after"; }
+        else if (sel.value === "") a._ast.rule = "";
+        syncAstIcon(a, oldRule);
+      });
     };
     el.appendChild(sel);
   }

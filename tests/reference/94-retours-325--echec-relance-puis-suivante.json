@@ -1,0 +1,33 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cleRefusee": {
+   "erreur": "Clé OpenAI refusée : vérifie-la dans ⚙️ Paramètres → Clés API. Message d’origine : « x » (code 401).",
+   "titres": [
+    "Le Chant des mimes : prete",
+    "Le Chant des mimes 2 : prete",
+    "Caméléons moléculaires 3 : idee",
+    "Le Chant des mimes 3 : idee"
+   ]
+  },
+  "demandes": [
+   "a colony Caméléons mol : 500",
+   "a colony Caméléons mol : 500",
+   "a colony Le Chant des ",
+   "a colony Caméléons mol : 500",
+   "a colony Caméléons mol : 500",
+   "a colony Le Chant des "
+  ],
+  "demandesCle": [
+   "a colony Caméléons mol : 401"
+  ],
+  "passeALaSuivante": {
+   "erreur": null,
+   "titres": [
+    "Le Chant des mimes : prete",
+    "Le Chant des mimes 2 : prete"
+   ]
+  },
+  "recherches": 3
+ }
+}

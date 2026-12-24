@@ -221,8 +221,9 @@
       if (fiche.attente) return o;
       var avant = JSON.parse(fiche.json), d = TMComparaison.differences(avant, ecrits);
       if (alertes.length) d = d.filter(function (t) { return !/^(illustration|image importée) absente$/.test(t); });   // déjà dit : image introuvable
-      if (d.length) alertes.push('différente de la carte de « Mes cartes » : ' + d.slice(0, 5).join(', ') + (d.length > 5 ? ', et ' + (d.length - 5) + ' autres' : ''));
-      TMComparaison.manques(avant).forEach(function (m) { alertes.push(m); });
+      if (d.length) alertes.push('le fichier est différent de la carte de la bande : ' + d.slice(0, 5).join(', ') + (d.length > 5 ? ', et ' + (d.length - 5) + ' autres' : ''));
+      // Point 327 : une carte regardée puis validée telle quelle n'est plus jamais signalée pour ce qu'elle contient.
+      if (!(fiche.valide && fiche.valideSig && fiche.valideSig === TMComparaison.signature(avant, fiche.images))) TMComparaison.manques(avant).forEach(function (m) { alertes.push(m); });
       return o;
     });
   }

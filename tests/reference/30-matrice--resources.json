@@ -212,7 +212,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Augmentez votre NT de 1.)",
+    "description": "(Gagnez 1 acier et augmentez votre NT de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -271,7 +271,7 @@
      "x": 207,
      "y": 695
     },
-    "description": "(Placez une tuile Cité. Augmentez votre NT de 1. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, augmentez votre NT de 1 et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1170,7 +1170,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource activiste sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource activiste sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1229,7 +1229,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource activiste sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource activiste sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2124,7 +2124,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource agenda sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource agenda sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2183,7 +2183,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource agenda sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource agenda sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3074,7 +3074,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 animal sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 animal sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3133,7 +3133,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 animal sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 animal sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4018,7 +4018,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 astéroïde sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 astéroïde sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4077,7 +4077,7 @@
      "x": 388,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 astéroïde sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 astéroïde sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5025,7 +5025,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 ressource bâtiment et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 ressource bâtiment et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5930,7 +5930,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource de camp sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource de camp sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5989,7 +5989,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource de camp sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource de camp sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6882,7 +6882,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Piochez 1 carte.)",
+    "description": "(Gagnez 1 acier et piochez 1 carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6941,7 +6941,7 @@
      "x": 207,
      "y": 688
     },
-    "description": "(Placez une tuile Cité. Piochez 1 carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, piochez 1 carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7836,7 +7836,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Piochez 1 carte Corporation.)",
+    "description": "(Gagnez 1 acier et piochez 1 carte Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7895,7 +7895,7 @@
      "x": 375,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Piochez 1 carte Corporation. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, piochez 1 carte Corporation et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8790,7 +8790,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Piochez 1 carte Prélude.)",
+    "description": "(Gagnez 1 acier et piochez 1 carte Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8849,7 +8849,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Piochez 1 carte Prélude. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, piochez 1 carte Prélude et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9744,7 +9744,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Construisez une Cathédrale dans une Cité.)",
+    "description": "(Gagnez 1 acier et construisez une Cathédrale dans une Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9803,7 +9803,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Construisez une Cathédrale dans une Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, construisez une Cathédrale dans une Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10702,7 +10702,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource clone sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource clone sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10761,7 +10761,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource clone sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource clone sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11652,7 +11652,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource donnée sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource donnée sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11711,7 +11711,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource donnée sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource donnée sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12600,7 +12600,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource Diplomatie sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource Diplomatie sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12659,7 +12659,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource Diplomatie sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource Diplomatie sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13554,7 +13554,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource directeur sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource directeur sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13613,7 +13613,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource directeur sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource directeur sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14504,7 +14504,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource maladie sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource maladie sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14563,7 +14563,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource maladie sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource maladie sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15511,7 +15511,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 type de ressource différente et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 type de ressource différente et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16412,7 +16412,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource chasseur sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource chasseur sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16471,7 +16471,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource chasseur sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource chasseur sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17356,7 +17356,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 flotteur sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 flotteur sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17415,7 +17415,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 flotteur sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 flotteur sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18300,7 +18300,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource graphène sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource graphène sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18359,7 +18359,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource graphène sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource graphène sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19307,7 +19307,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 ressource handicap et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 ressource handicap et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20267,7 +20267,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 chaleur et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 chaleur et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21162,7 +21162,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource hydroélectrique sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource hydroélectrique sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21221,7 +21221,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource hydroélectrique sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource hydroélectrique sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22110,7 +22110,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource journalisme sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource journalisme sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22169,7 +22169,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource journalisme sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource journalisme sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23060,7 +23060,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 microbe sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 microbe sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23119,7 +23119,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 microbe sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 microbe sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24067,7 +24067,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 ressource « 1 » et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 ressource « 1 » et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24968,7 +24968,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource minerai sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource minerai sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25027,7 +25027,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource minerai sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource minerai sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25971,7 +25971,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 2 plantes.)",
+    "description": "(Placez une tuile Cité et gagnez 2 plantes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26929,7 +26929,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 ressource politique et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 ressource politique et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27887,7 +27887,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 énergie et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 énergie et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29734,7 +29734,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource radiation sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource radiation sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29793,7 +29793,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource radiation sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource radiation sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30682,7 +30682,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource de Sauvegarde sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource de Sauvegarde sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30741,7 +30741,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource de Sauvegarde sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource de Sauvegarde sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -31632,7 +31632,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource Science sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource Science sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -31691,7 +31691,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource Science sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource Science sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32580,7 +32580,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource graine sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource graine sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32639,7 +32639,7 @@
      "x": 388,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource graine sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource graine sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33534,7 +33534,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource robot spécialisé sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource robot spécialisé sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33593,7 +33593,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource robot spécialisé sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource robot spécialisé sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34543,7 +34543,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 acier et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 acier et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -35442,7 +35442,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource chaîne d’approvisionnement sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource chaîne d’approvisionnement sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -35501,7 +35501,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource chaîne d’approvisionnement sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource chaîne d’approvisionnement sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -36451,7 +36451,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 titane et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 titane et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37350,7 +37350,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource outil sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource outil sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37409,7 +37409,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource outil sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource outil sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38304,7 +38304,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource habitat vénusien sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource habitat vénusien sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38363,7 +38363,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource habitat vénusien sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource habitat vénusien sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39258,7 +39258,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 ressource article sur cette carte.)",
+    "description": "(Gagnez 1 acier et ajoutez 1 ressource article sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39317,7 +39317,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 ressource article sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité, ajoutez 1 ressource article sur cette carte et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -40267,7 +40267,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 ressource de votre choix et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 ressource de votre choix et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -41221,7 +41221,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 ressource standard et 1 plante.)",
+    "description": "(Placez une tuile Cité, et gagnez 1 ressource standard et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

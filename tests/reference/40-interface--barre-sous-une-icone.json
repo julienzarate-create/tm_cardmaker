@@ -2,7 +2,7 @@
  "erreursJs": [],
  "resultat": {
   "badgeCorps": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button «  » (Badges en jeu / des adversaires (fond rouge))",
@@ -10,7 +10,7 @@
   ],
   "badgeHaut": null,
   "badgePrerequis": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button «  » (En jeu : compte les éléments de tous les joueurs (fond rouge))"
@@ -21,7 +21,7 @@
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "carte": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Perte : la ressource est retirée (signe moins))",
@@ -47,7 +47,7 @@
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "dansProduction": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Baisse de cette production (signe moins))",
@@ -56,7 +56,7 @@
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "delegue": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Perte : la ressource est retirée (signe moins))",
@@ -65,7 +65,7 @@
   ],
   "fleche": null,
   "gainAction": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Perte : la ressource est retirée (signe moins))",
@@ -100,7 +100,7 @@
    "Autre (texte libre)…"
   ],
   "nt": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « Chiffre » (Une seule icône NT avec le chiffre dessus (comme sur les Préludes))",
@@ -115,7 +115,7 @@
    "button « ▶ » (Monter la valeur)"
   ],
   "parametre": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Perte : la ressource est retirée (signe moins))",
@@ -131,7 +131,7 @@
    "button « ▶ » (Monter la valeur)"
   ],
   "ressource": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Perte : la ressource est retirée (signe moins))",
@@ -140,7 +140,7 @@
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "tuile": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Perte : la ressource est retirée (signe moins))",
@@ -151,7 +151,7 @@
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "tuileSpeciale": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Perte : la ressource est retirée (signe moins))",

@@ -1196,10 +1196,24 @@ function reflow(l) {
     if (wasAuto) { l._ax = l.x; l._ay = l.y; relayoutAuto(); }
   }
 }
-E.changeN = function (id, d) {
+// Point 332 (24 décembre 2026) : pièce M€ d'une boîte de production : ◀ continue aussi sous 1 (1, −1, −2…) ; le signe reste devant la
+// pièce (choix du point 279) et le compteur l'écrit.
+function mcBoite(l) { var b = l && boxOf(l); return !!(b && !b._inReq && smKind(l) === "mc" && !l._inVP && !l._vpOne && !(l._sm && l._sm.x) && !perItem(l)); }
+// bouton : vrai pour ◀ ▶ de la barre sous l'icône. Un clic sur ◀ n'enlève jamais l'icône (touche Suppr pour l'enlever).
+E.changeN = function (id, d, bouton) {
   var l = L(id); if (!l) return;
   ensureSm(l);
-  if (smKind(l) === "gen") {
+  if (bouton && mcBoite(l) && (prodSign(l) === "-" || (l._sm.n || 1) + d <= 0)) {
+    var b0 = boxOf(l), w0 = prodSign(l) === "-" ? -(l._sm.n || 1) : (l._sm.n || 1), w1 = w0 + d;
+    if (w0 > 0 && w1 <= 0) w1--; else if (w0 < 0 && w1 >= 0) w1++;
+    l._sm.n = Math.min(99, Math.abs(w1));
+    if (w1 < 0) l._sm.psg = "-";
+    else if (w0 < 0) l._sm.psg = members(b0).map(L).some(function (m) { return m !== l && /[+-]/.test(prodSign(m)); }) ? "+" : "";
+    reflow(l);
+  } else if (bouton && d < 0 && !l._inVP && smKind(l) !== "gen" && smKind(l) !== "vp" && !(smKind(l) === "gp" && l._inReq) &&
+    (l._sm.x ? l._sm.x !== "0" : (l._sm.n || 1) <= 1 && l._inReq)) {
+    toast(l._sm.x ? "X est la plus petite valeur. Pour enlever l’icône : touche Suppr." : "1 est la plus petite valeur. Pour enlever l’icône : touche Suppr."); return;
+  } else if (smKind(l) === "gen") {
     // Génération : 0 = « Génération » (chaque génération), puis 1, 2, 3… ; dans l'encadré de prérequis, 1 au minimum.
     l._sm.v = Math.max(l._inReq ? 1 : 0, Math.min(20, genValue(l) + d));
     reflow(l); if (l._inReq) arrangeReq();
@@ -1335,9 +1349,10 @@ E.toggleAst = function (id) {
   var l = L(id); if (!l) return;
   var list = astsOf(l);
   if (list.length) {
-    list.forEach(function (a) { var rule = a._ast ? a._ast.rule : ""; removeLayer(idOf(a)); astRemoved(l, rule); });
-    reflowFor(l); if (typeof reflow === "function" && l._sm) reflow(l);
-    E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+    ecrireRegle(l, function () {
+      list.forEach(function (a) { var rule = a._ast ? a._ast.rule : ""; removeLayer(idOf(a)); astRemoved(l, rule); });
+      reflowFor(l); if (typeof reflow === "function" && l._sm) reflow(l);
+    });
     return;
   }
   var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
@@ -1438,13 +1453,13 @@ E.updateStepper = function () {
     var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
     var trFixed = !!(l._inReq && l._sm && (l._sm.trRef === "top" || l._sm.trRef === "bottom"));   // point 253 : pas de nombre
     if (canSmart(l) && k !== "one" && !trFixed) {
-      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" && mcNegInOk(l) && !(l._sm && (l._sm.x || (l._sm.neg && !l._sm.negIn))) ? "Une de moins (sous 1 : −1, −2… écrit dans la pièce)" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
+      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" && mcNegInOk(l) && !(l._sm && (l._sm.x || (l._sm.neg && !l._sm.negIn))) ? "Une de moins (sous 1 : −1, −2… écrit dans la pièce)" : mcBoite(l) ? "Une de moins (sous 1 : −1, −2…, signe devant la pièce)" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins", function () { E.changeN(id, -1, true); });
       var lab = document.createElement("span"); lab.className = "sm-n";
-      lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" && !l._vpOne ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
+      lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" && !l._vpOne ? (mcBoite(l) && prodSign(l) === "-" ? "−" : "") + mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
       el.appendChild(lab);
-      btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
+      btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1, true); });
       // Point 279 : sous 1, la pièce passe à −1 : la valeur X a donc son propre bouton.
-      if (mcNegInOk(l) && !(l._sm && l._sm.x)) btn("X", "Valeur en lettres : X, 2X, X+2, ?…", function () { E.setSm(id, "x", "X"); }).classList.add("sm-x");
+      if ((mcNegInOk(l) || mcBoite(l)) && !(l._sm && l._sm.x)) btn("X", "Valeur en lettres : X, 2X, X+2, ?…", function () { E.setSm(id, "x", "X"); }).classList.add("sm-x");
       // Valeurs en lettres du M€ (point 32)
       if ((k === "mc" || k === "icon") && l._sm && l._sm.x && l._sm.x !== "0" && !l._inReq) sel(MC_X.map(function (v) { return [v, v === "-X" ? "−X" : v]; }), l._sm.x, "Valeur en lettres", function (v) { E.setSm(id, "x", v); });
     }

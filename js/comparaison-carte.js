@@ -3,6 +3,7 @@
 // fichier RAW est relue et comparée, calque par calque, à la carte de « Mes cartes ». Lecture seule : rien n'est jamais corrigé ici.
 //  - TMComparaison.differences(avant, apres) → liste de phrases (vide = même carte) ; calques au format RAW, tête comprise ou non.
 //  - TMComparaison.manques(calques) → ce qui manque déjà dans la carte elle-même (encadré du prérequis perdu par une ancienne version, son contenu encore visible).
+//  - TMComparaison.signature(calques, images) → empreinte de ce qui se voit sur la carte (point 327) : la même tant que la carte n'a pas changé, même rouverte.
 //  - TMComparaison.lireRaw(blob) → promesse des calques écrits dans un fichier RAW.
 (function () {
   'use strict';
@@ -69,7 +70,20 @@
       if (x.role === 'req') return !!String(x.data || '').trim() && n(x.y) < 200;
       return !!x._inReq && n(x.y) + n(x.height) / 2 < 200 && n(x.x) + n(x.width) / 2 <= 390;
     });
-    return trace ? ['l’encadré du prérequis du haut manque déjà dans la carte de « Mes cartes »'] : [];
+    return trace ? ['un reste de prérequis se voit en haut de la carte, sans son encadré'] : [];
+  }
+
+  // Point 327 : ce qui se voit, et rien d'autre. Les champs techniques (« _… », cadenas, nom du calque) et le numéro d'une image dans la
+  // session changent sans que la carte change ; une image est repérée par sa clé dans la mémoire du navigateur (images : numéro → clé).
+  var MUETS = ['name', 'params', 'locked', 'lockedRatio', 'lockedHeight', 'lockedWidth', 'filename', 'iNum'];
+  function signature(calques, images) {
+    var t = JSON.stringify(sansTete(calques).map(function (l) {
+      var o = [cle(l), cle(l) === 'image' ? (images || {})[l.iNum] || '' : '', l.type === 'block' ? reglages(l) : '', l._lum ? JSON.stringify(l._lum) : ''];
+      Object.keys(l).sort().forEach(function (k) { if (k.charAt(0) !== '_' && MUETS.indexOf(k) < 0) o.push(k, typeof l[k] === 'number' ? Math.round(l[k] * 10) / 10 : l[k]); });
+      return o;
+    })), h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36) + ':' + t.length;
   }
 
   function lireRaw(blob) {
@@ -81,5 +95,5 @@
       return JSON.parse(array2string(d, array2string(d, o.pos, 0).pos, 0).str);
     });
   }
-  window.TMComparaison = { differences: differences, manques: manques, lireRaw: lireRaw };
+  window.TMComparaison = { differences: differences, manques: manques, signature: signature, lireRaw: lireRaw };
 })();

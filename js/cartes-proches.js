@@ -7,6 +7,9 @@
 // - TMProches.citees(synthese) : les cartes officielles nommées dans un avis. L'avis en donne la liste (champ « cartes » :
 //   nom écrit dans l'avis + nom anglais exact) ; un ancien avis est relu mot à mot.
 // - TMProches.liste(r) : les cartes les plus proches trouvées par le site (8), plus TOUTES celles citées par les deux avis.
+// - TMProches.plusProche() : LA carte officielle la plus proche de la carte affichée (point 325), la même pour les deux avis.
+//   TMProches.consigneProche(c) = ses vraies données jointes à la demande d'avis ; TMProches.encadre(synthese) = l'encadré du
+//   « Pourquoi ? » (sa fiche vient du site, ses différences et le prix qui en découle viennent de l'avis : champ « proche »).
 // - TMProches.lier(zone, synthese) : chaque carte nommée dans l'avis affiché devient un lien vers la carte officielle.
 (function () {
   var N_PROCHES = 8, BOITES = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
@@ -95,6 +98,29 @@
     });
     return l;
   }
+  // Point 325 : une seule carte, choisie par ce qu'elle fait (TMBalance.similar : effet, éléments, puis type et coût).
+  function plusProche() {
+    try { var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null, l = inp && inp.r ? TMBalance.similar(inp.r, 1, TMBalance.texteEffet()) : []; return l.length ? l[0].c : null; } catch (e) { console.warn('[TM]', e); return null; }
+  }
+  function parNom(n) { return n ? (window.TM_OFFICIAL_CARDS || []).filter(function (c) { return c.n === n; })[0] || null : null; }
+  function prix(c) { return c.k === 'R' ? 'Prélude' : c.c == null ? '' : c.k === 'C' ? c.c + ' M€ de départ' : c.c + ' M€'; }
+  function consigneProche(c) {
+    if (!c) return '';
+    return 'CARTE OFFICIELLE LA PLUS PROCHE, choisie par le site (données exactes, ne les change pas) : « ' + nom(c) + ' » (en anglais « ' + c.n + ' »), ' + (prix(c) || 'coût inconnu') + ', extension ' + c.m + (c.q ? ', prérequis : ' + c.q : ', sans prérequis') +
+      ', éléments : ' + c.x.join(', ') + '. Texte : ' + (c.d || 'aucun') + '\nCompare ma carte à celle-ci dans "synthese.proche", et appuie-toi sur elle pour tout ce que tu dis du prix.';
+  }
+  // Texte français de la carte : une partie de la base n'a que le texte anglais, jamais montré (site 100 % français).
+  function texteFr(c) {
+    if (c.d && !/\b(?:when|you|your|the|this card|add|gain|draw|spend)\b/i.test(c.d)) return c.d;
+    var k = net(c.f), o = c.f && (window.TM_TEXTES_OFFICIELS || []).filter(function (x) { return net(x[0]) === k; })[0];
+    return o ? o[1].join(' ') : '';
+  }
+  function encadre(s, ici) {   // ici : avis de la carte affichée (un avis d'avant le point 325 montre alors la carte choisie maintenant)
+    var p = s && s.proche, c = parNom(p && p.carte) || (ici ? plusProche() : null); if (!c) return '';
+    var texte = p && p.effet || texteFr(c);
+    return '<div class="tm-proche"><div class="tm-proche-t">Carte officielle la plus proche</div><div>' + lien(c) + (prix(c) ? ' <b>' + esc(prix(c)) + '</b>' : '') + '</div>' + (texte ? '<div class="tm-proche-e">' + esc(texte) + '</div>' : '') +
+      (p && p.differences.length ? '<ul>' + p.differences.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') + (p && p.prix ? '<div class="tm-proche-p">' + esc(p.prix) + '</div>' : '') + '</div>';
+  }
   // Transforme en liens les cartes nommées dans une zone déjà affichée (jamais dans un bouton ni dans un autre lien).
   function lier(zone, s) {
     var l = citees(s); if (!zone || !l.length) return;
@@ -114,5 +140,5 @@
       var sp = document.createElement('span'); sp.innerHTML = h + esc(brut.slice(i)); n.parentNode.replaceChild(sp, n);
     });
   }
-  window.TMProches = { trouver: trouver, citees: citees, liste: liste, lier: lier, lien: lien };
+  window.TMProches = { trouver: trouver, citees: citees, liste: liste, lier: lier, lien: lien, plusProche: plusProche, consigneProche: consigneProche, encadre: encadre };
 })();

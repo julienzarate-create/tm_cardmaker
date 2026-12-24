@@ -151,34 +151,12 @@
    },
    {
     "calque": {
-     "_autoFull": "(Nécessite un niveau d’oxygène d’au moins 9%. Gagnez 4 plantes. Placez une tuile Forêt.)",
-     "_autoText": "(Nécessite un niveau d’oxygène d’au moins 9%. Gagnez 4 plantes. Placez une tuile Forêt.)",
+     "_autoFull": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes et placez une tuile Forêt.)",
+     "_autoText": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes et placez une tuile Forêt.)",
      "_evit": -12,
      "_evitBord": -4,
-     "_flow": {
-      "key": "(Nécessite un niveau d’oxygène d’au moins 9%. Gagnez 4 plantes. Placez une tuile Forêt.)|28|4|Pagella|normal|normal|664|0",
-      "lines": [
-       {
-        "by": 835,
-        "cx": 414,
-        "t": "(Nécessite un niveau d’oxygène d’au moins 9%."
-       },
-       {
-        "by": 867,
-        "cx": 328,
-        "t": "Gagnez 4 plantes. Placez une tuile"
-       },
-       {
-        "by": 899,
-        "cx": 318,
-        "t": "Forêt.)"
-       }
-      ],
-      "x0": 414,
-      "y0": 835
-     },
      "color": "#000000",
-     "data": "(Nécessite un niveau d’oxygène d’au moins 9%. Gagnez 4 plantes. Placez une tuile Forêt.)",
+     "data": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes et placez une tuile Forêt.)",
      "font": "Pagella",
      "height": 28,
      "justify": "center",
@@ -525,7 +503,7 @@
      "requirement": {
       "amount": 9,
       "kind": "oxygen_min",
-      "label": "Nécessite un niveau d’oxygène d’au moins 9%",
+      "label": "Nécessite au moins 9% d’oxygène",
       "tag": null
      },
      "scaling": null,
@@ -540,7 +518,7 @@
   "modele": "green_normal",
   "textes": {
    "cost": "12",
-   "description": "(Nécessite un niveau d’oxygène d’au moins 9%. Gagnez 4 plantes. Placez une tuile Forêt.)",
+   "description": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes et placez une tuile Forêt.)",
    "effects": [],
    "flavor": "Un coin de verdure",
    "flavorId": "dragdropdiv8",

@@ -98,7 +98,10 @@ module.exports = [
     await page.evaluate(() => __disque.vider()); await lancer(); await page.waitForSelector('#export-serie [data-es="annuler"]'); await page.click('#export-serie [data-es="annuler"]'); out.annule = await fin();
     out.apresAnnulation = await page.evaluate(() => ({ cadre: !!document.getElementById('tm-coulisses'), enCours: TMExportSerie.enCours() }));
     await page.evaluate(() => { window.showDirectoryPicker = undefined; window.__zips = []; window.telecharger = (b, n) => __zips.push(n + (b.size > 1000 ? '' : ' (vide)')); });
-    await page.evaluate(() => document.getElementById('btn-export-serie').click()); out.secours = await fin(); await page.waitForTimeout(500); out.zips = await page.evaluate(() => __zips);
+    await page.evaluate(() => document.getElementById('btn-export-serie').click());
+    // Point 327 : la carte signalée plus haut a perdu sa coche verte : le site le dit et demande avant de tout exporter.
+    await page.waitForSelector('.tm-dialogue'); out.question = await page.evaluate(() => document.querySelector('.tm-dialogue').innerText.split('\n').filter(Boolean)); await page.click('.tm-dialogue .btn-o, .tm-dialogue .btn-p');
+    out.secours = await fin(); await page.waitForTimeout(500); out.zips = await page.evaluate(() => __zips);
     return out;
   } },
   // 297 : consigne sous les propositions de la zone à droite de la carte : longueur vérifiée et redemandée, liste gardée jusqu'à
@@ -161,7 +164,8 @@ module.exports = [
     const nb = await page.evaluate(() => TMOptim.etat().associations.filter(a => a.etat === 'prete').length), dessins = journal.filter(x => /^image/.test(x)).length, img0 = await page.evaluate(() => TMOptim.etat().associations[TMOptim.etat().pos].image.url.length);
     await page.click('[data-o="variante"]'); await page.waitForFunction(n => TMOptim.etat().pos === n && !TMOptim.etat()._applique, nb, { timeout: 12000 });
     out.apres = await page.evaluate(() => ({ titre: TMErgo.cardTexts().title, ambiance: TMErgo.cardTexts().flavor, lignes: TMAssist.rapide.lignes(TMErgo.cardTexts().flavor) }));
-    out.demandes = demandes.length; out.dessinsEnPlus = journal.filter(x => /^image/.test(x)).length - dessins; out.memeImage = await page.evaluate(() => TMOptim.etat().associations[TMOptim.etat().pos].image.url.length) === img0;
+    out.demandesAuMoins2 = demandes.length >= 2;   // une troisième peut déjà préparer la proposition d’avance (point 326)
+    out.dessinsEnPlus = journal.filter(x => /^image/.test(x)).length - dessins; out.memeImage = await page.evaluate(() => TMOptim.etat().associations[TMOptim.etat().pos].image.url.length) === img0;
     out.consigne = (/CONSIGNE DU CRÉATEUR[^»]*»/.exec(demandes[0]) || [])[0]; out.relance = /Essais écartés, mauvaise longueur : « Trop court »/.test(demandes[1] || '');
     await page.click('[data-o="prec"]'); await page.waitForFunction(n => TMOptim.etat().pos === n - 1 && !TMOptim.etat()._applique, nb); out.revenir = await page.evaluate(() => TMErgo.cardTexts().flavor);
     return out;

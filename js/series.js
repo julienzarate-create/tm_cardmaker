@@ -173,7 +173,7 @@
       // Point 82 (habillage 6) : bouton orange (payant), prix en euros en bas à droite du bouton.
       if (opts.optimiser) txt = lot.items.length + ' cartes à ajouter' + (code ? ' à la série « ' + (serie.nom || code) + ' »' : '') + ' et à optimiser, dans cet ordre :\n' +
         lot.items.slice(0, 12).map(function (it, k) { return (k + 1) + '. ' + it.nom; }).join('\n') + (lot.items.length > 12 ? '\n… et ' + (lot.items.length - 12) + ' de plus' : '') +
-        '\nToutes les cartes sont lues d’abord. Les propositions se préparent ensuite une carte après l’autre, ' + opts.optimiser.avance + ' cartes d’avance au plus : la suite reprend quand tu avances. Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.';
+        '\nToutes les cartes sont lues d’abord. Les propositions se préparent ensuite une carte après l’autre, deux propositions par carte, avec toujours ' + opts.optimiser.avance + ' propositions d’avance sur celle que tu regardes. Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.';
       var go = opts.optimiser ? TMDialogue.confirmer(txt, { oui: 'Ajouter et optimiser', non: 'Annuler', prix: window.TMCost ? prix * claude + opts.optimiser.prix * aLire.length : null }) :
         claude && !opts.sansQuestion ? TMDialogue.confirmer(txt, { oui: 'Lancer la lecture', non: 'Annuler', prix: window.TMCost ? prix * claude : null }) : Promise.resolve(true);
       return go.then(function (ok) {
@@ -503,7 +503,7 @@
     var en = rec.id === vue.courant;
     // Point 96 : une carte pas encore ouverte s'ouvre toute seule : petit logo qui tourne (plus de « à ouvrir »).
     return '<button type="button" class="lb-v' + (en ? ' en-cours' : '') + (rec.attente ? ' attente' : '') + (rec.valide ? ' valide' : '') + '" data-id="' + esc(rec.id) + '" title="' + esc((code(rec) ? code(rec) + ' · ' : '') + (rec.titre || 'Sans titre')) + (rec.aOptimiser ? ' (' + (optim(rec) || 'à optimiser') + ')' : rec.attente ? ' (ouverture automatique en cours)' : '') + '">' +
-      '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '<b class="lb-ok' + (rec.valide ? '' : ' non') + '" data-v="1" title="' + (rec.valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Clic : valider la carte (finie)') + '">' + (rec.valide ? '✓' : '') + '</b>' + (rec.aVerifier && !rec.valide ? '<b class="lb-verif" title="Carte optimisée automatiquement, à vérifier (la coche verte retire cette marque)">à vérifier</b>' : '') + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.aOptimiser && !rec.valide ? '<b class="lb-optim" title="Les propositions se préparent en arrière-plan, une carte après l’autre">' + (optim(rec) || 'à optimiser') + '</b>' : rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
+      '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '<b class="lb-ok' + (rec.valide ? '' : ' non') + '" data-v="1" title="' + (rec.valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Clic : valider la carte (finie)') + '">' + (rec.valide ? '✓' : '') + '</b>' + (rec.aVerifier && !rec.valide ? '<b class="lb-verif" title="Carte optimisée automatiquement, à vérifier (la coche verte retire cette marque)">à vérifier</b>' : '') + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.aOptimiser && !rec.valide && !en ? '<b class="lb-optim" title="Les propositions se préparent en arrière-plan, une carte après l’autre">' + (optim(rec) || 'à optimiser') + '</b>' : rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
       // Point 153 (habillage 9) : légende = nom de la carte seul (le numéro est dans l'info-bulle et le champ Numéro de Fichier).
       '<span class="lb-nom">' + esc(rec.titre ? String(rec.titre).toLocaleUpperCase('fr-FR') : 'Sans titre') + '</span></button>';   // point 62 : plus de pastilles
   }
@@ -529,8 +529,8 @@
       if (!r) return;
       var oui = !r.valide, ici = id === C().courante();
       if (oui && window.TMOptim) TMOptim.validee(id);   // propositions pas encore commencées : annulées
-      if (ici) return C().marquer(oui ? { valide: true, aVerifier: null } : { valide: null }).then(function () { if (oui && window.TMOptim && TMOptim.cocheSuivante()) return ouvrirProchaine(id); });
-      if (r.valide) delete r.valide; else { r.valide = true; delete r.aVerifier; }
+      if (ici) return C().marquer(oui ? { valide: true, aVerifier: null, aOptimiser: null } : { valide: null }).then(function () { if (oui && window.TMOptim && TMOptim.cocheSuivante()) return ouvrirProchaine(id); });
+      if (r.valide) { delete r.valide; delete r.valideSig; } else { C().signer(r); delete r.aVerifier; }
       return C().ecrireCarte(r).then(function () { if (oui) C().vientDEtreValidee(r); });
     }).then(majBande);
   }
@@ -859,6 +859,7 @@
     if (bv && rec !== undefined) {
       var ok = !!(rec && rec.valide);
       bv.classList.toggle('on', ok); bv.textContent = ok ? 'Carte validée ✓' : 'Valider la carte';
+      if (window.TMOptim) TMOptim.valideVue(ok);   // point 333 : bouton sous la carte
       bv.title = ok ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Marquer la carte comme finie (aussi fait tout seul à l’export) : un V vert apparaît sur sa vignette';
     }
     if (!brancherFichier()) return;

@@ -1584,7 +1584,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

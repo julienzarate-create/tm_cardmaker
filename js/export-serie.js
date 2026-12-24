@@ -3,7 +3,10 @@
 //  - Série : les deux dossiers (images, RAW) sont demandés au début, puis chaque fichier y est écrit directement, sans ZIP
 //    (Chrome et Edge). Les deux derniers dossiers choisis sont reproposés.
 //  - Navigateur sans accès aux dossiers : deux ZIP (SERIE_B_IMAGES.zip et SERIE_B_RAW.zip), comme avant.
-//  - Les cartes gardées ne sont jamais modifiées par l'export. Un fichier déjà présent n'est jamais remplacé sans réponse.
+//  - Une carte signalée par le bilan perd sa coche verte (point 327) : on la regarde, on la valide, et elle n'est plus signalée tant
+//    qu'elle ne change pas (fiche de « Mes cartes » : champ facultatif valideSig).
+//  - La copie cachée est toujours de la même version que la page (point 327).
+//  - Le contenu des cartes gardées n'est jamais modifié par l'export. Un fichier déjà présent n'est jamais remplacé sans réponse.
 (function () {
   'use strict';
   var DEMARRAGE_MS = 60000, CARTE_MS = 60000, enCours = null;   // enCours : { annule, arreter } pendant un export
@@ -15,13 +18,18 @@
   function avecDelai(p, ms, message) { var t; return Promise.race([p, new Promise(function (ok, ko) { t = setTimeout(function () { ko(new Error(message)); }, ms); })]).finally(function () { clearTimeout(t); }); }
 
   // ---------- La copie cachée ----------
+  // Point 327, vraie cause des alertes qui revenaient : le navigateur garde la page quelques minutes, et il la garde À PART pour un cadre
+  // caché. Après une mise à jour du site, F5 (même Ctrl + F5) ne rechargeait que la page : la copie cachée tournait encore avec
+  // l'ANCIEN code. L'adresse porte donc le tampon de version de la page (tests/outils/version.js), contrôlé à l'arrivée.
+  function version(d) { var s = d.querySelector('script[src*="js/coulisses.js"]'); return s ? (s.getAttribute('src').split('?v=')[1] || '') : ''; }
   function ouvrirCoulisses(creee) {
     var f = document.createElement('iframe'); creee(f); f.id = 'tm-coulisses'; f.title = 'Dessin des cartes en coulisses';
     f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
     f.style.cssText = 'position:fixed;left:0;top:0;width:1600px;height:1000px;border:0;visibility:hidden;pointer-events:none;z-index:-1';
     return avecDelai(new Promise(function (ok, ko) {
-      f.onload = function () { var w = f.contentWindow; if (!w || !w.TMCoulisses) { ko(new Error('le site ne s’est pas chargé en entier')); return; } w.TMCoulisses.pret().then(function () { ok(f); }, ko); };
-      f.src = location.pathname; document.body.appendChild(f);
+      f.onload = function () { var w = f.contentWindow; if (!w || !w.TMCoulisses) { ko(new Error('le site ne s’est pas chargé en entier')); return; }
+        if (version(w.document) !== version(document)) { ko(new Error('le site vient d’être mis à jour : recharge la page (F5), puis recommence')); return; } w.TMCoulisses.pret().then(function () { ok(f); }, ko); };
+      f.src = location.pathname + '?v=' + version(document); document.body.appendChild(f);
     }), DEMARRAGE_MS, 'la préparation est trop longue').catch(function (e) { f.remove(); throw e; });
   }
 
@@ -67,8 +75,8 @@
         function encore() { if (moi.annule) return null; fermer(); avancer(i + 1, cartes.length, nomDe(c) + ' : deuxième dessin…'); return coulisses().then(function (n) { return moi.annule ? null : dessin(n); }); }
         return dessin(f).then(function (r) { return r.ecart ? encore().catch(function () { return r; }) : r; }, encore).then(function (r) {
           if (moi.annule || !r) return;
-          if (r.ecart) r.alertes.push('la vignette de « Mes cartes » montre autre chose ' + r.ecart + ' (vignette peut-être ancienne : ouvre la carte pour vérifier)');
-          return traiter(r, c).then(function () { res.ok++; if (!r.alertes.length) res.sures++; r.alertes.forEach(function (a) { res.erreurs.push({ id: c.id, nom: nomDe(c), texte: 'enregistrée, mais ' + a }); }); });
+          if (r.ecart) r.alertes.push('sa vignette dans la bande montre autre chose ' + r.ecart + ' (vignette peut-être ancienne : ouvre la carte pour vérifier)');
+          return traiter(r, c).then(function () { if (r.alertes.length) return C().devalider(c.id); }).then(function () { res.ok++; if (!r.alertes.length) res.sures++; r.alertes.forEach(function (a) { res.erreurs.push({ id: c.id, nom: nomDe(c), texte: 'enregistrée, mais ' + a }); }); });
         });
       }).catch(function (e) {
         if (moi.annule) return;

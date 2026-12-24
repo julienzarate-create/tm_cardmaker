@@ -192,7 +192,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Bureaucrates.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -243,7 +243,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Bureaucrates. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Bureaucrates, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1012,7 +1012,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Centristes.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1063,7 +1063,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Centristes. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Centristes, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1832,7 +1832,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Émancipateurs.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1883,7 +1883,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Émancipateurs. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Émancipateurs, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2652,7 +2652,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Verts.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2703,7 +2703,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Verts. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Verts, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3472,7 +3472,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Kelvinistes.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3523,7 +3523,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Kelvinistes. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Kelvinistes, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4292,7 +4292,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti Priorité Mars.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4343,7 +4343,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti Priorité Mars. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti Priorité Mars, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5112,7 +5112,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Populistes.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5163,7 +5163,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Populistes. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Populistes, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5932,7 +5932,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Rouges.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5983,7 +5983,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Rouges. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Rouges, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6752,7 +6752,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Scientifiques.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6803,7 +6803,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Scientifiques. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Scientifiques, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7572,7 +7572,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti Spome.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7623,7 +7623,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti Spome. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti Spome, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8392,7 +8392,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Transhumanistes.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti des Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8443,7 +8443,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Transhumanistes. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Transhumanistes, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9212,7 +9212,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti de l’Unité.)",
+    "description": "(Gagnez 1 acier et placez 1 délégué dans le parti de l’Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9263,7 +9263,7 @@
      "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité et 1 délégué dans le parti de l’Unité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti de l’Unité, et gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

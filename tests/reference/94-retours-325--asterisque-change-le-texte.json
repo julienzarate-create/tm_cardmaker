@@ -1,0 +1,44 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "automatique": [
+   "(Gagnez 1 plante et ajoutez 1 animal sur UNE AUTRE CARTE.)",
+   "(Gagnez 1 plante et ajoutez 1 animal sur N’IMPORTE QUELLE CARTE.)",
+   "(Gagnez 1 plante et ajoutez 1 animal sur cette carte.)"
+  ],
+  "deposeeSansAimant": [
+   "(Gagnez 1 plante. Ajoutez 1 animal sur UNE AUTRE CARTE.)",
+   "(Gagnez 1 plante. Ajoutez 1 animal sur N’IMPORTE QUELLE CARTE.)",
+   "(Gagnez 1 plante. Ajoutez 1 animal sur cette carte.)",
+   "icône en place : true"
+  ],
+  "etrangere": [
+   "Un texte sans rapport.",
+   "Un texte sans rapport.",
+   "Un texte sans rapport.",
+   "Le texte de la carte ne contient pas la phrase de cette icône : clique sur « Écrire les textes » pour le réécrire avec la règle de l’astérisque."
+  ],
+  "repris": [
+   "(Nécessite une température d’au moins -12°C. Gagnez 1 plante. Ajoutez 1 animal sur UNE AUTRE CARTE.)",
+   "(Nécessite une température d’au moins -12°C. Gagnez 1 plante. Ajoutez 1 animal sur N’IMPORTE QUELLE CARTE.)",
+   "(Nécessite une température d’au moins -12°C. Gagnez 1 plante. Ajoutez 1 animal sur cette carte.)"
+  ],
+  "reprisSansAimant": [
+   "(Nécessite -12°C. Gagnez 1 plante. Ajoutez 1 animal sur UNE AUTRE CARTE.)",
+   "(Nécessite -12°C. Gagnez 1 plante. Ajoutez 1 animal sur N’IMPORTE QUELLE CARTE.)",
+   "(Nécessite -12°C. Gagnez 1 plante. Ajoutez 1 animal sur cette carte.)",
+   "icône en place : true"
+  ],
+  "sansAimant": [
+   "(Gagnez 1 plante et ajoutez 1 animal sur UNE AUTRE CARTE.)",
+   "(Gagnez 1 plante et ajoutez 1 animal sur N’IMPORTE QUELLE CARTE.)",
+   "(Gagnez 1 plante et ajoutez 1 animal sur cette carte.)",
+   "icône en place : true"
+  ],
+  "tournure": [
+   "Gagnez 1 plante et ajoutez un animal à UNE AUTRE CARTE.\n1 PV par animal sur cette carte.",
+   "Gagnez 1 plante et ajoutez un animal à N’IMPORTE QUELLE CARTE.\n1 PV par animal sur cette carte.",
+   "Gagnez 1 plante et ajoutez un animal à cette carte.\n1 PV par animal sur cette carte."
+  ]
+ }
+}

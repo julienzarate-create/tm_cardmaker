@@ -95,3 +95,4 @@ module.exports = [
     return out;
   } }
 ];
+module.exports.outils = { choisir, bande, attendreBande };

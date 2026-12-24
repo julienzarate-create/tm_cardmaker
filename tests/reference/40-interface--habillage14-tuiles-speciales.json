@@ -123,7 +123,7 @@
    ]
   ],
   "menu": [
-   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
    "button « − » (Perte : la ressource est retirée (signe moins))",

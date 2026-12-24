@@ -1,0 +1,15 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeCarte2": "3 2 2 1 0",
+  "carte2": {
+   "position": 0,
+   "pretes": 2
+  },
+  "depart": "2 2 1 0 0",
+  "derniereCarte": "3 2 2 1 4",
+  "images": 5,
+  "imagesEnTout": 12,
+  "proposition2": "3 2 1 0 0"
+ }
+}

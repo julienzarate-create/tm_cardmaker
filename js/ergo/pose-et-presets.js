@@ -239,7 +239,7 @@ E.afterDrop = function (id, layer, x, y) {
   // Point 22 (13 décembre) : une icône déposée n'importe où (zone d'image comprise) garde les proportions de son image :
   // les 6 bords d'une tuile hexagonale restent égaux (avant, sur la zone d'image, la tuile restait carrée, donc écrasée).
   if (layer.type === "block" && canSmart(layer) && layer.height) { ensureSm(layer); var cx0 = layer.x + layer.width / 2; layer.width = smartWidth(layer); layer.x = Math.round(cx0 - layer.width / 2); }
-  if (magnetOff()) { E.hover = null; if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer._auto = false; } return; }   // aimant coupé : l'icône reste où on la lâche
+  if (magnetOff()) { E.hover = null; if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer._auto = false; } if (isAst(layer)) rattacher(layer); return; }   // aimant coupé : l'icône reste où on la lâche
   var c = cat(layer);
   E.hover = null;
   if (c === "VPs" && !(canReq(layer) && inReqDrop(reqBoxLayer(), x, y))) return;
@@ -736,6 +736,7 @@ E.addReadyText = function (kind) {
 // Crée tous les textes automatiques qui manquent (description, texte de chaque action / effet) sans toucher aux autres.
 E.writeAllTexts = function () {
   if (!Object.keys(aLayers).length) return;
+  ids().map(L).forEach(rattacher);   // point 331
   var r = roles(), made = 0;
   if (!r.description) {
     var d = addTextBox(t("default_description"));
