@@ -96,7 +96,7 @@ module.exports = [
     // (La 3e association est écartée : titre officiel. La 4e passe en dernier.)
     const AMB = ['Chaque dôme est un morceau de printemps arraché au désert', 'Sous le verre, les fougères poussent plus vite que la peur, plus vite que la poussière, plus vite que nous', 'Ici, la rosée du matin est brevetée', 'Un printemps loué à la journée, livré sous cloche, avec garantie contre le gel et contre la nostalgie de la Terre, renouvelable chaque année', 'Court'];
     const { journal } = await poserIA(page, { ambiances: AMB }), out = {}; await serie(page);
-    await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, DOMES); await page.waitForTimeout(700); await page.evaluate(() => localStorage.setItem('tm_optim_avance', '4'));
+    await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, DOMES); await page.waitForTimeout(700); await page.evaluate(() => localStorage.setItem('tm_optim_avance_338', '4'));
     const pretes = n => page.waitForFunction(k => { const s = TMOptim.etat(); return s && !s._occupe && !s._applique && s.pos >= 0 && s.associations.filter(a => a.etat === 'prete').length >= k; }, n, { timeout: 40000 }).then(() => page.waitForTimeout(500));
     const nav = () => page.evaluate(() => { const p = document.getElementById('opt-panneau'), b = p.querySelector('[data-o="suiv"]'); return [p.querySelector('.opt-pos').textContent, b.disabled ? '▶ gris' : '▶', (p.querySelector('.opt-neuve') || { textContent: '' }).textContent.replace(/≈.*/, '').trim()]; });
     await page.click('[data-a="optimiser"]'); await pretes(4); out.debut = await nav();

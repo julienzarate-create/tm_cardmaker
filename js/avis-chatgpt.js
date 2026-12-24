@@ -75,13 +75,13 @@
     var key = a.keyOai();
     if (!key) { a.openKeys(); st.error = 'Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API (la même que pour les illustrations).'; notify(); return; }
     if (!tb.hasCardInProgress()) { st.error = 'Aucune carte en cours.'; notify(); return; }
-    var txt = tb.currentCardText(), sum = '', proches = '', proche = window.TMProches ? TMProches.plusProche() : null;
+    var txt = tb.currentCardText(), sum = '', proches = '', ch = window.TMProches ? TMProches.trois() : null;
     try { sum = tb.siteSummary(); } catch (e) { console.warn("[TM]", e); }
     try {
       var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null;
       if (inp && inp.r) proches = (tb.similar(inp.r, 8, tb.texteEffet()) || []).map(function (o) { return o.c.f || o.c.n; }).join(', ');
     } catch (e) { console.warn("[TM]", e); }
-    var texte = txt + (sum ? '\n\n' + sum : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '') + (proche ? '\n\n' + TMProches.consigneProche(proche) : '');
+    var texte = txt + (sum ? '\n\n' + sum : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '') + (ch ? '\n\n' + TMProches.consigneProches(ch) : '');
     var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte + (window.TMClarte ? '\n\n' + TMClarte.lexique() : '') }];
     var apercu = null;
     try { var b64 = tb.currentCardB64(); if (b64) { apercu = 'data:image/jpeg;base64,' + b64; contenu.push({ type: 'image_url', image_url: { url: apercu } }); } } catch (e) { console.warn("[TM]", e); }
@@ -102,7 +102,7 @@
         var msg = ((r.d.choices || [])[0] || {}).message || {};
         if (msg.refusal) throw new Error('ChatGPT a refusé de donner son avis.');
         var o; try { o = JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse de ChatGPT illisible. Réessaie.'); }
-        if (o.synthese && o.synthese.proche) o.synthese.proche.carte = proche ? proche.n : '';   // point 325
+        if (window.TMProches) TMProches.completer(o.synthese, ch);   // points 325 et 339
         st.res = o; st.sig = s0; st.carte = c0; st.when = Date.now(); st.apercu = apercu; st.busy = false; st.abort = null;
         st.vu = false;
         if (window.TMAvisDernier) TMAvisDernier.garder('gpt', c0, { res: o, sig: s0, when: st.when });   // point 198

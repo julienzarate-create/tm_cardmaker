@@ -69,6 +69,9 @@
   var minuterie = null;
   var _seuilVierge = 0;      // point 155 : carte vide qui remplace une carte supprimée, gardée seulement après une action
   var cleImage = typeof WeakMap === 'function' ? new WeakMap() : null;   // image de la session → clé dans la base
+  // Point 336 : clés écrites ou relues depuis l'ouverture du site. Le ménage (nettoyerImages) ne les touche jamais : une image juste écrite,
+  // pas encore citée par sa fiche, ou remplacée puis remise (Annuler), était effacée (« une image est introuvable »).
+  var clesSession = {};
 
   if (!courant) { courant = nouvelId(); lsSet(LS_COURANTE, courant); existe = false; depart = 'reprise'; }
   else { existe = true; }    // reprise après F5 : la fiche existe peut-être déjà (vérifiée à la première écriture)
@@ -107,13 +110,21 @@
   }
   var _imageRatee = false;   // une image de la dernière sauvegarde n'a pas pu être écrite (alerte : js/memoire-navigateur.js)
   function garderImages(calques) {
+    if (!(calques || []).some(estImage)) { _imageRatee = false; return Promise.resolve({}); }
+    return clesImages().then(function (la) { return garderImagesAvec(calques, la); });
+  }
+  function clesImages() {
+    return tx('images', 'readonly', function (t) { var o = { v: null }, q = t.objectStore('images').getAllKeys(); q.onsuccess = function () { o.v = q.result || []; }; return o; }).then(function (o) { return o.v; });
+  }
+  // la : clés vraiment présentes dans la base. Une image effacée entre-temps (autre onglet) est réécrite sous la même clé.
+  function garderImagesAvec(calques, la) {
     var table = {}, attente = []; _imageRatee = false;
     (calques || []).forEach(function (l) {
       if (!estImage(l) || !(l.iNum >= 0)) return;
       var img = userImageList[l.iNum]; if (!img) return;
       var cle = cleImage && cleImage.get(img);
-      if (cle) { table[l.iNum] = cle; return; }
-      cle = 'i' + maintenant().toString(36) + hasard(6);
+      if (cle && la.indexOf(cle) >= 0) { table[l.iNum] = cle; return; }
+      cle = cle || 'i' + maintenant().toString(36) + hasard(6); clesSession[cle] = 1;
       attente.push(versBlob(img).then(function (b) { return ecrire('images', b, cle); }).then(function () { if (cleImage) cleImage.set(img, cle); table[l.iNum] = cle; })
         .catch(function (e) { console.warn('Mes cartes : image non gardée', e); _imageRatee = true; if (window.TMMemoire) TMMemoire.echec(e, 'image'); }));
     });
@@ -244,7 +255,7 @@
       return lire('images', t[iNum]).then(function (b) {
         if (!b) return;
         return new Promise(function (ok) {
-          var im = new Image(); im.onload = function () { if (cleImage) cleImage.set(im, t[iNum]); out[iNum] = im; if (window.TM_COULISSES) URL.revokeObjectURL(im.src); ok(); };
+          var im = new Image(); im.onload = function () { if (cleImage) cleImage.set(im, t[iNum]); clesSession[t[iNum]] = 1; out[iNum] = im; if (window.TM_COULISSES) URL.revokeObjectURL(im.src); ok(); };
           im.onerror = function () { ok(); }; im.src = URL.createObjectURL(b);
         });
       });
@@ -631,8 +642,8 @@
   function nettoyerImages() {
     return tout('cartes').then(function (cartes) {
       var vues = {}; cartes.forEach(function (c) { Object.keys(c.images || {}).forEach(function (k) { vues[c.images[k]] = 1; }); });
-      return tx('images', 'readonly', function (t) { var o = { v: [] }; var q = t.objectStore('images').getAllKeys(); q.onsuccess = function () { o.v = q.result || []; }; return o; }).then(function (o) {
-        var inutiles = o.v.filter(function (k) { return !vues[k]; });
+      return clesImages().then(function (la) {
+        var inutiles = la.filter(function (k) { return !vues[k] && !clesSession[k]; });
         if (!inutiles.length) return;
         return tx('images', 'readwrite', function (t) { inutiles.forEach(function (k) { t.objectStore('images').delete(k); }); });
       });
@@ -744,7 +755,7 @@
     // Points 42 et 43 : carte lue, gardée « à ouvrir » (contenu lu, image d'origine), construite plus tard (js/series.js).
     ajouterAttente: function (rec) { rec.id = nouvelId(); rec.cree = rec.modifie = maintenant(); return ecrire('cartes', rec).then(function () { notifier(); return rec.id; }); },
     // La prochaine carte construite (nouvelle()) reprend cette fiche au lieu d'en créer une.
-    preparer: function (id) { ouverture = id; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
+    preparer: function (id) { ouverture = id; _perdues = 0; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
     ecrireSerie: function (s) { return ecrire('series', s).then(chargerSeries); }, effacerSerie: function (id) { return effacer('series', id).then(chargerSeries); },
     serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, nettoyerImages: nettoyerImages, renumeroter: renumeroter, dernierNumero: dernierNumero,
     ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee, signer: signer, devalider: devalider,

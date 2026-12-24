@@ -2,17 +2,17 @@
  "erreursJs": [],
  "resultat": {
   "appels": {
-   "associations": 5,
-   "images": 5,
+   "associations": 2,
+   "images": 2,
    "lectures": 7
   },
   "apres": [
    "à vérifier",
    "à vérifier (affichée)",
    "prête",
-   "prête",
-   "prête",
-   "prête",
+   "à optimiser",
+   "à optimiser",
+   "à optimiser",
    "à optimiser"
   ],
   "apresF5": [
@@ -20,9 +20,9 @@
     "à vérifier",
     "à vérifier (affichée)",
     "prête",
-    "prête",
-    "prête",
-    "prête",
+    "à optimiser",
+    "à optimiser",
+    "à optimiser",
     "à optimiser"
    ],
    0
@@ -34,9 +34,9 @@
     "à vérifier",
     "à vérifier",
     "prête",
-    "prête",
-    "prête",
-    "prête",
+    "à optimiser",
+    "à optimiser",
+    "à optimiser",
     "à vérifier (affichée)"
    ],
    1
@@ -62,15 +62,6 @@
    "B07 f.jpg"
   ],
   "plusieurs": true,
-  "quatreDavance": [
-   "à vérifier (affichée)",
-   "prête",
-   "prête",
-   "prête",
-   "prête",
-   "à optimiser",
-   "à optimiser"
-  ],
   "question": [
    "✕",
    "Confirmation",
@@ -82,11 +73,20 @@
    "5. d.jpg",
    "6. e.jpg",
    "7. f.jpg",
-   "Toutes les cartes sont lues d’abord. Les propositions se préparent ensuite une carte après l’autre, deux propositions par carte, avec toujours 4 propositions d’avance sur celle que tu regardes. Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.",
+   "Toutes les cartes sont lues d’abord. Les propositions se préparent ensuite une carte après l’autre : la proposition de la carte que tu regardes, puis celle de la carte suivante. Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.",
    "Ajouter et optimiser",
    "≈ 2,33 €",
    "Annuler"
   ],
-  "rienAvantOui": 0
+  "rienAvantOui": 0,
+  "uneDavance": [
+   "à vérifier (affichée)",
+   "prête",
+   "à optimiser",
+   "à optimiser",
+   "à optimiser",
+   "à optimiser",
+   "à optimiser"
+  ]
  }
 }

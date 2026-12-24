@@ -471,8 +471,8 @@ function analyze(src) {
   }
   callClaude(key, model, src, signal).then(function (r) { return lire(r, 1); }).then(function (res) {
     st.abort = null; st.busy = false;
+    if (src.proches) TMProches.completer(res.synthese, src.proches);   // avant sanitize : le site sait quelle carte porte chaque numéro
     res = sanitize(res);
-    if (res.synthese && res.synthese.proche) res.synthese.proche.carte = src.proche || '';
     if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
     st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
     st.fromCurrent = fromCurrent; st.sig = sig; st.sigOk = sig; st.preview = preview; st.when = Date.now(); st.error = null;
@@ -1369,9 +1369,9 @@ function analyzeCurrentCard() {
   var src = { b64: null, text: currentCardText() };
   // Point 126 : Claude commente le résultat du site (avis extérieur), au lieu de le refaire.
   var sum = siteSummary(); if (sum) src.text = (src.text ? src.text + '\n\n' : '') + sum;
-  // Point 325 : la carte officielle la plus proche, avec ses vraies données (la même que pour l'« Avis ChatGPT »).
-  var proche = window.TMProches ? TMProches.plusProche() : null;
-  if (proche) { src.text = (src.text ? src.text + '\n\n' : '') + TMProches.consigneProche(proche); src.proche = proche.n; }
+  // Points 325 et 339 : les cartes officielles proches, avec leurs vraies données (les mêmes que pour l'« Avis ChatGPT »).
+  var ch = window.TMProches ? TMProches.trois() : null;
+  if (ch) { src.text = (src.text ? src.text + '\n\n' : '') + TMProches.consigneProches(ch); src.proches = ch; }
   // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
   try { src.b64 = currentCardB64(); } catch (e) { src.b64 = null; }
   try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }
