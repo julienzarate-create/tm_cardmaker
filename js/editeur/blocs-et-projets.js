@@ -667,14 +667,23 @@ function calquesPourImage() {
 }
 // Point 155 : image de la carte en 600 DPI. Même dessin qu'à l'écran (mêmes cotes), redessiné à l'échelle : textes nets,
 // images des modèles et icônes prises dans leur résolution d'origine. Point 157 : au gabarit Make Playing Cards.
-function imageBlob() {
-  var c = document.getElementById("cmcanvas"), url;
+// apart (js/coulisses.js) : promesse du même fichier, compressé par le navigateur à côté du dessin (la page reste fluide).
+function pngDuCanevas(c, apart) {
+  if (!apart) return dataUrlVersOctets(c.toDataURL("image/png"));
+  var k = document.createElement("canvas"); k.width = c.width; k.height = c.height; k.getContext("2d").drawImage(c, 0, 0);
+  return new Promise(function (ok, ko) { k.toBlob(function (b) { if (b) ok(b.arrayBuffer()); else ko(new Error("image impossible à enregistrer")); }, "image/png"); }).then(function (a) { return new Uint8Array(a); });
+}
+function imageBlob(apart) {
+  var c = document.getElementById("cmcanvas"), png, calques = null;
   window.TM_CLEAN = true; window.TM_EXPORT_CADRE = cadreExport();
-  try { drawProject(); url = c.toDataURL("image/png"); }
+  try { drawProject(); png = pngDuCanevas(c, apart); }
   finally { window.TM_EXPORT_CADRE = null; window.TM_CLEAN = false; drawProject(); }
-  var o = pngAvecDpi(dataUrlVersOctets(url), EXPORT_DPI);
-  try { o = pngAvecTexte(o, "tm_cardmaker", calquesPourImage()); } catch (e) { console.warn("Calques non joints à l'image :", e); }
-  return new Blob([o], { type: "image/png" });
+  try { calques = calquesPourImage(); } catch (e) { console.warn("Calques non joints à l'image :", e); }
+  function finir(o) {
+    o = pngAvecDpi(o, EXPORT_DPI);
+    return new Blob([calques ? pngAvecTexte(o, "tm_cardmaker", calques) : o], { type: "image/png" });
+  }
+  return apart ? png.then(finir) : finir(png);
 }
 
 // Point 155b : RAW allégé. Une image importée n'y garde que la partie visible dans la carte + 10 % de marge ; le reste
@@ -700,7 +709,7 @@ function recadrePourRaw(l, img) {
   return { layer: nl, img: cv };
 }
 // Fichier RAW : une image PNG qui contient les calques (écrits dans les pixels) et les images importées.
-function rawBlob() {
+function rawBlob(apart) {
   var layerDivs = document.getElementsByClassName("divRec");
   var imagesForSaving = [], calques = [];
   for (var i = 0; i < layerDivs.length; i++) {
@@ -731,7 +740,7 @@ function rawBlob() {
   for (var k = 0; k < imgData.pos.length; k++) imgData.pos[k].y += extraRows;
   posStr = projectDataToJson(imgData.pos);
 
-  var c   = document.getElementById("cmcanvas"), url;
+  var c   = document.getElementById("cmcanvas"), png;
   var ctx = c.getContext("2d");
   try {
     c.height = imgData.container.height + extraRows;
@@ -744,9 +753,10 @@ function rawBlob() {
     p = string2array(donnees,    imgPlus.data, p, true);
     ctx.putImageData(imgPlus, 0, 0);
     for (var m = 0; m < imgData.pos.length; m++) ctx.drawImage(imagesForSaving[m], imgData.pos[m].x, imgData.pos[m].y);
-    url = c.toDataURL("image/png");
+    png = pngDuCanevas(c, apart);
   } finally { extraRows = 0; drawProject(); }
-  return new Blob([dataUrlVersOctets(url)], { type: "image/png" });
+  function enBlob(o) { return new Blob([o], { type: "image/png" }); }
+  return apart ? png.then(enBlob) : enBlob(png);
 }
 window.TMExport = { rawBlob: rawBlob, imageBlob: imageBlob, recadrePourRaw: recadrePourRaw, pngAvecDpi: pngAvecDpi, dpi: EXPORT_DPI, cadre: cadreExport, gabarit: MPC, format: FORMAT_RAW };
 

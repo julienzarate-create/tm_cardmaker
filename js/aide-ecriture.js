@@ -46,7 +46,7 @@ css.textContent = [
   '.as-hint { display: flex; gap: 4px; margin: 2px 0 6px; align-items: flex-start; } .as-hint .as-in { flex: 1; min-width: 0; font-size: 12px; }',
   // Point 300 : champs d'idée sur plusieurs lignes, tout le texte visible, poignée en bas à droite pour agrandir / réduire.
   'textarea.as-in.as-grand { resize: vertical; min-height: 2.6em; max-height: 60vh; line-height: 1.35; font-family: inherit; overflow-y: auto; white-space: pre-wrap; box-sizing: border-box; }',
-  '.as-mic { background: #2a2f40; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; padding: 0 7px; font-size: 14px; } .as-mic.on { background: #c0392b; }',
+  '.as-mic { background: #2a2f40; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; padding: 0 7px; font-size: 14px; }',
   '.as-flen { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 6px; font-size: 12px; color: var(--muted); } .as-flen .as-btn { width: auto; margin: 0; padding: 3px 8px; font-size: 11.5px; } .as-flen .as-btn.on { border-color: var(--gold); color: var(--gold); }',
   '.as-angle { color: var(--gold); font-weight: 600; }',
   '.as-prop .as-var { flex: 0 0 auto; padding: 1px 5px; margin: 0; font-size: 12px; }',
@@ -522,6 +522,7 @@ function applySug(s) {
 var LS_W = 'tm_assist_writing', LS_HIST = 'tm_assist_hist';
 var W = jget(LS_W, { titles: [], flavors: [], lockT: [], lockF: [], check: null });
 if (!W.hint) W.hint = { t: '', f: '', i: '' };
+W.vus = { t: [], f: [] }; W.consignes = { t: [], f: [], i: [] }; W.cons = { t: '', f: '', i: '' };   // point 297, par carte (propsCharger)
 if (!W.flen) W.flen = 'mix';
 // Point 137 (14 décembre) : plus de cadenas sur les titres (un titre qui ne plaît pas ne plaît pas) : liste toujours vide.
 W.lockT = [];
@@ -538,7 +539,9 @@ function propsGarder() {
   var id = W._carte; if (!id || id !== carteId()) return;
   var o = propsTout();
   var e = { t: W.titles || [], f: W.flavors || [], lf: W.lockF || [], e: W.ideas || null, i: IMG.ideas || null, pt: W.prevT || null, pf: W.prevF || null, ai: W.idAtl || null, d: Math.round(performance.timeOrigin + performance.now()) };
-  if (!e.t.length && !e.f.length && !e.e && !e.i && !e.pt && !e.pf && !e.ai) delete o[id]; else o[id] = e;
+  if (W.vus.t.length || W.vus.f.length) e.v = W.vus;   // point 297 : tout ce qui a déjà été proposé, et les consignes déjà données
+  if (W.consignes.t.length || W.consignes.f.length || W.consignes.i.length) e.c = W.consignes;
+  if (!e.t.length && !e.f.length && !e.e && !e.i && !e.pt && !e.pf && !e.ai && !e.v && !e.c) delete o[id]; else o[id] = e;
   var ks = Object.keys(o);
   if (ks.length > PROPS_MAX) ks.sort(function (a, b) { return (o[a].d || 0) - (o[b].d || 0); }).slice(0, ks.length - PROPS_MAX).forEach(function (k) { delete o[k]; });
   if (!lsSet(LS_PROPS, JSON.stringify(o))) {   // stockage plein : on garde la moitié la plus récente
@@ -552,7 +555,8 @@ function propsCharger(id) {
   W._carte = id;
   W.titles = Array.isArray(e.t) ? e.t : []; W.flavors = Array.isArray(e.f) ? e.f : []; W.lockF = Array.isArray(e.lf) ? e.lf : [];
   W.ideas = e.e || null; W.prevT = e.pt || null; W.prevF = e.pf || null; W.idAtl = e.ai || null;
-  IMG.ideas = e.i || null; IMG.styles = null;
+  W.vus = e.v || { t: [], f: [] }; W.consignes = e.c || { t: [], f: [], i: [] }; W.cons = { t: '', f: '', i: '' };
+  IMG.ideas = e.i || null; IMG.styles = null; IMG.avant = null;
   lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: [], lockF: W.lockF, check: W.check, hint: W.hint, flen: W.flen }));
 }
 // La carte en cours a changé (ou première ouverture) : ses propositions reviennent. Au tout premier passage après la mise
@@ -570,6 +574,7 @@ function resetCard() {
   // reviennent dès qu'elle est connue (propsSuivre).
   W._carte = null;
   W.titles = []; W.flavors = []; W.lockT = []; W.lockF = []; W.check = null; W.ideas = null; W.prevT = null; W.prevF = null; W.idAtl = null; W.hint = { t: '', f: '', i: '' };
+  W.vus = { t: [], f: [] }; W.consignes = { t: [], f: [], i: [] }; W.cons = { t: '', f: '', i: '' }; IMG.avant = null;
   saveW();
   if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
   IMG.ideas = null; IMG.styles = null; IMG.items = [];
@@ -617,7 +622,7 @@ document.addEventListener('input', function (e) { if (e.target && e.target.class
 // « ambiance » et « illustrations » d'avant sont relues si « t » est vide.
 function ideeAuteur() { var h = W.hint || {}; return String(h.t || '').trim() || String(h.f || '').trim() || String(h.i || '').trim(); }
 function hintHtml(k) {
-  var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic' + (recog && dic.k === k ? ' on' : '') + '" data-mic="' + k + '" title="Dicter ton idée : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : '';
+  var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic" data-mic="' + k + '" title="Dicter ton idée : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : '';
   return '<div class="as-hint"><textarea class="as-in as-grand" rows="2" data-hint="' + k + '" placeholder="Ton idée (facultatif) : ambiance, thème, référence… Elle sert aux titres, aux textes d’ambiance et aux illustrations.">' + esc(k === 't' ? ideeAuteur() : (W.hint[k] || '')) + '</textarea>' + mic + '</div>';
 }
 function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
@@ -625,6 +630,7 @@ function renderWriting() {
   try { document.dispatchEvent(new CustomEvent('tm-ecriture')); } catch (e) { console.warn('[TM]', e); }   // zone rapide (js/zone-rapide.js)
   var box = $('as-wri'); if (!box) return;
   propsSuivre();   // point 164
+  var foc = document.activeElement, saisie = foc && box.contains(foc) && foc.getAttribute('data-cons') ? { k: foc.getAttribute('data-cons'), a: foc.selectionStart, b: foc.selectionEnd } : null;
   var ct = E.cardTexts(), si = situation(ct), sh = S();
   var h = '<div class="as-status">' + esc(si.txt) + '</div>';
   var key = sh ? lsGet(sh.lsKey) : '';
@@ -637,13 +643,13 @@ function renderWriting() {
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? '10 autres noms' : '10 autres titres') : (isCorp() ? '10 noms' : '10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '1 nom' : '1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
   // Point 145 : la liste des titres seule (ni explication ni angle).
-  h += revoirHtml('t') + propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; });
+  h += revoirHtml('t') + propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; }) + consigneHtml('t');
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '10 autres textes d’ambiance' : '10 textes d’ambiance') + (busy.f ? '' : cout('ambiance')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
-  h += revoirHtml('f') + propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
+  h += revoirHtml('f') + propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); }) + consigneHtml('f');
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Point 183 (habillage 13) : le bouton « Cohérence » est retiré (les avis Claude et ChatGPT vérifient déjà la cohérence).
   // Lot B, point 62 : Créateur de logo (corporations). Point 88 : le bloc « Textes par zone » est supprimé (doublon de la carte).
@@ -657,10 +663,27 @@ function renderWriting() {
   if (stx && stx.count) h += '<div class="as-muted">Claude : ' + stx.count + ' appel(s), ' + esc(sh.fmtUsd(stx.usd)) + ' au total (import, équilibrage et écriture).</div>';
   box.innerHTML = h;
   wire(box, hs);
+  if (saisie) { var sc = box.querySelector('[data-cons="' + saisie.k + '"]'); if (sc) { sc.focus({ preventScroll: true }); sc.setSelectionRange(saisie.a, saisie.b); } }
 }
 // Point 164 : « Revoir les propositions précédentes » : échange la liste affichée et la précédente (un nouveau clic revient).
+// Point 297 : champ de consigne sous les propositions (titres, textes d'ambiance, illustrations).
+function consigneHtml(k) {
+  var l = k === 't' ? W.titles : k === 'f' ? W.flavors : IMG.items; if (!l.length) return '';
+  var occ = k === 'i' ? IMG.busy : busy[k] || busy[k + '1'];
+  return '<div class="as-hint"><textarea class="as-in as-grand" rows="2" data-cons="' + k + '" placeholder="' + CONSIGNE_EX[k] + '">' + esc(W.cons[k]) + '</textarea>' + (TMMicro.possible() ? '<button class="as-mic" type="button" data-mic="cons-' + k + '" title="Dicter la consigne : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div>' +
+    '<button class="as-btn" data-regen="' + k + '"' + (occ ? ' disabled' : '') + ' title="Les propositions affichées restent là jusqu’à l’arrivée des nouvelles">' + (occ ? SPIN + 'En cours…' : 'Régénérer avec cette consigne' + (k === 'i' ? coutImg(4, true) : cout(k === 't' ? 'titres' : 'ambiance'))) + '</button>';
+}
+var CONSIGNE_EX = { t: 'Ta consigne : « plus humoristique », « en un seul mot », « parle plutôt de… »', f: 'Ta consigne : « sur 2 lignes », « plus long », « plus humoristique », « parle plutôt de… »', i: 'Ta consigne : « de nuit », « plus réaliste », « montre plutôt… »' };
+// Échange la liste affichée et la précédente (point 164 ; illustrations : point 297).
+function revoirAvant(k) {
+  if (k === 't') { var t0 = W.titles; W.titles = W.prevT || []; W.prevT = t0.length ? t0 : null; }
+  else if (k === 'f') { var f0 = W.flavors; W.flavors = W.prevF || []; W.prevF = f0.length ? f0 : null; }
+  else { if (IMG.busy) return; var i0 = IMG.items.filter(function (x) { return x.url; }); IMG.items = IMG.avant || []; IMG.avant = i0.length ? i0 : null; }
+  saveW(); renderWritingKeep();
+}
+function precedentes(k) { return (k === 't' ? W.prevT : k === 'f' ? W.prevF : IMG.busy ? null : IMG.avant) || []; }
 function revoirHtml(k) {
-  var p = k === 't' ? W.prevT : W.prevF;
+  var p = precedentes(k);
   if (!p || !p.length) return '';
   return '<button class="as-btn alt as-compact as-revoir" data-revoir="' + k + '" title="Remettre la série de propositions d’avant (un nouveau clic revient à celle-ci)">Revoir les propositions précédentes (' + p.length + ')</button>';
 }
@@ -681,15 +704,20 @@ function wire(box, hs) {
   var gf1 = $('as-gen-f1'); if (gf1) gf1.onclick = function () { generate('f', null, true); };
   var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
   box.querySelectorAll('[data-revoir]').forEach(function (b) {
-    b.onclick = function () {
-      if (b.getAttribute('data-revoir') === 't') { var t0 = W.titles; W.titles = W.prevT || []; W.prevT = t0.length ? t0 : null; }
-      else { var f0 = W.flavors; W.flavors = W.prevF || []; W.prevF = f0.length ? f0 : null; }
-      saveW(); renderWritingKeep();
-    };
+    b.onclick = function () { revoirAvant(b.getAttribute('data-revoir')); };
   });
+  box.querySelectorAll('[data-cons]').forEach(function (inp) {
+    var k0 = inp.getAttribute('data-cons');
+    inp.oninput = function () { W.cons[k0] = inp.value; };
+    inp.onkeydown = function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); regenerer(k0, inp.value); } };
+  });
+  box.querySelectorAll('[data-regen]').forEach(function (b) { b.onclick = function () { var k0 = b.getAttribute('data-regen'); regenerer(k0, W.cons[k0]); }; });
   box.querySelectorAll('[data-hint]').forEach(function (inp) { inp.oninput = function () { var k0 = inp.getAttribute('data-hint'); W.hint[k0] = inp.value; if (k0 === 't') { W.hint.f = ''; W.hint.i = ''; } saveW(); }; });   // point 138 : une seule idée
   grandirTout(box);
-  box.querySelectorAll('[data-mic]').forEach(function (b) { b.onclick = function () { dictate(b.getAttribute('data-mic'), b); }; });
+  box.querySelectorAll('[data-mic]').forEach(function (b) {
+    var k0 = b.getAttribute('data-mic'), c0 = /^cons-/.test(k0) ? k0.slice(5) : null;
+    b.onclick = function () { dictate(k0, b, c0 ? { onText: function (t) { var inp = box.querySelector('[data-cons="' + c0 + '"]'); if (inp) TMMicro.ajouter(inp, t); else W.cons[c0] = (W.cons[c0] ? W.cons[c0] + ' ' : '') + t; } } : null); };
+  });
   box.querySelectorAll('[data-flen]').forEach(function (b) { b.onclick = function () { W.flen = b.getAttribute('data-flen'); saveW(); renderWritingKeep(); }; });
   box.querySelectorAll('[data-lk]').forEach(function (b) {
     b.onclick = function () {
@@ -724,51 +752,19 @@ function wire(box, hs) {
 // Dictée (reconnaissance vocale du navigateur, gratuite ; Chrome et Edge) : session 3, point 90.
 // Session 5, point 181 : le micro reste ouvert jusqu'au second clic, ou jusqu'à 5 secondes de vrai silence ;
 // si le navigateur le coupe plus tôt, il est relancé tout seul. Le texte dicté s'ajoute, rien n'est effacé.
-var recog = null, dic = { k: null, stop: false, silT: null }, SILENCE_MS = 5000;
-function micBtn() { return dic.k ? document.querySelector('[data-mic="' + dic.k + '"]') : null; }
-function armSilence() { clearTimeout(dic.silT); dic.silT = setTimeout(function () { stopDictation('Arrêt après 5 secondes de silence : idée notée.'); }, SILENCE_MS); }
-function stopDictation(msg) {
-  dic.stop = true; clearTimeout(dic.silT);
-  var r = recog; recog = null;
-  if (r) { try { r.stop(); } catch (e) { console.warn("[TM]", e); } }
-  var b = micBtn(); if (b) b.classList.remove('on');
-  if (msg) wst(msg);
-  dic.k = null; dic.say = null;
-}
+// Point 300 : la dictée elle-même et l'état visible du micro sont dans js/dictee.js.
 // Point 89 : le même micro sert aussi à l'Atelier d'images et à la discussion du logo (opts.onText reçoit le texte dicté).
 function dictate(k, btn, opts) {
   opts = opts || {};
-  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) { wst('La dictée n’est pas disponible dans ce navigateur (essaie Chrome ou Edge).', true); return; }
-  if (recog) { var same = dic.k === k; stopDictation('Idée notée.'); if (same) return; }
-  dic.k = k; dic.stop = false; dic.say = opts.say || null;
-  btn.classList.add('on'); wst('🎤 Je t’écoute… (reclique sur 🎤 pour arrêter ; arrêt tout seul après 5 secondes de silence)');
-  function start() {
-    var r = new R(); r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; recog = r;
-    r.onresult = function (e) {
-      armSilence();   // on parle encore : le compte des 5 secondes repart de zéro
-      var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
-      t = t.trim(); if (!t) return;
-      if (opts.onText) { opts.onText(t); return; }
-      W.hint[k] = (W.hint[k] ? W.hint[k] + ' ' : '') + t; saveW();
-      var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) { inp.value = W.hint[k]; grandir(inp); }
-    };
-    r.onerror = function (e) {
-      if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { stopDictation(); wst('Micro refusé : autorise-le dans le navigateur.', true); }
-      // « no-speech », « aborted », « network » : le navigateur a coupé ; on relance dans onend tant qu'on n'a pas fini.
-    };
-    r.onend = function () {
-      if (dic.stop || recog !== r) return;
-      try { start(); } catch (e2) { stopDictation('Dictée interrompue.'); }
-    };
-    try { r.start(); } catch (e) { stopDictation(); wst('Impossible d’ouvrir le micro.', true); }
-  }
-  armSilence();
-  start();
+  TMMicro.dicter({ bouton: btn, dire: opts.say || wst, texte: function (t) {
+    if (opts.onText) { opts.onText(t); return; }
+    W.hint[k] = (W.hint[k] ? W.hint[k] + ' ' : '') + t; saveW();
+    var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) { inp.value = W.hint[k]; grandir(inp); }
+  } });
 }
 function renderWritingKeep() { var m = $('as-wst') ? $('as-wst').innerHTML : ''; var cls = $('as-wst') ? $('as-wst').className : ''; renderWriting(); if ($('as-wst')) { $('as-wst').innerHTML = m; $('as-wst').className = cls; } }
 var _wst = { m: '', err: false };   // dernier message (repris par la zone rapide)
-function wst(m, err) { _wst = { m: m || '', err: !!err }; if (!dic.say) try { document.dispatchEvent(new CustomEvent('tm-ecriture')); } catch (e0) { console.warn('[TM]', e0); } if (dic.say) { dic.say(m, err); return; } var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
+function wst(m, err) { _wst = { m: m || '', err: !!err }; try { document.dispatchEvent(new CustomEvent('tm-ecriture')); } catch (e0) { console.warn('[TM]', e0); } var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
 
 // ---------- Appels à Claude ----------
 // Session 5, point 174 : lexique des ressources (« Fighter » = chasseur SPATIAL, pas un chasseur qui chasse).
@@ -904,13 +900,13 @@ function ask(kind, ct, extra, around, one) {
   if (ideeAuteur()) b += 'IDÉE DE L’AUTEUR, à suivre en priorité : « ' + ideeAuteur() + ' »\n\n';
   if (kind === 't' && around) {
     b += variantRule('t', around) + '\n' + IDEA_RULE;
-    var seenV = W.titles.map(function (x) { return x.t; }); if (seenV.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenV.join(' ; ');
+    var seenV = dejaVus('t'); if (seenV.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenV.join(' ; ');
   } else if (kind === 't') {
     var ang = extra || titleAngles(), corp = isCorp(), quoi = corp ? 'noms de corporation' : 'titres';
     if (!ideeAuteur()) b += 'Pas d’idée de l’auteur : l’angle « proches » part du thème principal de la carte.\n';
     if (one) { var a1 = ang[Math.floor(Math.random() * ang.length)]; b += 'Propose exactement 1 ' + (corp ? 'nom de corporation' : 'titre') + ', selon cet angle : ' + a1[2] + '.\n' + IDEA_RULE; }
     else b += 'Propose exactement 10 ' + quoi + ', répartis par angle, dans cet ordre :\n' + ang.map(function (a) { return '- ' + a[0] + ' × ' + a[2] + ' (angle « ' + a[1] + ' »)'; }).join('\n') + '\n' + IDEA_RULE;
-    var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés : n’en reprends AUCUN et trouve d’autres mots : ' + seenT.join(' ; ');
+    var seenT = dejaVus('t'); if (seenT.length) b += '\nDéjà proposés : n’en reprends AUCUN et trouve d’autres mots : ' + seenT.join(' ; ');
     if (ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
   } else if (kind === 'f') {
     var cpl = charsPerLine();
@@ -923,7 +919,7 @@ function ask(kind, ct, extra, around, one) {
     if (W.lockF.length) b += '\nTextes que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockF.join(' | ');
     b += '\nPoint 147 : chaque texte s’appuie sur un élément CONCRET de cette carte (un effet, une ressource, une tuile, l’illustration ou le titre), aucun texte passe-partout ; 10 textes très différents (élément choisi, construction, ton).';
     if (!around) b += '\n"angle" = l’élément de la carte auquel le texte se rattache, en 2 à 5 mots (ex. « les trois Cités », « −2 énergie »).';
-    var seenF = W.flavors.map(function (x) { return x.t; }); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
+    var seenF = dejaVus('f'); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
     b += '\n"effectIdeas" : ' + (ct.description || ct.effects.length ? 'laisse la liste vide.' : '3 pistes d’effets courtes qui iraient avec ce titre (lexique officiel).');
   } else if (kind === 'c') {
     b += 'Vérifie la cohérence : le titre explique-t-il l’effet principal (on comprend la carte en lisant le nom) ? Le texte d’ambiance va-t-il avec le titre et les effets ?' +
@@ -961,8 +957,8 @@ function generate(kind, around, one) {
       var x1 = kind === 't' ? (o.j.titles || [])[0] : (o.j.flavors || [])[0];
       var t1 = x1 ? String(kind === 't' ? x1.title || '' : x1.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '') : '';
       if (!t1) { saveW(); renderWritingKeep(); wst('Pas de proposition utilisable, réessaie.', true); return; }
-      if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); hist('t', [t1]); }
-      else { W.flavors = [{ t: t1, tone: x1.tone || '', angle: String(x1.angle || '') }].concat(W.flavors.filter(function (y) { return y.t !== t1; })); hist('f', [t1]); }
+      if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); noterVus('t', [{ t: t1 }]); hist('t', [t1]); }
+      else { W.flavors = [{ t: t1, tone: x1.tone || '', angle: String(x1.angle || '') }].concat(W.flavors.filter(function (y) { return y.t !== t1; })); noterVus('f', [{ t: t1 }]); hist('f', [t1]); }
       if (kind === 't' && corpName(t1)) { saveW(); return; }
       var ok1 = kind === 't' ? E.applyTitle(t1) : E.applyFlavor(t1);
       saveW(); renderWriting();
@@ -976,7 +972,7 @@ function generate(kind, around, one) {
         variant: !!around }; })
         .filter(function (x) { return x.t && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
       if (W.titles.length) W.prevT = W.titles.slice();   // point 164
-      W.titles = locked.concat(fresh); hist('t', fresh.map(function (x) { return x.t; }));
+      W.titles = locked.concat(fresh); noterVus('t', fresh); hist('t', fresh.map(function (x) { return x.t; }));
     } else if (kind === 'f') {
       if (around && W.lockF.indexOf(around.t) < 0) W.lockF.push(around.t);
       var lockedF = W.flavors.filter(function (x) { return W.lockF.indexOf(x.t) >= 0; });
@@ -984,7 +980,7 @@ function generate(kind, around, one) {
       var freshF = (o.j.flavors || []).map(function (x) { return { t: String(x.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, ''), tone: x.tone || '', angle: String(x.angle || ''), variant: !!around }; })
         .filter(function (x) { return x.t; }).slice(0, 10);
       if (W.flavors.length) W.prevF = W.flavors.slice();   // point 164
-      W.flavors = lockedF.concat(freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; }));
+      W.flavors = lockedF.concat(freshF); noterVus('f', freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; }));
     } else W.check = { ok: !!o.j.ok, comment: String(o.j.comment || '') };
     saveW(); renderWriting();
     wst('Fait (' + S().fmtUsd(o.cost) + ').');
@@ -993,6 +989,90 @@ function generate(kind, around, one) {
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'Connexion impossible à l’API Anthropic.';
     wst(m, true);
+  });
+}
+
+// ---------- Point 297 : régénérer avec une consigne ----------
+// Tout ce qui a déjà été proposé pour cette carte (refusé ou non), le plus récent à la fin.
+function dejaVus(k) {
+  var vu = {}, l = W.vus[k].concat((k === 't' ? W.titles : W.flavors).map(function (x) { return x.t; }));
+  return l.filter(function (t) { var c = String(t).toLowerCase(); if (vu[c]) return false; vu[c] = 1; return true; }).slice(-60);
+}
+function noterVus(k, l) { W.vus[k] = dejaVus(k).concat(l.map(function (x) { return x.t; })).filter(function (t, i, a) { return a.indexOf(t) === i; }).slice(-60); }
+function consignesAvant(k, txt) { var l = W.consignes[k].filter(function (x) { return x !== txt; }).slice(-5); return l.length ? 'Consignes déjà données pour cette carte, toujours valables si elles ne contredisent pas celle-ci : ' + l.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ' : ''; }
+// « sur 2 lignes », « deux lignes maximum », « 2 ou 3 lignes » → { min, max } ; null si la consigne ne fixe pas de nombre de lignes.
+function lignesVoulues(txt) {
+  var N = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4 }, m = '(une?|deux|trois|quatre|[1-4])', s = ' ' + String(txt || '').toLowerCase().replace(/[’']/g, ' ').replace(/\s+/g, ' ') + ' ', r = null, x;
+  function v(q) { return N[q] || Number(q); }
+  var re = new RegExp('((?:\\S+ ){0,2}?)(?:' + m + ' ?(?:à|a|ou|-) ?)?' + m + ' (?:seules? |petites? )?lignes?((?: \\S+){0,2})', 'g');
+  s = s.replace(/une seule ligne/g, '1 ligne');
+  while ((x = re.exec(s))) {
+    if (/\b(pas|moins de|plus de|sans|ajoute|enlève|retire)\b/.test(x[1]) || /^ (de|en) (plus|moins)/.test(x[4]) || /^ ?(de|en)? ?(plus|moins)\b/.test(x[4])) continue;
+    var b = v(x[3]), a = x[2] ? v(x[2]) : /max|au plus/.test(x[1] + x[4]) ? 1 : b; r = { min: Math.min(a, b), max: Math.max(a, b) };
+  }
+  return r;
+}
+// Un titre est toujours sur une ligne : « 1 ligne » veut dire à sa taille normale. Un texte d'ambiance est mesuré à la largeur de la carte.
+function tientLignes(k, t, lv) { if (!lv) return true; if (k === 't') return lv.max > 1 || /native/.test(fitLabel(t)); var n = flavorLines(t); return n >= lv.min && n <= lv.max; }
+function lignesFr(lv) { return lv.min === lv.max ? 'exactement ' + lv.max + ' ligne' + (lv.max > 1 ? 's' : '') : 'de ' + lv.min + ' à ' + lv.max + ' lignes'; }
+function longueurRegle(lv) { var c = charsPerLine(); return lignesFr(lv) + ' sur la carte, soit entre ' + (lv.min > 1 ? Math.ceil(c * (lv.min - 1) * 1.12) : 10) + ' et ' + Math.floor(c * lv.max * 0.93) + ' caractères, espaces compris (une ligne ≈ ' + c + ' caractères)'; }
+function propositionsDe(k, j) {
+  return ((k === 't' ? j.titles : j.flavors) || []).map(function (x) {
+    var t = String((k === 't' ? x.title : x.text) || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '');
+    return k === 't' ? { t: t, idea: String(x.idea || ''), angle: String(x.angle || '') } : { t: t, tone: x.tone || '', angle: String(x.angle || '') };
+  }).filter(function (x) { return x.t; });
+}
+function askConsigne(k, ct, txt, lv, nb, rates) {
+  var quoi = k === 't' ? (isCorp() ? 'noms de corporation' : 'titres') : 'textes d’ambiance', l = k === 't' ? W.titles : W.flavors, b = cardBrief(ct, k) + '\n\n';
+  if (ideeAuteur()) b += 'Idée de départ de l’auteur : « ' + ideeAuteur() + ' »\n\n';
+  b += 'CONSIGNE DE L’AUTEUR, prioritaire sur tout le reste, même sur les règles générales de longueur, de nombre de mots et de ton : « ' + txt + ' »\n' +
+    'Elle répond à ces ' + quoi + ' affichés en ce moment : ' + l.map(function (x) { return '« ' + x.t + ' »' + (k === 'f' ? ' (' + flavorLines(x.t) + ' l.)' : ''); }).join(' ; ') + '.\n' + consignesAvant(k, txt) +
+    '\nPropose exactement ' + nb + ' ' + quoi + ' qui respectent TOUS cette consigne, différents les uns des autres.';
+  if (k === 'f' && lv) b += '\nLongueur : chaque texte fait ' + longueurRegle(lv) + '. Le site mesure chaque texte et écarte ceux qui ne tiennent pas : compte les caractères.';
+  if (k === 't' && lv && lv.max === 1) b += '\nChaque titre tient sur une ligne à la taille normale : 22 caractères au plus, espaces compris.';
+  if (rates.length) b += '\nEssais précédents écartés, mauvaise longueur : ' + rates.map(function (x) { return '« ' + x + ' » (' + (k === 'f' ? flavorLines(x) + ' ligne' + (flavorLines(x) > 1 ? 's' : '') + ', ' : '') + x.length + ' caractères)'; }).join(' ; ') + '.';
+  b += '\nDéjà proposés (refusés par l’auteur) : n’en reprends aucun, sauf si la consigne demande de repartir de l’un d’eux : ' + dejaVus(k).concat(rates).join(k === 't' ? ' ; ' : ' | ');
+  if (k === 't' && ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
+  if (k === 'f' && ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
+  return b + (k === 't' ? '\n"idea" et "angle" = chaînes vides.' : '\n"angle" = l’élément de la carte auquel le texte se rattache, en 2 à 5 mots. "effectIdeas" : laisse la liste vide.');
+}
+// Les propositions affichées restent jusqu'à l'arrivée des nouvelles. Un nombre de lignes demandé est vérifié sur la carte ; s'il manque
+// des textes à la bonne longueur, le site redemande tout seul (3 demandes au plus).
+var REGEN_MAX = 3;
+function regenerer(k, txt) {
+  txt = String(txt || '').trim();
+  if (!txt) { wst('Écris ou dicte d’abord ta consigne.', true); return Promise.resolve(false); }
+  if (k === 'i' ? IMG.busy : busy[k] || busy[k + '1']) return Promise.resolve(false);
+  function retenir() { W.consignes[k] = W.consignes[k].filter(function (x) { return x !== txt; }).concat([txt]).slice(-8); }
+  if (k === 'i') return images(true, 4, false, txt).then(function (ok) { if (ok) { retenir(); saveW(); } return ok; });
+  var ct = E.cardTexts(), cid = carteId(), lv = lignesVoulues(txt), bons = [], rates = [], total = 0, nb = 10;
+  busy[k] = 1; renderWritingKeep(); wst('Claude suit ta consigne…');
+  function tour(n) {
+    return callClaude(k, askConsigne(k, ct, txt, lv, nb - bons.length, rates)).then(function (o) {
+      total += o.cost;
+      propositionsDe(k, o.j).forEach(function (x) {
+        if (bons.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); })) return;
+        if (tientLignes(k, x.t, lv)) bons.push(x); else rates.push(x.t);
+      });
+      if (bons.length >= nb || !rates.length || n >= REGEN_MAX || carteId() !== cid) return;
+      wst(bons.length + ' sur ' + nb + ' à la bonne longueur, Claude réécrit les autres…');
+      return tour(n + 1).catch(function (e) { if (!bons.length) throw e; console.warn('[TM]', e); });   // la suite a échoué : on garde ce qui est bon
+    });
+  }
+  return tour(1).then(function () {
+    busy[k] = 0; hist(k, bons.map(function (x) { return x.t; }));
+    if (carteId() !== cid) { renderWritingKeep(); return false; }   // carte changée entre-temps : les textes restent dans l'historique
+    if (!bons.length) { renderWritingKeep(); wst('Aucune proposition ne tient sur ' + lignesFr(lv || { min: 1, max: 1 }).replace('exactement ', '') + ' : les précédentes sont gardées. Reformule ta consigne.', true); return false; }
+    bons = bons.slice(0, nb);
+    if (k === 't') { if (W.titles.length) W.prevT = W.titles.slice(); W.titles = bons; }
+    else { if (W.flavors.length) W.prevF = W.flavors.slice(); W.flavors = W.flavors.filter(function (x) { return W.lockF.indexOf(x.t) >= 0; }).concat(bons); }
+    noterVus(k, bons); retenir(); saveW(); renderWriting();
+    wst('Fait' + (lv && (k === 'f' || lv.max === 1) ? ', longueur vérifiée' : '') + (bons.length < nb ? ' : ' + bons.length + ' proposition' + (bons.length > 1 ? 's' : '') : '') + ' (' + S().fmtUsd(total) + ').');
+    return true;
+  }).catch(function (e) {
+    busy[k] = 0; renderWritingKeep();
+    var m = (e && e.message) || String(e);
+    wst(/Failed to fetch|NetworkError|Load failed/i.test(m) ? 'Connexion impossible à l’API Anthropic.' : m, true); return false;
   });
 }
 
@@ -1395,7 +1475,7 @@ function imagesHtml() {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
         '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
         (it.url ? '<br><button class="as-btn alt as-refine as-compact" data-refine="' + i + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
-    }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace tout de suite l’illustration de la carte, quelle qu’elle soit, avec son sujet centré et sa luminosité réglée (Ctrl+Z pour annuler).</div>';
+    }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace tout de suite l’illustration de la carte, quelle qu’elle soit, avec son sujet centré et sa luminosité réglée (Ctrl+Z pour annuler).</div>' + revoirHtml('i') + consigneHtml('i');
   }
   // Session 5, point 176 : toutes les images générées, gardées dans ce navigateur (même après fermeture de la page).
   if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>' + ic('icones_interface/images.svg', 1) + 'Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
@@ -1719,7 +1799,7 @@ function artCompo(tpl) {
     'with plain background scenery all around it. Nothing important may be placed outside that area. ';
 }
 function artRules(tpl) { return (ART_RULES + ' ' + artCompo(tpl)).trim(); }
-function images(newIdeas, n, autoUse) {
+function images(newIdeas, n, autoUse, consigne) {
   var key = lsGet(LS_OAI);
   if (!key) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
   var ct = E.cardTexts();
@@ -1734,24 +1814,28 @@ function images(newIdeas, n, autoUse) {
   var cid = carteId() || '';
   if (IMG.vus.carte !== cid) IMG.vus = { carte: cid, styles: [], idees: [] };
   var garder = !newIdeas && IMG.ideas && IMG.ideas.length ? IMG.ideas.slice(0, n) : null;
-  var step = ideesStyles(ct, n, IMG.vus.idees, IMG.vus.styles, garder);
-  IMG.items = []; for (var q = 0; q < n; q++) IMG.items.push({ style: { nom: 'Style en cours de choix' }, fr: '', url: null, err: '' });
+  var step = ideesStyles(ct, n, IMG.vus.idees, IMG.vus.styles, garder, consigne), items = [], avant = IMG.items.filter(function (x) { return x.url; });
+  for (var q = 0; q < n; q++) items.push({ style: { nom: 'Style en cours de choix' }, fr: '', url: null, err: '' });
+  // Point 297 : avec une consigne, les illustrations affichées restent là jusqu'à l'arrivée des nouvelles. Dans tous les cas, on peut y revenir.
+  function montrer() { IMG.items = items; if (avant.length) IMG.avant = avant; }
+  if (!consigne) montrer();
   var mot = n === 1 ? 'une idée d’image et son style' : n + ' idées d’images et leurs styles';
   renderWritingKeep(); wst(garder ? 'Claude cherche de nouveaux styles…' : 'Claude imagine ' + mot + '…');
   return step.then(function (ids) {
     IMG.ideas = ids; IMG.styles = ids.map(function (x) { return x.style; }); propsGarder();
     IMG.vus.styles = IMG.vus.styles.concat(IMG.styles.map(styleName).filter(function (x) { return IMG.vus.styles.indexOf(x) < 0; }));
     ids.forEach(function (x) { if (x && x.fr && IMG.vus.idees.indexOf(x.fr) < 0) IMG.vus.idees.push(x.fr); });   // point 164 : idées d'images gardées avec la carte
-    IMG.items.forEach(function (it, i) { var x = ids[i] || ids[0]; it.fr = x.fr; it.prompt = x.prompt; it.style = x.style; });
+    items.forEach(function (it, i) { var x = ids[i] || ids[0]; it.fr = x.fr; it.prompt = x.prompt; it.style = x.style; });
     renderWritingKeep(); wst(n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
-    return Promise.all(IMG.items.map(function (it, i) {
+    return Promise.all(items.map(function (it, i) {
       var idea = ids[i] || ids[0];
       var prompt = idea.prompt + '. Art style: ' + styleText(it.style) + '. ' + artRules();
       return drawOne(key, prompt).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
-    IMG.busy = false; renderWritingKeep();
-    var bad = IMG.items.filter(function (x) { return !x.url; }), ok = IMG.items.filter(function (x) { return x.url; });
+    var bad = items.filter(function (x) { return !x.url; }), ok = items.filter(function (x) { return x.url; });
+    IMG.busy = false; if (consigne && ok.length && (carteId() || '') === cid) montrer();
+    renderWritingKeep();
     // Générateur (point 194) : la première image réussie est posée tout de suite sur la carte.
     if (autoUse && ok.length) { useImage(ok[0], { proposition: true }); wst('Illustration posée sur la carte (Ctrl+Z pour l’enlever).'); return true; }
     wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : (n === 1 ? 'Image prête : clique dessus pour la mettre sur la carte.' : n + ' images prêtes : clique sur celle que tu veux.'), !!bad.length);
@@ -1790,7 +1874,7 @@ function iconicRule(nb) {
 var STYLE_LIBRE = '"style" = le nom du style en français (2 à 5 mots). "styleConsigne" = la consigne de style EN ANGLAIS pour le générateur d’images (15 à 35 mots : technique, matière, trait, lumière, palette). ' +
   'Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). ' +
   'Jamais le nom d’un artiste, d’un studio, d’une marque ou d’une œuvre dans la consigne. ';
-function ideesStyles(ct, nb, idees, styles, garder) {
+function ideesStyles(ct, nb, idees, styles, garder, consigne) {
   var dejI = (idees || []).filter(Boolean).slice(-16), dejS = (styles || []).filter(Boolean).slice(-24);
   var txt;
   if (garder) txt = 'Voici ' + (garder.length > 1 ? garder.length + ' scènes déjà choisies' : 'une scène déjà choisie') + ' pour cette carte : ' + garder.map(function (x, i) { return (i + 1) + ') « ' + x.fr + ' » : ' + x.prompt; }).join(' ') +
@@ -1798,6 +1882,9 @@ function ideesStyles(ct, nb, idees, styles, garder) {
   else txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte' : 'Imagine ' + nb + ' illustrations pour cette carte') + ', à partir du titre, du type de carte, des effets et du texte d’ambiance. ' +
     (nb > 1 ? 'Les ' + nb + ' dessins doivent être VRAIMENT différents : ' + nb + ' idées différentes (autre sujet, autre moment, autre point de vue), pas quatre fois le même sujet habillé autrement, et ' + nb + ' styles pertinents pour la carte. ' : '') +
     'On doit comprendre le sujet au premier coup d’œil, sur une carte tenue en main. ' + iconicRule(nb);
+  if (consigne) txt += 'CONSIGNE DE L’AUTEUR, prioritaire sur tout le reste (sujet, style, cadrage) : « ' + consigne + ' ». Elle répond aux illustrations affichées en ce moment : ' +
+    IMG.items.filter(function (x) { return x.prompt; }).map(function (x, i) { return (i + 1) + ') « ' + x.fr + ' » (' + styleName(x.style) + ') : ' + x.prompt; }).join(' ') + ' Chacun des dessins la respecte vraiment. ' + consignesAvant('i', consigne) +
+    'Si elle demande de garder ou de modifier une de ces illustrations, repars de sa scène ou de son style malgré les listes ci-dessous. ';
   if (dejI.length && !garder) txt += 'Ces idées ont DÉJÀ été proposées pour cette carte : n’en reprends AUCUNE, ni la même scène ni le même sujet principal, trouve des angles neufs : ' + dejI.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ';
   if (dejS.length) txt += 'Styles déjà utilisés pour cette carte, à ne pas reprendre : ' + dejS.join(', ') + '. ';
   txt += '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image, sans parler du style. ' + STYLE_LIBRE;
@@ -2099,7 +2186,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
@@ -2121,6 +2208,8 @@ var RAPIDE = {
   cout: function (k) { return k === 'i' ? coutImg(4, true) : cout(k === 't' ? 'titres' : 'ambiance'); },
   cle: function (k) { return !!lsGet(k === 'i' ? LS_OAI : S().lsKey); },
   message: function () { return _wst; },
+  consigne: function (k, v) { if (v !== undefined) W.cons[k] = v; return W.cons[k]; }, exemple: function (k) { return CONSIGNE_EX[k]; },   // point 297
+  regenerer: regenerer, precedentes: precedentes, revoir: revoirAvant, lignesVoulues: lignesVoulues, tientLignes: tientLignes, longueurRegle: longueurRegle,
   styleName: styleName, lignes: flavorLines, titreTient: function (t) { return /native/.test(fitLabel(t)); },
   idee: function (v) { if (v === undefined) return ideeAuteur(); W.hint = { t: v, f: '', i: '' }; saveW(); return v; }
 };

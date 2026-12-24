@@ -49,8 +49,8 @@
   }
   function lire(store, cle) { return tx(store, 'readonly', function (t) { var o = {}; var q = t.objectStore(store).get(cle); q.onsuccess = function () { o.v = q.result; }; return o; }).then(function (o) { return o.v; }); }
   function tout(store) { return tx(store, 'readonly', function (t) { var o = { v: [] }; var q = t.objectStore(store).getAll(); q.onsuccess = function () { o.v = q.result || []; }; return o; }).then(function (o) { return o.v; }); }
-  function ecrire(store, val, cle) { return tx(store, 'readwrite', function (t) { if (cle === undefined) t.objectStore(store).put(val); else t.objectStore(store).put(val, cle); }); }
-  function effacer(store, cle) { return tx(store, 'readwrite', function (t) { t.objectStore(store).delete(cle); }); }
+  function ecrire(store, val, cle) { if (window.TM_COULISSES) return Promise.resolve(); return tx(store, 'readwrite', function (t) { if (cle === undefined) t.objectStore(store).put(val); else t.objectStore(store).put(val, cle); }); }
+  function effacer(store, cle) { if (window.TM_COULISSES) return Promise.resolve(); return tx(store, 'readwrite', function (t) { t.objectStore(store).delete(cle); }); }
 
   // Horloge et hasard propres au module (ne consomment pas Date.now / Math.random : les essais restent reproductibles).
   function maintenant() { return Math.round(performance.timeOrigin + performance.now()); }
@@ -65,7 +65,7 @@
   var depart = null;         // non nul : carte à garder même sans action (reprise d'une ancienne sauvegarde, import, générateur)
   var dernier = null;        // empreinte de la dernière version enregistrée
   var ouverture = null;      // carte rouverte depuis « Mes cartes » : garde son identifiant
-  var suspendu = 0;          // > 0 pendant un export de série (cartes chargées une à une)
+  var suspendu = !!window.TM_COULISSES;   // vrai : rien n'est enregistré (copie cachée du site, js/coulisses.js)
   var minuterie = null;
   var _seuilVierge = 0;      // point 155 : carte vide qui remplace une carte supprimée, gardée seulement après une action
   var cleImage = typeof WeakMap === 'function' ? new WeakMap() : null;   // image de la session → clé dans la base
@@ -142,21 +142,30 @@
     return p;
   }
   // Enregistre la carte en cours dans « Mes cartes » (force : même si elle n'a pas encore été modifiée).
-  var _enCours = Promise.resolve();
+  var _enCours = Promise.resolve(), _ecritures = 0;   // _ecritures : enregistrements demandés, pas encore finis (point 299)
+  function fini() { _ecritures--; }
   function enregistrer(force) {
+    _ecritures++;
     _enCours = _enCours.then(function () { return enregistrerMaintenant(force); }).catch(function (e) { console.warn('Mes cartes : enregistrement impossible', e); if (window.TMMemoire) TMMemoire.echec(e); });
+    _enCours.then(fini);
     return _enCours;
   }
-  function enregistrerMaintenant(force) {
-    if (suspendu || !courant || typeof lastAutoSave !== 'string' || !lastAutoSave) return Promise.resolve();
-    var json = lastAutoSave, cal = calquesCourants();
-    if (!cal || cal.length < 3) return Promise.resolve();   // carte vide (tête + fond seulement)
-    var h = empreinte(json);
-    if (!force && h === dernier) return Promise.resolve();
+  // Ce qu'il y a à écrire pour la carte en cours, ou null (carte vide, déjà enregistrée, pas encore commencée).
+  function aEcrire(force) {
+    if (suspendu || !courant || typeof lastAutoSave !== 'string' || !lastAutoSave) return null;
+    var json = lastAutoSave, h = empreinte(json);
+    if (!force && h === dernier) return null;
+    var cal = calquesCourants();
+    if (!cal || cal.length < 3) return null;   // carte vide (tête + fond seulement)
     // Modèle tout juste posé, rien d'autre : pas encore une carte commencée (une action de l'utilisateur ajoute une étape
     // à Annuler / Refaire).
-    if (!existe && !force && depart === null && !(typeof undoHistory !== 'undefined' && undoHistory.length > 1)) return Promise.resolve();
-    if (!existe && !force && _seuilVierge && typeof undoHistory !== 'undefined' && undoHistory.length <= _seuilVierge) return Promise.resolve();
+    if (!existe && !force && depart === null && !(typeof undoHistory !== 'undefined' && undoHistory.length > 1)) return null;
+    if (!existe && !force && _seuilVierge && typeof undoHistory !== 'undefined' && undoHistory.length <= _seuilVierge) return null;
+    return { json: json, cal: cal, h: h };
+  }
+  function enregistrerMaintenant(force) {
+    var e = aEcrire(force); if (!e) return Promise.resolve();
+    var json = e.json, cal = e.cal, h = e.h;
     var id = courant;
     return lire('cartes', id).then(function (ancienne) {
       if (id !== courant) return;   // la carte a changé pendant la lecture
@@ -213,13 +222,14 @@
       return lire('images', t[iNum]).then(function (b) {
         if (!b) return;
         return new Promise(function (ok) {
-          var im = new Image(); im.onload = function () { if (cleImage) cleImage.set(im, t[iNum]); out[iNum] = im; ok(); };
+          var im = new Image(); im.onload = function () { if (cleImage) cleImage.set(im, t[iNum]); out[iNum] = im; if (window.TM_COULISSES) URL.revokeObjectURL(im.src); ok(); };
           im.onerror = function () { ok(); }; im.src = URL.createObjectURL(b);
         });
       });
     })).then(function () { return out; });
   }
   // Calques (avec tête) + images retrouvées → carte dans l'éditeur. Les images introuvables sont retirées avec un message.
+  var _perdues = 0;
   function poser(calques, images) {
     var perdues = 0;
     calques = calques.filter(function (l, i) {
@@ -230,7 +240,7 @@
       if (!l.name) l.name = l._art ? 'Illustration' : 'Image';
       return true;
     });
-    loadFrom(calques, false);
+    loadFrom(calques, false); _perdues = perdues;
     if (perdues) toast(perdues === 1 ? 'Une image n’a pas pu être retrouvée dans « Mes cartes ».' : perdues + ' images n’ont pas pu être retrouvées dans « Mes cartes ».');
   }
   function ouvrirCarte(id, opts) {
@@ -618,14 +628,15 @@
   }
 
   // ---------- D7 : exporter une série (ZIP : CARTE_… et RAW_… dans un seul dossier, planche A4) ----------
-  function attendrePret() {
+  // Rend false si une icône n'est toujours pas chargée au bout de max ms.
+  function attendrePret(max) {
     return new Promise(function (ok) {
       var t0 = maintenant();
       (function boucle() {
         var pret = true;
         for (var k in aLayers) { var l = aLayers[k]; if (l && l.type === 'block' && blockList[l.iNum] && !(blockList[l.iNum].obj && blockList[l.iNum].obj.complete)) { pret = false; if (!blockList[l.iNum].obj) fetchBlock(l.iNum); } }
         if (window.TMErgo && TMErgo.hzPending > 0) pret = false;
-        if (pret || maintenant() - t0 > 4000) { drawProject(); setTimeout(ok, 60); } else setTimeout(boucle, 50);
+        if (pret || maintenant() - t0 > (max || 4000)) { drawProject(); setTimeout(function () { ok(pret); }, 60); } else setTimeout(boucle, 50);
       })();
     });
   }
@@ -670,54 +681,39 @@
     return pages;
   }
   function canvasVersOctets(c) { return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/png'); }).then(versOctets).then(function (o) { return pngAvecDpi(o, 300); }); }
-  // Point 61 (habillage 5) : opts.deuxZip = deux fichiers ZIP (NOM_RAW.zip avec les RAW, NOM_IMAGES.zip avec les images).
-  function exporterCartes(ids, nomZip, avecPlanche, opts) {
-    opts = opts || {};
-    if (!ids.length) return Promise.resolve();
-    var retour = courant, fichiers = [], images = [], ok = 0, raws = [], imgs = [];
-    if (window.TMSeries && TMSeries.enLot()) { toast('Attends la fin de l’ouverture de la carte en cours.'); return Promise.resolve(); }
+  // « Exporter (n) » de la fenêtre « Mes cartes » : un seul ZIP (images, RAW, planche A4). Point 296 : cartes dessinées en coulisses.
+  function exporterCartes(ids, nomZip, avecPlanche) {
+    if (!ids.length || !window.TMExportSerie) return Promise.resolve();
     if ($('mc-overlay')) $('mc-overlay').classList.add('hidden');
-    toast('Export de ' + ids.length + ' carte' + (ids.length > 1 ? 's' : '') + ' en cours…');
-    return enregistrer(true).then(function () {
-      return ids.reduce(function (p, id) {
-        return p.then(function () {
-          suspendu++;
-          return ouvrirCarte(id, { garderCourante: true }).then(attendrePret).then(function () {
-            var nom = TMNum.nomFichier('CARTE'), nomRaw = TMNum.nomFichier('RAW'), img = TMExport.imageBlob(), raw = TMExport.rawBlob();
-            return Promise.all([versOctets(img), versOctets(raw)]).then(function (o) {
-              fichiers.push({ nom: nom + '.png', octets: o[0] }, { nom: nomRaw + '.png', octets: o[1] });
-              imgs.push({ nom: nom + '.png', octets: o[0] }); raws.push({ nom: nomRaw + '.png', octets: o[1] });
-              ok++;
-              if (avecPlanche !== false) return new Promise(function (r) { var im = new Image(); im.onload = function () { images.push(im); r(); }; im.onerror = function () { r(); }; im.src = URL.createObjectURL(img); });
-            });
-          }).then(function () { suspendu--; }, function (e) { suspendu--; console.warn('Carte non exportée', e); });
-        });
-      }, Promise.resolve());
-    }).then(function () {
-      return Promise.all(planches(images).map(function (c, i) { return canvasVersOctets(c).then(function (o) { fichiers.push({ nom: 'PLANCHE_A4_' + (i + 1) + '.png', octets: o }); }); }));
-    }).then(function () {
-      if (opts.deuxZip) {
-        telecharger(zip(raws), (nomZip || 'MES_CARTES') + '_RAW.zip');
-        setTimeout(function () { telecharger(zip(imgs), (nomZip || 'MES_CARTES') + '_IMAGES.zip'); }, 400);
-      } else telecharger(zip(fichiers), (nomZip || 'MES_CARTES') + '.zip');
-      return ouvrirCarte(retour, { garderCourante: true });
-    }).then(function () {
-      if (opts.deuxZip) toast(ok + ' carte' + (ok > 1 ? 's' : '') + ' exportée' + (ok > 1 ? 's' : '') + ' : ' + (nomZip || 'MES_CARTES') + '_RAW.zip (les RAW) et ' + (nomZip || 'MES_CARTES') + '_IMAGES.zip (les images 600 DPI).');
-      else toast(ok + ' carte' + (ok > 1 ? 's' : '') + ' exportée' + (ok > 1 ? 's' : '') + ' (images CARTE_…, projets RAW_… et planche A4 dans un seul fichier ZIP).');
-    }).catch(function (e) { suspendu = 0; toast('Export impossible : ' + (e && e.message || e)); });
+    return enregistrer(true).then(function () { return TMExportSerie.enZip(ids, nomZip || 'MES_CARTES', avecPlanche !== false); });
+  }
+  // Pages « PLANCHE_A4_n.png » pour des images de cartes (Blob).
+  function planchesA4(blobs) {
+    return Promise.all(blobs.map(function (b) { return new Promise(function (r) { var im = new Image(); im.onload = function () { r(im); }; im.onerror = function () { r(null); }; im.src = URL.createObjectURL(b); }); })).then(function (images) {
+      images = images.filter(Boolean); var pages = planches(images);
+      images.forEach(function (im) { URL.revokeObjectURL(im.src); });
+      return Promise.all(pages.map(function (c, i) { return canvasVersOctets(c).then(function (o) { return { nom: 'PLANCHE_A4_' + (i + 1) + '.png', octets: o }; }); }));
+    });
   }
 
   function init() {
     chargerSeries().catch(function () {});
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mc-open'); if (b) { e.preventDefault(); ouvrir(); } });
     // Avant de quitter la page : dernière écriture (si le navigateur en laisse le temps).
+    // Point 299 : le navigateur demande confirmation seulement si une écriture attend encore ; elle part aussitôt, donc « Rester sur
+    // la page » suffit pour que tout soit enregistré. Rien en attente : aucun message.
+    window.addEventListener('beforeunload', function (e) {
+      if (minuterie) { clearTimeout(minuterie); minuterie = null; if (aEcrire()) enregistrer(); }
+      if (!_ecritures) return;
+      e.preventDefault(); e.returnValue = 'Votre carte n’est pas encore enregistrée.';
+    });
     window.addEventListener('pagehide', function () { if (minuterie) { clearTimeout(minuterie); minuterie = null; enregistrer(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.TMCartes = { nouvelle: nouvelle, planifier: planifier, enregistrer: enregistrer, exporte: exporte, reprendreImages: reprendreImages, ouvrir: ouvrir, ouvrirCarte: ouvrirCarte,
     dupliquer: dupliquerCourante, commencee: commencee, styleSerie: styleSerie, serieCourante: serieCourante, apresNouvelleCarte: apresNouvelleCarte, exporter: exporterCartes, analyser: analyser,
-    zip: zip, planches: planches, liste: function () { return tout('cartes'); }, series: function () { return tout('series'); }, ajouterSerie: function (s) { s.id = s.id || 's' + maintenant().toString(36); s.cree = s.cree || maintenant(); return ecrire('series', s).then(chargerSeries).then(function () { return s; }); },
+    zip: zip, planchesA4: planchesA4, versOctets: versOctets, attendrePret: attendrePret, imagesPerdues: function () { return _perdues; }, liste: function () { return tout('cartes'); }, series: function () { return tout('series'); }, ajouterSerie: function (s) { s.id = s.id || 's' + maintenant().toString(36); s.cree = s.cree || maintenant(); return ecrire('series', s).then(chargerSeries).then(function () { return s; }); },
     courante: function () { return courant; }, marquer: marquer,
     // Points 42 et 43 : carte lue, gardée « à ouvrir » (contenu lu, image d'origine), construite plus tard (js/series.js).
     ajouterAttente: function (rec) { rec.id = nouvelId(); rec.cree = rec.modifie = maintenant(); return ecrire('cartes', rec).then(function () { notifier(); return rec.id; }); },

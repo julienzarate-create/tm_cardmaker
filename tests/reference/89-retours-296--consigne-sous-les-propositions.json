@@ -1,0 +1,81 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ambiance": {
+   "demandes": [
+    "Propose exactement 10",
+    "Propose exactement 5",
+    "Propose exactement 3"
+   ],
+   "lignes": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "message": "Fait, longueur vérifiée : 8 propositions "
+  },
+  "colonneEcriture": [
+   "revoir t",
+   "régénérer t",
+   "revoir f",
+   "régénérer f",
+   "revoir i",
+   "régénérer i"
+  ],
+  "consigneEnvoyee": {
+   "dejaVus": true,
+   "longueur": "Longueur : chaque texte fait exactement 2 lignes sur la carte, soit entre 34 et 55 caractères, espaces compris (une ligne ≈ 30 caractères)",
+   "rates": true,
+   "texte": true
+  },
+  "curseurGarde": "zr-consigne",
+  "dicte": "sur 2 lignes",
+  "garderPendant": true,
+  "illustrations": {
+   "consigne": true,
+   "dessins": 4,
+   "neuves": 4,
+   "scenesDonnees": true
+  },
+  "imagesGardees": true,
+  "imagesRevenues": true,
+  "lectures": {
+   "2 ou 3 lignes": {
+    "max": 3,
+    "min": 2
+   },
+   "deux lignes maximum": {
+    "max": 2,
+    "min": 1
+   },
+   "mets-le plutôt sur trois lignes": {
+    "max": 3,
+    "min": 3
+   },
+   "pas sur 3 lignes": null,
+   "plus long": null,
+   "sur 2 lignes": {
+    "max": 2,
+    "min": 2
+   },
+   "une ligne de plus": null,
+   "une seule ligne": {
+    "max": 1,
+    "min": 1
+   }
+  },
+  "revenir": true,
+  "revenirEncore": true,
+  "sansConsigne": "Écris ou dicte d’abord ta consigne.",
+  "titres": {
+   "consigneAvant": true,
+   "nb": 10,
+   "premiersRefuses": true
+  }
+ }
+}

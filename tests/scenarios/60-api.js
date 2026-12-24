@@ -214,24 +214,36 @@ module.exports = [
     return { nbRequetes: requetes.length, serieChoisie, message, textes, clarteOnglet, numero: await page.evaluate(() => TMNum.etat().carte), mesCartes: fiches };
   } },
   { nom: 'clarte-du-texte-section-de-l-avis', noeud: async (page) => {
-    // Point 214 (habillage 17) : plus d'onglet : la section « Clarté du texte » fait partie de l'avis (champ clarity),
-    // texte proposé, choix tranché par l'IA, « Mettre sur la carte ».
-    const CL = { verdict: 'à revoir', remarques: 'Le texte ne dit pas si la carte se joue au maximum d’oxygène.',
-      description: 'Diminuez l’oxygène de 1, même au maximum.', effets: [], choix: [{ question: 'Jouable au maximum ?', reponse: 'Oui.' }] };
+    // Points 214 et 298 : section de l'avis (champ clarity) : formulations de la phrase douteuse seulement, « Mettre sur la carte ».
+    const F = (texte, change, source, carte) => ({ texte, change, source, carte });
+    const CL = { verdict: 'à revoir', remarques: '', phrases: [{ phrase: 'Placez 2 tuiles Cité côte à côte mais seules', probleme: '« Seules » ne dit pas de quelles tuiles.', formulations: [
+      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ.', 'Dit que seules les Cités comptent.', 'officielle', 'Poste de recherche'),
+      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, à deux crans des mégalopoles.', 'Plus vague.', 'officielle', 'Carte qui n’existe pas'),
+      F('Placez 2 tuiles Cité côte à côte mais seules.', 'Rien.', 'neutre', ''),
+      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES.', 'La plus courte.', 'neutre', '')] }] };
     const requetes = await fausseApi(page, [claude(Object.assign({}, BILAN, { clarity: CL }))]);
     await page.evaluate(async () => {
-      await T.demarrer('red_normal'); T.clic('globalparameters/oxygen'); TMErgo.applyTitle('Générateur atmosphérique');
+      await T.demarrer('red_normal'); T.clic('tiles/city'); TMErgo.applyTitle('Duopolis');
+      const id = TMErgo.roles().description; aLayers[id].data = '(Gagnez 3 M€. Placez 2 tuiles Cité côte à côte\nmais seules. Piochez une carte.)'; delete aLayers[id]._autoText; drawProject(); saveToHistory();
       localStorage.setItem('tm_import_key', 'cle-de-test-claude');
       TMBalance.open(); document.getElementById('eq-model').value = 'claude-sonnet-5-5';
     });
     await page.click('#eq-current');
     await attendreFin(page, '#eq-result');
-    const onglets = await page.evaluate(() => document.querySelectorAll('.cl-onglets').length);
-    const section = await texte(page, '#eq-result [data-cl-sec="claude"]');
-    await page.click('#eq-result [data-cl-sec="claude"] [data-cla="poser"]');
-    const description = await page.evaluate(() => { const r = TMErgo.roles(); return r.description && aLayers[r.description].data; });
-    const schema = await page.evaluate(() => Object.keys(TMBalance.buildSchema().properties));
-    return { nbRequetes: requetes.length, onglets, section, description, schema };
+    if (process.env.VOIR) await (await page.$('#eq-result [data-cl-sec]')).screenshot({ path: '/tmp/clarte.png' });
+    const Z = '#eq-result [data-cl-sec="claude"]', desc = () => page.evaluate(() => aLayers[TMErgo.roles().description].data), out = { section: await texte(page, Z) };
+    await page.click(Z + ' [data-cla="phrase"][data-f="0"]'); out.premiere = await desc(); out.boutons = await page.evaluate(z => [...document.querySelectorAll(z + ' [data-cla="phrase"]')].map(b => b.textContent + (b.disabled ? ' (éteint)' : '')), Z);
+    // La plus courte est le début de la première : c'est bien toute la première qui est remplacée.
+    await page.click(Z + ' [data-cla="phrase"][data-f="2"]'); out.derniere = await desc();
+    const envoi = JSON.stringify(requetes[0]); out.lexiqueEnvoye = { titre: /LEXIQUE OFFICIEL/.test(envoi), modele: /ADJACENTE À AUCUNE AUTRE TUILE \[Poste de Recherche\]/.test(envoi) };
+    out.lexique = await page.evaluate(() => TMClarte.lexique().split('\n').slice(1, 13));
+    // Texte conforme : rien de proposé. Avis gardé d'avant : son texte complet reste posable, sans les questions tranchées.
+    const lire = cl => page.evaluate(cl => TMClarte.section(cl, 'claude').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), cl);
+    out.conforme = await lire({ verdict: 'clair', remarques: '', phrases: CL.phrases });
+    out.ancienAvis = await lire({ verdict: 'à revoir', remarques: 'Ancien.', description: 'Diminuez l’oxygène de 1.', effets: [], choix: [{ question: 'Jouable au maximum ?', reponse: 'Oui.' }] });
+    out.officiellesSignaleesATort = await page.evaluate(() => TM_TEXTES_OFFICIELS.map(c => c[1]).flat().filter(t => TMClarte.horsLexique(t, '').length));
+    out.schema = await page.evaluate(() => Object.keys(TMClarte.schemaAvis().properties));
+    return out;
   } },
   { nom: 'clarte-du-texte-questions-puis-texte', noeud: async (page) => {
     // Point 41 (habillage 4) : questions, réponse de Julien (une vide), texte complet, « Mettre sur la carte ».

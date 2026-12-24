@@ -1,0 +1,73 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresGarder": {
+   "Images": [
+    "CARTE_B01_BacteriesMimetiques.png",
+    "CARTE_B01_BacteriesMimetiques_v2.png",
+    "CARTE_B02_PluieDeGlace.png",
+    "CARTE_B02_PluieDeGlace_v2.png",
+    "CARTE_B03_PluieDeGlace.png",
+    "CARTE_B03_PluieDeGlace_v2.png"
+   ],
+   "Projets": [
+    "RAW_B01_BacteriesMimetiques.png",
+    "RAW_B01_BacteriesMimetiques_v2.png",
+    "RAW_B02_PluieDeGlace.png",
+    "RAW_B02_PluieDeGlace_v2.png",
+    "RAW_B03_PluieDeGlace.png",
+    "RAW_B03_PluieDeGlace_v2.png"
+   ]
+  },
+  "boutonAvantChoix": true,
+  "cadreRetire": true,
+  "dejaLa": "6 fichiers existent déjà dans ces dossiers.",
+  "fenetre": [
+   "✕",
+   "Enregistrer les 3 cartes de la série B",
+   "Choisis les deux dossiers, puis continue à travailler : les fichiers s’enregistrent tout seuls.",
+   "3 cartes ne sont pas validées : B01 BACTÉRIES MIMÉTIQUES, B02 PLUIE DE GLACE, B03 Pluie de glace.",
+   "Dossier des images",
+   "à imprimer, 600 DPI",
+   "pas encore choisi",
+   "Choisir…",
+   "Dossier des RAW",
+   "pour rouvrir les cartes",
+   "pas encore choisi",
+   "Choisir…",
+   "Annuler",
+   "Enregistrer"
+  ],
+  "fichiers": {
+   "Images": [
+    "CARTE_B01_BacteriesMimetiques.png",
+    "CARTE_B02_PluieDeGlace.png",
+    "CARTE_B03_PluieDeGlace.png"
+   ],
+   "Projets": [
+    "RAW_B01_BacteriesMimetiques.png",
+    "RAW_B02_PluieDeGlace.png",
+    "RAW_B03_PluieDeGlace.png"
+   ]
+  },
+  "identiques": {
+   "CARTE_B01_BacteriesMimetiques": true,
+   "CARTE_B02_PluieDeGlace": true,
+   "RAW_B01_BacteriesMimetiques": true,
+   "RAW_B02_PluieDeGlace": true
+  },
+  "illustration": 1,
+  "pendant": {
+   "annuler": true,
+   "cadreCache": "hidden"
+  },
+  "resultat": [
+   "Export terminé",
+   "6 fichiers enregistrés :",
+   "3 images dans « Images »",
+   "3 RAW dans « Projets »",
+   "Fermer"
+  ],
+  "rienNaBouge": true
+ }
+}
