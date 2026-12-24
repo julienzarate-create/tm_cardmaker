@@ -19,7 +19,7 @@
     "img img img",
     "icones",
     [
-     "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+     "button « ◀ » (Une de moins)",
      "span.sm-n « 3 »",
      "button « ▶ » (Une de plus)",
      "button.on.sm-aff « En icônes » (Affichage de la quantité : forcé en icônes répétées. Clic : revenir à l’automatique.)",
@@ -31,7 +31,7 @@
     ]
    ],
    "menuAuto": [
-    "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+    "button « ◀ » (Une de moins)",
     "span.sm-n « 3 »",
     "button « ▶ » (Une de plus)",
     "button.sm-aff « Affichage auto » (Affichage de la quantité : automatique (de 1 à 3 icônes répétées, à partir de 4 le chiffre). Clic : forcer le chiffre.)",

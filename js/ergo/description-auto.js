@@ -27,8 +27,8 @@ function partiNom(s) {
   if (s === "mars_first" || s === "spome") return "le parti " + nm;
   return "le parti des " + nm;
 }
-// Audit des textes 8 : tournure officielle « le niveau d’oxygène ».
-function gpNom(s) { return s === "oxygen" ? "le niveau d’oxygène" : s === "temperature" ? "la température" : "Vénus"; }
+// Point 329 (24 décembre 2026) : « Augmentez l’oxygène de 1 » (avant : « le niveau d’oxygène ») : la tournure la plus fréquente des cartes.
+function gpNom(s) { return s === "oxygen" ? "l’oxygène" : s === "temperature" ? "la température" : "Vénus"; }
 // Audit des textes 3 (20 décembre) : « par tranche de 3 générations jouées » (la valeur écrite sur la pastille Génération).
 function genTranche(list) {
   var k = 0; (list || []).forEach(function (l) { if (l && src(l) === "generation") k = Math.max(k, Number(genValue(l)) || 0); });
@@ -414,7 +414,7 @@ function maxTuile(s, n, enJeu) {
   var mots = TILE_FR[s] ? ["tuile " + TILE_FR[s], "tuiles " + TILE_FR[s]] : (s === "colony" || s === "colony_tile") ? ["colonie", "colonies"]
     : s === "city_or_special" ? ["tuile spéciale ou Cité", "tuiles spéciales ou Cités"] : ["tuile spéciale", "tuiles spéciales"];
   var zero = n === 0, qte = zero ? "aucune " + mots[0] : (n === 1 ? "1 " + mots[0] : n + " " + mots[1]);
-  if (enJeu) return zero ? "Nécessite qu’il n’y ait " + qte + " en jeu" : "Nécessite au maximum " + qte + " en jeu";
+  if (enJeu) return zero ? "Nécessite qu’il n’y ait " + qte + " en jeu" : "Le nombre de " + mots[1] + " en jeu doit être de " + n + " ou moins";   // point 335 : phrase complète
   return zero ? "Nécessite que vous n’ayez " + qte : "Nécessite que vous ayez au maximum " + qte;
 }
 // Nom d'une tuile spéciale à un seul exemplaire (Capitale, Ferme océanique…) : les tuiles « sp_… » du catalogue.
@@ -457,7 +457,7 @@ function reqSentence() {
     }
     if (c === "globalparameters") {
       var v = gpValue(l);
-      if (s === "oxygen") extra.push(isMax ? "Le niveau d’oxygène doit être de " + v + "% ou moins" : "Nécessite un niveau d’oxygène d’au moins " + v + "%");   // audit des textes 8
+      if (s === "oxygen") extra.push(isMax ? "Le niveau d’oxygène doit être de " + v + "% ou moins" : "Nécessite au moins " + v + "% d’oxygène");   // point 330 : minimum en forme courte ; maximum = phrase complète
       else if (s === "temperature") extra.push(isMax ? "La température doit être de " + (v > 0 ? "+" : "") + v + "°C ou moins" : "Nécessite une température d’au moins " + (v > 0 ? "+" : "") + v + "°C");
       else extra.push(isMax ? "Vénus doit être à " + v + "% ou moins" : "Nécessite que Vénus ait atteint " + v + "%");   // tournures des cartes françaises (audit F21)
       return;
@@ -824,7 +824,7 @@ function actionCost(left) {
     if (cat(l) === "misc" && s0 === "chairman") { remove.push(l.obg ? "@Défaussez le Président actuel" : "votre Président"); return; }
     if (cat(l) === "misc" && s0 === "party_leader") { remove.push("le chef d’un parti (le joueur qui a alors la majorité dans ce parti en devient aussitôt le chef)"); return; }
     if (noWord(l)) return;
-    // Session 7, point 225 : piste globale du côté coût (« Diminuez le niveau d’oxygène de 1 »), jamais son nom interne.
+    // Session 7, point 225 : piste globale du côté coût (« Diminuez l’oxygène de 1 »), jamais son nom interne.
     if (cat(l) === "globalparameters") { prods.push(gpNom(s0) + " de " + nOf(l)); return; }
     // Audit des textes 11 : « Diminuez votre NT de 1 » (jamais « Dépensez 1 NT ») ; fond rouge : le NT de n'importe quel joueur.
     if (s0 === "TR" && cat(l) === "resources") { prods.push((l.obg ? "le NT de n’importe quel joueur de " : "votre NT de ") + nOf(l)); return; }
@@ -1046,6 +1046,26 @@ function tuilesCollees(list) {
   });
   return out;
 }
+// Point 328 : effets d'une même rangée = une seule phrase : « Placez une tuile Forêt et augmentez l’oxygène de 1 », « A, b et c » ; un point entre
+// deux rangées. Une phrase déjà composée (« … pour … », « … OU … », « pour chaque … », virgule, parenthèse, deux verbes) reste seule.
+function relier(list, ok) {
+  var out = [];
+  list.forEach(function (c) {
+    var h = []; c = c.replace(/\u0003(-?\d*)\u0004/g, function (m0, y) { h.push(y); return ""; });
+    var seul = !ok || h.indexOf("") >= 0 || /[\u0001\u0002.,:(]| pour | puis | ou |^Échangez| et (?:augmentez|perdez|gagnez) /i.test(c), p = out[out.length - 1];
+    if (!seul && p && !p.seul && Math.abs(p.fin - h[0]) <= 40) { p.l.push(c); p.fin = h[h.length - 1]; }
+    else out.push({ l: [c], fin: h[h.length - 1], seul: seul });
+  });
+  return out.map(function (o) {
+    var virgule = o.l.length > 1 && o.l.some(function (c) { return / et /.test(c); });
+    return o.l.reduce(function (t, c, i) {
+      if (!i) return c;
+      var v = c.split(" ")[0], av = o.l[i - 1];   // même verbe : pas répété (« Augmentez la température de 1 et l’oxygène de 1 »)
+      c = v === av.split(" ")[0] && !/ et /.test(av) && /^(Augmentez|Diminuez|Ajoutez|Retirez|Piochez|Défaussez)$/.test(v) ? c.slice(v.length + 1) : low(c);
+      return t + (i < o.l.length - 1 ? ", " : virgule ? ", et " : " et ") + c;
+    }, "");
+  });
+}
 function bodyClauses(rows, skip0) {
   var bt = bodyTop(), list = ids().map(L).filter(function (l) {
     if (skip0 && skip0.indexOf(l) >= 0) return false;
@@ -1082,37 +1102,42 @@ function bodyClauses(rows, skip0) {
   // La phrase « pour chaque … » va sur l'entrée qui regroupe la dernière icône avant le « / » (les icônes identiques sont fusionnées).
   function withPer(e, c) { perAfter.forEach(function (pa) { if (!pa.used && (pa.last === e.l || (pa.group.indexOf(e.l) >= 0 && sameKey(e.l) === sameKey(pa.last)))) { pa.used = true; c = { imp: c.imp + pa.phrase, inf: c.inf + pa.phrase }; } }); return c; }
   function isPlus(l) { return l && ((l._sm && l._sm.pos) || (l.type === "production" && l._sign === "+")); }
+  // Point 328 : chaque phrase garde la hauteur de son icône (marque invisible, retirée par relier) pour savoir si deux effets sont dans la même rangée.
+  function dire(l, txt) {
+    var libre = l.type === "tilegroup" || l.type === "swapcards" || (typeof fondJaunePhrase === "function" && l.type === "block" && fondJaunePhrase(l, motRes));
+    runs[runs.length - 1].push(txt + "\u0003" + (libre ? "" : Math.round(l.y + (Number(l.height) || 0) / 2)) + "\u0004");
+  }
   for (var k = 0; k < ents.length; k++) {
     var e = ents[k], l = e.l;
     if (isOrL(l)) { if (runs[runs.length - 1].length) runs.push([]); continue; }
-    if (l.type === "tilegroup") { runs[runs.length - 1].push(l.txt); continue; }
+    if (l.type === "tilegroup") { dire(l, l.txt); continue; }
     if (l.type === "swapcards") {
       var sc = l.n > 1 ? l.n + " cartes" : "une carte";
-      runs[runs.length - 1].push("Échangez " + sc + " de votre main contre " + sc + " de la main d’un autre joueur, qui choisit " + (l.n > 1 ? "les cartes qu’il vous donne" : "la carte qu’il vous donne"));
+      dire(l, "Échangez " + sc + " de votre main contre " + sc + " de la main d’un autre joueur, qui choisit " + (l.n > 1 ? "les cartes qu’il vous donne" : "la carte qu’il vous donne"));
       continue;
     }
     var nx = ents[k + 1];
-    if (isSteal(l)) { if (nx && nx.l.type === "block" && !isOrL(nx.l)) { runs[runs.length - 1].push(withPer(nx, stealClause(nx.l, nx.n)).imp); k++; } continue; }
+    if (isSteal(l)) { if (nx && nx.l.type === "block" && !isOrL(nx.l)) { dire(l, withPer(nx, stealClause(nx.l, nx.n)).imp); k++; } continue; }
     // Session 4, point 124 : « + carte − carte » = « Piochez une carte, puis défaussez une carte de votre main ».
     if (isCardL(l) && isPlus(l) && !l.obg && nx && isCardL(nx.l) && nx.l._sm && nx.l._sm.neg && !nx.l.obg) {
       var cp = clauseFor(l, e.n);
-      if (cp) { runs[runs.length - 1].push(cp.imp + ", puis défaussez " + (nx.n > 1 ? nx.n + " cartes" : "une carte") + " de votre main"); k++; continue; }
+      if (cp) { dire(l, cp.imp + ", puis défaussez " + (nx.n > 1 ? nx.n + " cartes" : "une carte") + " de votre main"); k++; continue; }
     }
     if (l._sm && l._sm.neg && !l.obg && nx && isPlus(nx.l)) {
       var cn = clauseFor(nx.l, nx.n);
       if (cat(l) === "tiles" && cat(nx.l) === "tiles" && cn) {
-        runs[runs.length - 1].push("Retirez " + e.n + " de vos " + tilePlural(l));
-        runs[runs.length - 1].push(cn.imp.replace(/^Placez /, "Placez-y "));
+        dire(l, "Retirez " + e.n + " de vos " + tilePlural(l));
+        dire(l, cn.imp.replace(/^Placez /, "Placez-y "));
         k++; continue;
       }
       // « − carte + carte » (point 124) : « Défaussez une carte pour piocher une carte ».
-      if (cn && isCardL(l)) { runs[runs.length - 1].push("Défaussez " + (e.n > 1 ? e.n + " cartes" : "une carte") + " pour " + withPer(nx, cn).inf); k++; continue; }
+      if (cn && isCardL(l)) { dire(l, "Défaussez " + (e.n > 1 ? e.n + " cartes" : "une carte") + " pour " + withPer(nx, cn).inf); k++; continue; }
       // Audit des textes 11 : « Diminuez votre NT de 1 pour gagner 1 acier ».
-      if (cn && src(l) === "TR" && cat(l) === "resources") { runs[runs.length - 1].push("Diminuez votre NT de " + e.n + " pour " + withPer(nx, cn).inf); k++; continue; }
+      if (cn && src(l) === "TR" && cat(l) === "resources") { dire(l, "Diminuez votre NT de " + e.n + " pour " + withPer(nx, cn).inf); k++; continue; }
       if (cn) {
         var s0 = src(l), cost = qtyL(l, e.n) + payNote(l);
         if (CARD_RES[s0]) { var r0 = astRule(l); cost += r0 && /N’IMPORTE QUELLE CARTE$/.test(r0.rule) ? " de N’IMPORTE QUELLE carte en votre possession" : r0 && r0.m === "where" ? " de " + r0.rule : " de cette carte"; }
-        runs[runs.length - 1].push("Dépensez " + cost + " pour " + withPer(nx, cn).inf);
+        dire(l, "Dépensez " + cost + " pour " + withPer(nx, cn).inf);
         k++; continue;
       }
     }
@@ -1120,15 +1145,15 @@ function bodyClauses(rows, skip0) {
     // « Gagnez 8 énergies et perdez 4 chaleurs » ; dans l'autre sens, « Dépensez 4 chaleurs pour gagner 8 énergies » (plus haut).
     if (isPlus(l) && !l.obg && !isCardL(l) && cat(l) !== "tiles" && nx && nx.l._sm && nx.l._sm.neg && !nx.l.obg && !isCardL(nx.l) && cat(nx.l) !== "tiles" && !isPlus(nx.l)) {
       var cg = clauseFor(l, e.n), cl = clauseFor(nx.l, nx.n);
-      if (cg && cl) { runs[runs.length - 1].push(withPer(e, cg).imp + " et " + low(withPer(nx, cl).imp)); k++; continue; }
+      if (cg && cl) { dire(l, withPer(e, cg).imp + " et " + low(withPer(nx, cl).imp)); k++; continue; }
     }
     var c = clauseFor(l, e.n); if (!c) continue;
-    runs[runs.length - 1].push(withPer(e, c).imp);
+    dire(l, withPer(e, c).imp);
   }
   var out = [], lvB = "";
   runs.forEach(function (r, i) {
     if (!r.length) return;
-    var m = verbMerge(psFirst(r));
+    var m = relier(verbMerge(psFirst(r)), runs.length === 1);
     if (i && out.length) { out[out.length - 1] = orJoin(out[out.length - 1], lvB, m[0]); out = out.concat(m.slice(1)); }
     else out = out.concat(m);
     lvB = lastVerbOf(m);

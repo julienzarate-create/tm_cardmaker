@@ -472,6 +472,7 @@ function analyze(src) {
   callClaude(key, model, src, signal).then(function (r) { return lire(r, 1); }).then(function (res) {
     st.abort = null; st.busy = false;
     res = sanitize(res);
+    if (res.synthese && res.synthese.proche) res.synthese.proche.carte = src.proche || '';
     if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
     st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
     st.fromCurrent = fromCurrent; st.sig = sig; st.sigOk = sig; st.preview = preview; st.when = Date.now(); st.error = null;
@@ -840,7 +841,7 @@ var MOTS_DECL = { plante: /\bplantes?\b|\bplants?\b/, microbe: /\bmicrobes?\b/, 
   espace: /\bespace\b|\bspatial|\bspace\b/, construction: /\bconstruction\b|\bbuilding\b/, evenement: /\b[eé]v[eè]nements?\b|\bevents?\b/, energie: /\b[eé]nergie\b|\bpower\b/, cite: /\bcit[eé]s?\b|\bvilles?\b|\bcity\b/, ocean: /\boc[eé]ans?\b/, foret: /\bfor[eê]ts?\b|\bgreenery\b/,
   colonie: /\bcolon(?:ie|ies|y)\b/, projet: /\bprojets? standard|\bstandard projects?/, flotteur: /\bflott?eurs?\b|\bfloaters?\b/, temperature: /\btemp[eé]rature\b/, oxygene: /\boxyg[eè]ne?\b/, nt: /\bnt\b|\btr\b|terraform/ };
 var MOTS_GAIN = { plante: MOTS_DECL.plante, microbe: MOTS_DECL.microbe, animal: MOTS_DECL.animal, flotteur: MOTS_DECL.flotteur, argent: /m€|m\$|megacredits?/, carte: /\bpioche|\bdraw/, chaleur: /\bchaleur\b|\bheat\b/, energie: /\b[eé]nergies?\b|\benergy\b/, acier: /\bacier\b|\bsteel\b/, titane: /\btitan(?:e|ium)\b/, prod: /\bproduction\b/, nt: MOTS_DECL.nt,
-  autreCarte: /(?:une autre|n[’' ]importe quelle|that|another|any|other) card\b|sur (?:une autre|n[’' ]importe quelle) carte/, ici: /cette carte|this card|\bici\b/ };
+  autreCarte: /(?:une autre|n[’' ]importe quelle|that|another|any|other) card\b|(?:sur|à|de) (?:une autre|n[’' ]importe quelle) carte/, ici: /cette carte|this card|\bici\b/ };
 function lireEffet(texte) {
   var t = String(texte || '').toLowerCase().replace(/\s+/g, ' '), out = null;
   t.split(/(?:^|[.(] ?|: ?)(?=(?:lorsque|quand|chaque fois|when|whenever|each time)\b)/).slice(0, 6).forEach(function (p) {
@@ -875,7 +876,11 @@ function similar(r, nMax, texte) {
     if (r.cost !== null && c.c !== null) score -= Math.min(0.15, Math.abs(c.c - r.cost) / 100);
     if (eff) {
       var ec = c._eff === undefined ? (c._eff = lireEffet(c.d)) : c._eff;
-      if (ec) { var pd = part(eff.d, ec.d); score += 0.4 * pd + 0.15 * (pd ? part(eff.g, ec.g) : 0); }
+      if (ec) { 
+        var pd = part(eff.d, ec.d); score += 0.4 * pd + 0.15 * (pd ? part(eff.g, ec.g) : 0);
+        // Point 325 : une ressource posée AILLEURS que sur la carte est un autre effet (Bactéries mimétiques → Améliorateurs de Virus, pas Agents de décomposition).
+        if (pd && (eff.g.autreCarte || eff.g.ici) && (ec.g.autreCarte || ec.g.ici)) score += 0.15 * pd * (!!eff.g.autreCarte === !!ec.g.autreCarte ? 1 : -1);
+      }
     }
     return { c: c, s: score, inter: inter };
   }).filter(function (o) { return o.inter > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, nMax || 3);
@@ -1238,7 +1243,7 @@ function renderResult(r, c, keepScroll) {
   h.push('<div class="eq-claude' + old + '">');
   // Points 166 à 168 : nouvel avis synthétique (anciennes analyses de l'historique : présentation d'avant, plus bas).
   if (r.synthese && window.TMSynthese) {
-    h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.preview, appliquer: !!st.fromCurrent && hasCardInProgress(), source: 'claude',
+    h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.preview, appliquer: !!st.fromCurrent && hasCardInProgress(), proche: !!st.fromCurrent && !autreCarte(), source: 'claude',
       extra: { equilibrage: r.engine && r.engine.reasoning ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine.reasoning) + '</p>' : '' },
       apres: (window.TMIcone ? TMIcone.section(r.iconography, 'claude') : '') + (window.TMClarte ? TMClarte.section(r.clarity, 'claude') : '') }));
   } else {
@@ -1364,6 +1369,9 @@ function analyzeCurrentCard() {
   var src = { b64: null, text: currentCardText() };
   // Point 126 : Claude commente le résultat du site (avis extérieur), au lieu de le refaire.
   var sum = siteSummary(); if (sum) src.text = (src.text ? src.text + '\n\n' : '') + sum;
+  // Point 325 : la carte officielle la plus proche, avec ses vraies données (la même que pour l'« Avis ChatGPT »).
+  var proche = window.TMProches ? TMProches.plusProche() : null;
+  if (proche) { src.text = (src.text ? src.text + '\n\n' : '') + TMProches.consigneProche(proche); src.proche = proche.n; }
   // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
   try { src.b64 = currentCardB64(); } catch (e) { src.b64 = null; }
   try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }

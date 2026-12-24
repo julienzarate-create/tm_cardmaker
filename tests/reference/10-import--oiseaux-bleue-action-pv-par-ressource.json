@@ -691,7 +691,7 @@
       "requirement": {
        "amount": 13,
        "kind": "oxygen_min",
-       "label": "Nécessite un niveau d’oxygène d’au moins 13%",
+       "label": "Nécessite au moins 13% d’oxygène",
        "tag": null
       },
       "scaling": null,

@@ -201,7 +201,7 @@
         r.p = r.p || {}; if (genre === 'raw') r.p.raw = true; else r.p.image = true;
         // Point 47 (habillage 4) : une carte exportée passe en « validée » toute seule (le V reste si on la modifie ensuite).
         if (!r.valide) neuve = r;
-        r.valide = true;
+        signer(r);
         return ecrire('cartes', r);
       });
     }).then(function () { notifier(); if (neuve) vientDEtreValidee(neuve); }).catch(function (e) { console.warn(e); });
@@ -214,9 +214,23 @@
         if (!r) return;
         if (champs.valide && !r.valide) neuve = r;
         for (var k in champs) { if (champs[k] === null) delete r[k]; else r[k] = champs[k]; }
+        if (champs.valide) signer(r); else if (!r.valide) delete r.valideSig;
         return ecrire('cartes', r);
       });
     }).then(function () { notifier(); if (neuve) vientDEtreValidee(neuve); if (ouverte()) rendre(); });
+  }
+  // Point 327 : coche verte = « regardée et bonne telle qu'elle est » : ce qu'elle montre est noté avec elle.
+  function signer(r) {
+    r.valide = true;
+    try { r.valideSig = TMComparaison.signature(JSON.parse(r.json), r.images); } catch (e) { delete r.valideSig; }
+  }
+  // Carte signalée par le bilan de la série : la coche verte s'en va, rien d'autre ne change. Après les enregistrements en attente.
+  function devalider(id) {
+    var fin = _enCours.then(function () { return lire('cartes', id); }).then(function (r) {
+      if (!r || !r.valide) return;
+      delete r.valide; delete r.valideSig; return ecrire('cartes', r).then(notifier);
+    }).catch(function (e) { console.warn('[TM]', e); });
+    _enCours = fin; return fin;
   }
   // Point 317 : une carte vient de passer en « Carte validée » (js/dossier-backup.js en écrit une copie sur le disque).
   function vientDEtreValidee(fiche) { try { document.dispatchEvent(new CustomEvent('tm-carte-validee', { detail: fiche })); } catch (e) { console.warn('[TM]', e); } }
@@ -733,6 +747,6 @@
     preparer: function (id) { ouverture = id; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
     ecrireSerie: function (s) { return ecrire('series', s).then(chargerSeries); }, effacerSerie: function (id) { return effacer('series', id).then(chargerSeries); },
     serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, nettoyerImages: nettoyerImages, renumeroter: renumeroter, dernierNumero: dernierNumero,
-    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee,
+    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee, signer: signer, devalider: devalider,
     pastillesHtml: pastillesHtml, NOMS_P: NOMS_P };
 })();

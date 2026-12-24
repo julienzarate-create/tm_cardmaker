@@ -550,14 +550,17 @@ function phrasesRangees(rows) {
 }
 // Point 288 : « Mettre à jour le texte » : seul le texte cliqué est réécrit d'après les icônes actuelles. Sa taille, son cadre et tout
 // le reste de la carte (autre texte, icônes, illustration) ne bougent pas. Rend false si aucune icône ne donne de phrase.
-E.majTexte = function (id) {
+// neuf (point 331) : nouveau contenu imposé (une seule phrase a changé) ; le texte garde alors son état, automatique ou non.
+E.majTexte = function (id, neuf) {
   var l = L(id), r = roles(), txt = "", d = id === r.description; if (!l || l.type !== "text") return false;
-  if (d) txt = E.paren(E.generateDescription());
+  var auto = !neuf || isAutoable(l, d ? "description" : "effect");
+  if (neuf) txt = neuf.replace(/([^.)\s])[^\S\n]*\n[^\S\n]*/g, "$1 ");   // les lignes sont recoupées ; un retour après une phrase reste
+  else if (d) txt = E.paren(E.generateDescription());
   else if (vertical()) { var g = phrasesRangees(topRows())[effectTexts().indexOf(l)]; txt = g && g.txt ? E.paren(g.txt + ".") : ""; }
   else txt = E.hzPhrase(l);
   if (!txt) return false;
   var suivi = !!E.flowLines(l), y = l.y, x = l.x, w = l.width, h = l.height, ls = l.lineSpace;
-  l.data = txt; l._autoText = txt; if (d) { l._autoFull = txt; delete l._autoShort; }
+  l.data = txt; if (auto) { l._autoText = txt; if (d) { l._autoFull = txt; delete l._autoShort; } }
   delete l._fmt; delete l._sautsMain; delete l._flow;
   if (l._frame) fitFrame(l, id);
   else if (suivi && d && vertical() && !flowDesc(l, bodyZone(), id)) { l.x = x; l.y = y; l.width = w; l.height = h; l.lineSpace = ls; delete l._flow; }

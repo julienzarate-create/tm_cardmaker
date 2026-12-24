@@ -1,0 +1,51 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "encoreNonValidee": [
+   "1 carte sur 2 enregistrée et vérifiée",
+   "À regarder (1)",
+   "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré"
+  ],
+  "modifiee": [
+   [
+    "1 carte sur 2 enregistrée et vérifiée",
+    "À regarder (1)",
+    "B01 CARTE CHANGÉE : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré"
+   ],
+   [
+    false,
+    true
+   ]
+  ],
+  "premier": [
+   [
+    "1 carte sur 2 enregistrée et vérifiée",
+    "À regarder (2)",
+    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
+    "B01 CARTE 1 : enregistrée, mais sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)"
+   ],
+   [
+    false,
+    true
+   ]
+  ],
+  "rouverte": [
+   [
+    "2 cartes enregistrées et vérifiées"
+   ],
+   [
+    true,
+    true
+   ]
+  ],
+  "validee": [
+   [
+    "2 cartes enregistrées et vérifiées"
+   ],
+   [
+    true,
+    true
+   ]
+  ]
+ }
+}

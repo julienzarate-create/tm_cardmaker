@@ -31,7 +31,7 @@
   },
   "maxCite": "Nécessite que vous ayez au maximum 1 tuile Cité.",
   "maxCites": "Nécessite que vous ayez au maximum 2 tuiles Cité.",
-  "maxCitesEnJeu": "Nécessite au maximum 2 tuiles Cité en jeu.",
+  "maxCitesEnJeu": "Le nombre de tuiles Cité en jeu doit être de 2 ou moins.",
   "prerequisPV": "Nécessite au moins 3 PV fixes au total sur vos cartes jouées.",
   "rouvert": [
    [

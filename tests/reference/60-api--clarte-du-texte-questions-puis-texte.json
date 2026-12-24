@@ -46,14 +46,14 @@
        "content": [
         {
          "source": {
-          "data": "(image 115984 car., sha256 1bee70c663e28842)",
+          "data": "(image 113884 car., sha256 c045978c76b7a831)",
           "media_type": "image/jpeg",
           "type": "base64"
          },
          "type": "image"
         },
         {
-         "text": "Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/red_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60\n- Texte « 10 » à x=118, y=147 (taille 66)\n- Texte « GÉNÉRATEUR ATMOSPHÉRIQUE » à x=413, y=221 (taille 50)\n- Texte « FAN MADE » à x=413, y=685 (taille 24)\n- Texte « (Augmentez le niveau d’oxygène de 1.) » à x=224, y=800 (taille 28)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 28)\n- Icône globalparameters/oxygen à x=82, y=733, 120×120, quantité 1",
+         "text": "Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/red_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60\n- Texte « 10 » à x=118, y=147 (taille 66)\n- Texte « GÉNÉRATEUR ATMOSPHÉRIQUE » à x=413, y=221 (taille 50)\n- Texte « FAN MADE » à x=413, y=685 (taille 24)\n- Texte « (Augmentez l’oxygène de 1.) » à x=224, y=800 (taille 28)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 28)\n- Icône globalparameters/oxygen à x=82, y=733, 120×120, quantité 1",
          "type": "text"
         },
         {
@@ -141,14 +141,14 @@
        "content": [
         {
          "source": {
-          "data": "(image 115984 car., sha256 1bee70c663e28842)",
+          "data": "(image 113884 car., sha256 c045978c76b7a831)",
           "media_type": "image/jpeg",
           "type": "base64"
          },
          "type": "image"
         },
         {
-         "text": "Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/red_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60\n- Texte « 10 » à x=118, y=147 (taille 66)\n- Texte « GÉNÉRATEUR ATMOSPHÉRIQUE » à x=413, y=221 (taille 50)\n- Texte « FAN MADE » à x=413, y=685 (taille 24)\n- Texte « (Augmentez le niveau d’oxygène de 1.) » à x=224, y=800 (taille 28)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 28)\n- Icône globalparameters/oxygen à x=82, y=733, 120×120, quantité 1",
+         "text": "Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/red_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60\n- Texte « 10 » à x=118, y=147 (taille 66)\n- Texte « GÉNÉRATEUR ATMOSPHÉRIQUE » à x=413, y=221 (taille 50)\n- Texte « FAN MADE » à x=413, y=685 (taille 24)\n- Texte « (Augmentez l’oxygène de 1.) » à x=224, y=800 (taille 28)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 28)\n- Icône globalparameters/oxygen à x=82, y=733, 120×120, quantité 1",
          "type": "text"
         },
         {

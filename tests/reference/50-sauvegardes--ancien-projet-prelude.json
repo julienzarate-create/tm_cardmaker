@@ -409,7 +409,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "",
-    "description": "Augmentez votre production d’acier de 1. Gagnez 1 M€. Piochez 1 carte.",
+    "description": "Augmentez votre production d’acier de 1, gagnez 1 M€ et piochez 1 carte.",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv6",

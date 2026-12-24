@@ -103,6 +103,9 @@ body #zone-rapide .zr-ok { color: #7fd68a; } body #zone-rapide .zr-vieux { color
 body #zone-rapide .zr-chg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
 body #zone-rapide .zr-chg span { flex: 1 1 130px; } body #zone-rapide .zr-chg .as-btn { width: auto; flex: 0 0 auto; }
 body #zone-rapide .zr-pq { margin: 4px 0 0; padding: 5px 8px; border-radius: 5px; background: #ffffff12; font-size: 12.5px; }
+/* Point 325 : carte officielle la plus proche, dans « Pourquoi ? » et dans l'avis complet. */
+.tm-proche { margin: 7px 0 2px; padding: 6px 9px; border-left: 3px solid #e0a63a; border-radius: 4px; background: #0000004d; font-size: 12.5px; line-height: 1.35; }
+.tm-proche-t { color: #C9C2B5; font-size: 11.5px; } .tm-proche-e { margin-top: 2px; } .tm-proche ul { margin: 4px 0 0; padding-left: 16px; } .tm-proche-p { margin-top: 4px; font-weight: 700; color: #ffd257; }
 body #zone-rapide .zr-reste { color: #C9C2B5; font-size: 12px; margin-top: 3px; }
 body #zone-rapide [data-z="texte"] { padding: 8px 10px 10px; border-radius: 7px; background: #0b0d12f2; box-shadow: inset 0 0 0 1px #e07b2a99; }
 body #zone-rapide [data-z="texte"] .as-btn { min-height: 28px; }
@@ -164,3 +167,11 @@ body #export-serie .es-erreurs { margin-top: 8px; color: #ffb0a0; } body #export
 body #export-serie .es-ouvrir { padding: 0; border: 0; background: none; color: #ffd257; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 body #export-serie .es-ouvrir:hover, body #export-serie .es-ouvrir:focus-visible { color: #fff; }
 body #export-serie .btn { display: block; margin: 8px 0 0 auto; }
+/* Point 333 : le bandeau « prête » d'une vignette ne prend jamais le clic de la coche, qui reste devant lui. */
+body .lb-optim { pointer-events: none; }
+body .lb-ok { z-index: 2; }
+/* Point 334 : « Valider la carte » (Fichier) : vert pâle tant que la carte n'est pas validée, vert foncé une fois validée. */
+body #num-bloc #btn-valider-carte { background: #b9dfbd; color: #12351a; box-shadow: inset 0 0 0 1px #ffffff55; }
+body #num-bloc #btn-valider-carte:hover { background: #a6d3ab; }
+body #num-bloc #btn-valider-carte.on { background: #1f6b2c; color: #fff; box-shadow: inset 0 0 0 1px #8fe39a88; }
+body #num-bloc #btn-valider-carte.on:hover { background: #26793a; }

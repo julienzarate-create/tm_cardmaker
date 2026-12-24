@@ -4,7 +4,7 @@
   "avec un encadré posé à la main": {
    "avecPrerequis": [],
    "encadreSeulRetire": [
-    "l’encadré du prérequis du haut manque déjà dans la carte de « Mes cartes »"
+    "un reste de prérequis se voit en haut de la carte, sans son encadré"
    ],
    "reste": [
     "requisites/min_medium"
@@ -14,7 +14,7 @@
   "simple": {
    "avecPrerequis": [],
    "encadreSeulRetire": [
-    "l’encadré du prérequis du haut manque déjà dans la carte de « Mes cartes »"
+    "un reste de prérequis se voit en haut de la carte, sans son encadré"
    ],
    "reste": [],
    "toutRetire": []

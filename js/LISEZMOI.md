@@ -274,7 +274,28 @@ Points 318 et 320 à 324 (24 décembre 2026), `FORMAT_RAW` inchangé, aucun cham
 qu'un reste VISIBLE à la place de l'encadré du haut (avant, un encadré posé à la main suffisait à le croire perdu). Bilan d'export :
 chaque carte « À regarder » est un bouton (`TMSeries.ouvrirDepuisBilan`). « Ajouter une carte et l'optimiser » accepte plusieurs images :
 champ facultatif `aOptimiser` de la fiche de « Mes cartes » (retiré à la première ouverture), carte lue et rangée dans la copie cachée du
-site (`TMOptim.lireIci`), une proposition gardée dans `tm_optim` avec `aInstaller`, posée à l'ouverture (`installer`). `AVANCE_CARTES` = 4
-cartes au plus après la carte affichée. Une carte `aOptimiser` n'est jamais ouverte toute seule (`ouvrirEnAttente(code, true)`), sauf pour
+site (`TMOptim.lireIci`), une proposition gardée dans `tm_optim` avec `aInstaller`, posée à l'ouverture (`installer`). Une carte `aOptimiser` n'est jamais ouverte toute seule (`ouvrirEnAttente(code, true)`), sauf pour
 « Analyser la série ». La lumière posée par l'optimisation est `TMFinitions.reglageAuto` (la même que le bouton). `E.centrerCadre` ne
 bouge plus la ligne d'ambiance déjà au milieu. Prérequis : nom de badge toujours au singulier.
+
+Points 325 à 327 (24 décembre 2026), `FORMAT_RAW` inchangé. **Copie cachée du site** (`TMExportSerie.ouvrirCoulisses`) : toujours ouverte
+avec `?v=<tampon>` et refusée si sa version n'est pas celle de la page. Chrome garde à part la page d'un cadre : sans cela, F5 après une
+mise à jour laissait la copie sur l'ancien code (l'alerte de B83 revenait). **Coche verte** : `TMCartes.signer(fiche)` note `valideSig`
+(`TMComparaison.signature`, ce qui se voit) sur la fiche de « Mes cartes », champ facultatif ; une carte validée et inchangée n'est plus
+signalée pour ce qu'elle contient (`manques`), mais un fichier différent de la carte l'est toujours. Carte signalée par le bilan :
+`TMCartes.devalider(id)`. **Avance** : `CRANS` = 4 propositions après celle affichée (`plan()` dans `optimiser-carte.js`), deux par carte ;
+échec relancé une fois en silence, puis proposition suivante (`apresEchec`). **Carte officielle la plus proche** : `TMProches.plusProche()`,
+jointe avec ses données aux deux demandes d'avis ; champ facultatif `synthese.proche` = `{ carte, effet, differences, prix }` (`carte` = nom
+anglais, écrit par le site), affiché par `TMProches.encadre` dans « Pourquoi ? » et dans l'avis complet.
+
+Points 331 à 334 (24 décembre 2026), `FORMAT_RAW` inchangé. 331 : `ecrireRegle()` (`ergo/asterisque-modes.js`) = tout changement de règle
+d'une astérisque ; un texte automatique est réécrit, un autre texte (repris d'une image, tapé, ou aimant coupé) ne change que la phrase de
+l'icône (`changerPhrase`, puis `E.majTexte(id, neuf)`). `rattacher()` relie une astérisque posée aimant coupé à l'icône qu'elle touche.
+332 : `E.changeN(id, d, true)` = ◀ ▶ de la barre : jamais de disparition (Suppr pour enlever) ; M€ d'une boîte de production : 1, −1, −2…
+avec le signe devant la pièce (`_sm.psg`). Sans le 3e argument, `changeN` garde son ancien comportement.
+333 : la coche d'une vignette passe devant le bandeau « prête », absent de la carte ouverte ; `TMOptim.valideVue(ok)` remontre « Valider la
+carte » sous une carte dévalidée. 334 : bouton de Fichier vert pâle, vert foncé une fois la carte validée.
+
+Points 328 à 330 et 335 (textes automatiques, `ergo/description-auto.js`) : `relier()` joint par « et » les effets d'une même rangée (point entre
+deux rangées) ; « l'oxygène » au lieu de « le niveau d'oxygène » dans les effets ; prérequis « Nécessite au moins 4% d'oxygène », maximum en
+phrase complète (« Le nombre de tuiles Océan en jeu doit être de 3 ou moins »). Une carte déjà écrite ne change que si ses textes sont réécrits.

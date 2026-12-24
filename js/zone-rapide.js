@@ -306,6 +306,7 @@
   var IA = { claude: 'Claude', gpt: 'ChatGPT' };
   function etat(k) { return k === 'gpt' ? (window.TMAvisGPT ? TMAvisGPT.etat() : {}) : TMBalance.bgState(); }
   function resume(k) { var r = k === 'gpt' ? TMAvisGPT.avis() : TMBalance.avis(); return r && window.TMSynthese ? TMSynthese.resume(r.synthese) : null; }
+  function synthese(k) { return ((k === 'gpt' ? TMAvisGPT.avis() : TMBalance.avis()) || {}).synthese; }
   function prixAvis(k) { return TMCost.indice(k === 'gpt' ? 'avis_chatgpt' : 'equilibrage'); }
   function verdict(k, txt, cl, titre) { return '<button type="button" class="zr-verdict ' + cl + '" data-zr="voir" data-k="' + k + '" title="' + (titre || 'Ouvrir l’avis complet') + '">' + txt + '</button>'; }
   function ligneAvis(k) {
@@ -323,7 +324,7 @@
           h += '<div class="zr-chg"><span>' + esc(c.changement.charAt(0).toLocaleUpperCase('fr-FR') + c.changement.slice(1)) + '</span>' +
             (c.quoi !== 'autre' ? '<button type="button" class="as-btn as-compact sy-app" data-sy-app="' + esc(c.quoi) + '" data-sy-val="' + esc(c.valeur) + '" data-sy-src="' + k + '" title="Modifier la carte tout de suite (Ctrl+Z pour annuler)">Appliquer</button>' : '') +
             (c.pourquoi ? '<button type="button" class="as-btn alt as-compact" data-zr="pourquoi" data-k="' + k + i + '">Pourquoi ?</button>' : '') + '</div>' +
-            (c.pourquoi && pourquoi[k + i] ? '<div class="zr-pq">' + esc(c.pourquoi) + '</div>' : '');
+            (c.pourquoi && pourquoi[k + i] ? '<div class="zr-pq">' + esc(c.pourquoi) + (i === l.map(function (x, j) { return x.pourquoi && pourquoi[k + j]; }).indexOf(true) ? TMProches.encadre(TMSynthese.nettoyer(synthese(k)), true) : '') + '</div>' : '');
         });
         h += '<div class="zr-reste">Tout le reste est validé.</div>';
       }
@@ -333,7 +334,7 @@
   function avis() {
     var c = etat('claude'), g = etat('gpt'), bons = [['claude', c], ['gpt', g]].every(function (x) { var l = x[1].has && !x[1].stale && !x[1].busy ? resume(x[0]) : null; return l && !l.length; });
     ecrire(el('zr-avis'), bons ? '<div class="zr-ligne">' + verdict('claude', 'Validé par Claude et ChatGPT', 'zr-ok', 'Ouvrir l’avis complet de Claude') + verdict('gpt', 'Voir l’avis de ChatGPT', 'zr-vieux') + '</div>' : ligneAvis('claude') + ligneAvis('gpt'));
-    ['claude', 'gpt'].forEach(function (k) { TMProches.lier(q('.zr-ligne[data-ia="' + k + '"]'), ((k === 'gpt' ? TMAvisGPT.avis() : TMBalance.avis()) || {}).synthese); });   // point 254
+    ['claude', 'gpt'].forEach(function (k) { TMProches.lier(q('.zr-ligne[data-ia="' + k + '"]'), synthese(k)); });   // point 254
   }
 
   // ---------- Propositions (241) ----------

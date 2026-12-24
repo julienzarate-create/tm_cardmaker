@@ -119,12 +119,12 @@
    },
    {
     "calque": {
-     "_autoFull": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
-     "_autoText": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
+     "_autoFull": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier, et placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
+     "_autoText": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier, et placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
      "_evit": -12,
      "_evitBord": -4,
      "color": "#000000",
-     "data": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
+     "data": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier, et placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
      "font": "Pagella",
      "height": 28,
      "justify": "center",
@@ -641,7 +641,7 @@
   "modele": "green_big_bottom",
   "textes": {
    "cost": "18",
-   "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
+   "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier, et placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
    "effects": [],
    "flavor": "",
    "flavorId": "dragdropdiv8",

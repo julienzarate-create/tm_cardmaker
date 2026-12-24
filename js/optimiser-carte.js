@@ -10,7 +10,8 @@
 //  - Commentaire par proposition (point 272), « Autre proposition » et « Variante de celle-ci » : ChatGPT reçoit tout ce qui a
 //    été proposé et tous les commentaires ; la nouvelle proposition s'ajoute à la suite.
 //  - Plusieurs images choisies (point 321) : la première s'ouvre et s'optimise ; les suivantes se préparent en coulisses, une à la
-//    fois et seulement quand la carte affichée n'attend plus rien, AVANCE_CARTES au plus après elle dans la bande. Leur place, leur
+//    fois et seulement quand la carte affichée n'attend plus rien. Point 326 : toujours CRANS (4) propositions prêtes ou en route
+//    après celle qu'on regarde, dans l'ordre carte 1 prop. 1, carte 1 prop. 2, carte 2 prop. 1, carte 2 prop. 2… Leur place, leur
 //    première proposition et leurs avis sont posés à l'ouverture. Fiche : champ facultatif aOptimiser jusqu'à cette ouverture.
 //  - « Propositions d'avance » (Paramètres) : 0, 1, 2 ou 4, une après l'autre, seulement pour la carte affichée.
 // Mémoire : base du navigateur « tm_optim » (une fiche par carte de « Mes cartes ») ; l'original est gardé après validation.
@@ -346,30 +347,41 @@
   // Combien de propositions doivent être prêtes : celle affichée + les propositions d'avance (4 = les 4 premières d'emblée).
   // Point 290 : jamais plus de 4 toutes seules ; la suite se demande (▶ sur la dernière, « Autre proposition », « Variante »).
   var AUTO_MAX = 4;
-  function voulu(s) { var v = avance(); return Math.max(1, Math.min(AUTO_MAX, Math.max(s.pos + 1 + (s.pos < 0 ? 0 : v === 4 ? 3 : v), v === 4 ? 4 : 1)), s.attendue || 0); }
+  function voulu(s) { var v = avance(); return Math.max(1, Math.min(AUTO_MAX, Math.max(s.pos + 1 + (s.pos < 0 ? 0 : v === 4 ? 3 : v), v === 4 ? 4 : 1)), s.attendue || 0, s._cible || 0); }
   function nbPretes(s) { var k = 0; while (prete(s, k)) k++; return k; }
   // ▶ sur la dernière proposition, quand plus rien n'arrive tout seul : il en demande une nouvelle.
   function suivDemande(s) { return s.pos >= 0 && s.pos === nbPretes(s) - 1 && !s._occupe && !s._applique && !s._demande && !s.erreur && nbPretes(s) >= voulu(s); }
   function prete(s, i) { return !!(s.associations[i] && s.associations[i].etat === 'prete'); }
-  // fond (point 321) : carte préparée en coulisses : une seule proposition, rien n'est posé. Rend une promesse (fin de l'étape).
+  // Point 326 : une proposition ratée est relancée une fois sans rien dire, puis on passe à la suivante. Deux de suite, ou une cause
+  // qu'une relance ne change pas (clé refusée, plus de crédit) : le message s'affiche.
+  function sansEspoir(e) { return !!e && (e.plafond || e.status === 401 || e.status === 403); }
+  function apresEchec(s, a, d, e) {
+    var essai = a || d || s;   // la même proposition, la même demande, ou la première recherche de la carte
+    if (!sansEspoir(e) && !essai._relance) { console.warn('[TM] proposition relancée :', e); Object.defineProperty(essai, '_relance', { value: true, configurable: true }); return new Promise(function (ok) { setTimeout(ok, e && e.trop ? 20000 : 1500); }); }
+    delete essai._relance;
+    if (a && !sansEspoir(e) && !s._saut && s.associations.length > s.associations.indexOf(a) + 1) { console.warn('[TM] proposition abandonnée :', e); s.associations.splice(s.associations.indexOf(a), 1); s._saut = true; return; }
+    s._saut = false; s.erreur = (e && e.message) || String(e);
+  }
+  // fond (points 321 et 326) : nombre de propositions voulues pour une carte préparée en coulisses ; rien n'est posé. Rend une promesse.
   function avancer(s, fond) {
     if (s._occupe || s.validee || s.erreur || (!fond && courante() !== s.id)) return Promise.resolve();
     var k = 0; while (prete(s, k)) k++;
     var d = s._demande || null;   // point 272 : « Autre proposition » ou « Variante de celle-ci »
-    if (!d && k >= (fond ? 1 : voulu(s))) { rendre(); return Promise.resolve(); }
+    if (!d && k >= (fond || voulu(s))) { rendre(); return Promise.resolve(); }
     s._occupe = true; s._rang = k; s._cherche = !!d || !s.associations[k]; rendre();
     var a = d ? null : s.associations[k];
     return (a ? dessiner(s, a) : chercher(s, d)).then(function () {
       // Une proposition demandée est dessinée puis montrée dès qu'elle est prête, sauf si une autre a été choisie entre-temps.
+      s._saut = false; delete s._relance;
       if (d) { s._demande = null; s.attendue = k + 1; s._depuis = d.pos; }
     }, function (e) {
       if (a) a.etat = 'idee';
-      s.erreur = (e && e.message) || String(e);
+      return apresEchec(s, a, d, e);
     }).then(function () {
       s._occupe = false;
       if (s.validee) { garder(purger(s)); rendre(); return; }
       var ecrite = garder(s);
-      if (s.id !== courante()) return fond ? ecrite.then(function (ok) { return s._occupe || s.id === courante() ? null : avancer(s, true).then(function () { return ok; }); }) : undefined;
+      if (s.id !== courante()) return fond ? ecrite.then(function (ok) { return s._occupe || s.id === courante() ? null : avancer(s, fond).then(function () { return ok; }); }) : undefined;
       if (s.aInstaller || s._installe) return;   // en cours d'ouverture : installer() pose la première proposition
       // La première arrive toute seule sur la carte ; « Autre proposition » aussi.
       if (prete(s, k) && ((s.pos < 0 && !s.surOriginal && k === 0) || (s.attendue === k + 1 && s.pos === (s._depuis === undefined ? k - 1 : s._depuis)))) return aller(s, k);
@@ -412,12 +424,13 @@
   // ---------- Démarrer ----------
   function cadrageIci() { return { regles: A().artRules(), taille: A().artSize(), fenetre: A().artFrameRect() }; }
   function nouvelle(id, opt, orig) { return { id: id, options: opt, original: orig, associations: [], pos: -1, attendue: 0, erreur: null, validee: false, surOriginal: false }; }
-  function demarrer() {
+  function demarrer(lot) {   // lot : carte d'un ajout de plusieurs cartes (point 326)
     var id = courante(); if (!id || !Object.keys(aLayers).length) { toast('Ouvre d’abord une carte.'); return Promise.resolve(); }
     return fiche(id).then(function (av) {
       if (av && av.aInstaller) return installer(av);
       if (av && av._occupe) return;
       var s = nouvelle(id, cases(), av ? av.original : original());
+      if (lot === true) s.lot = true;
       memoire[id] = s;
       return installer(s);
     });
@@ -448,7 +461,8 @@
   }
 
   // ---------- Point 321 : les cartes suivantes, préparées en coulisses ----------
-  var AVANCE_CARTES = 4, _fond = null, _etats = {};   // _etats : id → 'prepa' | 'prete' | 'erreur'
+  // Point 326 : _pretes = propositions prêtes de chaque carte pas encore ouverte (sa fiche attend dans la base du navigateur).
+  var CRANS = 4, _fond = null, _etats = {}, _pretes = {};   // _etats : id → 'prepa' | 'prete' | 'erreur'
   function etatFond(id) { return { prepa: 'en préparation…', prete: 'prête', erreur: 'à optimiser' }[_etats[id]] || ''; }
   function noterFond(id, e) { if (_etats[id] === e) return; _etats[id] = e; if (window.TMSeries) TMSeries.majBande(); }
   // Appelé DANS la copie cachée du site (js/coulisses.js) : la carte y est construite et rangée, rien n'est écrit.
@@ -473,29 +487,43 @@
     var id = courante(), s = memoire[id];
     return !carteStable(id) || _vu !== id || !!(s && s.actif && !s.validee && !s.erreur && (s._occupe || s._applique || s._demande || s._installe || (s.pos < 0 && !s.surOriginal)));
   }
-  // La prochaine carte à préparer : parmi les AVANCE_CARTES cartes à optimiser qui suivent la carte affichée dans la bande.
   function suivante() {
     if (_fond || window.TM_COULISSES || !C() || !A() || !A().keyOai() || occupee()) return;
     if (window.TMExportSerie.enCours() || (window.TMBackup && TMBackup.enCours())) return;   // une seule copie cachée à la fois
     var l = TMSeries.cartesVue(), i = l.map(function (c) { return c.id; }).indexOf(courante()); if (i < 0) return;
-    var c = l.slice(i + 1).filter(function (x) { return x.aOptimiser && !x.valide; }).slice(0, AVANCE_CARTES).filter(function (x) { return !_etats[x.id]; })[0];
-    if (c) preparer(c.id);
+    var p = plan(l.slice(i + 1), memoire[courante()]), c = p.cartes.filter(function (x) { return _etats[x.id] !== 'erreur' && !(_pretes[x.id] >= x.n); })[0];
+    if (c) { preparer(c.id, c.n); return; }
+    if (p.ici) { p.s._cible = p.ici; avancer(p.s); }
   }
-  function preparer(id) {
+  // Ce qui doit être prêt : CRANS propositions après celle affichée. D'abord la carte affichée (« Propositions d'avance »), puis deux
+  // propositions par carte à optimiser qui suit dans la bande (une seule si « Propositions d'avance » est à 0). S'il ne reste pas
+  // assez de cartes, la carte affichée en prépare d'autres, AUTO_MAX au plus. Une carte ratée compte comme faite : la suivante est
+  // tentée, mais une panne ne parcourt pas toute la bande.
+  function plan(suite, s) {
+    var reste = CRANS, par = avance() ? 2 : 1, out = [], vif = !!(s && s.actif && !s.validee && !s.erreur && s.pos >= 0);
+    if (vif) reste -= Math.max(0, Math.max(voulu(s), nbPretes(s)) - s.pos - 1);
+    suite.forEach(function (c) { if (!c.aOptimiser || c.valide || reste <= 0) return; var n = Math.min(par, reste); out.push({ id: c.id, n: n }); reste -= n; });
+    var lot = TMSeries.lot(), lecture = lot && !lot.fini && !lot.stop;   // des cartes arrivent encore
+    var ici = vif && s.lot && !lecture && avance() && reste > 0 ? Math.min(AUTO_MAX, voulu(s) + reste) : 0;
+    return { cartes: out, s: s, ici: ici > nbPretes(s || { associations: [] }) ? ici : 0 };
+  }
+  function preparer(id, nb) {
     _fond = id;
     return fiche(id).then(function (s) {
-      if (s && (prete(s, 0) || !s.actif)) return s;   // déjà prête (site rouvert)
-      noterFond(id, 'prepa');
+      if (s && (nbPretes(s) >= nb || !s.actif)) return s;   // déjà prête (site rouvert)
+      if (!(s && prete(s, 0))) noterFond(id, 'prepa');
       return (s ? Promise.resolve(s) : lireEnCoulisses(id).then(function (n) {
         if (memoire[id] || id === courante()) return null;   // ouverte pendant la lecture : elle s'optimise à l'écran
         var o = n.options; n.actif = !!(o.titre || o.ambiance || o.illustration); n.aInstaller = true;
         return (memoire[id] = n);
       })).then(function (n) {
         if (!n || !n.actif || id === courante()) return n;
-        n.erreur = null; return avancer(n, true).then(function () { return n; });
+        n.erreur = null; n.lot = true; return avancer(n, nb).then(function () { return n; });
       });
     }).then(function (s) {
-      noterFond(id, !s ? null : s.erreur ? 'erreur' : 'prete');
+      // Une deuxième proposition ratée n'empêche pas la première d'être prête : elle sera retentée à l'ouverture.
+      _pretes[id] = !s ? 0 : s.actif && !s.erreur ? nbPretes(s) : AUTO_MAX;
+      noterFond(id, !s ? null : s.erreur && !prete(s, 0) ? 'erreur' : 'prete');
       // Les images attendent dans la base du navigateur, pas dans la mémoire de la page.
       if (s && id !== courante() && !s._occupe) return garder(s).then(function (ok) { if (ok && id !== courante() && !s._occupe && !s._installe) delete memoire[id]; });
     }).catch(function (e) { console.warn('[TM] préparation en arrière-plan :', e); noterFond(id, 'erreur'); }).then(function () { _fond = null; });
@@ -543,8 +571,10 @@
   }
 
   // Point 247 : « Valider la carte » juste sous la carte optimisée (à la place de l'ancien bouton de la colonne de droite).
+  var _valide = true;   // coche verte de la carte affichée (js/series.js)
+  function valideVue(ok) { if (ok === _valide) return; _valide = ok; rendreValider(memoire[courante()] || null); }
   function rendreValider(s) {
-    var b = el('opt-valider'), st = el('canvas-stage'), voir = !!s && !s.validee && _vue;
+    var b = el('opt-valider'), st = el('canvas-stage'), voir = !!s && (s.validee ? !_valide : _vue);   // point 333 : aussi sous une carte dévalidée
     if (!b) {
       if (!st) return;
       b = document.createElement('button'); b.type = 'button'; b.id = 'opt-valider'; b.className = 'cache'; b.textContent = 'Valider la carte';
@@ -658,7 +688,7 @@
       vue(!!(s && s.actif && !s.validee && !s.vueFermee));   // l'écran avant / après revient avec une carte en cours d'optimisation
       rendre();
       if (s && s.aInstaller && !s.validee) return installer(s);
-      if (!s) return C().lire(id).then(function (r) { if (r && r.aOptimiser && !r.valide && id === courante()) return demarrer(); });   // ouverte avant d'être préparée
+      if (!s) return C().lire(id).then(function (r) { if (r && r.aOptimiser && !r.valide && id === courante()) return demarrer(true); });   // ouverte avant d'être préparée
       if (!s.actif || s.validee) return;
       if (s.pos < 0 && !s.surOriginal && prete(s, 0)) aller(s, 0); else if (_vue || (s.pos < 0 && !s.surOriginal)) avancer(s);
     });
@@ -692,13 +722,13 @@
     if (l.length > 1) return Promise.all([C().series(), C().enregistrer(true)]).then(function (r) {
       // Aucune carte affichée : la série choisie est celle de la prochaine carte.
       if (!s && Object.keys(aLayers).length < 2 && window.TMNum) s = C().ficheDeCode(r[0], TMNum.etat().compteurs.serie || '') || null;
-      var o = { sansQuestion: true, optimiser: { avance: AVANCE_CARTES, prix: prixTout() } }; if (s) { o.serie = s; o.aLaSuite = true; }
+      var o = { sansQuestion: true, optimiser: { avance: CRANS, prix: prixTout() } }; if (s) { o.serie = s; o.aLaSuite = true; }
       return TMSeries.importerFichiers(l, o);
     });
     return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers(l, s ? { serie: s, aLaSuite: true, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
       var lot = TMSeries.lot(), it = lot && lot.items && lot.items[0];
       if (!it || !it.id || it.etat === 'erreur') return;
-      return (courante() === it.id ? Promise.resolve() : TMSeries.construire(it.id)).then(demarrer);
+      return (courante() === it.id ? Promise.resolve() : TMSeries.construire(it.id)).then(function () { return demarrer(); });
     });
   }
 
@@ -719,6 +749,6 @@
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMOptim = { lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
+  window.TMOptim = { valideVue: valideVue, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
     cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
 })();

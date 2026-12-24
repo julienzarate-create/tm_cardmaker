@@ -131,29 +131,29 @@
     },
     {
      "calque": {
-      "_autoFull": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
-      "_autoText": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
+      "_autoFull": "(Placez une tuile Océan, piochez 1 carte et gagnez 1 M€.)",
+      "_autoText": "(Placez une tuile Océan, piochez 1 carte et gagnez 1 M€.)",
       "_evit": -12,
       "_evitBord": -4,
       "_flow": {
-       "key": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)|28|4|Pagella|normal|normal|664|0",
+       "key": "(Placez une tuile Océan, piochez 1 carte et gagnez 1 M€.)|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
          "by": 956,
          "cx": 313,
-         "t": "(Placez une tuile Océan. Piochez 1"
+         "t": "(Placez une tuile Océan, piochez 1"
         },
         {
          "by": 988,
          "cx": 314,
-         "t": "carte. Gagnez 1 M€.)"
+         "t": "carte et gagnez 1 M€.)"
         }
        ],
        "x0": 414,
        "y0": 956
       },
       "color": "#000000",
-      "data": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
+      "data": "(Placez une tuile Océan, piochez 1 carte et gagnez 1 M€.)",
       "font": "Pagella",
       "height": 28,
       "justify": "center",
