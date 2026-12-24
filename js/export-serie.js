@@ -5,6 +5,9 @@
 //  - Navigateur sans accès aux dossiers : deux ZIP (SERIE_B_IMAGES.zip et SERIE_B_RAW.zip), comme avant.
 //  - Une carte signalée par le bilan perd sa coche verte (point 327) : on la regarde, on la valide, et elle n'est plus signalée tant
 //    qu'elle ne change pas (fiche de « Mes cartes » : champ facultatif valideSig).
+//  - Point 336 : la liste « À regarder » (une ligne par carte) reste là tant qu'elle n'est pas fermée : pendant la navigation, après F5
+//    (`tm_bilan_serie` dans ce navigateur, affichée réduite), et après un autre export pour les cartes qu'il n'a pas refaites. Ses
+//    cartes portent un « ! » dans la bande (js/series.js), retiré quand la carte est validée.
 //  - La copie cachée est toujours de la même version que la page (point 327).
 //  - Le contenu des cartes gardées n'est jamais modifié par l'export. Un fichier déjà présent n'est jamais remplacé sans réponse.
 (function () {
@@ -38,7 +41,15 @@
     var p = el('export-serie');
     if (!p) {
       p = document.createElement('div'); p.id = 'export-serie'; document.body.appendChild(p);
-      p.addEventListener('click', function (e) { var b = e.target.closest('[data-es]'); if (!b) return; var a = b.getAttribute('data-es'); if (a === 'annuler') { if (enCours) enCours.arreter(); return; } p.remove(); if (a === 'ouvrir') TMSeries.ouvrirDepuisBilan(b.getAttribute('data-id')); });
+      p.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-es]'); if (!b) return;
+        var a = b.getAttribute('data-es'), id = b.getAttribute('data-id');
+        if (a === 'annuler') { if (enCours) enCours.arreter(); }
+        else if (a === 'fermer') { noter(null); p.remove(); }
+        else if (a === 'plier') { bilan.plie = !bilan.plie; noter(bilan); afficher(); }
+        else if (a === 'liste') telecharger(new Blob(['\ufeff' + enTexte()], { type: 'text/plain' }), 'CARTES_A_REGARDER.txt');
+        else if (a === 'ouvrir') { bilan.vue = id; noter(bilan); afficher(); TMSeries.ouvrirDepuisBilan(id); }
+      });
     }
     return p;
   }
@@ -48,19 +59,52 @@
     p.className = ''; p.querySelector('b').textContent = n ? 'Carte ' + n + ' sur ' + total : 'Préparation…'; p.querySelector('.es-carte').textContent = texte || '';
     var b = p.querySelector('.es-barre'); b.setAttribute('aria-valuemax', total); b.setAttribute('aria-valuenow', Math.max(0, n - 1)); b.firstChild.style.width = Math.round(100 * Math.max(0, n - 1) / total) + '%';
   }
-  // erreurs : [{ id, nom, texte }] ; point 320 : le nom de la carte est un bouton qui l'ouvre (id absent = simple phrase).
-  function resultat(titre, lignes, erreurs) {
-    var p = panneau(); p.className = erreurs.length ? 'erreur' : 'fini';
-    p.innerHTML = '<div role="' + (erreurs.length ? 'alert' : 'status') + '"><b>' + esc(titre) + '</b>' + lignes.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') +
-      (erreurs.length ? '<div class="es-erreurs"><b>À regarder (' + erreurs.length + ')</b><ul>' + erreurs.map(function (x) { return '<li>' + (x.id ? '<button type="button" class="es-ouvrir" data-es="ouvrir" data-id="' + esc(x.id) + '" title="Ferme ce bilan et ouvre la carte dans l’éditeur">' + esc(x.nom) + '</button> : ' : '') + esc(x.texte) + '</li>'; }).join('') + '</ul></div>' : '') + '</div><button type="button" class="btn btn-g" data-es="fermer">Fermer</button>';
+  // ---------- Bilan gardé (point 336) ----------
+  // bilan : { titre, lignes, erreurs: [{ id, nom, texte, ok }], plie, vue } ; id absent = simple phrase, ok = carte validée depuis.
+  var LS_BILAN = 'tm_bilan_serie', bilan = null;
+  function noter(b) { bilan = b; lsSet(LS_BILAN, b && b.erreurs.length ? JSON.stringify(b) : null); if (window.TMSeries) TMSeries.majBande(); }
+  function aRegarder() { return bilan ? bilan.erreurs.filter(function (x) { return !x.ok; }) : []; }
+  // Raison à montrer sur la vignette d'une carte ('' = rien à signaler).
+  function alerte(id) { var x = aRegarder().filter(function (e) { return e.id === id; })[0]; return x ? x.texte : ''; }
+  function enTexte() { return [bilan.titre].concat(bilan.lignes, ['', 'À regarder :'], bilan.erreurs.map(function (x) { return '- ' + (x.nom ? x.nom + ' : ' : '') + x.texte + (x.ok ? ' (validée depuis)' : ''); })).join('\r\n') + '\r\n'; }
+  // res : résultat de dessiner(). Une ligne par carte ; les cartes signalées avant et pas refaites cette fois restent dans la liste.
+  function resultat(titre, lignes, res) {
+    var l = [];
+    res.erreurs.forEach(function (x) { var d = x.id && l.filter(function (y) { return y.id === x.id; })[0]; if (d) d.texte += ' ; ' + x.texte.replace(/^enregistrée, mais /, ''); else l.push({ id: x.id, nom: x.nom, texte: x.texte }); });
+    noter({ titre: titre, lignes: lignes, erreurs: l.concat(aRegarder().filter(function (x) { return x.id && res.vues.indexOf(x.id) < 0; })) });
+    afficher();
   }
+  function afficher() {
+    var p = panneau(), l = bilan.erreurs, n = aRegarder().length;
+    if (l.length && bilan.plie) {
+      p.className = 'plie' + (n ? ' erreur' : ' fini');
+      p.innerHTML = '<button type="button" class="es-deplier" data-es="plier" title="Afficher la liste">' + (n ? pl(n, 'carte') + ' à regarder' : 'Cartes à regarder : tout est validé') + '</button>'; return;
+    }
+    p.className = n ? 'erreur' : 'fini';
+    p.innerHTML = '<div role="' + (n ? 'alert' : 'status') + '"><b>' + esc(bilan.titre) + '</b>' + bilan.lignes.map(function (t) { return '<div>' + esc(t) + '</div>'; }).join('') +
+      (l.length ? '<div class="es-erreurs"><b>À regarder (' + n + ')</b><ul>' + l.map(function (x) {
+        var t = (x.nom ? '<b>' + esc(x.nom) + '</b> : ' : '') + '<span>' + esc(x.texte) + '</span>' + (x.ok ? ' <em>✓ validée</em>' : '');
+        return '<li' + (x.ok ? ' class="ok"' : '') + '>' + (x.id ? '<button type="button" class="es-ouvrir' + (bilan.vue === x.id ? ' vue' : '') + '" data-es="ouvrir" data-id="' + esc(x.id) + '" title="Ouvre la carte dans l’éditeur (la liste reste là)">' + t + '</button>' : t) + '</li>';
+      }).join('') + '</ul></div>' : '') + '</div><div class="es-actions">' +
+      (l.length ? '<button type="button" class="btn btn-g" data-es="liste" title="La même liste dans un fichier texte">Enregistrer la liste</button><button type="button" class="btn btn-g" data-es="plier">Réduire</button>' : '') +
+      '<button type="button" class="btn btn-g" data-es="fermer">Fermer</button></div>';
+  }
+  document.addEventListener('tm-carte-validee', function (e) {
+    var x = bilan && e.detail && bilan.erreurs.filter(function (y) { return y.id === e.detail.id && !y.ok; })[0]; if (!x) return;
+    x.ok = true; noter(bilan); if (!enCours) afficher();
+  });
+  function reprendre() {
+    if (window.TM_COULISSES || bilan) return;
+    try { var b = JSON.parse(lsGet(LS_BILAN) || 'null'); if (b && Array.isArray(b.erreurs) && b.erreurs.length) { b.plie = true; noter(b); afficher(); } } catch (e) { console.warn('[TM]', e); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reprendre); else reprendre();
 
   // Dessine les cartes l'une après l'autre ; traiter(fichiers, carte) range chaque paire de fichiers. Rend { ok, sures, erreurs, annule }
   // (sures : enregistrées ET vérifiées). Point 308 : une carte ratée, ou différente de sa vignette de « Mes cartes », est redessinée
   // une fois dans une copie toute neuve ; si ça ne suffit pas, elle est signalée.
   // Une erreur marquée « fatale » (dossier supprimé, autorisation retirée) arrête tout ; les autres passent à la carte suivante.
   function dessiner(cartes, traiter) {
-    var moi = enCours = { annule: false, arreter: null }, cadre = null, prete = false, res = { ok: 0, sures: 0, erreurs: [], annule: false };
+    var moi = enCours = { annule: false, arreter: null }, cadre = null, prete = false, res = { ok: 0, sures: 0, erreurs: [], vues: [], annule: false };
     var arret = new Promise(function (ok) { moi.arreter = function () { moi.annule = true; ok('arret'); }; });
     function fermer() { if (cadre) cadre.remove(); cadre = null; prete = false; }   // même si elle se charge encore (annulation)
     function coulisses() { return prete ? Promise.resolve(cadre) : ouvrirCoulisses(function (f) { cadre = f; }).then(function (f) { prete = !moi.annule; return f; }); }
@@ -82,7 +126,7 @@
         if (moi.annule) return;
         console.warn('[TM] carte non enregistrée', e); res.erreurs.push({ id: c.id, nom: nomDe(c), texte: String(e && e.message || e) });
         if (e && e.fatale) { var reste = cartes.length - i - 1; if (reste) res.erreurs.push({ texte: 'Export arrêté : ' + pl(reste, 'carte') + ' non traitée' + (reste > 1 ? 's' : '') }); moi.fin = true; }
-      }).then(function () { return moi.fin ? null : une(i + 1); });
+      }).then(function () { if (!moi.annule) res.vues.push(c.id); return moi.fin ? null : une(i + 1); });
     }
     // « Annuler » n'attend pas la fin du dessin ; l'écriture d'un fichier commencé se termine (jamais de fichier à moitié écrit).
     return Promise.race([une(0), arret]).then(function (r) { return r === 'arret' && moi.ecriture ? moi.ecriture.catch(function () {}) : null; }).then(function () { fermer(); res.annule = moi.annule; enCours = null; return res; });
@@ -106,11 +150,11 @@
       var v = unique(pris, r);
       return Promise.all([octets(r.nom + v, r.image), octets(r.nomRaw + v, r.raw)]).then(function (o) { imgs.push(o[0]); raws.push(o[1]); if (planche) blobs.push(new Blob([o[0].octets], { type: 'image/png' })); });
     }).then(function (res) {
-      if (res.annule || !imgs.length) { resultat(res.annule ? 'Export annulé' : 'Aucun fichier enregistré', [], res.erreurs); return res; }
+      if (res.annule || !imgs.length) { resultat(res.annule ? 'Export annulé' : 'Aucun fichier enregistré', [], res); return res; }
       return (planche ? C().planchesA4(blobs) : Promise.resolve([])).then(function (pages) {
         if (separes) { telecharger(C().zip(imgs), nom + '_IMAGES.zip'); setTimeout(function () { telecharger(C().zip(raws), nom + '_RAW.zip'); }, 400); }
         else telecharger(C().zip(imgs.concat(raws, pages)), nom + '.zip');
-        resultat(titreFin(res, cartes.length), separes ? [pl(imgs.length, 'image') + ' dans ' + nom + '_IMAGES.zip', raws.length + ' RAW dans ' + nom + '_RAW.zip'] : [pl(imgs.length, 'image') + ', ' + raws.length + ' RAW' + (pages.length ? ' et la planche A4' : '') + ' dans ' + nom + '.zip'], res.erreurs);
+        resultat(titreFin(res, cartes.length), separes ? [pl(imgs.length, 'image') + ' dans ' + nom + '_IMAGES.zip', raws.length + ' RAW dans ' + nom + '_RAW.zip'] : [pl(imgs.length, 'image') + ', ' + raws.length + ' RAW' + (pages.length ? ' et la planche A4' : '') + ' dans ' + nom + '.zip'], res);
         return res;
       });
     });
@@ -135,7 +179,7 @@
       if (enCours) enCours.ecriture = p;
       return p;
     }).then(function (res) {
-      resultat(titreFin(res, cartes.length), [pl(nImg + nRaw, 'fichier') + ' enregistré' + (nImg + nRaw > 1 ? 's' : '') + ' :', pl(nImg, 'image') + ' dans « ' + d.images.name + ' »', nRaw + ' RAW dans « ' + d.raw.name + ' »'], res.erreurs);
+      resultat(titreFin(res, cartes.length), [pl(nImg + nRaw, 'fichier') + ' enregistré' + (nImg + nRaw > 1 ? 's' : '') + ' :', pl(nImg, 'image') + ' dans « ' + d.images.name + ' »', nRaw + ' RAW dans « ' + d.raw.name + ' »'], res);
       return res;
     });
   }
@@ -203,5 +247,5 @@
       .then(function (ok) { if (ok && !occupe()) return lancerZip(cartes, 'SERIE_' + code, false, true); });
   }
 
-  window.TMExportSerie = { serie: serie, enZip: enZip, ouvrirCoulisses: ouvrirCoulisses, enCours: function () { return !!enCours; } };
+  window.TMExportSerie = { serie: serie, enZip: enZip, ouvrirCoulisses: ouvrirCoulisses, alerte: alerte, enCours: function () { return !!enCours; } };
 })();

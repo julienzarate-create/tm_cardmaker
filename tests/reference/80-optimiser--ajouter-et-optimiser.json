@@ -47,7 +47,7 @@
     "Caméléons moléculaires : prete",
     "Le Chant des mimes : prete",
     "Caméléons moléculaires 2 : prete",
-    "Le Chant des mimes 2 : idee"
+    "Le Chant des mimes 2 : prete"
    ],
    "titre": "BACTÉRIES MIMÉTIQUES",
    "validee": false
@@ -57,7 +57,7 @@
    "Optimisation de la carte",
    "Quitter l’écran avant / après",
    "◀",
-   "Proposition 1/2",
+   "Proposition 1/4",
    "▶",
    "Chaque badge joué devient un costume.",
    "🎤",
@@ -100,7 +100,9 @@
    "position": 0,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Le Chant des mimes : prete"
+    "Le Chant des mimes : prete",
+    "Caméléons moléculaires 2 : prete",
+    "Le Chant des mimes 2 : prete"
    ],
    "titre": "CAMÉLÉONS MOLÉCULAIRES",
    "validee": false
@@ -138,7 +140,7 @@
     "Caméléons moléculaires : prete",
     "Le Chant des mimes : prete",
     "Caméléons moléculaires 2 : prete",
-    "Le Chant des mimes 2 : idee"
+    "Le Chant des mimes 2 : prete"
    ],
    "titre": "LE CHANT DES MIMES",
    "validee": false

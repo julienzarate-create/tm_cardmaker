@@ -10,10 +10,10 @@
 //  - Commentaire par proposition (point 272), « Autre proposition » et « Variante de celle-ci » : ChatGPT reçoit tout ce qui a
 //    été proposé et tous les commentaires ; la nouvelle proposition s'ajoute à la suite.
 //  - Plusieurs images choisies (point 321) : la première s'ouvre et s'optimise ; les suivantes se préparent en coulisses, une à la
-//    fois et seulement quand la carte affichée n'attend plus rien. Point 326 : toujours CRANS (4) propositions prêtes ou en route
-//    après celle qu'on regarde, dans l'ordre carte 1 prop. 1, carte 1 prop. 2, carte 2 prop. 1, carte 2 prop. 2… Leur place, leur
-//    première proposition et leurs avis sont posés à l'ouverture. Fiche : champ facultatif aOptimiser jusqu'à cette ouverture.
-//  - « Propositions d'avance » (Paramètres) : 0, 1, 2 ou 4, une après l'autre, seulement pour la carte affichée.
+//    fois et seulement quand la carte affichée n'attend plus rien. Point 338 : la carte affichée d'abord, avec ses 4 propositions ;
+//    dès qu'elles sont prêtes, celles de la carte suivante, puis on s'arrête : la suivante de la suivante attend qu'on avance. Leur
+//    place, leur première proposition et leurs avis sont posés à l'ouverture. Fiche : champ facultatif aOptimiser jusqu'à cette ouverture.
+//  - « Propositions d'avance » (Paramètres) : 0, 1, 2 ou 4 (d'office : les quatre d'emblée), une après l'autre, pour chaque carte.
 // Mémoire : base du navigateur « tm_optim » (une fiche par carte de « Mes cartes ») ; l'original est gardé après validation.
 // Fiche de « Mes cartes » : champ facultatif aVerifier (vrai jusqu'à la coche verte). Rien de nouveau dans le RAW.
 // ============================================================
@@ -27,12 +27,12 @@
   function el(id) { return document.getElementById(id); }
 
   // ---------- Réglages ----------
-  var LS_CASES = 'tm_optim_cases', LS_AVANCE = 'tm_optim_avance', LS_SUIVANTE = 'tm_coche_suivante';
+  var LS_CASES = 'tm_optim_cases', LS_AVANCE = 'tm_optim_avance_338', LS_SUIVANTE = 'tm_coche_suivante';
   function cases() {
     var c = null; try { c = JSON.parse(lsGet(LS_CASES) || 'null'); } catch (e) { c = null; }
     c = c || {}; return { titre: c.titre !== false, ambiance: c.ambiance !== false, illustration: c.illustration !== false };
   }
-  function avance() { var v = Number(lsGet(LS_AVANCE)); return lsGet(LS_AVANCE) !== null && [0, 1, 2, 4].indexOf(v) >= 0 ? v : 1; }
+  function avance() { var v = Number(lsGet(LS_AVANCE)); return lsGet(LS_AVANCE) !== null && [0, 1, 2, 4].indexOf(v) >= 0 ? v : 4; }   // point 338 : 4 d'office (nouvelle clé : l'ancien choix, fait quand la règle était autre, ne compte plus)
   function cocheSuivante() { return lsGet(LS_SUIVANTE) === '1'; }
 
   // ---------- Mémoire (IndexedDB) ----------
@@ -347,7 +347,7 @@
   // Combien de propositions doivent être prêtes : celle affichée + les propositions d'avance (4 = les 4 premières d'emblée).
   // Point 290 : jamais plus de 4 toutes seules ; la suite se demande (▶ sur la dernière, « Autre proposition », « Variante »).
   var AUTO_MAX = 4;
-  function voulu(s) { var v = avance(); return Math.max(1, Math.min(AUTO_MAX, Math.max(s.pos + 1 + (s.pos < 0 ? 0 : v === 4 ? 3 : v), v === 4 ? 4 : 1)), s.attendue || 0, s._cible || 0); }
+  function voulu(s) { var v = avance(); return Math.max(1, Math.min(AUTO_MAX, Math.max(s.pos + 1 + (s.pos < 0 ? 0 : v === 4 ? 3 : v), v === 4 ? 4 : 1)), s.attendue || 0); }
   function nbPretes(s) { var k = 0; while (prete(s, k)) k++; return k; }
   // ▶ sur la dernière proposition, quand plus rien n'arrive tout seul : il en demande une nouvelle.
   function suivDemande(s) { return s.pos >= 0 && s.pos === nbPretes(s) - 1 && !s._occupe && !s._applique && !s._demande && !s.erreur && nbPretes(s) >= voulu(s); }
@@ -424,13 +424,12 @@
   // ---------- Démarrer ----------
   function cadrageIci() { return { regles: A().artRules(), taille: A().artSize(), fenetre: A().artFrameRect() }; }
   function nouvelle(id, opt, orig) { return { id: id, options: opt, original: orig, associations: [], pos: -1, attendue: 0, erreur: null, validee: false, surOriginal: false }; }
-  function demarrer(lot) {   // lot : carte d'un ajout de plusieurs cartes (point 326)
+  function demarrer() {
     var id = courante(); if (!id || !Object.keys(aLayers).length) { toast('Ouvre d’abord une carte.'); return Promise.resolve(); }
     return fiche(id).then(function (av) {
       if (av && av.aInstaller) return installer(av);
       if (av && av._occupe) return;
       var s = nouvelle(id, cases(), av ? av.original : original());
-      if (lot === true) s.lot = true;
       memoire[id] = s;
       return installer(s);
     });
@@ -461,8 +460,8 @@
   }
 
   // ---------- Point 321 : les cartes suivantes, préparées en coulisses ----------
-  // Point 326 : _pretes = propositions prêtes de chaque carte pas encore ouverte (sa fiche attend dans la base du navigateur).
-  var CRANS = 4, _fond = null, _etats = {}, _pretes = {};   // _etats : id → 'prepa' | 'prete' | 'erreur'
+  // _pretes = propositions prêtes de chaque carte pas encore ouverte (sa fiche attend dans la base du navigateur).
+  var _fond = null, _etats = {}, _pretes = {};   // _etats : id → 'prepa' | 'prete' | 'erreur'
   function etatFond(id) { return { prepa: 'en préparation…', prete: 'prête', erreur: 'à optimiser' }[_etats[id]] || ''; }
   function noterFond(id, e) { if (_etats[id] === e) return; _etats[id] = e; if (window.TMSeries) TMSeries.majBande(); }
   // Appelé DANS la copie cachée du site (js/coulisses.js) : la carte y est construite et rangée, rien n'est écrit.
@@ -491,21 +490,16 @@
     if (_fond || window.TM_COULISSES || !C() || !A() || !A().keyOai() || occupee()) return;
     if (window.TMExportSerie.enCours() || (window.TMBackup && TMBackup.enCours())) return;   // une seule copie cachée à la fois
     var l = TMSeries.cartesVue(), i = l.map(function (c) { return c.id; }).indexOf(courante()); if (i < 0) return;
-    var p = plan(l.slice(i + 1), memoire[courante()]), c = p.cartes.filter(function (x) { return _etats[x.id] !== 'erreur' && !(_pretes[x.id] >= x.n); })[0];
-    if (c) { preparer(c.id, c.n); return; }
-    if (p.ici) { p.s._cible = p.ici; avancer(p.s); }
+    var c = plan(l.slice(i + 1)); if (c && !(_pretes[c.id] >= parCarte())) preparer(c.id, parCarte());
   }
-  // Ce qui doit être prêt : CRANS propositions après celle affichée. D'abord la carte affichée (« Propositions d'avance »), puis deux
-  // propositions par carte à optimiser qui suit dans la bande (une seule si « Propositions d'avance » est à 0). S'il ne reste pas
-  // assez de cartes, la carte affichée en prépare d'autres, AUTO_MAX au plus. Une carte ratée compte comme faite : la suivante est
-  // tentée, mais une panne ne parcourt pas toute la bande.
-  function plan(suite, s) {
-    var reste = CRANS, par = avance() ? 2 : 1, out = [], vif = !!(s && s.actif && !s.validee && !s.erreur && s.pos >= 0);
-    if (vif) reste -= Math.max(0, Math.max(voulu(s), nbPretes(s)) - s.pos - 1);
-    suite.forEach(function (c) { if (!c.aOptimiser || c.valide || reste <= 0) return; var n = Math.min(par, reste); out.push({ id: c.id, n: n }); reste -= n; });
-    var lot = TMSeries.lot(), lecture = lot && !lot.fini && !lot.stop;   // des cartes arrivent encore
-    var ici = vif && s.lot && !lecture && avance() && reste > 0 ? Math.min(AUTO_MAX, voulu(s) + reste) : 0;
-    return { cartes: out, s: s, ici: ici > nbPretes(s || { associations: [] }) ? ici : 0 };
+  // Point 338 : autant de propositions pour la carte suivante que pour la carte affichée (4, sauf autre choix dans Paramètres).
+  function parCarte() { return Math.min(AUTO_MAX, 1 + avance()); }
+  // La seule carte à préparer : la prochaine carte à optimiser de la bande, après celle affichée. Une carte ratée est sautée une fois
+  // (la suivante est tentée), mais une panne ne parcourt pas toute la bande.
+  function plan(suite) {
+    var l = suite.filter(function (c) { return c.aOptimiser && !c.valide; });
+    l = l.slice(0, l[0] && _etats[l[0].id] === 'erreur' ? 2 : 1);
+    return l.filter(function (c) { return _etats[c.id] !== 'erreur'; })[0] || null;
   }
   function preparer(id, nb) {
     _fond = id;
@@ -518,7 +512,7 @@
         return (memoire[id] = n);
       })).then(function (n) {
         if (!n || !n.actif || id === courante()) return n;
-        n.erreur = null; n.lot = true; return avancer(n, nb).then(function () { return n; });
+        n.erreur = null; return avancer(n, nb).then(function () { return n; });
       });
     }).then(function (s) {
       // Une deuxième proposition ratée n'empêche pas la première d'être prête : elle sera retentée à l'ouverture.
@@ -688,7 +682,7 @@
       vue(!!(s && s.actif && !s.validee && !s.vueFermee));   // l'écran avant / après revient avec une carte en cours d'optimisation
       rendre();
       if (s && s.aInstaller && !s.validee) return installer(s);
-      if (!s) return C().lire(id).then(function (r) { if (r && r.aOptimiser && !r.valide && id === courante()) return demarrer(true); });   // ouverte avant d'être préparée
+      if (!s) return C().lire(id).then(function (r) { if (r && r.aOptimiser && !r.valide && id === courante()) return demarrer(); });   // ouverte avant d'être préparée
       if (!s.actif || s.validee) return;
       if (s.pos < 0 && !s.surOriginal && prete(s, 0)) aller(s, 0); else if (_vue || (s.pos < 0 && !s.surOriginal)) avancer(s);
     });
@@ -697,7 +691,7 @@
   // ---------- Bandeau : boutons et cases ----------
   function prixTout() {
     var c = cases(), p = TMCost.moyenne('equilibrage') + TMCost.moyenne('avis_chatgpt');
-    if (c.titre || c.ambiance || c.illustration) p += TMCost.moyenne('associations') * 2 + (c.illustration ? (1 + avance()) * ((A() && A().priceOne()) || TMCost.moyenne('images')) + (1 + avance()) * TMCost.moyenne('cadrage') : 0);
+    if (c.titre || c.ambiance || c.illustration) p += TMCost.moyenne('associations') * 2 + (c.illustration ? parCarte() * ((A() && A().priceOne()) || TMCost.moyenne('images')) + parCarte() * TMCost.moyenne('cadrage') : 0);
     return p;
   }
   function bandeauHtml(carteOuverte) {
@@ -722,7 +716,7 @@
     if (l.length > 1) return Promise.all([C().series(), C().enregistrer(true)]).then(function (r) {
       // Aucune carte affichée : la série choisie est celle de la prochaine carte.
       if (!s && Object.keys(aLayers).length < 2 && window.TMNum) s = C().ficheDeCode(r[0], TMNum.etat().compteurs.serie || '') || null;
-      var o = { sansQuestion: true, optimiser: { avance: CRANS, prix: prixTout() } }; if (s) { o.serie = s; o.aLaSuite = true; }
+      var o = { sansQuestion: true, optimiser: { parCarte: parCarte(), prix: prixTout() } }; if (s) { o.serie = s; o.aLaSuite = true; }
       return TMSeries.importerFichiers(l, o);
     });
     return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers(l, s ? { serie: s, aLaSuite: true, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
@@ -737,8 +731,8 @@
     var host = el('stab-params'); if (!host || el('optim-section')) return;
     var d = document.createElement('div'); d.className = 'smod-section'; d.id = 'optim-section';
     d.innerHTML = '<div class="smod-section-title">Optimisation des cartes</div>' +
-      '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[0, '0 : seulement la première'], [1, '1 : la suivante se prépare pendant que tu regardes'], [2, '2 d’avance'], [4, '4 : les quatre premières, l’une après l’autre']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="smod-label">Titre, ambiance et illustration préparés à l’avance pour la carte affichée. Valider la carte annule ce qui n’est pas commencé.</div>' +
+      '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[4, 'Les quatre d’emblée'], [2, '2 d’avance'], [1, '1 : la suivante se prépare pendant que tu regardes'], [0, '0 : seulement la première']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="smod-label">Titre, ambiance et illustration préparés à l’avance pour la carte affichée, puis pour la carte suivante de la série. Valider la carte annule ce qui n’est pas commencé.</div>' +
       '<label class="smod-label opt-regl"><input type="checkbox" id="optim-suivante"> La coche verte (« terminée ») ouvre tout de suite la prochaine carte non cochée de la série</label>';
     host.appendChild(d);
     el('optim-avance').value = String(avance());

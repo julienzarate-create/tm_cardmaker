@@ -34,7 +34,7 @@ module.exports = [
     }
     return out;
   } },
-  // 320 : une carte « À regarder » s'ouvre d'un clic ; la fenêtre se ferme, la bande repliée se déplie et montre la carte.
+  // 320 : une carte « À regarder » s'ouvre d'un clic ; la liste reste (point 336), la bande repliée se déplie et montre la carte.
   { nom: 'bilan-cartes-cliquables', noeud: async page => {
     const out = {}; await serie(page); await page.evaluate(DISQUE);
     await page.evaluate(async () => {
@@ -44,17 +44,17 @@ module.exports = [
     out.bilan = (await exporter(page)).bilan; await page.evaluate(() => document.querySelector('[data-a="plier"]').click()); await page.waitForTimeout(300);
     out.boutons = await page.evaluate(() => [...document.querySelectorAll('.es-ouvrir')].map(b => b.textContent));
     await page.click('.es-ouvrir'); await page.waitForTimeout(1200);
-    out.apres = await page.evaluate(() => ({ bilanFerme: !document.getElementById('export-serie'), titre: TMErgo.cardTexts().title, bande: document.querySelector('.lb-v.en-cours .lb-nom').textContent, selection: selectedLayerId || null }));
+    out.apres = await page.evaluate(() => ({ listeEncoreLa: document.querySelectorAll('#export-serie .es-ouvrir').length, titre: TMErgo.cardTexts().title, bande: document.querySelector('.lb-v.en-cours .lb-nom').textContent, selection: selectedLayerId || null }));
     return out;
   } },
-  // 321 : six images choisies ; quatre préparées d'avance, sans toucher à la carte affichée ; la suite quand on avance.
+  // 321 : sept images choisies ; la suivante préparée d'avance (point 338), sans toucher à la carte affichée ; la suite quand on avance.
   { nom: 'ajouter-et-optimiser-plusieurs', noeud: async page => {
-    const { journal } = await poserIA(page), out = {}, n = m => journal.filter(x => x.includes(m)).length; await serie(page); await page.evaluate(() => localStorage.setItem('tm_optim_avance', '0'));
+    const { journal } = await poserIA(page), out = {}, n = m => journal.filter(x => x.includes(m)).length; await serie(page); await page.evaluate(() => localStorage.setItem('tm_optim_avance_338', '0'));
     out.plusieurs = await choisir(page, ['zebre.jpg', 'b2.jpg', 'a1.jpg', 'c9.jpg', 'd.jpg', 'e.jpg', 'f.jpg']);
     await page.waitForSelector('.tm-dialogue'); out.question = await page.evaluate(() => document.querySelector('.tm-dialogue').innerText.split('\n').map(x => x.trim()).filter(Boolean)); out.rienAvantOui = journal.length;
     await page.click('.tm-dialogue .btn-o, .tm-dialogue .tm-paye, .tm-dialogue .btn-p'); await pretes(page, 1);
     const carte = () => page.evaluate(() => JSON.stringify(T.ids().map(i => aLayers[i])) + undoIndex + TMCartes.courante()), avant = await carte();
-    await attendreBande(page, 'vppppoo'); await page.waitForTimeout(2500); out.quatreDavance = await bande(page); out.carteAfficheeIntacte = (await carte()) === avant;
+    await attendreBande(page, 'vpooooo'); await page.waitForTimeout(2500); out.uneDavance = await bande(page); out.carteAfficheeIntacte = (await carte()) === avant;
     out.fichiers = await page.evaluate(async () => TMSeries.cartesVue().map(c => TMNum.codePour(c.serie, c.num) + ' ' + c.fichier));
     out.appels = { lectures: n('lecture de la carte'), associations: n('associations'), images: n('image : ') };
     // La deuxième s'ouvre avec sa proposition déjà là ; une carte de plus se prépare.
@@ -63,10 +63,10 @@ module.exports = [
       await page.waitForFunction(c => TMCartes.courante() !== c, de, { timeout: 15000 });
     };
     await ouvrir(1); await pretes(page, 1); out.deuxieme = await page.evaluate(() => { const s = TMOptim.etat(); return { titre: TMErgo.cardTexts().title, position: s.pos, propositions: s.associations.map(a => a.etat), dessin: !!TMErgo.artLayer()._sujet, place: !!aLayers.dragdropdiv0._place, ecran: document.body.classList.contains('opt-vue') }; });
-    await attendreBande(page, 'vvppppo'); await page.waitForTimeout(1500); out.apres = await bande(page); out.associationsEnPlus = n('associations') - a0;
+    await attendreBande(page, 'vvpoooo'); await page.waitForTimeout(1500); out.apres = await bande(page); out.associationsEnPlus = n('associations') - a0;
     // Site rouvert : rien n'est refait. Dernière carte, pas encore préparée : ouverte directement, elle s'optimise à l'écran.
-    await page.evaluate(() => TMCartes.enregistrer(true)); const a1 = n('associations'); await page.reload(); await attendreBande(page, 'vvppppo'); await page.waitForTimeout(2500); out.apresF5 = [await bande(page), n('associations') - a1];
-    await ouvrir(6); await pretes(page, 1); await attendreBande(page, 'vvppppv'); out.derniere = [await bande(page), n('associations') - a1]; return out;
+    await page.evaluate(() => TMCartes.enregistrer(true)); const a1 = n('associations'); await page.reload(); await attendreBande(page, 'vvpoooo'); await page.waitForTimeout(2500); out.apresF5 = [await bande(page), n('associations') - a1];
+    await ouvrir(6); await pretes(page, 1); await attendreBande(page, 'vvpooov'); out.derniere = [await bande(page), n('associations') - a1]; return out;
   } },
   // 322 : la lumière posée par l'optimisation est celle du bouton « Réglage auto », sur l'illustration d'origine comme sur la nouvelle.
   { nom: 'optimisation-lumiere-reglage-auto', noeud: async page => {

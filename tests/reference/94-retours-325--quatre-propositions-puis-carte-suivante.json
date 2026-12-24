@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeCarte2": "4 4 4 0 0",
+  "carte2": {
+   "position": 0,
+   "texte": "Proposition 1/4"
+  },
+  "depart": "4 4 0 0 0",
+  "derniereCarte": "4 4 4 0 4",
+  "images": 8,
+  "imagesEnTout": 16,
+  "ordre": {
+   "fin": "4 4 0 0 0",
+   "respecte": true
+  },
+  "position": 0,
+  "proposition2": "4 4 0 0 0",
+  "question": [
+   "Toutes les cartes sont lues d’abord. Les propositions se préparent ensuite une carte après l’autre : les 4 propositions de la carte que tu regardes, puis celles de la carte suivante. Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure."
+  ]
+ }
+}

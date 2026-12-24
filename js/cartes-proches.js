@@ -7,9 +7,11 @@
 // - TMProches.citees(synthese) : les cartes officielles nommées dans un avis. L'avis en donne la liste (champ « cartes » :
 //   nom écrit dans l'avis + nom anglais exact) ; un ancien avis est relu mot à mot.
 // - TMProches.liste(r) : les cartes les plus proches trouvées par le site (8), plus TOUTES celles citées par les deux avis.
-// - TMProches.plusProche() : LA carte officielle la plus proche de la carte affichée (point 325), la même pour les deux avis.
-//   TMProches.consigneProche(c) = ses vraies données jointes à la demande d'avis ; TMProches.encadre(synthese) = l'encadré du
-//   « Pourquoi ? » (sa fiche vient du site, ses différences et le prix qui en découle viennent de l'avis : champ « proche »).
+// - TMProches.trois() : les cartes comparées à la carte affichée (points 325 et 339), les mêmes pour les deux avis : { cartes, cout } ;
+//   cartes[0] = prérequis semblable et mêmes effets ; cartes[1] = même genre d'effets à son prix actuel ; les suivantes = une carte par
+//   prix voisin : l'avis (puis le site) prend celle du prix qu'il propose. Toujours trois cartes différentes.
+//   TMProches.consigneProches(ch) = leurs vraies données jointes à la demande d'avis ; TMProches.completer(synthese, ch) = la réponse
+//   (champ « proches ») rangée avec les cartes du site ; TMProches.encadre(synthese) = l'encadré du « Pourquoi ? ».
 // - TMProches.lier(zone, synthese) : chaque carte nommée dans l'avis affiché devient un lien vers la carte officielle.
 (function () {
   var N_PROCHES = 8, BOITES = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
@@ -53,7 +55,7 @@
   }
   function textes(o, out, cle) {
     if (typeof o === 'string') out.push(o);
-    else if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (k !== 'appliquer' && k !== 'cartes' && k !== 'valeur') textes(o[k], out, k); });
+    else if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (k !== 'appliquer' && k !== 'cartes' && k !== 'carte' && k !== 'role' && k !== 'valeur') textes(o[k], out, k); });
     return out;
   }
   // Noms officiels écrits en toutes lettres dans un texte (deux mots au moins : « Vers » ou « Mine » sont aussi des mots courants).
@@ -98,16 +100,77 @@
     });
     return l;
   }
-  // Point 325 : une seule carte, choisie par ce qu'elle fait (TMBalance.similar : effet, éléments, puis type et coût).
-  function plusProche() {
-    try { var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null, l = inp && inp.r ? TMBalance.similar(inp.r, 1, TMBalance.texteEffet()) : []; return l.length ? l[0].c : null; } catch (e) { console.warn('[TM]', e); return null; }
+  // ---------- Trois cartes pour « Pourquoi ? » (point 339) ----------
+  // Prérequis ramené à { quoi, n, max }, pour la carte affichée (TMBalance) comme pour une carte officielle (« oxygen 4 », « science count 3 »).
+  var PORTEE = { oxygen: 8, temperature: 16, venus: 12, oceans: 6 };   // écart au-delà duquel deux prérequis n'ont plus rien de semblable (5 pour le reste)
+  var PARTIS = /^(?:kelvinists|unity|reds|scientists|mars|greens|partyLeader)$/;
+  function exigence(q) {
+    var m = /^(\S+)( count)?(?: (-?\d+))?( max)?$/.exec(String(q || '').trim()); if (!m) return null;
+    if (PARTIS.test(m[1])) return { quoi: 'parti', n: 1 };
+    var seul = m[3] === undefined;   // « jovian », « venus » sans nombre : un badge
+    return { quoi: m[2] || seul ? 'badge ' + m[1] : m[1], n: seul ? 1 : Number(m[3]), max: !!m[4] };
+  }
+  function monExigence(q) {
+    if (!q || q.kind === 'none') return null;
+    var k = q.kind === 'max' ? q.param : q.kind.replace(/_min$/, ''), n = q.amount == null ? 1 : Number(q.amount);
+    var quoi = k === 'tag' ? 'badge ' + (q.tag === 'power' || q.tag === 'energy' ? 'power' : q.tag) : { ocean: 'oceans', party: 'parti', types: 'resourceTypes', colony: 'colonies' }[k] || String(k || 'autre').replace(/_(?:all|own)$/, '');
+    return { quoi: quoi, n: n, max: q.kind === 'max' };
+  }
+  // 1 = le même prérequis (ou aucun des deux côtés), 0 = rien à voir.
+  function semblables(a, b) {
+    if (!a || !b) return a === b ? 1 : 0;
+    return a.quoi === b.quoi && !!a.max === !!b.max ? Math.max(0, 1 - Math.abs(a.n - b.n) / (PORTEE[a.quoi] || 5)) : 0;
+  }
+  var N_PRIX = 6;   // cartes proposées pour les prix voisins
+  function trois() {
+    try {
+      var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null; if (!inp || !inp.r) return null;
+      var r = inp.r, mien = monExigence(r.requirement), sansPrix = r.kind === 'prelude' || r.cost == null, out = [];
+      // s : ressemblance des effets. Une carte sans nom français passe après (cartes françaises de préférence).
+      var l = TMBalance.similar(r, 999, TMBalance.texteEffet()).map(function (o) { return { c: o.c, s: o.s - (o.c.f ? 0 : 0.15), q: semblables(mien, exigence(o.c.q)) }; });
+      function prendre(note) { var m = null, mn = -Infinity; l.forEach(function (o) { if (out.indexOf(o) >= 0) return; var n = note(o); if (n > mn) { mn = n; m = o; } }); if (m && mn > -Infinity) out.push(m); return m; }
+      function auPrix(p) { return prendre(function (o) { var d = Math.abs(o.c.c - p); return d > 3 ? -Infinity : o.s - 0.05 * d; }) || prendre(function (o) { return o.s - 0.05 * Math.abs(o.c.c - p); }); }
+      var a = prendre(function (o) { return o.s + 0.6 * o.q; }); if (!a) return null;
+      if (sansPrix) { prendre(function (o) { return o.s; }); prendre(function (o) { return o.s; }); }
+      else {
+        auPrix(r.cost);
+        [-1, 1, -3, 3, -6, 6, -9, 9].forEach(function (d) { if (out.length < 2 + N_PRIX && r.cost + d >= 0) auPrix(r.cost + d); });
+      }
+      return { cartes: out.map(function (o) { return o.c; }), cout: sansPrix ? null : r.cost, prerequis: a.q > 0 ? (mien ? 'semblable' : 'aucun') : '' };
+    } catch (e) { console.warn('[TM]', e); return null; }
+  }
+  // Prix proposé par un avis (null = il garde celui de la carte).
+  function prixPropose(s) {
+    var l = [].concat(s && s.resume || [], s && s.equilibrage && s.equilibrage.appliquer || []).filter(function (x) { return x && x.quoi === 'cout' && /\d/.test(String(x.valeur)); });
+    return l.length ? Number(String(l[0].valeur).replace(/[^\d]/g, '')) : null;
+  }
+  // Troisième carte : celle dont le coût est le plus proche du prix proposé, la première de la liste à égalité.
+  function troisieme(ch, prix) {
+    if (ch.cout == null) return 2;
+    var k = -1; ch.cartes.forEach(function (c, i) { if (i > 1 && (k < 0 || Math.abs(c.c - prix) < Math.abs(ch.cartes[k].c - prix))) k = i; }); return k;
+  }
+  // Réponse de l'avis + cartes du site → s.proches = [{ carte (nom anglais), role, prix, effet, differences, bilan }].
+  function completer(s, ch) {
+    if (!s || !ch) return s;
+    var p = prixPropose(s), vus = Array.isArray(s.proches) ? s.proches : [], prix = p == null ? ch.cout : p, k = troisieme(ch, prix);
+    // L'avis a pu comparer une autre carte de la liste, à un prix aussi proche : on garde la sienne (ses phrases parlent d'elle).
+    vus.forEach(function (x) { var i = x && x.numero - 1; if (i > 1 && ch.cartes[i] && ch.cout != null && Math.abs(ch.cartes[i].c - prix) <= Math.abs(ch.cartes[k].c - prix) + 1) k = i; });
+    s.proches = [0, 1, k].filter(function (i) { return ch.cartes[i]; }).map(function (i, r) {
+      var x = vus.filter(function (y) { return y && y.numero - 1 === i; })[0] || {};
+      return { carte: ch.cartes[i].n, role: r === 0 && ch.prerequis ? (ch.prerequis === 'aucun' ? 'sans_prerequis' : 'prerequis') : ch.cout == null || r === 0 ? 'effets' : r === 1 ? 'prix' : p == null || p === ch.cout ? 'autre' : 'propose', prix: r === 1 ? ch.cout : r === 2 ? prix : null,
+        effet: x.effet || '', differences: x.differences || [], bilan: x.bilan || '' };
+    });
+    return s;
   }
   function parNom(n) { return n ? (window.TM_OFFICIAL_CARDS || []).filter(function (c) { return c.n === n; })[0] || null : null; }
   function prix(c) { return c.k === 'R' ? 'Prélude' : c.c == null ? '' : c.k === 'C' ? c.c + ' M€ de départ' : c.c + ' M€'; }
-  function consigneProche(c) {
-    if (!c) return '';
-    return 'CARTE OFFICIELLE LA PLUS PROCHE, choisie par le site (données exactes, ne les change pas) : « ' + nom(c) + ' » (en anglais « ' + c.n + ' »), ' + (prix(c) || 'coût inconnu') + ', extension ' + c.m + (c.q ? ', prérequis : ' + c.q : ', sans prérequis') +
-      ', éléments : ' + c.x.join(', ') + '. Texte : ' + (c.d || 'aucun') + '\nCompare ma carte à celle-ci dans "synthese.proche", et appuie-toi sur elle pour tout ce que tu dis du prix.';
+  function consigneProches(ch) {
+    if (!ch) return '';
+    function ligne(c, i) { return (i + 1) + '. « ' + nom(c) + ' » (en anglais « ' + c.n + ' »), ' + (prix(c) || 'coût inconnu') + ', extension ' + c.m + (c.q ? ', prérequis : ' + c.q : ', sans prérequis') + ', éléments : ' + c.x.join(', ') + '. Texte : ' + (c.d || 'aucun'); }
+    var l = ch.cartes.map(ligne);
+    return 'CARTES OFFICIELLES PROCHES, choisies par le site (données exactes, ne les change pas) :\n' + (ch.prerequis === 'aucun' ? 'Sans prérequis elle non plus, mêmes effets à peu près' : ch.prerequis ? 'Prérequis le plus semblable, mêmes effets à peu près' : 'Effets les plus proches') + ' :\n' + l[0] +
+      (ch.cout == null ? '\nAutres cartes aux effets proches :\n' + l.slice(1).join('\n') : (l[1] ? '\nPrix actuel de ma carte (' + ch.cout + ' M€) :\n' + l[1] : '') + (l.length > 2 ? '\nPrix voisins (tu n’en gardes qu’UNE : celle dont le coût est le plus proche du prix que TU proposes, ou de mon prix si tu le gardes) :\n' + l.slice(2).join('\n') : '')) +
+      '\nCompare ma carte à trois d’entre elles dans "synthese.proches", et appuie-toi sur elles pour tout ce que tu dis du prix.';
   }
   // Texte français de la carte : une partie de la base n'a que le texte anglais, jamais montré (site 100 % français).
   function texteFr(c) {
@@ -115,11 +178,20 @@
     var k = net(c.f), o = c.f && (window.TM_TEXTES_OFFICIELS || []).filter(function (x) { return net(x[0]) === k; })[0];
     return o ? o[1].join(' ') : '';
   }
-  function encadre(s, ici) {   // ici : avis de la carte affichée (un avis d'avant le point 325 montre alors la carte choisie maintenant)
-    var p = s && s.proche, c = parNom(p && p.carte) || (ici ? plusProche() : null); if (!c) return '';
-    var texte = p && p.effet || texteFr(c);
-    return '<div class="tm-proche"><div class="tm-proche-t">Carte officielle la plus proche</div><div>' + lien(c) + (prix(c) ? ' <b>' + esc(prix(c)) + '</b>' : '') + '</div>' + (texte ? '<div class="tm-proche-e">' + esc(texte) + '</div>' : '') +
-      (p && p.differences.length ? '<ul>' + p.differences.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') + (p && p.prix ? '<div class="tm-proche-p">' + esc(p.prix) + '</div>' : '') + '</div>';
+  var ROLES = { prerequis: 'Prérequis semblable', sans_prerequis: 'Sans prérequis, comme la tienne', prix: 'À ton prix', propose: 'Au prix proposé', autre: 'Autre carte à un prix voisin', effets: 'Effets proches' };
+  function uneCarte(titre, c, x) {
+    var texte = x.effet || texteFr(c), fin = x.bilan || x.prix_ecrit;
+    return '<div class="tm-proche"><div class="tm-proche-t">' + esc(titre) + '</div><div>' + lien(c) + (prix(c) ? ' <b>' + esc(prix(c)) + '</b>' : '') + '</div>' + (texte ? '<div class="tm-proche-e">' + esc(texte) + '</div>' : '') +
+      ((x.differences || []).length ? '<ul>' + x.differences.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') + (fin ? '<div class="tm-proche-p">' + esc(fin) + '</div>' : '') + '</div>';
+  }
+  // ici : avis de la carte affichée (un avis d'avant le point 325 montre alors les cartes choisies maintenant, sans commentaire).
+  function encadre(s, ici) {
+    var l = s && s.proches && s.proches.length ? s.proches : null, p = s && s.proche, c = !l && parNom(p && p.carte);
+    if (c) return uneCarte('Carte officielle la plus proche', c, { effet: p.effet, differences: p.differences, prix_ecrit: p.prix });   // avis des points 325 à 338
+    if (!l && ici) { var ch = trois(); l = ch && completer({ resume: s && s.resume, equilibrage: s && s.equilibrage }, ch).proches; }
+    l = (l || []).filter(function (x) { return parNom(x.carte); }); if (!l.length) return '';
+    return '<div class="tm-proches"><div class="tm-proches-t">' + (l.length > 1 ? l.length + ' cartes officielles pour comparer' : 'Une carte officielle pour comparer') + '</div>' +
+      l.map(function (x) { return uneCarte((ROLES[x.role] || ROLES.effets) + (x.prix != null && /^prix|^propose/.test(x.role) ? ' (' + x.prix + ' M€)' : ''), parNom(x.carte), x); }).join('') + '</div>';
   }
   // Transforme en liens les cartes nommées dans une zone déjà affichée (jamais dans un bouton ni dans un autre lien).
   function lier(zone, s) {
@@ -140,5 +212,5 @@
       var sp = document.createElement('span'); sp.innerHTML = h + esc(brut.slice(i)); n.parentNode.replaceChild(sp, n);
     });
   }
-  window.TMProches = { trouver: trouver, citees: citees, liste: liste, lier: lier, lien: lien, plusProche: plusProche, consigneProche: consigneProche, encadre: encadre };
+  window.TMProches = { trouver: trouver, citees: citees, liste: liste, lier: lier, lien: lien, trois: trois, consigneProches: consigneProches, completer: completer, encadre: encadre };
 })();

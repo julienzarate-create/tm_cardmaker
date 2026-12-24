@@ -121,7 +121,7 @@ module.exports = [
   { nom: 'propositions-changement-de-carte', noeud: async page => {
     const { attente } = await poserIA(page), out = {}; await serie(page);
     for (const k of ['comete', 'mimetiques']) { await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, FICHES[k]); await page.waitForTimeout(700); }
-    await page.evaluate(() => { localStorage.setItem('tm_optim_avance', '0'); localStorage.setItem('tm_coche_suivante', '1'); });
+    await page.evaluate(() => { localStorage.setItem('tm_optim_avance_338', '0'); localStorage.setItem('tm_coche_suivante', '1'); });
     await page.click('[data-a="optimiser"]'); await pretes(page, 1); out.rienDAvance = await lire(page);
     out.boutons = await page.evaluate(() => [...document.querySelectorAll('#opt-panneau [data-o]')].map(b => b.textContent.replace(/≈.*/, '').trim() + (b.disabled ? ' (gris)' : '')));
     attente.image = 1500; await page.click('[data-o="autre"]'); await page.waitForTimeout(400); out.indicateur = await page.evaluate(() => document.querySelector('.opt-prep').textContent);

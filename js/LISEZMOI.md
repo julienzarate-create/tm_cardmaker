@@ -288,6 +288,15 @@ signalée pour ce qu'elle contient (`manques`), mais un fichier différent de la
 jointe avec ses données aux deux demandes d'avis ; champ facultatif `synthese.proche` = `{ carte, effet, differences, prix }` (`carte` = nom
 anglais, écrit par le site), affiché par `TMProches.encadre` dans « Pourquoi ? » et dans l'avis complet.
 
+Points 336, 338 et 339 (24 décembre 2026), `FORMAT_RAW` inchangé. **336** : le bilan de l'export (`bilan` dans `export-serie.js`, clé du
+navigateur `tm_bilan_serie`) reste jusqu'à « Fermer » : une ligne par carte, « Réduire », « Enregistrer la liste » (.txt), repris réduit après
+F5 ; `TMExportSerie.alerte(id)` = le « ! » de la vignette, retiré à la validation. Cause réparée : `nettoyerImages` effaçait une image que la
+session utilisait encore (« une image est introuvable ») ; `clesSession` la protège, et `garderImages` réécrit une image absente de la base.
+**338** (remplace la règle `CRANS` du 326) : `parCarte()` propositions (4 d'office) pour la carte affichée, puis autant pour la carte à optimiser
+suivante, jamais plus loin. Réglage sous une nouvelle clé `tm_optim_avance_338`. **339** (remplace la carte unique du 325) : `TMProches.trois()`
+choisit les cartes, `completer()` range la réponse ; champ facultatif `synthese.proches` = `[{ carte, role, prix, effet, differences, bilan }]`.
+La 3e carte dépend du prix proposé par chaque avis. Un avis gardé avec l'ancien champ `proche` s'affiche toujours.
+
 Points 331 à 334 (24 décembre 2026), `FORMAT_RAW` inchangé. 331 : `ecrireRegle()` (`ergo/asterisque-modes.js`) = tout changement de règle
 d'une astérisque ; un texte automatique est réécrit, un autre texte (repris d'une image, tapé, ou aimant coupé) ne change que la phrase de
 l'icône (`changerPhrase`, puis `E.majTexte(id, neuf)`). `rattacher()` relie une astérisque posée aimant coupé à l'icône qu'elle touche.

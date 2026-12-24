@@ -54,14 +54,18 @@ module.exports = [
     await page.route(u => u.href.startsWith(serveur.url) && /tm_cardmaker\.html\?v=/.test(u.href), async r => { const p = await r.fetch(); await r.fulfill({ response: p, body: (await p.text()).replace(/\?v=[0-9a-f]{10}/g, '?v=0000000000') }); });
     out.siteMisAJour = await essai(); return out;
   } },
-  // 326 : deux, puis cinq cartes envoyées d'un coup : 4 propositions d'avance, dans l'ordre, retrouvées à chaque avancée.
-  { nom: 'quatre-propositions-d-avance', noeud: async page => {
-    const { journal } = await poserIA(page), out = {}, images = () => journal.filter(x => /^image/.test(x)).length; await serie(page);
-    await choisir(page, ['a.jpg', 'b.jpg', 'c.jpg', 'd.jpg', 'e.jpg']); await oui(page); await pretes(page, 1);
-    out.depart = await attendre(page, '2 2 1 0 0'); out.images = images();
-    await page.click('[data-o="suiv"]'); out.proposition2 = await attendre(page, '3 2 1 0 0');
-    await ouvrir(page, 1); await pretes(page, 2); out.carte2 = await page.evaluate(() => ({ position: TMOptim.etat().pos, pretes: TMOptim.etat().associations.filter(a => a.etat === 'prete').length })); out.bandeCarte2 = await attendre(page, '3 2 2 1 0');
-    await ouvrir(page, 4); out.derniereCarte = await attendre(page, '3 2 2 1 4'); out.imagesEnTout = images(); return out;
+  // 338 (remplace 326) : cinq cartes envoyées d'un coup : les 4 propositions de la carte affichée, puis les 4 de la suivante, et on
+  // s'arrête là ; la suite quand on avance. La suivante commence sans attendre un choix (la proposition 1 est toujours affichée).
+  { nom: 'quatre-propositions-puis-carte-suivante', noeud: async page => {
+    const { journal, attente } = await poserIA(page), out = {}, images = () => journal.filter(x => /^image/.test(x)).length; await serie(page); attente.image = 250;
+    await choisir(page, ['a.jpg', 'b.jpg', 'c.jpg', 'd.jpg', 'e.jpg']); out.question = await page.waitForSelector('.tm-dialogue').then(d => d.innerText()).then(t => t.split('\n').filter(x => /propositions/.test(x))); await oui(page); await pretes(page, 1);
+    out.ordre = []; for (let i = 0; i < 400; i++) { const p = await pretesParCarte(page); if (out.ordre[out.ordre.length - 1] !== p) out.ordre.push(p); if (p === '4 4 0 0 0') break; await page.waitForTimeout(60); }
+    // L'ordre seul compte (une étape peut passer entre deux regards) : jamais la carte 2 avant que la carte 1 soit complète.
+    out.ordre = { respecte: out.ordre.every(p => { const [a, b, ...x] = p.split(' ').map(Number); return (b === 0 || a === 4) && x.every(n => !n); }), fin: out.ordre.pop() };
+    out.depart = await attendre(page, '4 4 0 0 0'); out.images = images(); out.position = await page.evaluate(() => TMOptim.etat().pos);
+    await page.click('[data-o="suiv"]'); out.proposition2 = await attendre(page, '4 4 0 0 0');
+    await ouvrir(page, 1); await pretes(page, 4); out.carte2 = await page.evaluate(() => ({ position: TMOptim.etat().pos, texte: document.querySelector('.opt-pos').textContent })); out.bandeCarte2 = await attendre(page, '4 4 4 0 0');
+    await ouvrir(page, 4); out.derniereCarte = await attendre(page, '4 4 4 0 4'); out.imagesEnTout = images(); return out;
   } },
   // 326 : image refusée : relancée une fois sans rien dire, puis proposition suivante ; clé refusée : message, aucune relance.
   { nom: 'echec-relance-puis-suivante', noeud: async page => {
@@ -70,19 +74,20 @@ module.exports = [
       if (r.request().method() === 'OPTIONS') return r.fallback(); const p = JSON.parse(r.request().postData()).prompt, st = panne(p); vus.push(p.slice(0, 22) + (st ? ' : ' + st : ''));
       return st ? r.fulfill({ status: st, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ error: { message: 'x' } }) }) : r.fallback();
     });
-    await serie(page); const lire = () => page.evaluate(() => { const s = TMOptim.etat(); return { titres: s.associations.map(a => a.titre + ' : ' + a.etat), erreur: s.erreur }; });
+    await serie(page); await page.evaluate(() => localStorage.setItem('tm_optim_avance_338', '1')); const lire = () => page.evaluate(() => { const s = TMOptim.etat(); return { titres: s.associations.map(a => a.titre + ' : ' + a.etat), erreur: s.erreur }; });
     await choisir(page, ['a.jpg']); await pretes(page, 2); out.passeALaSuivante = await lire(); out.demandes = vus.splice(0);
     panne = () => 401; await page.click('[data-o="suiv"]'); await page.waitForFunction(() => TMOptim.etat().erreur, null, { timeout: 15000 }); out.cleRefusee = await lire(); out.demandesCle = vus.splice(0); out.recherches = journal.filter(x => /associations/.test(x)).length;
     return out;
   } },
-  // 325 : même carte officielle, avec ses vraies données, envoyée à Claude et à ChatGPT, et affichée dans les deux « Pourquoi ? ».
-  { nom: 'carte-la-plus-proche-dans-pourquoi', noeud: async page => {
+  // 325 et 339 : les mêmes cartes officielles, avec leurs vraies données, envoyées à Claude et à ChatGPT ; trois affichées dans les deux
+  // « Pourquoi ? » : prérequis, prix de la carte, prix proposé (11 : l'avis compare la carte n° 3, le site vérifie).
+  { nom: 'trois-cartes-proches-dans-pourquoi', noeud: async page => {
     await page.setViewportSize({ width: 2400, height: 1000 }); const out = {}, demandes = {};
     const s = JSON.parse(JSON.stringify(SYNTHESE)); s.resume = [{ changement: 'baisser le coût de 13 à 11', quoi: 'cout', valeur: '11', pourquoi: 'Trop chère.' }];
-    s.proche = { effet: '1 plante ou 1 ressource par badge Plante, Microbe ou Animal', differences: ['va sur n’importe quelle carte : +1 M€', '2 plantes en plus : +3 M€'], prix: '9 + 1 + 3 − 2 : 11 M€' };
+    s.proches = [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ numero: n, effet: 'effet de la carte ' + n, differences: ['va sur n’importe quelle carte : +1 M€', '2 plantes en plus : +3 M€'], bilan: 'Bilan de la carte ' + n }));
     await poserIA(page, { synthese: s });
     await page.route(/^https:\/\/(api\.anthropic\.com|api\.openai\.com)\//, async r => {
-      const q = r.request(); if (q.method() === 'OPTIONS') return r.fallback(); const c = JSON.parse(q.postData()), t = JSON.stringify(c), m = /CARTE OFFICIELLE LA PLUS PROCHE, choisie.*?synthese\.proche/.exec(t);
+      const q = r.request(); if (q.method() === 'OPTIONS') return r.fallback(); const c = JSON.parse(q.postData()), t = JSON.stringify(c), m = /CARTES OFFICIELLES PROCHES, choisies.*?synthese\.proches/.exec(t);
       demandes[/anthropic/.test(q.url()) ? 'claude' : 'gpt'] = m && m[0];
       if (!/anthropic/.test(q.url())) return r.fallback();
       const BILAN = { cardFound: true, name: 'x', kind: 'active', cost: 13, tags: [], items: [], requirement: { kind: 'none', label: '', amount: null, tag: null }, scaling: null, engine: null, synthese: s, iconography: {}, clarity: {}, proposals: [] };
@@ -90,14 +95,14 @@ module.exports = [
     });
     await serie(page); await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, FICHES.mimetiques); await page.waitForTimeout(800);
     await page.evaluate(() => { TMBalance.startBackground(); TMAvisGPT.lancer(); }); await page.waitForFunction(() => TMBalance.bgState().has && TMAvisGPT.etat().has); await page.waitForTimeout(700);
-    out.donnees = demandes.claude; out.memeCarteAuxDeux = demandes.claude === demandes.gpt;
+    out.donnees = demandes.claude.split('\\n'); out.memesCartesAuxDeux = demandes.claude === demandes.gpt;
     for (const k of ['claude', 'gpt']) { await page.click('[data-zr="pourquoi"][data-k="' + k + '0"]'); await page.waitForTimeout(200); }
     out.pourquoi = await page.evaluate(() => [...document.querySelectorAll('.zr-pq')].map(p => p.innerText.split('\n').filter(Boolean)));
-    out.lien = await page.evaluate(() => document.querySelector('.tm-proche a').getAttribute('href'));
-    // « Appliquer » change le coût : la carte de l'avis reste la même. Avis complet, puis avis d'avant ce point (sans « proche »).
+    out.lien = await page.evaluate(() => [...document.querySelectorAll('.zr-ligne[data-ia="gpt"] .tm-proche a')].map(a => a.getAttribute('href')));
+    // « Appliquer » change le coût : la carte de l'avis reste la même. Avis complet, puis avis d'avant ce point (sans carte), puis avis des points 325 à 338 (une seule carte).
     await page.click('.zr-chg .sy-app'); await page.waitForTimeout(500);
-    await page.evaluate(() => TMAvisGPT.montrer()); out.avisComplet = await page.evaluate(() => [...document.querySelectorAll('#gpt-body .tm-proche')].map(p => p.innerText.split('\n').filter(Boolean)));
-    out.ancienAvis = await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = TMProches.encadre({}, true); return [d.textContent, TMProches.encadre({}, false)]; });
+    await page.evaluate(() => TMAvisGPT.montrer()); out.avisComplet = await page.evaluate(() => [...document.querySelectorAll('#gpt-body .tm-proches')].map(p => p.innerText.split('\n').filter(Boolean)));
+    out.ancienAvis = await page.evaluate(() => { const d = document.createElement('div'); const lu = h => { d.innerHTML = h; return [...d.querySelectorAll('.tm-proche')].map(x => [...x.children].map(y => y.textContent).join(' | ')); }; return { sansCarte: lu(TMProches.encadre({}, true)), autreCarte: TMProches.encadre({}, false), une: lu(TMProches.encadre(TMSynthese.nettoyer({ proche: { carte: 'Viral Enhancers', effet: 'e', differences: ['d'], prix: '9 + 1 : 10 M€' } }), true)) }; });
     if (process.env.PHOTO) { await page.evaluate(() => document.querySelector('#gpt-close').click()); await page.waitForTimeout(300); await page.screenshot({ path: process.env.PHOTO }); await page.evaluate(() => TMAvisGPT.montrer()); await page.screenshot({ path: process.env.PHOTO.replace('.png', '-2.png') }); }
     return out;
   } },
