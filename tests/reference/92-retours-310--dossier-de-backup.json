@@ -1,0 +1,58 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresRechargement": [
+   "Le navigateur a coupé l’accès au dossier de backup « Backup ». 1 carte validée attend sa copie.",
+   "Reconnecter le dossier de backup",
+   "Plus tard"
+  ],
+  "autorisation": [
+   "Le navigateur a coupé l’accès au dossier de backup « Backup ». 1 carte validée attend sa copie.",
+   "Reconnecter le dossier de backup",
+   "Plus tard"
+  ],
+  "autreDossier": [
+   "CARTE_B81_Autorisation_(date et heure).png",
+   "RAW_B81_Autorisation_(date et heure).png"
+  ],
+  "bandeauParti": null,
+  "cadreRetire": true,
+  "carteInchangee": true,
+  "devalider": 2,
+  "introuvable": [
+   "Le dossier de backup « Backup » est introuvable : déplacé, supprimé, ou disque débranché. 1 carte validée attend sa copie.",
+   "Réessayer",
+   "Choisir un autre dossier",
+   "Plus tard"
+  ],
+  "message": "B79 CONTRÔLE THERMIQUE : image et RAW copiés dans le dossier de backup « Backup ».",
+  "parExport": [
+   "CARTE_B80_Exportee_(date et heure).png",
+   "RAW_B80_Exportee_(date et heure).png"
+  ],
+  "premiere": [
+   "CARTE_B79_ControleThermique_(date et heure).png",
+   "RAW_B79_ControleThermique_(date et heure).png"
+  ],
+  "premiersIntacts": true,
+  "rattrapee": [
+   "CARTE_B81_Autorisation_(date et heure).png",
+   "RAW_B81_Autorisation_(date et heure).png"
+  ],
+  "rawRelu": [],
+  "reglage": [
+   "",
+   "            Dossier de backup : à chaque carte validée, une copie datée de l’image et du RAW (jamais d’écrasement)« Backup »",
+   "            Arrêter",
+   "            Changer…",
+   "          ",
+   "Arrêter",
+   "Changer…"
+  ],
+  "revalider": 4,
+  "sansDossier": [
+   0,
+   false
+  ]
+ }
+}

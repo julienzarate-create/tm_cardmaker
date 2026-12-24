@@ -12,45 +12,40 @@
     "gel": 1,
     "mer": 0,
     "nuages": 0,
-    "poussiere": 0.38,
     "vert": 0,
     "villes": 0
+   },
+   {
+    "air": 0.38,
+    "gel": 0.84,
+    "mer": 0.2,
+    "nuages": 0.08,
+    "vert": 0.07,
+    "villes": 0.15
    },
    {
     "air": 0.81,
     "gel": 0,
     "mer": 0.34,
     "nuages": 0.65,
-    "poussiere": 0,
     "vert": 0.41,
     "villes": 0.51
    },
    {
-    "air": 0,
-    "gel": 1,
-    "mer": 0,
-    "nuages": 0,
-    "poussiere": 0.38,
-    "vert": 0,
-    "villes": 0
+    "air": 0.98,
+    "gel": 0,
+    "mer": 0.42,
+    "nuages": 1,
+    "vert": 0.86,
+    "villes": 0.91
    },
    {
-    "air": 0,
-    "gel": 1,
-    "mer": 0,
-    "nuages": 0,
-    "poussiere": 0,
-    "vert": 0,
-    "villes": 0
-   },
-   {
-    "air": 0,
-    "gel": 1,
-    "mer": 0,
-    "nuages": 0,
-    "poussiere": 0,
-    "vert": 0,
-    "villes": 0
+    "air": 1,
+    "gel": 0,
+    "mer": 0.43,
+    "nuages": 1,
+    "vert": 1,
+    "villes": 1
    }
   ],
   "logo": [

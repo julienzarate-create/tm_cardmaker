@@ -411,8 +411,11 @@ function allLoadingDone(loadautosave) {
 // origine : "modele"  = calques d'un modèle du site (megaTemplates), déjà numérotés pour la session ;
 //           "natif"   = sauvegarde de ce site dont la sentinelle a déjà été retirée par l'appelant ;
 //           (rien)    = sauvegarde à reconnaître : nos fichiers ont {_jz:1} en premier élément, ceux de SliceOfBread non.
+// Point 310 : vrai pendant la lecture d'une carte GARDÉE (pas d'un modèle) : aucun calque de la carte n'en remplace un autre.
+var _chargementFidele = false;
 function loadFrom(saved, autoload, origine) {
   reloading    = true;
+  _chargementFidele = origine !== "modele";
   unreloadable = false;
   _ecritureSuspendue.erreur = false;
   if (origine === "modele") _versionLue = FORMAT_RAW;
@@ -515,6 +518,7 @@ function loadFrom(saved, autoload, origine) {
   if (unreloadable && !_imagesReprises) toastOuConsole(t("alert_local_files"));
   _imagesReprises = false;
   reloading = false;
+  _chargementFidele = false;
   _versionLue = FORMAT_RAW;
   // Habillage 10 : icônes d'extension d'une carte verticale redessinées à la nouvelle taille (le RAW ne change pas).
   try { if (window.TMErgo && TMErgo.extTailleActuelle) TMErgo.extTailleActuelle(); } catch (e) { console.warn("[TM]", e); }

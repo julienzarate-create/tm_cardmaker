@@ -3,100 +3,103 @@
  "resultat": {
   "catalogue": 25,
   "doublons": 0,
-  "duree": 60,
+  "duree": 120,
   "etapes": {
    "0": {
     "air": 0,
     "gel": 1,
     "mer": 0,
     "nuages": 0,
-    "poussiere": 0.38,
     "vert": 0,
     "villes": 0
    },
-   "10": {
+   "20": {
     "air": 0.19,
     "gel": 1,
     "mer": 0.16,
     "nuages": 0,
-    "poussiere": 0,
     "vert": 0.01,
     "villes": 0.02
    },
-   "20": {
+   "40": {
     "air": 0.56,
     "gel": 0.41,
     "mer": 0.25,
     "nuages": 0.23,
-    "poussiere": 0,
     "vert": 0.18,
     "villes": 0.33
    },
-   "30": {
+   "60": {
     "air": 0.81,
     "gel": 0,
     "mer": 0.34,
     "nuages": 0.65,
-    "poussiere": 0,
     "vert": 0.41,
     "villes": 0.51
    },
-   "40": {
+   "80": {
     "air": 0.94,
     "gel": 0,
     "mer": 0.4,
     "nuages": 0.96,
-    "poussiere": 0,
     "vert": 0.71,
     "villes": 0.78
    },
-   "52": {
+   "104": {
     "air": 1,
     "gel": 0,
     "mer": 0.43,
     "nuages": 1,
-    "poussiere": 0,
     "vert": 0.99,
     "villes": 1
    },
-   "58": {
-    "air": 0,
-    "gel": 1,
-    "mer": 0,
-    "nuages": 0,
-    "poussiere": 1,
-    "vert": 0,
-    "villes": 0
-   },
-   "57.5": {
+   "120": {
     "air": 1,
     "gel": 0,
     "mer": 0.43,
     "nuages": 1,
-    "poussiere": 1,
     "vert": 1,
     "villes": 1
    },
-   "59.9": {
-    "air": 0,
-    "gel": 1,
-    "mer": 0,
-    "nuages": 0,
-    "poussiere": 0.42,
-    "vert": 0,
-    "villes": 0
+   "300": {
+    "air": 1,
+    "gel": 0,
+    "mer": 0.43,
+    "nuages": 1,
+    "vert": 1,
+    "villes": 1
+   },
+   "5000": {
+    "air": 1,
+    "gel": 0,
+    "mer": 0.43,
+    "nuages": 1,
+    "vert": 1,
+    "villes": 1
    }
   },
   "evenementsParBoucle": [
-   15,
-   16
+   24,
+   24
   ],
-  "finiAvantLaPoussiere": true,
+  "impacts": [
+   5,
+   5
+  ],
   "jamaisSortis": [],
   "ordresDifferents": 400,
   "plafonds": {
    "chutes": true,
    "effets": true
+  },
+  "plusRienNeDemarreApres": 104,
+  "toutEstFiniA120s": true,
+  "zoneNucleaire": {
+   "entre": [
+    57,
+    63
+   ],
+   "secondesSansAutreDepart": 5
   }
  }
 }

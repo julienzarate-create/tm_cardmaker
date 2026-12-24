@@ -1,0 +1,18 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "deplacee": [
+   "« Température » à une autre place"
+  ],
+  "rien": [],
+  "sansPrerequis": [
+   "prérequis du haut absent"
+  ],
+  "sansTemperature": [
+   "« Température » absent"
+  ],
+  "texte": [
+   "texte « 10 » devenu texte « Autre titre »"
+  ]
+ }
+}

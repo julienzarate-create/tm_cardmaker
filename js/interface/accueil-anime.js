@@ -18,9 +18,12 @@
 //    traînée dans le sens de leur déplacement. La Lune tourne très lentement autour de Mars : elle passe devant, puis
 //    derrière (cachée par Mars), avec une taille presque constante (légère variation due à la distance).
 // Point 309 (24 décembre) : Mars au premier plan, Jupiter (4 lunes), Vénus et Saturne derrière, Phobos et Déimos à la place de la
-//    Lune de la Terre ; une boucle d'une minute (TMAstres.DUREE) avec une quinzaine d'événements tirés des cartes
+//    Lune de la Terre ; des événements tirés des cartes pendant TMAstres.DUREE secondes
 //    (accueil-evenements.js), jamais deux fois dans le même ordre ; léger zoom de caméra. L'accueil s'affiche D'ABORD, les
 //    planètes sont préparées ensuite. Tout s'arrête dans l'éditeur et quand l'onglet est caché. Réglage « Animation réduite ».
+// Points 313 à 316 (24 décembre) : la vitesse lumière dure jusqu'à ce que les planètes soient prêtes (7 s au plus) ; tout, lunes
+//    comprises, sort alors du point de fuite et est en place à l'arrêt, sans aucun fondu ensuite. L'évolution dure deux minutes, une
+//    seule fois ; après, Mars tourne et les étoiles scintillent, plus rien d'autre ne change.
 // Pas d'animation pour les tests automatiques (navigator.webdriver) ni si le système demande moins d'animations : tout
 // s'affiche tout de suite, le décor est dessiné une fois, immobile.
 // Affichage seulement : ne touche ni aux cartes, ni aux RAW.
@@ -137,11 +140,12 @@
   // 23 décembre : Mars (vraie photo, vrai relief) et le Soleil passent par la carte graphique (accueil-astres.js). Sans elle,
   // l'ancienne Mars dessinée ici est fabriquée à ce moment-là seulement (sans terraformation ni événements).
   // Point 309 : tout l'état tient dans `temps` (secondes depuis le début de l'animation) et `graine0` (le hasard).
-  var A = window.TMAstres || null, EV = window.TMEvenements || null, DUREE = A ? A.DUREE : 60, TOUR_MARS = 0.0044, ROT0 = 0.30;
+  var A = window.TMAstres || null, EV = window.TMEvenements || null, DUREE = A ? A.DUREE : 120, TOUR_MARS = 0.0044, ROT0 = 0.30;
   var fini = true;   // faux pendant l'arrivée en vitesse lumière
+  var arr = null;    // pendant l'arrivée : { reste, alpha }, la distance qui reste à parcourir ; null = tout est en place
   var marsGL = null, soleilGL = null, jupiterGL = null, venusGL = null, dessinMars = null;
   function nouvelleGraine() { return calme ? 1 : Math.floor(Math.random() * 1e9); }
-  var temps = 0, graine0 = nouvelleGraine(), prog = null, progN = -1, INSTANT_CALME = 44;
+  var temps = 0, graine0 = nouvelleGraine(), prog = null, INSTANT_CALME = 88;
   var elMars = ciel.querySelector('.ac-mars-boite'), elSoleil = ciel.querySelector('.ac-soleil'), elJup = ciel.querySelector('.ac-jupiter'), elVen = ciel.querySelector('.ac-venus'), elSat = ciel.querySelector('.ac-saturne');
   var cvF = ciel.querySelector('.ac-fond'), cvI = ciel.querySelector('.ac-impacts');
   function rotation() { return ROT0 + TOUR_MARS * temps; }
@@ -149,14 +153,17 @@
   var places = null;
   function rect(el) { return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2, R: el.offsetWidth / 2 }; }
   function relirePlaces() { places = elMars.offsetWidth ? { mars: rect(elMars), jup: rect(elJup), ven: rect(elVen), sat: rect(elSat), W: window.innerWidth, H: window.innerHeight } : null; return places; }
-  // Caméra : elle avance un peu vers Mars, puis recule, une fois par boucle (sans à-coup). Le premier plan grossit plus que le fond.
-  function camera() { var k = 0.5 - 0.5 * Math.cos(temps / DUREE * Math.PI * 2); return { mars: 1 + 0.09 * k, fond: 1 + 0.03 * k }; }
+  // Caméra : elle avance un peu vers Mars, puis recule, une seule fois (sans à-coup). Le premier plan grossit plus que le fond.
+  function camera() { var k = 0.5 - 0.5 * Math.cos(Math.min(1, temps / DUREE) * Math.PI * 2); return { mars: 1 + 0.09 * k, fond: 1 + 0.03 * k }; }
   function cadrer() {
     var P = places || relirePlaces(); if (!P) return null;
     var z = camera(), c = P.mars;
     function loin(q) { return { x: c.x + (q.x - c.x) * z.fond, y: c.y + (q.y - c.y) * z.fond, R: q.R * z.fond }; }
     var S = { mars: { x: c.x, y: c.y, R: c.R * z.mars }, jup: loin(P.jup), ven: loin(P.ven), sat: loin(P.sat) };
-    if (fini) {
+    if (arr) {   // même perspective que poserAstres : les lunes suivent leur planète
+      var cx = P.W / 2, cy = P.H / 2;
+      [['mars', 1], ['jup', 5], ['ven', 2.6], ['sat', 8]].forEach(function (k) { var q = S[k[0]], f = k[1] / (k[1] + arr.reste); S[k[0]] = { x: cx + (q.x - cx) * f, y: cy + (q.y - cy) * f, R: q.R * f }; });
+    } else {
       elMars.style.transform = 'scale(' + z.mars.toFixed(4) + ')';
       [[elJup, P.jup, S.jup], [elVen, P.ven, S.ven]].forEach(function (k) { k[0].style.transform = 'translate(' + (k[2].x - k[1].x).toFixed(2) + 'px,' + (k[2].y - k[1].y).toFixed(2) + 'px) scale(' + z.fond.toFixed(4) + ')'; });
     }
@@ -164,15 +171,13 @@
   }
   function scene() {
     var S = cadrer(); if (!S) return null;
-    var n = Math.floor(temps / DUREE), sec = temps - n * DUREE;
-    if (EV && progN !== n) { progN = n; prog = EV.programme(graine0 + n * 7919, ROT0 + TOUR_MARS * n * DUREE, TOUR_MARS * DUREE / 60); }
-    S.sec = sec * 60 / DUREE; S.T = temps; S.rot = rotation(); S.prog = marsGL && !calme ? prog || [] : [];
-    S.fondu = S.sec > 55.5 ? Math.max(0, 1 - (S.sec - 55.5) / 1.8) : 1;
+    if (EV && !prog) prog = EV.programme(graine0, ROT0, TOUR_MARS);
+    S.sec = temps; S.T = temps; S.rot = rotation(); S.prog = marsGL && !calme ? prog || [] : [];
     return S;
   }
   function peindreAstres(S, tout) {
     var t = temps;
-    if (marsGL) marsGL(S.rot, t % DUREE, t, EV ? EV.foyers(S) : null); else if (dessinMars) dessinMars(S.rot);
+    if (marsGL) marsGL(S.rot, t, t, EV ? EV.foyers(S) : null); else if (dessinMars) dessinMars(S.rot);
     if (soleilGL && (tout || tour % 2 === 0)) soleilGL(t);
     // Jupiter et Vénus tournent lentement : une image sur quatre suffit.
     if (jupiterGL && (tout || tour % 4 === 1)) jupiterGL(0.12 + t / 170, t);
@@ -186,7 +191,7 @@
     S.fond = cvF.getContext('2d'); S.avant = cvI.getContext('2d');
     if (EV && jupiterGL) EV.dessiner(S);
   }
-  // Prépare les planètes (images, programmes de la carte graphique) APRÈS l'affichage de l'accueil ; chacune apparaît en fondu.
+  // Prépare les planètes (images, programmes de la carte graphique) pendant la vitesse lumière.
   var preparees = null;
   function preparer() {
     if (preparees) return preparees;
@@ -274,7 +279,7 @@
     var W = window.innerWidth, H = window.innerHeight, g = cvE.getContext('2d');
     if (!prochaineFilante) prochaineFilante = t + 4000 + Math.random() * 4000;
     if (t > prochaineFilante && vitesse < 0.02) {
-      prochaineFilante = t + 7000 + Math.random() * 9000;
+      prochaineFilante = t + (7000 + Math.random() * 9000) * (temps > DUREE ? 3 : 1);
       var ang = (Math.random() < 0.5 ? 0.18 : Math.PI - 0.18) + (Math.random() - 0.5) * 0.5, v = (0.55 + Math.random() * 0.4) * Math.max(W, H) / 1000;
       filantes.push({ x: W * (0.1 + Math.random() * 0.8), y: H * (0.05 + Math.random() * 0.35), vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, t0: t, vie: 900 + Math.random() * 500, L: 90 + Math.random() * 90 });
     }
@@ -295,21 +300,21 @@
     if (lentes >= 15 && window.TMAstres && TMAstres.finesse > 0.4) { TMAstres.finesse = Math.max(0.4, TMAstres.finesse * 0.7); netteteScene = 1; lentes = 0; }
   }
   // La boucle ne tourne QUE quand l'accueil est affiché et l'onglet visible : dans l'éditeur, plus aucun calcul.
-  var derniere = 0, tVu = 0, tour = 0, enMarche = 0, FIN_LOGO = 51;
+  var derniere = 0, tVu = 0, tour = 0, enMarche = 0, FIN_LOGO = 112;
   function affiche() { return ecran.style.display !== 'none' && !document.hidden; }
   function boucle(t) {
     enMarche = 0; if (calme || !affiche()) return;
     enMarche = requestAnimationFrame(boucle);
     // Le temps d'arrière-plan ne compte pas : au plus 0,1 s par image. L'animation démarre quand les planètes sont là.
-    if (fini && tVu && preparees && ciel.classList.contains('ac-astres-prets')) temps += Math.min(0.1, (t - tVu) / 1000);
+    if (!arr && tVu && preparees && ciel.classList.contains('ac-astres-prets')) temps += Math.min(0.1, (t - tVu) / 1000);
     tVu = t;
     var S = scene(), gros = t - derniere > 38;
     if (gros || !fini) { dessinerEtoiles(t); dessinerFilantes(t); }
     if (!S) return;
-    if (gros) { if (derniere && fini) surveiller(t - derniere); derniere = t; tour++; if (elMars.classList.contains('ac-gl') || dessinMars) peindreAstres(S, false); }
-    if (fini) peindreScene(S);
-    // Fin de la boucle : Mars verte et bleue, le logo s'illumine.
-    ecran.classList.toggle('ac-final', !!marsGL && fini && S.sec > FIN_LOGO && S.sec < 56.5);
+    if (gros) { if (derniere && fini) surveiller(t - derniere); derniere = t; tour++; if ((!arr || arr.alpha > 0) && (elMars.classList.contains('ac-gl') || dessinMars)) peindreAstres(S, false); }
+    if (!arr) peindreScene(S);
+    // Fin : Mars verte et bleue, le logo s'illumine et le reste.
+    ecran.classList.toggle('ac-final', !!marsGL && fini && S.sec > FIN_LOGO);
   }
   function demarrer() { if (!enMarche && !calme && affiche()) { tVu = 0; derniere = 0; enMarche = requestAnimationFrame(boucle); } }
   function fixe() { if (ecran.style.display === 'none') return; relirePlaces(); dessinerEtoiles(0); var S = scene(); if (S) { if (preparees) peindreAstres(S, true); peindreScene(S); } }
@@ -319,13 +324,13 @@
   var visible = ecran.style.display !== 'none';
   new MutationObserver(function () {
     var v = ecran.style.display !== 'none'; if (v === visible) return; visible = v; places = null;
-    if (!v) { temps = calme && marsGL ? INSTANT_CALME : 0; progN = -1; graine0 = nouvelleGraine(); ecran.classList.remove('ac-final'); return; }
+    if (!v) { temps = calme && marsGL ? INSTANT_CALME : 0; prog = null; graine0 = nouvelleGraine(); ecran.classList.remove('ac-final'); return; }
     if (calme) fixe(); else demarrer();
   }).observe(ecran, { attributes: true, attributeFilter: ['style'] });
   if (calme) fixe(); else demarrer();
   function reduire(oui) {
     try { if (oui) localStorage.setItem(LS_REDUITE, '1'); else localStorage.removeItem(LS_REDUITE); } catch (e) { console.warn('[TM]', e); }
-    finir(); calme = !!(navigator.webdriver || moinsDAnim || oui); temps = calme && marsGL ? INSTANT_CALME : 0; progN = -1;
+    finir(); calme = !!(navigator.webdriver || moinsDAnim || oui); temps = calme && marsGL ? INSTANT_CALME : 0; prog = null;
     ecran.classList.toggle('ac-calme', calme); ecran.classList.remove('ac-final');
     if (calme) { cancelAnimationFrame(enMarche); enMarche = 0; fixe(); } else demarrer();
   }
@@ -337,7 +342,7 @@
     if (montre) return; montre = true;
     racine.classList.add('tm-pret'); places = null;   // les styles sont là : les vraies places aussi
     if (!calme) intro();
-    // L'accueil est affiché : on prépare les planètes au prochain moment libre.
+    // Le ciel est affiché : on prépare les planètes au prochain moment libre.
     setTimeout(preparer, calme ? 0 : 60);
   }
   function quandPret() {
@@ -359,15 +364,18 @@
   // place. Calcul en perspective (caméra qui avance puis s'arrête) : un astre à la distance D est vu à l'échelle
   // D / (D + reste) ; le plus proche (Mars) grossit le plus vite à la fin, le plus lointain (Soleil) est en place le premier
   // (parallaxe). La Lune suit la même loi (plus d'entrée par le côté), sur sa position d'orbite du moment.
-  var T_WARP = 900, T_FREIN = 1150, RESTE0 = 260;
+  var T_WARP = 900, T_ATTENTE = 7000, T_FREIN = 1150, RESTE0 = 260;
   // Point 132 : fondu des traits (T_FONDU) et zoom du champ d'étoiles (T_ZOOM) ; les astres arrivent PENDANT ce zoom
   // (même départ, même fin), depuis une distance RESTE_Z assez courte pour qu'on les voie grossir pendant tout le zoom.
   var T_FONDU = 200, T_ZOOM = 1000, RESTE_Z = 24;
   var ASTRES = [
     { el: elSoleil, D: 9 }, { el: elJup, D: 5 }, { el: elVen, D: 2.6 }, { el: elMars, D: 1 }
   ];
-  // Point 309 : le Soleil, Jupiter, Vénus et Mars suivent cette loi ; les lunes et les événements apparaissent une fois arrivé.
+  // Point 313 : le Soleil, les planètes ET les lunes (dessinées par peindreScene, voir cadrer) suivent cette loi.
   function poserAstres(reste, alpha) {
+    arr = { reste: reste, alpha: alpha };
+    cvF.style.opacity = cvI.style.opacity = alpha.toFixed(3);
+    if (alpha > 0 && ciel.classList.contains('ac-astres-prets')) { var S = scene(); if (S) peindreScene(S); }
     var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
     ASTRES.forEach(function (A) {
       var el = A.el;
@@ -378,13 +386,15 @@
       el.style.opacity = alpha.toFixed(3);
     });
   }
-  // Distance encore à parcourir par les étoiles à l'instant dt (intégrale de la vitesse jusqu'à l'arrêt), en « profondeur ».
+  // Distance encore à parcourir par les étoiles à l'instant dt (freinage à partir de `lache`), en « profondeur ». Le départ est assez
+  // loin pour que la vitesse lumière puisse durer jusqu'à T_ATTENTE sans rupture.
   var WARP_K = 3.2;
-  function resteWarp(dt) {
-    var r = dt < T_WARP ? (T_WARP - dt) / 1000 : 0, pf = Math.min(1, Math.max(0, (dt - T_WARP) / T_FREIN));
-    return WARP_K * (r + (T_FREIN / 1000) * Math.pow(1 - pf, 2.7) / 2.7);
+  function resteWarp(dt, lache) {
+    var pf = Math.min(1, Math.max(0, (dt - lache) / T_FREIN));
+    return WARP_K * ((T_ATTENTE - Math.min(dt, lache)) / 1000 + 1 + (T_FREIN / 1000) * Math.pow(1 - pf, 2.7) / 2.7);
   }
   function libererAstres() {
+    arr = null; cvF.style.opacity = cvI.style.opacity = '';
     ASTRES.forEach(function (A) { A.el.style.transform = ''; A.el.style.opacity = ''; });
   }
   function finir() {
@@ -392,7 +402,7 @@
     clearTimeout(minuteur);
     vitesse = 0; warpR = null; voile = 1; traitsA = 1; champS = null; champA = 0;
     libererAstres(); places = null;
-    ecran.classList.remove('ac-intro');
+    ecran.classList.remove('ac-intro', 'ac-arrive');
     document.removeEventListener('click', clic, true);
     document.removeEventListener('pointerdown', clic, true);
     document.removeEventListener('keydown', finir, true);
@@ -407,39 +417,42 @@
     if (ecran.style.display === 'none' || !premiereVisite()) return;
     try { localStorage.setItem(LS_VU, '1'); } catch (e) { console.warn('[TM]', e); }
     fini = false;
-    var tMenu = (T_WARP + T_ZOOM * 0.8) / 1000, k = 0;
+    var tMenu = T_ZOOM * 0.8 / 1000, k = 0, lache = Infinity;   // lache : instant du freinage, quand les planètes sont prêtes
     ecran.style.setProperty('--ac-menu-t', tMenu.toFixed(2) + 's');
     ecran.querySelectorAll('.ac-menu .start-actions .sbtn').forEach(function (b) { b.style.setProperty('--ac-delai', (tMenu + 0.12 + 0.035 * k++).toFixed(3) + 's'); });
     poserAstres(RESTE0, 0);
     ecran.classList.add('ac-intro');
     // Point 126 : première image NOIRE, puis les traînées apparaissent en fondu très court, déjà en mouvement.
-    voile = 0; warpR = resteWarp(0); warpV = 1; traitsA = 1; champS = null; champA = 0;
+    voile = 0; warpR = resteWarp(0, lache); warpV = 1; traitsA = 1; champS = null; champA = 0;
     var t0 = performance.now();
     (function pas(t) {
       if (fini) return;
       var dt = t - t0;
       voile = Math.min(1, dt / 180);
       // 1) Vitesse lumière (traits sur les côtés).
-      if (dt < T_WARP) { vitesse = 1.6; warpV = 1; warpR = resteWarp(dt); traitsA = 1; }
+      if (lache === Infinity && dt >= T_WARP && (dt >= T_ATTENTE || ciel.classList.contains('ac-astres-prets'))) {
+        lache = dt; ecran.classList.add('ac-arrive'); clearTimeout(minuteur); minuteur = setTimeout(finir, DUREE_ARRIVEE - T_WARP);
+      }
+      if (dt < lache) { vitesse = 1.6; warpV = 1; warpR = resteWarp(Math.min(dt, T_ATTENTE), lache); traitsA = 1; }
       else {
         // 2) Point 132 : les traits s'effacent en fondu court (ils continuent d'avancer, sans s'allonger).
-        var pf = (dt - T_WARP) / T_FONDU;
+        var pf = (dt - lache) / T_FONDU;
         traitsA = Math.max(0, 1 - pf);
-        warpR = traitsA > 0 ? resteWarp(dt) : null; warpV = 1 - Math.min(1, (dt - T_WARP) / T_FREIN);
+        warpR = traitsA > 0 ? resteWarp(dt, lache) : null; warpV = 1 - Math.min(1, (dt - lache) / T_FREIN);
         vitesse = 0;
         // 3) Zoom rapide du champ d'étoiles fixe (décélère à la fin), et arrivée des astres PENDANT ce zoom.
-        var pz = Math.min(1, (dt - T_WARP) / T_ZOOM), ez = 1 - Math.pow(1 - pz, 3);
+        var pz = Math.min(1, (dt - lache) / T_ZOOM), ez = 1 - Math.pow(1 - pz, 3);
         champA = Math.min(1, pf); champS = CHAMP_S0 + (1 - CHAMP_S0) * ez;
         poserAstres(RESTE_Z * Math.pow(1 - pz, 2.5), Math.min(1, pz * 4));
         if (pz >= 1) { champS = null; champA = 0; warpR = null; libererAstres(); return; }
       }
-      if (dt < T_WARP) poserAstres(RESTE0, 0);
+      if (dt < lache) poserAstres(RESTE0, 0);
       requestAnimationFrame(pas);
     })(t0);
     document.addEventListener('pointerdown', clic, true);
     document.addEventListener('click', clic, true);
     document.addEventListener('keydown', finir, true);
-    minuteur = setTimeout(finir, DUREE_ARRIVEE);
+    minuteur = setTimeout(finir, T_ATTENTE + DUREE_ARRIVEE);
   }
 
   // ---------- Points 49 et 50 : menu ↔ choix du type de carte ↔ éditeur ----------
@@ -454,13 +467,14 @@
   // Point 55 (habillage 5) : un type de carte ouvre l'éditeur tout de suite, sans animation.
   function partir(fn) { fn(); }
   window.TMAccueilAnime = { finir: finir, vue: vue, partir: partir, calme: calme, reduire: reduire, reduite: reduite,
-    // Pour les essais : une image fixe de l'accueil à `sec` secondes de la boucle tirée par `graine`.
-    apercu: function (sec, graine) {
+    // Pour les essais : une image fixe de l'accueil à `sec` secondes, événements tirés par `graine`. arrivee : distance restante (24 = début de l'arrivée).
+    apercu: function (sec, graine, arrivee) {
       return preparer().then(function () {
-        calme = false; cancelAnimationFrame(enMarche); enMarche = -1; finir(); places = null;
-        temps = sec; progN = -1; if (graine !== undefined) graine0 = graine;
+        calme = false; cancelAnimationFrame(enMarche); enMarche = -1; finir(); libererAstres(); places = null;
+        temps = sec; prog = null; if (graine !== undefined) graine0 = graine;
+        if (arrivee) poserAstres(arrivee, 1);
         dessinerEtoiles(0); var S = scene(); if (!S) return null;
-        peindreAstres(S, true); peindreScene(S); ecran.classList.toggle('ac-final', sec > FIN_LOGO && sec < 56.5);
+        peindreAstres(S, true); peindreScene(S); ecran.classList.toggle('ac-final', sec > FIN_LOGO);
         return { webgl: !!marsGL, prog: S.prog.map(function (e) { return e.nom + ' ' + e.t0.toFixed(1); }) };
       });
     } };

@@ -61,11 +61,12 @@ body #layer-panel #pli-calques { float: left; width: 18px; height: 22px; border-
 body .mem-jauge { height: 8px; border-radius: 4px; background: #0006; box-shadow: inset 0 0 0 1px #ffffff1a; overflow: hidden; margin: 2px 0 6px; }
 body .mem-jauge i { display: block; height: 100%; background: #6f8aa5; }
 body .mem-jauge.pleine i { background: #d0402a; }
-body #memoire-alerte { position: fixed; z-index: 3000; top: 10px; left: 50%; transform: translateX(-50%); width: min(760px, 94vw); display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #a3210f; color: #fff; font: 600 14px/1.4 Barlow, sans-serif; box-shadow: 0 0 0 2px #000, 0 14px 44px #000c; }
-body #memoire-alerte.limite { background: #a85a10; }
-body #memoire-alerte span { flex: 1; }
-body #memoire-alerte button { flex: 0 0 auto; border: 0; border-radius: 5px; padding: 6px 10px; background: #00000055; color: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
-body #memoire-alerte button:hover { background: #000000aa; }
+body #memoire-alerte, body #backup-alerte { position: fixed; z-index: 3000; top: 10px; left: 50%; transform: translateX(-50%); width: min(760px, 94vw); display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #a3210f; color: #fff; font: 600 14px/1.4 Barlow, sans-serif; box-shadow: 0 0 0 2px #000, 0 14px 44px #000c; }
+body #memoire-alerte.limite, body #backup-alerte { background: #a85a10; }
+body #memoire-alerte span, body #backup-alerte span { flex: 1; }
+body #memoire-alerte button, body #backup-alerte button { flex: 0 0 auto; border: 0; border-radius: 5px; padding: 6px 10px; background: #00000055; color: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
+#backup-nom { color: #ffd257; }
+body #memoire-alerte button:hover, body #backup-alerte button:hover { background: #000000aa; }
 
 /* Écran avant / après : la barre au-dessus de la carte n'a que la moitié de la place, le curseur de zoom s'efface (« Auto » reste). */
 body.opt-vue .zoom-sidebar-bar label, body.opt-vue #zoom-slider, body.opt-vue #zoom-label { display: none !important; }

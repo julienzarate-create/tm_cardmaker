@@ -523,7 +523,7 @@
       if (oui && window.TMOptim) TMOptim.validee(id);   // propositions pas encore commencées : annulées
       if (ici) return C().marquer(oui ? { valide: true, aVerifier: null } : { valide: null }).then(function () { if (oui && window.TMOptim && TMOptim.cocheSuivante()) return ouvrirProchaine(id); });
       if (r.valide) delete r.valide; else { r.valide = true; delete r.aVerifier; }
-      return C().ecrireCarte(r);
+      return C().ecrireCarte(r).then(function () { if (oui) C().vientDEtreValidee(r); });
     }).then(majBande);
   }
   // A2 (option de Paramètres) : après la coche verte, la prochaine carte non cochée de la série s'ouvre (en repartant du début
@@ -804,7 +804,7 @@
     var codeS = window.TMNum ? TMNum.etat().serie : '';
     if (!codeS) { toast('Aucune série en cours : ouvre d’abord une carte de la série.'); return Promise.resolve(); }
     if (enLot() || (lot && !lot.fini)) { toast('Attends la fin de la lecture des cartes.'); return Promise.resolve(); }
-    return C().enregistrer(true).then(function () { return cartesDeLaSerie(codeS); }).then(function (l) {
+    return C().mettreAJour().then(function () { return cartesDeLaSerie(codeS); }).then(function (l) {
       if (!l.length) { toast('La série ' + codeS + ' n’a pas encore de carte.'); return; }
       // Point 296 : dossiers choisis au début, cartes dessinées en coulisses (js/export-serie.js).
       return TMExportSerie.serie(codeS, l);

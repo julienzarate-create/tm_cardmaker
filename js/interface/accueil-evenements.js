@@ -1,18 +1,17 @@
 "use strict";
 // ============================================================
 // Accueil, 24 décembre 2026 (point 309) : LES ÉVÉNEMENTS de l'animation, tirés des cartes du jeu.
-//  - `TMEvenements.programme(graine)` : choisit et place dans la minute une quinzaine d'événements (l'ordre change à chaque
-//    boucle). Plafonds : 3 chutes et 6 événements en même temps.
+//  - `TMEvenements.programme(graine)` : choisit et place dans les deux minutes un peu plus de vingt événements (l'ordre change à
+//    chaque visite), « Zone nucléaire » au milieu ; plus rien ne démarre à la fin (points 314 à 316). Plafonds : 3 chutes et 6 événements en même temps.
 //  - `TMEvenements.dessiner(S)` : dessine l'instant S.sec. Rien n'est mémorisé d'une image à l'autre : l'image ne dépend que
 //    de l'instant, du programme et des dimensions, ce qui permet de vérifier n'importe quel moment (TMAccueilAnime.apercu).
 //  - `TMEvenements.foyers(S)` : ce qui pousse ou brille SUR le sol (forêts, villes, lave), donné au dessin de Mars.
-// S = { sec, T, prog, rot, fondu, mars, jup, ven, sat, fond, avant } : mars, jup… = { x, y, R } ; fond = calque derrière Mars,
-// avant = calque devant ; T = temps total (les lunes tournent sans à-coup d'une boucle à l'autre) ; fondu = 0 à la fin de la
-// boucle (la tempête de poussière efface tout), 1 le reste du temps.
+// S = { sec, T, prog, rot, mars, jup, ven, sat, fond, avant } : mars, jup… = { x, y, R } ; fond = calque derrière Mars,
+// avant = calque devant ; T = temps total (les lunes tournent toujours, même après la fin).
 // Affichage seulement : ne touche ni aux cartes, ni aux RAW.
 // ============================================================
 (function () {
-  var DPI = Math.PI * 2, DUREE = 60, DERNIER = 49.5;
+  var DPI = Math.PI * 2, DUREE = (window.TMAstres && TMAstres.DUREE) || 120, DERNIER = 105;
   var SOLEIL = (window.TMAstres && TMAstres.LUMIERE) || [0.75, 0.5, 0.43];
   function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function doux(x) { x = borne(x); return x * x * (3 - 2 * x); }
@@ -78,9 +77,8 @@
   function phobos(S) { var o = orbite(S, 1.24, 34, 3.9, 0.30, -0.3); o.R = S.mars.R * 0.075; return o; }
   function deimos(S) { var o = orbite(S, 1.42, 88, 5.2, 0.22, 0.24); o.R = S.mars.R * 0.050; return o; }
   function dessinerPhobos(S) {
-    var o = phobos(S), g = o.devant ? S.avant : S.fond, base = doux((S.sec - 7) / 2) * S.fondu;
+    var o = phobos(S), g = o.devant ? S.avant : S.fond, base = 1;
     caillou(g, o.x, o.y, o.R, FORMES[0], 0.4 + S.T * 0.02, ['206,184,166', '130,108,94', '34,27,25'], 0);
-    if (base <= 0) return;
     // « Refuge spatial de Phobos » : une base éclairée, avec son feu qui clignote.
     [[-0.34, 0.12], [-0.12, 0.26], [0.1, 0.18], [-0.5, -0.06], [-0.2, 0.0]].forEach(function (p, i) { point(g, o.x + p[0] * o.R, o.y + p[1] * o.R, Math.max(0.7, o.R * 0.055), i % 2 ? '255,196,110' : '150,214,255', base * 0.95); });
     var cl = Math.max(0, Math.sin(S.T * 3.2)); point(g, o.x - 0.12 * o.R, o.y - 0.72 * o.R, Math.max(0.7, o.R * 0.05), '255,90,70', base * cl);
@@ -89,7 +87,7 @@
     var e = S.prog.filter(function (x) { return x.nom === 'Destruction de Déimos'; })[0], t = e ? S.sec - e.t0 : -1;
     if (t >= 0) return;   // la suite est dessinée par l'événement
     var o = deimos(S), g = o.devant ? S.avant : S.fond;
-    g.save(); g.globalAlpha = doux(S.sec / 1.5); caillou(g, o.x, o.y, o.R, FORMES[1], 1 + S.T * 0.03, ['226,210,190', '150,134,118', '42,36,32'], 0); g.restore();
+    caillou(g, o.x, o.y, o.R, FORMES[1], 1 + S.T * 0.03, ['226,210,190', '150,134,118', '42,36,32'], 0);
   }
   function dessinerJoviens(S) {
     LUNES.forEach(function (L, i) { var m = lune(S, i); if (!m.cachee) bille(S.fond, m.x, m.y, m.R, L.c); });
@@ -113,7 +111,7 @@
   function choc(S, L, u, s, vie, T, eclats) {
     var g = S.avant, x = L.x, y = L.y; if (L.z < 0.05) return;
     aPlat(g, L, function () {
-      var cr = Math.max(0, 1 - s / vie) * Math.min(1, s * 3) * S.fondu;
+      var cr = Math.max(0, 1 - s / vie) * Math.min(1, s * 3);
       lueur(g, 0, 0, u * 0.75, [[0, rgba('24,10,6', 0.85 * cr)], [0.6, rgba('50,20,10', 0.55 * cr)], [1, 'rgba(50,20,10,0)']]);
       var br = Math.max(0, 1 - s / 4); lueur(g, 0, 0, u * 0.6, [[0, rgba(T.braise, 0.9 * br)], [1, rgba(T.braise, 0)]]);
       var po = Math.min(1, s * 2) * Math.max(0, 1 - s / 3.4); lueur(g, 0, 0, u * (0.9 + 1.3 * Math.sqrt(s)), [[0, rgba(T.nuage, 0.7 * po)], [0.6, rgba(T.nuage, 0.42 * po)], [1, rgba(T.nuage, 0)]]);
@@ -203,30 +201,43 @@
     g.strokeStyle = rgba('190,214,240', 0.9 * a); g.lineWidth = 1.4 * u; g.beginPath(); g.ellipse(b.x, b.y, 9 * u, 4 * u, -0.3, 0, DPI); g.stroke();
     for (var i = 0; i < 3; i++) { var q = (S.T / 7 + i / 3) % 1, c = p(h * (i % 2 ? q : 1 - q)); point(g, c.x, c.y, 1.7 * u, '255,226,160', a * Math.sin(q * Math.PI)); }
   }
-  function satellites(S, e, t) {   // Satellites, Observatoire de Lagrange : ils restent jusqu'à la fin de la boucle
+  function satellites(S, e, t) {   // Satellites, Observatoire de Lagrange : ils restent pour toujours
     var u = S.mars.R / 300;
     [[1.10, 13, 0.0, 0.34, 0.5], [1.16, 17, 2.2, 0.26, -0.6], [1.13, 15, 4.1, 0.5, 0.1], [1.2, 21, 1.1, 0.18, 0.9], [1.18, 19, 5.3, 0.4, -0.25]].forEach(function (k, i) {
-      var a = doux((t - i * 0.5) / 0.8) * S.fondu; if (a <= 0) return;
+      var a = doux((t - i * 0.5) / 0.8); if (a <= 0) return;
       var o = orbite(S, k[0], k[1], k[2], k[3], k[4]), g = o.devant ? S.avant : S.fond, ec = Math.pow(Math.max(0, Math.sin(S.T * 1.3 + i * 2)), 12);
       g.save(); g.translate(o.x, o.y); g.rotate(k[4] + 0.5); g.fillStyle = rgba('96,140,214', a); g.fillRect(-8 * u, -1.7 * u, 5.4 * u, 3.4 * u); g.fillRect(2.6 * u, -1.7 * u, 5.4 * u, 3.4 * u); g.fillStyle = rgba('238,232,214', a); g.fillRect(-2 * u, -2.2 * u, 4 * u, 4.4 * u); g.restore();
       if (ec > 0.02) lueur(g, o.x, o.y, 12 * u * ec, [[0, rgba('255,255,255', ec * a)], [1, 'rgba(200,220,255,0)']]);
     });
   }
-  function nucleaire(S, e, t) {   // Zone nucléaire : éclair, colonne, champignon, puis une braise qui s'éteint
-    var g = S.avant, L = lieu(S, e.lat, e.lon), u = S.mars.R * 0.06, s = t; if (L.z < 0.05) return;
-    var n = Math.hypot(L.nx, L.ny) || 1, ux = L.nx / n, uy = -L.ny / n, inc = Math.min(1, n * 1.25), h = u * 2.6 * inc * (1 - Math.exp(-s * 1.3)), a = Math.min(1, s * 4) * Math.max(0, 1 - s / 5.2);
+  // Zone nucléaire (point 314) : éclair, onde de choc, boule de feu qui monte, champignon qui s'étale, puis une zone qui luit encore.
+  function bouffee(g, x, y, r, clair, sombre, a) { var q = g.createRadialGradient(x + r * 0.34, y - r * 0.36, r * 0.05, x, y, r); q.addColorStop(0, rgba(clair, a)); q.addColorStop(0.55, rgba(sombre, a * 0.92)); q.addColorStop(1, rgba(sombre, 0)); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, DPI); g.fill(); }
+  function teinte(a, b, k) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(','); }
+  function nucleaire(S, e, s) {
+    var g = S.avant, L = lieu(S, e.lat, e.lon), u = S.mars.R * 0.085, i; if (L.z < 0.05) return;
+    var froid = 1 - Math.exp(-s * 0.42), a = Math.min(1, s * 5) * (1 - doux((s - 8.5) / 5)), h = u * 3.5 * (1 - Math.exp(-s * 0.55)), etale = 1 - Math.exp(-s * 0.4);
     aPlat(g, L, function () {
-      var br = Math.max(0, 1 - s / e.duree) * S.fondu; lueur(g, 0, 0, u * 1.1, [[0, rgba('40,26,16', 0.8 * br * Math.min(1, s * 2))], [0.5, rgba('190,220,60', 0.30 * br * Math.min(1, s))], [1, 'rgba(120,160,40,0)']]);
-      if (s < 1.6) { var o = s / 1.6; g.strokeStyle = rgba('255,250,220', 0.8 * (1 - o)); g.lineWidth = u * 0.14 * (1 - o) + 0.6; g.beginPath(); g.arc(0, 0, u * 3.2 * Math.sqrt(o), 0, DPI); g.stroke(); }
+      var z = doux(s / 2) * (1 - doux((s - e.duree + 4) / 4)); lueur(g, 0, 0, u * 1.7, [[0, rgba('30,18,12', 0.85 * z)], [0.45, rgba('200,226,70', 0.42 * z)], [1, 'rgba(120,160,40,0)']]);
+      [0, 0.5].forEach(function (r) { var o = (s - r) / 2.6; if (o <= 0 || o >= 1) return; g.strokeStyle = rgba('255,246,220', 0.85 * (1 - o)); g.lineWidth = u * 0.2 * (1 - o) + 0.6; g.beginPath(); g.arc(0, 0, u * 5.2 * Math.sqrt(o), 0, DPI); g.stroke(); });
+      var po = Math.min(1, s * 1.5) * (1 - doux((s - 5) / 5)); lueur(g, 0, 0, u * (1.2 + 1.5 * etale), [[0, rgba('216,150,104', 0.75 * po)], [0.6, rgba('196,128,86', 0.45 * po)], [1, 'rgba(190,120,80,0)']]);
     });
     if (a > 0) {
-      for (var i = 0; i < 6; i++) { var k = i / 5; lueur(g, L.x + ux * h * k, L.y + uy * h * k, u * (0.34 + 0.05 * i), [[0, rgba('255,206,140', 0.5 * a)], [1, 'rgba(190,110,60,0)']]); }
-      for (i = 0; i < 7; i++) { var b = i / 7 * DPI + s * 0.5, rr = u * 0.62 * Math.min(1, 0.4 + s * 0.6); lueur(g, L.x + ux * h + Math.cos(b) * rr, L.y + uy * h + Math.sin(b) * rr * 0.75, u * 0.85, [[0, rgba(i % 2 ? '246,170,100' : '222,196,170', 0.55 * a)], [1, 'rgba(150,100,70,0)']]); }
+      var clair = teinte([255, 244, 200], [226, 200, 178], froid), sombre = teinte([255, 132, 40], [118, 84, 70], froid), feu = Math.exp(-s * 0.3);
+      // Le champignon se dresse à la verticale du sol, donc penché comme la surface à cet endroit.
+      g.save(); g.translate(L.x, L.y); g.rotate(Math.atan2(L.nx, L.ny + 0.35));
+      for (i = 0; i < 11; i++) { var k = i / 10, pied = Math.pow(1 - k, 3); bouffee(g, Math.sin(i * 2.4 + s * 0.6) * u * 0.07, -h * k, u * (0.33 + 0.42 * pied + 0.08 * k) * Math.min(1, 0.4 + s), clair, sombre, 0.8 * a); }
+      var rr = u * (0.35 + 1.0 * etale), rb = u * (0.5 + 0.28 * etale), rang = [];
+      for (i = 0; i < 14; i++) { var b = i / 14 * DPI + s * 0.12; rang.push([Math.cos(b) * rr, -h + Math.sin(b) * rr * 0.3, rb * (0.86 + 0.14 * Math.sin(i * 5.1)), Math.sin(b)]); }
+      rang.sort(function (p, q) { return p[3] - q[3]; }); rang.forEach(function (p) { bouffee(g, p[0], p[1], p[2], clair, sombre, 0.86 * a); });
+      for (i = 0; i < 8; i++) { var c = i / 8 * DPI + 0.4 + s * 0.1, q = i === 7 ? 0 : 0.56; bouffee(g, Math.cos(c) * rr * q, -h - rb * 0.62 + Math.sin(c) * rr * q * 0.3, rb * 0.98, clair, sombre, 0.86 * a); }
+      // Le feu au cœur, sous le chapeau.
+      g.globalCompositeOperation = 'lighter'; lueur(g, 0, -h + rb * 0.35, rr * 1.15, [[0, rgba('255,170,70', 0.75 * feu * a)], [1, 'rgba(255,90,20,0)']]); lueur(g, 0, -h * 0.4, u * 0.7, [[0, rgba('255,150,60', 0.5 * feu * a)], [1, 'rgba(255,90,20,0)']]);
+      g.restore();
     }
-    var ec = Math.max(Math.pow(borne(1 - s / 0.35), 2), 0.9 * Math.pow(borne(1 - Math.abs(s - 0.55) / 0.5), 2)); if (ec > 0) lueur(g, L.x, L.y, u * 5 * (0.5 + ec * 0.5), [[0, rgba('255,255,244', ec)], [0.25, rgba('255,240,180', 0.7 * ec)], [1, 'rgba(255,200,90,0)']]);
+    var ec = Math.max(Math.pow(borne(1 - s / 0.35), 2), 0.95 * Math.pow(borne(1 - Math.abs(s - 0.7) / 0.65), 2)); if (ec > 0) lueur(g, L.x, L.y, u * 8 * (0.5 + ec * 0.5), [[0, rgba('255,255,244', ec)], [0.22, rgba('255,240,180', 0.75 * ec)], [1, 'rgba(255,200,90,0)']]);
   }
   function chantier(S, e, t) {   // Capitale, Cité de la coupole : une navette se pose, la coupole s'allume (les lumières du sol suivent)
-    var g = S.avant, L = lieu(S, e.lat, e.lon), u = S.mars.R / 300, a = doux((t - 1.6) / 1.2) * S.fondu; if (L.z < 0.12) return;
+    var g = S.avant, L = lieu(S, e.lat, e.lon), u = S.mars.R / 300, a = doux((t - 1.6) / 1.2); if (L.z < 0.12) return;
     if (t < 2) { var p = t / 2, c = courbe({ x: L.x + Math.cos(e.ang) * S.mars.R * 0.7, y: L.y + Math.sin(e.ang) * S.mars.R * 0.7 }, L, 1 - Math.pow(1 - p, 2), 0.2); vaisseau(g, c.x, c.y, c.ang, u * (3.6 - 1.8 * p), '255,190,110', Math.min(1, p * 5) * Math.min(1, (1 - p) * 5), 8); }
     if (a <= 0) return;
     var r = 11 * u * (0.8 + 0.2 * L.z);
@@ -281,12 +292,12 @@
   }
 
   // ---------- Colonies ----------
-  function colonie(cible) {   // un vaisseau quitte Mars, la colonie s'allume et reste allumée jusqu'à la fin de la boucle
+  function colonie(cible) {   // un vaisseau quitte Mars, la colonie s'allume et reste allumée pour toujours
     return function (S, e, t) {
       var C = cible(S), g = S.fond, d = { x: S.mars.x + (C.x < S.mars.x ? -0.72 : 0.72) * S.mars.R, y: S.mars.y + (C.y < S.mars.y ? -0.72 : 0.72) * S.mars.R };
       if (t < 3.2) { var p = doux(t / 3.2), c = courbe(d, C, p, 0.18); vaisseau(C.y < S.mars.y || C.x > S.mars.x ? S.avant : g, c.x, c.y, c.ang, S.mars.R / 300 * (3.8 - 1.8 * p), '140,220,255', Math.min(1, t * 2) * Math.min(1, (3.2 - t) * 3), 12); }
       if (C.cachee) return;
-      var a = doux((t - 3) / 1) * S.fondu; if (a <= 0) return;
+      var a = doux((t - 3) / 1); if (a <= 0) return;
       if (t < 5) { var o = (t - 3) / 2; g.strokeStyle = rgba('150,224,255', 0.8 * (1 - o)); g.lineWidth = 1.2; g.beginPath(); g.arc(C.x, C.y, C.R * (1 + 1.8 * o), 0, DPI); g.stroke(); }
       var r = Math.max(0.65, C.R * 0.10);
       [[-0.45, 0.1], [-0.2, 0.34], [-0.62, -0.18], [0.02, 0.05], [-0.1, 0.62], [-0.38, 0.5]].forEach(function (k, i) { point(g, C.x + k[0] * C.R, C.y + k[1] * C.R, r, i % 2 ? '255,200,110' : '140,216,255', a * (0.8 + 0.2 * Math.sin(S.T * 2.4 + i))); });
@@ -309,65 +320,71 @@
   }
 
   // ---------- Le catalogue : nom de la carte, famille, fenêtre de départ (secondes), durée ----------
-  // zone : où ça se passe sur Mars (jour = face éclairée, nuit = face sombre). reste : visible jusqu'à la fin de la boucle.
+  // zone : où ça se passe sur Mars (jour = face éclairée, nuit = face sombre). reste : visible pour toujours.
   var CATALOGUE = [
-    { nom: 'Astéroïde', f: 'chute', de: 2, a: 40, duree: 9, zone: 'jour', dessin: chute('roche', 1, 1) },
-    { nom: 'Comète', f: 'chute', de: 4, a: 46, duree: 8, zone: 'jour', dessin: chute('comete', 0.95, 2.6) },
-    { nom: 'Astéroïde de glace géant', f: 'chute', de: 10, a: 46, duree: 9, zone: 'jour', dessin: chute('glace', 1.7, 1.3) },
-    { nom: 'Astéroïde riche en azote', f: 'chute', de: 4, a: 34, duree: 8, zone: 'jour', dessin: chute('azote', 1.1, 1.6) },
-    { nom: 'Destruction de Déimos', f: 'deimos', de: 20, a: 40, duree: 14, zone: 'jour', dessin: chuteDeimos },
-    { nom: 'Grand convoi', f: 'orbite', de: 14, a: 46, duree: 6.5, zone: 'jour', foret: 0.20, dessin: convoi },
-    { nom: 'Soletta', f: 'orbite', de: 2, a: 24, duree: 8.5, zone: 'jour', dessin: miroir },
-    { nom: 'Générateur de champ magnétique', f: 'orbite', de: 4, a: 34, duree: 8, dessin: champ },
-    { nom: 'Ascenseur spatial', f: 'orbite', de: 8, a: 34, duree: 18, zone: 'est', dessin: ascenseur },
-    { nom: 'Satellites', f: 'orbite', de: 6, a: 36, duree: 8, reste: true, dessin: satellites },
-    { nom: 'Fleuves de lave', f: 'sol', de: 2, a: 22, duree: 10, zone: 'ombre', lave: true, dessin: rien },
-    { nom: 'Zone nucléaire', f: 'sol', de: 5, a: 32, duree: 8, zone: 'jour', dessin: nucleaire },
-    { nom: 'Lichen', f: 'sol', de: 6, a: 28, duree: 5, zone: 'jour', foret: 0.24, reste: true, dessin: pousse },
-    { nom: 'Arbres', f: 'sol', de: 18, a: 42, duree: 5, zone: 'jour', foret: 0.34, reste: true, dessin: pousse },
-    { nom: 'Capitale', f: 'ville', de: 5, a: 34, duree: 6, zone: 'nuit', cite: 0.42, reste: true, dessin: chantier },
-    { nom: 'Cité de la coupole', f: 'ville', de: 5, a: 30, duree: 6, zone: 'nuit', cite: 0.32, reste: true, dessin: chantier },
-    { nom: 'Habitats flottants', f: 'venus', de: 3, a: 47, duree: 9, dessin: habitats },
-    { nom: 'Écopage atmosphérique', f: 'venus', de: 3, a: 47, duree: 6.5, dessin: ecopage },
-    { nom: 'Réflecteurs orbitaux', f: 'venus', de: 3, a: 45, duree: 9, dessin: reflecteurs },
-    { nom: 'Oiseaux stratosphériques', f: 'venus', de: 14, a: 47, duree: 7, dessin: oiseaux },
-    { nom: 'Colonie de Ganymède', f: 'colonie', de: 5, a: 44, duree: 5, reste: true, dessin: colonie(function (S) { return lune(S, 2); }) },
-    { nom: 'Colonie de la Lune de Glace', f: 'colonie', de: 5, a: 44, duree: 5, reste: true, dessin: colonie(function (S) { return lune(S, 1); }) },
-    { nom: 'Quai flottant de Titan', f: 'colonie', de: 8, a: 46, duree: 5, reste: true, dessin: colonie(titan) },
-    { nom: 'Spatioport', f: 'colonie', de: 10, a: 44, duree: 9, dessin: navettes },
-    { nom: 'Convoi depuis Europe', f: 'colonie', de: 8, a: 44, duree: 8.5, zone: 'jour', dessin: eauEurope }
+    { nom: 'Astéroïde', f: 'chute', de: 2, a: 80, duree: 9, zone: 'jour', dessin: chute('roche', 1, 1) },
+    { nom: 'Comète', f: 'chute', de: 6, a: 92, duree: 8, zone: 'jour', dessin: chute('comete', 0.95, 2.6) },
+    { nom: 'Astéroïde de glace géant', f: 'chute', de: 18, a: 92, duree: 9, zone: 'jour', dessin: chute('glace', 1.7, 1.3) },
+    { nom: 'Astéroïde riche en azote', f: 'chute', de: 6, a: 68, duree: 8, zone: 'jour', dessin: chute('azote', 1.1, 1.6) },
+    { nom: 'Destruction de Déimos', f: 'deimos', de: 38, a: 80, duree: 14, zone: 'jour', dessin: chuteDeimos },
+    { nom: 'Grand convoi', f: 'orbite', de: 26, a: 92, duree: 6.5, zone: 'jour', foret: 0.20, dessin: convoi },
+    { nom: 'Soletta', f: 'orbite', de: 2, a: 48, duree: 8.5, zone: 'jour', dessin: miroir },
+    { nom: 'Générateur de champ magnétique', f: 'orbite', de: 6, a: 68, duree: 8, dessin: champ },
+    { nom: 'Ascenseur spatial', f: 'orbite', de: 14, a: 68, duree: 18, zone: 'est', dessin: ascenseur },
+    { nom: 'Satellites', f: 'orbite', de: 10, a: 72, duree: 8, reste: true, dessin: satellites },
+    { nom: 'Fleuves de lave', f: 'sol', de: 2, a: 44, duree: 10, zone: 'ombre', lave: true, dessin: rien },
+    { nom: 'Zone nucléaire', f: 'nucleaire', de: 57, a: 63, duree: 16, zone: 'profil', dessin: nucleaire },
+    { nom: 'Lichen', f: 'sol', de: 10, a: 56, duree: 5, zone: 'jour', foret: 0.24, reste: true, dessin: pousse },
+    { nom: 'Arbres', f: 'sol', de: 34, a: 84, duree: 5, zone: 'jour', foret: 0.34, reste: true, dessin: pousse },
+    { nom: 'Capitale', f: 'ville', de: 8, a: 68, duree: 6, zone: 'nuit', cite: 0.42, reste: true, dessin: chantier },
+    { nom: 'Cité de la coupole', f: 'ville', de: 8, a: 60, duree: 6, zone: 'nuit', cite: 0.32, reste: true, dessin: chantier },
+    { nom: 'Habitats flottants', f: 'venus', de: 4, a: 94, duree: 9, dessin: habitats },
+    { nom: 'Écopage atmosphérique', f: 'venus', de: 4, a: 94, duree: 6.5, dessin: ecopage },
+    { nom: 'Réflecteurs orbitaux', f: 'venus', de: 4, a: 90, duree: 9, dessin: reflecteurs },
+    { nom: 'Oiseaux stratosphériques', f: 'venus', de: 26, a: 94, duree: 7, dessin: oiseaux },
+    { nom: 'Colonie de Ganymède', f: 'colonie', de: 8, a: 88, duree: 5, reste: true, dessin: colonie(function (S) { return lune(S, 2); }) },
+    { nom: 'Colonie de la Lune de Glace', f: 'colonie', de: 8, a: 88, duree: 5, reste: true, dessin: colonie(function (S) { return lune(S, 1); }) },
+    { nom: 'Quai flottant de Titan', f: 'colonie', de: 14, a: 92, duree: 5, reste: true, dessin: colonie(titan) },
+    { nom: 'Spatioport', f: 'colonie', de: 18, a: 88, duree: 9, dessin: navettes },
+    { nom: 'Convoi depuis Europe', f: 'colonie', de: 14, a: 88, duree: 8.5, zone: 'jour', dessin: eauEurope }
   ];
-  // Nombre d'événements tirés par famille : 16 par boucle (plus la base de Phobos, toujours là).
-  var TIRAGE = { chute: 3, deimos: 1, orbite: 3, sol: 3, ville: 1, venus: 2, colonie: 3 };
+  // Nombre d'événements tirés par famille, pour les deux minutes (plus la base de Phobos, toujours là). Point 315 : 5 chutes, une
+  // toutes les 20 secondes environ. « Zone nucléaire » a sa place réservée, au milieu : rien d'autre ne démarre pendant qu'elle éclate.
+  var TIRAGE = { chute: 4, deimos: 1, orbite: 5, sol: 3, ville: 2, venus: 4, colonie: 4 }, CALME_NUCLEAIRE = 7;
   var MAX_CHUTES = 3, MAX_EFFETS = 6;
 
   function choisirLieu(zone, H) {   // longitude et latitude vues de l'écran au milieu de l'événement
     for (var k = 0; k < 200; k++) {
       var an = H() * DPI, r = Math.sqrt(H()) * 0.74, x = Math.cos(an) * r, y = Math.sin(an) * r, z = Math.sqrt(1 - r * r), l = x * SOLEIL[0] + y * SOLEIL[1] + z * SOLEIL[2];
-      if (zone === 'jour' ? l > 0.42 && Math.abs(y) < 0.62 : zone === 'nuit' ? l < 0.12 && l > -0.35 && Math.abs(y) < 0.62 : zone === 'ombre' ? l < 0.35 && l > -0.05 : x > 0.6 && y > -0.35 && y < 0.1) return { lat: Math.asin(y), lon: Math.atan2(x, z) };
+      if (zone === 'jour' ? l > 0.42 && Math.abs(y) < 0.62 : zone === 'nuit' ? l < 0.12 && l > -0.35 && Math.abs(y) < 0.62 : zone === 'profil' ? r > 0.5 && x > -0.1 && x < 0.5 && y > 0.4 && y < 0.6 : zone === 'ombre' ? l < 0.35 && l > -0.05 : x > 0.6 && y > -0.35 && y < 0.1) return { lat: Math.asin(y), lon: Math.atan2(x, z) };
     }
     return { lat: 0.1, lon: 0.3 };
   }
-  // tour : tours de Mars par seconde ; rot0 : rotation de Mars au début de cette boucle.
+  // tour : tours de Mars par seconde ; rot0 : rotation de Mars au début de l'animation.
   function programme(graine, rot0, tour) {
     var H = hasard(graine), choisis = [], sortie = [];
     Object.keys(TIRAGE).forEach(function (f) { var l = CATALOGUE.filter(function (e) { return e.f === f; }); for (var i = 0; i < TIRAGE[f] && l.length; i++) choisis.push(l.splice(Math.floor(H() * l.length), 1)[0]); });
-    var n = choisis.length, pas = (DERNIER - 2) / n, avant = '';
+    function placer(m, t) {
+      var e = { nom: m.nom, f: m.f, t0: Math.min(Math.max(t, m.de), DUREE - m.duree), duree: m.duree, reste: !!m.reste, dessin: m.dessin, foret: m.foret, cite: m.cite, lave: m.lave, k: 0.85 + H() * 0.35, eclats: [] };
+      if (m.zone) { var q = choisirLieu(m.zone, H); e.lat = q.lat; e.lon = q.lon + (rot0 + tour * (e.t0 + Math.min(e.duree, 6) / 2)) * DPI; }
+      // Il vient de la droite ou du haut : jamais par-dessus le menu, à gauche.
+      e.ang = -0.62 * Math.PI + H() * 0.85 * Math.PI;
+      for (var j = 0; j < 12; j++) e.eclats.push({ a: H() * DPI, v: 0.35 + H() * 0.65 });
+      return e;
+    }
+    var bombe = CATALOGUE.filter(function (e) { return e.f === 'nucleaire'; })[0], N = placer(bombe, bombe.de + H() * (bombe.a - bombe.de)); sortie.push(N);
+    var n = choisis.length, pas = (DERNIER - 2 - CALME_NUCLEAIRE) / n, avant = '';
     for (var i = 0; i < n; i++) {
-      var t = 2 + (i + H() * 0.55) * pas;
+      var t = 2 + (i + H() * 0.55) * pas; if (t > N.t0 - 2) t += CALME_NUCLEAIRE;
       // Parmi ceux qui peuvent partir maintenant : d'abord ceux dont la fenêtre se referme, sinon au hasard, sans répéter une famille.
       var possibles = choisis.filter(function (e) { return e.de <= t; }), presses = possibles.filter(function (e) { return e.a < t + pas * 2.2; });
       var liste = presses.length ? presses : possibles.length ? possibles : choisis, autres = liste.filter(function (e) { return e.f !== avant; });
       var m = (autres.length ? autres : liste)[Math.floor(H() * (autres.length ? autres : liste).length)];
       choisis.splice(choisis.indexOf(m), 1); avant = m.f;
-      var e = { nom: m.nom, f: m.f, t0: Math.max(t, m.de), duree: m.duree, reste: !!m.reste, dessin: m.dessin, foret: m.foret, cite: m.cite, lave: m.lave, k: 0.85 + H() * 0.35, eclats: [] };
-      if (m.zone) { var q = choisirLieu(m.zone, H); e.lat = q.lat; e.lon = q.lon + (rot0 + tour * (e.t0 + Math.min(e.duree, 6) / 2)) * DPI; }
-      // Il vient de la droite ou du haut : jamais par-dessus le menu, à gauche.
-      e.ang = -0.62 * Math.PI + H() * 0.85 * Math.PI;
-      for (var j = 0; j < 12; j++) e.eclats.push({ a: H() * DPI, v: 0.35 + H() * 0.65 });
+      var e = placer(m, t);
       if (enCours(sortie, e.t0).length < MAX_EFFETS && (e.f !== 'chute' || enCours(sortie, e.t0).filter(function (x) { return x.f === 'chute' || x.f === 'deimos'; }).length < MAX_CHUTES)) sortie.push(e);
     }
-    return sortie;
+    return sortie.sort(function (a, b) { return a.t0 - b.t0; });
   }
   function enCours(prog, sec) { return prog.filter(function (e) { return sec >= e.t0 && sec < e.t0 + e.duree; }); }
 
