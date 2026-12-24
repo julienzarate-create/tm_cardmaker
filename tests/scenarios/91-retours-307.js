@@ -111,7 +111,7 @@ module.exports = [
   { nom: 'accueil-anime-arrets-et-place', nouvellePage: true, noeud: async page => {
     const c = await page.context().browser().newContext({ viewport: { width: 1366, height: 700 } }), p = await c.newPage(), out = {}, erreurs = []; p.on('pageerror', e => erreurs.push(e.message));
     try {
-      await p.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); const r = window.requestAnimationFrame; window.__raf = 0; window.requestAnimationFrame = f => { window.__raf++; return r.call(window, f); }; });
+      await p.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); const r = window.requestAnimationFrame; window.__raf = 0; window.requestAnimationFrame = f => { if (f.name === 'boucle') window.__raf++; return r.call(window, f); }; });
       // Les photos de Mars n'arrivent qu'après 4 secondes : l'accueil ne les attend pas.
       let lacher; const attente = new Promise(ok => { lacher = ok; }); await p.route('**/images/accueil/mars-*', async r => { await attente; await r.continue(); });
       await p.goto(page.url().split('?')[0]); await p.waitForFunction(() => document.documentElement.classList.contains('tm-pret'));
