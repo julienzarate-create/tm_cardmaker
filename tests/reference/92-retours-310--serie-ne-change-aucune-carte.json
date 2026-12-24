@@ -6,6 +6,7 @@
    "18 fichiers enregistrés :",
    "9 images dans « Images »",
    "9 RAW dans « Projets »",
+   "Rien à faire, tu peux fermer.",
    "Fermer"
   ],
   "calquesIdentiques": true,
@@ -14,8 +15,10 @@
    "18 fichiers enregistrés :",
    "9 images dans « Images »",
    "9 RAW dans « Projets »",
+   "Cette carte est enregistrée, mais le site a un doute : elle a perdu sa coche verte. Clique sur son nom et regarde. Rien ne te gêne : clique « Valider la carte », c’est fini. Sinon, corrige, valide et relance l’enregistrement.",
    "À regarder (1)",
    "B79 CONTRÔLE THERMIQUE : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+   "« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.",
    "Enregistrer la liste",
    "Réduire",
    "Fermer"

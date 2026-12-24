@@ -599,11 +599,12 @@ S.push({ nom: 'analyse-de-serie', noeud: async page => {
   await page.waitForTimeout(100);
   out.basePrelude = await lire();
   out.carteEnCoursIntacte = JSON.stringify(await etat(page)) === JSON.stringify(avant);
+  if (process.env.PHOTO) await page.screenshot({ path: process.env.PHOTO + 'fichiers.png' });
   await page.selectOption('#sr-ref', 'tous'); await page.waitForTimeout(100);
   out.toutEnsemble = await lire();
   await page.click('[data-sr-f="b:microbe"]'); await page.waitForTimeout(100);
-  await page.click('[data-sr-tri="ecart"]'); await page.waitForTimeout(100);
-  out.filtreMicrobeTriEcart = await page.evaluate(() => Array.from(document.querySelectorAll('.sr-grp')).map(g => g.innerText.replace(/\n{2,}/g, '\n')));
+  await page.click('[data-sr-tri="cout"]'); await page.waitForTimeout(100);
+  out.filtreMicrobeTriCout = await page.evaluate(() => Array.from(document.querySelectorAll('.sr-grp')).map(g => g.innerText.replace(/\n{2,}/g, '\n')));
   // Carte rechargée (modifiée) : elle remplace l'ancienne version au lieu de s'ajouter.
   await page.setInputFiles('#sr-files', [fichierDe(NOMS[0])]);
   await page.waitForFunction(() => /remplacée/.test(document.getElementById('sr-body').innerText), null, { timeout: 15000 });
@@ -677,7 +678,7 @@ S.push({ nom: 'analyse-de-serie-images', noeud: async page => {
   });
   out.corrigee = await page.evaluate(f => { const g = eval(f); return g(TMSerie.etat().cartes.find(c => c.fichier === 'comete.jpg')); }, champs.toString());
   // Tolérance proportionnelle (exemples de Julien).
-  out.tolerance = await page.evaluate(() => [[35, 36], [5.4 + 27.9, 27.9], [54.4 + 4.4, 54.4], [17.7 + 1, 17.7], [5.6 + 0.8, 5.6], [53, 50], [53.5, 50], [56.6, 50], [6, 5], [6.1, 5], [33.9, 36], [33.7, 36], [38.1, 36]].map(([s, r]) => [s, r, TMSerie.verdict(s, r)]));
+  out.tolerance = await page.evaluate(() => [[35, 36], [5.4 + 27.9, 27.9], [54.4 + 4.4, 54.4], [17.7 + 1, 17.7], [5.6 + 0.8, 5.6], [53, 50], [53.5, 50], [56.6, 50], [6, 5], [6.1, 5], [33.9, 36], [33.7, 36], [38.1, 36]].map(([s, r]) => [s, r, TMSerieConseils.verdict(s, r, TMSerieConseils.TOL, 1000)]));
   out.texte = await page.evaluate(() => { const b = document.getElementById('sr-body').cloneNode(true); b.querySelectorAll('.sr-imgs select').forEach(x => x.remove()); document.body.appendChild(b); const t = b.innerText; b.remove(); return t; }).then(t => t.replace(/\n{2,}/g, '\n').split('\n').map(x => x.trim()).filter(Boolean).filter(l => /Tolérance|Coût affiché|Moyenne|Médiane|Verte|Bleue|Rouge|Images|Lues exactement|reconnu|à vérifier/.test(l)));
   out.carteEnCoursIntacte = JSON.stringify(await etat(page)) === JSON.stringify(avant);
   return out;

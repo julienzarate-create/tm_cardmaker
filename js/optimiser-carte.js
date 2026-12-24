@@ -33,7 +33,7 @@
     c = c || {}; return { titre: c.titre !== false, ambiance: c.ambiance !== false, illustration: c.illustration !== false };
   }
   function avance() { var v = Number(lsGet(LS_AVANCE)); return lsGet(LS_AVANCE) !== null && [0, 1, 2, 4].indexOf(v) >= 0 ? v : 4; }   // point 338 : 4 d'office (nouvelle clé : l'ancien choix, fait quand la règle était autre, ne compte plus)
-  function cocheSuivante() { return lsGet(LS_SUIVANTE) === '1'; }
+  function cocheSuivante() { return lsGet(LS_SUIVANTE) !== '0'; }   // point 341 : d'office
 
   // ---------- Mémoire (IndexedDB) ----------
   var _db = null, memoire = {};   // memoire : fiches déjà lues pendant la session
@@ -208,6 +208,7 @@
     'Une carte réussie est ICONIQUE : en lisant seulement le titre, ou en voyant seulement le dessin, on devine ce que fait la carte, et on s’en souvient après la partie. Cherche LE titre, celui qui donne l’impression que la carte a toujours porté ce nom.',
     'Tu es totalement libre : référence à une œuvre, un personnage, un lieu, une ville, une expression détournée, un mot savant, un mot forgé, une image forte, de l’humour, tout est permis si cela colle à l’effet.',
     'Ton seul critère sévère : la SPÉCIFICITÉ. Relis chaque titre en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon titre : continue à chercher.',
+    REGLE_ARTICLE,
     'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (90 caractères au plus en général : deux lignes sur la carte), qui a une voix, liée au titre et au dessin, sans point final.',
     'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
     'Pour le dessin, tu es aussi directeur artistique : une idée claire, un seul sujet principal, lisible d’un coup d’œil sur une carte tenue en main ; le style que tu veux, sans aucune liste, choisi pour CETTE carte. Le dessin ne montre jamais un personnage, une créature, un logo ou un vaisseau protégés, et sa description ne cite aucune œuvre, marque, studio ni artiste : même si le titre fait une référence, le dessin invente son propre sujet. Pas de texte ni d’icône de jeu dans le dessin.'
@@ -216,9 +217,9 @@
   function objet(p) { return { type: 'object', additionalProperties: false, required: Object.keys(p), properties: p }; }
   var SCHEMA = objet({
     origine: objet({ titre: ch(), ambiance: ch(), effet: ch(), noteTitre: { type: 'number' }, noteAmbiance: { type: 'number' }, avis: ch(),
-      dessin: objet({ bon: { type: 'boolean' }, avis: ch(), titre: ch(), titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, synthese: ch() }) }),
+      dessin: objet({ bon: { type: 'boolean' }, avis: ch(), titre: ch(), reference: { type: 'boolean' }, titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, synthese: ch() }) }),
     ancrage: objet({ possible: { type: 'boolean' }, explication: ch() }),
-    associations: { type: 'array', items: objet({ ancree: { type: 'boolean' }, reel: ch(), titre: ch(), titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, dessinGarde: { type: 'boolean' }, synthese: ch(),
+    associations: { type: 'array', items: objet({ ancree: { type: 'boolean' }, reel: ch(), titre: ch(), reference: { type: 'boolean' }, titreGarde: { type: 'boolean' }, ambiance: ch(), ambianceGardee: { type: 'boolean' }, dessinGarde: { type: 'boolean' }, synthese: ch(),
       image: objet({ idee: ch(), description: ch(), style: ch(), styleConsigne: ch() }) }) }
   });
   // d (points 272 et 274) : null = les 4 premières ; { type: 'autre' } = une nouvelle, très différente ; { type: 'variante', de: association }.
@@ -284,7 +285,7 @@
         if (r.ancrage && !d) s.ancrage = r.ancrage;
         function asso(a, image) {
           var tg = !s.options.titre || !!a.titreGarde || !a.titre, ag = !s.options.ambiance || !!a.ambianceGardee;
-          var o = { titre: tg ? s.original.titre || a.titre : String(a.titre).trim(), titreGarde: tg, ambiance: ag ? s.original.ambiance : String(a.ambiance || '').trim().replace(/\.$/, ''), ambianceGardee: ag, pourquoi: String(a.synthese || ''), image: image, etat: 'idee' };
+          var o = { titre: tg ? s.original.titre || a.titre : sansArticle(a.titre, a.reference), titreGarde: tg, ambiance: ag ? s.original.ambiance : String(a.ambiance || '').trim().replace(/\.$/, ''), ambianceGardee: ag, pourquoi: String(a.synthese || ''), image: image, etat: 'idee' };
           // La consigne ne vise que les textes : le dessin déjà fait est repris (rien à redessiner, rien à payer).
           if (a.dessinGarde && consigneDe(d) && d.de.image && d.de.image.url) { o.image = JSON.parse(JSON.stringify(d.de.image)); o.etat = 'prete'; }
           if (a.ancree && String(a.reel || '').trim()) o.reel = String(a.reel).trim();
@@ -733,12 +734,12 @@
     d.innerHTML = '<div class="smod-section-title">Optimisation des cartes</div>' +
       '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[4, 'Les quatre d’emblée'], [2, '2 d’avance'], [1, '1 : la suivante se prépare pendant que tu regardes'], [0, '0 : seulement la première']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
       '<div class="smod-label">Titre, ambiance et illustration préparés à l’avance pour la carte affichée, puis pour la carte suivante de la série. Valider la carte annule ce qui n’est pas commencé.</div>' +
-      '<label class="smod-label opt-regl"><input type="checkbox" id="optim-suivante"> La coche verte (« terminée ») ouvre tout de suite la prochaine carte non cochée de la série</label>';
+      '<label class="smod-label opt-regl"><input type="checkbox" id="optim-suivante"> « Valider la carte » ouvre tout de suite la carte suivante de la bande (les cartes déjà validées sont sautées)</label>';
     host.appendChild(d);
     el('optim-avance').value = String(avance());
     el('optim-avance').onchange = function () { lsSet(LS_AVANCE, this.value); var s = memoire[courante()]; if (s && s.actif && _vue) avancer(s); if (window.TMSeries) TMSeries.majBande(); };
     el('optim-suivante').checked = cocheSuivante();
-    el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? '1' : null); };
+    el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? null : '0'); };
   }
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

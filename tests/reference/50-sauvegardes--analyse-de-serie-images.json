@@ -196,21 +196,18 @@
    ]
   },
   "texte": [
+   "Tolérance",
    "🔎 Images de cartes lues : 1 exacte (exportée par le site), 3 reconnues à l’œil (sans IA)",
    "Une image exportée par le site (« 🖼️ Export image ») contient les calques de la carte : elle est lue exactement. Les autres images sont reconnues pixel par pixel : vérifie et corrige ici (type, coût, badges, PV, éléments). Chaque correction recalcule tout ; rien ne bloque l’analyse.",
    "🖼️ Lues exactement : FOURMILIÈRE GÉANTE",
    "fourmiliere-sans-donnees fourmiliere-sans-donnees.png ✔ tout est reconnu",
    "comete comete.jpg ✔ tout est reconnu",
    "mine-profonde mine-profonde.jpg ✔ tout est reconnu",
-   "Tolérance (points 180 et 181) : ✔ vert si l’écart à l’officiel ≤ 6 % de la valeur officielle (au moins 1 point), ≈ orange jusqu’à 15 % (au moins 2,5 points), ✘ rouge au-delà. Survoler une ligne pour voir sa fourchette.",
-   "💰 Coût affiché (en haut à gauche de la carte) — 5 cartes",
+   "Coût affiché",
+   "Médiane 9 M€ (officiel 11), moyenne 13,2 M€ (officiel 11,9).",
+   "Coût affiché (5 cartes)",
    "≈ Moyenne 13,2 M€ (officiel 11,9)",
-   "≈ Médiane 9 M€ (officiel 11)",
-   "✘ Verte\t1\t20 %\t54,4 %\t−34,4 pts",
-   "✘ Bleue\t2\t40 %\t27,9 %\t+12,1 pts",
-   "✘ Rouge\t2\t40 %\t17,7 %\t+22,3 pts",
-   "Médiane du coût affiché : 9 M€ contre 11 M€ officiels. Grosses cartes de fin de partie (PV, plusieurs crans).",
-   "📈 Médiane attendue après : environ 11,5 M€ (officiel 11 M€)."
+   "≈ Médiane 9 M€ (officiel 11)"
   ],
   "tolerance": [
    [

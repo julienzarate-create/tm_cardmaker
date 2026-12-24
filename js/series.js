@@ -22,7 +22,7 @@
 //  - 78 : flèches gauche / droite = carte précédente / suivante de la bande (rien de sélectionné sur la carte, pas en train
 //    d'écrire) ; la carte en cours est enregistrée avant de changer. Un clic sur une vignette désélectionne tout.
 //  - 61 : « Enregistrer toutes les cartes de la série » (rubrique Fichier) : deux fichiers ZIP, les RAW et les images.
-//  - 77 : « Analyser la série » dans la bande : l'analyse de série, sur les cartes de la bande, en panneau à droite (js/analyse-serie.js).
+//  - 77 : « Analyser la série » dans la bande : l'analyse de série, sur les cartes de la bande, dans une grande fenêtre sous elle (344).
 //  - 60 : les décisions prises sur une icône inconnue (même logo) s'appliquent aussi à l'ouverture des autres cartes.
 // Points 81 à 113 (habillage 6, 19 décembre) :
 //  - 81 : la fenêtre de création n'a plus la partie « icônes d'extension » (elles se posent dans l'éditeur, point 87).
@@ -442,7 +442,7 @@
         '<button type="button" class="sb-b sb-ajout" data-a="ajouter" title="' + (fiche ? 'Ajouter à la série une carte existante : une image de carte ou un fichier RAW. Elle prend le dernier numéro + 1. Tu peux aussi glisser-déposer des cartes sur la bande.' : 'Ouvrir une carte existante : une image de carte ou un fichier RAW (elle reste hors série)') + '">Ajouter une carte</button>' +
         // Point 143 : « Dupliquer pour la carte suivante » sort du menu Fichier.
         '<button type="button" class="sb-b" data-a="dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire">Dupliquer pour la carte suivante</button>' +
-        (fiche ? '<button type="button" class="sb-b" data-a="analyser" title="Analyse toutes les cartes de la bande (statistiques officielles, conseils) dans un panneau à droite de la carte (20 cartes au moins)">Analyser la série</button>' : '') +
+        (fiche ? '<button type="button" class="sb-b" data-a="analyser" title="Analyse toutes les cartes de la bande (statistiques officielles, conseils, plan d’action) dans une grande fenêtre (20 cartes au moins)">Analyser la série</button>' : '') +
         // Point 111 : une carte qui comble ce qui manque à la série (payant : bouton orange, prix en bas à droite).
         // Point 125 (habillage 8) : bouton gris qui ouvre la fenêtre de réglages ; le bouton orange de génération est dans la fenêtre.
         (fiche && window.TMSerieGen ? '<button type="button" class="sb-b sb-gen" data-a="generer" title="Ouvre une fenêtre : nombre de cartes à créer (1 = une seule, réglable), thème, puis génération (payante)">Générer une ou des cartes…</button>' : '') +
@@ -452,7 +452,7 @@
         (fiche ? '<button type="button" class="sb-b" data-a="plier" title="Replier ou déplier la bande des cartes de la série">' + (lsGet(LS_PLIE) === '1' ? 'Afficher la bande ▾' : 'Replier la bande ▴') + '</button>' : '') +
         (gen && gen.total ? '<span class="sb-gen-etat">' + esc(gen.texte) + ' <button type="button" class="sb-b" data-a="gen-stop">Arrêter</button></span>' : '');
       // Point 143 : l'alerte « la carte n° N n'existe pas » est dans Fichier, près de « Renuméroter la série ».
-      $('serie-bandeau').innerHTML = h;
+      $('serie-bandeau').innerHTML = h + filtreHtml(liste);
       // Bande.
       var bande = $('lot-bande'), montrer = !!fiche && lsGet(LS_PLIE) !== '1' && lsGet(LS_FERMEE) !== majus(fiche.code);
       var lotSansSerie = lot && !lot.code && lot.items.length > 1;
@@ -473,8 +473,8 @@
       var ancien = bande.querySelector('.lb-defile'), gauche = ancien ? ancien.scrollLeft : 0;
       bande.innerHTML = '<div class="lb-defile">' + html.join('') + '</div>';
       var defile = bande.querySelector('.lb-defile'); defile.scrollLeft = gauche;
-      surligner(null, true);
-      var cur = bande.querySelector('.lb-v.en-cours');
+      if (filtreActif()) bande.querySelectorAll('.lb-v').forEach(function (v) { v.classList.toggle('lb-cachee', !v.getAttribute('data-id') || cachee(v.getAttribute('data-id'))); });
+      var cur = bande.querySelector('.lb-v.en-cours:not(.lb-cachee)');
       if (cur) {
         var rc = cur.getBoundingClientRect(), rd = defile.getBoundingClientRect(), g0 = rc.left - rd.left + defile.scrollLeft, d0 = g0 + rc.width, vu0 = defile.scrollLeft, vu1 = vu0 + defile.clientWidth;
         if (g0 < vu0) defile.scrollLeft = Math.max(0, g0 - 6); else if (d0 > vu1) defile.scrollLeft = d0 - defile.clientWidth + 6;
@@ -512,15 +512,22 @@
     return '<div class="lb-v place ' + it.etat + '" title="' + esc(it.nom) + (it.err ? ' : ' + esc(it.err) : '') + '"><span class="lb-img">' + (it.vignette ? '<img alt="" src="' + it.vignette + '">' : '') +
       (it.etat === 'lecture' ? '<span class="as-spin"></span>' : it.etat === 'erreur' ? '<b class="lb-err">erreur</b>' : '') + '</span><span class="lb-nom">' + (c ? '<b>' + esc(c) + '</b> ' : '') + esc(it.nom) + '</span></div>';
   }
-  // Point 103 : cartes choisies par une ligne de l'analyse, entourées dans la bande (null = rien).
-  var _surl = null;
-  function surligner(ids, garder) {
-    if (!garder) _surl = ids && ids.length ? ids.slice() : null;
-    var b = $('lot-bande'); if (!b) return 0;
-    var n = 0;
-    b.querySelectorAll('.lb-v[data-id]').forEach(function (v) { var on = !!(_surl && _surl.indexOf(v.getAttribute('data-id')) >= 0); v.classList.toggle('sr-choisie', on); if (on) n++; });
-    if (!garder && _surl) { var p = b.querySelector('.lb-v.sr-choisie'); if (p && p.scrollIntoView) { try { p.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { console.warn('[TM]', e); } } }
-    return n;
+  // Point 345 : filtre de la bande, choisi dans l'analyse de la série (js/analyse-serie.js). Les autres cartes sont seulement
+  // cachées : rien n'est supprimé. f = { code, ids, pastilles: [{ cle, nom }], retirer(cle), tout() } ; null = tout montrer.
+  var _filtre = null;
+  function filtreActif() { return _filtre && vue.serie && majus(_filtre.code) === majus(vue.serie.code) ? _filtre : null; }
+  function cachee(id) { var f = filtreActif(); return !!f && f.ids.indexOf(id) < 0; }
+  function filtrer(f) {
+    var avant = _filtre; _filtre = f && f.pastilles && f.pastilles.length ? f : null;
+    if (_filtre && (!avant || avant.pastilles.length !== _filtre.pastilles.length)) { lsSet(LS_PLIE, null); lsSet(LS_FERMEE, null); var d = document.querySelector('#lot-bande .lb-defile'); if (d) d.scrollLeft = 0; }
+    if (avant || _filtre) majBande();
+  }
+  function filtreHtml(liste) {
+    var f = filtreActif(); if (!f) return '';
+    var n = liste.filter(function (c) { return !cachee(c.id); }).length;
+    return '<span class="sb-filtre"><b>' + n + ' carte' + (n > 1 ? 's' : '') + ' sur ' + liste.length + '</b>' + f.pastilles.map(function (p) {
+      return '<button type="button" class="sb-pastille" data-a="filtre-moins" data-f="' + esc(p.cle) + '" title="Retirer ce filtre">' + esc(p.nom) + ' ✕</button>'; }).join('') +
+      '<button type="button" class="sb-b" data-a="filtre-tout" title="Retire tous les filtres : toute la série revient dans la bande">Tout afficher</button></span>';
   }
   // Point 134 (habillage 9) : valider / dévalider une carte (bouton de Fichier ou V de sa vignette).
   function basculerValide(id) {
@@ -534,12 +541,11 @@
       return C().ecrireCarte(r).then(function () { if (oui) C().vientDEtreValidee(r); });
     }).then(majBande);
   }
-  // A2 (option de Paramètres) : après la coche verte, la prochaine carte non cochée de la série s'ouvre (en repartant du début
-  // de la bande s'il n'y en a plus après).
+  // Point 341 : après « Valider la carte », la carte suivante de la bande s'ouvre (la prochaine pas encore validée ; bande filtrée :
+  // la suivante du filtre). Après la dernière, rien ne se passe. Se coupe dans Paramètres.
   function ouvrirProchaine(id) {
-    var l = vue.cartes || [], i = -1; l.forEach(function (c, k) { if (c.id === id) i = k; });
-    var ordre = l.slice(i + 1).concat(l.slice(0, Math.max(0, i))), p = ordre.filter(function (c) { return !c.valide && c.id !== id; })[0];
-    if (!p) { if (l.length > 1) toast('Toutes les cartes de la série sont cochées.'); return; }
+    var l = vue.cartes || [], i = l.map(function (c) { return c.id; }).indexOf(id); if (i < 0) return;
+    var p = l.slice(i + 1).filter(function (c) { return !c.valide && !cachee(c.id); })[0]; if (!p) return;
     if (lot) lot.dernierAuto = null;
     return construire(p.id).then(function () { if (window.TMErgo && TMErgo.deselectAll) { TMErgo.deselectAll(); drawProject(); } });
   }
@@ -567,6 +573,8 @@
     else if (a === 'dupliquer') { if (C()) C().dupliquer(); }
     else if (a === 'plier') { lsSet(LS_PLIE, lsGet(LS_PLIE) === '1' ? null : '1'); reserver(); majBande(); }
     else if (a === 'analyser') analyserSerie();
+    else if (a === 'filtre-moins') { if (_filtre) _filtre.retirer(b.getAttribute('data-f')); }
+    else if (a === 'filtre-tout') { if (_filtre) _filtre.tout(); }
     else if (a === 'ajouter') ajouterUneCarte();
     else if (a === 'optimiser-ajout') TMOptim.ajouter();
     else if (a === 'optimiser') TMOptim.demarrer();
@@ -777,7 +785,7 @@
   }
 
   // ---------- Point 78 : flèches gauche / droite = carte précédente / suivante de la bande ----------
-  function ordreBande() { return Array.prototype.map.call(document.querySelectorAll('#lot-bande .lb-v[data-id]'), function (v) { return v.getAttribute('data-id'); }); }
+  function ordreBande() { return Array.prototype.map.call(document.querySelectorAll('#lot-bande .lb-v[data-id]:not(.lb-cachee), #lot-bande .lb-v.en-cours'), function (v) { return v.getAttribute('data-id'); }); }
   function rienDeSelectionne() {
     if (typeof selectedLayerId !== 'undefined' && selectedLayerId) return false;
     if (typeof keyFocusLayer !== 'undefined' && keyFocusLayer) return false;
@@ -1084,6 +1092,6 @@
   window.TMSeries = { importerFichiers: importerFichiers, importerDepuisMenu: importerDepuisMenu, ouvrir: ouvrirFenetre, enLot: enLot, construire: construire, convertirInconnues: convertirInconnues,
     numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande, ouvertureEnCours: function () { return !!_ouvr || _enLot > 0; },
     enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie,
-    ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, surligner: surligner, trous: trous,
+    ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, filtrer: filtrer, trous: trous,
     ouvrirDepuisBilan: ouvrirDepuisBilan, ajouterUneCarte: ajouterUneCarte, serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); }, MIN_ANALYSE: MIN_ANALYSE };
 })();

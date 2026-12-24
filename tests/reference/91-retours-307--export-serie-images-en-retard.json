@@ -6,6 +6,7 @@
    "16 fichiers enregistrés :",
    "8 images dans « Images »",
    "8 RAW dans « Projets »",
+   "Rien à faire, tu peux fermer.",
    "Fermer"
   ],
   "fondIntrouvable": {
@@ -14,9 +15,11 @@
     "0 fichier enregistré :",
     "0 image dans « Images »",
     "0 RAW dans « Projets »",
+    "2 lignes disent qu’un fichier n’a pas été enregistré : relance l’enregistrement après avoir regardé la raison.",
     "À regarder (2)",
     "B01 FOND 1 : une image du site ne s’est pas chargée (productionboxes/nxn)",
     "Export arrêté : 7 cartes non traitées",
+    "« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.",
     "Enregistrer la liste",
     "Réduire",
     "Fermer"
@@ -29,6 +32,7 @@
    "16 fichiers enregistrés :",
    "8 images dans « Images »",
    "8 RAW dans « Projets »",
+   "Rien à faire, tu peux fermer.",
    "Fermer"
   ],
   "retardees": true

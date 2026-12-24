@@ -811,11 +811,11 @@ function cardBrief(ct, kind) {
 // Point 145 (14 décembre, validé par Julien) : 10 titres par série, répartis par angle (l'angle n'est jamais affiché) :
 // 3 proches de l'orientation de l'auteur, 2 sur ce que fait la carte, 2 imagés, 2 inventés / futuristes, 1 décalé.
 // Exemple validé (3 Cités groupées, orientation « mégalopole ») : Hyperpole, Métropolis, Ville-monde / Triple Cité,
-// Mains jointes / L'Essaim, Éclosion / Néo-Tharsis, Marsopole / Embouteillage martien.
+// Mains jointes / Essaim, Éclosion / Néo-Tharsis, Marsopole / Embouteillage martien.
 var TITLE_ANGLES = [
   [3, 'proche', 'PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, du thème principal de la carte) : synonyme fort, variante, mot forgé sur la même racine'],
   [2, 'effet', 'CE QUE FAIT LA CARTE : le titre dit l’effet principal (ex. 3 Cités groupées → « Triple Cité », « Mains jointes »)'],
-  [2, 'image', 'IMAGÉS : une métaphore ou une image forte (ex. « L’Essaim », « Éclosion »)'],
+  [2, 'image', 'IMAGÉS : une métaphore ou une image forte (ex. « Essaim », « Éclosion »)'],
   [2, 'invente', 'INVENTÉS / FUTURISTES : un mot inventé ou une évocation de Mars et du futur (ex. « Néo-Tharsis », « Marsopole »)'],
   [1, 'decale', 'DÉCALÉ : un ton humoristique sobre et concret (ex. « Embouteillage martien »)']
 ];
@@ -852,7 +852,7 @@ var SYS = [
   'technique ou obscur, jamais une référence réelle lointaine). Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration',
   'et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan).',
   'Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les 10 titres d’une série sont TOUS différents',
-  '(pas 10 variantes du même mot). Pas de phrase d’explication : "idea" reste vide.',
+  '(pas 10 variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_ARTICLE,
   'CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline,',
   'Credicor, Guilde minière), jamais un titre de carte projet.',
   'TEXTES D’AMBIANCE (point 147) : chaque texte se rattache à un élément CONCRET de la carte (un effet, une ressource, une tuile, l’illustration, le titre) ;',
@@ -874,7 +874,7 @@ var SYS_IMG = [
   REF_RULE_FR
 ].join(' ');
 var SCHEMAS = {
-  t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea', 'angle'], properties: { title: { type: 'string' }, idea: { type: 'string' }, angle: { type: 'string' } } } } } },
+  t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'reference', 'idea', 'angle'], properties: { title: { type: 'string' }, reference: { type: 'boolean' }, idea: { type: 'string' }, angle: { type: 'string' } } } } } },
   f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone', 'angle'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: ['sérieux', 'ironique', 'humoristique'] }, angle: { type: 'string' } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
   c: { type: 'object', additionalProperties: false, required: ['ok', 'comment'], properties: { ok: { type: 'boolean' }, comment: { type: 'string' } } },
   lc: { type: 'object', additionalProperties: false, required: ['concepts'], properties: { concepts: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['motif', 'lien'], properties: { motif: { type: 'string' }, lien: { type: 'string' } } } } } },
@@ -944,6 +944,8 @@ function callClaude(kind, text) {
     return { j: j, cost: cost };
   });
 }
+// Titre reçu → titre affiché (point 342 : sans article au début ; un nom de corporation garde le sien).
+function titrePropose(x) { var t = String((x && x.title) || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, ''); return isCorp() ? t : sansArticle(t, x && x.reference); }
 function generate(kind, around, one) {
   var ct = E.cardTexts();
   if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes (ou écris un titre) : je lis la carte pour proposer.', true); return; }
@@ -955,7 +957,7 @@ function generate(kind, around, one) {
     // Point 220 : une seule proposition = posée tout de suite sur la carte et ajoutée en tête de la liste.
     if (one && (kind === 't' || kind === 'f')) {
       var x1 = kind === 't' ? (o.j.titles || [])[0] : (o.j.flavors || [])[0];
-      var t1 = x1 ? String(kind === 't' ? x1.title || '' : x1.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '') : '';
+      var t1 = !x1 ? '' : kind === 't' ? titrePropose(x1) : String(x1.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '');
       if (!t1) { saveW(); renderWritingKeep(); wst('Pas de proposition utilisable, réessaie.', true); return; }
       if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); noterVus('t', [{ t: t1 }]); hist('t', [t1]); }
       else { W.flavors = [{ t: t1, tone: x1.tone || '', angle: String(x1.angle || '') }].concat(W.flavors.filter(function (y) { return y.t !== t1; })); noterVus('f', [{ t: t1 }]); hist('f', [t1]); }
@@ -968,9 +970,9 @@ function generate(kind, around, one) {
     if (kind === 't') {
       // Point 180 : la proposition de départ reste en tête, les variantes suivent (point 137 : plus de cadenas sur les titres).
       var locked = around ? [around] : [];
-      var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: String(x.angle || ''),
+      var fresh = (o.j.titles || []).map(function (x, i) { return { t: titrePropose(x), idea: String(x.idea || ''), angle: String(x.angle || ''),
         variant: !!around }; })
-        .filter(function (x) { return x.t && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
+        .filter(function (x, i, l) { return x.t && !locked.concat(l.slice(0, i)).some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
       if (W.titles.length) W.prevT = W.titles.slice();   // point 164
       W.titles = locked.concat(fresh); noterVus('t', fresh); hist('t', fresh.map(function (x) { return x.t; }));
     } else if (kind === 'f') {
@@ -1018,7 +1020,7 @@ function lignesFr(lv) { return lv.min === lv.max ? 'exactement ' + lv.max + ' li
 function longueurRegle(lv) { var c = charsPerLine(); return lignesFr(lv) + ' sur la carte, soit entre ' + (lv.min > 1 ? Math.ceil(c * (lv.min - 1) * 1.12) : 10) + ' et ' + Math.floor(c * lv.max * 0.93) + ' caractères, espaces compris (une ligne ≈ ' + c + ' caractères)'; }
 function propositionsDe(k, j) {
   return ((k === 't' ? j.titles : j.flavors) || []).map(function (x) {
-    var t = String((k === 't' ? x.title : x.text) || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '');
+    var t = k === 't' ? titrePropose(x) : String(x.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '');
     return k === 't' ? { t: t, idea: String(x.idea || ''), angle: String(x.angle || '') } : { t: t, tone: x.tone || '', angle: String(x.angle || '') };
   }).filter(function (x) { return x.t; });
 }

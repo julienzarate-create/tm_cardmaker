@@ -54,7 +54,9 @@
     else if (!horsProjet && typeof spec.cout === 'number') o.besoins.push('Coût affiché visé : ' + spec.cout + ' M€ (entre ' + Math.max(0, spec.cout - 3) + ' et ' + (spec.cout + 3) + ' M€) : ajuste la puissance des effets pour que le barème donne ce coût');
     if (!horsProjet) o.besoins.push(spec.req ? 'Prérequis OBLIGATOIRE, de type « ' + spec.reqNom + ' »' : 'Pas de prérequis');
     if (!horsProjet) o.besoins.push(spec.pv ? 'La carte donne des PV' : 'La carte ne donne pas de PV');
-    if (spec.prod) o.besoins.push('La carte augmente au moins une production');
+    // Point 354 : carte type du plan d'action : UN seul type d'effet, celui qui manque à la série.
+    if (spec.effet) o.besoins.push('Effet principal IMPOSÉ : ' + spec.effet + '. C’est le seul type d’effet de la carte (carte simple : pas d’autre famille d’effet en plus, à part les PV s’ils sont demandés)');
+    else if (spec.prod) o.besoins.push('La carte augmente au moins une production');
     if (spec.libre) o.besoins.push('Réglages choisis par l’utilisateur dans la fenêtre « Générer une carte aléatoire » : ils sont prioritaires.');
     o.besoins.push('Cette carte est créée pour équilibrer la série « ' + (fiche.nom || fiche.code) + ' » : la couleur, les badges, le coût, le prérequis et les PV ci-dessus sont imposés. Tout le reste (thème, titre, effets précis, texte d’ambiance, illustration) est libre et doit être original et varié.');
     return o;

@@ -8,6 +8,15 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 // Mémoire du navigateur (localStorage) sans jamais planter : lsSet(k, null) efface ; renvoie false si l'écriture échoue (mémoire pleine).
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { if (v !== null && window.TMMemoire && /quota/i.test(e && e.name)) TMMemoire.echec(e); return false; } }
+// Point 342 : un titre PROPOSÉ par l'IA ne commence pas par un article (« Moulin à carbone », pas « Le moulin à carbone »), sauf s'il est
+// une référence ou une expression figée (« Les bronzés font du ski », « Le Caire »). Les titres déjà posés sur une carte n'y passent jamais.
+var REGLE_ARTICLE = 'ARTICLE : un titre ne commence PAS par un article (Le, La, Les, L’, Un, Une, Des) : « Moulin à carbone », « Dunes », « Orage », et non « Le moulin à carbone », « Les dunes », « L’orage ». ' +
+  'Seule exception : le titre reprend tel quel le nom d’une œuvre ou d’un lieu, ou une expression figée, qui perdrait son sens sans son article (« Les bronzés font du ski », « Le Caire ») : alors "reference" = true. Dans tous les autres cas "reference" = false.';
+function sansArticle(titre, reference) {
+  var t = String(titre || '').trim(); if (reference) return t;
+  var r = t.replace(/^(?:(?:les?|la|une?|des)\s+|l\s*['’]\s*)(?=\S)/i, '');
+  return r === t || !r ? t : r.charAt(0).toLocaleUpperCase('fr') + r.slice(1);
+}
 // Textes par défaut connus pour un rôle (« description », « flavor », « card_name », « effect_action »), en français et en anglais.
 function knownTexts(key) {
   var out = [];

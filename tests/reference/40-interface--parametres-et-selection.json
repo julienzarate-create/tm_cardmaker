@@ -89,7 +89,7 @@
    "1 : la suivante se prépare pendant que tu regardes",
    "0 : seulement la première",
    "Titre, ambiance et illustration préparés à l’avance pour la carte affichée, puis pour la carte suivante de la série. Valider la carte annule ce qui n’est pas commencé.",
-   "La coche verte (« terminée ») ouvre tout de suite la prochaine carte non cochée de la série",
+   "« Valider la carte » ouvre tout de suite la carte suivante de la bande (les cartes déjà validées sont sautées)",
    "Clés API",
    "Clé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambiance",
    "Clé OpenAI : illustrations",

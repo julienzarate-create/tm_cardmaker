@@ -45,9 +45,9 @@
    "position": -1,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Le Chant des mimes : prete",
+    "Chant des mimes : prete",
     "Caméléons moléculaires 2 : prete",
-    "Le Chant des mimes 2 : prete"
+    "Chant des mimes 2 : prete"
    ],
    "titre": "BACTÉRIES MIMÉTIQUES",
    "validee": false
@@ -100,9 +100,9 @@
    "position": 0,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Le Chant des mimes : prete",
+    "Chant des mimes : prete",
     "Caméléons moléculaires 2 : prete",
-    "Le Chant des mimes 2 : prete"
+    "Chant des mimes 2 : prete"
    ],
    "titre": "CAMÉLÉONS MOLÉCULAIRES",
    "validee": false
@@ -138,11 +138,11 @@
    "position": 1,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Le Chant des mimes : prete",
+    "Chant des mimes : prete",
     "Caméléons moléculaires 2 : prete",
-    "Le Chant des mimes 2 : prete"
+    "Chant des mimes 2 : prete"
    ],
-   "titre": "LE CHANT DES MIMES",
+   "titre": "CHANT DES MIMES",
    "validee": false
   },
   "uneSeuleAnnulation": 1,

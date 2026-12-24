@@ -28,19 +28,43 @@ const TAG_EN = { BUILDING: 'building', SPACE: 'space', SCIENCE: 'science', POWER
 function med(a) { a = a.slice().sort((x, y) => x - y); const n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : 0; }
 function r1(v) { return Math.round(v * 10) / 10; }
 function pc(n, t) { return t ? r1(n * 100 / t) : 0; }
-// Crans de paramètres globaux posés quand on JOUE la carte (pas les actions) : lus dans le texte français.
-function crans(c) {
-  if (!c) return 0;
-  let d = String(c.d || '').split(/Action\s*:/)[0], n = 0, m;
-  const re = /(température|oxygène|Vénus)\s+de\s+(\d+)/gi;
-  while ((m = re.exec(d))) n += Number(m[2]);
-  const oc = /(\d+|une|un)\s+tuiles?\s+Océan/gi;
-  while ((m = oc.exec(d))) n += /^\d+$/.test(m[1]) ? Number(m[1]) : 1;
-  if (/tuile Forêt/i.test(d) && !/oxygène\s+de/i.test(d)) n += 1;
-  return n;
+// Points 344, 352 et 355 (24 décembre) : ce que la carte fait QUAND ON LA JOUE, lu dans son texte anglais (français s'il manque) :
+// crans par paramètre, tuiles, gains, ressources retirées aux autres joueurs. Les actions (« Action: », « Spend… to… ») sont écartées.
+const NB = { a: 1, an: 1, une: 1, un: 1 };
+function nb(t) { return t === undefined ? 1 : NB[String(t).toLowerCase()] || Number(t) || 1; }
+function auJeu(r, c) {
+  const en = String(r['effet EN'] || '').split(' | ').filter((s) => !/^\(?\s*(action:|effect:|spend |pay |when )/i.test(s.trim())).join(' . ').replace(/\([^)]*VP[^)]*\)/g, '');
+  const fr = String((c && c.d) || r['effet FR'] || '').split(/(?:Action|Effet)\s*:/)[0], vide = !String(r['effet EN'] || '').trim();
+  const o = { temperature: 0, oxygene: 0, ocean: 0, venus: 0, foret: 0, ville: 0, speciale: 0, retire: {}, gains: {} };
+  let m;
+  const RES = { plant: 'plants', steel: 'steel', titanium: 'titanium', 'm€': 'megacredits', energy: 'energy', heat: 'heat', animal: 'animal', microbe: 'microbe', plante: 'plants', acier: 'steel', titane: 'titanium', énergie: 'energy', chaleur: 'heat' };
+  if (vide) {
+    if ((m = /température\s+de\s+(\d+)/i.exec(fr))) o.temperature = +m[1];
+    if (/tuile Capitale/i.test(fr)) o.ville = 1;
+  } else {
+    // Prérequis (« Requires… », « … must be… ») écartés : seules les phrases d'effet restent.
+    en.split(/\.\s+|\.$/).filter((s) => !/^\(?\s*requires|must be/i.test(s.trim())).forEach((s) => {
+      s = s.replace(/^[^,]*either /i, '');
+      if ((m = /(?:raise|increase|and)\s+(?:the )?temperature (?:level )?(\d+) steps?/i.exec(s))) o.temperature += +m[1];
+      if ((m = /(?:raise|increase|and)\s+oxygen (?:level )?(\d+) steps?/i.exec(s))) o.oxygene += +m[1];
+      if ((m = /(?:raise|increase)\s+(?:the )?venus (?:track )?(\d+) steps?/i.exec(s))) o.venus += +m[1];
+      if ((m = /place (?:1 colony and )?(an?|\d+) (?:extra )?ocean tiles?|and place (an?|\d+) ocean|\b(\d+) ocean tiles?$/i.exec(s))) o.ocean += nb(m[1] || m[2] || m[3]);
+      if (/place an? greenery tile/i.test(s)) o.foret += 1;
+      if (/place an? city tile/i.test(s)) o.ville += 1;
+      // Ressources retirées ou volées aux autres joueurs (« from any player », « from the owner of… »).
+      if (/\b(remove|steal)\b/i.test(s) && /any player|from the owner/i.test(s)) {
+        const re = /(\d+)\s*(plants?|steel|titanium|M€|energy|heat|animals?|microbes?)/gi;
+        while ((m = re.exec(s))) o.retire[RES[m[2].toLowerCase().replace(/s$/, '')]] = 1;
+      } else if (/\bgain\b/i.test(s)) {
+        const re = /(\d+)\s*(plants?|steel|titanium|M€|energy|heat)\b|(\d+)\s*(M€)/gi, g = s.slice(s.search(/\bgain\b/i));
+        while ((m = re.exec(g))) o.gains[RES[(m[2] || m[4]).toLowerCase().replace(/s$/, '')]] = 1;
+      }
+    });
+  }
+  return o;
 }
 function features(r) {
-  const c = OFF[cle(r['nom EN'])] || null, x = (c && c.x) || [];
+  const c = OFF[cle(r['nom EN'])] || null, x = (c && c.x) || [], j = auJeu(r, c);
   const tags = r['badges EN'].split(',').map((s) => TAG_EN[s.trim()]).filter(Boolean);
   if (r.type === 'rouge' && tags.indexOf('event') < 0) tags.push('event');
   // Carte absente de cartes_officielles.js (17 cartes de base) : éléments lus dans le texte français de la base CSV.
@@ -52,16 +76,21 @@ function features(r) {
   const pv = !!pvTxt;
   const f = {
     production: has(/^prod_(?!.*_neg$)/), pv: pv, parametres: has(/^(tr|temperature|oxygen|venus|ocean|greenery)$/),
-    ressources: has(/^(megacredits|steel|titanium|plants|energy|heat|card|res_)/), tuiles: has(/^(city|special_tile|colony)$/), moteur: has(/^eng_/) || (!!c && has(/^discount$/))
+    ressources: has(/^(megacredits|steel|titanium|plants|energy|heat|card|res_)/), tuiles: has(/^(city|special_tile|colony)$/) || j.ville > 0, moteur: has(/^eng_/) || (!!c && has(/^discount$/))
   };
-  const accel = f.parametres || has(/^(city|special_tile|colony)$/) || (pv && /^-?\d+$/.test(pvTxt) && Number(pvTxt) > 0);
+  const accel = f.parametres || f.tuiles || (pv && /^-?\d+$/.test(pvTxt) && Number(pvTxt) > 0);
   const invest = f.production || f.moteur || /resourcesHere/.test(pvTxt);
   const q = String(r['prérequis (code brut)'] || '');
   let req = '';
   if (q) req = /max/.test(q) ? 'maximum' : /tag:/.test(q) ? 'badges' : /temperature|oxygen|oceans|venus/.test(q) ? 'parametre' : /party|chairman|partyLeader/.test(q) ? 'turmoil' : /cities|colonies|greeneries/.test(q) ? 'tuiles' : 'autre';
   let pvK = '';
   if (pv) pvK = /resourcesHere/.test(pvTxt) ? 'ressource' : /^-/.test(pvTxt) ? 'negatif' : /^\d+$/.test(pvTxt) ? (Number(pvTxt) >= 3 ? '3+' : pvTxt) : 'autre';
-  return { tags, cout: Number(r['coût (M€)']) || 0, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, crans: crans(c || { d: r['effet FR'] }), trouvee: !!c };
+  return { tags, cout: Number(r['coût (M€)']) || 0, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
+    crans: j.temperature + j.oxygene + j.ocean + j.venus,
+    prod: ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'].filter((k) => x.indexOf('prod_' + k) >= 0),
+    pioche: x.indexOf('card') >= 0 || /\bdraw\b/i.test(String(r['effet EN'] || '')), action: x.indexOf('eng_action') >= 0,
+    pose: x.filter((k) => /^res_/.test(k)), prodAutres: /decrease any [^.]*production|-\d any [^.]*production|and any [^.]*production/i.test(String(r['effet EN'] || '')),
+    speciale: x.indexOf('special_tile') >= 0, pvFixe: /^-?\d+$/.test(pvTxt) ? Number(pvTxt) : 0 };
 }
 const out = {};
 let manquantes = 0;
@@ -83,7 +112,21 @@ Object.keys(REFS).forEach((k) => {
     couleur: { vert: pc(cnt((c) => c.couleur === 'vert'), n), bleu: pc(cnt((c) => c.couleur === 'bleu'), n), rouge: pc(cnt((c) => c.couleur === 'rouge'), n) },
     badgesParCarte: tagsN, profil, prerequis: { pct: pc(cnt((c) => !!c.req), n), types: reqT }, pv: { pct: pc(cnt((c) => !!c.pvK), n), types: pvD },
     acceleration: { accelere: pc(cnt((c) => c.famille === 'accelere'), n), neutre: pc(cnt((c) => c.famille === 'neutre'), n), investit: pc(cnt((c) => c.famille === 'investit'), n) },
-    crans: { total: crT, parCarte: Math.round(crT / n * 1000) / 1000 } };
+    crans: { total: crT, parCarte: r3(crT / n) },
+    // Points 344, 352 (g) et 355.
+    params: { temperature: par('temperature', L), oxygene: par('oxygene', L), ocean: par('ocean', L), venus: par('venus', L) },
+    prerequisMin: pc(cnt((c) => c.req && c.req !== 'maximum'), n), prerequisMax: reqT.maximum,
+    retire: { total: pc(cnt((c) => Object.keys(c.j.retire).length), n), production: pc(cnt((c) => c.prodAutres), n), types: types(['plants', 'energy', 'steel', 'titanium', 'megacredits', 'animal', 'microbe'], (c, t) => c.j.retire[t]) },
+    production: types(['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'], (c, t) => c.prod.indexOf(t) >= 0),
+    gains: { total: pc(cnt((c) => Object.keys(c.j.gains).length), n), types: types(['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'], (c, t) => c.j.gains[t]) },
+    pioche: pc(cnt((c) => c.pioche), n), action: pc(cnt((c) => c.action), n),
+    pose: { total: pc(cnt((c) => c.pose.length), n), types: types(['animal', 'microbe', 'floater'], (c, t) => c.pose.indexOf('res_' + t) >= 0) },
+    pvMoyen: r3(L.reduce((s, c) => s + c.pvFixe, 0) / n),
+    tuiles: { ville: pc(cnt((c) => c.j.ville > 0), n), speciale: pc(cnt((c) => c.speciale), n), foret: pc(cnt((c) => c.j.foret > 0), n) } };
+  function r3(v) { return Math.round(v * 1000) / 1000; }
+  function par(k, l) { return r3(l.reduce((s, c) => s + c.j[k], 0) / n); }
+  function types(ks, fn) { const o = {}; ks.forEach((t) => { o[t] = pc(cnt((c) => fn(c, t)), n); }); return o; }
+  if (process.env.DETAIL && k === 'tous') rows.filter((r) => REFS[k].indexOf(r.extension) >= 0).forEach((r) => { const c = features(r), j = c.j; console.log(r['nom EN'] + ' | ' + ['temperature', 'oxygene', 'ocean', 'venus', 'foret', 'ville'].filter((q) => j[q]).map((q) => q + ' ' + j[q]).join(', ') + ' | retire ' + Object.keys(j.retire) + ' | gains ' + Object.keys(j.gains) + ' | ' + (c.prodAutres ? 'prodAutres' : '') + (c.pioche ? ' pioche' : '')); });
 });
 // Tableau de Julien (13 décembre 2026, badges-officiels.md) : nombre de cartes par badge, colonnes du tableur.
 const JULIEN = {
@@ -97,7 +140,8 @@ const js = '// FICHIER FABRIQUÉ par tests/outils/reference-serie.js (ne pas mod
   '// « Analyse de série » (points 169 à 177). Cartes projet seulement (vertes, bleues, rouges) des boîtes : bp = Base + Ère des\n' +
   '// corporations + Prélude ; bv = bp + Vénus ; bc = bp + Colonies ; tous = bp + Vénus + Colonies. Pourcentages en %.\n' +
   '// badges = nombre de cartes par badge (tableau de Julien, badges-officiels.md) ; crans = crans de paramètres globaux posés\n' +
-  '// en jouant la carte (température, oxygène, Vénus, océans, forêts), lus dans le texte des cartes (estimation).\n' +
+  '// en jouant la carte (température, oxygène, Vénus, océans), lus dans le texte des cartes (estimation) ; params = crans par carte ;\n' +
+  '// retire = cartes qui retirent des ressources aux autres ; production, gains, pose, tuiles… en % des cartes ; pvMoyen = PV fixes par carte.\n' +
   'window.TM_REFERENCE_SERIE = ' + JSON.stringify(out, null, 1).replace(/\n\s*/g, ' ') + ';\n';
 fs.writeFileSync(path.join(__dirname, '../../equilibrage/reference-serie.js'), js);
 console.log('equilibrage/reference-serie.js écrit. Cartes sans éléments repérés : ' + manquantes);

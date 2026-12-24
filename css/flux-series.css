@@ -83,6 +83,9 @@ body #zone-rapide.cache, body #zone-rapide .cache.cache.cache { display: none; }
 body #zone-rapide .zr-bloc { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px; pointer-events: auto; }
 body #zone-rapide .as-btn { width: 100%; margin: 0; }
 body #zone-rapide .zr-duo { display: flex; gap: 5px; }
+/* Point 340 : chaque bloc défile dans son cadre quand la fenêtre est basse (hauteurs : borner(), js/zone-rapide.js). */
+body #zone-rapide .zr-avis, body #zone-rapide [data-z="image"], body #zone-rapide [data-z="texte"] { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+body #zone-rapide [data-z="image"] > * { flex-shrink: 0; }
 body #zone-rapide .zr-duo > * { flex: 1 1 0; min-width: 0; }
 body #zone-rapide .zr-duo > .zr-auto { flex: 1.7 1 0; white-space: nowrap; }   /* point 307 */
 body #zone-rapide .zr-idee { display: flex; gap: 4px; }
@@ -171,7 +174,9 @@ body #export-serie li { padding: 4px 7px; } body #export-serie li.ok { opacity: 
 body #export-serie .es-ouvrir { display: block; width: calc(100% + 14px); margin: -4px -7px; padding: 4px 7px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 body #export-serie .es-ouvrir b { color: #ffd257; text-decoration: underline; text-underline-offset: 2px; } body #export-serie .es-ouvrir:hover, body #export-serie .es-ouvrir:focus-visible { background: #ffffff1f; } body #export-serie .es-ouvrir.vue { background: #ffffff14; box-shadow: inset 3px 0 0 #ffd257; }
 body #export-serie .btn { display: block; margin: 8px 0 0 auto; }
-body #export-serie .es-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; } body #export-serie .es-actions .btn { margin: 0; }
+body #export-serie .es-quoi { margin: 8px 0 0; padding: 8px 10px; border-radius: 6px; background: #ffffff14; color: #fff; font-weight: 600; }
+body #export-serie.fini .es-quoi { background: #2f7d3a55; } body #export-serie .es-actions small { flex: 1 1 100%; color: #C9C2B5; font-size: 12.5px; }
+body #export-serie .es-actions { flex-wrap: wrap; display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; } body #export-serie .es-actions .btn { margin: 0; }
 body #export-serie.plie { width: auto; padding: 0; } body #export-serie .es-deplier { padding: 9px 14px; border: 0; background: none; color: #fff; font: 700 13.5px/1.2 Barlow, sans-serif; cursor: pointer; }
 body .lb-alerte { position: absolute; left: -2px; top: -2px; z-index: 2; width: 18px; height: 18px; border-radius: 9px; background: #d3261a; color: #fff; font: 700 13px/18px Barlow, sans-serif; text-align: center; box-shadow: 0 0 0 2px #000; } body .lb-alerte + .lb-att { left: 18px; }
 /* Point 333 : le bandeau « prête » d'une vignette ne prend jamais le clic de la coche, qui reste devant lui. */
