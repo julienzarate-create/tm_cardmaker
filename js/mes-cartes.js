@@ -152,7 +152,7 @@
   }
   // Ce qu'il y a à écrire pour la carte en cours, ou null (carte vide, déjà enregistrée, pas encore commencée).
   function aEcrire(force) {
-    if (suspendu || !courant || typeof lastAutoSave !== 'string' || !lastAutoSave) return null;
+    if (suspendu || ecritureSuspendue() || !courant || typeof lastAutoSave !== 'string' || !lastAutoSave) return null;
     var json = lastAutoSave, h = empreinte(json);
     if (!force && h === dernier) return null;
     var cal = calquesCourants();
@@ -268,10 +268,14 @@
     var avec = (calques || []).some(estImage);
     if (!avec) return false;
     var id = courant;
+    // Rien ne s'enregistre pendant la lecture (ecritureSuspendue) : sinon la carte sans son image remplacerait la bonne.
+    function finie() { _ecritureSuspendue.images = false; if (id !== courant && typeof autoSaveImmediately === 'function') autoSaveImmediately(); }
+    setTimeout(function () { if (!_ecritureSuspendue.images) return; toast('La lecture de l’illustration est trop longue : recharge le site (F5) pour la retrouver.'); finie(); }, 20000);
     lire('cartes', id).then(function (rec) {
       if (!rec || !rec.images || !Object.keys(rec.images).length) { toast('L’illustration de la carte n’a pas pu être retrouvée : remets-la avec « Illustration ».'); return; }
       return imagesDe(rec).then(function (images) {
         if (id !== courant) return;
+        _ecritureSuspendue.images = false;
         ouverture = id;
         var back = $('start-back'), etaitActif = back && !back.disabled;
         resetProject(false);
@@ -279,7 +283,7 @@
         if (back && etaitActif) back.disabled = false;
         dernier = null; enregistrer(true);
       });
-    }).catch(function (e) { console.warn('Reprise des images impossible', e); });
+    }).catch(function (e) { console.warn('Reprise des images impossible', e); }).then(finie);
     return true;
   }
 

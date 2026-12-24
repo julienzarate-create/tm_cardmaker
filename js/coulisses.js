@@ -39,6 +39,20 @@
   // Comme pour les essais automatiques : ni animation d'accueil, ni tutoriel de première visite, ni zoom automatique.
   Object.defineProperty(navigator, 'webdriver', { configurable: true, get: function () { return true; } });
 
+  // Point 308 (24 décembre 2026) : AUCUNE image ne peut manquer sur une carte exportée. Toute image demandée par le site, quelle qu'en
+  // soit la raison (icône, fond marron de la boîte de production, fond rouge « autre joueur », logo blanc, illustration…), est
+  // suivie ici : une carte n'est dessinée pour de bon que lorsqu'il n'en reste aucune en route.
+  var Origine = window.Image, enRoute = new Set(), ratees = new Set();
+  window.Image = function (w, h) {
+    var im = arguments.length > 1 ? new Origine(w, h) : arguments.length ? new Origine(w) : new Origine();
+    enRoute.add(im);
+    im.addEventListener('load', function () { enRoute.delete(im); });
+    im.addEventListener('error', function () { enRoute.delete(im); if (im.src.indexOf(location.origin) === 0) ratees.add(decodeURI(im.src.slice(location.origin.length))); });
+    return im;
+  };
+  window.Image.prototype = Origine.prototype;
+  function imagesLa() { var n = 0; enRoute.forEach(function (im) { if (!im.getAttribute('src') || im.complete) enRoute.delete(im); else n++; }); return n === 0; }
+
   // Appelé par js/export-serie.js. pret() : polices et icônes d'extension chargées. rendre(id) → { nom, nomRaw, image, raw, alertes }.
   function chargee(b) { return !!(b.obj && b.obj.complete); }
   function attendre(cond, max) { return new Promise(function (ok) { var t0 = performance.now(); (function b() { if (cond()) ok(true); else if (performance.now() - t0 > max) ok(false); else setTimeout(b, 50); })(); }); }
@@ -46,14 +60,81 @@
     if (window.TM_FICHIERS_RATES && window.TM_FICHIERS_RATES.length) return Promise.reject(new Error('un fichier du site ne s’est pas chargé'));
     if (!window.TMCartes || !window.TMExport || !window.TMNum) return Promise.reject(new Error('le site ne s’est pas chargé en entier'));
     hideStart();
-    var logos = blockList.filter(function (b) { return b.putUnder === 'icons_extensions' && !b.hidden; });
-    blockList.forEach(function (b, i) { if (logos.indexOf(b) >= 0 && !b.obj) fetchBlock(i); });
-    var polices = Promise.all(Array.from(document.fonts).map(function (f) { return f.load().catch(function () {}); }));
-    return Promise.all([Promise.race([polices, attendre(function () { return false; }, 15000)]), attendre(function () { return logos.every(chargee); }, 15000)]);
+    // Images qu'aucun calque ne porte (fonds cachés, logos d'extension) et polices des cartes : toutes là avant la première carte.
+    var avant = blockList.map(function (b, i) { return i; }).filter(function (i) { return blockList[i].hidden || blockList[i].putUnder === 'icons_extensions'; });
+    var polices = Array.from(document.fonts).filter(function (f) { return POLICES_CARTE.indexOf(f.family.replace(/["']/g, '')) >= 0; });
+    return Promise.all([precharger(avant, 3), Promise.all(polices.map(function (f) { return police(f); }))]);
   }
+  var POLICES_CARTE = ['Prototype', 'Pagella', 'RobotoCondensed'];
+  function precharger(l, essais) {
+    l.forEach(function (i) { var b = blockList[i]; if (!b.obj || (b.obj.complete && !b.obj.naturalWidth)) fetchBlock(i); });
+    return attendre(function () { return l.every(function (i) { return chargee(blockList[i]); }); }, 20000).then(function () {
+      var non = l.filter(function (i) { return !lisible(blockList[i]); });
+      if (!non.length) { ratees.clear(); return; }
+      if (essais > 1) return precharger(non, essais - 1);
+      throw new Error((non.length === 1 ? 'une image du site ne s’est pas chargée' : non.length + ' images du site ne se sont pas chargées') + ' (' + non.slice(0, 3).map(function (i) { return blockList[i].putUnder + '/' + blockList[i].src; }).join(', ') + ')');
+    });
+  }
+  function police(f) {
+    // Une police en erreur ne se relance pas dans la même page.
+    return f.load().catch(function () { throw new Error('la police ' + f.family.replace(/["']/g, '') + ' ne s’est pas chargée'); });
+  }
+  function lisible(b) { return !!(b.obj && b.obj.complete && b.obj.naturalWidth); }
+  // Polices des textes de la carte (une police du système n'a rien à charger).
+  function policesDeLaCarte() {
+    var d = {}; for (var k in aLayers) { var l = aLayers[k]; if (l && l.type === 'text') d[(l.style || 'normal') + ' ' + (l.weight || 'normal') + ' 28px "' + (l.font || 'Prototype') + '"'] = l.font; }
+    return Promise.all(Object.keys(d).map(function (f) { return document.fonts.load(f).catch(function () { throw new Error('la police ' + d[f] + ' ne s’est pas chargée'); }); }));
+  }
+
+  // ---------- Contrôle de l'image, sur place (pixels comparés dans le navigateur, sans IA) ----------
+  var L_PHOTO = 600, COTE = 10;   // photo de la carte en 600 px de large, comparée par carrés de 10 px
+  function reduire(src, sx, sy, sw, sh) {
+    var c = document.createElement('canvas'); c.width = L_PHOTO; c.height = Math.round(L_PHOTO * sh / sw);
+    var g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    return g.getImageData(0, 0, c.width, c.height);
+  }
+  function photo() { return withCleanCanvas(function () { var c = document.getElementById('cmcanvas'); return reduire(c, 0, 0, c.width, c.height); }); }
+  // Nombre de carrés dont la couleur moyenne change vraiment (un grain de JPEG ou un contour plus doux ne compte pas).
+  function ecart(a, b, seuil) {
+    if (a.width !== b.width || Math.abs(a.height - b.height) > 2) return Infinity;
+    var n = 0, W = a.width, H = Math.min(a.height, b.height);
+    for (var y = 0; y + COTE <= H; y += COTE) for (var x = 0; x + COTE <= W; x += COTE) {
+      var d = [0, 0, 0];
+      for (var j = 0; j < COTE; j++) for (var i = 0; i < COTE; i++) { var o = ((y + j) * W + x + i) * 4; for (var k = 0; k < 3; k++) d[k] += a.data[o + k] - b.data[o + k]; }
+      if (Math.max(Math.abs(d[0]), Math.abs(d[1]), Math.abs(d[2])) / (COTE * COTE) > seuil) n++;
+    }
+    return n;
+  }
+  function memeDessin(a, b) { if (a.data.length !== b.data.length) return false; for (var i = 0; i < a.data.length; i++) if (a.data[i] !== b.data[i]) return false; return true; }
+  function lireImage(src) { return new Promise(function (ok, ko) { var im = new Origine(); im.onload = function () { ok(im); }; im.onerror = function () { ko(new Error('l’image enregistrée est illisible')); }; im.src = src; }); }
+  // Le fichier lui-même est relu : la carte qu'il contient doit être celle qu'on vient de dessiner.
+  function relire(blob, vue) {
+    var u = URL.createObjectURL(blob), b = aLayers.dragdropdiv0, X = TMExport.cadre();
+    return lireImage(u).then(function (im) { return ecart(reduire(im, X ? X.ox : 0, X ? X.oy : 0, X ? b.width * X.k : im.naturalWidth, X ? b.height * X.k : im.naturalHeight), vue, 24) <= 2; }).finally(function () { URL.revokeObjectURL(u); });
+  }
+  // Dessine jusqu'à ce que plus rien ne soit en route et que deux dessins de suite soient identiques. Rend la dernière photo.
+  function stable(essais) {
+    var avant = null;
+    return (function tour(k) {
+      drawProject();   // un dessin peut lui-même demander une image
+      return attendre(imagesLa, 25000).then(function (ok) {
+        if (!ok) throw new Error('une image met trop longtemps à se charger');
+        if (ratees.size) { var r = Array.from(ratees); ratees.clear(); throw new Error('une image du site ne s’est pas chargée (' + r[0].replace(/^\//, '') + ')'); }
+        var vue = photo(), pareil = avant && imagesLa() && memeDessin(avant, vue);
+        if (pareil) return vue;
+        avant = vue;
+        if (k <= 0) throw new Error('le dessin de la carte change encore');
+        return new Promise(function (r) { setTimeout(r, 60); }).then(function () { return tour(k - 1); });
+      });
+    })(essais);
+  }
+
   function rendre(id) {
-    var alertes = [], C = window.TMCartes;
+    var alertes = [], C = window.TMCartes, fiche = null, vue = null, o = null;
+    ratees.clear();
     return C.lire(id).then(function (rec) {
+      fiche = rec;
       if (!rec) throw new Error('la carte n’existe plus');
       // Rien de la carte précédente ne reste en mémoire (une série peut compter plus de cent illustrations).
       resetProject(false); userImageList.length = 0;
@@ -66,9 +147,17 @@
     }).then(function (r) {
       var cassee = false; for (var k in aLayers) { var l = aLayers[k], b = l && l.type === 'block' ? blockList[l.iNum] : null; if (b && !(chargee(b) && b.obj.naturalWidth)) cassee = true; }
       if (!r[0] || cassee) throw new Error('une icône ou une image du site ne s’est pas chargée');
-      var o = { nom: TMNum.nomFichier('CARTE'), nomRaw: TMNum.nomFichier('RAW'), alertes: alertes };
-      return TMExport.imageBlob(true).then(function (b) { o.image = b; return TMExport.rawBlob(true); }).then(function (b) { o.raw = b; return o; });
-    });
+      if (_ecritureSuspendue.erreur) throw new Error('la carte ne s’est pas ouverte en entier');
+      return policesDeLaCarte();
+    }).then(function () { return stable(8); }).then(function (v) {
+      vue = v; o = { nom: TMNum.nomFichier('CARTE'), nomRaw: TMNum.nomFichier('RAW'), alertes: alertes, ecart: false };
+      return TMExport.imageBlob(true);
+    }).then(function (b) { o.image = b; return relire(b, vue); }).then(function (bon) {
+      if (!bon) throw new Error('l’image enregistrée ne correspond pas à la carte');
+      // La même carte que dans « Mes cartes » ? (carte lue mais jamais ouverte : sa vignette est l'image d'origine, rien à comparer)
+      if (!fiche.vignette || fiche.attente || alertes.length) return;
+      return lireImage(fiche.vignette).then(function (im) { o.ecart = ecart(reduire(im, 0, 0, im.naturalWidth, im.naturalHeight), vue, 24) > 3; }, function () { o.ecart = true; });
+    }).then(function () { return TMExport.rawBlob(true); }).then(function (b) { o.raw = b; return o; });
   }
   window.TMCoulisses = { pret: pret, rendre: rendre };
 })();

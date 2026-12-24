@@ -116,7 +116,14 @@ function messageOuverture() {
   window.TM_DERNIER_MESSAGE = m.join(" ");
   if (window.TMErgo && TMErgo.toast) TMErgo.toast(m.join(" ")); else console.warn(m.join(" "));
 }
+// 24 décembre 2026 (carte abîmée après Ctrl + F5) : une carte ouverte en partie ne remplace JAMAIS la bonne version gardée. Rien
+// n'est écrit (sauvegarde automatique et « Mes cartes ») tant que la carte en cours n'est pas entièrement de retour :
+//  demarrage : tous les fichiers du site ne sont pas encore là ; images : l'illustration est en cours de lecture ;
+//  erreur : la carte ne s'est pas ouverte en entier (levé par l'ouverture d'une autre carte).
+var _ecritureSuspendue = { demarrage: false, images: false, erreur: false };
+function ecritureSuspendue() { return _ecritureSuspendue.demarrage || _ecritureSuspendue.images || _ecritureSuspendue.erreur; }
 function autoSave(layers) {
+  if (ecritureSuspendue()) return;
   // Insérer un objet sentinelle en tête pour marquer les fichiers de notre fork
   // Tête : marque de ce site, version du format (point 156b), série et numéro de la carte (point 156).
   var tete = {_jz:1, v:FORMAT_RAW}, num = window.TMNum ? TMNum.tete() : {};
@@ -351,6 +358,7 @@ function onBlockLoad() {
 // ============================================================
 // RESET / INITIALISATION
 // ============================================================
+// loadautosave : true = reprendre la carte en cours ; "attendre" = page vide, la carte sera reprise par js/editeur/demarrage.js.
 function resetProject(loadautosave) {
   document.getElementById("layerlist").innerHTML = "";
   ddcount = 0; aLayers = {}; tagCount = 0;
@@ -375,12 +383,14 @@ function resetProject(loadautosave) {
 function allLoadingDone(loadautosave) {
   document.getElementById("loadprogress").style.display = "none";
   document.getElementById("cmcanvas").style.display = "block";
+  if (loadautosave === "attendre") return;
   try {
     if (loadautosave) {
       // La sentinelle _jz (fichier de ce site) est reconnue et retirée par loadFrom.
       // Audit A1 : les images (illustration…) ne sont pas dans la sauvegarde automatique ; « Mes cartes » les rend juste après.
       var sauve = JSON.parse(localStorage.getItem("autosave"));
       _imagesReprises = !!(window.TMCartes && sauve && TMCartes.reprendreImages(sauve));
+      _ecritureSuspendue.images = _imagesReprises;
       loadFrom(sauve, true);
       // Une carte en cours a été rechargée (F5, réouverture du site) : l'écran d'accueil propose d'y revenir.
       var back = document.getElementById("start-back");
@@ -404,6 +414,7 @@ function allLoadingDone(loadautosave) {
 function loadFrom(saved, autoload, origine) {
   reloading    = true;
   unreloadable = false;
+  _ecritureSuspendue.erreur = false;
   if (origine === "modele") _versionLue = FORMAT_RAW;
   else if (origine !== "natif") _versionLue = saved && saved.length && saved[0] && saved[0]._jz ? (typeof saved[0].v === "number" ? saved[0].v : 1) : 1;
   if (origine === "modele") {
@@ -498,6 +509,8 @@ function loadFrom(saved, autoload, origine) {
     }
   } catch(e) {
     console.warn("Erreur lors du chargement :", e);
+    _ecritureSuspendue.erreur = true;
+    toastOuConsole("La carte ne s’est pas ouverte en entier. La version gardée n’a pas été touchée : recharge le site (F5).");
   }
   if (unreloadable && !_imagesReprises) toastOuConsole(t("alert_local_files"));
   _imagesReprises = false;

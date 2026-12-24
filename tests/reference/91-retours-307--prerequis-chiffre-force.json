@@ -1,0 +1,30 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "auto": {
+   "bouton": "Affichage auto",
+   "encadre": 286,
+   "largeur": 170,
+   "texte": "(Nécessite au maximum 3 tuiles Océan en jeu.)"
+  },
+  "chiffre": {
+   "bouton": "En chiffre",
+   "encadre": 203,
+   "largeur": 80,
+   "texte": "(Nécessite au maximum 3 tuiles Océan en jeu.)"
+  },
+  "icones": {
+   "bouton": "En icônes",
+   "encadre": 286,
+   "largeur": 170,
+   "texte": "(Nécessite au maximum 3 tuiles Océan en jeu.)"
+  },
+  "sauve": "chiffre",
+  "un": {
+   "bouton": null,
+   "encadre": 168,
+   "largeur": 52,
+   "texte": "(Nécessite au maximum 1 tuile Océan en jeu.)"
+  }
+ }
+}

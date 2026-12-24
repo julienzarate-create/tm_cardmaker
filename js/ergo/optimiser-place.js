@@ -384,7 +384,7 @@
   function enChiffres() {
     var fait = [];
     bodyIconIds().forEach(function (id) {
-      var l = L(id); if (!l || l.type !== "block" || !l._sm || l._sm.g || l._sm.aff || !affOk(l) || smCount(l) < 2) return;
+      var l = L(id); if (!l || l.type !== "block" || !l._sm || l._sm.g || l._sm.aff || l._inReq || !affOk(l) || smCount(l) < 2) return;
       if (l._vertPlace) { delete l._sm.vert; delete l._vertPlace; vertSync(l); }
       l._sm.aff = "chiffre"; l._affPlace = true; l.width = smartWidth(l); fait.push(l);
     });
