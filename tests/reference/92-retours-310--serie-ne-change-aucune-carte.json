@@ -1,0 +1,27 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bilan": [
+   "9 cartes enregistrées et vérifiées",
+   "18 fichiers enregistrés :",
+   "9 images dans « Images »",
+   "9 RAW dans « Projets »",
+   "Fermer"
+  ],
+  "calquesIdentiques": true,
+  "carteAbimee": [
+   "8 cartes sur 9 enregistrées et vérifiées",
+   "18 fichiers enregistrés :",
+   "9 images dans « Images »",
+   "9 RAW dans « Projets »",
+   "À regarder (2)",
+   "B79 CONTRÔLE THERMIQUE : enregistrée, mais l’encadré du prérequis du haut manque déjà dans la carte de « Mes cartes »",
+   "B79 CONTRÔLE THERMIQUE : enregistrée, mais la vignette de « Mes cartes » montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+   "Fermer"
+  ],
+  "cartes": 9,
+  "ecranIdentique": true,
+  "fichesIdentiques": true,
+  "rawIdentiques": []
+ }
+}

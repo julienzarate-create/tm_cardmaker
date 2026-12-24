@@ -7,10 +7,6 @@
     "templates/green_normal"
    ],
    [
-    "ancien 38",
-    "requisites/normal"
-   ],
-   [
     "ancien 30",
     "parties/transhumanists"
    ],
@@ -23,8 +19,28 @@
     "productionboxes/nxn"
    ],
    [
+    "ancien 33",
+    "requisites/max_big"
+   ],
+   [
+    "ancien 34",
+    "requisites/min_medium"
+   ],
+   [
+    "ancien 35",
+    "requisites/normal"
+   ],
+   [
     "ancien 36",
     "resources/animal"
+   ],
+   [
+    "ancien 37",
+    "requisites/min_medium"
+   ],
+   [
+    "ancien 38",
+    "requisites/normal"
    ],
    [
     "ancien 39",
@@ -203,6 +219,30 @@
     "tiles/trade"
    ],
    [
+    "ancien 83",
+    "VPs/1_for"
+   ],
+   [
+    "ancien 84",
+    "VPs/1"
+   ],
+   [
+    "ancien 85",
+    "VPs/2_for"
+   ],
+   [
+    "ancien 86",
+    "VPs/2"
+   ],
+   [
+    "ancien 87",
+    "VPs/3"
+   ],
+   [
+    "ancien 88",
+    "VPs/4"
+   ],
+   [
     "ancien 89",
     "VPs/5"
    ],
@@ -278,23 +318,6 @@
     },
     {
      "calque": {
-      "_appliedPreset": "No Req",
-      "_hidePresetMenu": true,
-      "element": "requisites/normal",
-      "height": 60,
-      "locked": true,
-      "name": "ancien 38",
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 60,
-      "x": 540,
-      "y": 250
-     },
-     "id": "dragdropdiv10",
-     "nom": "ancien 38"
-    },
-    {
-     "calque": {
       "_appliedPreset": null,
       "_partySrc": true,
       "element": "parties/transhumanists",
@@ -341,6 +364,61 @@
     },
     {
      "calque": {
+      "_appliedPreset": "Max",
+      "_hidePresetMenu": true,
+      "element": "requisites/max_big",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "ancien 33",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 215,
+      "y": 250
+     },
+     "id": "dragdropdiv5",
+     "nom": "ancien 33"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "element": "requisites/min_medium",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "ancien 34",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 280,
+      "y": 250
+     },
+     "id": "dragdropdiv6",
+     "nom": "ancien 34"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 35",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 345,
+      "y": 250
+     },
+     "id": "dragdropdiv7",
+     "nom": "ancien 35"
+    },
+    {
+     "calque": {
       "_appliedPreset": null,
       "_hidePresetMenu": true,
       "_resSrc": "animal",
@@ -357,6 +435,42 @@
      },
      "id": "dragdropdiv8",
      "nom": "ancien 36"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "element": "requisites/min_medium",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "ancien 37",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 475,
+      "y": 250
+     },
+     "id": "dragdropdiv9",
+     "nom": "ancien 37"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 38",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 540,
+      "y": 250
+     },
+     "id": "dragdropdiv10",
+     "nom": "ancien 38"
     },
     {
      "calque": {
@@ -1194,6 +1308,114 @@
      "calque": {
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
+      "_vpSrc": "1_for",
+      "element": "VPs/1_for",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 83",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 345,
+      "y": 510
+     },
+     "id": "dragdropdiv55",
+     "nom": "ancien 83"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "element": "VPs/1",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 84",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 410,
+      "y": 510
+     },
+     "id": "dragdropdiv56",
+     "nom": "ancien 84"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "2_for",
+      "element": "VPs/2_for",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 85",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 475,
+      "y": 510
+     },
+     "id": "dragdropdiv57",
+     "nom": "ancien 85"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "2",
+      "element": "VPs/2",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 86",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 540,
+      "y": 510
+     },
+     "id": "dragdropdiv58",
+     "nom": "ancien 86"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "3",
+      "element": "VPs/3",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 87",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 605,
+      "y": 510
+     },
+     "id": "dragdropdiv59",
+     "nom": "ancien 87"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "4",
+      "element": "VPs/4",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 88",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 670,
+      "y": 510
+     },
+     "id": "dragdropdiv60",
+     "nom": "ancien 88"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
       "_vpSrc": "5",
       "element": "VPs/5",
       "height": 60,
@@ -1406,7 +1628,7 @@
       {
        "adj": null,
        "detail": "-5 × 5 M€",
-       "id": "dragdropdiv61",
+       "id": "dragdropdiv55",
        "key": "vp",
        "label": "-5 PV",
        "manual": false,
@@ -1454,7 +1676,7 @@
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv61",
+        "id": "dragdropdiv55",
         "key": "vp",
         "label": "-5 PV",
         "qty": -5

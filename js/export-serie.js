@@ -66,7 +66,7 @@
         function encore() { if (moi.annule) return null; fermer(); avancer(i + 1, cartes.length, nomDe(c) + ' : deuxième dessin…'); return coulisses().then(function (n) { return moi.annule ? null : dessin(n); }); }
         return dessin(f).then(function (r) { return r.ecart ? encore().catch(function () { return r; }) : r; }, encore).then(function (r) {
           if (moi.annule || !r) return;
-          if (r.ecart) r.alertes.push('différente de sa vignette dans « Mes cartes » : compare les deux (la vignette est peut-être ancienne)');
+          if (r.ecart) r.alertes.push('la vignette de « Mes cartes » montre autre chose ' + r.ecart + ' (vignette peut-être ancienne : ouvre la carte pour vérifier)');
           return traiter(r, c).then(function () { res.ok++; if (!r.alertes.length) res.sures++; r.alertes.forEach(function (a) { res.erreurs.push(nomDe(c) + ' : enregistrée, mais ' + a); }); });
         });
       }).catch(function (e) {
@@ -194,5 +194,5 @@
       .then(function (ok) { if (ok && !occupe()) return lancerZip(cartes, 'SERIE_' + code, false, true); });
   }
 
-  window.TMExportSerie = { serie: serie, enZip: enZip, enCours: function () { return !!enCours; } };
+  window.TMExportSerie = { serie: serie, enZip: enZip, ouvrirCoulisses: ouvrirCoulisses, enCours: function () { return !!enCours; } };
 })();

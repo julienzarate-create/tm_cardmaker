@@ -218,15 +218,9 @@ E.afterAddBlockCore = function (id, layer, b) {
   fixDescription();
 };
 function clearReq() {
-  // Point 68 (habillage 5) : une icône marquée « dans le prérequis » mais qui n'est plus dans la case (badge glissé ailleurs,
-  // ancien projet) perd seulement la marque : « Sans prérequis » ne supprime que ce qui est vraiment dans la case.
-  var box = reqBoxLayer();
+  // Les icônes marquées « dans le prérequis » mais posées ailleurs ont déjà perdu la marque (point 68, puis E.libererHorsPrerequis).
   ids().forEach(function (id) {
     var l = L(id); if (!l) return;
-    if (l._inReq && box && l.type !== "production" && !(l._sm && l._sm.g)) {
-      var r0 = rectOf(l);
-      if (!inBox(box, r0.x + r0.w / 2, r0.y + r0.h / 2)) { l._inReq = false; return; }
-    }
     if (l._inReq || l.role === "req") {
       if (l.type === "production") members(l).forEach(function (m) { removeLayer(m); });
       astsOf(l).forEach(function (a) { removeLayer(idOf(a)); });

@@ -92,30 +92,37 @@ module.exports = [
     }
     return out;
   } },
-  // 309 : la minute d'accueil. Tout avance ensemble, plafonds tenus, tirages différents, chaque événement finit par sortir.
+  // 309, 314 à 316 : les deux minutes d'accueil, « Zone nucléaire » au milieu, puis un état final qui ne change plus. Tout avance ensemble, plafonds tenus, tirages différents, chaque événement finit par sortir.
   { nom: 'accueil-programme-des-evenements', page: async () => {
     const E = TMEvenements, out = { duree: TMAstres.DUREE, etapes: {} };
-    [0, 10, 20, 30, 40, 52, 57.5, 58, 59.9].forEach(s => { const e = TMAstres.etapes(s), o = {}; Object.keys(e).forEach(k => { o[k] = Math.round(e[k] * 100) / 100; }); out.etapes[s] = o; });
-    const vus = {}, ordres = {}; let nMin = 99, nMax = 0, effets = 0, chutes = 0, tard = 0, sansFin = 0;
+    [0, 20, 40, 60, 80, 104, 120, 300, 5000].forEach(s => { const e = TMAstres.etapes(s), o = {}; Object.keys(e).forEach(k => { o[k] = Math.round(e[k] * 100) / 100; }); out.etapes[s] = o; });
+    const vus = {}, ordres = {}; let nMin = 99, nMax = 0, effets = 0, chutes = 0, tard = 0, sansFin = 0, finTard = 0, bombe = [999, 0], voisin = 99, impacts = [99, 0];
     for (let g = 0; g < 400; g++) {
-      const P = E.programme(g, 0.3, 0.0044); nMin = Math.min(nMin, P.length); nMax = Math.max(nMax, P.length); ordres[P.map(e => e.nom).join()] = 1; P.forEach(e => { vus[e.nom] = 1; tard = Math.max(tard, e.t0); });
+      const P = E.programme(g, 0.3, 0.0044); nMin = Math.min(nMin, P.length); nMax = Math.max(nMax, P.length); ordres[P.map(e => e.nom).join()] = 1; P.forEach(e => { vus[e.nom] = 1; tard = Math.max(tard, e.t0); if (!e.reste) finTard = Math.max(finTard, e.t0 + e.duree); });
+      const B = P.filter(e => e.nom === 'Zone nucléaire'), I = P.filter(e => e.f === 'chute' || e.f === 'deimos').length; if (B.length !== 1) sansFin++; bombe = [Math.min(bombe[0], B[0].t0), Math.max(bombe[1], B[0].t0)]; impacts = [Math.min(impacts[0], I), Math.max(impacts[1], I)];
+      P.forEach(e => { if (e.t0 > B[0].t0) voisin = Math.min(voisin, e.t0 - B[0].t0); });
       if (new Set(P.map(e => e.nom)).size !== P.length) sansFin++;
-      for (let t = 0; t < 60; t += 0.5) { const c = E.enCours(P, t); effets = Math.max(effets, c.length); chutes = Math.max(chutes, c.filter(e => e.f === 'chute' || e.f === 'deimos').length); }
+      for (let t = 0; t < 120; t += 0.5) { const c = E.enCours(P, t); effets = Math.max(effets, c.length); chutes = Math.max(chutes, c.filter(e => e.f === 'chute' || e.f === 'deimos').length); }
     }
     out.evenementsParBoucle = [nMin, nMax]; out.jamaisSortis = E.catalogue.map(e => e.nom).filter(n => !vus[n]); out.catalogue = E.catalogue.length; out.ordresDifferents = Object.keys(ordres).length; out.doublons = sansFin;
-    out.plafonds = { effets: effets <= E.MAX_EFFETS, chutes: chutes <= E.MAX_CHUTES }; out.finiAvantLaPoussiere = tard < 54;
+    out.plafonds = { effets: effets <= E.MAX_EFFETS, chutes: chutes <= E.MAX_CHUTES }; out.plusRienNeDemarreApres = Math.ceil(tard); out.toutEstFiniA120s = finTard <= 120;
+    out.zoneNucleaire = { entre: bombe.map(Math.round), secondesSansAutreDepart: Math.floor(voisin) }; out.impacts = impacts;
     return out;
   } },
-  // 309 : rien ne tourne dans l'éditeur ni avec « Animation réduite » ; l'accueil s'affiche sans attendre les planètes ;
+  // 309 : rien ne tourne dans l'éditeur ni avec « Animation réduite » ; 313 : la vitesse lumière attend les planètes, puis tout est en place d'un coup ;
   // le menu ne passe jamais sous Mars (écran large). Le navigateur se présente ici comme celui d'une personne.
   { nom: 'accueil-anime-arrets-et-place', nouvellePage: true, noeud: async page => {
     const c = await page.context().browser().newContext({ viewport: { width: 1366, height: 700 } }), p = await c.newPage(), out = {}, erreurs = []; p.on('pageerror', e => erreurs.push(e.message));
     try {
       await p.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); const r = window.requestAnimationFrame; window.__raf = 0; window.requestAnimationFrame = f => { if (f.name === 'boucle') window.__raf++; return r.call(window, f); }; });
-      // Les photos de Mars n'arrivent qu'après 4 secondes : l'accueil ne les attend pas.
+      // Les photos de Mars traînent : on reste en vitesse lumière, sans menu ni astre.
       let lacher; const attente = new Promise(ok => { lacher = ok; }); await p.route('**/images/accueil/mars-*', async r => { await attente; await r.continue(); });
       await p.goto(page.url().split('?')[0]); await p.waitForFunction(() => document.documentElement.classList.contains('tm-pret'));
-      out.afficheSansMars = await p.evaluate(() => !document.querySelector('.ac-astres-prets')); lacher();
+      await p.waitForTimeout(1600);
+      out.vitesseLumiereSansMars = await p.evaluate(() => !document.querySelector('.ac-astres-prets') && !document.querySelector('.ac-arrive') && getComputedStyle(document.querySelector('.ac-menu')).visibility); lacher();
+      // À l'arrêt : planètes et lunes toutes visibles, sans aucun fondu.
+      await p.waitForFunction(() => document.querySelector('.ac-arrive') && !document.querySelector('.ac-fond').style.opacity, null, { timeout: 30000 });
+      out.aLArret = await p.evaluate(() => ['.ac-mars-boite', '.ac-mars-gl', '.ac-jupiter', '.ac-venus', '.ac-soleil', '.ac-fond', '.ac-impacts'].map(s => { const e = getComputedStyle(document.querySelector(s)); return s + ' ' + e.opacity + ' ' + e.transitionDuration; }));
       await p.waitForSelector('.ac-astres-prets', { state: 'attached', timeout: 30000 }); await p.waitForFunction(() => !document.querySelector('.ac-intro')); await p.waitForTimeout(500);   // arrivée finie
       const compte = async ms => { const a = await p.evaluate(() => window.__raf); await p.waitForTimeout(ms); return (await p.evaluate(() => window.__raf)) - a > 0; };
       out.menuHorsDeMars = await p.evaluate(() => { const m = document.querySelector('.ac-mars-boite').getBoundingClientRect(); return [...document.querySelectorAll('.ac-menu .sbtn')].every(b => b.getBoundingClientRect().right < m.left) && document.querySelector('.start-grand-logo').getBoundingClientRect().left < 60; });
@@ -129,3 +136,4 @@ module.exports = [
     return out;
   } }
 ];
+module.exports.outils = { exporter, CARTES };

@@ -26,7 +26,7 @@ function calquesAuto() {
   try { if (window.TMErgo && TMErgo.roles) r = TMErgo.roles(); } catch (e) { console.warn("[TM]", e); }
   CALQUES_ROLES_AUTO.forEach(function (k) { if (r[k]) out[r[k]] = 1; });
   // Case « pas de prérequis » des modèles (verrouillée, réglée par le site).
-  Object.keys(aLayers).forEach(function (id) { var l = aLayers[id]; if (l && l.type === "block" && blockList[l.iNum] && blockList[l.iNum].putUnder === "requisites") out[id] = 1; });
+  Object.keys(aLayers).forEach(function (id) { var l = aLayers[id]; if (l && l.type === "block" && blockList[l.iNum] && blockList[l.iNum].putUnder === "requisites" && !l._reqLibre) out[id] = 1; });   // un encadré posé à la main (point 311) reste visible : il s’ordonne comme les autres
   return out;
 }
 function majBoutonModeCalques() {
@@ -49,6 +49,7 @@ function majVueCalques() {
   for (var i = 0; i < kids.length; i++) {
     var ch = kids[i], l = aLayers[ch.id]; if (!l) continue;
     var tuile = allege && calqueEnTuile(l);
+    ajouterFleches(ch, l);
     ch.classList.toggle("calque-auto", !!auto[ch.id]);
     ch.classList.toggle("calque-tuile", tuile);
     ch.classList.toggle("grp-sel", !!grp[ch.id]);
@@ -83,11 +84,38 @@ function changerOrdre(sens, cibles) {
   else if (sens === "avancer") { for (i = reste.length - 2; i >= 0; i--) if (sel[reste[i]] && !sel[reste[i + 1]]) { t = reste[i]; reste[i] = reste[i + 1]; reste[i + 1] = t; } }
   else if (sens === "reculer") { for (i = 1; i < reste.length; i++) if (sel[reste[i]] && !sel[reste[i - 1]]) { t = reste[i]; reste[i] = reste[i - 1]; reste[i - 1] = t; } }
   if (reste.join("|") === avant) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(sens === "avancer" || sens === "premier" ? "Déjà tout devant." : "Déjà tout derrière."); return false; }
-  base.concat(reste).forEach(function (id) { var d = document.getElementById(id); if (d) ll.appendChild(d); });
+  poserOrdre(base.concat(reste));
+  return true;
+}
+function poserOrdre(ids) {
+  var ll = document.getElementById("layerlist");
+  ids.forEach(function (id) { var d = document.getElementById(id); if (d) ll.appendChild(d); });
   drawProject();
   if (typeof autoSaveImmediately === "function") autoSaveImmediately();
   if (typeof saveToHistory === "function") saveToHistory();
+}
+// Point 311 : flèches ▲ ▼ sur chaque ligne de la liste (en plus du glisser-déposer). Un clic = une ligne plus haut (derrière) ou
+// plus bas (devant). Les calques que « Allégé » cache sont sautés : chaque clic se voit dans la liste.
+function deplacerLigne(id, sens) {
+  var ll = document.getElementById("layerlist"), moi = document.getElementById(id), pas = sens === "avancer" ? 1 : -1; if (!ll || !moi) return false;
+  var ids = Array.prototype.map.call(ll.children, function (c) { return c.id; }).filter(function (k) { return aLayers[k] && k !== "dragdropdiv0"; }), i = ids.indexOf(id), j = i + pas;
+  if (i < 0) return false;
+  while (ids[j] && !document.getElementById(ids[j]).offsetParent) j += pas;
+  j = Math.max(0, Math.min(ids.length - 1, j));
+  if (j === i) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(sens === "avancer" ? "Déjà tout devant." : "Déjà tout derrière."); return false; }
+  ids.splice(i, 1); ids.splice(j, 0, id);
+  poserOrdre(["dragdropdiv0"].concat(ids));
   return true;
+}
+function ajouterFleches(ligne, l) {
+  var dedans = ligne.querySelector(".inside"); if (!dedans || l.type === "base" || dedans.querySelector(".layer-ordre")) return;
+  var s = document.createElement("span"); s.className = "layer-ordre";
+  [["reculer", "▲", "Une ligne plus haut : passe derrière"], ["avancer", "▼", "Une ligne plus bas : passe devant"]].forEach(function (x) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = x[1]; b.title = x[2]; b.setAttribute("aria-label", x[2]); b.setAttribute("data-fleche", x[0]);
+    b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); deplacerLigne(ligne.id, x[0]); });
+    s.appendChild(b);
+  });
+  dedans.insertBefore(s, dedans.querySelector(".layer-lock, .layer-del"));
 }
 function rangeeOrdre(id) {
   var row = document.createElement("div"); row.className = "pr ordre-row"; if (id) row.id = id;

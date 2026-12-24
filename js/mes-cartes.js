@@ -150,6 +150,8 @@
     _enCours.then(fini);
     return _enCours;
   }
+  // Avant un export (point 310) : la carte affichée n'est écrite que si un changement attend encore ; sinon sa fiche reste telle quelle.
+  function mettreAJour() { return enregistrer(!existe); }
   // Ce qu'il y a à écrire pour la carte en cours, ou null (carte vide, déjà enregistrée, pas encore commencée).
   function aEcrire(force) {
     if (suspendu || ecritureSuspendue() || !courant || typeof lastAutoSave !== 'string' || !lastAutoSave) return null;
@@ -189,29 +191,35 @@
     });
   }
   // Un fichier vient d'être exporté (« raw » ou « image ») : pastille verte tant que la carte ne change pas.
+  var _exports = Promise.resolve();   // l'un après l'autre (« Enregistrer les deux » : une seule validation, point 317)
   function exporte(genre) {
-    var h = typeof lastAutoSave === 'string' ? empreinte(lastAutoSave) : null;
-    enregistrer(true).then(function () {
-      return lire('cartes', courant).then(function (r) {
+    var h = typeof lastAutoSave === 'string' ? empreinte(lastAutoSave) : null, id = courant, ecrit = enregistrer(true), neuve = null;
+    _exports = _exports.then(function () { return ecrit; }).then(function () {
+      return lire('cartes', id).then(function (r) {
         if (!r) return;
         if (genre === 'raw') r.expRaw = h; else r.expImage = h;
         r.p = r.p || {}; if (genre === 'raw') r.p.raw = true; else r.p.image = true;
         // Point 47 (habillage 4) : une carte exportée passe en « validée » toute seule (le V reste si on la modifie ensuite).
+        if (!r.valide) neuve = r;
         r.valide = true;
         return ecrire('cartes', r);
       });
-    }).then(function () { notifier(); }).catch(function (e) { console.warn(e); });
+    }).then(function () { notifier(); if (neuve) vientDEtreValidee(neuve); }).catch(function (e) { console.warn(e); });
   }
   // Champs en plus sur la fiche de la carte en cours (validée, générée, fichier d'origine…), sans toucher à la carte.
   function marquer(champs) {
+    var neuve = null;
     return enregistrer(true).then(function () {
       return lire('cartes', courant).then(function (r) {
         if (!r) return;
+        if (champs.valide && !r.valide) neuve = r;
         for (var k in champs) { if (champs[k] === null) delete r[k]; else r[k] = champs[k]; }
         return ecrire('cartes', r);
       });
-    }).then(function () { notifier(); if (ouverte()) rendre(); });
+    }).then(function () { notifier(); if (neuve) vientDEtreValidee(neuve); if (ouverte()) rendre(); });
   }
+  // Point 317 : une carte vient de passer en « Carte validée » (js/dossier-backup.js en écrit une copie sur le disque).
+  function vientDEtreValidee(fiche) { try { document.dispatchEvent(new CustomEvent('tm-carte-validee', { detail: fiche })); } catch (e) { console.warn('[TM]', e); } }
   // Prévient la bande des cartes (js/series.js) qu'une fiche a changé.
   function notifier() { try { document.dispatchEvent(new CustomEvent('tm-mes-cartes')); } catch (e) { console.warn('[TM]', e); } }
 
@@ -244,8 +252,8 @@
     if (perdues) toast(perdues === 1 ? 'Une image n’a pas pu être retrouvée dans « Mes cartes ».' : perdues + ' images n’ont pas pu être retrouvées dans « Mes cartes ».');
   }
   function ouvrirCarte(id, opts) {
-    opts = opts || {};
-    return lire('cartes', id).then(function (rec) {
+    opts = opts || {};   // fiche : version à ouvrir ; fidele : aucun remplacement d'icône (js/coulisses.js, point 310)
+    return (opts.fiche ? Promise.resolve(opts.fiche) : lire('cartes', id)).then(function (rec) {
       if (!rec) { toast('Cette carte n’existe plus.'); return; }
       // Points 42 et 43 (habillage 4) : carte lue par un import de plusieurs cartes, pas encore construite.
       if (rec.attente && window.TMSeries) return TMSeries.construire(id);
@@ -258,7 +266,7 @@
         if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
         poser(cal, images);
         dernier = rec.h || null;
-        if (window.TMSeries) TMSeries.convertirInconnues();   // point 44 bis
+        if (window.TMSeries && !opts.fidele) TMSeries.convertirInconnues();   // point 44 bis
         if (typeof saveToHistory === 'function') saveToHistory();
       });
     });
@@ -689,7 +697,7 @@
   function exporterCartes(ids, nomZip, avecPlanche) {
     if (!ids.length || !window.TMExportSerie) return Promise.resolve();
     if ($('mc-overlay')) $('mc-overlay').classList.add('hidden');
-    return enregistrer(true).then(function () { return TMExportSerie.enZip(ids, nomZip || 'MES_CARTES', avecPlanche !== false); });
+    return mettreAJour().then(function () { return TMExportSerie.enZip(ids, nomZip || 'MES_CARTES', avecPlanche !== false); });
   }
   // Pages « PLANCHE_A4_n.png » pour des images de cartes (Blob).
   function planchesA4(blobs) {
@@ -715,7 +723,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMCartes = { nouvelle: nouvelle, planifier: planifier, enregistrer: enregistrer, exporte: exporte, reprendreImages: reprendreImages, ouvrir: ouvrir, ouvrirCarte: ouvrirCarte,
+  window.TMCartes = { nouvelle: nouvelle, planifier: planifier, enregistrer: enregistrer, mettreAJour: mettreAJour, exporte: exporte, reprendreImages: reprendreImages, ouvrir: ouvrir, ouvrirCarte: ouvrirCarte,
     dupliquer: dupliquerCourante, commencee: commencee, styleSerie: styleSerie, serieCourante: serieCourante, apresNouvelleCarte: apresNouvelleCarte, exporter: exporterCartes, analyser: analyser,
     zip: zip, planchesA4: planchesA4, versOctets: versOctets, attendrePret: attendrePret, imagesPerdues: function () { return _perdues; }, liste: function () { return tout('cartes'); }, series: function () { return tout('series'); }, ajouterSerie: function (s) { s.id = s.id || 's' + maintenant().toString(36); s.cree = s.cree || maintenant(); return ecrire('series', s).then(chargerSeries).then(function () { return s; }); },
     courante: function () { return courant; }, marquer: marquer,
@@ -725,6 +733,6 @@
     preparer: function (id) { ouverture = id; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
     ecrireSerie: function (s) { return ecrire('series', s).then(chargerSeries); }, effacerSerie: function (id) { return effacer('series', id).then(chargerSeries); },
     serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, nettoyerImages: nettoyerImages, renumeroter: renumeroter, dernierNumero: dernierNumero,
-    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); },
+    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee,
     pastillesHtml: pastillesHtml, NOMS_P: NOMS_P };
 })();

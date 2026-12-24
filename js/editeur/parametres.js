@@ -530,12 +530,17 @@ function addBlock(th) {
   // qui reste le calque automatique verrouillé (cliqué). Champ facultatif _reqLibre (anciens RAW : absent = comme avant).
   var reqLibre = thisBlock.putUnder === "requisites" && (thisBlock.src === "max_big" || thisBlock.src === "min_medium") && window.TMErgo && TMErgo.dropping;
   if (reqLibre) { layer._reqLibre = true; layer.locked = false; layer.lockedRatio = false; layer.lockedHeight = true; }
-  // Point 8 : Exclusivité pour les prérequis (un seul à la fois)
+  // Point 310 (24 décembre 2026) : à l'ouverture d'une carte gardée, l'encadré est relu tel quel, à sa place dans l'ordre des calques.
+  // Avant, chaque encadré relu effaçait le précédent : une carte avec un prérequis en haut ET un encadré dans l'effet en perdait un.
+  else if (thisBlock.putUnder === "requisites" && _chargementFidele) layer.locked = true;
+  // Point 8 : Exclusivité pour les prérequis (un seul à la fois). Point 310 : l'encadré libre posé à la main (_reqLibre) n'est pas
+  // le prérequis de la carte : ni un nouveau prérequis ni « Sans prérequis » ne l'enlèvent.
   else if (thisBlock.putUnder === "requisites") {
+    if (!reloading && window.TMErgo && TMErgo.libererHorsPrerequis) TMErgo.libererHorsPrerequis();
     var layerDivs2 = document.getElementsByClassName("divRec");
     for (var ri = layerDivs2.length - 1; ri >= 0; ri--) {
       var rl = aLayers[layerDivs2[ri].id];
-      if (rl && rl.type === "block" && blockList[rl.iNum] && blockList[rl.iNum].putUnder === "requisites") {
+      if (rl && rl.type === "block" && blockList[rl.iNum] && blockList[rl.iNum].putUnder === "requisites" && !rl._reqLibre) {
         // Retirer le domParams si attaché à ce calque
         if (domParams.parentNode === layerDivs2[ri]) layerDivs2[ri].removeChild(domParams);
         delete aLayers[layerDivs2[ri].id];

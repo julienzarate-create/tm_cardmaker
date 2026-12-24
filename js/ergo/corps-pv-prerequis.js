@@ -304,7 +304,8 @@ function surPastilleNative(x, y) { var v = vpLayer(); return !!(v && x >= v.x &&
 // Appelé par addBlock AVANT de poser un élément de la rubrique PV. Renvoie "off" quand le clic a retiré l'élément (bascule).
 E.vpBeforeAdd = function (s, loading) {
   var ex = vpCircleLayers();
-  if (loading) {   // ouverture d'un projet : comme avant, un seul élément par groupe (chiffre, fond, signe), rien d'autre
+  if (loading && _chargementFidele) return null;   // point 310 : carte gardée, tous ses éléments sont relus
+  if (loading) {   // modèle : un seul élément par groupe (chiffre, fond, signe), rien d'autre
     if (E._chargePvLibre) return null;   // point 120 : icône PV libre, indépendante du PV natif
     var grp = function (x) { return VP_VALUES.indexOf(x) >= 0 ? "v" : x; };
     var all = ids().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "VPs" && !l._pvLibre; });
@@ -474,6 +475,16 @@ function canReq(l) {
   if (c === "VPs") return !!REQ_VP[src(l)];
   return !!(REQ_CATS[c] || (c === "misc" && REQ_MISC[src(l)]));
 }
+// Point 310 : un élément marqué « dans le prérequis » mais posé ailleurs (dans l'effet, par exemple) perd seulement la marque : changer
+// ou retirer le prérequis de la carte ne le déplace pas et ne l'efface pas. Appelé AVANT de remplacer l'encadré du haut.
+E.libererHorsPrerequis = function () {
+  var box = reqBoxLayer();
+  ids().map(L).forEach(function (l) {
+    if (!l || !l._inReq || (l._sm && l._sm.g)) return;
+    var r = rectOf(l), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    if (box ? !inBox(box, cx, cy) : cy >= 200) l._inReq = false;
+  });
+};
 function reqTextLayer() { var id = ids().filter(function (i) { return L(i) && L(i).role === "req"; })[0]; return id ? L(id) : null; }
 // Icônes de la case : celles marquées, plus toute icône posée dans la case (bouton « Prérequis » du panneau).
 function reqIcons(box) {

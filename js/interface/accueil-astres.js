@@ -3,18 +3,18 @@
 // Accueil, 23 décembre 2026 : MARS et le SOLEIL dessinés par la carte graphique (WebGL), à partir de vraies données.
 //  - Mars : photo globale Viking (images/accueil/mars-couleur.jpg) et relief mesuré MOLA (mars-relief.jpg), NASA / USGS,
 //    domaine public (voir images/accueil/SOURCES.txt).
-//  - Terraformation : `sec` secondes depuis le début de la boucle (0 = Mars d'aujourd'hui, DUREE = fin). L'atmosphère s'épaissit et
+//  - Terraformation : `sec` secondes depuis le début (0 = Mars d'aujourd'hui, DUREE = fin). L'atmosphère s'épaissit et
 //    bleuit, l'eau remplit les VRAIES cuvettes du relief (bassin d'Hellas, puis les plaines du nord), d'abord gelée, les nuages
 //    arrivent, les forêts partent des côtes, puis les lumières des villes s'allument sur la face de nuit.
 //  - Soleil : granulation qui bouillonne, taches, bord assombri, petites flammes.
-//  - Point 309 (24 décembre) : une boucle dure DUREE secondes (une seule constante, ci-dessous) ; température, océans, oxygène
-//    et villes avancent EN MÊME TEMPS ; à la fin une tempête de poussière cache la planète et tout recommence. Jupiter et Vénus.
+//  - Points 309 et 316 (24 décembre) : l'évolution dure DUREE secondes (une seule constante, ci-dessous) ; température, océans, oxygène
+//    et villes avancent EN MÊME TEMPS ; ensuite plus rien n'évolue, la planète continue de tourner. Jupiter et Vénus.
 //  - Les programmes de la carte graphique sont préparés sans bloquer la page (KHR_parallel_shader_compile).
 // Sans WebGL (ou si une image manque), `TMAstres.mars` / `.soleil`… donnent null : accueil-anime.js garde l'ancien dessin.
 // Affichage seulement : ne touche ni aux cartes, ni aux RAW.
 // ============================================================
 (function () {
-  var DUREE = 60;   // secondes d'une boucle : 120 pour revenir à deux minutes (les événements suivent)
+  var DUREE = 120;   // secondes jusqu'à l'état final (point 316)
   var BRUIT =
     'precision highp float;varying vec2 p;' +
     'float h1(vec3 q){q=fract(q*.3183099+vec3(.11,.17,.13));q*=17.;return fract(q.x*q.y*q.z*(q.x+q.y+q.z));}' +
@@ -25,7 +25,7 @@
   // Le disque occupe 1 / MARGE du canevas : le reste sert au halo de l'atmosphère (et aux flammes du Soleil).
   var MARGE_MARS = 1.12, MARGE_SOLEIL = 1.6;
   var MARS = BRUIT +
-    'uniform sampler2D couleur,relief;uniform float rot,t,air,mer,gel,vert,nuages,villes,poussiere;uniform vec3 soleil;uniform vec4 foret[4],cite[2],lave;const float PI=3.14159265;' +
+    'uniform sampler2D couleur,relief;uniform float rot,t,air,mer,gel,vert,nuages,villes;uniform vec3 soleil;uniform vec4 foret[4],cite[2],lave;const float PI=3.14159265;' +
     'float alt(vec2 u){return texture2D(relief,u).r;}' +
     'void main(){float r=length(p);vec3 airC=mix(vec3(.95,.52,.30),vec3(.36,.64,1.),smoothstep(.15,.75,air));' +
     // Halo de l'atmosphère, hors du disque, du côté éclairé.
@@ -64,8 +64,6 @@
     'col+=(vec3(1.,.74,.36)*ville*1.9+vec3(1.,.55,.2)*(grappe*cote*villes*villes*.22+gc*.10*(1.-eau)))*nuit*(1.-nu*.7);' +
     // Fleuves de lave : des veines qui coulent dans le relief, visibles de jour comme de nuit.
     'if(lave.w>0.){float dl=distance(s,lave.xyz),zl=smoothstep(.34,.06,dl),ve=smoothstep(.055,.0,abs(fbm(s*11.+vec3(0.,t*.03,0.))-.5+(h-.5)*.2));col+=(vec3(1.,.36,.05)*ve*1.5+vec3(1.,.85,.4)*ve*ve*ve+vec3(.8,.16,.02)*.22)*zl*lave.w*(1.-eau);}' +
-    // Fin de la boucle : une tempête de poussière couvre la planète (elle cache la remise à zéro).
-    'if(poussiere>0.){float tp=fbm(s*4.+vec3(t*.25,0.,t*.12)+fbm(s*9.-t*.1)*.8),pp=smoothstep(1.-poussiere*1.25,1.35-poussiere*1.25,tp+.12);col=mix(col,mix(vec3(.62,.33,.17),vec3(.93,.62,.38),tp)*(.05+1.05*max(0.,lum))*smoothstep(-.12,.3,lum),pp*.97);}' +
     // Atmosphère vue à travers le bord du disque.
     'float bord=pow(1.-n.z,2.6);col=mix(col,airC*(.08+.95*smoothstep(-.25,.6,lum)),bord*(.22+.62*air));col+=airC*air*.05*smoothstep(-.1,.5,lum);' +
     'float a=smoothstep(1.,.992,r);a=max(a,.25+.6*air*step(0.,lum));gl_FragColor=vec4(col*a,a);}';
@@ -145,11 +143,10 @@
 
   // Où en est la terraformation à `sec` secondes, écrit pour 60 s et étiré si DUREE change. Tout avance ensemble : l'air se
   // réchauffe et s'épaissit d'abord, l'eau arrive très tôt (gelée, puis elle fond), les forêts partent lentement avant la moitié,
-  // les villes s'allument assez tôt. À 55 s la poussière se lève ; à 57,6 s, cachée par elle, la planète revient à son état de départ.
-  var REMISE = 57.6;
+  // les villes s'allument assez tôt. Point 316 : une fois DUREE atteinte, l'état final reste (pas de remise à zéro).
   function etapes(sec) {
-    var s = sec * 60 / DUREE, x = s >= REMISE ? 0 : s, po = s >= REMISE ? 1 - rampe(s, REMISE + 0.3, 61.5) : s > 54 ? rampe(s, 54.6, 57.2) : 1 - rampe(s, -2.1, 1.5);
-    return { air: 0.75 * rampe(x, 0, 30) + 0.25 * rampe(x, 20, 50), mer: x < 3.5 ? 0 : 0.10 + 0.20 * Math.min(1, (x - 3.5) / 22) + 0.13 * rampe(x, 18, 50), gel: 1 - rampe(x, 11, 27), nuages: rampe(x, 9, 44), vert: 0.35 * rampe(x, 8, 32) + 0.65 * rampe(x, 24, 54), villes: 0.45 * rampe(x, 8, 26) + 0.55 * rampe(x, 24, 52), poussiere: s < 1.5 || s > 54 ? po : 0 };
+    var x = Math.min(60, sec * 60 / DUREE);
+    return { air: 0.75 * rampe(x, 0, 30) + 0.25 * rampe(x, 20, 50), mer: x < 3.5 ? 0 : 0.10 + 0.20 * Math.min(1, (x - 3.5) / 22) + 0.13 * rampe(x, 18, 50), gel: 1 - rampe(x, 11, 27), nuages: rampe(x, 9, 44), vert: 0.35 * rampe(x, 8, 32) + 0.65 * rampe(x, 24, 54), villes: 0.45 * rampe(x, 8, 26) + 0.55 * rampe(x, 24, 52) };
   }
   var LUMIERE = (function () { var v = [0.72, 0.48, 0.42], l = Math.hypot(v[0], v[1], v[2]); return v.map(function (x) { return x / l; }); })();
   function geante(cv, venus) {

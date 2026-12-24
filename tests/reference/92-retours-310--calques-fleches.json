@@ -1,0 +1,18 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "annule": true,
+  "apresUnClic": "boîte devant",
+  "boiteVisible": true,
+  "dejaDevant": true,
+  "depart": "icône devant",
+  "dessinChange": true,
+  "flechesApresAnnuler": true,
+  "pasDAnnuler": 1,
+  "recule": -1,
+  "rienDeSelectionne": true,
+  "surChaqueLigne": true,
+  "surLaBase": false,
+  "uneLignePlusBas": 1
+ }
+}
