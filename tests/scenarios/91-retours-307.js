@@ -77,5 +77,55 @@ module.exports = [
     out.un = etat(); TMErgo.changeN(n, 1); TMErgo.changeN(n, 1); T.selectionner(n); await T.pause(400); out.auto = etat();
     document.querySelector('.sm-aff').click(); await T.pause(400); out.chiffre = etat(); out.sauve = JSON.parse(JSON.stringify(aLayers[n]._sm)).aff;
     document.querySelector('.sm-aff').click(); await T.pause(400); out.icones = etat(); TMErgo.setSm(n, 'aff', 'chiffre'); T.deselectionner(); return out;
+  } },
+  // 307 : « Réglage auto » (Luminosité et Contraste mesurés sur la partie visible, sans IA) ; le vignettage reste, « Zéro » annule.
+  { nom: 'illustration-reglage-auto', page: async () => {
+    const out = {};
+    // Images fabriquées : dégradé + grain, entre deux tons donnés (0 à 255) ; `blanc` = part de pixels tout blancs.
+    const image = (bas, haut, gamma, blanc) => { const c = document.createElement('canvas'); c.width = 400; c.height = 260; const g = c.getContext('2d'), d = g.createImageData(400, 260); let s = 7; const h = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 104000; i++) { const v = h() < blanc ? 255 : bas + (haut - bas) * Math.pow(h(), gamma); d.data[i * 4] = v; d.data[i * 4 + 1] = v * 0.96; d.data[i * 4 + 2] = v * 0.9; d.data[i * 4 + 3] = 255; if (v === 255) d.data[i * 4 + 1] = d.data[i * 4 + 2] = 255; } g.putImageData(d, 0, 0); return c.toDataURL('image/png'); };
+    const cas = { terne: [70, 150, 1, 0], sousExposee: [5, 150, 1.4, 0], nuit: [2, 90, 3, 0], tropClaire: [150, 250, 0.7, 0], dejaBonne: [4, 246, 1.1, 0], deuxPourCentDeBlancs: [20, 200, 1.2, 0.02] };
+    for (const k of Object.keys(cas)) {
+      await T.demarrer('green_normal'); const im = await TMFinitions.chargerImage(image(...cas[k])), n = TMImport.placeArt(im, TMErgo.templateName(), 'illustration', 'entiere'), l = aLayers[n]; l._lum = { l: 0, c: 0, v: 30 }; drawProject(); TMZone.maj(); await T.pause(250);
+      const av = TMFinitions.alertes(l); document.querySelector('[data-zr="auto"]').click(); await T.pause(150); const ap = TMFinitions.alertes(l), r1 = x => Math.round(x * 10) / 10;
+      out[k] = { lum: Object.assign({}, l._lum), crame: [r1(av.hi), r1(ap.hi)], bouche: [r1(av.lo), r1(ap.lo)], message: document.getElementById('zr-alv').textContent };
+      document.querySelector('[data-zr="zero"]').click(); await T.pause(80); out[k].apresZero = l._lum === undefined; await T.pause(50);
+    }
+    return out;
+  } },
+  // 309 : la minute d'accueil. Tout avance ensemble, plafonds tenus, tirages différents, chaque événement finit par sortir.
+  { nom: 'accueil-programme-des-evenements', page: async () => {
+    const E = TMEvenements, out = { duree: TMAstres.DUREE, etapes: {} };
+    [0, 10, 20, 30, 40, 52, 57.5, 58, 59.9].forEach(s => { const e = TMAstres.etapes(s), o = {}; Object.keys(e).forEach(k => { o[k] = Math.round(e[k] * 100) / 100; }); out.etapes[s] = o; });
+    const vus = {}, ordres = {}; let nMin = 99, nMax = 0, effets = 0, chutes = 0, tard = 0, sansFin = 0;
+    for (let g = 0; g < 400; g++) {
+      const P = E.programme(g, 0.3, 0.0044); nMin = Math.min(nMin, P.length); nMax = Math.max(nMax, P.length); ordres[P.map(e => e.nom).join()] = 1; P.forEach(e => { vus[e.nom] = 1; tard = Math.max(tard, e.t0); });
+      if (new Set(P.map(e => e.nom)).size !== P.length) sansFin++;
+      for (let t = 0; t < 60; t += 0.5) { const c = E.enCours(P, t); effets = Math.max(effets, c.length); chutes = Math.max(chutes, c.filter(e => e.f === 'chute' || e.f === 'deimos').length); }
+    }
+    out.evenementsParBoucle = [nMin, nMax]; out.jamaisSortis = E.catalogue.map(e => e.nom).filter(n => !vus[n]); out.catalogue = E.catalogue.length; out.ordresDifferents = Object.keys(ordres).length; out.doublons = sansFin;
+    out.plafonds = { effets: effets <= E.MAX_EFFETS, chutes: chutes <= E.MAX_CHUTES }; out.finiAvantLaPoussiere = tard < 54;
+    return out;
+  } },
+  // 309 : rien ne tourne dans l'éditeur ni avec « Animation réduite » ; l'accueil s'affiche sans attendre les planètes ;
+  // le menu ne passe jamais sous Mars (écran large). Le navigateur se présente ici comme celui d'une personne.
+  { nom: 'accueil-anime-arrets-et-place', nouvellePage: true, noeud: async page => {
+    const c = await page.context().browser().newContext({ viewport: { width: 1366, height: 700 } }), p = await c.newPage(), out = {}, erreurs = []; p.on('pageerror', e => erreurs.push(e.message));
+    try {
+      await p.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); const r = window.requestAnimationFrame; window.__raf = 0; window.requestAnimationFrame = f => { window.__raf++; return r.call(window, f); }; });
+      // Les photos de Mars n'arrivent qu'après 4 secondes : l'accueil ne les attend pas.
+      let lacher; const attente = new Promise(ok => { lacher = ok; }); await p.route('**/images/accueil/mars-*', async r => { await attente; await r.continue(); });
+      await p.goto(page.url().split('?')[0]); await p.waitForFunction(() => document.documentElement.classList.contains('tm-pret'));
+      out.afficheSansMars = await p.evaluate(() => !document.querySelector('.ac-astres-prets')); lacher();
+      await p.waitForSelector('.ac-astres-prets', { state: 'attached', timeout: 30000 }); await p.waitForTimeout(1200);
+      const compte = async ms => { const a = await p.evaluate(() => window.__raf); await p.waitForTimeout(ms); return (await p.evaluate(() => window.__raf)) - a > 0; };
+      out.menuHorsDeMars = await p.evaluate(() => { const m = document.querySelector('.ac-mars-boite').getBoundingClientRect(); return [...document.querySelectorAll('.ac-menu .sbtn')].every(b => b.getBoundingClientRect().right < m.left) && document.querySelector('.start-grand-logo').getBoundingClientRect().left < 60; });
+      out.tourneSurLAccueil = await compte(800);
+      await p.evaluate(() => hideStart()); await p.waitForTimeout(400); out.tourneDansLEditeur = await compte(800);
+      await p.evaluate(() => showStart()); await p.waitForTimeout(300); out.repartSurLAccueil = await compte(800);
+      await p.evaluate(() => { const cb = document.getElementById('cb-anim-reduite'); cb.checked = true; cb.dispatchEvent(new Event('change')); }); await p.waitForTimeout(400);
+      out.tourneAnimationReduite = await compte(800); out.retenu = await p.evaluate(() => localStorage.getItem('tm_anim_reduite'));
+      out.erreurs = erreurs;
+    } finally { await c.close(); }
+    return out;
   } }
 ];

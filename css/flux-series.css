@@ -82,6 +82,7 @@ body #zone-rapide .zr-bloc { position: absolute; box-sizing: border-box; display
 body #zone-rapide .as-btn { width: 100%; margin: 0; }
 body #zone-rapide .zr-duo { display: flex; gap: 5px; }
 body #zone-rapide .zr-duo > * { flex: 1 1 0; min-width: 0; }
+body #zone-rapide .zr-duo > .zr-auto { flex: 1.7 1 0; white-space: nowrap; }   /* point 307 */
 body #zone-rapide .zr-idee { display: flex; gap: 4px; }
 body #zone-rapide .zr-idee input { flex: 1; min-width: 0; margin: 0; }
 body #zone-rapide .zr-reg { display: grid; grid-template-columns: 74px 1fr 32px; align-items: center; gap: 6px; min-height: 23px; font-size: 12px; color: #D9D4CA; }
