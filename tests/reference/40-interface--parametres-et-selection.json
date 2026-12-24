@@ -79,6 +79,7 @@
    "Mode expert : affiche les réglages précis d’un calque (épaisseur des contours rouge et jaune, préréglages, interligne, police).",
    "Mode expert",
    "Taille automatique du titre : un titre trop long est réduit pour tenir dans le bandeau. Éteint : le titre garde toujours la taille choisie (il peut déborder).",
+   "Animation réduite : l’écran d’accueil reste immobile (planètes fixes, pas d’événements ni d’arrivée). Utile sur un ordinateur lent.",
    "Largeur des colonnes de gauche et de droite : revenir aux largeurs de départ (la page se recharge, la carte en cours est gardée).",
    "Réinitialiser",
    "Optimisation des cartes",

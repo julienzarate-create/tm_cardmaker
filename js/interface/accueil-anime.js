@@ -29,6 +29,7 @@
   var ecran = document.getElementById('start-screen');
   if (!ecran || ecran.querySelector('.ac-ciel')) return;
   var racine = document.documentElement;
+  if (window.TM_COULISSES) { racine.classList.add('tm-pret'); return; }   // copie cachée de l'export de série : personne ne regarde l'accueil
 
   var moinsDAnim = false;
   try { moinsDAnim = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { console.warn('[TM]', e); }
@@ -139,7 +140,8 @@
   var A = window.TMAstres || null, EV = window.TMEvenements || null, DUREE = A ? A.DUREE : 60, TOUR_MARS = 0.0044, ROT0 = 0.30;
   var fini = true;   // faux pendant l'arrivée en vitesse lumière
   var marsGL = null, soleilGL = null, jupiterGL = null, venusGL = null, dessinMars = null;
-  var temps = 0, graine0 = Math.floor(Math.random() * 1e9), prog = null, progN = -1, INSTANT_CALME = 44;
+  function nouvelleGraine() { return calme ? 1 : Math.floor(Math.random() * 1e9); }
+  var temps = 0, graine0 = nouvelleGraine(), prog = null, progN = -1, INSTANT_CALME = 44;
   var elMars = ciel.querySelector('.ac-mars-boite'), elSoleil = ciel.querySelector('.ac-soleil'), elJup = ciel.querySelector('.ac-jupiter'), elVen = ciel.querySelector('.ac-venus'), elSat = ciel.querySelector('.ac-saturne');
   var cvF = ciel.querySelector('.ac-fond'), cvI = ciel.querySelector('.ac-impacts');
   function rotation() { return ROT0 + TOUR_MARS * temps; }
@@ -317,7 +319,7 @@
   var visible = ecran.style.display !== 'none';
   new MutationObserver(function () {
     var v = ecran.style.display !== 'none'; if (v === visible) return; visible = v; places = null;
-    if (!v) { temps = calme && marsGL ? INSTANT_CALME : 0; progN = -1; graine0 = Math.floor(Math.random() * 1e9); ecran.classList.remove('ac-final'); return; }
+    if (!v) { temps = calme && marsGL ? INSTANT_CALME : 0; progN = -1; graine0 = nouvelleGraine(); ecran.classList.remove('ac-final'); return; }
     if (calme) fixe(); else demarrer();
   }).observe(ecran, { attributes: true, attributeFilter: ['style'] });
   if (calme) fixe(); else demarrer();

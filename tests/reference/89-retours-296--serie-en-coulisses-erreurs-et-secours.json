@@ -18,11 +18,11 @@
   "dossierSupprime": {
    "role": "alert",
    "texte": [
-    "Export terminé, avec des erreurs",
+    "1 carte sur 3 enregistrée et vérifiée",
     "2 fichiers enregistrés :",
     "1 image dans « Images »",
     "1 RAW dans « Projets »",
-    "2 problèmes",
+    "À regarder (2)",
     "B02 PLUIE DE GLACE : le dossier est introuvable",
     "Export arrêté : 1 carte non traitée",
     "Fermer"
@@ -31,11 +31,11 @@
   "imagePerdue": {
    "role": "alert",
    "texte": [
-    "Export terminé",
+    "2 cartes sur 3 enregistrées et vérifiées",
     "6 fichiers enregistrés :",
     "3 images dans « Images »",
     "3 RAW dans « Projets »",
-    "1 problème",
+    "À regarder (1)",
     "B02 PLUIE DE GLACE : enregistrée, mais une image est introuvable",
     "Fermer"
    ]
@@ -43,10 +43,10 @@
   "secours": {
    "role": "alert",
    "texte": [
-    "Export terminé",
+    "2 cartes sur 3 enregistrées et vérifiées",
     "3 images dans SERIE_B_IMAGES.zip",
     "3 RAW dans SERIE_B_RAW.zip",
-    "1 problème",
+    "À regarder (1)",
     "B02 PLUIE DE GLACE : enregistrée, mais une image est introuvable",
     "Fermer"
    ]

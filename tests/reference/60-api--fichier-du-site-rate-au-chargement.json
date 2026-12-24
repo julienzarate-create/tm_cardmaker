@@ -9,7 +9,7 @@
   "rechargementAuto": true,
   "toujoursManquant": {
    "modelesCharges": "undefined",
-   "texte": "Le site n’est pas complètement chargé (fichier manquant : modeles.js). Certaines fonctions, comme l’import, ne marcheront pas.\nRecharger le site"
+   "texte": "Le site n’est pas complètement chargé (fichier manquant : modeles.js). Certaines fonctions ne marcheront pas et rien ne s’enregistre : recharge-le avant de continuer. Tes cartes gardées sont intactes.\nRecharger le site"
   }
  }
 }
