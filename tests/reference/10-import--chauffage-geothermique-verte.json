@@ -224,15 +224,15 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 120,
+      "_ah": 102,
       "_auto": true,
       "_aw": 109,
       "_ax": 82,
-      "_ay": 732,
+      "_ay": 741,
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv12"
@@ -247,17 +247,18 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_ord": 0,
+      "_pm": {},
       "_px": 82,
-      "_py": 732,
+      "_py": 741,
       "_sid": "pbmxj3ei32931e",
       "_splitRel": null,
       "_uf": 1,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 109,
       "x": 82,
-      "y": 732
+      "y": 741
      },
      "id": "dragdropdiv11",
      "nom": "Production"
@@ -271,7 +272,7 @@
       "_inReq": false,
       "_resSrc": "power",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei32931e",
        "n": 1,

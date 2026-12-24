@@ -135,6 +135,23 @@
       "_autoText": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
       "_evit": -12,
       "_evitBord": -4,
+      "_flow": {
+       "key": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 956,
+         "cx": 313,
+         "t": "(Placez une tuile Océan. Piochez 1"
+        },
+        {
+         "by": 988,
+         "cx": 314,
+         "t": "carte. Gagnez 1 M€.)"
+        }
+       ],
+       "x0": 414,
+       "y0": 956
+      },
       "color": "#000000",
       "data": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
       "font": "Pagella",
@@ -148,8 +165,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 448,
-      "x": 306,
+      "width": 664,
+      "x": 414,
       "y": 956
      },
      "id": "dragdropdiv6",

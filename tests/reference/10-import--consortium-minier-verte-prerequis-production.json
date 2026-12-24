@@ -156,6 +156,33 @@
      "calque": {
       "_evit": -12,
       "_evitBord": -4,
+      "_flow": {
+       "key": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 816,
+         "cx": 414,
+         "t": "Vous devez avoir une production de titane."
+        },
+        {
+         "by": 848,
+         "cx": 341,
+         "t": "Diminuez la production de titane de"
+        },
+        {
+         "by": 880,
+         "cx": 323,
+         "t": "n’importe quel joueur de 1 et"
+        },
+        {
+         "by": 912,
+         "cx": 315,
+         "t": "augmentez la vôtre de 1."
+        }
+       ],
+       "x0": 414,
+       "y0": 816
+      },
       "color": "#000000",
       "data": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
       "font": "Pagella",
@@ -169,9 +196,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 448,
-      "x": 306,
-      "y": 834
+      "width": 664,
+      "x": 414,
+      "y": 816
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -264,14 +291,14 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 120,
+      "_ah": 102,
       "_auto": true,
       "_aw": 243,
       "_ax": 293,
       "_ay": 679,
       "_deco": [
        {
-        "cy": 60,
+        "cy": 51,
         "k": "sgn",
         "s": "-",
         "w": 31.200000000000003,
@@ -280,7 +307,7 @@
       ],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv14",
@@ -296,12 +323,13 @@
       "_nLines": 1,
       "_nNeg": 1,
       "_ord": 0,
+      "_pm": {},
       "_px": 293,
       "_py": 679,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
       "_uf": 1,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 243,
@@ -320,7 +348,7 @@
       "_inReq": false,
       "_resSrc": "titanium",
       "_rx": 59,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 1,
@@ -338,7 +366,7 @@
       "type": "block",
       "width": 78,
       "x": 352,
-      "y": 700
+      "y": 691
      },
      "id": "dragdropdiv14",
      "nom": "Titane"
@@ -352,7 +380,7 @@
       "_inReq": false,
       "_resSrc": "titanium",
       "_rx": 150,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 1,
@@ -370,7 +398,7 @@
       "type": "block",
       "width": 78,
       "x": 443,
-      "y": 700
+      "y": 691
      },
      "id": "dragdropdiv15",
      "nom": "Titane"

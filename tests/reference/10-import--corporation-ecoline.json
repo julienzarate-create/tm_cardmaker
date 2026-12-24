@@ -149,7 +149,7 @@
       "weight": "normal",
       "width": 466,
       "x": 337,
-      "y": 560
+      "y": 542
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -198,13 +198,13 @@
     },
     {
      "calque": {
-      "_ah": 120,
+      "_ah": 102,
       "_auto": false,
       "_aw": 196,
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv11"
@@ -219,11 +219,12 @@
       "_hzo": 10,
       "_nLines": 1,
       "_nNeg": 0,
+      "_pm": {},
       "_px": 107,
       "_py": 332,
       "_sid": "pbmxj3ei39367k",
       "_splitRel": null,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 196,
@@ -242,7 +243,7 @@
       "_inReq": false,
       "_resSrc": "plant",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei39367k",
        "n": 2,
@@ -260,7 +261,7 @@
       "type": "block",
       "width": 165,
       "x": 123,
-      "y": 353
+      "y": 344
      },
      "id": "dragdropdiv11",
      "nom": "Plante"
@@ -291,7 +292,7 @@
       "type": "block",
       "width": 253,
       "x": 315,
-      "y": 353
+      "y": 344
      },
      "id": "dragdropdiv12",
      "nom": "Plante"
@@ -321,7 +322,7 @@
       "type": "block",
       "width": 78,
       "x": 298,
-      "y": 462
+      "y": 444
      },
      "id": "dragdropdiv13",
      "nom": "M€"

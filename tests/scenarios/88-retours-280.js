@@ -54,7 +54,7 @@ module.exports = [
     await page.setViewportSize({ width: 1886, height: 900 }); await page.evaluate(() => localStorage.setItem('tm_zoom_auto', '1')); await poserIA(page); await serie(page);
     await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, FICHES.mimetiques); await page.waitForTimeout(700);
     const out = {}, clic = async a => { await page.click('[data-zr="tx-' + a + '"]'); await page.waitForTimeout(60); };
-    const choisir = async id => { await page.evaluate(i => T.selectionner(i), id); await page.waitForTimeout(600); return page.evaluate(() => [...document.querySelectorAll('[data-z="texte"] button')].map(x => x.textContent)); };
+    const choisir = async id => { await page.evaluate(i => T.selectionner(i), id); await page.waitForTimeout(600); return page.evaluate(() => [...document.querySelectorAll('[data-z="texte"] button')].map(x => x.textContent || x.getAttribute('aria-label'))); };
     // Différences entre deux états de la carte : { calque : champs changés }.
     const photo = () => page.evaluate(() => { const o = {}; T.ids().forEach(i => { const l = aLayers[i], f = l.type === 'text' ? TMErgo.frameRect(l) : null; o[i] = JSON.parse(JSON.stringify(Object.assign({}, l, { cadre: f, _ax: 0, _ay: 0, lignes: f ? TMErgo.countLines(l) : 0 }))); }); return o; });
     const diff = (a, b) => { const o = {}; Object.keys(b).forEach(i => { const c = [...new Set(Object.keys(a[i] || {}).concat(Object.keys(b[i])))].filter(k => JSON.stringify((a[i] || {})[k]) !== JSON.stringify(b[i][k])); if (c.length) o[b[i].role || b[i].type] = c.sort().join(' '); }); return o; };

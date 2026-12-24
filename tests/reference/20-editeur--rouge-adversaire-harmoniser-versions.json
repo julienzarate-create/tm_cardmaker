@@ -138,40 +138,35 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|310|0",
+       "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|460|0",
        "lines": [
         {
          "by": 858,
-         "cx": 224,
-         "t": "(Augmentez la"
+         "cx": 301,
+         "t": "(Augmentez la température de 1."
         },
         {
          "by": 890,
-         "cx": 285,
-         "t": "température de 1. Placez"
+         "cx": 289,
+         "t": "Placez une tuile Océan. Retirez"
         },
         {
          "by": 922,
-         "cx": 281,
-         "t": "une tuile Océan. Retirez"
+         "cx": 306,
+         "t": "jusqu’à 3 plantes à n’importe quel"
         },
         {
          "by": 954,
-         "cx": 247,
-         "t": "jusqu’à 3 plantes à"
-        },
-        {
-         "by": 986,
-         "cx": 275,
-         "t": "n’importe quel joueur.)"
+         "cx": 145,
+         "t": "joueur.)"
         }
        ],
-       "x0": 135,
+       "x0": 100,
        "y0": 858
       },
       "_frame": {
        "dy": -3,
-       "h": 161.15999999999997,
+       "h": 129.15999999999997,
        "ty": -24
       },
       "_overflow": false,
@@ -188,8 +183,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 310,
-      "x": 135,
+      "width": 460,
+      "x": 100,
       "y": 858
      },
      "id": "dragdropdiv6",
@@ -282,7 +277,7 @@
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
       "_auto": true,
-      "_ax": 136,
+      "_ax": 218,
       "_ay": 688,
       "_defH": 132,
       "_defW": 40,
@@ -302,7 +297,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 136,
+      "x": 218,
       "y": 688
      },
      "id": "dragdropdiv11",
@@ -313,7 +308,7 @@
       "_appliedPreset": "Corps de carte",
       "_ar": 0.865424430641822,
       "_auto": true,
-      "_ax": 195,
+      "_ax": 277,
       "_ay": 687,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -337,7 +332,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 115,
-      "x": 195,
+      "x": 277,
       "y": 687
      },
      "id": "dragdropdiv12",
@@ -345,10 +340,11 @@
     },
     {
      "calque": {
+      "_affPlace": true,
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 336,
+      "_ax": 418,
       "_ay": 711,
       "_defH": 86,
       "_defW": 86,
@@ -356,6 +352,7 @@
       "_ord": 2,
       "_resSrc": "plant",
       "_sm": {
+       "aff": "chiffre",
        "g": "",
        "n": 3,
        "neg": true,
@@ -363,7 +360,7 @@
        "pos": false,
        "row": "pos"
       },
-      "_sw": 351,
+      "_sw": 186,
       "element": "resources/plant",
       "height": 86,
       "name": "",
@@ -371,8 +368,8 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 351,
-      "x": 336,
+      "width": 186,
+      "x": 418,
       "y": 711
      },
      "id": "dragdropdiv13",
@@ -724,6 +721,33 @@
        "_autoText": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
        "_evit": -12,
        "_evitBord": -4,
+       "_flow": {
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|664|0",
+        "lines": [
+         {
+          "by": 877,
+          "cx": 324,
+          "t": "(Augmentez la température de 1."
+         },
+         {
+          "by": 909,
+          "cx": 316,
+          "t": "Placez une tuile Océan. Retirez"
+         },
+         {
+          "by": 941,
+          "cx": 313,
+          "t": "jusqu’à 3 plantes à n’importe quel"
+         },
+         {
+          "by": 973,
+          "cx": 313,
+          "t": "joueur.)"
+         }
+        ],
+        "x0": 414,
+        "y0": 877
+       },
        "color": "#000000",
        "data": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
        "font": "Pagella",
@@ -737,8 +761,8 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 448,
-       "x": 306,
+       "width": 664,
+       "x": 414,
        "y": 877
       },
       "id": "dragdropdiv6",
@@ -988,7 +1012,7 @@
        },
        "_place": 1,
        "_placeAmb": 1,
-       "_placeN": 3,
+       "_placeN": 2,
        "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
@@ -1112,22 +1136,22 @@
         "lines": [
          {
           "by": 897,
-          "cx": 308,
+          "cx": 316,
           "t": "(Augmentez la température de 1."
          },
          {
           "by": 929,
-          "cx": 308,
+          "cx": 312,
           "t": "Placez une tuile Océan. Retirez"
          },
          {
           "by": 961,
-          "cx": 308,
+          "cx": 311,
           "t": "jusqu’à 3 plantes à n’importe quel"
          },
          {
           "by": 993,
-          "cx": 308,
+          "cx": 313,
           "t": "joueur.)"
          }
         ],
@@ -1535,40 +1559,35 @@
        "_evitBord": -4,
        "_evitPlace": -12,
        "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|310|0",
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|460|0",
         "lines": [
          {
-          "by": 693,
-          "cx": 525,
-          "t": "(Augmentez la"
+          "by": 773,
+          "cx": 487,
+          "t": "(Augmentez la température de 1."
          },
          {
-          "by": 725,
-          "cx": 586,
-          "t": "température de 1. Placez"
+          "by": 805,
+          "cx": 475,
+          "t": "Placez une tuile Océan. Retirez"
          },
          {
-          "by": 757,
-          "cx": 582,
-          "t": "une tuile Océan. Retirez"
-         },
-         {
-          "by": 789,
-          "cx": 548,
+          "by": 837,
+          "cx": 398,
           "t": "jusqu’à 3 plantes à"
          },
          {
-          "by": 821,
-          "cx": 576,
+          "by": 869,
+          "cx": 426,
           "t": "n’importe quel joueur.)"
          }
         ],
-        "x0": 436,
-        "y0": 693
+        "x0": 286,
+        "y0": 773
        },
        "_frame": {
         "dy": -3,
-        "h": 161.15999999999997,
+        "h": 129.15999999999997,
         "ty": -24
        },
        "_overflow": false,
@@ -1585,9 +1604,9 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 310,
-       "x": 436,
-       "y": 693
+       "width": 460,
+       "x": 286,
+       "y": 773
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1742,6 +1761,7 @@
      },
      {
       "calque": {
+       "_affPlace": true,
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": false,
@@ -1753,6 +1773,7 @@
        "_ord": 2,
        "_resSrc": "plant",
        "_sm": {
+        "aff": "chiffre",
         "g": "",
         "n": 3,
         "neg": true,
@@ -1768,7 +1789,7 @@
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 320,
+       "width": 170,
        "x": 90,
        "y": 918
       },
@@ -1838,14 +1859,13 @@
        "_ergoVP": true,
        "_hmode": 1,
        "_imgH": {
-        "b": -74,
+        "b": 33,
         "t": 0,
         "tpl": "red_normal"
        },
        "_place": 1,
        "_placeAmb": 1,
-       "_placeN": 3,
-       "_placeV": 2,
+       "_placeN": 2,
        "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
@@ -1952,60 +1972,48 @@
        "weight": "normal",
        "width": 150,
        "x": 413,
-       "y": 611
+       "y": 718
       },
       "id": "dragdropdiv5",
       "nom": "Fan made"
      },
      {
       "calque": {
-       "_align": "left",
-       "_alignPlace": true,
        "_autoFull": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
        "_autoText": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
        "_evit": 4,
        "_evitBord": -4,
        "_evitPlace": -12,
        "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|279|0",
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|664|0",
         "lines": [
          {
-          "by": 661,
-          "cx": 556,
-          "t": "(Augmentez la"
+          "by": 897,
+          "cx": 316,
+          "t": "(Augmentez la température de 1."
          },
          {
-          "by": 693,
-          "cx": 574,
-          "t": "température de 1."
+          "by": 929,
+          "cx": 312,
+          "t": "Placez une tuile Océan. Retirez"
          },
          {
-          "by": 725,
-          "cx": 563,
-          "t": "Placez une tuile"
+          "by": 961,
+          "cx": 311,
+          "t": "jusqu’à 3 plantes à n’importe quel"
          },
          {
-          "by": 757,
-          "cx": 603,
-          "t": "Océan. Retirez jusqu’à"
-         },
-         {
-          "by": 789,
-          "cx": 595,
-          "t": "3 plantes à n’importe"
-         },
-         {
-          "by": 821,
-          "cx": 543,
-          "t": "quel joueur.)"
+          "by": 993,
+          "cx": 313,
+          "t": "joueur.)"
          }
         ],
-        "x0": 467,
-        "y0": 661
+        "x0": 414,
+        "y0": 897
        },
        "_frame": {
         "dy": -3,
-        "h": 193.15999999999997,
+        "h": 129.15999999999997,
         "ty": -24
        },
        "_overflow": false,
@@ -2013,7 +2021,7 @@
        "data": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
        "font": "Pagella",
        "height": 28,
-       "justify": "left",
+       "justify": "center",
        "lineSpace": 4,
        "locked": false,
        "name": "Description",
@@ -2022,9 +2030,9 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 279,
-       "x": 467,
-       "y": 661
+       "width": 664,
+       "x": 414,
+       "y": 897
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -2116,8 +2124,8 @@
        "_appliedPreset": "Corps de carte (Temp)",
        "_ar": 0.2978723404255319,
        "_auto": false,
-       "_ax": 84,
-       "_ay": 849,
+       "_ax": 83,
+       "_ay": 732,
        "_defH": 120,
        "_defW": 36,
        "_gpSrc": "temperature",
@@ -2136,8 +2144,8 @@
        "params": "allimages allpreset",
        "type": "block",
        "width": 36,
-       "x": 84,
-       "y": 849
+       "x": 83,
+       "y": 732
       },
       "id": "dragdropdiv11",
       "nom": "Température"
@@ -2147,8 +2155,8 @@
        "_appliedPreset": "Corps de carte",
        "_ar": 0.865424430641822,
        "_auto": false,
-       "_ax": 140,
-       "_ay": 848,
+       "_ax": 139,
+       "_ay": 731,
        "_bodyHeight": 142,
        "_bodyWidth": 142,
        "_defH": 121,
@@ -2171,27 +2179,25 @@
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
        "width": 105,
-       "x": 140,
-       "y": 848
+       "x": 139,
+       "y": 731
       },
       "id": "dragdropdiv12",
       "nom": "Océan"
      },
      {
       "calque": {
-       "_affPlace": true,
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": false,
-       "_ax": 271,
-       "_ay": 870,
+       "_ax": 270,
+       "_ay": 753,
        "_defH": 78,
        "_defW": 78,
        "_hidePresetMenu": true,
        "_ord": 2,
        "_resSrc": "plant",
        "_sm": {
-        "aff": "chiffre",
         "g": "",
         "n": 3,
         "neg": true,
@@ -2207,9 +2213,9 @@
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 170,
-       "x": 271,
-       "y": 870
+       "width": 320,
+       "x": 270,
+       "y": 753
       },
       "id": "dragdropdiv13",
       "nom": "Plante"

@@ -123,6 +123,23 @@
      "calque": {
       "_evit": -12,
       "_evitBord": -4,
+      "_flow": {
+       "key": "Placez cette tuile et augmentez la température de 2.|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 888,
+         "cx": 320,
+         "t": "Placez cette tuile et augmentez la"
+        },
+        {
+         "by": 920,
+         "cx": 314,
+         "t": "température de 2."
+        }
+       ],
+       "x0": 414,
+       "y0": 888
+      },
       "color": "#000000",
       "data": "Placez cette tuile et augmentez la température de 2.",
       "font": "Pagella",
@@ -136,8 +153,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 448,
-      "x": 306,
+      "width": 664,
+      "x": 414,
       "y": 888
      },
      "id": "dragdropdiv6",

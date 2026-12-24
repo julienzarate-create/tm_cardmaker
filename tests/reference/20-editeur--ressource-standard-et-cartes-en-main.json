@@ -170,7 +170,7 @@
      "weight": "normal",
      "width": 201,
      "x": 545,
-     "y": 681
+     "y": 675
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -308,12 +308,12 @@
    {
     "calque": {
      "_H": 56,
-     "_ah": 86,
+     "_ah": 74,
      "_aw": 91,
      "_deco": [],
      "_geo": [
       {
-       "cy": 43,
+       "cy": 37,
        "h": 56,
        "items": [
         "dragdropdiv15"
@@ -326,11 +326,12 @@
      ],
      "_nLines": 1,
      "_nNeg": 0,
+     "_pm": {},
      "_px": 373,
      "_py": 843,
      "_sid": "pbmxj3ei3g931e",
      "_splitRel": null,
-     "height": 86,
+     "height": 74,
      "params": "allimages allpreset",
      "type": "production",
      "width": 91,
@@ -349,7 +350,7 @@
      "_inReq": false,
      "_resSrc": "wild_standard",
      "_rx": 11,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ei3g931e",
       "n": 1,
@@ -367,7 +368,7 @@
      "type": "block",
      "width": 69,
      "x": 384,
-     "y": 858
+     "y": 852
     },
     "id": "dragdropdiv15",
     "nom": "Ressource standard"

@@ -10,7 +10,7 @@
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": -64,
+       "b": -32,
        "t": 0,
        "tpl": "red_normal"
       },
@@ -123,7 +123,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 621
+      "y": 653
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -137,32 +137,27 @@
        "key": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 897,
-         "cx": 308,
+         "by": 929,
+         "cx": 312,
          "t": "Placez une tuile Océan et piochez"
         },
         {
-         "by": 929,
-         "cx": 308,
-         "t": "2 cartes. Gagnez 5 plantes ou"
-        },
-        {
          "by": 961,
-         "cx": 308,
-         "t": "ajoutez 4 animaux sur UNE AUTRE"
+         "cx": 311,
+         "t": "2 cartes. Gagnez 5 plantes ou ajoutez"
         },
         {
          "by": 993,
-         "cx": 308,
-         "t": "carte."
+         "cx": 313,
+         "t": "4 animaux sur UNE AUTRE carte."
         }
        ],
        "x0": 414,
-       "y0": 897
+       "y0": 929
       },
       "_frame": {
        "dy": -3,
-       "h": 129.15999999999997,
+       "h": 97.15999999999997,
        "ty": -24
       },
       "_overflow": false,
@@ -181,7 +176,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 897
+      "y": 929
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -293,8 +288,8 @@
       "_appliedPreset": "Corps de carte",
       "_ar": 0.865424430641822,
       "_auto": false,
-      "_ax": 120,
-      "_ay": 641,
+      "_ax": 108,
+      "_ay": 673,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
@@ -317,8 +312,8 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 120,
-      "y": 641
+      "x": 108,
+      "y": 673
      },
      "id": "dragdropdiv12",
      "nom": "Océan"
@@ -328,8 +323,8 @@
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
       "_auto": false,
-      "_ax": 245,
-      "_ay": 650,
+      "_ax": 233,
+      "_ay": 682,
       "_defH": 104,
       "_defW": 75,
       "_hidePresetMenu": true,
@@ -350,8 +345,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 158,
-      "x": 245,
-      "y": 650
+      "x": 233,
+      "y": 682
      },
      "id": "dragdropdiv13",
      "nom": "Carte"
@@ -361,8 +356,8 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": false,
-      "_ax": 423,
-      "_ay": 663,
+      "_ax": 411,
+      "_ay": 695,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -383,8 +378,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 119,
-      "x": 423,
-      "y": 663
+      "x": 411,
+      "y": 695
      },
      "id": "dragdropdiv14",
      "nom": "Plante"
@@ -393,8 +388,8 @@
      "calque": {
       "_appliedPreset": null,
       "_auto": false,
-      "_ax": 207,
-      "_ay": 806,
+      "_ax": 195,
+      "_ay": 838,
       "_defH": 39,
       "_defW": 62,
       "_ord": 3,
@@ -406,8 +401,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 62,
-      "x": 207,
-      "y": 806
+      "x": 195,
+      "y": 838
      },
      "id": "dragdropdiv15",
      "nom": "OU"
@@ -417,8 +412,8 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": false,
-      "_ax": 303,
-      "_ay": 786,
+      "_ax": 291,
+      "_ay": 818,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -440,8 +435,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 119,
-      "x": 303,
-      "y": 786
+      "x": 291,
+      "y": 818
      },
      "id": "dragdropdiv16",
      "nom": "Animal"
@@ -462,8 +457,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 416,
-      "y": 774
+      "x": 404,
+      "y": 806
      },
      "id": "dragdropdiv17",
      "nom": "Astérisque"

@@ -858,6 +858,23 @@
     "calque": {
      "_evit": -12,
      "_evitBord": -4,
+     "_flow": {
+      "key": "Description de carte (effet immédiat éventuel).|28|4|Pagella|normal|normal|664|0",
+      "lines": [
+       {
+        "by": 903,
+        "cx": 317,
+        "t": "Description de carte (effet immédiat"
+       },
+       {
+        "by": 935,
+        "cx": 313,
+        "t": "éventuel)."
+       }
+      ],
+      "x0": 414,
+      "y0": 903
+     },
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -871,8 +888,8 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 448,
-     "x": 306,
+     "width": 664,
+     "x": 414,
      "y": 903
     },
     "id": "dragdropdiv6",
@@ -1589,6 +1606,23 @@
     "calque": {
      "_evit": -12,
      "_evitBord": -4,
+     "_flow": {
+      "key": "Description de carte (effet immédiat éventuel).|28|4|Pagella|normal|normal|664|0",
+      "lines": [
+       {
+        "by": 903,
+        "cx": 317,
+        "t": "Description de carte (effet immédiat"
+       },
+       {
+        "by": 935,
+        "cx": 313,
+        "t": "éventuel)."
+       }
+      ],
+      "x0": 414,
+      "y0": 903
+     },
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -1602,8 +1636,8 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 448,
-     "x": 306,
+     "width": 664,
+     "x": 414,
      "y": 903
     },
     "id": "dragdropdiv6",
@@ -2910,8 +2944,8 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 448,
-     "x": 306,
+     "width": 664,
+     "x": 414,
      "y": 830
     },
     "id": "dragdropdiv6",
@@ -3978,6 +4012,23 @@
     "calque": {
      "_evit": -12,
      "_evitBord": -4,
+     "_flow": {
+      "key": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)|28|4|Pagella|normal|normal|664|0",
+      "lines": [
+       {
+        "by": 857,
+        "cx": 334,
+        "t": "(Description de la carte : ajoute des"
+       },
+       {
+        "by": 889,
+        "cx": 320,
+        "t": "icônes ici, le texte s'adapte tout seul)"
+       }
+      ],
+      "x0": 414,
+      "y0": 857
+     },
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -3991,8 +4042,8 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 448,
-     "x": 306,
+     "width": 664,
+     "x": 414,
      "y": 857
     },
     "id": "dragdropdiv6",

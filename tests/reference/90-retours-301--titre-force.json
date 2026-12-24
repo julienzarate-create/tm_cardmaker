@@ -1,0 +1,69 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "auto": [
+   {
+    "calque": 50,
+    "dessine": 29.5
+   },
+   {
+    "gris": [
+     "Taille par défaut (50)"
+    ],
+    "texte": "Titre | − | 29,5 px | réduit pour tenir | + | Taille par défaut (50) | Centrer le titre"
+   }
+  ],
+  "court": {
+   "calque": 51,
+   "dessine": 51
+  },
+  "defaut": [
+   {
+    "calque": 50,
+    "dessine": 29.5
+   },
+   {
+    "gris": [
+     "Taille par défaut (50)"
+    ],
+    "texte": "Titre | − | 29,5 px | réduit pour tenir | + | Taille par défaut (50) | Centrer le titre"
+   }
+  ],
+  "enregistre": 1,
+  "maximum": [
+   {
+    "calque": 70,
+    "dessine": 70,
+    "force": true
+   },
+   [
+    "+"
+   ]
+  ],
+  "moins2": {
+   "calque": 33,
+   "dessine": 33,
+   "force": true
+  },
+  "plus1": [
+   {
+    "calque": 30,
+    "dessine": 30,
+    "force": true
+   },
+   {
+    "gris": [],
+    "texte": "Titre | − | 30 px | forcée (dépasse) | + | Taille par défaut (50) | Centrer le titre"
+   }
+  ],
+  "plus6": {
+   "calque": 35,
+   "dessine": 35,
+   "force": true
+  },
+  "retourAuto": {
+   "calque": 28,
+   "dessine": 28
+  }
+ }
+}

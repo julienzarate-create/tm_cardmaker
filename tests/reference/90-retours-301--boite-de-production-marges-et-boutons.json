@@ -1,0 +1,149 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "action": [
+   {
+    "bas": 12,
+    "boite": "109×102",
+    "droite": 15,
+    "gauche": 16,
+    "haut": 12
+   },
+   {
+    "gris": [
+     "Taille : moins",
+     "Taille : plus",
+     "Par défaut"
+    ],
+    "texte": "Boîte de production | Taille | − | 78 px | + | Marge du haut | − | 12 px | + | Marge du bas | − | 12 px | + | Marges des côtés | − | 16 px | + | Par défaut"
+   }
+  ],
+  "actionMarge": {
+   "bas": 12,
+   "boite": "109×104",
+   "droite": 15,
+   "gauche": 16,
+   "haut": 14
+  },
+  "annuler": 1,
+  "automatique": {
+   "bas": 12,
+   "boite": "200×102",
+   "droite": 16,
+   "gauche": 16,
+   "haut": 12
+  },
+  "avant": {
+   "bas": 21,
+   "boite": "200×120",
+   "droite": 16,
+   "gauche": 16,
+   "haut": 21
+  },
+  "avantDefaut": {
+   "bas": 12,
+   "boite": "200×102",
+   "droite": 16,
+   "gauche": 16,
+   "haut": 12
+  },
+  "avantMoins": {
+   "bas": 21,
+   "boite": "200×119",
+   "droite": 16,
+   "gauche": 16,
+   "haut": 20
+  },
+  "basAuBord": {
+   "bas": 0,
+   "boite": "207×95",
+   "droite": 17,
+   "gauche": 17,
+   "haut": 15
+  },
+  "bloc": {
+   "gris": [
+    "Par défaut"
+   ],
+   "texte": "Boîte de production | Taille | − | 78 px | + | Marge du haut | − | 12 px | + | Marge du bas | − | 12 px | + | Marges des côtés | − | 16 px | + | Par défaut"
+  },
+  "defaut": [
+   {
+    "bas": 12,
+    "boite": "200×102",
+    "droite": 16,
+    "gauche": 16,
+    "haut": 12
+   },
+   [
+    "Par défaut"
+   ]
+  ],
+  "etiree": {
+   "bas": 42,
+   "boite": "280×162",
+   "droite": 96,
+   "gauche": 16,
+   "haut": 42
+  },
+  "etireeReglee": {
+   "bas": 42,
+   "boite": "198×162",
+   "droite": 15,
+   "gauche": 15,
+   "haut": 42
+  },
+  "iconeDedans": "Boîte de production | Taille | − | 78 px | + | Marge du haut | − | 12 px | + | Marge du bas | − | 12 px | + | Marges des côtés | − | 16 px | + | Par défaut",
+  "marges": [
+   {
+    "bas": 10,
+    "boite": "202×103",
+    "droite": 17,
+    "gauche": 17,
+    "haut": 15
+   },
+   {
+    "gris": [],
+    "texte": "Boîte de production | Taille | − | 78 px | + | Marge du haut | − | 15 px | + | Marge du bas | − | 10 px | + | Marges des côtés | − | 17 px | + | Par défaut"
+   }
+  ],
+  "prelude": [
+   {
+    "bas": 14,
+    "boite": "105×101",
+    "droite": 15,
+    "gauche": 15,
+    "haut": 12
+   },
+   {
+    "gris": [],
+    "texte": "Boîte de production | Taille | − | 75 px | + | Marge du haut | − | 12 px | + | Marge du bas | − | 14 px | + | Marges des côtés | − | 15 px | + | Par défaut"
+   }
+  ],
+  "rouge": {
+   "carte": "2 icône(s) : 11 10 16 16 / à zéro : 1 0 0 0",
+   "carte rouge": "2 icône(s) : 5 4 10 10 / à zéro : 1 0 0 0",
+   "deuxLignes": "2 icône(s) : 12 12 16 16 / à zéro : 0 0 0 0",
+   "deuxLignes rouge": "2 icône(s) : 6 6 10 9 / à zéro : 0 0 0 0",
+   "ocean": "2 icône(s) : 6 6 16 16 / à zéro : 0 0 0 0",
+   "ocean rouge": "2 icône(s) : 2 2 10 10 / à zéro : 0 0 0 0",
+   "plante": "1 icône(s) : 12 12 16 15 / à zéro : 0 0 0 0",
+   "plante rouge": "1 icône(s) : 6 6 10 9 / à zéro : 0 0 0 0",
+   "temperature": "2 icône(s) : 4 4 16 16 / à zéro : 0 0 0 0",
+   "temperature rouge": "2 icône(s) : 2 2 10 10 / à zéro : 0 0 0 0"
+  },
+  "taille": [
+   {
+    "bas": 10,
+    "boite": "207×105",
+    "droite": 17,
+    "gauche": 17,
+    "haut": 15
+   },
+   {
+    "gris": [],
+    "texte": "Boîte de production | Taille | − | 80 px | + | Marge du haut | − | 15 px | + | Marge du bas | − | 10 px | + | Marges des côtés | − | 17 px | + | Par défaut"
+   }
+  ]
+ }
+}

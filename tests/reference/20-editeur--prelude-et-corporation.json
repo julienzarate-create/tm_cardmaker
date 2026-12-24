@@ -149,7 +149,7 @@
       "weight": "normal",
       "width": 466,
       "x": 337,
-      "y": 473
+      "y": 455
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -202,7 +202,7 @@
       "type": "block",
       "width": 78,
       "x": 314,
-      "y": 353
+      "y": 344
      },
      "id": "dragdropdiv8",
      "nom": "M€"
@@ -290,13 +290,13 @@
     },
     {
      "calque": {
-      "_ah": 120,
+      "_ah": 102,
       "_auto": false,
       "_aw": 109,
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv15"
@@ -310,11 +310,12 @@
       "_hzo": 10,
       "_nLines": 1,
       "_nNeg": 0,
+      "_pm": {},
       "_px": 193,
       "_py": 332,
       "_sid": "pbmxj3ei4tks5m",
       "_splitRel": null,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 109,
@@ -333,7 +334,7 @@
       "_inReq": false,
       "_resSrc": "steel",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei4tks5m",
        "n": 1,
@@ -351,7 +352,7 @@
       "type": "block",
       "width": 78,
       "x": 209,
-      "y": 353
+      "y": 344
      },
      "id": "dragdropdiv15",
      "nom": "Acier"
@@ -381,7 +382,7 @@
       "type": "block",
       "width": 78,
       "x": 404,
-      "y": 353
+      "y": 344
      },
      "id": "dragdropdiv16",
      "nom": "M€"
@@ -568,7 +569,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 1177382,
+   "png": 1177198,
    "textes": {
     "cost": "",
     "description": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
@@ -706,7 +707,7 @@
       "color": "#000000",
       "data": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",
       "font": "Pagella",
-      "height": 23,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -718,7 +719,7 @@
       "weight": "normal",
       "width": 902,
       "x": 563,
-      "y": 671
+      "y": 648
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -784,12 +785,12 @@
     },
     {
      "calque": {
-      "_ah": 120,
+      "_ah": 102,
       "_auto": false,
       "_aw": 311,
       "_deco": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "k": "slash",
         "w": 28.862385321100916,
@@ -798,7 +799,7 @@
       ],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv11",
@@ -813,16 +814,17 @@
       ],
       "_nLines": 1,
       "_nNeg": 0,
+      "_pm": {},
       "_px": 408,
-      "_py": 534,
+      "_py": 525,
       "_sid": "pbmxj3ei2v931e",
       "_splitRel": null,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 311,
       "x": 408,
-      "y": 534
+      "y": 525
      },
      "id": "dragdropdiv9",
      "nom": "Production"
@@ -836,7 +838,7 @@
       "_inReq": false,
       "_resSrc": "steel",
       "_rx": 106,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei2v931e",
        "n": 1,
@@ -854,7 +856,7 @@
       "type": "block",
       "width": 78,
       "x": 514,
-      "y": 555
+      "y": 537
      },
      "id": "dragdropdiv10",
      "nom": "Acier"
@@ -867,7 +869,7 @@
       "_inReq": false,
       "_miscReqSrc": "megacredit",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei2v931e",
        "ln": 0,
@@ -887,7 +889,7 @@
       "type": "block",
       "width": 78,
       "x": 424,
-      "y": 555
+      "y": 537
      },
      "id": "dragdropdiv11",
      "nom": "M€"
@@ -901,7 +903,7 @@
       "_inReq": false,
       "_resSrc": "card",
       "_rx": 238,
-      "_ry": 20,
+      "_ry": 11,
       "_sm": {
        "g": "pbmxj3ei2v931e",
        "ln": 0,
@@ -923,7 +925,7 @@
       "type": "block",
       "width": 57,
       "x": 646,
-      "y": 554
+      "y": 536
      },
      "id": "dragdropdiv12",
      "nom": "Carte"
@@ -1046,7 +1048,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 503514,
+   "png": 507386,
    "textes": {
     "cost": "",
     "description": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",

@@ -9,14 +9,6 @@
       "_bodyF": 1,
       "_ergoVP": false,
       "_hmode": 1,
-      "_imgH": {
-       "b": -70,
-       "t": 0,
-       "tpl": "red_normal"
-      },
-      "_place": 1,
-      "_placeAmb": 1,
-      "_placeN": 3,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -29,10 +21,10 @@
     },
     {
      "calque": {
-      "element": "templates/red_normal",
+      "element": "templates/red_xl_text",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Carte Rouge",
+      "name": "Cadre : Rouge Très grand texte",
       "params": "allimages",
       "type": "block",
       "width": 826,
@@ -40,7 +32,7 @@
       "y": 0
      },
      "id": "dragdropdiv19",
-     "nom": "Cadre : Carte Rouge"
+     "nom": "Cadre : Rouge Très grand texte"
     },
     {
      "calque": {
@@ -100,7 +92,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 220
+      "y": 221
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -122,42 +114,41 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 615
+      "y": 594
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
     },
     {
      "calque": {
-      "_evit": 4,
+      "_evit": -12,
       "_evitBord": -4,
-      "_evitPlace": -12,
       "_flow": {
-       "key": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.|28|4|Pagella|normal|normal|600|0",
+       "key": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.|28|0|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 929,
+         "by": 913,
          "cx": 414,
-         "t": "Augmentez votre NT de 2 et la température de"
+         "t": "Augmentez votre NT de 2 et la température de 1."
         },
         {
-         "by": 961,
+         "by": 941,
          "cx": 414,
-         "t": "1. Augmentez votre production de plantes de 1,"
+         "t": "Augmentez votre production de plantes de 1, ou de"
         },
         {
-         "by": 993,
+         "by": 969,
          "cx": 414,
-         "t": "ou de 4 si vous avez 3 badges Plante."
+         "t": "4 si vous avez 3 badges Plante."
         }
        ],
        "x0": 414,
-       "y0": 929
+       "y0": 913
       },
       "_frame": {
-       "dy": -3,
-       "h": 97.15999999999997,
-       "ty": -24
+       "dy": 0,
+       "h": 85,
+       "ty": -21
       },
       "_overflow": false,
       "color": "#000000",
@@ -165,7 +156,7 @@
       "font": "Pagella",
       "height": 28,
       "justify": "center",
-      "lineSpace": 4,
+      "lineSpace": 0,
       "locked": false,
       "name": "Description",
       "params": "allimages color alltext allpreset",
@@ -173,9 +164,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 600,
+      "width": 664,
       "x": 414,
-      "y": 929
+      "y": 913
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -192,7 +183,7 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 247,
+      "x": 254,
       "y": 1012
      },
      "id": "dragdropdiv7",
@@ -200,11 +191,6 @@
     },
     {
      "calque": {
-      "_frame": {
-       "h": 35,
-       "ty": -24
-      },
-      "_overflow": false,
       "color": "#000000",
       "data": "L’azote épaissit l’atmosphère et sert d’engrais",
       "font": "Pagella",
@@ -267,9 +253,9 @@
      "calque": {
       "_appliedPreset": "TR",
       "_ar": 1.351010101010101,
-      "_auto": false,
+      "_auto": true,
       "_ax": 140,
-      "_ay": 659,
+      "_ay": 657,
       "_defH": 90,
       "_defW": 122,
       "_hidePresetMenu": true,
@@ -291,7 +277,7 @@
       "type": "block",
       "width": 254,
       "x": 140,
-      "y": 659
+      "y": 657
      },
      "id": "dragdropdiv11",
      "nom": "NT"
@@ -300,9 +286,9 @@
      "calque": {
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
-      "_auto": false,
+      "_auto": true,
       "_ax": 414,
-      "_ay": 644,
+      "_ay": 642,
       "_defH": 120,
       "_defW": 36,
       "_gpSrc": "temperature",
@@ -322,7 +308,7 @@
       "type": "block",
       "width": 36,
       "x": 414,
-      "y": 644
+      "y": 642
      },
      "id": "dragdropdiv12",
      "nom": "Température"
@@ -330,9 +316,9 @@
     {
      "calque": {
       "_appliedPreset": null,
-      "_auto": false,
+      "_auto": true,
       "_ax": 484,
-      "_ay": 685,
+      "_ay": 683,
       "_defH": 39,
       "_defW": 62,
       "_ord": 2,
@@ -345,7 +331,7 @@
       "type": "block",
       "width": 62,
       "x": 484,
-      "y": 685
+      "y": 683
      },
      "id": "dragdropdiv15",
      "nom": "OU"
@@ -353,15 +339,15 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 120,
-      "_auto": false,
+      "_ah": 102,
+      "_auto": true,
       "_aw": 109,
       "_ax": 580,
-      "_ay": 644,
+      "_ay": 651,
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv14"
@@ -376,17 +362,18 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_ord": 3,
+      "_pm": {},
       "_px": 580,
-      "_py": 644,
+      "_py": 651,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
       "_uf": 1,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 109,
       "x": 580,
-      "y": 644
+      "y": 651
      },
      "id": "dragdropdiv13",
      "nom": "Production"
@@ -400,7 +387,7 @@
       "_inReq": false,
       "_resSrc": "plant",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 1,
@@ -418,7 +405,7 @@
       "type": "block",
       "width": 78,
       "x": 596,
-      "y": 665
+      "y": 663
      },
      "id": "dragdropdiv14",
      "nom": "Plante"
@@ -427,9 +414,9 @@
      "calque": {
       "_appliedPreset": "Small Tag",
       "_ar": 1,
-      "_auto": false,
+      "_auto": true,
       "_ax": 203,
-      "_ay": 797,
+      "_ay": 788,
       "_defH": 78,
       "_defW": 78,
       "_ord": 4,
@@ -450,7 +437,7 @@
       "type": "block",
       "width": 253,
       "x": 203,
-      "y": 797
+      "y": 788
      },
      "id": "dragdropdiv16",
      "nom": "Plante"
@@ -458,15 +445,15 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 120,
-      "_auto": false,
+      "_ah": 102,
+      "_auto": true,
       "_aw": 150,
       "_ax": 476,
       "_ay": 776,
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv18"
@@ -481,12 +468,13 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_ord": 5,
+      "_pm": {},
       "_px": 476,
       "_py": 776,
       "_sid": "pbmxj3ei4fks5m",
       "_splitRel": null,
       "_uf": 1,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 150,
@@ -505,7 +493,7 @@
       "_inReq": false,
       "_resSrc": "plant",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei4fks5m",
        "n": 4,
@@ -523,7 +511,7 @@
       "type": "block",
       "width": 119,
       "x": 492,
-      "y": 797
+      "y": 788
      },
      "id": "dragdropdiv18",
      "nom": "Plante"
@@ -653,7 +641,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "red_normal",
+   "modele": "red_xl_text",
    "textes": {
     "cost": "31",
     "description": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.",
@@ -665,7 +653,7 @@
      "Événement",
      "Espace"
     ],
-    "template": "red_normal",
+    "template": "red_xl_text",
     "title": "ASTÉROÏDE RICHE EN AZOTE",
     "titleId": "dragdropdiv4"
    }

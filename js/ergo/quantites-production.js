@@ -149,6 +149,11 @@ var PROD_PADX = 0.2, PROD_PADY = 0.27, PROD_TILE_F = 1 + 2 * PROD_PADY;
 // Point 16 (13 décembre) : une tuile hexagonale dans la boîte ne touche plus le cadre : 1,15 × une ressource,
 // il reste une marge marron en haut et en bas (photo de Julien).
 var PROD_TILE_IN = 1.15;
+// Points 304 et 305 (24 décembre 2026) : marges du haut et du bas resserrées (15 % d'une icône au lieu de 27 %, soit 9 px de moins).
+// Champ facultatif `_pm` sur la boîte : absent = boîte d'avant, marges d'origine ; {} = marges automatiques resserrées (boîtes créées
+// depuis, bouton « Par défaut ») ; { h, b, c } = vide en px (haut, bas, côtés) réglé à la main entre le bord de la boîte et ce
+// qu'elle contient de plus proche, fond rouge « autre joueur » compris : 0 au minimum, donc rien ne dépasse jamais.
+var PROD_PADY_SERRE = 0.15, PROD_VIDE_MIN = 2, PROD_MARGE_MAX = 60, PROD_H_MIN = 30, PROD_H_MAX = 120;
 function drawSign(ctx, s, x, cy, w) {
   var t = Math.max(2, w / 6);
   ctx.save(); ctx.fillStyle = "#000000";
@@ -705,6 +710,8 @@ function arrangeProd(box) {
   // Fond rouge « autre joueur » : il tient dans la marge marron de la boîte, qui garde sa taille (point 266). La boîte ne
   // grandit que si cette marge est trop petite (petite boîte) : 8 px restent toujours entre le fond rouge et le bord.
   var obgPad = 0; mem.forEach(function (l) { if (l.obg) obgPad = Math.max(obgPad, Number(l.obgSize) || 6); });
+  var neuf = !!box._pm && !inReq && !vpc, pm = neuf ? box._pm : {};
+  function px(v) { return isFinite(Number(v)) && v !== null && v !== undefined ? Math.max(0, Math.min(PROD_MARGE_MAX, Math.round(Number(v)))) : null; }
   function marge(base) { return obgPad ? Math.max(base, obgPad + 8) : base; }
   function ecart(H, a, b) { return Math.max(H * 0.16, a.op || b.op ? (a.op || 0) + (b.op || 0) + 3 : 0); }   // entre deux éléments d'une ligne
   function build(H) {
@@ -768,11 +775,20 @@ function arrangeProd(box) {
     var W = 0; lines.forEach(function (ln) { ln.ind = ln.lead ? 0 : col; W = Math.max(W, ln.w + ln.ind); });
     // Point 8 : une tuile (1,55 × une ressource) déborde dans la marge de la boîte ; entre deux lignes, on lui laisse la place.
     // Audit F3 : une icône plus haute qu'une ressource (carte, température) agrandit la boîte au lieu d'en déborder.
-    var bord = box._prodAncien || !lines.length ? 0 : 1;
+    // Points 304 et 305 : place réellement prise autour de la hauteur de ligne (icône plus haute, fond rouge).
+    function deborde(ln) { var e = 0; ln.els.forEach(function (q) { if (q.k === "item") e = Math.max(e, (q.l.height - H) / 2 + q.op); }); return e; }
+    var bord = neuf || box._prodAncien || !lines.length ? 0 : 1;
     var y = bord ? Math.max(0, lines[0].ov - PROD_PADY * H) : 0;
-    lines.forEach(function (ln, i) { if (i) y += Math.max(H * 0.22, obgPad ? 2 * obgPad + 3 : 0) + Math.max(0, lines[i - 1].ov - PROD_PADY * H) + Math.max(0, ln.ov - PROD_PADY * H); ln.cy = y + H / 2; y += H; });
+    lines.forEach(function (ln, i) { if (i) y += Math.max(Math.max(H * 0.22, obgPad ? 2 * obgPad + 3 : 0) + Math.max(0, lines[i - 1].ov - PROD_PADY * H) + Math.max(0, ln.ov - PROD_PADY * H), neuf ? deborde(lines[i - 1]) + deborde(ln) + PROD_VIDE_MIN : 0); ln.cy = y + H / 2; y += H; });
     if (bord) y += Math.max(0, lines[lines.length - 1].ov - PROD_PADY * H);
-    return { lines: lines, W: W, Hc: lines.length ? y : 0, H: H };
+    var out = { lines: lines, W: W, Hc: lines.length ? y : 0, H: H };
+    if (neuf && lines.length) {
+      var eH = deborde(lines[0]), eB = deborde(lines[lines.length - 1]), eC = 0;
+      lines.forEach(function (ln) { [ln.els[0], ln.els[ln.els.length - 1]].forEach(function (q) { if (q && q.op) eC = Math.max(eC, q.op); }); });
+      function vide(k, e, base, mini) { var v = px(pm[k]); var t = e + (v === null ? Math.max(base - e, mini) : v); return k === "c" ? t : Math.ceil(t); }
+      out.haut = vide("h", eH, H * PROD_PADY_SERRE, PROD_VIDE_MIN); out.bas = vide("b", eB, H * PROD_PADY_SERRE, PROD_VIDE_MIN); out.cote = vide("c", eC, H * PROD_PADX, eC ? 8 : 0);
+    }
+    return out;
   }
   var H = prodH(box), lay = build(H);
   var vpN = 1, vpDs = 0, vpDw = 0, vpGap = 0, vpRoom = 0;
@@ -789,17 +805,19 @@ function arrangeProd(box) {
     var avail = box.height - 2 * H * 0.12;
     if (lay.Hc > avail && lay.lines.length) lay = build(Math.max(10, Math.floor(H * avail / lay.Hc)));
   }
-  var padX = marge(lay.H * PROD_PADX), padY = marge(lay.H * PROD_PADY);
+  var padX, padH, padB;
+  function marges() { padX = lay.cote !== undefined ? lay.cote : marge(lay.H * PROD_PADX); padH = lay.haut !== undefined ? lay.haut : marge(lay.H * PROD_PADY); padB = lay.bas !== undefined ? lay.bas : marge(lay.H * PROD_PADY); }
+  marges();
   if (box._manual && !inReq && lay.lines.length) {
-    var f = Math.min(1, (box.width - 2 * padX) / Math.max(1, lay.W), (box.height - 2 * padY) / Math.max(1, lay.Hc));
-    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = marge(lay.H * PROD_PADX); padY = marge(lay.H * PROD_PADY); }
+    var f = Math.min(1, (box.width - 2 * padX) / Math.max(1, lay.W), (box.height - padH - padB) / Math.max(1, lay.Hc));
+    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); marges(); }
   } else if (!lay.lines.length) {
     if (!box._manual && !inReq) { var c0 = box.x + box.width / 2; box.width = 110; box.height = 110; box.x = Math.round(c0 - 55); }
     if (inReq) box.width = box.height;
   } else {
     var cx = box.x + box.width / 2;
     box.width = Math.round(lay.W + 2 * padX);
-    if (!inReq) { box.height = Math.round(lay.Hc + 2 * padY); box.x = Math.round(cx - box.width / 2); }
+    if (!inReq) { box.height = Math.round(lay.Hc + padH + padB); box.x = Math.round(cx - box.width / 2); }
   }
   if (vpc && !lay.lines.length) { box.width = box.height = Math.round(vpRoom * 0.75); }
   if (vpc) {
@@ -810,7 +828,7 @@ function arrangeProd(box) {
     box._vpx = vpc.x; box._vpy = vpc.y; box._auto = false; box._vpSig = vpSig();
   }
   box._aw = box.width; box._ah = box.height;
-  var top = box.y + (box.height - lay.Hc) / 2, deco = [], geo = [];
+  var top = neuf && lay.lines.length ? box.y + padH + (box.height - lay.Hc - padH - padB) / 2 : box.y + (box.height - lay.Hc) / 2, deco = [], geo = [];
   lay.lines.forEach(function (ln, i) {
     var cy = top + ln.cy, x = box.x + padX + ln.ind;
     // Session 7, point 223 : géométrie de chaque ligne, pour déposer une icône sur une ligne précise (à gauche / à droite d'une icône).
@@ -835,6 +853,53 @@ function arrangeProd(box) {
   if (box._auto && !inReq) { box._ax = box.x; box._ay = box.y; }
   followAsterisks();
 }
+// ---------- Point 305 : taille et marges d'une boîte de production (zone à droite de la carte) ----------
+// Vide réel, en px, entre chaque bord de la boîte et ce qu'elle contient de plus proche (fond rouge compris).
+function prodVides(box) {
+  var mem = members(box).map(L); if (!mem.length) return null;
+  var y0 = 1e9, y1 = -1e9, x0 = 1e9, lh = [];
+  (box._geo || []).forEach(function (g) { lh.push([box.y + g.cy - g.h / 2, box.y + g.cy + g.h / 2]); });
+  mem.forEach(function (l) { var o = l.obg ? Number(l.obgSize) || 6 : 0; lh.push([l.y - o, l.y + l.height + o]); x0 = Math.min(x0, l.x - o); });
+  lh.forEach(function (q) { y0 = Math.min(y0, q[0]); y1 = Math.max(y1, q[1]); });
+  (box._deco || []).forEach(function (q) { if (!q.vpd) x0 = Math.min(x0, box.x + q.x); });
+  return { h: Math.max(0, Math.round(y0 - box.y)), b: Math.max(0, Math.round(box.y + box.height - y1)), c: Math.max(0, Math.round(x0 - box.x)) };
+}
+// { taille, h, b, c, defaut, fixe } : ce que montre la zone. fixe = boîte rangée par le prérequis ou la pastille PV, rien à régler.
+E.prodReglages = function (box) {
+  var v = prodVides(box), g = (box._geo || [])[0], pm = box._pm || {}, haut = !!topRowOf(box);
+  var libres = pm.h === undefined && pm.b === undefined && pm.c === undefined;
+  function m(k) { return pm[k] !== undefined && !box._manual ? pm[k] : v ? v[k] : 0; }
+  return { taille: Math.round(g ? g.h : box._H || BODY_H), h: m("h"), b: m("b"), c: m("c"), vide: !v, rangee: haut, fixe: !!(box._inReq || box._inVP),
+    defaut: !!box._pm && libres && !box._manual && (haut || !box._uf || Math.abs(box._uf - 1) < 0.001) };
+};
+// quoi : "taille", "h", "b", "c" (d = +1 / −1) ou "defaut". Renvoie faux si rien n'a changé.
+E.prodRegler = function (box, quoi, d) {
+  var r = E.prodReglages(box); if (r.fixe || (r.vide && quoi !== "defaut")) return false;
+  var h0 = box.height, y0 = box.y, f = bodyF(), pm;
+  sid(box);
+  if (quoi === "defaut") { box._pm = {}; delete box._uf; }
+  else if (quoi === "taille") {
+    if (r.rangee) return false;   // rangée d'action ou d'effet : la taille est celle de toute la rangée
+    var n = r.taille + d; if (n < PROD_H_MIN && d < 0 || n > PROD_H_MAX && d > 0) return false;
+    box._uf = n / (BODY_H * f);
+  } else {
+    var v = r[quoi] + d; if (v < 0 || v > PROD_MARGE_MAX) return false;
+    // Boîte d'avant ou étirée à la souris : les autres marges restent celles qu'on voit.
+    pm = box._pm && !box._manual ? Object.assign({}, box._pm) : { h: r.h, b: r.b, c: r.c };
+    pm[quoi] = v; box._pm = pm;
+    if (box._manual && !r.rangee) box._uf = r.taille / (BODY_H * f);
+  }
+  box._manual = false;
+  if (!r.rangee) box._H = Math.round(BODY_H * (box._uf || 1) * f);
+  var auto = stillAuto(box);
+  arrangeProd(box);
+  // Hors rangée automatique, le bord réglé bouge et les icônes restent en place.
+  if (!auto) { box.y = Math.round(y0 + (quoi === "h" ? h0 - box.height : quoi === "b" ? 0 : (h0 - box.height) / 2)); followBox(box); }
+  followAsterisks();
+  if (!magnetOff()) reflowAround(box);
+  if (!magnetOff() && !auto) fixDescription();
+  drawProject(); saveToHistory(); return true;
+};
 // Signe « − » / « + » devant une boîte de production (point 40 m) : il prend sa place à gauche de la boîte.
 // Taille du signe devant la boîte = celle devant une icône : 40 % d'une icône de la boîte (point 42).
 function signSize(b) { return (b._H || BODY_H) * SIGN_F; }

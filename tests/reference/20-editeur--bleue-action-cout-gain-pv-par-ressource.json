@@ -122,6 +122,28 @@
      "_autoText": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "_evit": -12,
      "_evitBord": -4,
+     "_flow": {
+      "key": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)|28|4|Pagella|normal|normal|569|0",
+      "lines": [
+       {
+        "by": 883,
+        "cx": 336,
+        "t": "(Piochez 1 carte. 1 PV par"
+       },
+       {
+        "by": 915,
+        "cx": 336,
+        "t": "groupe de 2 microbes sur"
+       },
+       {
+        "by": 947,
+        "cx": 249,
+        "t": "cette carte.)"
+       }
+      ],
+      "x0": 177,
+      "y0": 883
+     },
      "color": "#000000",
      "data": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "font": "Pagella",
@@ -135,9 +157,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 353,
+     "width": 569,
      "x": 177,
-     "y": 867
+     "y": 883
     },
     "id": "dragdropdiv6",
     "nom": "Description"

@@ -158,6 +158,33 @@
      "calque": {
       "_evit": -12,
       "_evitBord": -4,
+      "_flow": {
+       "key": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 816,
+         "cx": 414,
+         "t": "Requiert 6 tuiles Océan. Augmentez votre"
+        },
+        {
+         "by": 848,
+         "cx": 341,
+         "t": "production de M€ de 2 et votre"
+        },
+        {
+         "by": 880,
+         "cx": 323,
+         "t": "production de plantes de 3. Gagnez"
+        },
+        {
+         "by": 912,
+         "cx": 315,
+         "t": "2 plantes."
+        }
+       ],
+       "x0": 414,
+       "y0": 816
+      },
       "color": "#000000",
       "data": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
       "font": "Pagella",
@@ -171,9 +198,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 448,
-      "x": 306,
-      "y": 834
+      "width": 664,
+      "x": 414,
+      "y": 816
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -266,7 +293,7 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 120,
+      "_ah": 102,
       "_auto": true,
       "_aw": 375,
       "_ax": 134,
@@ -274,7 +301,7 @@
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv14",
@@ -290,12 +317,13 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_ord": 0,
+      "_pm": {},
       "_px": 134,
       "_py": 679,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
       "_uf": 1,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 375,
@@ -313,7 +341,7 @@
       "_inReq": false,
       "_miscReqSrc": "megacredit",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 2,
@@ -331,7 +359,7 @@
       "type": "block",
       "width": 78,
       "x": 150,
-      "y": 700
+      "y": 691
      },
      "id": "dragdropdiv14",
      "nom": "M€"
@@ -345,7 +373,7 @@
       "_inReq": false,
       "_resSrc": "plant",
       "_rx": 106,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 3,
@@ -363,7 +391,7 @@
       "type": "block",
       "width": 253,
       "x": 240,
-      "y": 700
+      "y": 691
      },
      "id": "dragdropdiv15",
      "nom": "Plante"
@@ -374,7 +402,7 @@
       "_ar": 1,
       "_auto": true,
       "_ax": 529,
-      "_ay": 700,
+      "_ay": 691,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -396,7 +424,7 @@
       "type": "block",
       "width": 165,
       "x": 529,
-      "y": 700
+      "y": 691
      },
      "id": "dragdropdiv16",
      "nom": "Plante"

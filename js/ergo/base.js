@@ -215,7 +215,9 @@ E.titreAuto = function () { try { return localStorage.getItem("tm_titre_auto") =
 // cartes : la police se réduit seulement quand le titre dépasse du bandeau, jamais au-dessus de la taille du calque) et
 // bouton « Désactiver les automatismes » du calque (`_autoOff` : taille et place réglées à la main, sans ajustement, sans
 // aimant). Une carte enregistrée sans ces champs garde l'ancien réglage (case « Taille automatique du titre »).
-E.titreAutoDe = function (l) { return !!l && !l._autoOff && (!!l._ajustCadre || E.titreAuto()); };
+// Point 302 (24 décembre 2026) : `_tailleForcee` (facultatif) = taille choisie avec « + » alors que le titre dépasse du bandeau :
+// elle est dessinée telle quelle. « Taille par défaut » l'enlève.
+E.titreAutoDe = function (l) { return !!l && !l._autoOff && !l._tailleForcee && (!!l._ajustCadre || E.titreAuto()); };
 // Taille par défaut du titre : celle du modèle de carte. Point 275 (23 décembre) : 50 sur les cartes projet et les
 // Préludes (avant 46 et 48). Une carte déjà enregistrée garde sa taille : « Taille par défaut » la passe à 50 quand on le demande.
 E.titreDefaut = function (l) {
@@ -268,6 +270,11 @@ E.titreVue = function (l) {
   var v = Object.create(l);
   v.data = data; v.height = s; v.y = Math.round((yc + (kA - kD) * s / 2) * 10) / 10; v.width = 100000; v.lineSpace = 0; v._titreVue = true;
   return v;
+};
+// Point 302 : à cette taille, le titre dépasse-t-il de la place que l'ajustement automatique lui donne ?
+E.titreDepasse = function (l) {
+  var t = Object.create(l); t._autoOff = false; t._tailleForcee = false; t._ajustCadre = true; t._sansMessage = true;
+  return Number(E.titreVue(t).height) < Number(l.height) - 0.05;
 };
 // Point 32 (habillage 2) : bornes gauche / droite du bandeau du titre (mêmes mesures que titreVue) : la zone d'écriture du
 // titre sur la carte reste dans ce cadre. Renvoie aussi la taille native (taille maximale du titre).

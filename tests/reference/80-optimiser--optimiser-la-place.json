@@ -4,7 +4,7 @@
   "annulations": 1,
   "annule": true,
   "apres": {
-   "image": 290,
+   "image": 298,
    "textes": [
     66,
     50,
@@ -15,7 +15,7 @@
    ]
   },
   "avant": {
-   "image": 290,
+   "image": 298,
    "textes": [
     66,
     50,
@@ -34,7 +34,7 @@
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": -16,
+       "b": -8,
        "t": 43,
        "tpl": "blue_normal"
       },
@@ -147,7 +147,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 782
+      "y": 790
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -160,26 +160,26 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "Gagnez 2 plantes. 1 PV par groupe de 3 microbes sur cette carte.|28|4|Pagella|normal|normal|564|0",
+       "key": "Gagnez 2 plantes. 1 PV par groupe de 3 microbes sur cette carte.|28|4|Pagella|normal|normal|477|0",
        "lines": [
         {
-         "by": 833,
-         "cx": 349,
+         "by": 841,
+         "cx": 436,
          "t": "Gagnez 2 plantes. 1 PV par"
         },
         {
-         "by": 865,
-         "cx": 338,
-         "t": "groupe de 3 microbes sur"
+         "by": 873,
+         "cx": 402,
+         "t": "groupe de 3 microbes"
         },
         {
-         "by": 897,
-         "cx": 246,
-         "t": "cette carte."
+         "by": 905,
+         "cx": 356,
+         "t": "sur cette carte."
         }
        ],
-       "x0": 182,
-       "y0": 833
+       "x0": 269,
+       "y0": 841
       },
       "_frame": {
        "dy": -3,
@@ -200,9 +200,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 564,
-      "x": 182,
-      "y": 833
+      "width": 477,
+      "x": 269,
+      "y": 841
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -554,7 +554,7 @@
       "_ar": 1,
       "_auto": false,
       "_ax": 84,
-      "_ay": 770,
+      "_ay": 853,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -564,22 +564,19 @@
        "g": "",
        "n": 2,
        "o": 1797000000056005,
-       "row": "pos",
-       "vert": true,
-       "vk": 2.15
+       "row": "pos"
       },
       "_sw": 165,
-      "_vertPlace": true,
       "element": "resources/plant",
-      "height": 168,
+      "height": 78,
       "name": "Plante",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 78,
+      "width": 165,
       "x": 84,
-      "y": 770
+      "y": 853
      },
      "id": "dragdropdiv22",
      "nom": "Plante"

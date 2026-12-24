@@ -155,6 +155,23 @@
      "calque": {
       "_evit": -12,
       "_evitBord": -4,
+      "_flow": {
+       "key": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 879,
+         "cx": 323,
+         "t": "Requiert 4 % d’oxygène. 1 PV pour"
+        },
+        {
+         "by": 911,
+         "cx": 315,
+         "t": "2 microbes sur cette carte."
+        }
+       ],
+       "x0": 414,
+       "y0": 879
+      },
       "color": "#000000",
       "data": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
       "font": "Pagella",
@@ -168,9 +185,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 448,
-      "x": 306,
-      "y": 881
+      "width": 664,
+      "x": 414,
+      "y": 879
      },
      "id": "dragdropdiv6",
      "nom": "Description"

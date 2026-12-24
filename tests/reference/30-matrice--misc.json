@@ -10756,7 +10756,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 29,
+     "_ry": 20,
      "_sm": {
       "g": "pbmxj3ek6bi2v4",
       "n": 1,
@@ -10772,7 +10772,7 @@
      "type": "block",
      "width": 195,
      "x": 335,
-     "y": 732
+     "y": 723
     },
     "description": "(Augmentez votre production pour chaque génération jouée, y compris celle-ci.)",
     "effets": [],
@@ -10812,7 +10812,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 29,
+     "_ry": 20,
      "_sm": {
       "g": "pbmxj3ek6wya3z",
       "n": 1,
@@ -10828,7 +10828,7 @@
      "type": "block",
      "width": 195,
      "x": 358,
-     "y": 732
+     "y": 723
     },
     "description": "(Diminuez votre production pour chaque génération jouée, y compris celle-ci.)",
     "effets": [],
@@ -12603,7 +12603,7 @@
      "_inReq": false,
      "_miscReqSrc": "megacredit",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -12619,7 +12619,7 @@
      "type": "block",
      "width": 78,
      "x": 374,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez votre production de M€ de 1.)",
     "effets": [],
@@ -12656,7 +12656,7 @@
      "_inReq": false,
      "_miscReqSrc": "megacredit",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -12672,7 +12672,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez votre production de M€ de 1.)",
     "effets": [],
@@ -14081,7 +14081,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 16,
-     "_ry": 43,
+     "_ry": 34,
      "_sm": {
       "g": "pbmxj3ejqkww8r",
       "n": 1,
@@ -14095,7 +14095,7 @@
      "type": "block",
      "width": 56,
      "x": 385,
-     "y": 746
+     "y": 737
     },
     "description": "",
     "effets": [],
@@ -14125,7 +14125,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 16,
-     "_ry": 43,
+     "_ry": 34,
      "_sm": {
       "g": "pbmxj3ejr5742a",
       "n": 1,
@@ -14139,7 +14139,7 @@
      "type": "block",
      "width": 56,
      "x": 385,
-     "y": 746
+     "y": 737
     },
     "description": "",
     "effets": [],

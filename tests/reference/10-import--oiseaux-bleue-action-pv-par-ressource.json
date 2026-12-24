@@ -10,7 +10,7 @@
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": -84,
+       "b": -66,
        "t": -32,
        "tpl": "blue_normal"
       },
@@ -154,7 +154,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 714
+      "y": 732
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -169,22 +169,22 @@
        "lines": [
         {
          "by": 897,
-         "cx": 308,
+         "cx": 316,
          "t": "Requiert 13 % d’oxygène. Diminuez"
         },
         {
          "by": 929,
-         "cx": 308,
+         "cx": 312,
          "t": "la production de plantes de"
         },
         {
          "by": 961,
-         "cx": 308,
+         "cx": 311,
          "t": "n’importe quel joueur de 2. 1 PV par"
         },
         {
          "by": 993,
-         "cx": 308,
+         "cx": 313,
          "t": "animal sur cette carte."
         }
        ],
@@ -406,14 +406,14 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 120,
+      "_ah": 102,
       "_auto": false,
       "_aw": 246,
       "_ax": 208,
-      "_ay": 744,
+      "_ay": 762,
       "_deco": [
        {
-        "cy": 60,
+        "cy": 51,
         "k": "sgn",
         "s": "-",
         "w": 31.200000000000003,
@@ -422,7 +422,7 @@
       ],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv17",
@@ -438,17 +438,18 @@
       "_nLines": 1,
       "_nNeg": 1,
       "_ord": 0,
+      "_pm": {},
       "_px": 208,
-      "_py": 744,
+      "_py": 762,
       "_sid": "pbmxj3ei3u367k",
       "_splitRel": null,
       "_uf": 1,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 246,
       "x": 208,
-      "y": 744
+      "y": 762
      },
      "id": "dragdropdiv16",
      "nom": "Production"
@@ -462,7 +463,7 @@
       "_inReq": false,
       "_resSrc": "plant",
       "_rx": 59,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3u367k",
        "n": 1,
@@ -480,7 +481,7 @@
       "type": "block",
       "width": 78,
       "x": 267,
-      "y": 765
+      "y": 774
      },
      "id": "dragdropdiv17",
      "nom": "Plante"
@@ -494,7 +495,7 @@
       "_inReq": false,
       "_resSrc": "plant",
       "_rx": 152,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3u367k",
        "n": 1,
@@ -512,7 +513,7 @@
       "type": "block",
       "width": 78,
       "x": 360,
-      "y": 765
+      "y": 774
      },
      "id": "dragdropdiv18",
      "nom": "Plante"

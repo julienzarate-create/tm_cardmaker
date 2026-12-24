@@ -136,8 +136,8 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 448,
-     "x": 306,
+     "width": 664,
+     "x": 414,
      "y": 830
     },
     "id": "dragdropdiv6",
@@ -234,6 +234,7 @@
      "_inVP": true,
      "_nLines": 1,
      "_nNeg": 1,
+     "_pm": {},
      "_px": 683,
      "_py": 911,
      "_sid": "pbmxj3ei2v931e",
