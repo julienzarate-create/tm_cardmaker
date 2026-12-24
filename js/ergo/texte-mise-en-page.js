@@ -87,14 +87,30 @@ E.flowLines = function (d) {
   var dx = d.x - f.x0, dy = d.y - f.y0;
   return f.lines.map(function (ln) { return { t: ln.t, cx: ln.cx + dx, by: ln.by + dy }; });
 };
+// Point 303 (24 décembre 2026) : une ligne ne se resserre que si elle croise vraiment l'élément en hauteur, et l'écart demandé (m)
+// se mesure depuis son bord réel : rond des PV, badge et pièce M€ (ronds), tuile (hexagone), ou rectangle pour le reste. Écart
+// négatif : l'élément est rétréci d'autant, comme avant. Demi-largeur interdite entre y0 et y1 (null : pas de croisement).
+var EVIT_VERT = 5;   // vide gardé au-dessus et au-dessous d'une icône rectangulaire
+function corde(o, y0, y1) {
+  var neg = Math.min(o.m, 0), ry = o.r + neg; if (ry <= 0 || y0 >= o.cy + ry || y1 <= o.cy - ry) return null;
+  var dy = Math.abs(Math.max(y0, Math.min(y1, o.cy)) - o.cy);
+  return (o.hex ? (o.hex + neg) * Math.min(1, 2 * (1 - dy / ry)) : Math.sqrt(Math.max(0, ry * ry - dy * dy))) + Math.max(o.m, 0);
+}
+// Obstacle du texte pour un calque et son rectangle r.
+function obstacleDe(l, r, m) {
+  var c = cat(l), k = r.w / r.h, seul = l.type === "block" && !l.obg && !(l._sm && (l._sm.x || l._sm.n > 1));
+  if (seul && (c === "tags" || src(l) === "megacredit") && k > 0.93 && k < 1.07) return { circ: true, cx: r.x + r.w / 2, cy: r.y + r.h / 2, r: r.h / 2, m: m };
+  if (seul && c === "tiles" && k > 0.82 && k < 0.93) return { circ: true, hex: r.w / 2, cx: r.x + r.w / 2, cy: r.y + r.h / 2, r: r.h / 2, m: m };
+  if (c === "VPs" && k > 0.9 && k < 1.1) return { circ: true, cx: r.x + r.w / 2, cy: r.y + r.h / 2, r: r.h * 0.47, m: m };   // PV libre
+  var v = Math.min(m, EVIT_VERT); return { x: r.x - m, y: r.y - v, w: r.w + 2 * m, h: r.h + 2 * v };
+}
 function spansAt(x0, x1, y0, y1, obs) {
   var sp = [[x0, x1]];
   obs.forEach(function (o) {
     // Point 106 : pastille PV ronde : on suit son arrondi (corde du cercle à la hauteur de la ligne), plus la marge.
     if (o.circ) {
-      var R0 = o.r + o.m; if (y0 >= o.cy + R0 || y1 <= o.cy - R0) return;
-      var yc = Math.max(y0, Math.min(y1, o.cy)), hw = Math.sqrt(Math.max(0, R0 * R0 - (yc - o.cy) * (yc - o.cy)));
-      o = { x: o.cx - hw, y: y0, w: 2000, h: y1 - y0 };
+      var hw = corde(o, y0, y1); if (hw === null) return;
+      o = { x: o.cx - hw, y: y0, w: o.vp ? 2000 : 2 * hw, h: y1 - y0 };
     }
     if (o.y >= y1 || o.y + o.h <= y0) return;
     var ns = [];
@@ -112,7 +128,7 @@ function spansAt(x0, x1, y0, y1, obs) {
 function nextFree(y, y1, obs) {
   var nb = Infinity;
   obs.forEach(function (o) {
-    var t = o.circ ? o.cy - o.r - o.m : o.y, b = o.circ ? o.cy + o.r + o.m : o.y + o.h;
+    var ry = o.circ ? o.r + Math.min(o.m, 0) : 0, t = o.circ ? o.cy - ry : o.y, b = o.circ ? o.cy + ry : o.y + o.h;
     if (t < y1 && b > y && b < nb) nb = b;
   });
   return nb;
@@ -183,20 +199,20 @@ function retraitBords(R, d) {
 function vpCircleObs(m) {
   var v = vpLayer(); if (!v) return null;
   var w = Number(v.width) || 0, h = Number(v.height) || w;
-  return { circ: true, cx: v.x + w / 2, cy: v.y + h / 2, r: Math.min(w, h) * 0.47, m: m };
+  return { circ: true, vp: true, cx: v.x + w / 2, cy: v.y + h / 2, r: Math.min(w, h) * 0.47, m: m };
 }
+// Mise en page automatique : jamais à moins de 4 px du rond des PV (un cadre réglé à la main suit l'écart demandé, même négatif).
+function videVP(d) { var ev = evitOf(d); return Math.max(4, ev === null ? EVIT_DEF : ev); }
 // Rectangles des icônes à éviter (marge d'environ un espace entre icônes).
-function flowObstacles(exceptId, m, ev) {
+function flowObstacles(exceptId, m) {
   m = m === undefined ? 16 : m;
-  var out = obstacleIds([exceptId]).map(function (i) { var r = rectOf(L(i)); return { x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m }; });
-  var vp = vpBox();
-  if (vp && ev !== null && ev !== undefined) { var co = vpCircleObs(ev); if (co) out.push(co); }
-  else if (vp) out.push({ x: vp.left - 6, y: vp.top - 6, w: 1000, h: 1000 });
+  var out = obstacleIds([exceptId]).map(function (i) { return obstacleDe(L(i), rectOf(L(i)), m); });
+  var co = vpBox() ? vpCircleObs(videVP(L(exceptId))) : null; if (co) out.push(co);
   return out.concat(edgeRects(m));   // point 291 : le texte évite aussi les logos d'extension du bord gauche
 }
 // Description qui coule dans toute la zone grise, autour des icônes (point 57).
 function flowDesc(d, z, exceptId) {
-  var ev = evitOf(d), obs = flowObstacles(exceptId, ev === null ? undefined : ev + 4, ev);
+  var ev = evitOf(d), obs = flowObstacles(exceptId, ev === null ? undefined : ev < 0 ? ev + 4 : ev);
   // L'onglet FAN MADE descend au centre du haut de la zone.
   obs.push({ x: TAB_L, y: z.top - 60, w: TAB_R - TAB_L, h: z.topCenter - z.top + 60 });
   var R = retraitBords({ x: z.left, y: z.top, w: z.right - z.left, h: z.bottom - z.top }, d);
@@ -219,12 +235,12 @@ function fitFrame(d, id, R) {
     if (oid === id) return;
     var l = L(oid); if (!l || l.type === "text" || l.type === "base" || l.type === "line" || isImage(l) || isGradient(l) || isFrame(l)) return;
     var c = cat(l); if (c === "templates" || c === "icons_extensions") return;
-    if (c === "VPs" && l !== vpLayer() && !l._pvLibre) return;   // point 120 : une icône PV libre est un obstacle du texte
+    if (c === "VPs" && !l._pvLibre) return;   // point 303 : le rond des PV est ajouté plus bas avec sa forme (avant : aussi son carré) ; point 120 : un PV libre est un obstacle
     var r = rectOf(l); if (!r || !inter(r, R)) return;
     if (r.w > R.w * 1.5 && r.h > R.h * 1.5) return;   // grand fond derrière tout le cadre
-    obs.push({ x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m });
+    obs.push(obstacleDe(l, r, m));
   });
-  if (g === "description" && vpBox()) { var co = vpCircleObs(m); if (co) obs.push(co); }
+  if (vpBox() && (g === "description" || inter(rectOf(vpLayer()), R))) { var co = vpCircleObs(m); if (co) obs.push(co); }
   edgeRects(m).forEach(function (er) { if (inter(er, R)) obs.push(er); });   // point 291
   // Point 107 (14 décembre) : on n'écrit que sur la zone grise. Le cadre pointillé peut dépasser (point 105 : son haut
   // monte jusqu'au bas du dessin), mais le texte évite les bords de couleur, la bande et l'onglet FAN MADE, le petit
@@ -391,6 +407,15 @@ E.autoDescription = function (id, silent) {
   var obsIds = obstacleIds([id]);
   var icons = bodyIconIds().filter(function (i) { return L(i).type !== "production"; });
   var pboxes = bodyIconIds().map(L).filter(function (l) { return l.type === "production" && !l._manual; });
+  // Point 303 : texte posé entre x0 et x1. S'il croise le rond des PV, seules les lignes qui le croisent se resserrent (avant, tout
+  // le texte s'arrêtait à gauche du rond).
+  function poser(x0, x1, top, side) {
+    var bottom = putDesc(d, x0, x1, top, side); var m = videVP(d); if (!vp || !toucheVP(d, m)) return bottom;
+    var obs = [vpCircleObs(m)].concat(edgeRects(m));
+    var res = flowIn(d, { x: x0, y: top, w: x1 - x0, h: z.bottom - top }, obs, top, Math.max(110, (x1 - x0) * 0.34), side);
+    if (res.fits) { applyFlow(d, res, (x0 + x1) / 2, x1 - x0, side); return res.bottom; }
+    return putDesc(d, x0, Math.min(x1, vp.left), top, side);
+  }
   function rightFor(bottom) { return (vp && bottom > vp.top) ? Math.min(z.right, vp.left) : z.right; }
   if (d._frame) {
     // Encadré réglé à la main (points 1 et 58) : limite stricte, le texte coule dedans ; les icônes ne bougent pas.
@@ -402,17 +427,15 @@ E.autoDescription = function (id, silent) {
     if (M.single && obs && obs.w > z.right - z.left + 4) return false;   // la ligne d'icônes doit tenir dans la carte
     var A = function () {
       var topA = obs ? obs.y1 + 14 : z.topCenter;
-      var bottom = putDesc(d, z.left, z.right, topA);
-      if (vp && bottom > vp.top) bottom = putDesc(d, z.left, rightFor(2000), topA);
+      var bottom = poser(z.left, z.right, topA);
       // Session 2, point 67 : sans icônes dans le corps, le texte est centré en hauteur dans la zone libre
       // (entre l'onglet FAN MADE et le texte d'ambiance), comme les cartes officielles sans icônes.
       if (!obs && bottom <= z.bottom) {
         var tbA = E.textBounds(d), padA = Math.floor((z.bottom - z.topCenter - tbA.h) / 2);
         if (padA > 4) {
-          var b2 = putDesc(d, z.left, z.right, z.topCenter + padA);
-          if (vp && b2 > vp.top) b2 = putDesc(d, z.left, rightFor(2000), z.topCenter + padA);
+          var b2 = poser(z.left, z.right, z.topCenter + padA);
           if (b2 <= z.bottom) return true;
-          bottom = putDesc(d, z.left, rightFor(vp ? 2000 : 0), topA);
+          bottom = poser(z.left, z.right, topA);
         }
       }
       return bottom <= z.bottom;
@@ -421,9 +444,11 @@ E.autoDescription = function (id, silent) {
       if (!obs) return false;
       var x0 = obs.x1 + 22, x1 = rightFor(2000);
       if (x1 - x0 < 200) return false;
+      if (B.short && vp && !courtAvant(x0, x1, obs)) return false;
+      x1 = z.right;
       putDesc(d, x0, x1, topFor(z, x0, x1), true);
       var tb = E.textBounds(d), cy = obs.y + obs.h / 2;
-      var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)), true);
+      var bottom = poser(x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)), true);
       return bottom <= z.bottom && (!B.short || shortOK(obs));
     };
     var C = function () {   // à gauche des icônes
@@ -443,17 +468,19 @@ E.autoDescription = function (id, silent) {
       followAsterisks();
       var o2 = unionRect(obsIds), x0 = o2.x1 + 22, x1 = rightFor(2000);
       if (x1 - x0 >= 200) {
+        var court = !A2.short || !vp || courtAvant(x0, x1, o2);
+        x1 = z.right;
         putDesc(d, x0, x1, topFor(z, x0, x1), true);
         var tb = E.textBounds(d), cy = o2.y + o2.h / 2;
-        var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)), true);
-        if (bottom <= z.bottom && (!A2.short || shortOK(o2))) return true;
+        var bottom = poser(x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)), true);
+        if (court && bottom <= z.bottom && (!A2.short || shortOK(o2))) return true;
       }
       relayoutAuto(); obsIds.forEach(function (i) { if (L(i).type === "production") followBox(L(i)); }); followAsterisks();
       return false;
     };
     var D = function () {   // au-dessus des icônes
       if (!obs) return false;
-      var bottom = putDesc(d, z.left, rightFor(obs.y), z.topCenter);
+      var bottom = poser(z.left, z.right, z.topCenter);
       return bottom <= obs.y - 12;
     };
     var TOP = function () {   // texte en haut, icônes rangées dessous (version 8)
@@ -470,6 +497,8 @@ E.autoDescription = function (id, silent) {
     // (Carbonatation) ; texte long : dessous, sur toute la largeur (Vers). « Court » = il tient à côté des icônes
     // sans dépasser leur hauteur (ou 3 lignes).
     function shortOK(o) { var tb = E.textBounds(d), lh = (Number(d.height) || DESC_H) + (Number(d.lineSpace) || 0); return tb.lines <= 3 && tb.h <= Math.max(o.h + lh * 0.5, lh * 2 + d.height); }
+    // Point 303 : la place gagnée au-dessus du rond des PV ne change pas la disposition choisie : « court » se juge à gauche du rond.
+    function courtAvant(x0, x1, o) { putDesc(d, x0, x1, topFor(z, x0, x1), true); return shortOK(o); }
     var S2 = function () { A2.short = true; try { return A2(); } finally { A2.short = false; } };
     var SB = function () { B.short = true; try { return B(); } finally { B.short = false; } };
     var cands = M.above ? [TOP, A, FLOW] : M.align === "left" ? [B, A, FLOW] : M.align === "right" ? [C, A, FLOW] : M.single || M.big ? [A, A2, B, C, D] : [S2, SB, A, A2, B, C, D];
@@ -554,23 +583,32 @@ function layoutViable(descId) {
   return ok;
 }
 E.layoutViable = function () { return layoutViable(roles().description); };
+// Point 303 : une ligne de la description mord-elle sur le rond des PV (forme réelle, pas son carré) ?
+function toucheVP(d, m) {
+  var o = vpCircleObs(m === undefined ? 2 : m); if (!o) return false;
+  setFont(d);
+  var h = Number(d.height) || DESC_H, fl = E.flowLines(d);
+  if (!fl) fl = wrapLines(d).map(function (t, i) { var w = _mctx.measureText(t).width; return { t: t, by: Number(d.y) + i * (h + (Number(d.lineSpace) || 0)), cx: d.justify === "center" ? d.x : d.justify === "right" ? d.x - w / 2 : d.x + w / 2 }; });
+  return fl.some(function (ln) { var c = corde(o, ln.by - h * 0.75, ln.by + h * 0.22); return c !== null && ln.cx + _mctx.measureText(ln.t).width / 2 > o.cx - c; });
+}
 function descOverlaps() {
   var r = roles(), d = r.description ? L(r.description) : null; if (!d) return false;
   var fl = E.flowLines(d);
   if (fl) {
     // Texte qui contourne : on vérifie ligne par ligne.
     setFont(d);
-    var hh = Number(d.height) || DESC_H, hit2 = false, vp2 = vpBox(), obs2 = obstacleIds([r.description]).map(function (i) { return rectOf(L(i)); });
+    var hh = Number(d.height) || DESC_H, hit2 = false, ev2 = evitOf(d), m2 = ev2 === null || ev2 < 0 ? 4 : Math.min(4, ev2) - 1;
+    var obs2 = obstacleIds([r.description]).map(function (i) { return obstacleDe(L(i), rectOf(L(i)), m2); });
     fl.forEach(function (ln) {
       var w = _mctx.measureText(ln.t).width, lr = { x: ln.cx - w / 2, y: ln.by - hh * 0.75, w: w, h: hh * 0.97 };
-      obs2.forEach(function (o) { if (inter(lr, o, 4)) hit2 = true; });
-      if (vp2 && lr.x + lr.w > vp2.left && lr.y + lr.h > vp2.top) hit2 = true;
+      obs2.forEach(function (o) { if (o.circ) { var c = corde(o, lr.y, lr.y + lr.h); if (c !== null && lr.x < o.cx + c && lr.x + lr.w > o.cx - c) hit2 = true; } else if (inter(lr, o)) hit2 = true; });
     });
+    if (toucheVP(d)) hit2 = true;
     return hit2;
   }
-  var db = E.textBounds(d), hit = false, vp = vpBox();
+  var db = E.textBounds(d), hit = false;
   obstacleIds([r.description]).forEach(function (id) { if (inter(db, rectOf(L(id)), 6)) hit = true; });
-  if (vp && db.x + db.w > vp.left && db.y + db.h > vp.top) hit = true;
+  if (toucheVP(d)) hit = true;
   return hit;
 }
 // Icônes du corps qui n'ont pas la taille commune (icône ajoutée, réglée à la main…) : on remet tout d'aplomb.

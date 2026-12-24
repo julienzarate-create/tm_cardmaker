@@ -710,7 +710,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejm3c0tm",
       "n": 1,
@@ -728,7 +728,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Animal en votre possession.)",
     "effets": [],
@@ -768,7 +768,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejmovs70",
       "n": 1,
@@ -786,7 +786,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Animal en votre possession.)",
     "effets": [],
@@ -1583,7 +1583,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -1601,7 +1601,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Construction en votre possession.)",
     "effets": [],
@@ -1641,7 +1641,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -1659,7 +1659,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Construction en votre possession.)",
     "effets": [],
@@ -2456,7 +2456,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejs4c4c6",
       "n": 1,
@@ -2474,7 +2474,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Cité en votre possession.)",
     "effets": [],
@@ -2514,7 +2514,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejspbbd9",
       "n": 1,
@@ -2532,7 +2532,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Cité en votre possession.)",
     "effets": [],
@@ -3329,7 +3329,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eiryxyaa",
       "n": 1,
@@ -3347,7 +3347,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Terre en votre possession.)",
     "effets": [],
@@ -3387,7 +3387,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eisjtkny",
       "n": 1,
@@ -3405,7 +3405,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Terre en votre possession.)",
     "effets": [],
@@ -4202,7 +4202,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eixz0t3o",
       "n": 1,
@@ -4220,7 +4220,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Événement en votre possession.)",
     "effets": [],
@@ -4260,7 +4260,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eiykjcbq",
       "n": 1,
@@ -4278,7 +4278,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Événement en votre possession.)",
     "effets": [],
@@ -5075,7 +5075,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eka786kx",
       "n": 1,
@@ -5093,7 +5093,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Galactique en votre possession.)",
     "effets": [],
@@ -5133,7 +5133,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ekasozsh",
       "n": 1,
@@ -5151,7 +5151,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Galactique en votre possession.)",
     "effets": [],
@@ -5948,7 +5948,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ekg8egiy",
       "n": 1,
@@ -5966,7 +5966,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Infrastructure en votre possession.)",
     "effets": [],
@@ -6006,7 +6006,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ekgt5ihp",
       "n": 1,
@@ -6024,7 +6024,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Infrastructure en votre possession.)",
     "effets": [],
@@ -6821,7 +6821,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ej40l30e",
       "n": 1,
@@ -6839,7 +6839,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Jovien en votre possession.)",
     "effets": [],
@@ -6879,7 +6879,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ej4lp2j3",
       "n": 1,
@@ -6897,7 +6897,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Jovien en votre possession.)",
     "effets": [],
@@ -7694,7 +7694,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ekm9fc1p",
       "n": 1,
@@ -7712,7 +7712,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Mars en votre possession.)",
     "effets": [],
@@ -7752,7 +7752,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ekmuqw5r",
       "n": 1,
@@ -7770,7 +7770,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Mars en votre possession.)",
     "effets": [],
@@ -8567,7 +8567,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ekybu9vw",
       "n": 1,
@@ -8585,7 +8585,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Mercure en votre possession.)",
     "effets": [],
@@ -8625,7 +8625,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ekywww8r",
       "n": 1,
@@ -8643,7 +8643,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Mercure en votre possession.)",
     "effets": [],
@@ -9430,7 +9430,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejg2syth",
       "n": 1,
@@ -9448,7 +9448,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Microbe en votre possession.)",
     "effets": [],
@@ -9488,7 +9488,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejgne0od",
       "n": 1,
@@ -9506,7 +9506,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Microbe en votre possession.)",
     "effets": [],
@@ -10303,7 +10303,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eksaz8fo",
       "n": 1,
@@ -10321,7 +10321,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Lune en votre possession.)",
     "effets": [],
@@ -10361,7 +10361,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eksvssew",
       "n": 1,
@@ -10379,7 +10379,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Lune en votre possession.)",
     "effets": [],
@@ -11176,7 +11176,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3elgef257",
       "n": 1,
@@ -11194,7 +11194,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge différent que vous avez en jeu.)",
     "effets": [],
@@ -11234,7 +11234,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3elgzxp1p",
       "n": 1,
@@ -11252,7 +11252,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge différent que vous avez en jeu.)",
     "effets": [],
@@ -12049,7 +12049,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eladld5q",
       "n": 1,
@@ -12067,7 +12067,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Planète en votre possession.)",
     "effets": [],
@@ -12107,7 +12107,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3elayp859",
       "n": 1,
@@ -12125,7 +12125,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Planète en votre possession.)",
     "effets": [],
@@ -12922,7 +12922,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eja13iwu",
       "n": 1,
@@ -12940,7 +12940,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Plante en votre possession.)",
     "effets": [],
@@ -12980,7 +12980,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejam6wb0",
       "n": 1,
@@ -12998,7 +12998,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Plante en votre possession.)",
     "effets": [],
@@ -13795,7 +13795,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eilxxa82",
       "n": 1,
@@ -13813,7 +13813,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Énergie en votre possession.)",
     "effets": [],
@@ -13853,7 +13853,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eimiw0r2",
       "n": 1,
@@ -13871,7 +13871,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Énergie en votre possession.)",
     "effets": [],
@@ -14668,7 +14668,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3el4cejem",
       "n": 1,
@@ -14686,7 +14686,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Radioactif en votre possession.)",
     "effets": [],
@@ -14726,7 +14726,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3el4x0g3w",
       "n": 1,
@@ -14744,7 +14744,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Radioactif en votre possession.)",
     "effets": [],
@@ -15531,7 +15531,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eifwn417",
       "n": 1,
@@ -15549,7 +15549,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Science en votre possession.)",
     "effets": [],
@@ -15589,7 +15589,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eighv0g3",
       "n": 1,
@@ -15607,7 +15607,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Science en votre possession.)",
     "effets": [],
@@ -16404,7 +16404,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ei9vg3oc",
       "n": 1,
@@ -16422,7 +16422,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Espace en votre possession.)",
     "effets": [],
@@ -16462,7 +16462,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eiag49iv",
       "n": 1,
@@ -16480,7 +16480,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Espace en votre possession.)",
     "effets": [],
@@ -17277,7 +17277,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejy5t08d",
       "n": 1,
@@ -17295,7 +17295,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Vénus en votre possession.)",
     "effets": [],
@@ -17335,7 +17335,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejyqfl40",
       "n": 1,
@@ -17353,7 +17353,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Vénus en votre possession.)",
     "effets": [],
@@ -18150,7 +18150,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ek464848",
       "n": 1,
@@ -18168,7 +18168,7 @@
      "type": "block",
      "width": 72,
      "x": 397,
-     "y": 727
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque badge Joker en votre possession.)",
     "effets": [],
@@ -18208,7 +18208,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 24,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ek4r8rm4",
       "n": 1,
@@ -18226,7 +18226,7 @@
      "type": "block",
      "width": 72,
      "x": 420,
-     "y": 727
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque badge Joker en votre possession.)",
     "effets": [],

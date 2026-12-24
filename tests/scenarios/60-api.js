@@ -215,12 +215,14 @@ module.exports = [
   } },
   { nom: 'clarte-du-texte-section-de-l-avis', noeud: async (page) => {
     // Points 214 et 298 : section de l'avis (champ clarity) : formulations de la phrase douteuse seulement, « Mettre sur la carte ».
-    const F = (texte, change, source, carte) => ({ texte, change, source, carte });
+    // Point 301 : chaque formulation cite une carte officielle et sa phrase ; le site retrouve la vraie phrase.
+    const F = (texte, change, carte, modele) => ({ texte, change, carte, modele });
     const CL = { verdict: 'à revoir', remarques: '', phrases: [{ phrase: 'Placez 2 tuiles Cité côte à côte mais seules', probleme: '« Seules » ne dit pas de quelles tuiles.', formulations: [
-      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ.', 'Dit que seules les Cités comptent.', 'officielle', 'Poste de recherche'),
-      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, à deux crans des mégalopoles.', 'Plus vague.', 'officielle', 'Carte qui n’existe pas'),
-      F('Placez 2 tuiles Cité côte à côte mais seules.', 'Rien.', 'neutre', ''),
-      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES.', 'La plus courte.', 'neutre', '')] }] };
+      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ.', 'Dit que seules les Cités comptent.', 'Poste de recherche', '« Placez une tuile Cité adjacente à aucune autre tuile. »'),
+      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, à deux crans des mégalopoles.', 'Plus vague.', 'Carte qui n’existe pas', 'Phrase inventée'),
+      F('Placez 2 tuiles Cité côte à côte mais seules.', 'Rien.', 'Capitale', 'x'),
+      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES.', 'La plus courte.', 'Zone Urbanisée', 'Placez deux villes près d’autres villes')] }] };
+    const ANCIEN = { verdict: 'à revoir', remarques: '', phrases: [{ phrase: 'Placez 2 tuiles Cité', probleme: '', formulations: [{ texte: 'Placez 2 tuiles Cité ici.', change: '', source: 'neutre', carte: '' }] }] };
     const requetes = await fausseApi(page, [claude(Object.assign({}, BILAN, { clarity: CL }))]);
     await page.evaluate(async () => {
       await T.demarrer('red_normal'); T.clic('tiles/city'); TMErgo.applyTitle('Duopolis');
@@ -237,9 +239,10 @@ module.exports = [
     await page.click(Z + ' [data-cla="phrase"][data-f="2"]'); out.derniere = await desc();
     const envoi = JSON.stringify(requetes[0]); out.lexiqueEnvoye = { titre: /LEXIQUE OFFICIEL/.test(envoi), modele: /ADJACENTE À AUCUNE AUTRE TUILE \[Poste de Recherche\]/.test(envoi) };
     out.lexique = await page.evaluate(() => TMClarte.lexique().split('\n').slice(1, 13));
-    // Texte conforme : rien de proposé. Avis gardé d'avant : son texte complet reste posable, sans les questions tranchées.
+    // Texte conforme : des formulations quand même (301) ; avis sans aucune formulation : bouton pour en demander. Avis gardé d'avant : son texte complet reste posable, sans les questions tranchées.
     const lire = cl => page.evaluate(cl => TMClarte.section(cl, 'claude').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), cl);
     out.conforme = await lire({ verdict: 'clair', remarques: '', phrases: CL.phrases });
+    out.conformeSansFormulation = await lire({ verdict: 'clair', remarques: '', phrases: [] }); out.avisDu298 = await lire(ANCIEN);
     out.ancienAvis = await lire({ verdict: 'à revoir', remarques: 'Ancien.', description: 'Diminuez l’oxygène de 1.', effets: [], choix: [{ question: 'Jouable au maximum ?', reponse: 'Oui.' }] });
     out.officiellesSignaleesATort = await page.evaluate(() => TM_TEXTES_OFFICIELS.map(c => c[1]).flat().filter(t => TMClarte.horsLexique(t, '').length));
     out.schema = await page.evaluate(() => Object.keys(TMClarte.schemaAvis().properties));

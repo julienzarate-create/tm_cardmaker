@@ -1,0 +1,66 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "depart": {
+   "actif": [
+    [
+     "Aligné à gauche",
+     "rgb(224, 123, 42) 0px 0px 0px 2px inset"
+    ]
+   ],
+   "bulles": [
+    "Aligné à gauche : les lignes du texte dans leur cadre, qui ne bouge pas",
+    "Centré : les lignes du texte dans leur cadre, qui ne bouge pas",
+    "Aligné à droite : les lignes du texte dans leur cadre, qui ne bouge pas"
+   ],
+   "dessins": true,
+   "enTexte": [
+    "Mettre à jour le texte",
+    "Centrer"
+   ],
+   "larges": true,
+   "uneLigne": true
+  },
+  "droite": {
+   "actif": [
+    [
+     "Aligné à droite",
+     "rgb(224, 123, 42) 0px 0px 0px 2px inset"
+    ]
+   ],
+   "bulles": [
+    "Aligné à gauche : les lignes du texte dans leur cadre, qui ne bouge pas",
+    "Centré : les lignes du texte dans leur cadre, qui ne bouge pas",
+    "Aligné à droite : les lignes du texte dans leur cadre, qui ne bouge pas"
+   ],
+   "dessins": true,
+   "enTexte": [
+    "Mettre à jour le texte",
+    "Centrer"
+   ],
+   "larges": true,
+   "uneLigne": true
+  },
+  "etroit": {
+   "actif": [
+    [
+     "Aligné à droite",
+     "rgb(224, 123, 42) 0px 0px 0px 2px inset"
+    ]
+   ],
+   "bulles": [
+    "Aligné à gauche : les lignes du texte dans leur cadre, qui ne bouge pas",
+    "Centré : les lignes du texte dans leur cadre, qui ne bouge pas",
+    "Aligné à droite : les lignes du texte dans leur cadre, qui ne bouge pas"
+   ],
+   "dessins": true,
+   "enTexte": [
+    "Mettre à jour le texte",
+    "Centrer"
+   ],
+   "larges": false,
+   "uneLigne": true
+  },
+  "justify": "right"
+ }
+}

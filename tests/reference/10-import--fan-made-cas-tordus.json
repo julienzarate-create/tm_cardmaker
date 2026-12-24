@@ -155,6 +155,28 @@
      "calque": {
       "_evit": -12,
       "_evitBord": -4,
+      "_flow": {
+       "key": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 927,
+         "cx": 314,
+         "t": "Placez une tuile spéciale. Retirez"
+        },
+        {
+         "by": 959,
+         "cx": 313,
+         "t": "jusqu’à 6 M€ à n’importe quel"
+        },
+        {
+         "by": 991,
+         "cx": 315,
+         "t": "joueur."
+        }
+       ],
+       "x0": 414,
+       "y0": 927
+      },
       "color": "#000000",
       "data": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.",
       "font": "Pagella",
@@ -168,8 +190,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 448,
-      "x": 306,
+      "width": 664,
+      "x": 414,
       "y": 927
      },
      "id": "dragdropdiv6",

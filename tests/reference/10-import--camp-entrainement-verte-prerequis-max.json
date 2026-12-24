@@ -155,6 +155,18 @@
      "calque": {
       "_evit": -12,
       "_evitBord": -4,
+      "_flow": {
+       "key": "L’oxygène doit être de 5 % ou moins.|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 886,
+         "cx": 321,
+         "t": "L’oxygène doit être de 5 % ou moins."
+        }
+       ],
+       "x0": 414,
+       "y0": 886
+      },
       "color": "#000000",
       "data": "L’oxygène doit être de 5 % ou moins.",
       "font": "Pagella",
@@ -168,8 +180,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 448,
-      "x": 306,
+      "width": 664,
+      "x": 414,
       "y": 886
      },
      "id": "dragdropdiv6",

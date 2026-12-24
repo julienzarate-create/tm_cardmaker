@@ -123,6 +123,34 @@
      "calque": {
       "_evit": -12,
       "_evitBord": -4,
+      "_flow": {
+       "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|28|4|Pagella|normal|normal|664|0",
+       "lines": [
+        {
+         "by": 870,
+         "cx": 414,
+         "t": "Diminuez votre production d’énergie de 4 et"
+        },
+        {
+         "by": 902,
+         "cx": 414,
+         "t": "augmentez votre production de plantes de 2."
+        },
+        {
+         "by": 934,
+         "cx": 414,
+         "t": "Augmentez votre NT de 3."
+        }
+       ],
+       "x0": 414,
+       "y0": 870
+      },
+      "_frame": {
+       "dy": 0,
+       "h": 93,
+       "ty": -21
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.",
       "font": "Pagella",
@@ -138,7 +166,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 888
+      "y": 870
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -205,14 +233,14 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 120,
+      "_ah": 102,
       "_auto": true,
       "_aw": 371,
       "_ax": 229,
       "_ay": 629,
       "_deco": [
        {
-        "cy": 60,
+        "cy": 51,
         "k": "sgn",
         "s": "-",
         "w": 31.200000000000003,
@@ -221,7 +249,7 @@
       ],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv11",
@@ -237,12 +265,13 @@
       "_nLines": 1,
       "_nNeg": 1,
       "_ord": 0,
+      "_pm": {},
       "_px": 229,
       "_py": 629,
       "_sid": "pbmxj3ei32931e",
       "_splitRel": null,
       "_uf": 1,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 371,
@@ -261,7 +290,7 @@
       "_inReq": false,
       "_resSrc": "power",
       "_rx": 59,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei32931e",
        "n": 4,
@@ -279,7 +308,7 @@
       "type": "block",
       "width": 119,
       "x": 288,
-      "y": 650
+      "y": 641
      },
      "id": "dragdropdiv11",
      "nom": "Énergie"
@@ -293,7 +322,7 @@
       "_inReq": false,
       "_resSrc": "plant",
       "_rx": 191,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei32931e",
        "n": 2,
@@ -311,7 +340,7 @@
       "type": "block",
       "width": 165,
       "x": 420,
-      "y": 650
+      "y": 641
      },
      "id": "dragdropdiv12",
      "nom": "Plante"
@@ -322,7 +351,7 @@
       "_ar": 1.351010101010101,
       "_auto": true,
       "_ax": 221,
-      "_ay": 763,
+      "_ay": 745,
       "_defH": 90,
       "_defW": 122,
       "_hidePresetMenu": true,
@@ -344,7 +373,7 @@
       "type": "block",
       "width": 386,
       "x": 221,
-      "y": 763
+      "y": 745
      },
      "id": "dragdropdiv14",
      "nom": "NT"

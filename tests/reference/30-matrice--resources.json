@@ -20797,7 +20797,7 @@
      "_inReq": false,
      "_resSrc": "heat",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3eisqxyaa",
       "n": 1,
@@ -20813,7 +20813,7 @@
      "type": "block",
      "width": 78,
      "x": 374,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez votre production de chaleur de 1.)",
     "effets": [],
@@ -20851,7 +20851,7 @@
      "_inReq": false,
      "_resSrc": "heat",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3eitbtkny",
       "n": 1,
@@ -20867,7 +20867,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez votre production de chaleur de 1.)",
     "effets": [],
@@ -26501,7 +26501,7 @@
      "_inReq": false,
      "_resSrc": "plant",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3eigan417",
       "n": 1,
@@ -26517,7 +26517,7 @@
      "type": "block",
      "width": 78,
      "x": 374,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez votre production de plantes de 1.)",
     "effets": [],
@@ -26555,7 +26555,7 @@
      "_inReq": false,
      "_resSrc": "plant",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3eigvv0g3",
       "n": 1,
@@ -26571,7 +26571,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez votre production de plantes de 1.)",
     "effets": [],
@@ -28417,7 +28417,7 @@
      "_inReq": false,
      "_resSrc": "power",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3eimixa82",
       "n": 1,
@@ -28433,7 +28433,7 @@
      "type": "block",
      "width": 78,
      "x": 374,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez votre production d’énergie de 1.)",
     "effets": [],
@@ -28471,7 +28471,7 @@
      "_inReq": false,
      "_resSrc": "power",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ein3w0r2",
       "n": 1,
@@ -28487,7 +28487,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez votre production d’énergie de 1.)",
     "effets": [],
@@ -29369,7 +29369,7 @@
      "_inReq": false,
      "_resSrc": "power_heat",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ekm9qw5r",
       "n": 1,
@@ -29385,7 +29385,7 @@
      "type": "block",
      "width": 78,
      "x": 374,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez votre production d’énergie ou de chaleur de 1.)",
     "effets": [],
@@ -29423,7 +29423,7 @@
      "_inReq": false,
      "_resSrc": "power_heat",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ekmufhme",
       "n": 1,
@@ -29439,7 +29439,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez votre production d’énergie ou de chaleur de 1.)",
     "effets": [],
@@ -35073,7 +35073,7 @@
      "_inReq": false,
      "_resSrc": "steel",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -35089,7 +35089,7 @@
      "type": "block",
      "width": 78,
      "x": 374,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez votre production d’acier de 1.)",
     "effets": [],
@@ -35127,7 +35127,7 @@
      "_inReq": false,
      "_resSrc": "steel",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -35143,7 +35143,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez votre production d’acier de 1.)",
     "effets": [],
@@ -36981,7 +36981,7 @@
      "_inReq": false,
      "_resSrc": "titanium",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3eia2g3oc",
       "n": 1,
@@ -36997,7 +36997,7 @@
      "type": "block",
      "width": 78,
      "x": 374,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez votre production de titane de 1.)",
     "effets": [],
@@ -37035,7 +37035,7 @@
      "_inReq": false,
      "_resSrc": "titanium",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3eian49iv",
       "n": 1,
@@ -37051,7 +37051,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez votre production de titane de 1.)",
     "effets": [],
@@ -40797,7 +40797,7 @@
      "_inReq": false,
      "_resSrc": "wild",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ek9tozsh",
       "n": 1,
@@ -40813,7 +40813,7 @@
      "type": "block",
      "width": 78,
      "x": 374,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez une production de votre choix.)",
     "effets": [],
@@ -40851,7 +40851,7 @@
      "_inReq": false,
      "_resSrc": "wild",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ekaevqua",
       "n": 1,
@@ -40867,7 +40867,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez une production de votre choix.)",
     "effets": [],
@@ -41751,7 +41751,7 @@
      "_inReq": false,
      "_resSrc": "wild_standard",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ekg15ihp",
       "n": 1,
@@ -41767,7 +41767,7 @@
      "type": "block",
      "width": 96,
      "x": 365,
-     "y": 724
+     "y": 715
     },
     "description": "(Augmentez votre production d’une ressource standard de 1.)",
     "effets": [],
@@ -41805,7 +41805,7 @@
      "_inReq": false,
      "_resSrc": "wild_standard",
      "_rx": 59,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ekgm4jo7",
       "n": 1,
@@ -41821,7 +41821,7 @@
      "type": "block",
      "width": 96,
      "x": 386,
-     "y": 724
+     "y": 715
     },
     "description": "(Diminuez votre production d’une ressource standard de 1.)",
     "effets": [],

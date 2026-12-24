@@ -107,7 +107,7 @@
       "color": "#000000",
       "data": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
       "font": "Pagella",
-      "height": 25,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -119,7 +119,7 @@
       "weight": "normal",
       "width": 902,
       "x": 563,
-      "y": 672
+      "y": 648
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -167,13 +167,13 @@
     },
     {
      "calque": {
-      "_ah": 120,
+      "_ah": 102,
       "_auto": false,
       "_aw": 200,
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 51,
         "h": 78,
         "items": [
          "dragdropdiv9",
@@ -189,16 +189,17 @@
       "_hzo": 10,
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 392,
-      "_py": 533,
+      "_pm": {},
+      "_px": 375,
+      "_py": 525,
       "_sid": "pbmxj3ei32931e",
       "_splitRel": null,
-      "height": 120,
+      "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 200,
-      "x": 392,
-      "y": 533
+      "x": 375,
+      "y": 525
      },
      "id": "dragdropdiv8",
      "nom": "Production"
@@ -212,7 +213,7 @@
       "_inReq": false,
       "_resSrc": "power",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei32931e",
        "n": 1,
@@ -229,8 +230,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 408,
-      "y": 554
+      "x": 391,
+      "y": 537
      },
      "id": "dragdropdiv9",
      "nom": "Énergie"
@@ -244,7 +245,7 @@
       "_inReq": false,
       "_resSrc": "plant",
       "_rx": 106,
-      "_ry": 21,
+      "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei32931e",
        "n": 1,
@@ -261,8 +262,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 498,
-      "y": 554
+      "x": 481,
+      "y": 537
      },
      "id": "dragdropdiv10",
      "nom": "Plante"
@@ -285,15 +286,15 @@
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 62,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 131,
-      "x": 604,
-      "y": 562
+      "width": 165,
+      "x": 587,
+      "y": 537
      },
      "id": "dragdropdiv11",
      "nom": "Plante"

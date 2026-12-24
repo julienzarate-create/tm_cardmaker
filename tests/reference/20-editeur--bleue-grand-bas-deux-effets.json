@@ -8,7 +8,7 @@
      "_ergoVP": false,
      "_hmode": 1,
      "_imgH": {
-      "b": 90,
+      "b": 108,
       "t": 192,
       "tpl": "blue_normal"
      },
@@ -120,7 +120,7 @@
      "weight": "normal",
      "width": 150,
      "x": 413,
-     "y": 888
+     "y": 906
     },
     "id": "dragdropdiv5",
     "nom": "Fan made"
@@ -138,18 +138,18 @@
       "key": "(Augmentez votre production de plantes de 1.)|28|4|Pagella|normal|normal|533|0",
       "lines": [
        {
-        "by": 939,
+        "by": 957,
         "cx": 462,
         "t": "(Augmentez votre production de plantes"
        },
        {
-        "by": 971,
+        "by": 989,
         "cx": 245,
         "t": "de 1.)"
        }
       ],
       "x0": 213,
-      "y0": 939
+      "y0": 957
      },
      "_frame": {
       "dy": -3,
@@ -172,7 +172,7 @@
      "weight": "normal",
      "width": 533,
      "x": 213,
-     "y": 939
+     "y": 957
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -498,15 +498,15 @@
    {
     "calque": {
      "_H": 78,
-     "_ah": 120,
+     "_ah": 102,
      "_auto": false,
      "_aw": 109,
      "_ax": 84,
-     "_ay": 882,
+     "_ay": 900,
      "_deco": [],
      "_geo": [
       {
-       "cy": 60,
+       "cy": 51,
        "h": 78,
        "items": [
         "dragdropdiv22"
@@ -521,17 +521,18 @@
      "_nLines": 1,
      "_nNeg": 0,
      "_ord": 0,
+     "_pm": {},
      "_px": 84,
-     "_py": 882,
+     "_py": 900,
      "_sid": "pbmxj3ei41ks5m",
      "_splitRel": null,
      "_uf": 1,
-     "height": 120,
+     "height": 102,
      "params": "allimages allpreset",
      "type": "production",
      "width": 109,
      "x": 84,
-     "y": 882
+     "y": 900
     },
     "id": "dragdropdiv21",
     "nom": "Production"
@@ -545,7 +546,7 @@
      "_inReq": false,
      "_resSrc": "plant",
      "_rx": 16,
-     "_ry": 21,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ei41ks5m",
       "n": 1,
@@ -563,7 +564,7 @@
      "type": "block",
      "width": 78,
      "x": 100,
-     "y": 903
+     "y": 912
     },
     "id": "dragdropdiv22",
     "nom": "Plante"

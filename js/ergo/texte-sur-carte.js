@@ -172,6 +172,7 @@
     alerte.style.display = "";
     alerte.className = reduit ? "reduit" : "ok";
     alerte.textContent = reduit ? "Police réduite : " + String(t).replace(".", ",") + " px" : "Taille normale : " + String(t).replace(".", ",") + " px";
+    if (genre === "titre" && l._tailleForcee) { alerte.className = "reduit"; alerte.textContent = "Taille forcée : " + String(t).replace(".", ",") + " px"; alerte.title = "Taille choisie à la main : le titre peut dépasser du bandeau."; return; }
     alerte.title = reduit ? "Le texte est trop long pour tenir à sa taille normale (" + nat + " px) : la police est réduite, comme sur la carte exportée."
       : "Le texte tient à sa taille normale.";
   }

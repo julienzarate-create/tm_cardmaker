@@ -257,6 +257,16 @@ const CONSTRUIRE = {
       T.habiller(11, 'Contrat de biodiversité', 'Chaque espèce compte'); TMNum.changeSerie('S'); TMNum.changeNumero(4); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
       if (!aLayers[m]._sm.negIn || aLayers[d]._sm.negIn || aLayers[TMErgo.roles().title].height !== 50) throw new Error('réglages absents du témoin');
     });
+  },
+  // Points 302 à 305 (24 décembre) : titre forcé (_tailleForcee), marges et taille de la boîte de production (_pm, _uf), texte autour du rond des PV.
+  'titre-force-marges-production': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal', { vp: true }); const b = T.deposerBoite('production', 300, 800); T.dansBoite(b, 'resources/power'); const p = T.dansBoite(b, 'resources/plant'); TMErgo.toggleSm(p, 'obg');
+      const l = aLayers[b]; TMErgo.prodRegler(l, 'h', 1); TMErgo.prodRegler(l, 'h', 1); TMErgo.prodRegler(l, 'c', -1); TMErgo.prodRegler(l, 'taille', -1);
+      T.habiller(12, 'Importations commerciales du quartier', 'Tout arrive par le ciel'); const t = aLayers[TMErgo.roles().title]; t._ajustCadre = true; t.height = 55; t._tailleForcee = true;
+      TMNum.changeSerie('S'); TMNum.changeNumero(5); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+      if (!l._pm || l._pm.h === undefined || !l._uf) throw new Error('réglages absents du témoin');
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

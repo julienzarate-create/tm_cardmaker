@@ -832,7 +832,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ern8ehae",
       "n": 1,
@@ -850,7 +850,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile que vous possédez.)",
     "effets": [],
@@ -893,7 +893,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3erntcwru",
       "n": 1,
@@ -911,7 +911,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile que vous possédez.)",
     "effets": [],
@@ -1832,7 +1832,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -1850,7 +1850,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile Cité que vous possédez.)",
     "effets": [],
@@ -1893,7 +1893,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -1911,7 +1911,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile Cité que vous possédez.)",
     "effets": [],
@@ -2832,7 +2832,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3erh0sp4c",
       "n": 1,
@@ -2850,7 +2850,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale ou Cité que vous possédez.)",
     "effets": [],
@@ -2893,7 +2893,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3erhlzn1h",
       "n": 1,
@@ -2911,7 +2911,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale ou Cité que vous possédez.)",
     "effets": [],
@@ -3833,7 +3833,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eia2g3oc",
       "n": 1,
@@ -3851,7 +3851,7 @@
      "type": "block",
      "width": 104,
      "x": 381,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
@@ -3894,7 +3894,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eian49iv",
       "n": 1,
@@ -3912,7 +3912,7 @@
      "type": "block",
      "width": 104,
      "x": 404,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
@@ -4807,7 +4807,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3er4ktpbx",
       "n": 1,
@@ -4823,7 +4823,7 @@
      "type": "block",
      "width": 180,
      "x": 343,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
@@ -4866,7 +4866,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3er55a4cx",
       "n": 1,
@@ -4882,7 +4882,7 @@
      "type": "block",
      "width": 180,
      "x": 366,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
@@ -5776,7 +5776,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqyc9l3d",
       "n": 1,
@@ -5792,7 +5792,7 @@
      "type": "block",
      "width": 180,
      "x": 343,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
@@ -5835,7 +5835,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqyxzr5o",
       "n": 1,
@@ -5851,7 +5851,7 @@
      "type": "block",
      "width": 180,
      "x": 366,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
@@ -6780,7 +6780,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eigan417",
       "n": 1,
@@ -6798,7 +6798,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque ZONE VIDE ADJACENTE À VOS TUILES.)",
     "effets": [],
@@ -6841,7 +6841,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eigvv0g3",
       "n": 1,
@@ -6859,7 +6859,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque ZONE VIDE ADJACENTE À VOS TUILES.)",
     "effets": [],
@@ -7780,7 +7780,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eiu3jcbq",
       "n": 1,
@@ -7798,7 +7798,7 @@
      "type": "block",
      "width": 93,
      "x": 386,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile Forêt que vous possédez.)",
     "effets": [],
@@ -7841,7 +7841,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eiuotvmm",
       "n": 1,
@@ -7859,7 +7859,7 @@
      "type": "block",
      "width": 93,
      "x": 409,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile Forêt que vous possédez.)",
     "effets": [],
@@ -8819,7 +8819,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3einh9bmc",
       "n": 1,
@@ -8837,7 +8837,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile Forêt que vous possédez.)",
     "effets": [],
@@ -8880,7 +8880,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eio2xyaa",
       "n": 1,
@@ -8898,7 +8898,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile Forêt que vous possédez.)",
     "effets": [],
@@ -9775,7 +9775,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ertgm034",
       "n": 1,
@@ -9793,7 +9793,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -9836,7 +9836,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eru15jxr",
       "n": 1,
@@ -9854,7 +9854,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -10694,7 +10694,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3erzosrx3",
       "n": 1,
@@ -10710,7 +10710,7 @@
      "type": "block",
      "width": 89,
      "x": 388,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -10753,7 +10753,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3es09h6vl",
       "n": 1,
@@ -10769,7 +10769,7 @@
      "type": "block",
      "width": 89,
      "x": 411,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -11656,7 +11656,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3erasjofw",
       "n": 1,
@@ -11672,7 +11672,7 @@
      "type": "block",
      "width": 91,
      "x": 387,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -11715,7 +11715,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3erbdb2lb",
       "n": 1,
@@ -11731,7 +11731,7 @@
      "type": "block",
      "width": 91,
      "x": 410,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -12651,7 +12651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ej0bp2j3",
       "n": 1,
@@ -12669,7 +12669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile Océan en jeu.)",
     "effets": [],
@@ -12712,7 +12712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ej0wplxg",
       "n": 1,
@@ -12730,7 +12730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile Océan en jeu.)",
     "effets": [],
@@ -13651,7 +13651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3emxavr9k",
       "n": 1,
@@ -13669,7 +13669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -13712,7 +13712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3emxvjzf8",
       "n": 1,
@@ -13730,7 +13730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -14651,7 +14651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3em26mctn",
       "n": 1,
@@ -14669,7 +14669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -14712,7 +14712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3em2rs963",
       "n": 1,
@@ -14730,7 +14730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -15651,7 +15651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejizvs70",
       "n": 1,
@@ -15669,7 +15669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -15712,7 +15712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejjkyetg",
       "n": 1,
@@ -15730,7 +15730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -16651,7 +16651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3en3i5api",
       "n": 1,
@@ -16669,7 +16669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -16712,7 +16712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3en438ehw",
       "n": 1,
@@ -16730,7 +16730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -17651,7 +17651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eppf7283",
       "n": 1,
@@ -17669,7 +17669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -17712,7 +17712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3epq0288a",
       "n": 1,
@@ -17730,7 +17730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -18651,7 +18651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3emku3vvh",
       "n": 1,
@@ -18669,7 +18669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -18712,7 +18712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3emlf98aq",
       "n": 1,
@@ -18730,7 +18730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -19651,7 +19651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ek984jo7",
       "n": 1,
@@ -19669,7 +19669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -19712,7 +19712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ek9tjfli",
       "n": 1,
@@ -19730,7 +19730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -20651,7 +20651,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ememkjso",
       "n": 1,
@@ -20669,7 +20669,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -20712,7 +20712,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3emf713p0",
       "n": 1,
@@ -20730,7 +20730,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -21663,7 +21663,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3enapcr1c",
       "n": 1,
@@ -21681,7 +21681,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -21724,7 +21724,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3enbaqatb",
       "n": 1,
@@ -21742,7 +21742,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -22665,7 +22665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eo2pxhx2",
       "n": 1,
@@ -22683,7 +22683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -22726,7 +22726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eo3amdpp",
       "n": 1,
@@ -22744,7 +22744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -23665,7 +23665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3em8eqwey",
       "n": 1,
@@ -23683,7 +23683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -23726,7 +23726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3em8z0v6w",
       "n": 1,
@@ -23744,7 +23744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -24665,7 +24665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eorl4g0f",
       "n": 1,
@@ -24683,7 +24683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -24726,7 +24726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eos63sft",
       "n": 1,
@@ -24744,7 +24744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -25665,7 +25665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eklo62kl",
       "n": 1,
@@ -25683,7 +25683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -25726,7 +25726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekm9dx0z",
       "n": 1,
@@ -25744,7 +25744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -26665,7 +26665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqlwgzdk",
       "n": 1,
@@ -26683,7 +26683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -26726,7 +26726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqmhfxkf",
       "n": 1,
@@ -26744,7 +26744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -27665,7 +27665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eof55lvi",
       "n": 1,
@@ -27683,7 +27683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -27726,7 +27726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eofqf92t",
       "n": 1,
@@ -27744,7 +27744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -28665,7 +28665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eq9gg7lr",
       "n": 1,
@@ -28683,7 +28683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -28726,7 +28726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqa1r9lr",
       "n": 1,
@@ -28744,7 +28744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -29665,7 +29665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqs49e3c",
       "n": 1,
@@ -29683,7 +29683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -29726,7 +29726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqsplirt",
       "n": 1,
@@ -29744,7 +29744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -30665,7 +30665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eold8ahu",
       "n": 1,
@@ -30683,7 +30683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -30726,7 +30726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eoly3ah1",
       "n": 1,
@@ -30744,7 +30744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -31665,7 +31665,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ek30vqua",
       "n": 1,
@@ -31683,7 +31683,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -31726,7 +31726,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ek3ltes2",
       "n": 1,
@@ -31744,7 +31744,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -32677,7 +32677,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eniap44i",
       "n": 1,
@@ -32695,7 +32695,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -32738,7 +32738,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eniv0b06",
       "n": 1,
@@ -32756,7 +32756,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -33679,7 +33679,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejwslqwn",
       "n": 1,
@@ -33697,7 +33697,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -33740,7 +33740,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejxdp4dp",
       "n": 1,
@@ -33758,7 +33758,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -34691,7 +34691,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eoysrh0z",
       "n": 1,
@@ -34709,7 +34709,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -34752,7 +34752,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eozd1skj",
       "n": 1,
@@ -34770,7 +34770,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -35693,7 +35693,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqfo9ta1",
       "n": 1,
@@ -35711,7 +35711,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -35754,7 +35754,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqg97x98",
       "n": 1,
@@ -35772,7 +35772,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -36693,7 +36693,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eo8xg18m",
       "n": 1,
@@ -36711,7 +36711,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -36754,7 +36754,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eo9is7e7",
       "n": 1,
@@ -36772,7 +36772,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -37693,7 +37693,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3elvyqbxd",
       "n": 1,
@@ -37711,7 +37711,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -37754,7 +37754,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3elwjwjq4",
       "n": 1,
@@ -37772,7 +37772,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -38705,7 +38705,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3enw34a1v",
       "n": 1,
@@ -38723,7 +38723,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -38766,7 +38766,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3enwo825b",
       "n": 1,
@@ -38784,7 +38784,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -39719,7 +39719,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3epwmy7tu",
       "n": 1,
@@ -39737,7 +39737,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -39780,7 +39780,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3epx7nucb",
       "n": 1,
@@ -39798,7 +39798,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -40733,7 +40733,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ep6d1h04",
       "n": 1,
@@ -40751,7 +40751,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -40794,7 +40794,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ep6yoyjl",
       "n": 1,
@@ -40812,7 +40812,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -41735,7 +41735,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekfgfhme",
       "n": 1,
@@ -41753,7 +41753,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -41796,7 +41796,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekg11n0p",
       "n": 1,
@@ -41814,7 +41814,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -42735,7 +42735,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eldakazk",
       "n": 1,
@@ -42753,7 +42753,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -42796,7 +42796,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eldvoobr",
       "n": 1,
@@ -42814,7 +42814,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -43747,7 +43747,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekz3p859",
       "n": 1,
@@ -43765,7 +43765,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -43808,7 +43808,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekzojwez",
       "n": 1,
@@ -43826,7 +43826,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -44761,7 +44761,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3el6o96r1",
       "n": 1,
@@ -44779,7 +44779,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -44822,7 +44822,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3el79jh7f",
       "n": 1,
@@ -44840,7 +44840,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -45775,7 +45775,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejq6t08d",
       "n": 1,
@@ -45793,7 +45793,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -45836,7 +45836,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejqrfl40",
       "n": 1,
@@ -45854,7 +45854,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -46777,7 +46777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3epcz2718",
       "n": 1,
@@ -46795,7 +46795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -46838,7 +46838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3epdktk8l",
       "n": 1,
@@ -46856,7 +46856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -47777,7 +47777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3elpqgu8f",
       "n": 1,
@@ -47795,7 +47795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -47838,7 +47838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3elqb9677",
       "n": 1,
@@ -47856,7 +47856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -48777,7 +48777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eljiz054",
       "n": 1,
@@ -48795,7 +48795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -48838,7 +48838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3elk31dm5",
       "n": 1,
@@ -48856,7 +48856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -49777,7 +49777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eq3838i5",
       "n": 1,
@@ -49795,7 +49795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -49838,7 +49838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3eq3t2shn",
       "n": 1,
@@ -49856,7 +49856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -50777,7 +50777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3enowo548",
       "n": 1,
@@ -50795,7 +50795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -50838,7 +50838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3enphlsbp",
       "n": 1,
@@ -50856,7 +50856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -51777,7 +51777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3epj7dzdt",
       "n": 1,
@@ -51795,7 +51795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -51838,7 +51838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3epjszc54",
       "n": 1,
@@ -51856,7 +51856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -52777,7 +52777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekrw742a",
       "n": 1,
@@ -52795,7 +52795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -52838,7 +52838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekshbdkm",
       "n": 1,
@@ -52856,7 +52856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -53777,7 +53777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ej6j6wb0",
       "n": 1,
@@ -53795,7 +53795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -53838,7 +53838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ej74g3sw",
       "n": 1,
@@ -53856,7 +53856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -54777,7 +54777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3emr2o2h9",
       "n": 1,
@@ -54795,7 +54795,7 @@
      "type": "block",
      "width": 78,
      "x": 394,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -54838,7 +54838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3emrnljt4",
       "n": 1,
@@ -54856,7 +54856,7 @@
      "type": "block",
      "width": 78,
      "x": 417,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -55777,7 +55777,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejcre0od",
       "n": 1,
@@ -55795,7 +55795,7 @@
      "type": "block",
      "width": 104,
      "x": 381,
-     "y": 718
+     "y": 709
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
@@ -55838,7 +55838,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejdc7rmx",
       "n": 1,
@@ -55856,7 +55856,7 @@
      "type": "block",
      "width": 104,
      "x": 404,
-     "y": 718
+     "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],

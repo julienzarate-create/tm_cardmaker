@@ -280,7 +280,7 @@ function majPanneauTitre(l) {
       '<button type="button" class="btn-bascule" id="titre-auto-off">Désactiver les automatismes</button>';
     row.querySelector("#titre-defaut").onclick = function (e) {
       e.stopPropagation(); var t = aLayers[_calqueVu]; if (!t || !Eg.titreDefaut) return;
-      t.height = Eg.titreDefaut(t); var i2 = document.getElementById("inputheight"); if (i2) i2.value = t.height;
+      t.height = Eg.titreDefaut(t); delete t._tailleForcee; var i2 = document.getElementById("inputheight"); if (i2) i2.value = t.height;
       drawProject(); saveToHistory(); majPanneauTitre(t);
     };
     row.querySelector("#titre-auto-off").onclick = function (e) {
@@ -298,6 +298,7 @@ function majPanneauTitre(l) {
   var def = Eg.titreDefaut ? Eg.titreDefaut(l) : 46, v = Eg.titreVue ? Eg.titreVue(l) : l, vh = Math.round(Number(v.height) * 10) / 10;
   var info = "Taille par défaut : " + def + " px";
   if (Math.abs(vh - Number(l.height)) > 0.05) info += " · affichée : " + String(vh).replace(".", ",") + " px (ajustée au cadre)";
+  else if (l._tailleForcee) info += " · forcée : " + String(vh).replace(".", ",") + " px (dépasse)";
   document.getElementById("titre-defaut-info").textContent = info;
   var bd = document.getElementById("titre-defaut"); bd.classList.toggle("on", Number(l.height) === def);
   bd.title = "Remet le titre à sa taille par défaut (" + def + " px)";

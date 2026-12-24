@@ -821,6 +821,7 @@ type2FuncList.production = addProduction;
 function addProduction() {
   var layer = {type:"production", x:200, y:643, width:130, height:130, params:"allimages allpreset"};
   var newLayer = addLayer(t("layer_production"), layer);
+  if (!reloading) newLayer._pm = {};   // point 304 : marges resserrées (absent = boîte d'une carte d'avant)
   if (!reloading && window.TMErgo) TMErgo.afterAddProduction(lastLayerIdCore(), newLayer);
   var thisBlock = blockList[hiddenImage["prod_nxn"]];
   if (thisBlock.obj) drawProject(); else fetchBlock(hiddenImage["prod_nxn"]);

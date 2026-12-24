@@ -123,6 +123,28 @@
      "_autoText": "(Placez cette tuile. +1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ.)",
      "_evit": -12,
      "_evitBord": -4,
+     "_flow": {
+      "key": "(Placez cette tuile. +1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ.)|28|4|Pagella|normal|normal|664|0",
+      "lines": [
+       {
+        "by": 835,
+        "cx": 414,
+        "t": "(Placez cette tuile. +1 PV POUR CHAQUE TUILE"
+       },
+       {
+        "by": 867,
+        "cx": 328,
+        "t": "OCÉAN ADJACENTE À CETTE"
+       },
+       {
+        "by": 899,
+        "cx": 318,
+        "t": "TUILE CITÉ.)"
+       }
+      ],
+      "x0": 414,
+      "y0": 835
+     },
      "color": "#000000",
      "data": "(Placez cette tuile. +1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ.)",
      "font": "Pagella",
@@ -136,8 +158,8 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 448,
-     "x": 306,
+     "width": 664,
+     "x": 414,
      "y": 835
     },
     "id": "dragdropdiv6",

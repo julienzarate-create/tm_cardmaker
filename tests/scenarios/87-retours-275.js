@@ -67,7 +67,7 @@ module.exports = [
   { nom: 'reglages-du-texte-selectionne', noeud: async page => {
     await page.setViewportSize({ width: 1886, height: 900 }); await page.evaluate(() => localStorage.setItem('tm_zoom_auto', '1')); await poserIA(page); await serie(page);
     await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, FICHES.mimetiques); await page.waitForTimeout(700);
-    const out = {}, vue = () => page.evaluate(() => { const b = document.querySelector('[data-z="texte"]'), a = document.querySelector('[data-z="avis"]').getBoundingClientRect(), r = b.getBoundingClientRect(); return r.width ? { boutons: [...b.querySelectorAll('button')].map(x => x.textContent + (x.disabled ? ' (grisé)' : '')), taille: (b.querySelector('.zr-tx-taille span') || {}).textContent, sousLesAvis: r.top >= a.bottom } : 'absente'; });
+    const out = {}, vue = () => page.evaluate(() => { const b = document.querySelector('[data-z="texte"]'), a = document.querySelector('[data-z="avis"]').getBoundingClientRect(), r = b.getBoundingClientRect(); return r.width ? { boutons: [...b.querySelectorAll('button')].map(x => (x.textContent || x.getAttribute('aria-label')) + (x.disabled ? ' (grisé)' : '')), taille: (b.querySelector('.zr-tx-taille span') || {}).textContent, sousLesAvis: r.top >= a.bottom } : 'absente'; });
     const clic = a => page.click('[data-zr="tx-' + a + '"]'), mesure = r => page.evaluate(r => { const l = aLayers[TMErgo.roles()[r]], f = TMErgo.frameRect(l); return { police: l.height, aligne: l.justify, milieu: Math.round(f.x + f.w / 2), largeur: f.w, hauteur: f.h, selection: selectedLayerId === TMErgo.roles()[r] }; }, r);
     out.rien = await vue();
     for (const r of ['title', 'flavor', 'effect', 'description']) {

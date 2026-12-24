@@ -93,13 +93,17 @@
   }
 
   // ---------- Réglages rapides du texte sélectionné (277) ----------
-  var AMBIANCE_H = 28, NOMS_TEXTE = { titre: 'Titre', ambiance: 'Texte d’ambiance', effet: 'Texte d’effet', description: 'Description', libre: 'Zone de texte' };
+  var AMBIANCE_H = 28, NOMS_TEXTE = { titre: 'Titre', ambiance: 'Texte d’ambiance', effet: 'Texte d’effet', description: 'Description', libre: 'Zone de texte', prod: 'Boîte de production' };
+  var TITRE_MAX = 70;
   var ALIGNER = { left: 'Aligné à gauche', center: 'Centré', right: 'Aligné à droite' };
   // { id, l, genre } du texte sélectionné, ou null (coût, FAN MADE, prérequis : rien à régler ici). Plusieurs éléments sélectionnés
   // (point 289) : { genre: 'groupe', liste }.
   function texteChoisi() {
     if (groupActive() && groupMembers().length > 1) { var gm = groupMembers(); return { genre: 'groupe', liste: groupSelection.filter(function (i) { return gm.indexOf(aLayers[i]) >= 0; }) }; }
-    var id = typeof selectedLayerId !== 'undefined' ? selectedLayerId : null, l = id && aLayers[id]; if (!l || l.type !== 'text') return null;
+    var id = typeof selectedLayerId !== 'undefined' ? selectedLayerId : null, l = id && aLayers[id]; if (!l) return null;
+    // Point 305 : une boîte de production (ou une icône posée dedans) : taille et marges de la boîte.
+    var bx = l.type === 'production' ? l : l.type === 'block' ? boxOf(l) : null; if (bx) return { id: id, l: bx, genre: 'prod' };
+    if (l.type !== 'text') return null;
     if (E.isTitle(l)) return { id: id, l: l, genre: 'titre' };
     if (!E.textHasHandles(l)) return null;
     var g = l.role || guessRole(l);
@@ -123,38 +127,62 @@
   }
   function reglerTexte(a, v) {
     var t = texteChoisi(); if (!t) return;
+    if (t.genre === 'prod') { var pr = /^pm-(taille|h|b|c)-(plus|moins)$/.exec(a); if (pr) E.prodRegler(t.l, pr[1], pr[2] === 'plus' ? 1 : -1); else if (a === 'pm-defaut') E.prodRegler(t.l, 'defaut'); champs(t.id); return; }
     if (t.genre === 'groupe') { if (a === 'centrer') E.centrerGroupe(t.liste); drawProject(); saveToHistory(); return; }
     var n = tailles(t);
     // Un texte réduit pour tenir : « − » part de la taille qu'on voit, sinon le bouton semblerait ne rien faire.
-    if (a === 'moins') poserTaille(t, (n.v < n.r - 0.05 ? Math.ceil(n.v) : n.r) - 1);
+    if (t.genre === 'titre' && (a === 'plus' || a === 'moins')) forcerTitre(t.l, n, a === 'plus' ? 1 : -1);
+    else if (a === 'moins') poserTaille(t, (n.v < n.r - 0.05 ? Math.ceil(n.v) : n.r) - 1);
     else if (a === 'plus') poserTaille(t, n.r + 1);
-    else if (a === 'defaut') poserTaille(t, n.d);
+    else if (a === 'defaut') { delete t.l._tailleForcee; poserTaille(t, n.d); }
     else if (a === 'centrer') { if (t.genre === 'titre') E.centrerTitre(t.id); else E.centrerCadre(t.id); }
     else if (ALIGNER[a]) { E.setAlign(t.id, a); var m = el('inputjustify'); if (m) m.value = a; }
     else if (a === 'ligne') E.adapterLigneAmbiance();
     else if (a === 'police') choisirPolice(t.l, v);
     else if (a === 'maj' && !E.majTexte(t.id)) { E.toast('Aucune icône de la carte ne donne de phrase pour ce texte : il n’a pas changé.'); return; }
     var d = el('inputdata'); if (a === 'maj' && d) d.value = t.l.data;
-    ['x', 'y', 'width', 'height'].forEach(function (k) { var i = el('input' + k); if (i && t.l[k] !== undefined) i.value = Math.round(t.l[k] * 10) / 10; });
+    champs(t.id);
     drawProject(); saveToHistory();
+  }
+  function champs(id) { var l = aLayers[id]; if (l) ['x', 'y', 'width', 'height'].forEach(function (k) { var i = el('input' + k); if (i && l[k] !== undefined) i.value = Math.round(l[k] * 10) / 10; }); }
+  // Point 302 : chaque clic change la taille du titre d'1 px, même s'il dépasse du bandeau (taille forcée, gardée dans la carte).
+  // Le départ est la taille qu'on voit. Un titre forcé qui tient de nouveau redevient automatique.
+  function forcerTitre(l, n, d) {
+    var h = n.v < n.r - 0.05 ? (d > 0 ? Math.floor(n.v) : Math.ceil(n.v)) + d : Math.round(n.r) + d;
+    l.height = Math.max(20, Math.min(Math.max(TITRE_MAX, n.r), h));
+    if (d > 0 || l._tailleForcee) { if (E.titreDepasse(l)) l._tailleForcee = true; else delete l._tailleForcee; }
+  }
+  // Point 306 : alignements en petites icônes (lignes longues et courtes, comme dans Word).
+  function icoAlign(k) {
+    return '<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">' + [18, 11, 18, 11].map(function (w, i) { return '<rect x="' + (k === 'left' ? 1 : k === 'right' ? 19 - w : 10 - w / 2) + '" y="' + (1 + i * 4) + '" width="' + w + '" height="2" fill="currentColor"/>'; }).join('') + '</svg>';
   }
   function px(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
   function barreTexte(t) {
     var b = q('[data-z="texte"]'); b.classList.toggle('cache', !t); if (!t) { ecrire(b, ''); return; }
-    function bt(a, nom, titre, off, on) { return '<button type="button" class="as-btn alt as-compact' + (on ? ' on' : '') + '" data-zr="tx-' + a + '" title="' + titre + '"' + (off ? ' disabled' : '') + '>' + nom + '</button>'; }
+    function bt(a, nom, titre, off, on, dit) { return '<button type="button" class="as-btn alt as-compact' + (on ? ' on' : '') + '" data-zr="tx-' + a + '" title="' + titre + '"' + (dit ? ' aria-label="' + dit + '" aria-pressed="' + !!on + '"' : '') + (off ? ' disabled' : '') + '>' + nom + '</button>'; }
     var libre = t.genre === 'libre', g = t.genre, h = '<b class="zr-tx-nom">' + (g === 'groupe' ? t.liste.length + ' éléments sélectionnés' : NOMS_TEXTE[g]) + '</b>';
+    if (g === 'prod') {   // point 305
+      var r = E.prodReglages(t.l);
+      if (r.fixe) { ecrire(b, h + '<div class="zr-alv">Taille et marges automatiques ' + (t.l._inVP ? 'dans la pastille des points de victoire.' : 'dans le prérequis.') + '</div>'); return; }
+      h += [['taille', 'Taille', r.taille, 'Hauteur d’une ressource dans la boîte'], ['h', 'Marge du haut', r.h, 'Vide entre le haut de la boîte et l’icône la plus proche'], ['b', 'Marge du bas', r.b, 'Vide entre le bas de la boîte et l’icône la plus proche'], ['c', 'Marges des côtés', r.c, 'Vide à gauche et à droite des icônes']].map(function (x) {
+        var tl = x[0] === 'taille', non = r.vide || (tl && r.rangee), aide = r.vide ? 'Pose d’abord une icône dans la boîte' : non ? 'Dans une action ou un effet, la boîte a la taille de sa rangée' : '';
+        return '<div class="zr-tx-taille zr-pm"><em title="' + x[3] + '">' + x[1] + '</em>' + bt('pm-' + x[0] + '-moins', '−', aide || (tl ? 'Plus petite' : 'Rapprocher les icônes du bord'), non || x[2] <= (tl ? 30 : 0), false, x[1] + ' : moins') +
+          '<span>' + x[2] + ' px</span>' + bt('pm-' + x[0] + '-plus', '+', aide || (tl ? 'Plus grande' : 'Éloigner les icônes du bord'), non || x[2] >= (tl ? 120 : 60), false, x[1] + ' : plus') + '</div>';
+      }).join('') + bt('pm-defaut', 'Par défaut', 'Taille normale et marges automatiques', r.defaut);
+      ecrire(b, h); return;
+    }
     if (g === 'groupe') { ecrire(b, h + bt('centrer', 'Centrer', 'L’ensemble au milieu de la carte. Chaque élément garde sa place dans le groupe, et sa hauteur')); return; }
     if (g === 'effet' || g === 'description') h += bt('maj', 'Mettre à jour le texte', 'Réécrit seulement ce texte d’après les icônes actuelles. Rien d’autre ne change');
     if (g === 'titre' || g === 'ambiance' || libre) {
-      var n = tailles(t), reduit = n.v < n.r - 0.05;
-      h += '<div class="zr-tx-taille">' + bt('moins', '−', 'Plus petit') + '<span title="' + (reduit ? 'Réglé à ' + px(n.r) + ' px, réduit pour tenir sur la carte' : 'Taille du texte') + '">' + px(n.v) + ' px' + (reduit ? '<small>réduit pour tenir</small>' : '') + '</span>' +
-        bt('plus', '+', reduit ? 'Le texte touche déjà les bords : raccourcis-le pour l’agrandir' : 'Plus grand', reduit) + '</div>' + bt('defaut', 'Taille par défaut (' + n.d + ')', 'Remet le texte à sa taille normale', n.r === n.d);
+      var n = tailles(t), reduit = n.v < n.r - 0.05, force = g === 'titre' && !!t.l._tailleForcee, bute = g === 'titre' ? n.v >= TITRE_MAX : reduit;
+      h += '<div class="zr-tx-taille">' + bt('moins', '−', 'Plus petit') + '<span title="' + (force ? 'Taille forcée : le titre dépasse du bandeau' : reduit ? 'Réglé à ' + px(n.r) + ' px, réduit pour tenir sur la carte' : 'Taille du texte') + '">' + px(n.v) + ' px' + (force ? '<small>forcée (dépasse)</small>' : reduit ? '<small>réduit pour tenir</small>' : '') + '</span>' +
+        bt('plus', '+', g === 'titre' ? (bute ? 'Taille maximale : ' + TITRE_MAX + ' px' : reduit ? 'Agrandir quand même : le titre dépassera du bandeau' : 'Plus grand') : reduit ? 'Le texte touche déjà les bords : raccourcis-le pour l’agrandir' : 'Plus grand', bute) + '</div>' + bt('defaut', 'Taille par défaut (' + n.d + ')', g === 'titre' ? 'Remet le titre à sa taille normale, réduite toute seule s’il dépasse du bandeau' : 'Remet le texte à sa taille normale', n.r === n.d && !force);
     }
     if (libre) h += '<label class="zr-tx-police"><span>Police</span><select class="as-in" data-zr-police>' + [].map.call(el('inputfont').options, function (o) { return '<option value="' + esc(o.value) + '"' + (o.value === t.l.font ? ' selected' : '') + '>' + esc(o.textContent) + '</option>'; }).join('') + '</select></label>';
     if (g === 'titre') h += bt('centrer', 'Centrer le titre', 'Remet le titre au milieu de la carte. Sa taille et sa hauteur ne changent pas');
     else {
       h += bt('centrer', 'Centrer', 'Glisse le cadre du texte au milieu de la carte. Sa taille, ses lignes et son alignement ne changent pas') +
-        '<div class="zr-tx-align">' + Object.keys(ALIGNER).map(function (k) { return bt(k, ALIGNER[k], 'Lignes du texte à l’intérieur de son cadre. Le cadre ne bouge pas', false, (t.l.justify || 'left') === k); }).join('') + '</div>';
+        '<div class="zr-tx-align">' + Object.keys(ALIGNER).map(function (k) { return bt(k, icoAlign(k), ALIGNER[k] + ' : les lignes du texte dans leur cadre, qui ne bouge pas', false, (t.l.justify || 'left') === k, ALIGNER[k]); }).join('') + '</div>';
     }
     if (g === 'ambiance' && vertical()) h += bt('ligne', 'Adapter la ligne d’ambiance', 'Remet la petite ligne à sa place, juste au-dessus du texte d’ambiance');
     ecrire(b, h);
