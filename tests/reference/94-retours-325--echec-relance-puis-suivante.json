@@ -4,10 +4,10 @@
   "cleRefusee": {
    "erreur": "Clé OpenAI refusée : vérifie-la dans ⚙️ Paramètres → Clés API. Message d’origine : « x » (code 401).",
    "titres": [
-    "Le Chant des mimes : prete",
-    "Le Chant des mimes 2 : prete",
+    "Chant des mimes : prete",
+    "Chant des mimes 2 : prete",
     "Caméléons moléculaires 3 : idee",
-    "Le Chant des mimes 3 : idee"
+    "Chant des mimes 3 : idee"
    ]
   },
   "demandes": [
@@ -24,8 +24,8 @@
   "passeALaSuivante": {
    "erreur": null,
    "titres": [
-    "Le Chant des mimes : prete",
-    "Le Chant des mimes 2 : prete"
+    "Chant des mimes : prete",
+    "Chant des mimes 2 : prete"
    ]
   },
   "recherches": 3

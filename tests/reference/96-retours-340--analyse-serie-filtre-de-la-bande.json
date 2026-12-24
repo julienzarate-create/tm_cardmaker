@@ -1,0 +1,87 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresCorrection": {
+   "pastilles": [
+    "9 cartes sur 26 Retirer le badge Plante (9) ✕ Tout afficher"
+   ],
+   "visibles": 9
+  },
+  "carteOuverte": [
+   {
+    "bouton": true,
+    "fenetre": false,
+    "titre": "SERRE 0"
+   },
+   {
+    "pastilles": [
+     "10 cartes sur 26 Retirer le badge Plante (10) ✕ Tout afficher"
+    ],
+    "visibles": 10
+   }
+  ],
+  "depart": {
+   "pastilles": [],
+   "visibles": 26
+  },
+  "etDeuxBadges": {
+   "pastilles": [
+    "14 cartes sur 26 Plante ✕ Microbe ✕ 2 badges ✕ Tout afficher"
+   ],
+   "visibles": 14
+  },
+  "fermee": [
+   {
+    "bouton": false,
+    "fenetre": false,
+    "titre": "SERRE 0"
+   },
+   {
+    "pastilles": [],
+    "visibles": 26
+   }
+  ],
+  "microbeRetire": {
+   "pastilles": [
+    "10 cartes sur 26 Plante ✕ 2 badges ✕ Tout afficher"
+   ],
+   "visibles": 10
+  },
+  "pastilleRetiree": {
+   "pastilles": [
+    "15 cartes sur 26 2 badges ✕ Tout afficher"
+   ],
+   "visibles": 15
+  },
+  "plante": {
+   "pastilles": [
+    "15 cartes sur 26 Plante ✕ Tout afficher"
+   ],
+   "visibles": 15
+  },
+  "plusMicrobe": {
+   "pastilles": [
+    "19 cartes sur 26 Plante ✕ Microbe ✕ Tout afficher"
+   ],
+   "visibles": 19
+  },
+  "retour": [
+   {
+    "bouton": false,
+    "fenetre": true,
+    "titre": "SERRE 0"
+   },
+   "Retirer le badge Plante de 9 cartes | Plante : 53,8 % → 19,2 % (officiel 9,6 %). Les autres cartes Plante n’ont que ce badge."
+  ],
+  "solution": {
+   "pastilles": [
+    "10 cartes sur 26 Retirer le badge Plante (10) ✕ Tout afficher"
+   ],
+   "visibles": 10
+  },
+  "tout": {
+   "pastilles": [],
+   "visibles": 26
+  }
+ }
+}

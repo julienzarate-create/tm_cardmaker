@@ -8,6 +8,7 @@
 //  - Point 336 : la liste « À regarder » (une ligne par carte) reste là tant qu'elle n'est pas fermée : pendant la navigation, après F5
 //    (`tm_bilan_serie` dans ce navigateur, affichée réduite), et après un autre export pour les cartes qu'il n'a pas refaites. Ses
 //    cartes portent un « ! » dans la bande (js/series.js), retiré quand la carte est validée.
+//  - Point 343 : sous le résultat, une phrase dit QUOI FAIRE (« Rien à faire, tu peux fermer », ou quoi vérifier).
 //  - La copie cachée est toujours de la même version que la page (point 327).
 //  - Le contenu des cartes gardées n'est jamais modifié par l'export. Un fichier déjà présent n'est jamais remplacé sans réponse.
 (function () {
@@ -74,18 +75,30 @@
     noter({ titre: titre, lignes: lignes, erreurs: l.concat(aRegarder().filter(function (x) { return x.id && res.vues.indexOf(x.id) < 0; })) });
     afficher();
   }
+  // Point 343 : la phrase « quoi faire maintenant ». Une carte signalée a perdu sa coche verte (dessiner) ; son fichier existe quand même,
+  // sauf si le texte ne commence pas par « enregistrée ».
+  function quoiFaire() {
+    var l = aRegarder(), ratees = l.filter(function (x) { return !/^enregistrée/.test(x.texte); }).length, vues = l.length - ratees, t = [];
+    if (!bilan.erreurs.length) return /annulé|Aucun/.test(bilan.titre) ? '' : 'Rien à faire, tu peux fermer.';
+    if (!l.length) return 'Tout est validé, tu peux fermer. Si tu as corrigé une carte depuis, relance l’enregistrement pour refaire son fichier.';
+    if (vues) t.push((vues > 1 ? 'Ces ' + vues + ' cartes sont enregistrées, mais le site a un doute : elles ont' : 'Cette carte est enregistrée, mais le site a un doute : elle a') + ' perdu ' + (vues > 1 ? 'leur' : 'sa') + ' coche verte. Clique sur ' + (vues > 1 ? 'chacune' : 'son nom') + ' et regarde. Rien ne te gêne : clique « Valider la carte », c’est fini. Sinon, corrige, valide et relance l’enregistrement.');
+    if (ratees) t.push((ratees > 1 ? ratees + ' lignes disent' : 'Une ligne dit') + ' qu’un fichier n’a pas été enregistré : relance l’enregistrement après avoir regardé la raison.');
+    return t.join(' ');
+  }
   function afficher() {
-    var p = panneau(), l = bilan.erreurs, n = aRegarder().length;
+    var p = panneau(), quoi = quoiFaire(), l = bilan.erreurs, n = aRegarder().length;
     if (l.length && bilan.plie) {
       p.className = 'plie' + (n ? ' erreur' : ' fini');
       p.innerHTML = '<button type="button" class="es-deplier" data-es="plier" title="Afficher la liste">' + (n ? pl(n, 'carte') + ' à regarder' : 'Cartes à regarder : tout est validé') + '</button>'; return;
     }
     p.className = n ? 'erreur' : 'fini';
     p.innerHTML = '<div role="' + (n ? 'alert' : 'status') + '"><b>' + esc(bilan.titre) + '</b>' + bilan.lignes.map(function (t) { return '<div>' + esc(t) + '</div>'; }).join('') +
+      (quoi ? '<p class="es-quoi">' + esc(quoi) + '</p>' : '') +
       (l.length ? '<div class="es-erreurs"><b>À regarder (' + n + ')</b><ul>' + l.map(function (x) {
         var t = (x.nom ? '<b>' + esc(x.nom) + '</b> : ' : '') + '<span>' + esc(x.texte) + '</span>' + (x.ok ? ' <em>✓ validée</em>' : '');
         return '<li' + (x.ok ? ' class="ok"' : '') + '>' + (x.id ? '<button type="button" class="es-ouvrir' + (bilan.vue === x.id ? ' vue' : '') + '" data-es="ouvrir" data-id="' + esc(x.id) + '" title="Ouvre la carte dans l’éditeur (la liste reste là)">' + t + '</button>' : t) + '</li>';
       }).join('') + '</ul></div>' : '') + '</div><div class="es-actions">' +
+      (l.length ? '<small>« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.</small>' : '') +
       (l.length ? '<button type="button" class="btn btn-g" data-es="liste" title="La même liste dans un fichier texte">Enregistrer la liste</button><button type="button" class="btn btn-g" data-es="plier">Réduire</button>' : '') +
       '<button type="button" class="btn btn-g" data-es="fermer">Fermer</button></div>';
   }

@@ -376,6 +376,18 @@
     var ec = el('start-screen');
     return window.innerWidth > 900 && !!R() && !!aLayers.dragdropdiv0 && Object.keys(aLayers).length > 1 && !(ec && ec.style.display !== 'none') && !document.body.classList.contains('tuto-actif');
   }
+  // Point 340 : fenêtre trop basse pour tout montrer : les avis (« Claude propose ») défilent dans leur propre cadre, sans jamais passer
+  // par-dessus les boutons de l'illustration ; s'il manque encore de la place, les outils de l'illustration défilent aussi.
+  var AVIS_MIN = 150;
+  function borner(H, deux, tx) {
+    function b(n) { return q('[data-z="' + n + '"]'); }
+    function limite(e, h) { var v = h === null ? '' : Math.max(60, Math.floor(h)) + 'px'; if (e.style.maxHeight !== v) e.style.maxHeight = v; }
+    var av = el('zr-avis'), im = b('image'), te = b('texte'), bas = b('ambiance').offsetHeight + b('titre').offsetHeight + 16, plein = av.scrollHeight;
+    var outils = tx && !deux ? te : im, ho = outils.scrollHeight;
+    if (deux) { limite(av, tx ? Math.max(AVIS_MIN, H - te.scrollHeight - 10) : H); limite(te, H - Math.min(plein, AVIS_MIN) - 10); limite(im, H - bas); return; }
+    var reste = H - bas - 8 - ho, ha = Math.min(plein, Math.max(AVIS_MIN, reste), Math.max(60, H - bas - 8 - 60));   // 60 px au moins pour les outils
+    limite(av, ha); limite(outils, H - bas - 8 - ha);
+  }
   function placer() {
     var cv = el('cmcanvas').getBoundingClientRect(), a = el('canvas-area').getBoundingClientRect(), d = el('layer-panel').getBoundingClientRect();
     var x0 = cv.right + MARGE, x1 = d.left - 14, y0 = Math.max(4, a.top, cv.top), y1 = Math.min(window.innerHeight, a.bottom > y0 + 100 ? a.bottom : window.innerHeight) - 6, w = x1 - x0;
@@ -389,11 +401,13 @@
     // Zone étroite (une seule colonne) : les réglages du texte prennent la place de ceux de l'illustration.
     var tx = texteChoisi(); barreTexte(tx); q('[data-z="image"]').classList.toggle('cache', !!tx && !deux);
     var col = (deux ? [['titre', yt], ['image', yi], ['ambiance', yf]] : [['titre', yt], ['avis', yt], [tx ? 'texte' : 'image', yi], ['ambiance', yf]]).map(function (c) { var e = q('[data-z="' + c[0] + '"]'); e.style.left = '0px'; e.style.width = wg + 'px'; return { e: e, y: Math.max(0, c[1]), h: 0 }; });
+    if (deux) q('[data-z="avis"]').style.width = Math.round(w - wg - 12) + 'px';
+    borner(H, deux, tx);
     // À la hauteur de l'élément, sans que deux blocs se touchent : poussés vers le bas, puis vers le haut si le bas dépasse.
     col.forEach(function (c, i) { c.h = c.e.offsetHeight; if (i) c.y = Math.max(c.y, col[i - 1].y + col[i - 1].h + 8); });
     for (var i = col.length - 1, lim = H; i >= 0; i--) { col[i].y = Math.min(col[i].y, lim - col[i].h); lim = col[i].y - 8; }
     col.forEach(function (c) { c.e.style.top = Math.max(0, Math.round(c.y)) + 'px'; });
-    if (deux) { var av = q('[data-z="avis"]'); av.style.left = wg + 12 + 'px'; av.style.width = Math.round(w - wg - 12) + 'px'; av.style.top = Math.round(Math.max(0, Math.min(yt, H - av.offsetHeight))) + 'px';
+    if (deux) { var av = q('[data-z="avis"]'); av.style.left = wg + 12 + 'px'; av.style.top = Math.round(Math.max(0, Math.min(yt, H - av.offsetHeight))) + 'px';
       if (tx) { var bx = q('[data-z="texte"]'); bx.style.left = av.style.left; bx.style.width = av.style.width; bx.style.top = Math.round(Math.max(0, Math.min(av.offsetTop + av.offsetHeight + 10, H - bx.offsetHeight))) + 'px'; } }
     return true;
   }

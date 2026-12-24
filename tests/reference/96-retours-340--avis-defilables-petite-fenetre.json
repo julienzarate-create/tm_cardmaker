@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "1280 x 580": {
+   "chevauche": false,
+   "dansLaFenetre": true,
+   "defile": true,
+   "derniereLigneVisible": true
+  },
+  "1400 x 700": {
+   "chevauche": false,
+   "dansLaFenetre": true,
+   "defile": true,
+   "derniereLigneVisible": true
+  },
+  "1600 x 1000": {
+   "chevauche": false,
+   "dansLaFenetre": true,
+   "defile": false,
+   "derniereLigneVisible": true
+  }
+ }
+}

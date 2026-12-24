@@ -147,7 +147,7 @@ body #start-screen.ac-voyage .ac-mars-boite { animation: ac-recule .5s ease-in-o
    ============================================================ */
 /* Point 56 (habillage 5) : la fenêtre « Créer / éditer une série » (et « Analyser une série ») passe DEVANT l'écran d'accueil
    (z-index 1000) : avant, elle s'ouvrait derrière et n'apparaissait qu'en quittant l'accueil. */
-body #lot-overlay, body #serie-overlay { z-index: 1100; }
+body #lot-overlay { z-index: 1100; }
 body #serie-zone { margin: 0 0 6px; }
 body #serie-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 30px; padding: 2px 0; }
 body .sb-serie { font: 600 14px Barlow, sans-serif; color: #E9E4DA; padding: 4px 12px; border-radius: 14px; background: #ffffff10; box-shadow: inset 0 0 0 1px #ffffff22; }
@@ -232,8 +232,11 @@ body #serie-voile .as-spin { width: 46px; height: 46px; border-width: 4px; margi
 /* 96 : cartes lues en cours d'ouverture : petit logo qui tourne au lieu de « à ouvrir ». */
 body .lb-v .lb-img { position: relative; }
 body .lb-v .lb-img > .as-spin { position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -8px; width: 12px; height: 12px; }
-/* 103 : cartes choisies depuis l'analyse. */
-body .lb-v.sr-choisie { box-shadow: 0 0 0 3px #ffd23c, 0 0 12px #ffd23c99; background: #ffd23c2e; }
+/* 345 : filtre de la bande choisi dans l'analyse (pastilles à retirer). */
+body .lb-v.lb-cachee { display: none; }
+body .sb-filtre { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: #ffd23c24; box-shadow: inset 0 0 0 1px #ffd23c88; color: #F3E9D2; font: 600 12.5px Barlow, sans-serif; }
+body .sb-pastille { border: 0; border-radius: 12px; padding: 3px 10px; background: #ffd23c; color: #1a1408; font: 700 12px Barlow, sans-serif; cursor: pointer; }
+body .sb-pastille:hover { filter: brightness(1.1); }
 /* 113 : trous dans les numéros. */
 body .sb-trou { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #e8621a; color: #fff; font: 700 12px Barlow, sans-serif; }
 /* 111 : génération en cours. */
@@ -263,18 +266,6 @@ body #protege-bandeau { margin: 0 0 8px; padding: 7px 9px; border-radius: 6px; b
 body #protege-bandeau.cache { display: none; }
 body #protege-bandeau b.pb-t { display: block; font-size: 14px; letter-spacing: .3px; color: #ffd23c; margin-bottom: 4px; }
 body #protege-bandeau .pb-p { display: inline-block; margin: 2px 3px 0 0; padding: 1px 7px; border-radius: 10px; background: #e8621a; color: #fff; font-weight: 700; font-size: 11.5px; }
-/* 99 à 105 : analyse simplifiée (jauges trop / pas assez). */
-body .sr-jauges { display: flex; flex-direction: column; gap: 3px; margin: 6px 0 10px; }
-body .sr-j { display: grid; grid-template-columns: 150px 1fr 112px; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 5px; cursor: pointer; font: 500 12.5px Barlow, sans-serif; }
-body .sr-j:hover { background: #ffffff12; }
-body .sr-j.sr-j-on { background: #ffd23c26; box-shadow: inset 0 0 0 1px #ffd23c88; }
-body .sr-j-barre { position: relative; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #c0392b 0, #e8621a 22%, #3c9a4a 40%, #3c9a4a 60%, #e8621a 78%, #c0392b 100%); opacity: .85; }
-body .sr-j-ref { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #fff; }
-body .sr-j-pt { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 3px solid #1b1b1b; }
-body .sr-j-txt { font-weight: 700; text-align: right; white-space: nowrap; }
-body .sr-j-txt.ok { color: #6fd27c; } body .sr-j-txt.trop { color: #ff8a5c; } body .sr-j-txt.peu { color: #7fc4ff; }
-body .sr-carte-lien { color: #ffd23c; text-decoration: underline; cursor: pointer; font-weight: 700; }
-body .sr-tout-creer { margin-top: 10px; }
 /* Habillage 6 : mêmes règles, plus fortes que les boutons de la bande (#serie-bandeau .sb-b) et de la barre (#harmo-bar button). */
 body #serie-bandeau .sb-b.tm-danger { background: var(--tm-danger-bg); color: #fff; }
 body #serie-bandeau .sb-b.tm-danger:hover { background: var(--tm-danger-bg); filter: brightness(1.12); }

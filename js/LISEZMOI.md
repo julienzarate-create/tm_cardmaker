@@ -12,6 +12,8 @@ exactement sa place à l'écran (bord de 2 px conservé autour du canevas, sinon
 
 **Flux de création de séries** (22 décembre 2026) : `css/flux-series.css` (bandeau, écran avant / après, colonnes repliées, mémoire).
 
+**Analyse de série** : `css/analyse-serie.css` (points 344 à 356), chargé après `css/accueil.css`.
+
 **Ergonomie** (habillage 9, points 132 à 156, 20 décembre 2026) : `css/ergonomie.css`, chargé après `css/accueil.css` :
 en-tête de la colonne de gauche (logo = Accueil, ↩ ↪), sélecteur unique collé en haut « Un clic place dans : » (Zone badge /
 Dans le texte / Prérequis / Points de victoire, `tagMode` "vp" en plus), boutons Écrire / Hauteur / Aimant à gauche de la carte
@@ -96,7 +98,8 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `avis-dernier.js` | Point 198 : dernier « Avis Claude » et dernier « Avis ChatGPT » gardés carte par carte (localStorage `tm_avis_dernier`, champ facultatif `avis` en tête du RAW), bouton « Revoir le dernier avis » |
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), avis indépendant : il ne reçoit pas l'« Avis Claude » |
 | `reconnaissance-image.js` | 🔎 lecture d’une **image** de carte pour « Analyser une série » (points 178 et 179), 100 % locale, sans IA : image exportée par le site = calques lus dans le bloc caché « tm_cardmaker » du PNG (exact) ; autre image = modèle, coût, badges, PV, prérequis et icônes du corps reconnus en redessinant les éléments du catalogue et en comparant les pixels ; renvoie des calques au format RAW |
-| `analyse-serie.js` | 📊 « Analyser une série » (écran d’accueil, points 169 à 177) : lit plusieurs RAW sans toucher à la carte en cours, statistiques comparées aux cartes officielles (`equilibrage/reference-serie.js`, fabriqué par `tests/outils/reference-serie.js`), tri et filtres, une dizaine de solutions chiffrées, bouton facultatif « 🤖 Proposer des pistes » (Claude) |
+| `serie-conseils.js` | calculs purs de l’analyse de série (points 344 à 356, aucun affichage) : tolérance réglable (`tolerance`, `verdict`), liste des statistiques (`mesures`), solutions au minimum de cartes (`solutions`), effet des solutions cochées (`appliquer`), ordre des priorités, plan d’action (`plan`). À charger avant `analyse-serie.js` |
+| `analyse-serie.js` | 📊 « Analyser une série » (écran d’accueil, points 169 à 177) : lit plusieurs RAW sans toucher à la carte en cours, statistiques comparées aux cartes officielles (`equilibrage/reference-serie.js`, fabriqué par `tests/outils/reference-serie.js`), tri et filtres, une dizaine de solutions chiffrées, bouton facultatif « 🤖 Proposer des pistes » (Claude). **Points 344 à 356 : fenêtre refaite**, voir la section « Points 340 à 356 » |
 | `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CARTE_B07_Titre.png` pour l’image, `RAW_B07_Titre.png` pour le projet ; les anciens noms `CardB07_…` sont toujours lus), nom affiché à côté de chaque bouton d’export, vérification avant export, numéro suivant, dossier d’arrivée unique (« Enregistrer les deux ») |
 | `serie-generation.js` | cartes de série créées en arrière-plan (habillage 6, points 106 à 112) : « Générer une carte aléatoire », « Carte complète », « Créer toutes les cartes manquantes », générateur de série (N cartes, thème facultatif, illustrations comprises) ; plan donné par `TMSerie.planifier` ; bandeau « À ne pas toucher » et alerte non bloquante (point 108) (`TMSerieGen`) |
 | `series.js` | « Créer / éditer une série » et import de plusieurs cartes (habillage 4, points 42 à 47) : fichiers choisis, numéro repris du nom (B1, B2…), ordre des fichiers, coût estimé puis confirmation, lecture une à une (« Carte 2 sur 3 », barre, Arrêter / Reprendre), chaque carte rangée tout de suite dans Mes cartes (fiche `attente` construite au clic), bandeau « Série : … / Hors série » + « Valider la carte » + « Générer une carte aléatoire » + « Supprimer la carte » (habillage 6 : plus de « Quitter la série », cartes liées à la fiche par `serieId`, cartes lues ouvertes toutes seules en arrière-plan sous un voile d'attente, trous de numéros signalés, « Renuméroter la série », « Renommer la série », icônes d'extension appliquées à toute la série), bande de vignettes repliable en haut avec pastilles ; conversion automatique des icônes inconnues devenues natives (`convertirInconnues`, l'ancien fichier n'est jamais modifié) (`TMSeries`) |
@@ -119,7 +122,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-dernier.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js`, `serie-generation.js`, `reconnaissance-image.js`, `numerotation.js`, `icones-inconnues.js`, `series.js`, `clarte-texte.js`, `conversion-28.js`, `finitions-image.js`, `comparaison-carte.js`, `dossier-backup.js`, `optimiser-carte.js`, `memoire-navigateur.js`, `colonnes-repliables.js`, `dictee.js`, `coulisses.js`, `export-serie.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMMicro`, `TMCoulisses`, `TMExportSerie`, `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMSerieGen`, `TMReco`, `TMNum`, `TMCartes`, `TMIconesInconnues`, `TMSeries`, `TMClarte`, `TMAvisDernier`, `TMConv28`, `TMFinitions`, `TMOptim`, `TMMemoire`, `TMColonnes`.
+`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-dernier.js`, `avis-synthese.js`, `icone-proposee.js`, `serie-conseils.js`, `analyse-serie.js`, `serie-generation.js`, `reconnaissance-image.js`, `numerotation.js`, `icones-inconnues.js`, `series.js`, `clarte-texte.js`, `conversion-28.js`, `finitions-image.js`, `comparaison-carte.js`, `dossier-backup.js`, `optimiser-carte.js`, `memoire-navigateur.js`, `colonnes-repliables.js`, `dictee.js`, `coulisses.js`, `export-serie.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMMicro`, `TMCoulisses`, `TMExportSerie`, `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMSerieConseils`, `TMSerieGen`, `TMReco`, `TMNum`, `TMCartes`, `TMIconesInconnues`, `TMSeries`, `TMClarte`, `TMAvisDernier`, `TMConv28`, `TMFinitions`, `TMOptim`, `TMMemoire`, `TMColonnes`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 
@@ -308,3 +311,15 @@ carte » sous une carte dévalidée. 334 : bouton de Fichier vert pâle, vert fo
 Points 328 à 330 et 335 (textes automatiques, `ergo/description-auto.js`) : `relier()` joint par « et » les effets d'une même rangée (point entre
 deux rangées) ; « l'oxygène » au lieu de « le niveau d'oxygène » dans les effets ; prérequis « Nécessite au moins 4% d'oxygène », maximum en
 phrase complète (« Le nombre de tuiles Océan en jeu doit être de 3 ou moins »). Une carte déjà écrite ne change que si ses textes sont réécrits.
+
+Points 340 à 356 (24 décembre 2026), `FORMAT_RAW` inchangé. Nouveau champ **facultatif** du fond de carte : `_consigne` (texte : l'effet attendu
+d'une carte préparée par l'analyse, affiché avec `_prixCible` ; absent = rien d'affiché). **340** : `borner()` dans `zone-rapide.js`.
+**341** : « Valider la carte » ouvre la carte suivante non validée (`ouvrirProchaine` dans `series.js`), sans sortir du filtre ; réglage
+`tm_coche_suivante` : `0` = coupé, absent = actif. **342** : `REGLE_ARTICLE` et `sansArticle(titre, reference)` dans `outils.js` ; seuls les titres
+PROPOSÉS y passent, jamais un titre déjà posé. **343** : `quoiFaire()` dans `export-serie.js`. **345** : filtre de la bande, `TMSeries.filtrer({ code, ids,
+pastilles, retirer, tout })` ; il ne fait que cacher des vignettes. **344 à 356, « Analyser la série »** : lecture d'une carte et affichage dans
+`analyse-serie.js`, calculs dans `serie-conseils.js`, style dans `css/analyse-serie.css`. Règles de Julien : ses cartes sont supposées équilibrées
+(jamais « change le coût »), un écart au barème de plus de `ECART_LU` = 10 M€ est une erreur de lecture du site (carte laissée de côté, jamais
+nommée), un seul plan (le minimum de cartes), tout en bas. Une statistique a un rôle : `conseil` (solutions et plan), `info` (affichée sans
+conseil), `discret` (tuiles posées : ignorée d'office). Réglages du navigateur : `tm_serie_tolerance`, `tm_serie_ignore`. Référence officielle : les
+crans ne comptent plus les prérequis ni les actions (39 crans pour 215 cartes Base + Prélude ; l'ancien calcul en trouvait presque deux fois trop).

@@ -1,0 +1,242 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresF5": [
+   true,
+   false,
+   "6 %"
+  ],
+  "deux": [
+   "31 cartes à créer : le minimum pour combler ce qui manque, chaque carte en règle plusieurs à la fois. Corrige d’abord tes cartes : ce plan se recalcule à chaque changement.",
+   [
+    "Retirer le badge Plante de 10 cartes",
+    "Retirer le badge Construction de 4 cartes",
+    "Retirer un badge à 6 cartes à 2 badges",
+    "Changer le badge Plante en Science sur 1 carte",
+    "Créer 4 cartes avec un badge Espace",
+    "Créer 4 cartes avec un badge Science",
+    "Créer 3 cartes avec un badge Terre",
+    "Créer 2 cartes avec un badge Énergie",
+    "Créer 1 carte avec un badge Cité",
+    "Créer 1 carte avec un badge Jovien",
+    "Créer 1 carte avec un badge Animal",
+    "Créer 4 cartes bleues",
+    "Créer 3 cartes rouges",
+    "Créer 16 cartes à 0-9 M€",
+    "Créer 1 carte à 20-29 M€",
+    "Créer 1 carte à 30 M€ et plus",
+    "Retirer le prérequis minimum de 4 cartes",
+    "Créer 1 carte avec un prérequis maximum",
+    "Retirer le paramètre global ou le NT de 1 carte",
+    "Créer 4 cartes avec une production",
+    "Créer 9 cartes qui gagnent des ressources",
+    "Créer 4 cartes avec une action ou un effet",
+    "Créer 16 cartes avec des PV",
+    "Créer 7 cartes à 2 types d’effets",
+    "Créer 1 carte avec 1 cran de température",
+    "Retirer 4 crans d’oxygène sur 4 cartes",
+    "Créer 2 cartes avec 1 tuile Océan"
+   ]
+  ],
+  "dix": [
+   "28 cartes à créer : le minimum pour combler ce qui manque, chaque carte en règle plusieurs à la fois. Corrige d’abord tes cartes : ce plan se recalcule à chaque changement.",
+   [
+    "Retirer le badge Plante de 10 cartes",
+    "Retirer le badge Construction de 4 cartes",
+    "Retirer un badge à 5 cartes à 2 badges",
+    "Changer le badge Plante en Science sur 1 carte",
+    "Créer 4 cartes avec un badge Espace",
+    "Créer 4 cartes avec un badge Science",
+    "Créer 3 cartes avec un badge Terre",
+    "Créer 2 cartes avec un badge Énergie",
+    "Créer 1 carte avec un badge Cité",
+    "Créer 1 carte avec un badge Jovien",
+    "Créer 1 carte avec un badge Animal",
+    "Créer 4 cartes bleues",
+    "Créer 3 cartes rouges",
+    "Créer 15 cartes à 0-9 M€",
+    "Créer 1 carte à 20-29 M€",
+    "Créer 1 carte à 30 M€ et plus",
+    "Retirer le prérequis minimum de 3 cartes",
+    "Créer 1 carte avec un prérequis maximum",
+    "Retirer le paramètre global ou le NT de 1 carte",
+    "Créer 2 cartes avec une production",
+    "Créer 9 cartes qui gagnent des ressources",
+    "Créer 3 cartes avec une action ou un effet",
+    "Créer 15 cartes avec des PV",
+    "Créer 7 cartes à 2 types d’effets",
+    "Créer 1 carte avec 1 cran de température",
+    "Retirer 4 crans d’oxygène sur 4 cartes",
+    "Créer 2 cartes avec 1 tuile Océan"
+   ]
+  ],
+  "fenetreRevenue": true,
+  "ignore": [
+   false,
+   "{\"b:plant\":true,\"t:foret\":false}",
+   "6"
+  ],
+  "planApresRetouche": "23 cartes à créer : le minimum pour combler ce qui manque, chaque carte en règle plusieurs à la fois. Compte tenu de la solution de retouche cochée plus haut.",
+  "preparees": [
+   [
+    24,
+    "Production d’énergie, PV, prérequis : badges"
+   ],
+   [
+    24,
+    "2 tuiles Océan, PV, prérequis : badges"
+   ],
+   [
+    33,
+    "2 tuiles Océan, PV, prérequis : badges"
+   ],
+   [
+    33,
+    "Une action ou un effet permanent, PV, prérequis : badges"
+   ],
+   [
+    24,
+    "Une action ou un effet permanent, PV, prérequis : badges"
+   ],
+   [
+    24,
+    "2 crans de température, PV, sans prérequis"
+   ],
+   [
+    33,
+    "Une action ou un effet permanent, PV, sans prérequis"
+   ],
+   [
+    14,
+    "1 cran de température, PV, sans prérequis"
+   ],
+   [
+    6,
+    "Une action ou un effet permanent, sans prérequis"
+   ],
+   [
+    6,
+    "Une action ou un effet permanent, sans prérequis"
+   ],
+   [
+    6,
+    "Une action ou un effet permanent, sans prérequis"
+   ],
+   [
+    6,
+    "Une action ou un effet permanent, sans prérequis"
+   ],
+   [
+    6,
+    "Une action ou un effet permanent, sans prérequis"
+   ],
+   [
+    6,
+    "Une action ou un effet permanent, sans prérequis"
+   ],
+   [
+    6,
+    "Production d’énergie, sans prérequis"
+   ],
+   [
+    6,
+    "Production d’énergie, sans prérequis"
+   ],
+   [
+    6,
+    "Une action ou un effet permanent, sans prérequis"
+   ],
+   [
+    6,
+    "Production de M€, sans prérequis"
+   ],
+   [
+    6,
+    "Production d’énergie, sans prérequis"
+   ],
+   [
+    6,
+    "Production de chaleur, sans prérequis"
+   ],
+   [
+    6,
+    "Production de titane, sans prérequis"
+   ],
+   [
+    6,
+    "Gain de plantes, sans prérequis"
+   ],
+   [
+    6,
+    "Une action ou un effet permanent, sans prérequis"
+   ],
+   [
+    6,
+    "Piocher des cartes, sans prérequis"
+   ],
+   [
+    6,
+    "Gain de plantes, sans prérequis"
+   ],
+   [
+    6,
+    "Piocher des cartes, sans prérequis"
+   ],
+   [
+    6,
+    "Gain de plantes, sans prérequis"
+   ],
+   [
+    6,
+    "Piocher des cartes, sans prérequis"
+   ],
+   [
+    6,
+    "Gain de plantes, prérequis : maximum"
+   ],
+   [
+    6,
+    "Piocher des cartes, prérequis : maximum"
+   ]
+  ],
+  "projection": {
+   "apres": 5,
+   "avant": 15,
+   "memesObjets": true
+  },
+  "si": "Si tu fais ça | 2 → 3 statistiques dans le vert sur 33. | 10 cartes à retoucher, 1 carte à créer. | Plante | 57,7 → 18,5 % ✘ | 2 badges | 57,7 → 22,2 % ✘ | 1 badge | 38,5 → 74,1 % ✘ | 30 M€ et plus | 0 → 3,7 % ✔ | Science | 3,8 → 7,4 % ✘ | Prérequis maximum | 3,8 → 7,4 % ✔ | Espace | 7,7 → 11,1 % ✘ | Cartes bleues | 15,4 → 18,5 % ✘ | Action ou effet | 15,4 → 18,5 % ✘ | Donnent des PV | 0 → 3,7 % ✘ | 10 à 19 M€ | 88,5 → 85,2 % ✘ | Construction | 53,8 → 51,9 % ✘ | Cartes vertes | 76,9 → 74,1 % ✘ | Prérequis minimum | 42,3 → 40,7 % ✘ | 1 carte bleue Espace + Science, 30 M€ et plus, une action ou un effet permanent + PV, prérequis maximum | Préparer 1 carte à compléter (gratuit) | Carte complète (1) | ≈ 0,11 €",
+  "siVide": "Si tu fais ça | Coche une ou plusieurs solutions : tu verras ici ta série après.",
+  "six": [
+   "30 cartes à créer : le minimum pour combler ce qui manque, chaque carte en règle plusieurs à la fois. Corrige d’abord tes cartes : ce plan se recalcule à chaque changement.",
+   [
+    "Retirer le badge Plante de 10 cartes",
+    "Retirer le badge Construction de 4 cartes",
+    "Retirer un badge à 5 cartes à 2 badges",
+    "Changer le badge Plante en Science sur 1 carte",
+    "Créer 4 cartes avec un badge Espace",
+    "Créer 4 cartes avec un badge Science",
+    "Créer 3 cartes avec un badge Terre",
+    "Créer 2 cartes avec un badge Énergie",
+    "Créer 1 carte avec un badge Cité",
+    "Créer 1 carte avec un badge Jovien",
+    "Créer 1 carte avec un badge Animal",
+    "Créer 4 cartes bleues",
+    "Créer 3 cartes rouges",
+    "Créer 16 cartes à 0-9 M€",
+    "Créer 1 carte à 20-29 M€",
+    "Créer 1 carte à 30 M€ et plus",
+    "Retirer le prérequis minimum de 4 cartes",
+    "Créer 1 carte avec un prérequis maximum",
+    "Retirer le paramètre global ou le NT de 1 carte",
+    "Créer 3 cartes avec une production",
+    "Créer 9 cartes qui gagnent des ressources",
+    "Créer 4 cartes avec une action ou un effet",
+    "Créer 16 cartes avec des PV",
+    "Créer 7 cartes à 2 types d’effets",
+    "Créer 1 carte avec 1 cran de température",
+    "Retirer 4 crans d’oxygène sur 4 cartes",
+    "Créer 2 cartes avec 1 tuile Océan"
+   ]
+  ]
+ }
+}
