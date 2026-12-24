@@ -1,0 +1,33 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "carteOuverte": [
+   {
+    "pastilles": [
+     "15 cartes sur 26 Plante ✕ Tout afficher"
+    ],
+    "visibles": 15
+   },
+   false
+  ],
+  "fermee": {
+   "pastilles": [
+    "15 cartes sur 26 Plante ✕ Tout afficher"
+   ],
+   "visibles": 15
+  },
+  "retire": [
+   {
+    "pastilles": [],
+    "visibles": 26
+   },
+   null
+  ],
+  "rouverte": {
+   "pastilles": [
+    "15 cartes sur 26 Plante ✕ Tout afficher"
+   ],
+   "visibles": 15
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": [],
+  "apresF5": true,
+  "avant": [
+   "ote:r:min-oxygene",
+   "ote:m:min-milieu",
+   "creer:r:min-temperature",
+   "creer:r:min-badge",
+   "creer:m:min-fin",
+   "creer:r:min-ocean",
+   "creer:m:max-milieu",
+   "creer:m:min-debut",
+   "creer:r:max-temperature",
+   "creer:r:max",
+   "ote:m:max-debut"
+  ],
+  "ecartee": [
+   false,
+   [
+    "Solutions écartées (1)"
+   ],
+   [
+    "{\"B\":{\"sans:plant\":1}}",
+    false
+   ],
+   "Plante | Trop : +48,1 pts | encore 46,2 pts pour passer au vert | 15 cartes, 57,7 %, officiel 9,6 % | Retirer ce badge de 13 cartes | ignorer"
+  ],
+  "mere": [
+   [
+    "r:min",
+    true,
+    false
+   ],
+   [
+    "r:min-temperature",
+    true,
+    true
+   ],
+   [
+    "r:min-oxygene",
+    true,
+    true
+   ],
+   [
+    "r:min-ocean",
+    true,
+    true
+   ],
+   [
+    "r:min-badge",
+    true,
+    true
+   ]
+  ],
+  "moments": [
+   [
+    "m:min-debut",
+    true,
+    true
+   ],
+   [
+    "m:min-milieu",
+    true,
+    true
+   ],
+   [
+    "m:min-fin",
+    true,
+    true
+   ]
+  ],
+  "remise": [
+   true,
+   "{}"
+  ],
+  "resume": [
+   "À faire en premier | 2 statistiques sur 33 sont dans le vert. | Changer le badge Plante en Science sur 1 carte | Ajouter 14 PV fixes en tout, sur 14 cartes | Créer 16 cartes avec des PV"
+  ]
+ }
+}

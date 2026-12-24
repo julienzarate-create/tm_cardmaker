@@ -1046,22 +1046,26 @@ function tuilesCollees(list) {
   });
   return out;
 }
-// Point 328 : effets d'une même rangée = une seule phrase : « Placez une tuile Forêt et augmentez l’oxygène de 1 », « A, b et c » ; un point entre
-// deux rangées. Une phrase déjà composée (« … pour … », « … OU … », « pour chaque … », virgule, parenthèse, deux verbes) reste seule.
+// Point 357 (remplace la règle « même rangée » du point 328) : deux effets qui se suivent sont joints par « et » dans deux cas seulement : ce sont deux
+// changements de PRODUCTION (même de sens contraire : « Diminuez votre production d’énergie de 1 et augmentez votre production de M€ de 2 »), ou le
+// verbe est le MÊME (il n'est pas répété : « Augmentez la température de 1 et l’oxygène de 1 »). Sinon, un point. Une phrase déjà composée
+// (« … pour … », « … OU … », « pour chaque … », virgule, parenthèse, deux verbes) reste seule. \u0003 = marque « phrase libre » posée par dire().
 function relier(list, ok) {
   var out = [];
+  function verbe(c) { return c.split(" ")[0]; }
+  function prod(c) { return /^(?:Augmentez|Diminuez) .*\bproductions?\b/.test(c); }
   list.forEach(function (c) {
-    var h = []; c = c.replace(/\u0003(-?\d*)\u0004/g, function (m0, y) { h.push(y); return ""; });
-    var seul = !ok || h.indexOf("") >= 0 || /[\u0001\u0002.,:(]| pour | puis | ou |^Échangez| et (?:augmentez|perdez|gagnez) /i.test(c), p = out[out.length - 1];
-    if (!seul && p && !p.seul && Math.abs(p.fin - h[0]) <= 40) { p.l.push(c); p.fin = h[h.length - 1]; }
-    else out.push({ l: [c], fin: h[h.length - 1], seul: seul });
+    var libre = c.indexOf("\u0003") >= 0; c = c.replace(/\u0003/g, "");
+    var seul = !ok || libre || /[\u0001\u0002.,:(]| pour | puis | ou |^Échangez| et (?:augmentez|perdez|gagnez) /i.test(c), p = out[out.length - 1], av = p && p.l[p.l.length - 1];
+    if (!seul && p && !p.seul && (verbe(c) === verbe(av) || (prod(c) && prod(av)))) p.l.push(c);
+    else out.push({ l: [c], seul: seul });
   });
   return out.map(function (o) {
     var virgule = o.l.length > 1 && o.l.some(function (c) { return / et /.test(c); });
     return o.l.reduce(function (t, c, i) {
       if (!i) return c;
-      var v = c.split(" ")[0], av = o.l[i - 1];   // même verbe : pas répété (« Augmentez la température de 1 et l’oxygène de 1 »)
-      c = v === av.split(" ")[0] && !/ et /.test(av) && /^(Augmentez|Diminuez|Ajoutez|Retirez|Piochez|Défaussez)$/.test(v) ? c.slice(v.length + 1) : low(c);
+      var v = verbe(c), av = o.l[i - 1];
+      c = v === verbe(av) && !/ et /.test(av) ? c.slice(v.length + 1) : low(c);
       return t + (i < o.l.length - 1 ? ", " : virgule ? ", et " : " et ") + c;
     }, "");
   });
@@ -1102,10 +1106,10 @@ function bodyClauses(rows, skip0) {
   // La phrase « pour chaque … » va sur l'entrée qui regroupe la dernière icône avant le « / » (les icônes identiques sont fusionnées).
   function withPer(e, c) { perAfter.forEach(function (pa) { if (!pa.used && (pa.last === e.l || (pa.group.indexOf(e.l) >= 0 && sameKey(e.l) === sameKey(pa.last)))) { pa.used = true; c = { imp: c.imp + pa.phrase, inf: c.inf + pa.phrase }; } }); return c; }
   function isPlus(l) { return l && ((l._sm && l._sm.pos) || (l.type === "production" && l._sign === "+")); }
-  // Point 328 : chaque phrase garde la hauteur de son icône (marque invisible, retirée par relier) pour savoir si deux effets sont dans la même rangée.
+  // Une phrase « libre » (tuiles collées, échange de cartes, fond jaune) porte une marque invisible, retirée par relier : elle reste seule.
   function dire(l, txt) {
     var libre = l.type === "tilegroup" || l.type === "swapcards" || (typeof fondJaunePhrase === "function" && l.type === "block" && fondJaunePhrase(l, motRes));
-    runs[runs.length - 1].push(txt + "\u0003" + (libre ? "" : Math.round(l.y + (Number(l.height) || 0) / 2)) + "\u0004");
+    runs[runs.length - 1].push(txt + (libre ? "\u0003" : ""));
   }
   for (var k = 0; k < ents.length; k++) {
     var e = ents[k], l = e.l;

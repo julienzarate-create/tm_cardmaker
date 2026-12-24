@@ -54,7 +54,7 @@ function auJeu(r, c) {
       // Ressources retirées ou volées aux autres joueurs (« from any player », « from the owner of… »).
       if (/\b(remove|steal)\b/i.test(s) && /any player|from the owner/i.test(s)) {
         const re = /(\d+)\s*(plants?|steel|titanium|M€|energy|heat|animals?|microbes?)/gi;
-        while ((m = re.exec(s))) o.retire[RES[m[2].toLowerCase().replace(/s$/, '')]] = 1;
+        while ((m = re.exec(s))) { const k = RES[m[2].toLowerCase().replace(/s$/, '')]; o.retire[k] = (o.retire[k] || 0) + +m[1]; }   // quantité (384) ; « ou » : chaque choix compte en entier
       } else if (/\bgain\b/i.test(s)) {
         const re = /(\d+)\s*(plants?|steel|titanium|M€|energy|heat)\b|(\d+)\s*(M€)/gi, g = s.slice(s.search(/\bgain\b/i));
         while ((m = re.exec(g))) o.gains[RES[(m[2] || m[4]).toLowerCase().replace(/s$/, '')]] = 1;
@@ -83,14 +83,24 @@ function features(r) {
   const q = String(r['prérequis (code brut)'] || '');
   let req = '';
   if (q) req = /max/.test(q) ? 'maximum' : /tag:/.test(q) ? 'badges' : /temperature|oxygen|oceans|venus/.test(q) ? 'parametre' : /party|chairman|partyLeader/.test(q) ? 'turmoil' : /cities|colonies|greeneries/.test(q) ? 'tuiles' : 'autre';
+  // Type et moment de la partie d'un prérequis : même découpage en trois tiers que moment() dans js/serie-conseils.js.
+  const PISTE = { temperature: ['temperature', -30, 8], oxygen: ['oxygene', 0, 14], oceans: ['ocean', 0, 9], venus: ['venus', 0, 30] };
+  const rq = /^\{(temperature|oxygen|oceans|venus): (-?\d+)/.exec(q), pi = rq && PISTE[rq[1]], tiers = pi ? (Number(rq[2]) - pi[1]) / (pi[2] - pi[1]) : 0;
+  const reqPar = pi ? pi[0] : /tag:/.test(q) ? 'badge' : '', reqMoment = pi ? (tiers < 1 / 3 ? 'debut' : tiers < 2 / 3 ? 'milieu' : 'fin') : '';
   let pvK = '';
   if (pv) pvK = /resourcesHere/.test(pvTxt) ? 'ressource' : /^-/.test(pvTxt) ? 'negatif' : /^\d+$/.test(pvTxt) ? (Number(pvTxt) >= 3 ? '3+' : pvTxt) : 'autre';
-  return { tags, cout: Number(r['coût (M€)']) || 0, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
+  // Points 380 à 382 : PV « par quelque chose » : famille, taux (1 PV pour 3 microbes = 0,33) et estimation en fin de partie, la même que PV_ESTIME
+  // (js/serie-conseils.js) pour que la série et les cartes officielles soient comptées pareil.
+  const EST = { ressource: 4, badge: 2.5, tuile: 2.5, autre: 2 };
+  const pvPar = !pv || /^-?\d+$/.test(pvTxt) ? '' : /resourcesHere/.test(pvTxt) ? 'ressource' : /tag:/.test(pvTxt) ? 'badge' : /cities|colonies|oceans|greeneries/.test(pvTxt) ? 'tuile' : 'autre';
+  const taux = pvPar ? Number((/each: (\d+)/.exec(pvTxt) || [0, 1])[1]) / Number((/per: (\d+)/.exec(pvTxt) || [0, 1])[1]) : 0;
+  const pvFixe = /^-?\d+$/.test(pvTxt) ? Number(pvTxt) : 0;
+  return { tags, reqPar, reqMoment, pvPar, pvTotal: pvFixe + (pvPar ? taux * EST[pvPar] : 0), cout: Number(r['coût (M€)']) || 0, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
     crans: j.temperature + j.oxygene + j.ocean + j.venus,
     prod: ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'].filter((k) => x.indexOf('prod_' + k) >= 0),
     pioche: x.indexOf('card') >= 0 || /\bdraw\b/i.test(String(r['effet EN'] || '')), action: x.indexOf('eng_action') >= 0,
     pose: x.filter((k) => /^res_/.test(k)), prodAutres: /decrease any [^.]*production|-\d any [^.]*production|and any [^.]*production/i.test(String(r['effet EN'] || '')),
-    speciale: x.indexOf('special_tile') >= 0, pvFixe: /^-?\d+$/.test(pvTxt) ? Number(pvTxt) : 0 };
+    speciale: x.indexOf('special_tile') >= 0, pvFixe };
 }
 const out = {};
 let manquantes = 0;
@@ -110,21 +120,25 @@ Object.keys(REFS).forEach((k) => {
   const crT = L.reduce((s, c) => s + c.crans, 0);
   out[k] = { n, cout: { min: Math.min.apply(null, couts), max: Math.max.apply(null, couts), moy: r1(couts.reduce((s, v) => s + v, 0) / n), med: med(couts), tranches: tr },
     couleur: { vert: pc(cnt((c) => c.couleur === 'vert'), n), bleu: pc(cnt((c) => c.couleur === 'bleu'), n), rouge: pc(cnt((c) => c.couleur === 'rouge'), n) },
-    badgesParCarte: tagsN, profil, prerequis: { pct: pc(cnt((c) => !!c.req), n), types: reqT }, pv: { pct: pc(cnt((c) => !!c.pvK), n), types: pvD },
+    badgesParCarte: tagsN, profil, prerequis: { pct: pc(cnt((c) => !!c.req), n), types: reqT, detail: { min: reqD((c) => c.req && c.req !== 'maximum'), max: reqD((c) => c.req === 'maximum') } }, pv: { pct: pc(cnt((c) => !!c.pvK), n), types: pvD, par: types(['badge', 'tuile', 'autre'], (c, t) => c.pvPar === t) },
     acceleration: { accelere: pc(cnt((c) => c.famille === 'accelere'), n), neutre: pc(cnt((c) => c.famille === 'neutre'), n), investit: pc(cnt((c) => c.famille === 'investit'), n) },
     crans: { total: crT, parCarte: r3(crT / n) },
     // Points 344, 352 (g) et 355.
     params: { temperature: par('temperature', L), oxygene: par('oxygene', L), ocean: par('ocean', L), venus: par('venus', L) },
     prerequisMin: pc(cnt((c) => c.req && c.req !== 'maximum'), n), prerequisMax: reqT.maximum,
-    retire: { total: pc(cnt((c) => Object.keys(c.j.retire).length), n), production: pc(cnt((c) => c.prodAutres), n), types: types(['plants', 'energy', 'steel', 'titanium', 'megacredits', 'animal', 'microbe'], (c, t) => c.j.retire[t]) },
+    retire: { total: pc(cnt((c) => Object.keys(c.j.retire).length), n), production: pc(cnt((c) => c.prodAutres), n), types: types(['plants', 'energy', 'steel', 'titanium', 'megacredits', 'animal', 'microbe'], (c, t) => c.j.retire[t]),
+      quantites: somme(['plants', 'energy', 'steel', 'titanium', 'megacredits', 'animal', 'microbe'], (c, t) => c.j.retire[t]) },
     production: types(['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'], (c, t) => c.prod.indexOf(t) >= 0),
     gains: { total: pc(cnt((c) => Object.keys(c.j.gains).length), n), types: types(['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'], (c, t) => c.j.gains[t]) },
     pioche: pc(cnt((c) => c.pioche), n), action: pc(cnt((c) => c.action), n),
     pose: { total: pc(cnt((c) => c.pose.length), n), types: types(['animal', 'microbe', 'floater'], (c, t) => c.pose.indexOf('res_' + t) >= 0) },
+    pvTotal: r3(L.reduce((s, c) => s + c.pvTotal, 0) / n),
     pvMoyen: r3(L.reduce((s, c) => s + c.pvFixe, 0) / n),
     tuiles: { ville: pc(cnt((c) => c.j.ville > 0), n), speciale: pc(cnt((c) => c.speciale), n), foret: pc(cnt((c) => c.j.foret > 0), n) } };
+  function reqD(est) { const L1 = ['temperature', 'oxygene', 'ocean', 'venus', 'badge'], o = { par: {}, moment: {} }; L1.forEach((t) => { o.par[t] = pc(cnt((c) => est(c) && c.reqPar === t), n); }); ['debut', 'milieu', 'fin'].forEach((t) => { o.moment[t] = pc(cnt((c) => est(c) && c.reqMoment === t), n); }); return o; }
   function r3(v) { return Math.round(v * 1000) / 1000; }
   function par(k, l) { return r3(l.reduce((s, c) => s + c.j[k], 0) / n); }
+  function somme(ks, fn) { const o = {}; ks.forEach((t) => { o[t] = r3(L.reduce((s, c) => s + (fn(c, t) || 0), 0) / n); }); return o; }
   function types(ks, fn) { const o = {}; ks.forEach((t) => { o[t] = pc(cnt((c) => fn(c, t)), n); }); return o; }
   if (process.env.DETAIL && k === 'tous') rows.filter((r) => REFS[k].indexOf(r.extension) >= 0).forEach((r) => { const c = features(r), j = c.j; console.log(r['nom EN'] + ' | ' + ['temperature', 'oxygene', 'ocean', 'venus', 'foret', 'ville'].filter((q) => j[q]).map((q) => q + ' ' + j[q]).join(', ') + ' | retire ' + Object.keys(j.retire) + ' | gains ' + Object.keys(j.gains) + ' | ' + (c.prodAutres ? 'prodAutres' : '') + (c.pioche ? ' pioche' : '')); });
 });
@@ -141,7 +155,8 @@ const js = '// FICHIER FABRIQUÉ par tests/outils/reference-serie.js (ne pas mod
   '// corporations + Prélude ; bv = bp + Vénus ; bc = bp + Colonies ; tous = bp + Vénus + Colonies. Pourcentages en %.\n' +
   '// badges = nombre de cartes par badge (tableau de Julien, badges-officiels.md) ; crans = crans de paramètres globaux posés\n' +
   '// en jouant la carte (température, oxygène, Vénus, océans), lus dans le texte des cartes (estimation) ; params = crans par carte ;\n' +
-  '// retire = cartes qui retirent des ressources aux autres ; production, gains, pose, tuiles… en % des cartes ; pvMoyen = PV fixes par carte.\n' +
+  '// retire = cartes qui retirent des ressources aux autres ; production, gains, pose, tuiles… en % des cartes ; pvMoyen = PV fixes par carte ;\n' +
+  '// pvTotal = PV fixes + estimation des PV « par ressource, badge, tuile » ; retire.quantites = ressources retirées aux autres, par carte.\n' +
   'window.TM_REFERENCE_SERIE = ' + JSON.stringify(out, null, 1).replace(/\n\s*/g, ' ') + ';\n';
 fs.writeFileSync(path.join(__dirname, '../../equilibrage/reference-serie.js'), js);
 console.log('equilibrage/reference-serie.js écrit. Cartes sans éléments repérés : ' + manquantes);

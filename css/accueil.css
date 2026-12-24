@@ -263,6 +263,7 @@ body .layer-del:hover { color: #fff; background: var(--tm-danger-bg); }
 body a.tm-danger-txt, body .sb-item.tm-danger-txt { color: #ff6a4d; }
 /* 108 : bandeau « À ne pas toucher » des cartes générées (au-dessus de « Calques »). */
 body #protege-bandeau { margin: 0 0 8px; padding: 7px 9px; border-radius: 6px; background: #4a1608; border: 2px solid #e8621a; color: #fff; font: 600 12px Barlow, sans-serif; }
+body #protege-bandeau .pb-al { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: #fff; font: 600 12px Barlow, sans-serif; cursor: pointer; } body #protege-bandeau .pb-al input { width: 14px; height: 14px; margin: 0; }
 body #protege-bandeau.cache { display: none; }
 body #protege-bandeau b.pb-t { display: block; font-size: 14px; letter-spacing: .3px; color: #ffd23c; margin-bottom: 4px; }
 body #protege-bandeau .pb-p { display: inline-block; margin: 2px 3px 0 0; padding: 1px 7px; border-radius: 10px; background: #e8621a; color: #fff; font-weight: 700; font-size: 11.5px; }

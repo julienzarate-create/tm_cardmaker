@@ -1,0 +1,129 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "2 PV": {
+   "pv": [
+    2,
+    "",
+    0,
+    2
+   ],
+   "req": [
+    "",
+    "",
+    ""
+   ],
+   "retire": {}
+  },
+  "PV par animal": {
+   "pv": [
+    0,
+    "ressource",
+    1,
+    4
+   ],
+   "req": [
+    "",
+    "",
+    ""
+   ],
+   "retire": {}
+  },
+  "PV par badge": {
+   "pv": [
+    0,
+    "badge",
+    1,
+    2.5
+   ],
+   "req": [
+    "",
+    "",
+    ""
+   ],
+   "retire": {}
+  },
+  "attaque": {
+   "pv": [
+    0,
+    "",
+    0,
+    0
+   ],
+   "req": [
+    "",
+    "",
+    ""
+   ],
+   "retire": {
+    "plants": 5
+   }
+  },
+  "badges": {
+   "pv": [
+    0,
+    "",
+    0,
+    0
+   ],
+   "req": [
+    "badges",
+    "badge",
+    ""
+   ],
+   "retire": {}
+  },
+  "maximum température": {
+   "pv": [
+    0,
+    "",
+    0,
+    0
+   ],
+   "req": [
+    "maximum",
+    "temperature",
+    "milieu"
+   ],
+   "retire": {}
+  },
+  "minimum océans": {
+   "pv": [
+    0,
+    "",
+    0,
+    0
+   ],
+   "req": [
+    "parametre",
+    "ocean",
+    "fin"
+   ],
+   "retire": {}
+  },
+  "minimum oxygène": {
+   "pv": [
+    0,
+    "",
+    0,
+    0
+   ],
+   "req": [
+    "parametre",
+    "oxygene",
+    "milieu"
+   ],
+   "retire": {}
+  },
+  "moments": [
+   "temperature -24 : debut",
+   "temperature -8 : milieu",
+   "temperature 4 : fin",
+   "oxygene 4 : debut",
+   "oxygene 5 : milieu",
+   "oxygene 10 : fin",
+   "ocean 3 : milieu",
+   "venus 20 : fin"
+  ]
+ }
+}

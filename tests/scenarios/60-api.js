@@ -157,7 +157,7 @@ module.exports = [
     const clarte = { texteComplet: false, effets: [], description: '', prerequisTexte: '', replis: [], questions: [] };
     const requetes = await fausseApi(page, [claude({ fiche: fiche, balance: Object.assign({}, BILAN, { name: 'Fonderie', cost: 12, kind: 'automated', tags: ['building'], items: [{ key: 'prod_steel', qty: 2, label: '2 productions d’acier', estimate: null }], requirement: { kind: 'oxygen_min', label: '5 % d’oxygène', amount: 5, tag: null } }), clarte })]);
     await page.evaluate(async () => {
-      localStorage.setItem('tm_import_key', 'cle-de-test-claude');
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude'); window.TM_TEST_MIN_SERIE = 1;   // série de 2 cartes : l'alerte (378) a besoin de statistiques
       const s = await TMCartes.ajouterSerie({ code: 'G', nom: 'Série générée' });
       TMCartes.activerSerie(s.id); TMNum.choisirSerie('G');
       await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Première'); T.deselectionner();

@@ -12,7 +12,7 @@ exactement sa place à l'écran (bord de 2 px conservé autour du canevas, sinon
 
 **Flux de création de séries** (22 décembre 2026) : `css/flux-series.css` (bandeau, écran avant / après, colonnes repliées, mémoire).
 
-**Analyse de série** : `css/analyse-serie.css` (points 344 à 356), chargé après `css/accueil.css`.
+**Analyse de série** : `css/analyse-serie.css` (points 344 à 384), chargé après `css/accueil.css`.
 
 **Ergonomie** (habillage 9, points 132 à 156, 20 décembre 2026) : `css/ergonomie.css`, chargé après `css/accueil.css` :
 en-tête de la colonne de gauche (logo = Accueil, ↩ ↪), sélecteur unique collé en haut « Un clic place dans : » (Zone badge /
@@ -98,7 +98,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `avis-dernier.js` | Point 198 : dernier « Avis Claude » et dernier « Avis ChatGPT » gardés carte par carte (localStorage `tm_avis_dernier`, champ facultatif `avis` en tête du RAW), bouton « Revoir le dernier avis » |
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), avis indépendant : il ne reçoit pas l'« Avis Claude » |
 | `reconnaissance-image.js` | 🔎 lecture d’une **image** de carte pour « Analyser une série » (points 178 et 179), 100 % locale, sans IA : image exportée par le site = calques lus dans le bloc caché « tm_cardmaker » du PNG (exact) ; autre image = modèle, coût, badges, PV, prérequis et icônes du corps reconnus en redessinant les éléments du catalogue et en comparant les pixels ; renvoie des calques au format RAW |
-| `serie-conseils.js` | calculs purs de l’analyse de série (points 344 à 356, aucun affichage) : tolérance réglable (`tolerance`, `verdict`), liste des statistiques (`mesures`), solutions au minimum de cartes (`solutions`), effet des solutions cochées (`appliquer`), ordre des priorités, plan d’action (`plan`). À charger avant `analyse-serie.js` |
+| `serie-conseils.js` | calculs purs de l’analyse de série (points 344 à 384, aucun affichage) : tolérance réglable (`tolerance`, `verdict`), liste des statistiques (`mesures`), solutions au minimum de cartes (`solutions`), effet des solutions cochées (`appliquer`), ordre des priorités, plan d’action (`plan`). À charger avant `analyse-serie.js` |
 | `analyse-serie.js` | 📊 « Analyser une série » (écran d’accueil, points 169 à 177) : lit plusieurs RAW sans toucher à la carte en cours, statistiques comparées aux cartes officielles (`equilibrage/reference-serie.js`, fabriqué par `tests/outils/reference-serie.js`), tri et filtres, une dizaine de solutions chiffrées, bouton facultatif « 🤖 Proposer des pistes » (Claude). **Points 344 à 356 : fenêtre refaite**, voir la section « Points 340 à 356 » |
 | `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CARTE_B07_Titre.png` pour l’image, `RAW_B07_Titre.png` pour le projet ; les anciens noms `CardB07_…` sont toujours lus), nom affiché à côté de chaque bouton d’export, vérification avant export, numéro suivant, dossier d’arrivée unique (« Enregistrer les deux ») |
 | `serie-generation.js` | cartes de série créées en arrière-plan (habillage 6, points 106 à 112) : « Générer une carte aléatoire », « Carte complète », « Créer toutes les cartes manquantes », générateur de série (N cartes, thème facultatif, illustrations comprises) ; plan donné par `TMSerie.planifier` ; bandeau « À ne pas toucher » et alerte non bloquante (point 108) (`TMSerieGen`) |
@@ -323,3 +323,19 @@ pastilles, retirer, tout })` ; il ne fait que cacher des vignettes. **344 à 356
 nommée), un seul plan (le minimum de cartes), tout en bas. Une statistique a un rôle : `conseil` (solutions et plan), `info` (affichée sans
 conseil), `discret` (tuiles posées : ignorée d'office). Réglages du navigateur : `tm_serie_tolerance`, `tm_serie_ignore`. Référence officielle : les
 crans ne comptent plus les prérequis ni les actions (39 crans pour 215 cartes Base + Prélude ; l'ancien calcul en trouvait presque deux fois trop).
+
+Points 357 à 384 et prérequis détaillés (25 décembre 2026), `FORMAT_RAW` inchangé. Remplace, pour l'analyse de série, ce que les points 340 à 356
+disaient du plan d'action, et pour les textes, la règle « même rangée = et » du point 328.
+**357** : `relier()` (`ergo/description-auto.js`) joint par « et » deux productions, ou deux effets de même verbe (verbe non répété) ; un point
+partout ailleurs. **358, 369** : mode normal = verdict et action, sans chiffre ; mode expert = tout (les statistiques `avance` n'existent que là).
+**362** : tolérance de 1 à 20 %. **365, 366** : toute statistique s'ignore (`tm_serie_ignore`) ; une statistique ignorée ignore ses « dont » (`mere`).
+**371** : « Impossible / je ne veux pas » = clé du navigateur `tm_serie_ecartees`, `{ CODE: { idSolution: 1 } }`, par série. **372 à 376, 383** : plus
+de plan global (`plan()` n'existe plus) ; `TMSerieConseils.creations(P, R, options, buts)` rend exactement une carte par but, les buts étant ceux des
+solutions cochées ; « Si tu fais ça » compare les `mesures` avant et après. **368** : fermer la fenêtre garde le filtre de la bande.
+**380 à 382** : bloc « Points de victoire ». Les PV variables sont estimés, pareil pour la série et pour l'officiel (`PV_ESTIME` : 4 fois pour une
+ressource, 2,5 pour un badge ou une tuile, 2 sinon). **384** : quantités retirées aux autres (`retire.quantites` de la référence).
+**Prérequis détaillés** : type (température, oxygène, océans, badges) et moment (`moment(parametre, valeur)` : chaque piste est coupée en trois tiers
+égaux, début, milieu, fin), pour les minimums et les maximums. Référence : `prerequis.detail` et `pvTotal`, écrits par `tests/outils/reference-serie.js`.
+**378, 379** : l'alerte d'une carte créée par l'analyse passe par `TMSerie.aggrave(code, id, avant, apres)` : seulement si une statistique hors du vert
+s'éloigne encore, par rapport à la carte telle qu'elle était à l'ouverture ; jamais sur une autre carte. Coche « Afficher les messages d'alerte » :
+champ facultatif `sansAlerte` de la fiche de « Mes cartes ». Corrigé au passage : `_consigne` est de nouveau relu à l'ouverture d'une carte.

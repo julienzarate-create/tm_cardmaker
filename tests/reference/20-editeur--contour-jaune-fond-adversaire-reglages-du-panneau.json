@@ -118,12 +118,12 @@
    },
    {
     "calque": {
-     "_autoFull": "(Placez cette tuile et ajoutez 1 animal sur cette carte.)",
-     "_autoText": "(Placez cette tuile et ajoutez 1 animal sur cette carte.)",
+     "_autoFull": "(Placez cette tuile. Ajoutez 1 animal sur cette carte.)",
+     "_autoText": "(Placez cette tuile. Ajoutez 1 animal sur cette carte.)",
      "_evit": -12,
      "_evitBord": -4,
      "color": "#000000",
-     "data": "(Placez cette tuile et ajoutez 1 animal sur cette carte.)",
+     "data": "(Placez cette tuile. Ajoutez 1 animal sur cette carte.)",
      "font": "Pagella",
      "height": 28,
      "justify": "left",
@@ -363,7 +363,7 @@
   "modele": "green_normal",
   "textes": {
    "cost": "10",
-   "description": "(Placez cette tuile et ajoutez 1 animal sur cette carte.)",
+   "description": "(Placez cette tuile. Ajoutez 1 animal sur cette carte.)",
    "effects": [],
    "flavor": "",
    "flavorId": "dragdropdiv8",
