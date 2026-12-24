@@ -8,6 +8,11 @@
     "on"
    ],
    [
+    "cb-anim-reduite",
+    "checkbox",
+    "on"
+   ],
+   [
     "optim-avance",
     "select-one",
     "1"
@@ -64,6 +69,7 @@
    "Mode expert : affiche les réglages précis d’un calque (épaisseur des contours rouge et jaune, préréglages, interligne, police).",
    "Mode expert",
    "Taille automatique du titre : un titre trop long est réduit pour tenir dans le bandeau. Éteint : le titre garde toujours la taille choisie (il peut déborder).",
+   "Animation réduite : l’écran d’accueil reste immobile (planètes fixes, pas d’événements ni d’arrivée). Utile sur un ordinateur lent.",
    "Largeur des colonnes de gauche et de droite : revenir aux largeurs de départ (la page se recharge, la carte en cours est gardée).",
    "Réinitialiser",
    "Optimisation des cartesPropositions d’avance0 : seulement la première1 : la suivante se prépare pendant que tu regardes2 d’avance4 : les quatre premières, l’une après l’autreTitre, ambiance et illustration préparés à l’avance pour la carte affichée. Valider la carte annule ce qui n’est pas commencé. La coche verte (« terminée ») ouvre tout de suite la prochaine carte non cochée de la sérieClés APIClé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambianceClé OpenAI : illustrationsModèle d’imageRapide et pas cher (brouillons)Meilleure qualité (plus cher)Qualité d’imageBasseMoyenneHauteAutre modèle (nom exact)EnregistrerEffacer les clésLes clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.Dépenses d’APIAucune dépense notée pour l’instant.Mémoire du navigateur(mémoire) pour « Mes cartes », les illustrations et les propositions.",

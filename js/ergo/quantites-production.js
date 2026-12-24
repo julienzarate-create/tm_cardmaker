@@ -373,8 +373,8 @@ function smParts0(l, h) {
 }
 // Point 195 (habillage 15) : affichage d'une quantité forcé par icône (_sm.aff, champ FACULTATIF du RAW) :
 // absent = Automatique (règle officielle ci-dessous), "chiffre" = « 3 » + une seule icône, "icones" = N icônes répétées.
-// Jamais dans l'encadré de prérequis ni dans la pastille PV (leurs règles restent fixes).
-function affOk(l) { var s = src(l); return !!(l && l.type === "block" && l._sm && smKind(l) === "icon" && !l._inReq && !l._inVP && !l._vpOne && !l._sm.x && s !== "TR" && s !== "plus_minus" && s !== "wild_standard"); }
+// Aussi dans l'encadré de prérequis depuis le 24 décembre 2026 (« max 3 » + une tuile Océan) ; jamais dans la pastille PV.
+function affOk(l) { var s = src(l); return !!(l && l.type === "block" && l._sm && smKind(l) === "icon" && !l._inVP && !l._vpOne && !l._sm.x && s !== "TR" && s !== "plus_minus" && s !== "wild_standard"); }
 function affMode(l) { var a = l && l._sm && l._sm.aff; return affOk(l) && (a === "chiffre" || a === "icones") ? a : ""; }
 function affChiffre(l, n) {
   var sm = l._sm || {}, a = affMode(l);
@@ -385,7 +385,7 @@ function affChiffre(l, n) {
 // Champ FACULTATIF du RAW `_sm.vert` (absent = horizontal, comme avant). Le calque devient plus haut : chaque icône garde
 // sa taille ; `_sm.vk` retient le coefficient de hauteur appliqué (n icônes + écarts), pour revenir en arrière sans dériver.
 var VERT_GAP = 0.15;
-function vertOk(l) { return affOk(l) && !boxOf(l) && smCount(l) > 1 && !affChiffre(l, smCount(l)) && !(l._sm && l._sm.ov); }
+function vertOk(l) { return affOk(l) && !l._inReq && !boxOf(l) && smCount(l) > 1 && !affChiffre(l, smCount(l)) && !(l._sm && l._sm.ov); }
 function vertOn(l) { return !!(l && l._sm && l._sm.vert && vertOk(l)); }
 function vertK(l) { if (!vertOn(l)) return 1; var n = smCount(l); return n + (n - 1) * VERT_GAP; }
 // Remet la hauteur du calque d'accord avec le nombre d'icônes empilées (centre gardé).

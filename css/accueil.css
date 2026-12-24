@@ -1,7 +1,7 @@
 /* ============================================================
    Points 48 à 51 (habillage 4, 19 décembre) : ACCUEIL
-   Décor (js/interface/accueil-anime.js) : ciel étoilé dessiné, Soleil à halo qui scintille, Lune derrière Mars, Mars
-   dessinée en relief qui tourne lentement. Menu en familles de boutons (jaune = Créer une carte seulement, orange =
+   Décor (js/interface/accueil-anime.js) : ciel étoilé dessiné, Soleil à halo qui scintille, Mars au premier plan qui tourne
+   lentement, Jupiter, Vénus et Saturne derrière (point 309). Menu en familles de boutons (jaune = Créer une carte seulement, orange =
    boutons payants avec prix, gris acier = le reste), puis « Choisir un type de carte » qui tient sur un écran.
    Affichage seulement.
    ============================================================ */
@@ -25,9 +25,30 @@ body .ac-f-creer { gap: 16px; align-items: center; }
 body .ac-f-creer #start-creer { font-size: 24px; padding: 15px 40px; }
 body #start-back { display: inline-flex; margin: 0; }
 /* Point 75 (habillage 5) : grille régulière, centrée, de boutons gris de même largeur sous « Créer une carte ». */
-body .ac-grille { display: grid; grid-template-columns: repeat(4, 250px); gap: 12px; justify-content: center; }
+body .ac-grille { display: grid; grid-template-columns: repeat(2, 206px); gap: 10px; justify-content: center; }
 body .ac-grille .sbtn { width: 100%; margin: 0; justify-content: center; text-align: center; min-height: 46px; }
-@media (max-width: 1120px) { body .ac-grille { grid-template-columns: repeat(2, 250px); } }
+/* Point 309 : écran large : le menu dans une colonne à gauche (logo tout en haut à gauche), les planètes à droite, jamais dessous. */
+@media (min-width: 1000px) {
+  body #start-screen > .ac-menu { margin: 0 auto 0 0; width: 422px; min-height: calc(100vh - 48px); align-items: flex-start; }
+  body .ac-menu .start-grand-logo { width: min(232px, 34vh); }
+  body .ac-menu .start-sub { margin: 6px 0 0; text-align: left; }
+  body .ac-menu .start-actions { margin: auto 0; padding: 14px 0; align-items: stretch; gap: 18px; width: 100%; }
+  body .ac-f-creer #start-creer { width: 422px; justify-content: center; text-align: center; }
+}
+@media (max-width: 999px) {
+  /* Écran étroit : le menu en haut, Mars en bas, à moitié sortie de l'écran. */
+  body #start-screen > .ac-menu { margin: 0 auto auto; }
+  body .ac-menu .start-grand-logo { width: min(250px, 60vw); }
+  body .ac-menu .start-sub { margin: 6px 0 16px; }
+  body #start-screen .ac-mars-boite { left: calc(56% - 35vmin); top: calc(100% - 26vmin); }
+  body #start-screen .ac-jupiter { left: calc(12% - 11vmin); top: calc(58% - 11vmin); width: 22vmin; height: 22vmin; }
+  body #start-screen .ac-venus { top: calc(50% - 6vmin); }
+}
+/* Le petit encadré du guide laisse la place au logo : il se pose en bas à gauche sur le menu d'accueil. */
+body:has(#start-screen:not(.ac-vue-types):not([style*="display: none"])) .guide-mini { top: auto; bottom: 18px; }
+/* Fin de la minute : Mars est verte et bleue, le logo s'illumine, puis tout recommence. */
+body .ac-menu .start-grand-logo { transition: filter 1.4s, transform 1.4s; transform-origin: 0 0; }
+body .ac-final .ac-menu .start-grand-logo { filter: brightness(1.18) drop-shadow(0 0 10px #ffc254cc) drop-shadow(0 0 26px #ff9a3a88); transform: scale(1.06); }
 @media (max-width: 580px) { body .ac-grille { grid-template-columns: minmax(0, 300px); } }
 body #start-back:disabled { opacity: .38; cursor: default; filter: grayscale(1); }
 body #start-back:disabled:hover { background: var(--tm-btn-bg); }
@@ -66,22 +87,31 @@ body .ac-soleil-rayons { inset: -12%; background: repeating-conic-gradient(from 
 body .ac-soleil-coeur { inset: 29%; background: radial-gradient(circle at 46% 44%, #FFFFFA 0, #FFF6C8 22%, #FFD36A 52%, #FFA236 78%, #F2741A 94%, #E2560Ccc 100%),
     repeating-radial-gradient(circle at 40% 40%, #ffffff10 0 3px, transparent 3px 7px);
   box-shadow: 0 0 6vmin 2vmin #FFC2546e, 0 0 16vmin 6vmin #FF8A2A33; animation: ac-palpite 2.6s ease-in-out infinite alternate; }
-body .ac-lune { right: 41vmin; bottom: 27vmin; width: 9vmin; height: 9vmin; filter: drop-shadow(0 0 1.2vmin #ffffff22); transform: scale(var(--ac-lune-k, 1)); z-index: 1; }
-/* Point 80 : Mars entre la Lune « derrière » (z 1) et la Lune « devant » (z 3). */
-body .ac-mars-boite { z-index: 2; }
-body .ac-mars-boite { right: -9vmin; bottom: -14vmin; width: 54vmin; height: 54vmin; }
+/* Point 309 : Mars au premier plan, vers le centre ; Jupiter, Vénus et Saturne derrière. Tailles de cinéma, ordres de grandeur gardés. */
+body .ac-mars-boite { left: calc(63% - 35vmin); top: calc(55% - 35vmin); width: 70vmin; height: 70vmin; z-index: 2; }
+body .ac-planete { opacity: 0; transition: opacity 1.2s; }
+body .ac-planete.ac-gl { opacity: 1; }
+body .ac-jupiter { left: calc(max(45%, 560px) - 15vmin); top: calc(17% - 15vmin); width: 30vmin; height: 30vmin; }
+body .ac-venus { left: calc(92% - 7vmin); top: calc(62% - 7vmin); width: 14vmin; height: 14vmin; }
+body .ac-saturne { left: calc(93% - 2.2vmin); top: calc(91% - 2.2vmin); width: 4.4vmin; height: 4.4vmin; }
 body .ac-mars { inset: 0; width: 100%; height: 100%; }
 body .ac-mars-atmo { position: absolute; inset: -2.2%; border-radius: 50%; background: radial-gradient(circle at 36% 34%, transparent 64%, #FF8A5240 69%, #FF6A2A18 74%, transparent 78%); }
 /* 23 décembre : Mars et le Soleil dessinés par la carte graphique (js/interface/accueil-astres.js). Classe .ac-gl = dessin en place. */
-body .ac-mars-gl { position: absolute; inset: -6%; width: 112%; height: 112%; display: none; }
-body .ac-mars-boite.ac-gl .ac-mars-gl { display: block; }
+body .ac-mars-gl { position: absolute; inset: -6%; width: 112%; height: 112%; }
 body .ac-mars-boite.ac-gl .ac-mars, body .ac-mars-boite.ac-gl .ac-mars-atmo { display: none; }
 body .ac-soleil .ac-soleil-gl { position: absolute; inset: -30%; width: 160%; height: 160%; display: none; }
 body .ac-soleil.ac-gl .ac-soleil-gl { display: block; }
 body .ac-soleil.ac-gl .ac-soleil-rayons { display: none; }
 body .ac-soleil.ac-gl .ac-soleil-coeur { background: #FF9A30; }
-/* Astéroïde qui s'écrase sur Mars, de temps en temps. */
-body .ac-impacts { inset: 0; width: 100%; height: 100%; z-index: 4; }
+body .ac-mars-boite .ac-mars-gl { opacity: 0; transition: opacity .9s; }
+body .ac-mars-boite.ac-gl .ac-mars-gl { opacity: 1; }
+/* Point 309 : les deux calques d'événements (js/interface/accueil-evenements.js), derrière et devant Mars. */
+body .ac-scene { inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
+body .ac-fond { z-index: 1; }
+body .ac-impacts { z-index: 4; }
+body .ac-astres-prets .ac-scene { opacity: 1; }
+body #start-screen.ac-intro .ac-scene { opacity: 0; }
+body #start-screen.ac-calme .ac-ciel * { animation: none; transition: none; }
 @keyframes ac-halo { 0% { opacity: .72; transform: scale(.98); } 40% { opacity: .92; } 55% { opacity: .8; } 100% { opacity: 1; transform: scale(1.04); } }
 @keyframes ac-palpite { from { filter: brightness(1); } to { filter: brightness(1.12); } }
 @keyframes ac-tourne { to { transform: rotate(360deg); } }

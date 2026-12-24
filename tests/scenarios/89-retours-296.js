@@ -186,3 +186,4 @@ module.exports = [
     return out;
   } }
 ];
+module.exports.outils = { DISQUE };

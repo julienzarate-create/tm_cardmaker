@@ -1,0 +1,13 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "afficheSansMars": true,
+  "erreurs": [],
+  "menuHorsDeMars": true,
+  "repartSurLAccueil": true,
+  "retenu": "1",
+  "tourneAnimationReduite": false,
+  "tourneDansLEditeur": false,
+  "tourneSurLAccueil": true
+ }
+}

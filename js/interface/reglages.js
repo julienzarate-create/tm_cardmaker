@@ -80,3 +80,10 @@ function appliquerModeExpert(on) {
     if (typeof drawProject === 'function') try { drawProject(); } catch (e) {}
   });
 })();
+
+// ---------- Point 309 (24 décembre) : « Animation réduite » : écran d'accueil immobile ----------
+(function () {
+  var cb = document.getElementById('cb-anim-reduite'); if (!cb || !window.TMAccueilAnime) return;
+  cb.checked = TMAccueilAnime.reduite();
+  cb.addEventListener('change', function () { TMAccueilAnime.reduire(cb.checked); });
+})();

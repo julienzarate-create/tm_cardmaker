@@ -1,0 +1,107 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "dejaBonne": {
+   "apresZero": true,
+   "bouche": [
+    0,
+    0.3
+   ],
+   "crame": [
+    0,
+    0
+   ],
+   "lum": {
+    "c": 9,
+    "l": 5,
+    "v": 30
+   },
+   "message": "moins de 1 % bouché"
+  },
+  "deuxPourCentDeBlancs": {
+   "apresZero": true,
+   "bouche": [
+    0,
+    0
+   ],
+   "crame": [
+    0,
+    0.2
+   ],
+   "lum": {
+    "c": 15,
+    "l": 20,
+    "v": 30
+   },
+   "message": "moins de 1 % cramé"
+  },
+  "nuit": {
+   "apresZero": true,
+   "bouche": [
+    11.9,
+    14.9
+   ],
+   "crame": [
+    0,
+    0
+   ],
+   "lum": {
+    "c": 2,
+    "l": 30,
+    "v": 30
+   },
+   "message": "15 % bouché"
+  },
+  "sousExposee": {
+   "apresZero": true,
+   "bouche": [
+    0,
+    1.6
+   ],
+   "crame": [
+    0,
+    0
+   ],
+   "lum": {
+    "c": 11,
+    "l": 45,
+    "v": 30
+   },
+   "message": "2 % bouché"
+  },
+  "terne": {
+   "apresZero": true,
+   "bouche": [
+    0,
+    0
+   ],
+   "crame": [
+    0,
+    0
+   ],
+   "lum": {
+    "c": 20,
+    "l": 15,
+    "v": 30
+   },
+   "message": "Rien de cramé ni de bouché"
+  },
+  "tropClaire": {
+   "apresZero": true,
+   "bouche": [
+    0,
+    0
+   ],
+   "crame": [
+    0,
+    0
+   ],
+   "lum": {
+    "c": 20,
+    "l": -14,
+    "v": 30
+   },
+   "message": "Rien de cramé ni de bouché"
+  }
+ }
+}

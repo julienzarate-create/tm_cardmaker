@@ -43,13 +43,15 @@
   function resultat(titre, lignes, erreurs) {
     var p = panneau(); p.className = erreurs.length ? 'erreur' : 'fini';
     p.innerHTML = '<div role="' + (erreurs.length ? 'alert' : 'status') + '"><b>' + esc(titre) + '</b>' + lignes.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') +
-      (erreurs.length ? '<div class="es-erreurs"><b>' + pl(erreurs.length, 'problème') + '</b><ul>' + erreurs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') + '</div><button type="button" class="btn btn-g" data-es="fermer">Fermer</button>';
+      (erreurs.length ? '<div class="es-erreurs"><b>À regarder (' + erreurs.length + ')</b><ul>' + erreurs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') + '</div><button type="button" class="btn btn-g" data-es="fermer">Fermer</button>';
   }
 
-  // Dessine les cartes l'une après l'autre ; traiter(fichiers, carte) range chaque paire de fichiers. Rend { ok, erreurs, annule }.
+  // Dessine les cartes l'une après l'autre ; traiter(fichiers, carte) range chaque paire de fichiers. Rend { ok, sures, erreurs, annule }
+  // (sures : enregistrées ET vérifiées). Point 308 : une carte ratée, ou différente de sa vignette de « Mes cartes », est redessinée
+  // une fois dans une copie toute neuve ; si ça ne suffit pas, elle est signalée.
   // Une erreur marquée « fatale » (dossier supprimé, autorisation retirée) arrête tout ; les autres passent à la carte suivante.
   function dessiner(cartes, traiter) {
-    var moi = enCours = { annule: false, arreter: null }, cadre = null, prete = false, res = { ok: 0, erreurs: [], annule: false };
+    var moi = enCours = { annule: false, arreter: null }, cadre = null, prete = false, res = { ok: 0, sures: 0, erreurs: [], annule: false };
     var arret = new Promise(function (ok) { moi.arreter = function () { moi.annule = true; ok('arret'); }; });
     function fermer() { if (cadre) cadre.remove(); cadre = null; prete = false; }   // même si elle se charge encore (annulation)
     function coulisses() { return prete ? Promise.resolve(cadre) : ouvrirCoulisses(function (f) { cadre = f; }).then(function (f) { prete = !moi.annule; return f; }); }
@@ -60,9 +62,12 @@
       return coulisses().catch(function (e) { e.fatale = true; throw e; }).then(function (f) {
         if (moi.annule) return;
         avancer(i + 1, cartes.length, nomDe(c));
-        return avecDelai(f.contentWindow.TMCoulisses.rendre(c.id), CARTE_MS, 'le dessin de la carte est trop long').catch(function (e) { fermer(); throw e; }).then(function (r) {   // copie neuve après une erreur
-          if (moi.annule) return;
-          return traiter(r, c).then(function () { res.ok++; r.alertes.forEach(function (a) { res.erreurs.push(nomDe(c) + ' : enregistrée, mais ' + a); }); });
+        function dessin(cadre) { return avecDelai(cadre.contentWindow.TMCoulisses.rendre(c.id), CARTE_MS, 'le dessin de la carte est trop long').catch(function (e) { fermer(); throw e; }); }
+        function encore() { if (moi.annule) return null; fermer(); avancer(i + 1, cartes.length, nomDe(c) + ' : deuxième dessin…'); return coulisses().then(function (n) { return moi.annule ? null : dessin(n); }); }
+        return dessin(f).then(function (r) { return r.ecart ? encore().catch(function () { return r; }) : r; }, encore).then(function (r) {
+          if (moi.annule || !r) return;
+          if (r.ecart) r.alertes.push('différente de sa vignette dans « Mes cartes » : compare les deux (la vignette est peut-être ancienne)');
+          return traiter(r, c).then(function () { res.ok++; if (!r.alertes.length) res.sures++; r.alertes.forEach(function (a) { res.erreurs.push(nomDe(c) + ' : enregistrée, mais ' + a); }); });
         });
       }).catch(function (e) {
         if (moi.annule) return;
@@ -79,7 +84,12 @@
   function octets(n, b) { return C().versOctets(b).then(function (o) { return { nom: n + '.png', octets: o }; }); }
   function unique(pris, r) { var k = 1, v = ''; while (pris.has(cle(r.nom + v)) || pris.has(cle(r.nomRaw + v))) v = '_v' + (++k); pris.add(cle(r.nom + v)); pris.add(cle(r.nomRaw + v)); return v; }
   function cle(n) { return String(n).normalize('NFC').toLowerCase(); }   // Windows ne distingue pas les majuscules
-  function titreFin(res, total) { return res.annule ? 'Export annulé' : res.ok === total ? 'Export terminé' : 'Export terminé, avec des erreurs'; }
+  // Point 308 : le bilan ne dit « vérifiées » que pour les cartes dont tous les contrôles ont réussi.
+  function titreFin(res, total) {
+    if (res.annule) return 'Export annulé';
+    var s = res.sures > 1 ? 's' : '';
+    return res.sures === total ? pl(total, 'carte') + ' enregistrée' + s + ' et vérifiée' + s : (res.sures || 'Aucune') + (res.sures ? ' carte' + s : ' carte') + ' sur ' + total + ' enregistrée' + s + ' et vérifiée' + s;
+  }
   // Un seul ZIP (images, RAW, planche A4), ou deux (separes) : NOM_IMAGES.zip et NOM_RAW.zip.
   function lancerZip(cartes, nom, planche, separes) {
     var imgs = [], raws = [], blobs = [], pris = new Set();

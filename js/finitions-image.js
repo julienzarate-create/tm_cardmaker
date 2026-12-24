@@ -118,5 +118,43 @@
     if (n.l || n.c || n.v) l._lum = n; else delete l._lum;
     return bon;
   }
-  window.TMFinitions = { localiser: localiser, cadrer: cadrer, luminosite: luminosite, alertes: alertes, fenetre: fenetre, rectCentre: rectCentre, reduite: reduite, chargerImage: chargerImage };
+  // ---------- Point 307 (24 décembre) : « Réglage auto » ----------
+  // Mesure locale (aucune IA) de la partie de l'image visible sur la carte, puis luminosité et contraste en douceur :
+  //  - contraste : seulement si les tons (du 1er au 99e centile) n'occupent pas toute l'étendue, 20 au plus, sans boucher de noirs ;
+  //  - luminosité : la plus haute qui garde moins de 1 % de blancs cramés (ou pas plus qu'à l'origine) et une moyenne vers le milieu ;
+  //  - une scène sombre reste sombre (à peine relevée) ; une image claire reste claire, seule une image vraiment trop claire est baissée. Le vignettage ne change pas.
+  var AUTO = { cMax: 20, cSombre: 8, lMax: 45, lMin: -20, crame: 1, moyenne: 0.47, tropClair: 0.72, sombre: 0.22 };
+  function tons(l) {   // histogrammes : luminance, canal le plus sombre (blancs cramés), canal le plus clair (noirs bouchés)
+    var F = fenetre(), src = source(l); if (!F || !src) return null;
+    var V = F.V, s = Math.min(1, 320 / Math.max(V.w, V.h)), c = document.createElement('canvas'); c.width = Math.round(V.w * s); c.height = Math.round(V.h * s);
+    var g = c.getContext('2d', { willReadFrequently: true }), p; g.scale(s, s); g.translate(-V.x, -V.y);
+    try { g.drawImage(src, l.x, l.y, l.width, l.height); p = g.getImageData(0, 0, c.width, c.height).data; } catch (e) { return null; }
+    var T = { lum: new Float64Array(256), min: new Float64Array(256), max: new Float64Array(256), n: 0 };
+    for (var i = 0; i < p.length; i += 4) if (p[i + 3] >= 128) { var r = p[i], v = p[i + 1], b = p[i + 2]; T.lum[Math.round(0.2126 * r + 0.7152 * v + 0.0722 * b)]++; T.min[Math.min(r, v, b)]++; T.max[Math.max(r, v, b)]++; T.n++; }
+    return T.n > 50 ? T : null;
+  }
+  function calculAuto(T) {
+    function sortie(x, l, c) { x = Math.min(1, x / 255 * (1 + l / 100)); return Math.max(0, Math.min(1, (x - 0.5) * (1 + c / 100) + 0.5)) * 255; }   // même calcul que lumFiltre
+    function part(h, test) { var s = 0; for (var i = 0; i < 256; i++) if (h[i] && test(i)) s += h[i]; return s / T.n * 100; }
+    function etat(l, c) { var m = 0; for (var i = 0; i < 256; i++) if (T.lum[i]) m += T.lum[i] * sortie(i, l, c); return { moy: m / T.n / 255, hi: part(T.min, function (x) { return sortie(x, l, c) >= 250; }), lo: part(T.max, function (x) { return sortie(x, l, c) <= 5; }) }; }
+    function centile(q) { var s = 0; for (var i = 0; i < 256; i++) { s += T.lum[i]; if (s >= T.n * q) return i; } return 255; }
+    var E0 = etat(0, 0), sombre = E0.moy < AUTO.sombre, p1 = centile(0.01), p99 = centile(0.99);
+    var but = sombre ? Math.min(E0.moy * 1.2, AUTO.sombre + 0.02) : Math.max(AUTO.moyenne, Math.min(E0.moy, AUTO.tropClair)), maxHi = Math.max(AUTO.crame, E0.hi + 0.05), maxLo = Math.max(AUTO.crame, E0.lo + 0.5);
+    var etale = (p99 - p1) / 255, c = Math.round(Math.max(0, Math.min(sombre ? AUTO.cSombre : AUTO.cMax, (0.93 - etale) * 50))), choix = { l: 0, c: 0 };
+    for (; c >= 0; c--) {
+      var bon = null;
+      for (var l = AUTO.lMax; l >= (sombre ? 0 : AUTO.lMin); l--) { var e = etat(l, c); if (e.hi <= maxHi && e.moy <= but + 0.002) { bon = e.lo <= maxLo ? l : null; break; } }
+      if (bon !== null && bon < 0 && c > 0 && E0.moy <= AUTO.tropClair) continue;   // plutôt moins de contraste qu'une image claire assombrie
+      if (bon !== null) { choix = { l: Math.abs(bon) < 2 ? 0 : bon, c: c < 2 ? 0 : c }; break; }
+    }
+    return choix;
+  }
+  // Rend { l, c } (posés sur l'illustration), ou null si l'image n'est pas lisible.
+  function reglageAuto(l) {
+    var T = l && tons(l); if (!T) return null;
+    var r = calculAuto(T), v = l._lum && typeof l._lum === 'object' ? l._lum.v || 0 : 0;
+    if (r.l || r.c || v) { l._lum = { l: r.l, c: r.c }; if (v) l._lum.v = v; } else delete l._lum;
+    return r;
+  }
+  window.TMFinitions = { reglageAuto: reglageAuto, localiser: localiser, cadrer: cadrer, luminosite: luminosite, alertes: alertes, fenetre: fenetre, rectCentre: rectCentre, reduite: reduite, chargerImage: chargerImage };
 })();

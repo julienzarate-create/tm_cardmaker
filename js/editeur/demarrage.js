@@ -13,7 +13,19 @@
     resetProject(false);
     loadInitialProject(str);
   } else {
-    resetProject(true);
+    // La carte en cours n'est reprise que lorsque TOUS les fichiers du site sont chargés (Ctrl + F5 les retélécharge un à un) :
+    // reprise trop tôt, elle s'ouvrait à moitié puis cette version abîmée était enregistrée. Fichier manquant : rien n'est
+    // repris ni écrit, le site se recharge ou propose de le faire (tm_cardmaker.html).
+    _ecritureSuspendue.demarrage = true;
+    resetProject("attendre");
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.TM_FICHIERS_RATES && window.TM_FICHIERS_RATES.length) return;
+      _ecritureSuspendue.demarrage = false;
+      allLoadingDone(true);
+      // Point 308 : les fonds cachés (boîte de production, « autre joueur ») sont téléchargés d'avance : jamais absents d'un
+      // premier dessin, d'une vignette ou d'un « Export image » lancé tout de suite.
+      if (!window.TM_COULISSES) setTimeout(function () { blockList.forEach(function (b) { if (b.hidden && !b.obj) new Image().src = b.putUnder + "/" + b.src + ".png"; }); }, 1500);
+    });
   }
   // Appliquer les textes de l'interface (point 225 : plus d'invitation au tutoriel, retiré).
   // applyLang est défini dans un script chargé plus bas : sur une machine lente il n'existait pas encore au bout de 50 ms

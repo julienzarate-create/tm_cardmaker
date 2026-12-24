@@ -40,6 +40,7 @@
         '<button type="button" class="as-btn alt" data-zr="origine" title="Remet sur la carte l’illustration qu’elle avait avant d’être remplacée">Remettre l’image d’origine</button>' +
         '<div class="zr-regs">' + reg('l', 'Luminosité', -100, 'Luminosité de l’illustration (0 = image d’origine)') + reg('c', 'Contraste', -100, 'Contraste de l’illustration (0 = image d’origine)') + reg('v', 'Vignettage', 0, 'Bords assombris, centre clair (0 = rien)') +
         '<div class="zr-duo"><button type="button" class="as-btn alt as-compact" data-zr="alertes" title="Zébrures rouges = blancs cramés, bleues = noirs bouchés. Seulement à l’écran, jamais sur l’image exportée">Alertes</button>' +
+        '<button type="button" class="as-btn alt as-compact zr-auto" data-zr="auto" title="Mesure l’image visible sur la carte et règle Luminosité et Contraste en douceur (sans IA). Le vignettage ne change pas. « Zéro » annule.">Réglage auto</button>' +
         '<button type="button" class="as-btn alt as-compact" data-zr="zero" title="Luminosité, contraste et vignettage remis à 0">Zéro</button></div><div class="zr-alv" id="zr-alv"></div></div></div>' +
       '<div class="zr-bloc" data-z="ambiance"><button type="button" class="as-btn" data-zr="f"></button></div>' +
       '<div class="zr-bloc cache" data-z="texte"></div>' +
@@ -79,6 +80,7 @@
     else if (a === 'remplir') remplir();
     else if (a === 'origine') TMOrigine.remettre();
     else if (a === 'alertes') { alerteOn = !alerteOn; sigs.al = ''; }
+    else if (a === 'auto') reglageAuto();   // point 307
     else if (a === 'zero') { var l = art(); if (l) { delete l._lum; drawProject(); saveToHistory(); } }
     else if (a === 'avis') { if (k === 'gpt') TMAvisGPT.lancer(); else TMBalance.startBackground(); }
     else if (a === 'voir') { if (k === 'gpt') TMAvisGPT.revoir(); else TMBalance.revoir(); }
@@ -251,6 +253,13 @@
     drawProject(); reglages();
   }
 
+  var dejaBien = null, bienPour = '';   // réglage auto qui n'a rien trouvé à corriger : le dire sous les boutons, tant que l'image ne change pas
+  function reglageAuto() {
+    var l = art(); if (!l) return;
+    var r = TMFinitions.reglageAuto(l); drawProject(); saveToHistory();
+    dejaBien = !r ? 'Image non lisible : règle-la à la main' : !r.l && !r.c ? 'Déjà bien réglée' : null; bienPour = ''; sigs.al = null; reglages();
+  }
+
   // ---------- Contenu ----------
   function ecrire(e, h) { if (e._h !== h) { e.innerHTML = h; e._h = h; } }
   function boutons() {
@@ -274,6 +283,7 @@
       if (Number(e.value) !== v) e.value = v;
       z.querySelector('[data-val="' + k + '"]').textContent = (v > 0 && k !== 'v' ? '+' : '') + v;
     });
+    q('[data-zr="auto"]').disabled = !l;
     q('.zr-regs').classList.toggle('vise', !!s);   // point 242 : un clic sur l'illustration montre ses réglages
     alertes(l);
   }
@@ -281,9 +291,10 @@
   function alertes(l) {
     var w = el('canvas-main-wrap'), cv = el('cmcanvas'), c = el('zr-alertes'), f = l && window.TMFinitions ? TMFinitions.fenetre() : null;
     var s = l && f ? [l.iNum, l.x, l.y, l.width, l.height, JSON.stringify(l._lum || 0), JSON.stringify(f.V), alerteOn, cv.offsetWidth].join() : 'rien'; if (sigs.al === s) return; sigs.al = s;
+    if (dejaBien && !bienPour) bienPour = s; if (bienPour !== s) dejaBien = null;
     var r = l && f ? TMFinitions.alertes(l) : null, t = el('zr-alv'), m = [], haut = !!r && (r.hi > r.seuil || r.lo > r.seuil);
     if (r && r.hi >= 0.05) m.push(pct(r.hi) + ' cramé'); if (r && r.lo >= 0.05) m.push(pct(r.lo) + ' bouché');
-    t.textContent = r ? m.join(' · ') || 'Rien de cramé ni de bouché' : l ? '' : 'Pas d’illustration sur la carte'; t.classList.toggle('haut', haut);
+    t.textContent = dejaBien ? dejaBien + (m.length ? ' · ' + m.join(' · ') : '') : r ? m.join(' · ') || 'Rien de cramé ni de bouché' : l ? '' : 'Pas d’illustration sur la carte'; t.classList.toggle('haut', haut);
     q('[data-zr="alertes"]').classList.toggle('on', alerteOn);
     if (!alerteOn || !r) { if (c) c.remove(); return; }
     if (!c) { c = document.createElement('canvas'); c.id = 'zr-alertes'; w.appendChild(c); }
