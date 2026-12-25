@@ -147,3 +147,14 @@ body .as-avis-duo .as-btn.as-revoir { width: 100% !important; max-width: none; m
 .niv-b .niv-p { margin-top: auto; padding-top: 5px; border-top: 1px solid var(--border); }
 .niv-b small { opacity: .75; }
 @media (max-width: 700px) { .niv-c { grid-template-columns: 1fr; } }
+
+/* Point 491 : illustrations en brouillon, puis « Améliorer cette image ». */
+.tm-brouillon { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #f3c14b; color: #2b1a00; font: 700 10px/1.4 Barlow, sans-serif; vertical-align: middle; }
+.as-img, .atl-th, body #zone-rapide .zr-img { position: relative; }
+.as-img > .tm-brouillon, .atl-th > .tm-brouillon, body #zone-rapide .zr-img > .tm-brouillon { position: absolute; left: 6px; top: 6px; z-index: 1; pointer-events: none; }
+.as-affiner { display: grid; gap: 4px; margin: 4px 0; }
+.zr-affiner { display: grid; gap: 5px; margin: 6px 0; } .zr-affiner.cache { display: none; } body #zone-rapide .zr-affiner { margin: 0; }
+.zr-aff-b { display: grid; grid-template-columns: 3fr 2fr; gap: 5px; } .zr-aff-b .as-btn { margin: 0; width: auto; }
+.atl-th > .atl-neuf ~ .tm-brouillon { top: 21px; }
+body .atl-barre .tm-paye .tm-cout { position: static; margin-left: 5px; font-size: 9px; }
+body .atl-prev .tm-cout { margin: 0; font-size: inherit; color: inherit; }

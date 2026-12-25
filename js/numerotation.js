@@ -379,6 +379,7 @@
       var art = E.artLayer && E.artLayer();
       if (!art && t.kind !== 'corporation') o.push('Pas d’illustration.');
       else if (art && E.artDpi) { var dpi = E.artDpi(art); if (dpi && dpi < 200) o.push('Illustration floue à l’impression (' + dpi + ' dpi, il faut 300).'); }
+      if (art && art._brouillon) o.push('Illustration encore en brouillon : « Améliorer cette image », à droite de la carte ou dans l’Atelier d’images, la redessine avec plus de détails.');
       var v = window.TMAssist && TMAssist.verdictCourant ? TMAssist.verdictCourant() : null;
       if (v === 'bad') o.push('Équilibrage en rouge (onglet ⚖️ Équilibrage).');
     } catch (e) { console.warn('Vérification avant export :', e); }

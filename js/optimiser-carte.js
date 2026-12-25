@@ -87,7 +87,7 @@
   }
   function original() {
     var t = E.cardTexts(), a = E.artLayer(), im = a && userImageList[a.iNum], o = { titre: t.title, ambiance: t.flavor, carte: photoOriginale(), illustration: null };
-    if (im) o.illustration = { url: enJpeg(im, 0.95, { x: a.sx || 0, y: a.sy || 0, w: a.swidth, h: a.sheight }), nom: a.filename || 'illustration importée', lum: a._lum || null, idee: a._artIdea || '', prompt: a._artPrompt || '', sujet: a._sujet || null };
+    if (im) o.illustration = { url: enJpeg(im, 0.95, { x: a.sx || 0, y: a.sy || 0, w: a.swidth, h: a.sheight }), nom: a.filename || 'illustration importée', lum: a._lum || null, brouillon: !!a._brouillon, idee: a._artIdea || '', prompt: a._artPrompt || '', sujet: a._sujet || null };
     return o;
   }
 
@@ -104,6 +104,7 @@
     if (it.sujet) { l._sujet = it.sujet; TMFinitions.cadrer(l, true); }
     if (it.lum) l._lum = it.lum;
     if (it.agr) l._agr = { f: it.agr };
+    if (it.q === 'low') l._brouillon = true;
     if (it.conservee) l._origine = true;   // point 257 : l'image posée est celle d'origine
     return l;
   }
@@ -326,7 +327,8 @@
     if (a.image.conservee) return conserver(s, a);
     var im = a.image, prompt = im.prompt + '. Art style: ' + im.style.consigne + '. ' + s.cadrage.regles;
     return A().drawOne(A().keyOai(), prompt, s.cadrage.taille).then(function (url) {
-      if (s.id === courante()) A().galAdd({ url: url, fr: im.fr, prompt: im.prompt, style: im.style });
+      im.q = 'low';   // point 491 : un brouillon ; « Améliorer cette image » (à droite de la carte) en fait une version finie
+      if (s.id === courante()) A().galAdd({ url: url, fr: im.fr, prompt: im.prompt, style: im.style, q: im.q });
       else im.galerie = true;   // carte préparée en coulisses : rangée dans l'Atelier à son ouverture
       return Promise.all([TMFinitions.chargerImage(url).then(function (x) { im.url = enJpeg(x, 0.93); }), TMFinitions.localiser(url).then(function (b) { if (b) im.sujet = b; })]);
     }).then(function () { a.etat = 'prete'; });
@@ -377,10 +379,10 @@
   }
   function aller(s, i) {
     var o = s.original, p;
-    if (i < 0) p = { titre: o.titre, ambiance: o.ambiance, image: o.illustration && s.options.illustration ? { url: o.illustration.url, nom: o.illustration.nom, fr: o.illustration.idee, prompt: o.illustration.prompt, sujet: o.illustration.sujet, lum: o.illustration.lum } : null };
+    if (i < 0) p = { titre: o.titre, ambiance: o.ambiance, image: o.illustration && s.options.illustration ? { url: o.illustration.url, nom: o.illustration.nom, fr: o.illustration.idee, prompt: o.illustration.prompt, sujet: o.illustration.sujet, lum: o.illustration.lum, q: o.illustration.brouillon ? 'low' : undefined } : null };
     else {
       if (!prete(s, i)) return Promise.resolve();
-      var a = s.associations[i], im = a.image; p = { image: im.url ? { url: im.url, fr: im.conservee ? '' : im.fr, prompt: im.prompt, sujet: im.sujet, nom: im.conservee ? 'illustration de la carte d’origine' : '', agr: im.agr, conservee: im.conservee } : null };
+      var a = s.associations[i], im = a.image; p = { image: im.url ? { url: im.url, fr: im.conservee ? '' : im.fr, prompt: im.prompt, sujet: im.sujet, nom: im.conservee ? 'illustration de la carte d’origine' : '', agr: im.agr, conservee: im.conservee, q: im.q } : null };
       if (s.options.titre) p.titre = a.titre;
       if (s.options.ambiance) p.ambiance = a.ambiance;
     }
@@ -402,7 +404,7 @@
   function imageRetouchee(it) {
     var s = memoire[courante()], a = s && !s.validee && s.associations[s.pos]; if (!a || !it || !it.url) return;
     TMFinitions.chargerImage(it.url).then(function (im) {
-      a.image.url = enJpeg(im, 0.93); a.image.fr = it.fr || a.image.fr; a.image.prompt = it.prompt || a.image.prompt; a.image.retouchee = true;
+      a.image.url = enJpeg(im, 0.93); a.image.fr = it.fr || a.image.fr; a.image.prompt = it.prompt || a.image.prompt; a.image.retouchee = true; a.image.q = it.q;
       delete a.image.conservee; delete a.image.agr; if (it.sujet) a.image.sujet = it.sujet; else if (!it.cad) delete a.image.sujet;
       garder(s); rendre();
     }).catch(function (e) { console.warn('[TM]', e); });
@@ -434,7 +436,7 @@
         if (!ok) { s.aInstaller = true; if (_vu === s.id) _vu = null; return; }   // carte quittée entre-temps : reprise à sa prochaine ouverture
         s._place = signePlace();
         s.cadrage = cadrageIci();
-        s.associations.forEach(function (a) { var im = a.image; if (im.galerie && im.url) { A().galAdd({ url: im.url, fr: im.fr, prompt: im.prompt, style: im.style }); delete im.galerie; } });
+        s.associations.forEach(function (a) { var im = a.image; if (im.galerie && im.url) { A().galAdd({ url: im.url, fr: im.fr, prompt: im.prompt, style: im.style, q: im.q }); delete im.galerie; } });
         C().marquer({ aVerifier: true, aOptimiser: null });
         garder(s);
         if (pas) { s.erreur = 'Place optimisée. Pour les propositions de titre, d’ambiance et d’illustration, ajoute ta clé API OpenAI dans Paramètres.'; rendre(); return; }
@@ -514,7 +516,7 @@
     s.associations = garde ? [garde] : []; s.pos = garde ? 0 : -1; s.attendue = 0; s.erreur = null;
     delete s.memoAmbiance;
     if (garde) delete garde.commentaire;   // point 272 : les commentaires servent jusqu'à la coche verte
-    if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet, conservee: garde.image.conservee, agr: garde.image.agr };   // l'image choisie est déjà dans la carte
+    if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet, conservee: garde.image.conservee, agr: garde.image.agr, q: garde.image.q };   // l'image choisie est déjà dans la carte
     return s;
   }
   // Valider = coche verte : ce qui n'est pas commencé est annulé, les colonnes reviennent.
@@ -574,6 +576,7 @@
     p.innerHTML = '<div></div><div class="opt-comm cache"><textarea class="as-in" id="opt-commentaire" rows="2" placeholder="Ta consigne ou ton commentaire : « ambiance sur 2 lignes », « plus humoristique », « parle plutôt de… », ce qui ne va pas"></textarea>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="opt-comm-mic" title="Dicter : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div><div></div>';
     brancherCommentaire(p);
     p.addEventListener('click', function (ev) {
+      if (ev.target.closest('.zr-affiner')) { TMZone.clic(ev); rendre(); return; }   // point 491 : « Améliorer cette image », « Revenir au brouillon »
       var b = ev.target.closest('[data-o]'), s = memoire[courante()]; if (!b || b.disabled || !s) return;
       var a = b.getAttribute('data-o');
       if (a === 'prec') aller(s, s.pos - 1);
@@ -642,6 +645,7 @@
       h += '<div class="opt-asso">' + (a.pourquoi ? '<p>' + esc(a.pourquoi) + '</p>' : '') + (a.reel ? '<div class="opt-reel"><b>Ancrée dans la réalité</b> : ' + esc(a.reel) + '</div>' : '') +
         (s.options.illustration && a.image.conservee ? '<div class="opt-img"><b class="opt-conservee">Image conservée</b>' + (a.image.agr ? ' <small>résolution améliorée (400 dpi visés)</small>' : a.image.sansAgr ? ' <small>résolution inchangée : l’IA d’agrandissement n’a pas répondu</small>' : '') + '</div>' : '') + '</div>';
     }
+    var aff = window.TMZone && s.options.illustration ? TMZone.affinerBloc() : ''; if (aff) h += '<div class="zr-affiner">' + aff + '</div>';
     if (a && s.ambianceLongue) h += '<div class="opt-long">Texte d’ambiance trop long : même réduit, il touche un autre élément.</div>';
     var b = '', sansPiste = s.ancrage && s.ancrage.possible === false && s.ancrage.explication, dispo = s.actif && !s.validee && !s._demande && !s._applique;
     if (s.erreur && s.actif) b += '<button type="button" class="as-btn" data-o="encore">Réessayer' + prixProposition() + '</button>';
@@ -732,6 +736,7 @@
     el('optim-suivante').checked = cocheSuivante();
     el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? null : '0'); };
   }
+  ['tm-affiner', 'tm-image-origine'].forEach(function (n) { document.addEventListener(n, function () { if (memoire[courante()]) rendre(); }); });
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 

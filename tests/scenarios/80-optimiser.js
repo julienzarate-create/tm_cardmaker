@@ -27,13 +27,18 @@ const TITRES = [['Le Chant des mimes', 'Elles ont appris à chanter comme les au
 
 // plus (facultatif) : { dessin, reel, synthese, ambiances }, ce que l'IA simulée répond de particulier (points 232, 254, 256).
 async function poserIA(page, plus = {}) {
-  const journal = [], attente = { image: 0 }; let lot = 0;
+  const journal = [], retouches = [], demandes = [], attente = { image: 0 }; let lot = 0;
   const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#35507f'; x.fillRect(0, 0, 384, 256); x.fillStyle = '#ffd257'; x.fillRect(60, 60, 90, 120); return c.toDataURL('image/png').split(',')[1]; });
   await page.route(/^https:\/\/(api\.anthropic\.com|api\.openai\.com)\//, async route => {
     const rq = route.request(), entete = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
     if (rq.method() === 'OPTIONS') return route.fulfill({ status: 200, headers: entete });
     const rend = o => route.fulfill({ status: 200, contentType: 'application/json', headers: entete, body: JSON.stringify(o) }).catch(() => {});
-    const c = JSON.parse(rq.postData());
+    if (/images\/edits/.test(rq.url())) {   // formulaire : [champ, valeur] sans l'image
+      const f = {}; (rq.postDataBuffer() || Buffer.from('')).toString('latin1').replace(/name="([^"]+)"\r\n\r\n([\s\S]*?)\r\n--/g, (t, k, v) => { f[k] = v; });
+      retouches.push(f); if (attente.image) await new Promise(o => setTimeout(o, attente.image));
+      return rend({ data: [{ b64_json: png }] });
+    }
+    const c = JSON.parse(rq.postData()); demandes.push([rq.url().replace(/^.*?\/v1\//, ''), c.model, c.quality].filter(Boolean).join(' | '));
     if (/images\/generations/.test(rq.url())) {
       journal.push('image : ' + c.prompt.slice(0, 60)); if (attente.image) await new Promise(o => setTimeout(o, attente.image));
       return rend({ data: [{ b64_json: png }] });
@@ -59,7 +64,7 @@ async function poserIA(page, plus = {}) {
     } else journal.push('ChatGPT : ' + nom);
     return rend({ choices: [{ message: { content: JSON.stringify(o) } }], usage: { prompt_tokens: 10, completion_tokens: 10 } });
   });
-  return { journal, attente };
+  return { journal, attente, retouches, demandes };
 }
 async function serie(page) {
   await page.evaluate(async () => {

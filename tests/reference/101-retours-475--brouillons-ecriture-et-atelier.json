@@ -1,0 +1,38 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "atelier": [
+   "Brouillon Améliorer cette image ≈ 0,018 € En haute qualité ≈ 0,054 €",
+   1
+  ],
+  "atelierFini": [
+   "high",
+   true,
+   1
+  ],
+  "demandes": [
+   "images/generations | gpt-image-2.6-flare | low"
+  ],
+  "dialogue": [
+   "✕",
+   "Avant d’exporter",
+   "L’illustration de B07 SERRE est encore un brouillon. « Améliorer cette image », à droite de la carte, la redessine avec plus de détails.",
+   "Exporter quand même",
+   "Annuler"
+  ],
+  "exporter": [
+   "Illustration encore en brouillon : « Améliorer cette image », à droite de la carte ou dans l’Atelier d’images, la redessine avec plus de détails."
+  ],
+  "gardes": [
+   "low",
+   "high",
+   "medium",
+   "low"
+  ],
+  "qualites": [
+   "high",
+   "medium",
+   "low"
+  ]
+ }
+}

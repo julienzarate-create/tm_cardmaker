@@ -1,6 +1,7 @@
 // Points 475 à 492 (25 décembre 2026) : cartes proches du même genre, prix gardé d'une ouverture à l'autre, « − tuile Océan », analyse de
 // série, niveaux de modèle, brouillons d'illustration, avis courts. AUCUN appel réel : Claude et OpenAI sont simulés.
 'use strict';
+const optim = require('./80-optimiser.js').outils;
 const dossier = require('./92-retours-310.js').outils, { serie } = dossier;
 const { preparerSerie, analyser, texte, photo } = require('./96-retours-340.js').outils, { grande } = require('./98-retours-386.js').outils;
 
@@ -89,5 +90,61 @@ module.exports = [
     await page.click('[data-sr-non="sans:plant"]'); await page.click('.sr-ecartees summary');
     out.ecartee = await page.evaluate(() => { const b = document.querySelector('.sr-ecartees [data-sr-oui]'), t = b.nextElementSibling; const x = b.getBoundingClientRect(), y = t.getBoundingClientRect(); return [b.innerText, t.innerText, y.left - x.right >= 0 && y.left - x.right < 20]; });
     await page.evaluate(() => document.querySelector('.sr-ecartees').scrollIntoView({ block: 'center' })); await photo(page, 'remettre'); return out;
+  } },
+  // 490 : un niveau par clé ; le modèle envoyé et TOUS les prix affichés suivent, sans rien rouvrir. Les anciens réglages ne comptent plus.
+  { nom: 'niveaux-de-modele-et-prix', noeud: async page => {
+    const out = {}, { demandes } = await optim.poserIA(page); await page.setViewportSize({ width: 1600, height: 1000 });
+    await page.evaluate(() => { localStorage.setItem('tm_import_model', 'claude-opus-5-5'); localStorage.setItem('tm_avis_modele', 'claude-opus-5-5'); localStorage.setItem('tm_optim_avance_338', '4'); localStorage.setItem('tm_openai_quality', 'high');
+      localStorage.setItem(TMImport.shared.lsKey, 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); });
+    await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Serre'); TMAssist.setTab('bal'); drawProject(); saveToHistory(); }); await page.waitForTimeout(700);
+    out.dOffice = await page.evaluate(() => [TMNiveaux.niveau('claude'), TMNiveaux.niveau('chatgpt'), TMNiveaux.modele('claude', 'import'), TMNiveaux.modele('claude', 'equilibrage'), TMNiveaux.modele('chatgpt', 'avis_chatgpt'), 'propositions d’avance ' + TMOptim.avance()]);
+    const prix = () => page.evaluate(() => { return [...document.querySelectorAll('.tm-cout[data-prix]')].map(e => ({ quoi: (e.closest('button') || e.parentNode).textContent.replace(/≈.*/, '').trim(), p: parseFloat(e.textContent.replace(/[^0-9,]/g, '').replace(',', '.')), juste: e.textContent === TMCost.valeur.apply(null, JSON.parse(e.getAttribute('data-prix'))) })); });
+    const niveaux = {}; for (const n of ['eco', 'conseille', 'max']) { await page.evaluate(v => { TMNiveaux.choisir('claude', v); TMNiveaux.choisir('chatgpt', v); }, n); await page.waitForTimeout(150); niveaux[n] = await prix(); }
+    out.tousJustes = Object.keys(niveaux).every(n => niveaux[n].every(x => x.juste)); const de = (n, q) => (niveaux[n].find(x => x.quoi === q) || {}).p; out.monte = [...new Set(niveaux.eco.map(x => x.quoi))].map(q => [q, de('eco', q), de('conseille', q), de('max', q)]).map(x => x[0] + ' : ' + (x[3] > x[1] ? 'monte' : x[3] === x[1] ? 'pareil' : 'BAISSE'));
+    for (const n of ['eco', 'max']) { await page.evaluate(v => { TMNiveaux.choisir('claude', v); TMNiveaux.choisir('chatgpt', v); T.clic('resources/plant'); drawProject(); saveToHistory(); }, n); await page.waitForTimeout(700); await optim.demanderAvis(page); }
+    out.envoyes = demandes.slice();
+    // Un appel noté avec un modèle sert à estimer les autres : mêmes jetons, autre tarif ; le cache lu coûte dix à vingt fois moins.
+    out.conversion = await page.evaluate(() => { TMCost.vider(); TMCost.appel('titres', 'claude-opus-5-6', { input_tokens: 1000, output_tokens: 1000, cache_read_input_tokens: 10000 }); TMCost.appel('avis_chatgpt', 'gpt-6.2-sol', { prompt_tokens: 11000, completion_tokens: 1000, prompt_tokens_details: { cached_tokens: 10000 } });
+      const r = v => Math.round(v * 1e5) / 1e5; return ['titres', 'avis_chatgpt'].map(g => (g === 'titres' ? ['claude-opus-5-6', 'claude-sonnet-5-6'] : ['gpt-6.1-terra', 'gpt-6.2-sol', 'chat-latest']).map(m => m + ' ' + r(TMCost.prixPour(g, m)))); });
+    // Paramètres : un clic sur une colonne change le niveau.
+    await page.evaluate(() => { TMCost.vider(); TMNiveaux.choisir('claude', 'conseille'); TMAssist.img.openKeys(); }); await page.click('[data-niveau-f="claude"][data-niveau="eco"]');
+    out.parametres = await page.evaluate(() => [TMNiveaux.niveau('claude'), document.querySelector('[data-niveau-f="claude"].on b').textContent, [...document.querySelectorAll('[data-niveau]')].map(b => b.innerText.split('\n').filter(Boolean).pop())]); await photo(page, 'niveaux'); return out;
+  } },
+  // 490 : « Optimiser » d'office : une seule proposition d'avance, rien pour la carte suivante, aucun avis tant qu'on ne le demande pas.
+  // 491 : l'illustration est un brouillon ; « Améliorer cette image » la remplace au même endroit, et « Revenir au brouillon » la remet.
+  { nom: 'optimiser-leger-et-brouillon', noeud: async page => {
+    const out = {}, { journal, demandes, retouches } = await optim.poserIA(page); await page.setViewportSize({ width: 1700, height: 1000 }); await optim.serie(page);
+    await page.evaluate(() => { ['tm_optim_avance_490', 'tm_optim_fond_490'].forEach(k => localStorage.removeItem(k)); localStorage.setItem('tm_optim_avance_338', '4'); localStorage.setItem('tm_openai_quality', 'high'); });
+    for (const k of ['comete', 'mimetiques']) { await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, optim.FICHES[k]); await page.waitForTimeout(500); }
+    await page.click('[data-a="optimiser"]'); await optim.pretes(page, 2); await page.waitForTimeout(2500);
+    out.demandes = demandes.slice(); out.avis = journal.filter(x => /avis/i.test(x)); out.suivante = await page.evaluate(() => TMOptim.etat().associations.filter(a => a.etat === 'prete').length);
+    const etat = () => page.evaluate(() => { const l = TMErgo.artLayer(), z = [...document.querySelectorAll('.zr-affiner')].find(e => e.offsetParent); return { brouillon: !!l._brouillon, place: [l.x, l.y, l.width, l.height].map(Math.round).join(), lum: l._lum || null, zone: z.innerText.split('\n').map(x => x.trim()).filter(Boolean), oublis: TMNum.oublis().filter(x => /brouillon/.test(x)).length }; });
+    await page.evaluate(() => { const l = TMErgo.artLayer(); l.x -= 25; l.y -= 10; l._lum = { l: 12, c: 5 }; drawProject(); saveToHistory(); TMZone.maj(); });
+    out.avant = await etat(); await photo(page, 'brouillon'); await page.click('#opt-panneau [data-q="medium"]'); await page.waitForFunction(() => !TMErgo.artLayer()._brouillon, null, { timeout: 15000 }); await page.waitForTimeout(500); out.apres = await etat();
+    out.retouche = retouches.map(r => [r.model, r.quality, r.size, r.prompt.slice(0, 90)]);
+    await page.click('#opt-panneau [data-zr="brouillon"]'); await page.waitForFunction(() => TMErgo.artLayer()._brouillon, null, { timeout: 8000 }); await page.waitForTimeout(400); out.revenu = await etat();
+    // La carte gardée se souvient du brouillon (champ facultatif), et ◀ ▶ aussi.
+    await page.click('[data-o="suiv"]'); await page.waitForFunction(() => TMOptim.etat().pos === 1); await page.waitForTimeout(700); out.fleches = [(await etat()).brouillon]; await page.click('[data-o="prec"]'); await page.waitForTimeout(900); out.fleches.push((await etat()).brouillon);
+    out.gardee = await page.evaluate(async () => { autoSaveImmediately(); await TMCartes.enregistrer(true); const r = await TMCartes.lire(TMCartes.courante()); return [/"_brouillon":true/.test(r.json), JSON.parse(r.json)[0].formatRaw || null]; });
+    out.depenses = await page.evaluate(() => TMCost.liste().filter(e => e.k === 'images').map(e => e.usd)); return out;
+  } },
+  // 491 : colonne Écriture et Atelier : mention « Brouillon », version finie rangée à côté, rappel avant l'export d'une série.
+  { nom: 'brouillons-ecriture-et-atelier', noeud: async page => {
+    const out = {}, { retouches, demandes } = await optim.poserIA(page); await page.setViewportSize({ width: 1700, height: 1000 }); await optim.serie(page);
+    await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Serre'); TMAssist.setTab('wri'); TMNum.depuisSauvegarde({ serie: 'B', num: 7 }); saveToHistory(); TMAtelier.open(null); });
+    await page.fill('#atl-own', 'une serre sous un dôme'); await page.click('#atl-go'); await page.waitForFunction(() => TMAtelier.state.hist.length && !TMAtelier.state.busy, null, { timeout: 15000 });
+    out.atelier = await page.evaluate(() => [document.querySelector('.atl-affiner').innerText.replace(/\s+/g, ' ').trim(), document.querySelectorAll('#atl-hist .tm-brouillon').length]); await photo(page, 'atelier');
+    await page.click('[data-aff="high"]'); await page.waitForFunction(() => TMAtelier.state.hist.length === 2 && !TMAtelier.state.busy, null, { timeout: 15000 });
+    out.atelierFini = await page.evaluate(() => [TMAtelier.state.cur.q, !document.querySelector('.atl-affiner'), document.querySelectorAll('#atl-hist .tm-brouillon').length]);
+    // Une retouche garde le niveau de son image : moyenne pour une image finie, basse pour un brouillon.
+    await page.fill('#atl-modif', 'de nuit'); await page.click('#atl-modif-go'); await page.waitForFunction(() => TMAtelier.state.hist.length === 3 && !TMAtelier.state.busy, null, { timeout: 15000 });
+    await page.evaluate(() => document.querySelector('#atl-hist .atl-th:last-of-type img').click()); await page.fill('#atl-modif', 'de jour'); await page.click('#atl-modif-go'); await page.waitForFunction(() => TMAtelier.state.hist.length === 4 && !TMAtelier.state.busy, null, { timeout: 15000 });
+    out.qualites = retouches.map(r => r.quality); out.gardes = await page.evaluate(() => TMAtelier.state.hist.map(h => h.q));
+    // Colonne Écriture : une image de la liste, posée sur la carte puis améliorée.
+    await page.evaluate(() => { document.getElementById('atl-overlay').classList.add('hidden'); const s = TMAssist.state.IMG || null; window.__img = s; });
+    out.exporter = await page.evaluate(async () => { const it = TMAtelier.state.hist[0]; TMAssist.img.useImage(it, { proposition: true }); await T.pause(600); autoSaveImmediately(); await TMCartes.enregistrer(true); return TMNum.oublis().filter(x => /brouillon/.test(x)); });
+    await page.evaluate(() => { window.showDirectoryPicker = undefined; TMNum.disque.possible = () => false; }); const id = await page.evaluate(() => TMCartes.courante());
+    page.evaluate(i => { TMExportSerie.enZip([i], 'ESSAI'); }, id).catch(() => {}); await page.waitForSelector('.tm-dialogue'); out.dialogue = await page.evaluate(() => document.querySelector('.tm-dialogue').innerText.split('\n').filter(Boolean)); await page.evaluate(() => [...document.querySelectorAll('.tm-dialogue button')].find(b => b.textContent === 'Annuler').click());
+    out.demandes = demandes.filter(x => /images/.test(x)); return out;
   } },
 ];

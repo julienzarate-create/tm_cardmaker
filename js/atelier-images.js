@@ -66,10 +66,13 @@
   // « a2 »… recommençaient à chaque carte et un réglage pouvait suivre la mauvaise image.
   function uid() { ST.n++; return typeof idSuite === 'function' ? idSuite('a') : 'a' + ST.n; }
   function status(m, err) { var e = $('atl-status'); if (e) { e.textContent = m || ''; e.className = 'atl-status' + (err ? ' err' : ST.busy ? ' busy' : ''); } }
-  function prix(n) { var a = A(), p = a.priceOne(); return p != null ? '≈ ' + a.fmtUsd(p * n) : ''; }
-  function prixIdees() { var v = window.TMCost ? TMCost.moyenne('idees') : 0; return v > 0 ? '≈ ' + A().fmtUsd(v) : ''; }
-  // Point 36 (habillage 3) : dans un bouton payant, le prix va en petit dans le coin en bas à droite (classe tm-cout).
-  function pb(t) { return t ? '<span class="tm-cout">' + esc(t) + '</span>' : ''; }
+  // Prix de n images (petit texte dans le coin du bouton) ; il suit le modèle d'image choisi dans les Paramètres.
+  function prix(n, q) { return TMCost.indice('images', n, ['image', q || BROUILLON]); }
+  // Point 491 : une nouvelle idée est un BROUILLON (qualité basse). Une retouche garde le niveau de l'image de départ : brouillon pour un
+  // brouillon ou une image importée, qualité moyenne pour une image déjà améliorée (ou dessinée avant les brouillons).
+  var BROUILLON = 'low', FINIE = 'medium';
+  function qualiteFin(it) { return it && it.q === BROUILLON ? BROUILLON : FINIE; }   // « Remplir les zones vides » : jamais en dessous de l'image de départ
+  function qualiteDe(it) { return logo() ? FINIE : !it || it.importe || it.q === BROUILLON ? BROUILLON : FINIE; }
 
   // ---------- Fenêtre ----------
   function bati() {
@@ -324,6 +327,7 @@
         c.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height); url = c.toDataURL('image/png');
       }
       var it = { id: uid(), url: url, fr: l._artIdea || 'Illustration actuelle de la carte', prompt: l._artPrompt || '', style: null, styles: [], importe: !l._artPrompt, styleLib: l._artPrompt ? '' : 'Image de la carte' };
+      if (l._brouillon) it.q = BROUILLON;
       etatDepuisCouche(it, l);
       l._atlId = it.id;
       ST.hist.push(it);
@@ -341,9 +345,9 @@
     if (logo()) { T.innerHTML = ''; return; }
     var b = ST.busy;
     T.innerHTML = '<span class="atl-prev" style="margin:0">Variation :</span>' + VARI.map(function (o) { return '<button type="button" class="atl-chip' + (ST.vari === o[0] ? ' on' : '') + '" data-vari="' + o[0] + '" title="' + (o[0] === 'forte' ? 'Même idée et même style, composition nouvelle' : 'Mêmes sujet et composition, petits détails changés') + '">' + esc(o[1]) + '</button>'; }).join('') +
-      '<button type="button" class="btn btn-g tm-paye" id="atl-var"' + (b ? ' disabled' : '') + ' title="Nouvelle version de l’image affichée au centre (elle reste dans la bande du bas)">Générer la variation ' + pb(prix(ST.nb)) + '</button>' +
+      '<button type="button" class="btn btn-g tm-paye" id="atl-var"' + (b ? ' disabled' : '') + ' title="Nouvelle version de l’image affichée au centre (elle reste dans la bande du bas)">Générer la variation ' + prix(ST.nb) + '</button>' +
       // Point 270 : même style graphique, image complètement différente (autre sujet, autre scène).
-      '<button type="button" class="btn btn-g tm-paye" id="atl-videe"' + (b ? ' disabled' : '') + ' title="Garde seulement le style graphique de l’image affichée au centre et dessine une image complètement différente (autre sujet, autre scène), toujours sur le thème de la carte. Marche aussi avec une image importée (📎 en bas).">Variante de cette idée ' + pb(prix(1)) + '</button>';
+      '<button type="button" class="btn btn-g tm-paye" id="atl-videe"' + (b ? ' disabled' : '') + ' title="Garde seulement le style graphique de l’image affichée au centre et dessine une image complètement différente (autre sujet, autre scène), toujours sur le thème de la carte. Marche aussi avec une image importée (📎 en bas).">Variante de cette idée ' + prix(1) + '</button>';
     T.querySelectorAll('[data-vari]').forEach(function (x) { x.onclick = function () { ST.vari = x.getAttribute('data-vari'); rendreHaut(); }; });
     $('atl-var').onclick = function () { varier(ST.nb); };
     $('atl-videe').onclick = function () { varianteIdee(); };
@@ -358,7 +362,7 @@
     h += '<div class="atl-step"><h4>1. Ce que tu veux voir</h4>' +
       '<div class="atl-mic"><textarea id="atl-own" class="as-grand" rows="4" placeholder="Écris ou dicte ce que tu veux voir, ex. « une serre géante sous un dôme, au coucher du soleil ». Pour modifier l’image affichée, utilise le champ sous l’image.">' + esc(ST.own) + '</textarea>' + micHtml('atl-own') + '</div>';
     ST.msgs.forEach(function (m, i) { h += '<button type="button" class="atl-chip atl-msg' + (ST.msg === i ? ' on' : '') + '" data-msg="' + i + '" title="Mettre cette idée dans le message">💡 ' + esc(m.fr) + '</button>'; });
-    h += '<button type="button" class="atl-mini tm-paye" id="atl-msgs"' + (b ? ' disabled' : '') + ' title="Claude propose 4 idées de scènes d’après la carte (titre, effets)">' + (ST.msgs.length ? 'Autres idées' : 'Idées d’après la carte') + ' ' + pb(prixIdees()) + '</button></div>';
+    h += '<button type="button" class="atl-mini tm-paye" id="atl-msgs"' + (b ? ' disabled' : '') + ' title="Claude propose 4 idées de scènes d’après la carte (titre, effets)">' + (ST.msgs.length ? 'Autres idées' : 'Idées d’après la carte') + ' ' + TMCost.indice('idees') + '</button></div>';
     h += '<div class="atl-step"><h4>2. Générer</h4><div class="atl-row"><span>Images par style :</span>' + NB.map(function (n) { return '<button type="button" class="atl-chip' + (ST.nb === n ? ' on' : '') + '" data-nb="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
       '<button type="button" class="atl-btn gros tm-paye" id="atl-go"' + (b ? ' disabled' : '') + '></button><div class="atl-prev" id="atl-go-aide"></div></div>';
     // Point 264 : trois « Surprends-moi ».
@@ -366,7 +370,7 @@
       '<button type="button" class="atl-btn alt tm-paye" data-surp="style"' + (b ? ' disabled' : '') + ' title="On garde le style, autre composition sur le thème de la carte">Même style, autre image</button>' +
       '<button type="button" class="atl-btn alt tm-paye" data-surp="image"' + (b ? ' disabled' : '') + ' title="On garde l’image affichée (composition), dans un tout autre style">Même image, autre style</button>' +
       '<button type="button" class="atl-btn alt tm-paye" data-surp="tout"' + (b ? ' disabled' : '') + ' title="Autre style et autre composition, toujours sur le thème de la carte">Tout changer</button></div>' +
-      '<div class="atl-prev">Une image à chaque clic ' + esc(prix(1)) + ', elle arrive dans la bande du bas.</div></div>';
+      '<div class="atl-prev">Un brouillon à chaque clic (' + prix(1) + ') : il arrive dans la bande du bas.</div></div>';
     // Point 142.4 : image de référence de style (seulement le style : couleurs, touche, rendu ; jamais son contenu).
     h += '<div class="atl-step"><h4>Référence de style (facultatif)</h4>' + (ST.ref ? '<img class="atl-ref" src="' + ST.ref + '" alt=""> ' + esc(ST.refNom) + ' <button type="button" class="atl-mini" id="atl-ref-del" title="Ne plus utiliser cette image">✕</button>' +
       '<div class="atl-prev">Les nouvelles images copient seulement le style de cette image (couleurs, touche, rendu), jamais son sujet.</div>'
@@ -408,7 +412,7 @@
     var k = lots(ST.nb).length, l = stylesCoches();
     // Point 268 : pendant le travail, le bouton montre une pastille qui tourne.
     if (ST.busy) g.innerHTML = '<span class="atl-spin mini"></span>' + (ST.attente > 1 ? ST.attente + ' images en cours…' : 'Génération en cours…');
-    else g.innerHTML = esc('Générer ' + (k > 1 ? k + ' images' : '1 image') + (l.length > 1 && !ST.s.mix ? ' (' + (ST.nb > 1 ? ST.nb + ' par style' : 'une par style') + (ST.s.libre ? ', une idée par image' : '') + ')' : '')) + ' ' + pb(prix(k));
+    else g.innerHTML = esc('Générer ' + (k > 1 ? k + ' images' : '1 image') + (l.length > 1 && !ST.s.mix ? ' (' + (ST.nb > 1 ? ST.nb + ' par style' : 'une par style') + (ST.s.libre ? ', une idée par image' : '') + ')' : '')) + ' ' + prix(k, logo() ? FINIE : BROUILLON);
     g.disabled = ST.busy || attendRecoche();
     var aide = [];
     if (attendRecoche()) { var e0 = $('atl-go-aide'); if (e0) e0.textContent = 'Images générées : les vignettes ont été décochées. Coche un ou plusieurs styles (ou change le message) pour générer à nouveau.'; return; }
@@ -433,19 +437,21 @@
     // Point 28 (habillage 2) : tous les réglages du haut dans UNE barre compacte (elle ne passe à la ligne que si la place manque).
     var h = '<div class="atl-barre"><span class="atl-vues"><button type="button" class="atl-chip' + (ST.vue === 'carte' ? ' on' : '') + '" data-vue="carte" title="Image entière ; le rectangle blanc montre la partie visible sur la carte">Dans la carte</button>' +
       '<button type="button" class="atl-chip' + (ST.vue === 'image' ? ' on' : '') + '" data-vue="image" title="Image seule (marges de 15-20 % en pointillés)">Image seule</button></span>';
+    // Point 491 : l'image affichée est un brouillon : une version finie, même scène, en qualité moyenne ou haute.
+    if (ST.cur.q === BROUILLON) h += '<div class="atl-tools atl-affiner"><span class="tm-brouillon">Brouillon</span>' + affinerHtml('data-aff', 'atl-mini', b) + '</div>';
     if (ST.vue === 'carte') {
       // Point 142.1 et 142.2 : cadrage en direct et « Remplir les zones vides ».
       var c = cad(ST.cur);
       h += '<div class="atl-tools"><button type="button" class="atl-mini" id="atl-zm"' + (b ? ' disabled' : '') + ' title="Dézoomer">−</button><span class="atl-zoom" id="atl-zv">' + Math.round(c.z * 100) + ' %</span>' +
         '<button type="button" class="atl-mini" id="atl-zp"' + (b ? ' disabled' : '') + ' title="Zoomer">+</button><button type="button" class="atl-mini" id="atl-z0"' + (b ? ' disabled' : '') + ' title="L’image couvre juste le cadre, centrée">↺ Recentrer</button>' +
-        '<button type="button" class="atl-mini atl-fill tm-paye" id="atl-fill"' + (b ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans la bande du bas)">Remplir les zones vides ' + pb(prix(1)) + '</button></div>' +
+        '<button type="button" class="atl-mini atl-fill tm-paye" id="atl-fill"' + (b ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans la bande du bas)">Remplir les zones vides ' + prix(1, qualiteFin(ST.cur)) + '</button></div>' +
         // Point 148 : qualité d'impression de l'image cadrée et agrandissement par IA (dans le navigateur, gratuit).
         '<div class="atl-tools">' +
         '<button type="button" class="atl-mini atl-up" id="atl-up"' + (b ? ' disabled' : '') + ' title="Une IA d’agrandissement (ESRGAN) tourne dans ton navigateur : même image, cadrage gardé, détails fins reconstitués, jusqu’à 400 dpi. Gratuit, sans clé ; le modèle se télécharge la 1re fois. L’originale reste dans la bande du bas.">Améliorer la résolution (400 dpi)</button>' +
         // Point 20 (habillage) : « Redessiner la partie visible » : OpenAI recrée la partie cadrée en haute définition.
         '<span class="atl-fid" title="Subtile : la même image, seulement plus nette et plus détaillée. Forte : l’IA peut réinterpréter les petits détails et les textures.">Fidélité :' +
         VARI.map(function (o) { return '<button type="button" class="atl-chip' + (ST.fid === o[0] ? ' on' : '') + '" data-fid="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</span>' +
-        '<button type="button" class="atl-mini tm-paye" id="atl-hd"' + (b ? ' disabled' : '') + ' title="OpenAI redessine la partie de l’image visible dans le cadre, en haute définition (détails recréés, pas seulement agrandis). Le résultat arrive dans la bande du bas, avec un curseur avant / après ; l’originale reste.">Redessiner la partie visible ' + pb(prix(1)) + '</button>' +
+        '<button type="button" class="atl-mini tm-paye" id="atl-hd"' + (b ? ' disabled' : '') + ' title="OpenAI redessine la partie de l’image visible dans le cadre, en haute définition (détails recréés, pas seulement agrandis). Le résultat arrive dans la bande du bas, avec un curseur avant / après ; l’originale reste.">Redessiner la partie visible ' + prix(1, FINIE) + '</button>' +
         (ST.cur.agr || ST.cur.av ? '<button type="button" class="atl-chip' + (ST.cmp ? ' on' : '') + '" id="atl-cmp" title="Curseur avant / après sur l’image">↔ Avant / après</button>' +
           (ST.cmp ? '<input type="range" id="atl-split" min="0" max="100" value="' + ST.split + '" title="Glisse : à gauche l’originale, à droite l’agrandie">' : '') +
           '<button type="button" class="atl-mini" id="atl-orig" title="Revenir à l’image d’origine (elle est dans la bande du bas)">↩ Originale</button>' : '') + '</div>';
@@ -463,6 +469,7 @@
     h += discuHtml();
     M.innerHTML = h;
     brancherDiscu(M);
+    M.querySelectorAll('[data-aff]').forEach(function (x) { x.onclick = function () { affiner(x.getAttribute('data-aff')); }; });
     M.querySelectorAll('[data-vue]').forEach(function (x) { x.onclick = function () { ST.vue = x.getAttribute('data-vue'); rendreCentre(); }; });
     M.querySelectorAll('[data-zact]').forEach(function (x) { x.onclick = function () { ST.zAct = x.getAttribute('data-zact'); rendreCentre(); }; });
     var cv = $('atl-canvas');
@@ -815,6 +822,41 @@
       return { avant: base, apres: it };
     });
   }
+  // ---------- « Améliorer cette image » (point 491) ----------
+  // Les illustrations arrivent en brouillon (qualité basse, bien moins chère). Celle qui plaît est redessinée d'après son brouillon : même
+  // scène, même cadrage, plus de détails. Le brouillon reste (bande du bas, « Toutes mes images »).
+  var AFFINER = 'This picture is a quick draft of a card illustration. Redraw it as the finished artwork: EXACTLY the same scene, the same composition and framing, the same subjects at the same places and sizes, the same colour palette, lighting and art style, ' +
+    'with much richer and sharper detail, clean edges, and coherent faces, hands and objects. Do not add, remove or move any element. No text, no letters, no numbers, no frame, no border.';
+  // Les deux boutons (qualité moyenne conseillée, haute en choix), avec leur prix. attr : attribut qui porte la qualité.
+  function affinerHtml(attr, cl, occupe) {
+    var d = occupe ? ' disabled' : '';
+    return '<button type="button" class="' + cl + ' tm-paye" ' + attr + '="medium"' + d + ' title="OpenAI redessine ce brouillon en version finie : même scène, même cadrage, plus de détails. De petits détails peuvent changer ; le brouillon reste.">Améliorer cette image ' + prix(1, 'medium') + '</button>' +
+      '<button type="button" class="' + cl + ' tm-paye" ' + attr + '="high"' + d + ' title="Même chose, dans la meilleure qualité d’OpenAI (plus cher). La qualité moyenne suffit le plus souvent pour une carte imprimée.">En haute qualité ' + prix(1, 'high') + '</button>';
+  }
+  // Rend l'adresse de la version finie de it (une image { url, … }).
+  function finir(it, q) {
+    return charger(it.url).then(function (im) {
+      var r = im.naturalWidth / im.naturalHeight, st = styleDe(it);
+      return editer(A().keyOai(), it, AFFINER + (st ? ' Art style: ' + st + '.' : ''), { q: q, taille: r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024' });
+    });
+  }
+  function ficheFinie(base) { return { fr: base.fr || '', prompt: base.prompt, style: base.style, styles: base.styles, sujet: base.sujet, cad: base.cad ? { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy } : undefined, lum: base.lum ? { l: base.lum.l || 0, c: base.lum.c || 0, v: base.lum.v || 0 } : undefined }; }
+  function affiner(q) {
+    var base = ST.cur; q = q === 'high' ? 'high' : 'medium';
+    if (!cle() || !base || ST.busy || logo()) return Promise.resolve(false);
+    return serie(1, 'OpenAI dessine la version finie du brouillon (20 à 90 secondes)…', function () { return finir(base, q); }, function () { return ficheFinie(base); }, null, q);
+  }
+  // Le brouillon posé sur la carte, sans ouvrir la fenêtre. Rend { avant, apres } ; l'erreur porte un message clair.
+  function affinerCarte(q) {
+    var a = A(), l = window.TMErgo && TMErgo.artLayer();
+    if (!l) return Promise.reject(new Error('Il n’y a pas d’illustration sur la carte.'));
+    if (!a.keyOai()) { a.openKeys(); return Promise.reject(new Error('Ajoute ta clé API OpenAI dans Paramètres.')); }
+    ouvrirCouche(Object.keys(aLayers).filter(function (k) { return aLayers[k] === l; })[0]);
+    $('atl-overlay').classList.add('hidden');
+    if (ST.busy) return Promise.reject(new Error('L’Atelier d’images travaille déjà : attends la fin.'));
+    var base = ST.cur, etat = ST;
+    return affiner(q).then(function (ok) { if (!ok) throw new Error($('atl-status').textContent || 'Aucune image reçue.'); return { avant: base, apres: etat.cur }; });
+  }
   // Cadrage et lumière actuels de l'image posée, gardés avec elle avant qu'une autre la remplace.
   function noterCadrage(it) { var l = coucheDe(it); if (l) etatDepuisCouche(it, l); }
   // Agrandit la partie de l'image visible dans le cadre, jusqu'à 400 dpi. Le cadrage est gardé ; l'originale reste.
@@ -969,7 +1011,7 @@
     var lib = q === 'retouche' ? 'Retoucher ce logo' + s : n > 1 ? 'Générer ' + n + ' logos (univers différents)' : 'Générer 1 logo';
     var aide = q === 'retouche' ? k + ' demande' + (k > 1 ? 's' : '') + ' : le logo affiché est retouché (l’ancienne version reste dans l’historique).' : 'Rien n’est coché à droite : nouveau logo d’après tes choix de gauche.';
     B.innerHTML = '<div class="atl-row"><span>Nombre :</span>' + NB.map(function (m) { return '<button type="button" class="atl-chip' + (ST.nb === m ? ' on' : '') + '" data-nb="' + m + '">' + m + ' ' + (m > 1 ? 'logos' : 'logo') + '</button>'; }).join('') + '</div>' +
-      '<button type="button" class="atl-btn tm-paye" id="atl-go"' + (ST.busy ? ' disabled' : '') + '>' + esc(lib) + ' ' + pb(prix(ST.nb)) + '</button><div class="atl-prev">' + esc(aide) + '</div>';
+      '<button type="button" class="atl-btn tm-paye" id="atl-go"' + (ST.busy ? ' disabled' : '') + '>' + esc(lib) + ' ' + prix(ST.nb, FINIE) + '</button><div class="atl-prev">' + esc(aide) + '</div>';
     B.querySelectorAll('[data-nb]').forEach(function (x) { x.onclick = function () { ST.nb = Number(x.getAttribute('data-nb')); rendreBas(); }; });
     $('atl-go').onclick = function () { lancer(); };
   }
@@ -996,7 +1038,7 @@
     H.innerHTML = lab + att + l.map(function (it) {
       var sl = logo() ? '' : styleLabel(it);
       return '<div class="atl-th' + (ST.cur === it ? ' cur' : '') + '"><img src="' + it.url + '" data-h="' + it.id + '" title="' + esc((sl ? sl + ' · ' : '') + (it.fr || '')) + '">' +
-        (ST.neuves[it.id] ? '<span class="atl-neuf">Nouveau</span>' : '') + (sl ? '<span class="atl-sty">' + esc(sl) + '</span>' : '') + '</div>';
+        (ST.neuves[it.id] ? '<span class="atl-neuf">Nouveau</span>' : '') + (it.q === BROUILLON ? '<span class="tm-brouillon">Brouillon</span>' : '') + (sl ? '<span class="atl-sty">' + esc(sl) + '</span>' : '') + '</div>';
     }).join('');
     H.scrollLeft = 0;
     H.querySelectorAll('[data-h]').forEach(function (x) { x.onclick = function () { if (ST.busy && ST.remplit) return; ST.navBande = true; montrerHist(x.getAttribute('data-h')); }; });
@@ -1173,7 +1215,7 @@
     };
     var calls = groupes.map(function (sty, i) {
       var mi = liste ? liste[i] : m, p = consigne(mi.prompt, sty);
-      return une(p).then(function (url) { ST.attente = Math.max(0, ST.attente - 1); ajouter({ id: uid(), url: url, fr: mi.fr + (groupes.length > 1 && !liste ? ' (' + sty.map(a.styleName).join(' + ') + ')' : ''), prompt: p, style: sty[0], styles: sty }); rendreHist(); majGo(); },
+      return une(p).then(function (url) { ST.attente = Math.max(0, ST.attente - 1); ajouter({ id: uid(), url: url, fr: mi.fr + (groupes.length > 1 && !liste ? ' (' + sty.map(a.styleName).join(' + ') + ')' : ''), prompt: p, style: sty[0], styles: sty, q: BROUILLON }); rendreHist(); majGo(); },
         function (e) { ST.attente = Math.max(0, ST.attente - 1); rendreHist(); return e; });
     });
     return Promise.all(calls).then(function (r) {
@@ -1220,7 +1262,7 @@
     if (ST.zone) return parZone(ST.nb);
     if (!txt) { status('Écris d’abord sous l’image ce qu’il faut changer (ex. « ajoute un rover au loin »).', true); var f = $('atl-modif'); if (f) f.focus(); return Promise.resolve(false); }
     var key = cle(); if (!key || ST.busy) return Promise.resolve(false);
-    var jobs = lotsModif(), st0 = styleDe(base);
+    var jobs = lotsModif(), st0 = styleDe(base), q = qualiteDe(base);
     var fini = function (ok) { if (ok !== false) { ST.discu.push(txt); ST.modif = ''; rendreCentre(); } return ok; };
     return serie(jobs.length, jobs.length > 1 ? 'OpenAI modifie l’image dans ' + jobs.length + ' versions (20 à 60 secondes)…' : 'OpenAI modifie l’image (20 à 60 secondes)…',
       function (i) {
@@ -1228,13 +1270,13 @@
         var pr = 'Edit this card illustration following this request (it may be written in French): ' + txt + '. ' +
           (sty ? 'Redraw it in this art style: ' + stx + '. Keep the same subject, composition and framing unless the request asks to change them. ' : 'Keep everything else (subject, composition, framing, colour palette, art style) unless the request asks to change it. ') + regles();
         var redo = sansStyle(base) + '. Changes: ' + txt + '.' + (stx ? ' Art style: ' + stx + '.' : '') + ' ' + regles();
-        return editer(key, base, pr).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); });
+        return editer(key, base, pr, { q: q }).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo, undefined, { quality: q }); });
       },
       function (url, i) {
         var sty = jobs[i];
         return { fr: (base.fr || '') + ' (modifiée : ' + txt + ')', prompt: sansStyle(base) + '. Changes: ' + txt + '.' + (sty ? ' Art style: ' + a.stylesText(sty) + '.' : st0 ? ' Art style: ' + st0 + '.' : '') + ' ' + regles(),
           style: sty ? sty[0] : base.style, styles: sty || base.styles };
-      }).then(fini);
+      }, null, q).then(fini);
   }
   function discuHtml() {
     if (logo() || !ST.cur) return '';
@@ -1244,7 +1286,7 @@
     return '<details class="atl-discu"' + (ST.discuPlie ? '' : ' open') + '><summary class="atl-discu-t">Modifier cette image</summary>' +
       (ST.discu.length ? '<div class="atl-discu-hist">Déjà demandé : ' + ST.discu.slice(-4).map(function (t) { return '« ' + esc(t) + ' »'; }).join(' · ') + '</div>' : '') +
       '<div class="atl-discu-ligne"><div class="atl-mic"><textarea id="atl-modif" rows="1" title="' + esc(aide + ' L’image d’avant reste dans la bande du bas.') + '" placeholder="Ce qu’il faut changer : « ajoute un rover au loin », « enlève le nuage »… (Entrée pour envoyer)">' + esc(ST.modif) + '</textarea>' + micHtml('atl-modif') + '</div>' +
-      '<button type="button" class="atl-btn tm-paye" id="atl-modif-go"' + (b ? ' disabled' : '') + ' title="' + esc(aide) + '">Modifier l’image' + (k > 1 ? ' (' + k + ' images)' : '') + ' ' + pb(prix(k)) + '</button></div></details>';
+      '<button type="button" class="atl-btn tm-paye" id="atl-modif-go"' + (b ? ' disabled' : '') + ' title="' + esc(aide) + '">Modifier l’image' + (k > 1 ? ' (' + k + ' images)' : '') + ' ' + prix(k, qualiteDe(ST.cur)) + '</button></div></details>';
   }
   function brancherDiscu(M) {
     var dt = M.querySelector('details.atl-discu'); if (dt) dt.addEventListener('toggle', function () { ST.discuPlie = !dt.open; });
@@ -1274,9 +1316,9 @@
         : 'Redraw this exact card illustration as a crisp high-definition version: keep exactly the same composition, framing, subjects and their positions, colours, lighting and art style; do not add or remove any element. Only recreate fine, clean, sharp detail and remove blur, noise and pixelation. Fill any transparent border seamlessly. No text, no frame.';
       return canBlob(c).then(function (b) {
         return serie(1, 'OpenAI redessine la partie visible en haute définition (fidélité ' + (forte ? 'forte' : 'subtile') + ', 20 à 60 secondes)…',
-          function () { return editer(key, base, pr, { image: b }); },
+          function () { return editer(key, base, pr, { image: b, q: FINIE }); },
           function () { return { fr: (base.fr || '') + ' (redessinée en HD, fidélité ' + (forte ? 'forte' : 'subtile') + ')', prompt: base.prompt, style: base.style, styles: base.styles, cad: { z: 1, dx: 0, dy: 0 }, av: { src: base.id } }; },
-          function () { ST.cmp = true; ST.split = 50; });
+          function () { ST.cmp = true; ST.split = 50; }, FINIE);
       });
     }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
@@ -1316,13 +1358,13 @@
       var fd = new FormData();
       fd.append('model', a.oaiModel()); fd.append('prompt', consigneRet); fd.append('image', blob, 'image.png');
       if (opt.mask) fd.append('mask', opt.mask, 'masque.png');
-      fd.append('size', lg ? '1024x1024' : a.artSize()); fd.append('n', '1'); fd.append('quality', a.oaiQuality());
+      fd.append('size', lg ? '1024x1024' : opt.taille || a.artSize()); fd.append('n', '1'); fd.append('quality', opt.q || (lg ? FINIE : BROUILLON));
       if (lg) { fd.append('background', 'transparent'); fd.append('output_format', 'png'); }
       return fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { authorization: 'Bearer ' + key }, body: fd }).then(lire);
     }).then(function (r) {
       if (!r.res.ok) throw erreurOai(r);
       var d0 = (r.d.data || [])[0] || {};
-      if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', a.priceOne() || TMCost.DEFAUT.images);
+      if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', a.priceOne(opt.q || (lg ? FINIE : BROUILLON)) || TMCost.DEFAUT.images);
       var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
       if (!u) throw new Error('réponse sans image');
       return lg ? a.detourer(u) : u;
@@ -1347,10 +1389,11 @@
   function styleDe(it) { var a = A(); return it.style == null ? '' : it.styles && it.styles.length ? a.stylesText(it.styles) : a.styleText(it.style); }
   function sansStyle(it) { return it.prompt ? it.prompt.replace(/\. Art style:[\s\S]*$/, '') : (it.fr || 'the same scene'); }
   // n essais en parallèle ; fabrique() rend la promesse d'une adresse d'image ; chaque réussite entre dans l'historique.
-  function serie(n, attente, fabrique, fiche, fin) {
+  // q : qualité demandée (gardée avec l'image : « Brouillon » ou non).
+  function serie(n, attente, fabrique, fiche, fin, q) {
     ST.attente = n;
     occupe(true, attente); rendreHist();
-    var calls = []; for (var i = 0; i < n; i++) (function (i) { calls.push(fabrique(i).then(function (url) { ST.attente = Math.max(0, ST.attente - 1); var it = fiche(url, i); it.id = uid(); it.url = url; ajouter(it); rendreHist(); }, function (e) { ST.attente = Math.max(0, ST.attente - 1); rendreHist(); return e instanceof Error ? e : new Error(String(e)); })); })(i);
+    var calls = []; for (var i = 0; i < n; i++) (function (i) { calls.push(fabrique(i).then(function (url) { ST.attente = Math.max(0, ST.attente - 1); var it = fiche(url, i); it.id = uid(); it.url = url; it.q = q || BROUILLON; ajouter(it); rendreHist(); }, function (e) { ST.attente = Math.max(0, ST.attente - 1); rendreHist(); return e instanceof Error ? e : new Error(String(e)); })); })(i);
     return Promise.all(calls).then(function (r) {
       var bad = r.filter(function (x) { return x instanceof Error; });
       ST.attente = 0;
@@ -1384,9 +1427,9 @@
       return Promise.all([canBlob(ci), canBlob(cm)]).then(function (b) {
         var lib = act === 'enlever' ? 'élément enlevé' : act === 'garder' ? 'zone gardée, reste changé' : 'zone changée';
         return serie(n, n === 1 ? 'OpenAI retouche la zone (20 à 60 secondes)…' : 'OpenAI fait ' + n + ' versions de la zone (20 à 60 secondes)…',
-          function () { return editer(key, base, pr, { image: b[0], mask: b[1] }); },
+          function () { return editer(key, base, pr, { image: b[0], mask: b[1], q: qualiteDe(base) }); },
           function () { return { fr: (base.fr || '') + ' (' + lib + (txt ? ' : ' + txt : '') + ')', prompt: base.prompt, style: base.style, styles: base.styles }; },
-          function () { ST.zone = null; if (txt) { ST.discu.push(txt); ST.modif = ''; } });
+          function () { ST.zone = null; if (txt) { ST.discu.push(txt); ST.modif = ''; } }, qualiteDe(base));
       });
     }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
@@ -1422,8 +1465,8 @@
       return canBlob(c).then(function (b) {
         ST.remplit = true; rendreCentre();
         return serie(1, 'OpenAI prolonge l’image dans les zones vides (20 à 60 secondes)…',
-          function () { return editer(key, base, pr, { image: b, mask: b }); },
-          function () { return { fr: (base.fr || '') + ' (prolongée)', prompt: base.prompt, style: base.style, styles: base.styles, cad: { z: 1, dx: 0, dy: 0 } }; });
+          function () { return editer(key, base, pr, { image: b, mask: b, q: qualiteFin(base) }); },
+          function () { return { fr: (base.fr || '') + ' (prolongée)', prompt: base.prompt, style: base.style, styles: base.styles, cad: { z: 1, dx: 0, dy: 0 } }; }, null, qualiteFin(base));
       });
     }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; })
       .then(function (r) { if (ST.remplit) { ST.remplit = false; rendreCentre(); } return r; });
@@ -1554,6 +1597,6 @@
   // Point 159 (habillage 10) : « Peaufiner » du calque d'une image de la carte.
   function ouvrirCouche(id) { open({ couche: id }); }
   window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer,
-    remplir: remplir, remplirCarte: remplirCarte, retoucherCarte: retoucherCarte, noterCadrage: noterCadrage, agrandirEntiere: agrandirEntiere, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
+    remplir: remplir, remplirCarte: remplirCarte, retoucherCarte: retoucherCarte, affiner: affiner, affinerCarte: affinerCarte, affinerHtml: affinerHtml, finir: finir, noterCadrage: noterCadrage, agrandirEntiere: agrandirEntiere, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

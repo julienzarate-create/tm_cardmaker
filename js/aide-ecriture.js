@@ -1484,20 +1484,22 @@ function vignettesZip() {
     return l.length;
   });
 }
-var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality';
+var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model';   // l'ancien réglage de qualité (tm_openai_quality) ne sert plus (point 491)
 var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
 // Prix approximatifs par image (en $), d'après la grille publique d'OpenAI (décembre 2026).
 var OAI_PRICE = { 'gpt-image-2.6-flare': { low: 0.006, medium: 0.02, high: 0.06 }, 'gpt-image-2.6-sunburst': { low: 0.013, medium: 0.053, high: 0.21 } };
 var IMG = { ideas: null, styles: null, items: [], busy: false, vus: { carte: null, styles: [], idees: [] } };
 function oaiModel() { var m = lsGet(LS_OAI_M); return m || 'gpt-image-2.6-flare'; }
-function oaiQuality() { var q = lsGet(LS_OAI_Q); return q === 'low' || q === 'high' ? q : 'medium'; }
-function priceOne(q) { var p = OAI_PRICE[oaiModel()]; return p ? p[q || oaiQuality()] : null; }
+// Point 491 : une illustration est d'abord un BROUILLON (qualité basse) ; « Améliorer cette image » en fait une version finie. Les logos sont
+// dessinés directement en qualité moyenne.
+var QUALITE_LOGO = 'medium';
+function priceOne(q) { var p = OAI_PRICE[oaiModel()]; return p ? p[q || 'low'] : null; }
 var IMG_LAST_N = 4;
 function imagesHtml() {
   var key = lsGet(LS_OAI), p = priceOne();
   var h = '<div class="as-sec">Illustrations</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
-  else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  else h += '<div class="as-muted">Les illustrations arrivent en brouillon, bien moins cher. « Améliorer cette image » redessine celle que tu gardes. Modèle d’image : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   // Session 6, point 204 : on choisit 1 ou 4 illustrations à chaque fois.
   if (IMG.busy) h += '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>';
   // Point 34 (habillage 2) : même ordre que les titres et les textes d'ambiance : le gros lot à gauche, le choix unique à droite.
@@ -1505,18 +1507,19 @@ function imagesHtml() {
     '<button class="as-btn alt" id="as-img-one">' + (IMG.items.length ? '1 autre illustration' : '1 illustration') + coutImg(1, true) + '</button></div>';
   h += '<button class="as-btn alt" id="as-atelier" title="Grande fenêtre : assistant en étapes, retouches cumulables, historique">' + ic('tags/galactic.png') + 'Atelier d’images</button>';
   if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>' + 'Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
-  if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par image + quelques centimes de Claude pour les idées.</div>';
+  if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par brouillon, ' + esc(fmtUsd(priceOne('medium'))) + ' pour en améliorer un, + les idées de Claude.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
-        '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
+        (it.url && it.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') + '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
+        (it.url && it.q === 'low' ? '<div class="as-affiner">' + (it.finit ? '<button class="as-btn as-compact" disabled>' + SPIN + 'Version finie en cours…</button>' : (it.finErr ? '<div class="as-warn">' + esc(it.finErr) + '</div>' : '') + TMAtelier.affinerHtml('data-aff-i="' + i + '" data-aff', 'as-btn as-compact', false)) + '</div>' : '') +
         (it.url ? '<br><button class="as-btn alt as-refine as-compact" data-refine="' + i + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace tout de suite l’illustration de la carte, quelle qu’elle soit, avec son sujet centré et sa luminosité réglée (Ctrl+Z pour annuler).</div>' + revoirHtml('i') + consigneHtml('i');
   }
   // Session 5, point 176 : toutes les images générées, gardées dans ce navigateur (même après fermeture de la page).
   if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>' + ic('icones_interface/images.svg', 1) + 'Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
     var d = new Date(it.t);
-    return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
+    return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte">' + (it.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') + '<button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
       '<b>' + esc(styleName(it.style)) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
       // Point 125 : les mêmes boutons que les images du moment.
       '<br><button class="as-btn alt as-refine as-compact" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button></div>';
@@ -1536,7 +1539,7 @@ function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n
 // Prix d'une illustration (q : qualité ; d'office celle d'un brouillon) et de n illustrations avec leurs idées.
 TMCost.CALCULS.image = function (q) { var p = priceOne(q); return p != null ? p : TMCost.DEFAUT.images; };
 TMCost.CALCULS.illustrations = function (n, idees) { return TMCost.CALCULS.image() * n + (idees ? TMCost.moyenne('idees') : 0); };
-function coutImg(n, withIdeas) { return ' ' + TMCost.indice('images', 1, ['illustrations', n, !!withIdeas]); }
+function coutImg(n, withIdeas, q) { return ' ' + (q ? TMCost.indice('images', n, ['image', q]) : TMCost.indice('images', 1, ['illustrations', n, !!withIdeas])); }
 function fmtUsd(v) { return TMCost.format(v); }   // audit C3
 // Prix écrits dans des phrases ou des bulles (pas sur un bouton) : la colonne est refaite quand le niveau de modèle change (point 490).
 document.addEventListener('tm-niveau', function () { if (tab === 'wri') renderWritingKeep(); });
@@ -1702,7 +1705,7 @@ function logoHtml() {
   h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-want" placeholder="Je veux (facultatif) : une fusée, des tons bleus…">' + esc(LOGO.want) + '</textarea>' + mic('logo-want') + '</div>';
   h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-avoid" placeholder="Je ne veux pas (facultatif) : pas de planète, pas de rouge…">' + esc(LOGO.avoid) + '</textarea>' + mic('logo-avoid') + '</div>';
   h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
-  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
+  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false, QUALITE_LOGO) + '</button>';
   if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
     return '<div class="as-img as-logo">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
       (it.p ? '<span class="as-muted">' + esc(it.lien ? it.lien + ' · ' : '') + esc(logoLib(it.p)) + '</span>' : '') +
@@ -1808,10 +1811,26 @@ function wireImages(box) {
   box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))], { proposition: true }); }; });
   box.querySelectorAll('[data-gal]').forEach(function (im) { im.onclick = function () { galGet(im.getAttribute('data-gal')).then(function (rec) { if (rec) useImage(rec, { proposition: true }); else wst('Image introuvable.', true); }); }; });
   box.querySelectorAll('[data-gal-del]').forEach(function (b) { b.onclick = function () { galDel(b.getAttribute('data-gal-del')); }; });
+  box.querySelectorAll('[data-aff]').forEach(function (b) { b.onclick = function () { affinerProposition(IMG.items[Number(b.getAttribute('data-aff-i'))], b.getAttribute('data-aff')); }; });
   var gb = $('as-gal-box'); if (gb) gb.ontoggle = function () { GAL.open = gb.open; };
   box.querySelectorAll('[data-refine]').forEach(function (b) { b.onclick = function () { if (window.TMAtelier) TMAtelier.open(IMG.items[Number(b.getAttribute('data-refine'))]); }; });
   box.querySelectorAll('[data-gal-ref]').forEach(function (b) { b.onclick = function () { galGet(b.getAttribute('data-gal-ref')).then(function (rec) { if (rec && window.TMAtelier) TMAtelier.open(rec); else if (!rec) wst('Image introuvable.', true); }); }; });
   var at = $('as-atelier'); if (at) at.onclick = function () { if (window.TMAtelier) TMAtelier.open(null); };
+}
+// Point 491 : version finie d'un brouillon de la liste. Elle se range juste après lui (rien n'est perdu) ; si ce brouillon est sur la carte,
+// elle prend sa place, avec le même cadrage et la même lumière.
+function affinerProposition(it, q) {
+  if (!it || !it.url || it.finit) return Promise.resolve(false);
+  if (!lsGet(LS_OAI)) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
+  var liste = IMG.items, cid = carteId() || '';
+  it.finit = true; it.finErr = ''; renderWritingKeep(); wst('OpenAI dessine la version finie du brouillon (20 à 90 secondes)…');
+  return TMAtelier.finir(it, q).then(function (url) {
+    var n = { url: url, fr: it.fr, prompt: it.prompt, style: it.style, styles: it.styles, sujet: it.sujet, q: q };
+    galAdd(n); liste.splice(liste.indexOf(it) + 1, 0, n);
+    var l = (carteId() || '') === cid && E.artLayer && E.artLayer();
+    if (l && it.id && l._atlId === it.id) { TMAtelier.noterCadrage(it); if (it.cad) n.cad = { z: it.cad.z, dx: it.cad.dx, dy: it.cad.dy }; if (it.lum) n.lum = { l: it.lum.l, c: it.lum.c, v: it.lum.v }; useImage(n, { proposition: !n.cad }); if (window.TMOptim) TMOptim.imageRetouchee(n); }
+    wst('Version finie prête' + (n.id ? ' et posée sur la carte' : '') + '. Le brouillon reste juste avant.'); return true;
+  }, function (e) { it.finErr = (e && e.message) || String(e); wst(it.finErr, true); return false; }).then(function (ok) { delete it.finit; renderWritingKeep(); return ok; });
 }
 // Point 112 (habillage 6) : les fonctions de cadrage acceptent un modèle de carte (tpl) pour dessiner l'illustration d'une
 // carte de série générée en arrière-plan, avant qu'elle ne soit ouverte (sinon : modèle de la carte à l'écran).
@@ -1871,7 +1890,7 @@ function images(newIdeas, n, autoUse, consigne) {
     return Promise.all(items.map(function (it, i) {
       var idea = ids[i] || ids[0];
       var prompt = idea.prompt + '. Art style: ' + styleText(it.style) + '. ' + artRules();
-      return drawOne(key, prompt).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+      return drawOne(key, prompt).then(function (url) { it.url = url; it.q = 'low'; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
     var bad = items.filter(function (x) { return !x.url; }), ok = items.filter(function (x) { return x.url; });
@@ -1965,7 +1984,7 @@ function drawOne(key, prompt, size, opts) {
   });
 }
 function drawOne0(key, prompt, size, opts) {
-  var model = oaiModel(), q = (opts && opts.quality) || oaiQuality(), tr = !!(opts && opts.transparent);
+  var model = oaiModel(), tr = !!(opts && opts.transparent), q = (opts && opts.quality) || (tr ? QUALITE_LOGO : 'low');
   function go(withQ) {
     var body = { model: model, prompt: prompt, n: 1, size: size || artSize() };
     if (withQ) body.quality = q;
@@ -1990,7 +2009,7 @@ function drawOne0(key, prompt, size, opts) {
       throw new Error(m);
     }
     var d0 = (r.d.data || [])[0] || {};
-    if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne(q || undefined) || TMCost.DEFAUT.images);   // point 267 : prix de la qualité réellement demandée
+    if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne(q || 'medium') || TMCost.DEFAUT.images);   // point 267 : prix de la qualité réellement demandée
     var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
     if (!u) throw new Error('réponse sans image');
     return opts && opts.transparent ? detourer(u) : u;
@@ -2019,6 +2038,7 @@ function useImage(it, opts) {
     if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
     // Point 179 : l'idée et la description de l'image restent attachées à elle, pour les prochains titres et textes.
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }
+    if (aLayers[ok] && it.q === 'low') aLayers[ok]._brouillon = true;   // point 491 : champ facultatif du RAW, seulement pour un brouillon
     // Point 142 : cadrage fait dans l'Atelier (déplacer, zoomer, dézoomer) appliqué tel quel sur la carte.
     if (aLayers[ok] && it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)) cadApply(aLayers[ok], it.cad);
     // Point 148 : image agrandie par IA : la pastille dpi de la carte le dit (jamais confondue avec une vraie haute résolution).
@@ -2094,7 +2114,7 @@ function galLoad() {
     var out = [], q = db.transaction('img').objectStore('img').openCursor();
     q.onsuccess = function (e) {
       var c = e.target.result;
-      if (c) { var v = c.value; out.push({ id: v.id, thumb: v.thumb, fr: v.fr, prompt: v.prompt, style: v.style, t: v.t }); c.continue(); return; }
+      if (c) { var v = c.value; out.push({ id: v.id, thumb: v.thumb, fr: v.fr, prompt: v.prompt, style: v.style, t: v.t, q: v.q }); c.continue(); return; }
       // Une image ajoutée pendant la lecture (galAdd) est gardée : la lecture ne l'écrase pas.
       var have = {}; out.forEach(function (x) { have[x.id] = 1; });
       GAL.list = GAL.list.filter(function (x) { return !have[x.id]; }).concat(out).sort(function (a, b) { return b.t - a.t; });
@@ -2118,11 +2138,11 @@ function galThumb(url) {
 function galAdd(it) {
   if (!it || !it.url) return;
   galThumb(it.url).then(function (thumb) {
-    var rec = { id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', style: it.style, t: Date.now() };
+    var rec = { id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', style: it.style, t: Date.now(), q: it.q };
     return galDb().then(function (db) {
       var tx = db.transaction('img', 'readwrite'), os = tx.objectStore('img');
       os.put(rec);
-      GAL.list.unshift({ id: rec.id, thumb: thumb, fr: rec.fr, prompt: rec.prompt, style: rec.style, t: rec.t });
+      GAL.list.unshift({ id: rec.id, thumb: thumb, fr: rec.fr, prompt: rec.prompt, style: rec.style, t: rec.t, q: rec.q });
       while (GAL.list.length > GAL_MAX) os.delete(GAL.list.pop().id);
       tx.oncomplete = function () { if (tab === 'wri') renderWritingKeep(); };
       setTimeout(function () { if (tab === 'wri') renderWritingKeep(); }, 0);
@@ -2149,7 +2169,7 @@ function keysSection() {
     '<div class="smod-label" style="margin:8px 0 4px">Clé OpenAI : illustrations, avis ChatGPT et propositions de « Optimiser »</div>' +
     '<input class="as-in" id="key-openai" type="password" autocomplete="off" placeholder="sk-…"><div data-niveaux-de="chatgpt"></div>' +
     '<div class="smod-row" style="margin-top:6px"><span class="smod-label">Modèle d’image</span><select class="as-in" id="key-oai-model" style="width:60%"></select></div>' +
-    '<div class="smod-row"><span class="smod-label">Qualité d’image</span><select class="as-in" id="key-oai-q" style="width:60%"><option value="low">Basse</option><option value="medium">Moyenne</option><option value="high">Haute</option></select></div>' +
+    '<div class="smod-label">Qualité des images : les illustrations arrivent en brouillon (qualité basse, bien moins chère), puis « Améliorer cette image » redessine celle que tu gardes en qualité moyenne ou haute. Le brouillon n’est pas perdu.</div>' +
     '<div class="smod-row"><span class="smod-label">Autre modèle (nom exact)</span><input class="as-in" id="key-oai-custom" style="width:60%" placeholder="facultatif"></div>' +
     '<div class="smod-row"><button class="smod-btn" id="key-save">Enregistrer</button><button class="smod-btn" id="key-forget">Effacer les clés</button></div>' +
     '<div class="smod-label" id="key-msg">Les clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.</div>';
@@ -2158,9 +2178,9 @@ function keysSection() {
     var sh = S(), c = $('key-claude').value.trim(), o = $('key-openai').value.trim(), cu = $('key-oai-custom').value.trim();
     if (sh) { if (c) lsSet(sh.lsKey, c); else try { localStorage.removeItem(sh.lsKey); } catch (e) { console.warn("[TM]", e); } }
     if (o) lsSet(LS_OAI, o); else try { localStorage.removeItem(LS_OAI); } catch (e) { console.warn("[TM]", e); }
-    lsSet(LS_OAI_M, cu || $('key-oai-model').value); lsSet(LS_OAI_Q, $('key-oai-q').value);
+    lsSet(LS_OAI_M, cu || $('key-oai-model').value);
     $('key-msg').textContent = '✅ Enregistré : clé Claude ' + (c ? 'présente' : 'absente') + ', clé OpenAI ' + (o ? 'présente' : 'absente') + '.';
-    syncKeyFields(); if (tab === 'wri') renderWritingKeep();
+    syncKeyFields(); TMCost.rafraichir(); if (tab === 'wri') renderWritingKeep();
   };
   $('key-forget').onclick = function () {
     var sh = S(); try { if (sh) localStorage.removeItem(sh.lsKey); localStorage.removeItem(LS_OAI); } catch (e) { console.warn("[TM]", e); }
@@ -2176,7 +2196,7 @@ function fillKeys() {
   var m = oaiModel();
   $('key-oai-model').innerHTML = Object.keys(OAI_MODELS).map(function (k) { return '<option value="' + k + '">' + esc(OAI_MODELS[k]) + '</option>'; }).join('') +
     (OAI_MODELS[m] ? '' : '<option value="' + esc(m) + '">' + esc(m) + '</option>');
-  $('key-oai-model').value = m; $('key-oai-q').value = oaiQuality(); $('key-oai-custom').value = '';
+  $('key-oai-model').value = m; $('key-oai-custom').value = '';
 }
 // Les champs de clé des autres fenêtres (import, équilibrage, générateur) suivent.
 function syncKeyFields() { var sh = S(); ['imp-key', 'eq-key', 'gen-key'].forEach(function (id) { if ($(id) && sh) $(id).value = lsGet(sh.lsKey) || ''; }); }
@@ -2228,7 +2248,7 @@ function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHist
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
 var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
-  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
+  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
   try { if (!E || !E.balanceInput || !TB()) return null; lireEquil(); var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
