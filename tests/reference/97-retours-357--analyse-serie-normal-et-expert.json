@@ -97,7 +97,7 @@
    "dont Vénus | limite : 1,5 carte | OK | 0 carte, 0 %, officiel 0 à 4,1 % | ignorer",
    "dont badges | limite : 1,5 carte | Pas assez : −6,2 pts | encore 0,4 pts pour passer au vert | 0 carte, 0 %, officiel 6,2 à 12,3 % | Créer 1 carte | ignorer",
    "dont début de partie | limite : 1,5 carte | OK | 0 carte, 0 %, officiel 2,9 à 4,5 % | ignorer",
-   "dont milieu de partie | limite : 1,5 carte | Trop : +30,4 pts | encore 24,6 pts pour passer au vert | 11 cartes, 42,3 %, officiel 7 à 11,9 % | Retirer ou déplacer ce prérequis sur 7 cartes | ignorer",
+   "dont milieu de partie | limite : 1,5 carte | Trop : +30,4 pts | encore 24,6 pts pour passer au vert | 11 cartes, 42,3 %, officiel 7 à 11,9 % | Retirer ce prérequis de 7 cartes | ignorer",
    "dont fin de partie | limite : 1,5 carte | OK | 0 carte, 0 %, officiel 3 à 5,5 % | ignorer",
    "Prérequis maximum | limite : 1,5 carte | OK | 1 carte, 3,8 %, officiel 4,7 à 5,9 % | ignorer",
    "dont température | limite : 1,5 carte | OK | 0 carte, 0 %, officiel 1,2 à 2,5 % | ignorer",

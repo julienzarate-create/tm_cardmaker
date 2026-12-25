@@ -1,0 +1,88 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "affiche": [
+   "Carte rouge, badges Science et Terre, environ 6 M€, piocher 2 cartes, prérequis : Température maximum de −28 à −18 °C.",
+   "Corrige : Cartes rouges Coût moyen Font piocher des cartes Cartes qui piochent quand on les joue Cartes piochées par carte Badge Science Coût 0 à 9 M€ Prérequis maximum Ressources, cartes Badge Terre Cartes Science qui piochent 3 badges ou plus Coût moyen des cartes Événement Coût moyen des cartes Science Coût moyen des cartes Terre Prérequis maximum : température Cartes Événement qui piochent Prérequis maximum : début de partie Cartes Terre qui piochent",
+   "Pour la créer d’un clic, ouvre l’analyse depuis la bande de ta série."
+  ],
+  "boucle": {
+   "compteurs": [
+    "Idée 1 sur 10",
+    "Idée 2 sur 10",
+    "Idée 3 sur 10",
+    "Idée 4 sur 10",
+    "Idée 5 sur 10",
+    "Idée 6 sur 10",
+    "Idée 7 sur 10, proche d’une idée déjà montrée",
+    "Idée 8 sur 10, proche d’une idée déjà montrée",
+    "Idée 9 sur 10, proche d’une idée déjà montrée",
+    "Idée 10 sur 10, proche d’une idée déjà montrée",
+    "Idée 1 sur 10"
+   ],
+   "differentes": 10,
+   "message": "Tu as fait le tour des 10 idées : on reprend la première. Les autres abîmeraient surtout : Coût 10 à 19 M€, 2 badges, Prérequis minimum. Pour corriger autre chose, passe par les solutions ci-dessous.",
+   "n": 10,
+   "retour": true
+  },
+  "sansMaximum": {
+   "cause": [
+    "max-temperature-milieu",
+    "max-oxygene-milieu",
+    "max-venus-milieu"
+   ],
+   "maximums": 3,
+   "minimums": 4,
+   "n": true,
+   "stats": [
+    "r:min 61 ok",
+    "r:max 8 ok",
+    "m:max-debut 1 ok",
+    "m:max-milieu 1 bad",
+    "m:max-fin 4 warn"
+   ]
+  },
+  "serre": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ]
+ }
+}

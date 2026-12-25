@@ -169,6 +169,7 @@ function tick() {
   try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
   var bg = (TB().bgState ? JSON.stringify(TB().bgState()) : '') + (window.TMAvisGPT ? JSON.stringify(TMAvisGPT.etat()) : '');
   var sig = JSON.stringify(inp) + '|' + bg + '|' + bal.uses + '|' + bal.count + '|' + JSON.stringify(bal.adj) + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_eq_expert') || '') + (lsGet('tm_eq_unites_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
+  if (E.alertePrerequis) sig += '|' + E.alertePrerequis();
   if (sig === lastSig) return;
   lastSig = sig;
   renderBalance(inp);
@@ -349,6 +350,7 @@ function deepHtml() {
   var b = TB().bgState ? TB().bgState() : {}, prix = window.TMCost ? TMCost.indice('equilibrage') : '', h = '';
   // Point 135 (habillage 9, audit E3) : « Avis Claude » et « Avis ChatGPT » côte à côte (une colonne chacun) ; « Clarté du
   // texte » en dessous, pleine largeur.
+  var al = E.alertePrerequis ? E.alertePrerequis() : ''; if (al) h += '<div class="as-status err">' + esc(al) + '</div>';   // point 460
   h += '<div class="as-avis-duo"><div class="as-avis-col">';
   // Point 141 : deux avis, deux angles : « Avis Claude » (analyste chiffré) et « Avis ChatGPT » (joueur pro à la table).
   if (b.busy) h += '<div class="as-deep-row"><button class="as-btn" id="as-deep-see" title="Voir où en est l’avis"><span class="as-spin"></span>Avis de Claude en cours…</button>' +

@@ -1,0 +1,24 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "debut": [
+   "Cartes mortes en fin de partie : Trop de prérequis maximum de début de partie : une fois le maximum dépassé, ces cartes ne se jouent plus jamais."
+  ],
+  "fin": [
+   "Cartes mortes en fin de partie : Trop de prérequis maximum de fin de partie : une fois le maximum dépassé, ces cartes ne se jouent plus jamais."
+  ],
+  "lesDeux": [
+   "Cartes mortes en fin de partie : Trop de prérequis maximum : une fois le maximum dépassé, ces cartes ne se jouent plus jamais.",
+   "Prérequis trop durs : Trop de cartes avec un prérequis minimum : elles resteront longtemps en main avant d’être jouables."
+  ],
+  "maximum": [
+   "Cartes mortes en fin de partie : Trop de prérequis maximum : une fois le maximum dépassé, ces cartes ne se jouent plus jamais."
+  ],
+  "minimum": [
+   "Prérequis trop durs : Trop de cartes avec un prérequis minimum : elles resteront longtemps en main avant d’être jouables."
+  ],
+  "oxygene": [
+   "Partie trop courte : Trop de crans (g:oxygene) : 210 crans, il en faudrait 10. La partie finira en moins de générations, et rien dans le jeu ne la freine."
+  ]
+ }
+}

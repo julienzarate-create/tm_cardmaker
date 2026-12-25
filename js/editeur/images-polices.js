@@ -111,6 +111,7 @@ function userImageLoaded() {
               if (newLayers[0]._place) base._place = 1; else delete base._place;   // « Optimiser la place »
               if (typeof newLayers[0]._prixCible === "number" && isFinite(newLayers[0]._prixCible)) { base._prixCible = newLayers[0]._prixCible; base._autoCost = false; } else delete base._prixCible;   // point 79 (habillage 5)
               if (typeof newLayers[0]._consigne === "string" && newLayers[0]._consigne) base._consigne = newLayers[0]._consigne; else delete base._consigne;   // effet attendu (carte préparée par l'analyse)
+              if (Array.isArray(newLayers[0]._horsCompte) && newLayers[0]._horsCompte.length) base._horsCompte = newLayers[0]._horsCompte; else delete base._horsCompte;   // point 465
               newLayers.shift(); jj = 0; if (!newLayers.length) break;
             }
             if ((newLayers[jj].type === "userFile") || (newLayers[jj].type === "embedded")) {

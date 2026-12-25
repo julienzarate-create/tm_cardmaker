@@ -9,15 +9,15 @@
   "deux": [
    "Ajouter 13 PV fixes en tout, sur 13 cartes",
    "Retirer le badge Plante de 10 cartes",
-   "Changer le badge Plante en Science sur 1 carte",
    "Créer 13 cartes avec des PV",
    "Créer 13 cartes à 0-9 M€",
-   "Retirer ou déplacer le prérequis minimum de milieu de partie de 7 cartes",
+   "Retirer le prérequis minimum de milieu de partie de 7 cartes",
    "Créer 7 cartes qui gagnent des ressources",
    "Retirer le badge Construction de 4 cartes",
    "Retirer un badge à 3 cartes à 2 badges",
    "Créer 4 cartes à 2 types d’effets",
    "Retirer 3 crans d’oxygène sur 3 cartes",
+   "Créer 3 cartes qui baissent l’oxygène de 1 cran",
    "Créer 2 cartes avec 2 de production de chaleur",
    "Créer 3 cartes bleues",
    "Créer 2 cartes avec un badge Espace",
@@ -30,15 +30,15 @@
   "dix": [
    "Ajouter 13 PV fixes en tout, sur 13 cartes",
    "Retirer le badge Plante de 10 cartes",
-   "Changer le badge Plante en Science sur 1 carte",
    "Créer 13 cartes avec des PV",
    "Créer 13 cartes à 0-9 M€",
-   "Retirer ou déplacer le prérequis minimum de milieu de partie de 7 cartes",
+   "Retirer le prérequis minimum de milieu de partie de 7 cartes",
    "Créer 7 cartes qui gagnent des ressources",
    "Retirer le badge Construction de 4 cartes",
    "Retirer un badge à 3 cartes à 2 badges",
    "Créer 4 cartes à 2 types d’effets",
    "Retirer 3 crans d’oxygène sur 3 cartes",
+   "Créer 3 cartes qui baissent l’oxygène de 1 cran",
    "Créer 2 cartes avec 2 de production de chaleur",
    "Créer 3 cartes bleues",
    "Créer 2 cartes avec un badge Espace",
@@ -57,7 +57,7 @@
   "preparees": [
    [
     6,
-    "Seulement des PV par badge, sans prérequis"
+    "Seulement des PV, sans prérequis"
    ],
    [
     6,
@@ -65,7 +65,7 @@
    ],
    [
     6,
-    "Seulement des PV par tuile, sans prérequis"
+    "Seulement des PV, sans prérequis"
    ],
    [
     6,
@@ -73,15 +73,15 @@
    ],
    [
     6,
-    "Seulement des PV, sans prérequis"
+    "Seulement des PV par tuile, sans prérequis"
    ],
    [
     6,
-    "Seulement des PV, prérequis : Température maximum de −16 à −6 °C"
+    "Gain de M€, en baissant l’oxygène de 1 cran, prérequis : Badges"
    ],
    [
     6,
-    "Seulement des PV, prérequis : Océans minimum de 6 à 9 tuiles"
+    "Gain de M€, en baissant l’oxygène de 1 cran, prérequis : Badges"
    ],
    [
     6,
@@ -89,7 +89,11 @@
    ],
    [
     6,
-    "Seulement des PV, sans prérequis"
+    "Seulement des PV par badge, sans prérequis"
+   ],
+   [
+    6,
+    "Seulement des PV par badge, sans prérequis"
    ],
    [
     6,
@@ -98,10 +102,6 @@
    [
     6,
     "Seulement des PV, sans prérequis"
-   ],
-   [
-    6,
-    "Seulement des PV par badge, sans prérequis"
    ],
    [
     6,
@@ -113,20 +113,20 @@
    "avant": 15,
    "memesObjets": true
   },
-  "si": "Si tu fais ça | 29 → 40 statistiques dans le vert sur 55. | 10 cartes à retoucher, 13 cartes à créer. | Badge Plante | ✘ → ✔ | Coût 0 à 9 M€ | ✘ → ≈ | 2 badges | ✘ → ✔ | Coût moyen | ≈ → ✔ | Badge Construction | ✘ → ≈ | 1 badge | ≈ → ✔ | Badge Espace | ≈ → ✔ | Badge Terre | ≈ → ✔ | Cartes piochées par carte | ≈ → ✔ | Badge Science | ≈ → ✔ | 3 badges ou plus | ≈ → ✔ | Font piocher des cartes | ≈ → ✔ | Action ou effet | ≈ → ✔ | Paramètre Oxygène | ✘ → ≈ | Cartes rouges | ≈ → ✔ | Badge Microbe | ≈ → ✔ | Coût 20 à 29 M€ | ✔ → ≈ | 10 statistiques qui bougent sans changer de couleur | 2 cartes rouges Science + Énergie, 0 à 9 M€, piocher 2 cartes | 2 cartes vertes Espace + Terre, 0 à 9 M€, production de chaleur | 1 carte rouge Animal + Cité, 0 à 9 M€, gain de M€ | 1 carte bleue Terre + Jovien, 0 à 9 M€, une action qui fait piocher | 1 carte bleue Jovien + Énergie, 0 à 9 M€, un effet permanent | 1 carte verte Espace + Terre, 0 à 9 M€, seulement des PV par badge | 1 carte verte Espace + Science, 0 à 9 M€, production de M€, prérequis : température maximum de −16 à −6 °C | 1 carte bleue Espace + Animal, 0 à 9 M€, une action qui pose des animaux | 1 carte bleue Science + Vénus, 0 à 9 M€, une action, prérequis : température minimum de −28 à −18 °C | 1 carte bleue sans badge, 0 à 9 M€, une action, prérequis : océans minimum de 6 à 9 tuiles | 1 carte verte Espace + Vénus, 0 à 9 M€, production de M€, prérequis : température minimum de −4 à +8 °C | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,40 €",
+  "si": "Si tu fais ça | Note de la série : 7,3 → 8,2 / 10 | 29 → 41 statistiques dans le vert sur 55. | 10 cartes à retoucher, 13 cartes à créer. | Badge Plante | ✘ → ✔ | Coût 0 à 9 M€ | ✘ → ≈ | Coût moyen | ≈ → ✔ | 2 badges | ✘ → ✔ | Badge Construction | ✘ → ≈ | Cartes vertes | ✘ → ≈ | Paramètre Oxygène | ✘ → ✔ | 1 badge | ≈ → ✔ | Badge Espace | ≈ → ✔ | Badge Science | ≈ → ✔ | Badge Terre | ≈ → ✔ | Cartes rouges | ≈ → ✔ | 3 badges ou plus | ≈ → ✔ | Font piocher des cartes | ≈ → ✔ | Action ou effet | ≈ → ✔ | Cartes piochées par carte | ≈ → ✔ | Badge Microbe | ≈ → ✔ | Coût 20 à 29 M€ | ✔ → ≈ | 7 statistiques qui bougent sans changer de couleur | 3 cartes bleues Jovien + Énergie, 0 à 9 M€, une action ou un effet (pioche, action) | 1 carte verte Espace + Science, 0 à 9 M€, production de chaleur | 1 carte rouge Science + Jovien, 0 à 9 M€, piocher 2 cartes | 1 carte rouge Science + Énergie, 0 à 9 M€, gain de M€, en baissant l’oxygène de 1 cran | 1 carte rouge Espace + Terre, 0 à 9 M€, gain de M€, en baissant l’oxygène de 1 cran | 1 carte rouge Science, 0 à 9 M€, gain de M€, en baissant l’oxygène de 1 cran | 1 carte bleue Espace + Terre, 0 à 9 M€, une action | 1 carte verte Espace + Terre, 0 à 9 M€, production de chaleur | 1 carte verte Espace + Terre, 0 à 9 M€, production de M€, prérequis : température minimum de −28 à −18 °C | 1 carte verte Espace + Science, 0 à 9 M€, production de M€, prérequis : badges | 1 carte bleue Énergie + Animal, 0 à 9 M€, une action | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,40 €",
   "siVide": "Si tu fais ça | Coche une ou plusieurs solutions : tu verras ici ta série après.",
   "six": [
    "Ajouter 13 PV fixes en tout, sur 13 cartes",
    "Retirer le badge Plante de 10 cartes",
-   "Changer le badge Plante en Science sur 1 carte",
    "Créer 13 cartes avec des PV",
    "Créer 13 cartes à 0-9 M€",
-   "Retirer ou déplacer le prérequis minimum de milieu de partie de 7 cartes",
+   "Retirer le prérequis minimum de milieu de partie de 7 cartes",
    "Créer 7 cartes qui gagnent des ressources",
    "Retirer le badge Construction de 4 cartes",
    "Retirer un badge à 3 cartes à 2 badges",
    "Créer 4 cartes à 2 types d’effets",
    "Retirer 3 crans d’oxygène sur 3 cartes",
+   "Créer 3 cartes qui baissent l’oxygène de 1 cran",
    "Créer 2 cartes avec 2 de production de chaleur",
    "Créer 3 cartes bleues",
    "Créer 2 cartes avec un badge Espace",

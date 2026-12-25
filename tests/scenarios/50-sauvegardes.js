@@ -267,6 +267,15 @@ const CONSTRUIRE = {
       TMNum.changeSerie('S'); TMNum.changeNumero(5); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
       if (!l._pm || l._pm.h === undefined || !l._uf) throw new Error('réglages absents du témoin');
     });
+  },
+  // Points 465 et 466 (25 décembre) : carte sortie du compte d'une statistique (base._horsCompte), icône Oxygène qui baisse.
+  'hors-compte-serie': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('red_normal'); T.clic('tiles/ocean'); const o = T.clic('globalparameters/oxygen'); TMErgo.toggleSm(o, 'neg');
+      T.habiller(9, 'Marée réglable', 'La mer attend son heure'); TMNum.changeSerie('S'); TMNum.changeNumero(6); T.deselectionner();
+      aLayers.dragdropdiv0._horsCompte = ['g:ocean']; drawProject(); saveToHistory(); autoSaveImmediately();
+      if (!aLayers[o]._sm.neg || !/_horsCompte/.test(lastAutoSave)) throw new Error('réglages absents du témoin');
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);
