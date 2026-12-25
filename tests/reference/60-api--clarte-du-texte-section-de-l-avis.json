@@ -26,8 +26,8 @@
    "- Placez la tuile Mine sur une zone offrant un bonus d'acier ou de titane, adjacent à l'une de vos tuiles [Carrière]"
   ],
   "lexiqueEnvoye": {
-   "modele": true,
-   "titre": true
+   "modele": false,
+   "titre": false
   },
   "officiellesSignaleesATort": [
    "Action : Dépensez 1 M€ pour révéler et défausser la première carte de la pioche. Si cette carte a un symbole Microbe, placez 1 symbole science sur cette carte",

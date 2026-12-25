@@ -437,11 +437,10 @@ var TMClarte = (function () {
   }
   function sectionAvis(cl, qui) {
     qui = MOTEURS[qui] ? qui : 'claude';
-    var c = avisCourant(cl, qui), h = '<div class="eq-sec cl-sec" data-cl-sec="' + qui + '"><div class="eq-lab">✍️ Clarté du texte';
-    if (!c) {
-      h += '</div><p class="eq-muted">Cet avis ne relisait pas encore le texte de la carte.</p>';
-      return h + boutonVerifier(qui, 'Vérifier la clarté du texte') + '</div>';
-    }
+    var c = avisCourant(cl, qui);
+    if (!c) return '<div class="eq-sec cl-sec ad-ligne" data-cl-sec="' + qui + '">' + TMAvisDemande.ligne('✍️ Clarté du texte', AVBUSY[qui] ? TMAvisDemande.attente(qui, 'relit le texte de la carte…')
+      : '<button class="btn btn-g" type="button" data-cla="verifier"' + (carteEnCours() ? '' : ' disabled') + '>Vérifier la clarté du texte' + prix(qui) + '</button>', AVERR[qui]) + '</div>';   // point 492 : à la demande
+    var h = '<div class="eq-sec cl-sec" data-cl-sec="' + qui + '"><div class="eq-lab">✍️ Clarté du texte';
     var bon = c.verdict === 'clair' || aProposer(c);
     h += ' <span class="eq-style ' + (bon ? 'good' : 'low') + '">' + (bon ? 'Texte clair' : 'À revoir') + '</span></div>';
     if (bon) h += '<p>' + esc(c.remarques || 'Le texte est clair, court et écrit comme sur les cartes officielles.') + '</p>';
@@ -485,42 +484,19 @@ var TMClarte = (function () {
     if (AVBUSY[qui] || !carteEnCours()) return;
     var st = ST[qui];
     AVBUSY[qui] = true; AVERR[qui] = ''; st.abort = new AbortController(); majSection(qui);
-    var s0 = sig(), j0 = window.TMErgo && TMErgo.jeuSig ? TMErgo.jeuSig() : s0;
+    var s0 = sig(), ss = TMAvisDemande.sigs();
     demandeAvis(qui).then(function (r) {
       var c = nettoyerAvis(r); if (!c) throw new Error('Réponse illisible, réessaie.');
       AV[qui] = { sig: s0, cl: c };
-      try { if (window.TMAvisDernier && TMAvisDernier.completer) TMAvisDernier.completer(qui, 'clarity', c, [j0, s0]); } catch (e) { console.warn('[TM]', e); }
+      TMAvisDemande.ranger(qui, 'clarity', function (res) { res.clarity = c; }, ss);
     }).catch(function (e) { if (!(e && e.name === 'AbortError')) AVERR[qui] = (e && e.message) || 'Erreur inconnue.'; })
       .then(function () { AVBUSY[qui] = false; st.abort = null; majSection(qui); });
   }
   function demandeAvis(m) {
-    var c = contenuCarte(ST[m]), schema = { type: 'object', additionalProperties: false, required: ['clarity'], properties: { clarity: schemaAvis() } };
-    var cons = 'Tu es rédacteur officiel des cartes Terraforming Mars en français. On te donne une carte (image et liste de ses calques).\n' + consigneAvis();
-    var question = lexique() + '\n\nRelis le texte de cette carte (champ "clarity").';
-    var lire = function (o) { return o && o.clarity; };
-    if (m === 'gpt') {
-      if (!window.TMAvisGPT || !TMAvisGPT.appelerJson) return Promise.reject(new Error('Le module ChatGPT n’est pas chargé.'));
-      var contenu = [];
-      if (c.b64) contenu.push({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + c.b64 } });
-      contenu.push({ type: 'text', text: c.texte + '\n\n' + question });
-      return TMAvisGPT.appelerJson(cons, contenu, schema, 'clarte_avis', 'clarte', ST[m].abort.signal).then(lire);
-    }
-    var sh = window.TMImport && TMImport.shared, key = window.TMImport ? TMImport.cle() : '';
-    if (!sh || !key) return Promise.reject(new Error('Ajoute ta clé API Anthropic (⚙️ Paramètres → Clés API).'));
-    var model = TMNiveaux.modele('claude', 'clarte');
-    var parts = [];
-    if (c.b64) parts.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: c.b64 } });
-    parts.push({ type: 'text', text: c.texte });
-    return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: 'medium', signal: ST[m].abort.signal,
-      system: function () { return cons; }, schema: function () { return schema; },
-      content: function (avec) { return parts.concat([{ type: 'text', text: question + (avec ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(schema)) }]); } })
-      .then(function (r) {
-        if (!r.res.ok) throw TMErreurApi.erreur('claude', r.res.status, r.data);
-        sh.addStats(TMCost.appel('clarte', model, r.data.usage));
-        if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de répondre.');
-        var text = (r.data.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join('');
-        try { return lire(sh.extractJson(text)); } catch (e) { throw new Error('Réponse de Claude illisible. Réessaie.'); }
-      });
+    return TMAvisDemande.appel(m, { nom: 'clarte_avis', genre: 'clarte', signal: ST[m].abort.signal,
+      schema: { type: 'object', additionalProperties: false, required: ['clarity'], properties: { clarity: schemaAvis() } },
+      consigne: 'Tu es rédacteur officiel des cartes Terraforming Mars en français. On te donne une carte (image et liste de ses calques).\n' + consigneAvis(),
+      question: lexique() + '\n\nRelis le texte de cette carte (champ "clarity").' }).then(function (o) { return o && o.clarity; });
   }
   // Branche les boutons des sections « Clarté du texte » d'une fenêtre d'avis. cl = champ « clarity » de l'avis affiché.
   function brancherSection(box, qui, cl) {

@@ -147,4 +147,41 @@ module.exports = [
     page.evaluate(i => { TMExportSerie.enZip([i], 'ESSAI'); }, id).catch(() => {}); await page.waitForSelector('.tm-dialogue'); out.dialogue = await page.evaluate(() => document.querySelector('.tm-dialogue').innerText.split('\n').filter(Boolean)); await page.evaluate(() => [...document.querySelectorAll('.tm-dialogue button')].find(b => b.textContent === 'Annuler').click());
     out.demandes = demandes.filter(x => /images/.test(x)); return out;
   } },
+  // 492 : avis courts. Rien de Composition, Iconographie ou Clarté dans l'envoi d'office ; un bouton par partie, avec son prix, chez l'IA de l'avis ;
+  // la réponse reste dans l'avis (fenêtre rouverte, page rechargée). Un avis d'avant ce point garde ses quatre sections et ses « Détails ».
+  { nom: 'avis-courts-et-a-la-demande', noeud: async page => {
+    const out = {}, envois = []; await page.setViewportSize({ width: 1600, height: 1000 });
+    const P = { ok: true, puces: ['Bien placée'], solution: 'Je garderais tel quel.', appliquer: [] };
+    const S = { style: 'classique', verdict: 'Correcte.', resume: [], cartes: [], proches: [], equilibrage: Object.assign({ details: '- Coût juste\n- Rien à craindre' }, P), jouer: P, coherence: Object.assign({}, P, { ok: false, controles: [{ element: 'illustration', statut: 'non', note: 'pas de plante visible' }] }) };
+    const COMPOSITION = { ok: false, puces: ['Proche de Lichen'], solution: 'Je mettrais le titre « Serre ancienne ».', appliquer: [{ quoi: 'titre', valeur: 'Serre ancienne' }] };
+    const reponse = champs => champs.composition ? { composition: COMPOSITION } : champs.clarity && !champs.synthese ? { clarity: { verdict: 'clair', remarques: 'Texte conforme.', phrases: [{ phrase: 'Gagnez 1 plante', probleme: '', formulations: [{ texte: 'Recevez 1 plante.', change: 'Verbe différent.', carte: 'Lichen', modele: 'x' }] }] } }
+      : champs.iconography && !champs.synthese ? { iconography: { verdict: 'rien à dire', texte: '', avis: '', proposition: '', icone: '', dessin: '' } }
+      : { cardFound: true, name: 'Serre', kind: 'automated', cost: 9, tags: [], items: [], requirement: { kind: 'none', label: '', amount: null, tag: null }, scaling: null, engine: champs.cardFound ? null : 'Une fois par génération.', synthese: S, proposals: [] };
+    await page.route(/^https:\/\/(api\.anthropic\.com|api\.openai\.com)\//, async r => {
+      const q = r.request(), h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }; if (q.method() === 'OPTIONS') return r.fulfill({ status: 200, headers: h });
+      const c = JSON.parse(q.postData()), oai = /openai/.test(q.url()), sch = oai ? c.response_format.json_schema.schema : c.output_config.format.schema, t = JSON.stringify(c);
+      envois.push({ ia: oai ? 'ChatGPT' : 'Claude', champs: Object.keys(sch.properties).join(' '), synthese: sch.properties.synthese ? Object.keys(sch.properties.synthese.properties).join(' ') : '',
+        details: ['equilibrage', 'jouer', 'coherence'].filter(k => sch.properties.synthese && sch.properties.synthese.properties[k].properties.details), lexique: /LEXIQUE OFFICIEL joint|phrases de cartes officielles françaises proches/.test(t), icones: /ICONOGRAPHIE/.test(t), clarte: /CLARTÉ DU TEXTE/.test(t), image: /base64/.test(t) });
+      const o = JSON.stringify(reponse(sch.properties));
+      return r.fulfill({ status: 200, contentType: 'application/json', headers: h, body: JSON.stringify(oai ? { choices: [{ message: { role: 'assistant', content: o }, finish_reason: 'stop' }], usage: { prompt_tokens: 3000, completion_tokens: 500 } } : { content: [{ type: 'text', text: o }], usage: { input_tokens: 3000, output_tokens: 500 }, model: c.model, stop_reason: 'end_turn' }) });
+    });
+    await page.evaluate(async () => { localStorage.setItem(TMImport.shared.lsKey, 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Serre'); TMErgo.applyCost(9); TMAssist.setTab('bal'); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately(); await TMCartes.enregistrer(true); });
+    await page.waitForTimeout(700); await page.evaluate(() => { TMBalance.startBackground(); TMAvisGPT.lancer(); }); await page.waitForFunction(() => TMBalance.bgState().has && TMAvisGPT.etat().has);
+    out.dOffice = envois.splice(0).sort((a, b) => a.ia < b.ia ? -1 : 1);
+    const ZONES = { claude: '#eq-result', gpt: '#gpt-body' }, ouvrir = k => page.evaluate(k => k === 'gpt' ? TMAvisGPT.revoir() : TMBalance.revoir(), k), fermer = () => page.evaluate(() => document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')));
+    for (const k of ['claude', 'gpt']) {
+      const z = ZONES[k], r = out[k] = {}; await ouvrir(k); await page.waitForTimeout(300); r.avant = await texte(page, z); await photo(page, 'avis-' + k);
+      r.detailsSections = await page.evaluate(z => [...document.querySelectorAll(z + ' .sy-det')].map(d => d.closest('[data-sy]').getAttribute('data-sy')), z);
+      for (const g of ['composition', 'icones']) { await page.click(z + ' [data-ad-go="' + g + '"]'); await page.waitForFunction(s => !document.querySelector(s), z + ' [data-ad="' + k + '|' + g + '"].ad-ligne'); }
+      await page.click(z + ' [data-cla="verifier"]'); await page.waitForSelector(z + ' .cl-form'); r.demandes = envois.splice(0);
+      const bas = () => page.evaluate(z => [...document.querySelectorAll(z + ' [data-ad], ' + z + ' [data-cl-sec]')].map(e => e.innerText.split('\n').filter(Boolean).slice(0, 4).join(' | ')), z);
+      r.apres = await bas(); await photo(page, 'avis-demande-' + k); await fermer(); await ouvrir(k); r.rouvert = JSON.stringify(await bas()) === JSON.stringify(r.apres); await fermer();
+    }
+    out.depenses = await page.evaluate(() => TMCost.liste().map(e => TMCost.NOMS[e.k] + ' : ' + e.m).sort());
+    out.garde = await page.evaluate(() => ['claude', 'gpt'].map(k => { const a = TMAvisDernier.lire(k).res; return [a.synthese.composition.demande, a.iconography.verdict, a.clarity.verdict].join(' / '); }));
+    // « Appliquer » de la Composition : la carte change, l'avis reste valable.
+    await ouvrir('gpt'); await page.click('#gpt-body [data-ad] .sy-app'); await page.waitForTimeout(300); out.applique = await page.evaluate(() => [aLayers[TMErgo.roles().title].data, TMAvisGPT.etat().stale, !!document.querySelector('#gpt-body [data-ad="gpt|composition"] .sy-sec')]);
+    out.ancien = await page.evaluate(() => { const p = { ok: true, puces: ['x'], solution: 'Je garderais.', details: '- creuser' }, d = document.createElement('div'); d.innerHTML = TMSynthese.html({ style: 'banale', verdict: 'v', equilibrage: p, jouer: p, composition: p, coherence: Object.assign({ controles: [{ element: 'titre', statut: 'oui', note: 'colle' }] }, p) }, { nom: 'Ancienne' }); return [...d.querySelectorAll('.sy-sec')].map(s => s.querySelector('.sy-head').textContent + (s.querySelector('.sy-det') ? ' (Détails)' : '') + [...s.querySelectorAll('.sy-chip')].map(c => ' ' + c.textContent).join()); });
+    return out;
+  } }
 ];

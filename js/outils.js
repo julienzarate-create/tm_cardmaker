@@ -103,10 +103,10 @@ var TMErreurApi = {
 var TMCost = {
   LS: 'tm_depenses_api', MAX: 400,
   NOMS: { import: 'Import d’une carte', equilibrage: 'Avis Claude (équilibrage)', avis_chatgpt: 'Avis ChatGPT (OpenAI)', generateur: 'Générateur de cartes', titres: 'Titres', ambiance: 'Textes d’ambiance',
-    verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', serie: 'Analyse de série (pistes de Claude)', images: 'Illustrations (OpenAI)', clarte: 'Clarté du texte', associations: 'Propositions titre + ambiance + illustration', icones: 'Icônes proposées', classement: 'Classement des propositions (Claude)', cadrage: 'Centrage du sujet d’une illustration', autre: 'Autre' },
+    verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', serie: 'Analyse de série (pistes de Claude)', images: 'Illustrations (OpenAI)', clarte: 'Clarté du texte', composition: 'Avis sur la composition', associations: 'Propositions titre + ambiance + illustration', icones: 'Icônes proposées', classement: 'Classement des propositions (Claude)', cadrage: 'Centrage du sujet d’une illustration', autre: 'Autre' },
   // Jetons d'un clic (entrée, sortie), utilisés tant qu'il n'y a pas d'appel noté pour ce bouton ; le prix suit le modèle du moment (point 490).
-  JETONS: { import: [11000, 1800], equilibrage: [10000, 1500], avis_chatgpt: [6500, 1600], generateur: [9000, 3200], titres: [3500, 800], ambiance: [2500, 500], verification: [2500, 500], idees: [2500, 500], serie: [6000, 1800],
-    clarte: [5000, 1500], icones: [3500, 700], associations: [4500, 1200], classement: [2500, 300], cadrage: [1200, 300], autre: [5000, 1500] },
+  JETONS: { import: [11000, 1800], equilibrage: [7500, 900], avis_chatgpt: [3500, 1000], generateur: [9000, 3200], titres: [3500, 800], ambiance: [2500, 500], verification: [2500, 500], idees: [2500, 500], serie: [6000, 1800],
+    clarte: [5000, 1500], composition: [2500, 500], icones: [3500, 700], associations: [4500, 1200], classement: [2500, 300], cadrage: [1200, 300], autre: [5000, 1500] },
   DEFAUT: { images: 0.006 },
   // Qui répond pour chaque genre de dépense ; « clarté » et « icônes » dépendent de l'avis d'où part la demande.
   CHATGPT: { avis_chatgpt: 1, associations: 1 },

@@ -1,0 +1,148 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancien": [
+   "✔⚖️ 1. Équilibrage (Détails)",
+   "✔🏆 2. Jouer cette carte (Détails)",
+   "✔🎨 3. Composition (Détails)",
+   "✔🧩 4. Cohérence (Détails) ✔ Titre"
+  ],
+  "applique": [
+   "SERRE ANCIENNE",
+   false,
+   true
+  ],
+  "claude": {
+   "apres": [
+    "✘ | 🎨 Composition | Proche de Lichen | → Je mettrais le titre « Serre ancienne ».",
+    "🔣 Iconographie Rien à proposer | Chaque phrase de la carte a déjà son icône. | 🔣 Forcer une iconographie | ≈ 0,013 €",
+    "✍️ Clarté du texte Texte clair | Texte conforme. | Autres formulations possibles, si tu préfères : | « Gagnez 1 plante »"
+   ],
+   "avant": [
+    "Serre | Classique | Correcte. | ✔ | ⚖️ 1. Équilibrage | Bien placée | → Je garderais tel quel. | 3 cartes officielles pour comparer | Sans prérequis, comme la tienne | Serres 6 M€ | Gagnez 1 plante par Cité en jeu. | À ton prix (9 M€) | Parcs citadins 7 M€ | Nécessite que vous possédiez 3 Cités. Gagnez 2 plantes. | Autre carte à un prix voisin | Contrat des Terres Arables 8 M€ | Détails | ✔ | 🏆 2. Jouer cette carte | Bien placée | → Je garderais tel quel. | ✘ | 🧩 3. Cohérence | Bien placée | ✘ Illustration : pas de plante visible | → Je garderais tel quel. | 🎨 Composition | Avis sur la composition | ≈ 0,009 € | 🔣 Iconographie | Chercher une phrase sans icône | ≈ 0,013 € | ✍️ Clarté du texte | Vérifier la clarté du texte | ≈ 0,023 € | 📷 L’image de la carte est jointe à l’avis (l’illustration est jugée) : coût un peu plus élevé."
+   ],
+   "demandes": [
+    {
+     "champs": "composition",
+     "clarte": false,
+     "details": [],
+     "ia": "Claude",
+     "icones": false,
+     "image": true,
+     "lexique": false,
+     "synthese": ""
+    },
+    {
+     "champs": "iconography",
+     "clarte": false,
+     "details": [],
+     "ia": "Claude",
+     "icones": true,
+     "image": true,
+     "lexique": false,
+     "synthese": ""
+    },
+    {
+     "champs": "clarity",
+     "clarte": true,
+     "details": [],
+     "ia": "Claude",
+     "icones": false,
+     "image": true,
+     "lexique": true,
+     "synthese": ""
+    }
+   ],
+   "detailsSections": [
+    "equilibrage"
+   ],
+   "rouvert": true
+  },
+  "dOffice": [
+   {
+    "champs": "name synthese engine proposals",
+    "clarte": false,
+    "details": [
+     "equilibrage"
+    ],
+    "ia": "ChatGPT",
+    "icones": false,
+    "image": true,
+    "lexique": false,
+    "synthese": "style verdict resume cartes proches equilibrage jouer coherence"
+   },
+   {
+    "champs": "cardFound name kind cost tags items requirement scaling engine synthese proposals",
+    "clarte": false,
+    "details": [
+     "equilibrage"
+    ],
+    "ia": "Claude",
+    "icones": false,
+    "image": true,
+    "lexique": false,
+    "synthese": "style verdict resume cartes proches equilibrage jouer coherence"
+   }
+  ],
+  "depenses": [
+   "Avis ChatGPT (OpenAI) : gpt-6.2-sol",
+   "Avis Claude (équilibrage) : claude-sonnet-5-6",
+   "Avis sur la composition : claude-sonnet-5-6",
+   "Avis sur la composition : gpt-6.2-sol",
+   "Clarté du texte : claude-sonnet-5-6",
+   "Clarté du texte : gpt-6.2-sol",
+   "Icônes proposées : claude-sonnet-5-6",
+   "Icônes proposées : gpt-6.2-sol"
+  ],
+  "garde": [
+   "true / rien à dire / clair",
+   "true / rien à dire / clair"
+  ],
+  "gpt": {
+   "apres": [
+    "✘ | 🎨 Composition | Proche de Lichen | → Je mettrais le titre « Serre ancienne ».",
+    "🔣 Iconographie Rien à proposer | Chaque phrase de la carte a déjà son icône. | 🔣 Forcer une iconographie | ≈ 0,010 €",
+    "✍️ Clarté du texte Texte clair | Texte conforme. | Autres formulations possibles, si tu préfères : | « Gagnez 1 plante »"
+   ],
+   "avant": [
+    "Serre | Classique | Correcte. | ✔ | ⚖️ 1. Équilibrage | Bien placée | → Je garderais tel quel. | 3 cartes officielles pour comparer | Sans prérequis, comme la tienne | Serres 6 M€ | Gagnez 1 plante par Cité en jeu. | À ton prix (9 M€) | Parcs citadins 7 M€ | Nécessite que vous possédiez 3 Cités. Gagnez 2 plantes. | Autre carte à un prix voisin | Contrat des Terres Arables 8 M€ | Détails | ✔ | 🏆 2. Jouer cette carte | Bien placée | → Je garderais tel quel. | ✘ | 🧩 3. Cohérence | Bien placée | ✘ Illustration : pas de plante visible | → Je garderais tel quel. | 🎨 Composition | Avis sur la composition | ≈ 0,009 € | 🔣 Iconographie | Chercher une phrase sans icône | ≈ 0,013 € | ✍️ Clarté du texte | Vérifier la clarté du texte | ≈ 0,023 € | 📷 L’image de la carte est jointe à l’avis (l’illustration est jugée) : coût un peu plus élevé."
+   ],
+   "demandes": [
+    {
+     "champs": "composition",
+     "clarte": false,
+     "details": [],
+     "ia": "ChatGPT",
+     "icones": false,
+     "image": true,
+     "lexique": false,
+     "synthese": ""
+    },
+    {
+     "champs": "iconography",
+     "clarte": false,
+     "details": [],
+     "ia": "ChatGPT",
+     "icones": true,
+     "image": true,
+     "lexique": false,
+     "synthese": ""
+    },
+    {
+     "champs": "clarity",
+     "clarte": true,
+     "details": [],
+     "ia": "ChatGPT",
+     "icones": false,
+     "image": true,
+     "lexique": true,
+     "synthese": ""
+    }
+   ],
+   "detailsSections": [
+    "equilibrage"
+   ],
+   "rouvert": true
+  }
+ }
+}

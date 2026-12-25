@@ -55,22 +55,15 @@
   // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js), même plan que l'« Avis Claude ».
   // Les anciens champs (siteOpinion, timing…) ne sont plus demandés ; un ancien avis encore ouvert s'affiche comme avant.
   var SCHEMA = { type: 'object', additionalProperties: false,
-    required: ['name', 'synthese', 'engine', 'iconography', 'proposals'],
+    required: ['name', 'synthese', 'engine', 'proposals'],
     properties: {
       name: chaine(),
       synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       engine: chaine(),
-      iconography: window.TMIcone ? TMIcone.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why'], properties: { label: chaine(), why: chaine() } } }
     } };
 
-  // Point 214 (habillage 17) : section « Clarté du texte » (js/clarte-texte.js, chargé après ce fichier) ajoutée au schéma
-  // au moment de l'appel.
-  function schemaAvis() {
-    if (!window.TMClarte || !TMClarte.schemaAvis) return SCHEMA;
-    var s = JSON.parse(JSON.stringify(SCHEMA)); s.properties.clarity = TMClarte.schemaAvis(); s.required = s.required.slice(0, -1).concat(['clarity', 'proposals']);
-    return s;
-  }
+  // Point 492 : Iconographie et Clarté du texte ne sont plus demandées d'office (boutons : js/avis-demande.js).
   function consigne() {
     return [
       'Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).',
@@ -80,8 +73,6 @@
       window.TMSynthese ? TMSynthese.consigne() : '',
       '"engine" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte, en une ligne ; sinon vide.',
       '"proposals" : 1 à 3 changements concrets que je ferais (label = le changement en 4 à 10 mots, why = pourquoi, une ligne de 12 mots au plus).',
-      window.TMIcone ? TMIcone.consigne() : '',
-      window.TMClarte ? TMClarte.consigneAvis() : '',
       'Règles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.'
     ].join('\n');
   }
@@ -98,13 +89,13 @@
       if (inp && inp.r) proches = (window.TMProches ? TMProches.liste(inp.r) : []).slice(0, 9).map(function (o) { return o.c.f || o.c.n; }).join(', ');
     } catch (e) { console.warn("[TM]", e); }
     var texte = txt + (sum ? '\n\n' + sum : '') + (TMErgo.notePrerequis ? '\n\n' + TMErgo.notePrerequis() : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '') + (ch ? '\n\n' + TMProches.consigneProches(ch) : '');
-    var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte + (window.TMClarte ? '\n\n' + TMClarte.lexique() : '') }];
+    var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte }];
     var apercu = null;
     try { var b64 = tb.currentCardB64(); if (b64) { apercu = 'data:image/jpeg;base64,' + b64; contenu.push({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + tb.currentCardB64(tb.COTE_AVIS) } }); } } catch (e) { console.warn("[TM]", e); }
     st.busy = true; st.error = null; st.abort = new AbortController();
     var s0 = sig(), c0 = carteId();
     notify();
-    demander({ key: key, consigne: consigne(), contenu: contenu, schema: schemaAvis(), nom: 'avis_joueur', genre: 'avis_chatgpt', signal: st.abort.signal })
+    demander({ key: key, consigne: consigne(), contenu: contenu, schema: SCHEMA, nom: 'avis_joueur', genre: 'avis_chatgpt', signal: st.abort.signal })
       .then(function (o) {
         if (window.TMProches) TMProches.completer(o.synthese, ch);   // points 325 et 339
         st.res = o; st.sig = s0; st.carte = c0; st.when = Date.now(); st.apercu = apercu; st.busy = false; st.abort = null;
@@ -152,8 +143,8 @@
     h.push('<div class="eq-claude">');
     if (r.synthese && window.TMSynthese) {
       h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.apercu, appliquer: true, proche: true, source: 'gpt',
-        extra: { jouer: r.engine ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine) + '</p>' : '' },
-        apres: (window.TMIcone ? TMIcone.section(r.iconography, 'gpt') : '') + (window.TMClarte ? TMClarte.section(r.clarity, 'gpt') : '') }));
+        extra: { equilibrage: r.engine ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine) + '</p>' : '' },
+        apres: TMAvisDemande.bas(r, 'gpt', true) }));
     } else {
     h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (r.style && STYLE_FR[r.style] ? ' <span class="eq-style ' + STYLE_FR[r.style][1] + '">' + STYLE_FR[r.style][0] + '</span>' : '') + '</div>');
     if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
@@ -163,8 +154,7 @@
     h.push(sec('💡 Idées pour la carte', para(r.add, 'À ajouter') + para(r.remove, 'À enlever')));
     h.push(sec('✨ Effets uniques : place dans le jeu', para(r.unique)));
     h.push(sec('⚙️ Action ou effet', para(r.engine)));
-    if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'gpt'));
-    if (window.TMClarte) h.push(TMClarte.section(r.clarity, 'gpt'));   // point 214
+    h.push(TMAvisDemande.bas(r, 'gpt', true));   // points 214 et 492
     }
     h.push('</div>');
     var props = (r.proposals || []).filter(function (p) { return p && (p.label || p.why); });
@@ -207,5 +197,5 @@
     if (ev.detail.memeJeu && window.TMAvisDernier) TMAvisDernier.garder('gpt', st.carte, { res: st.res, sig: st.sig, when: st.when });
     var o = $('gpt-overlay'); if (o && !o.classList.contains('hidden')) try { montrer(); } catch (e) { console.warn('[TM]', e); }
   });
-  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, avis: function () { return st.res && !autre() ? st.res : null; }, consigne: consigne, schema: SCHEMA, schemaAvis: schemaAvis, appelerJson: appelerJson, fenetre: fenetre };
+  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, avis: function () { return st.res && !autre() ? st.res : null; }, consigne: consigne, schema: SCHEMA, appelerJson: appelerJson, fenetre: fenetre };
 })();

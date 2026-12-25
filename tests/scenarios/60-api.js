@@ -237,6 +237,7 @@ module.exports = [
     await page.click(Z + ' [data-cla="phrase"][data-f="0"]'); out.premiere = await desc(); out.boutons = await page.evaluate(z => [...document.querySelectorAll(z + ' [data-cla="phrase"]')].map(b => b.textContent + (b.disabled ? ' (éteint)' : '')), Z);
     // La plus courte est le début de la première : c'est bien toute la première qui est remplacée.
     await page.click(Z + ' [data-cla="phrase"][data-f="2"]'); out.derniere = await desc();
+    // Point 492 : le lexique ne part plus avec l’avis, seulement avec « Vérifier la clarté du texte » (101-retours-475).
     const envoi = JSON.stringify(requetes[0]); out.lexiqueEnvoye = { titre: /LEXIQUE OFFICIEL/.test(envoi), modele: /ADJACENTE À AUCUNE AUTRE TUILE \[Poste de Recherche\]/.test(envoi) };
     out.lexique = await page.evaluate(() => TMClarte.lexique().split('\n').slice(1, 13));
     // Texte conforme : des formulations quand même (301) ; avis sans aucune formulation : bouton pour en demander. Avis gardé d'avant : son texte complet reste posable, sans les questions tranchées.

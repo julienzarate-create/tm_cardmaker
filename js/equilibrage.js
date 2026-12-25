@@ -181,7 +181,7 @@ function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] 
 function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
-    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'iconography', 'clarity', 'proposals'],
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'proposals'],
     properties: {
       cardFound: { type: 'boolean' },
       name: { type: 'string' },
@@ -204,10 +204,7 @@ function buildSchema() {
       // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js). Les anciens champs (explanation,
       // expert, composition) ne sont plus demandés ; ils restent lisibles dans les anciennes analyses de l'historique.
       synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
-      // Point 163 (14 décembre) : avis sur l'iconographie (cohérence icônes ↔ texte de description), js/icone-proposee.js.
-      iconography: window.TMIcone ? TMIcone.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
-      // Point 214 (habillage 17) : section « Clarté du texte » de l'avis (js/clarte-texte.js).
-      clarity: window.TMClarte ? TMClarte.schemaAvis() : { type: 'object', additionalProperties: false, required: [], properties: {} },
+      // Point 492 : Iconographie et Clarté du texte ne sont plus demandées d'office (boutons : js/avis-demande.js).
       // Point 159 : chaque proposition porte une action que le site sait faire.
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why', 'newCost', 'action'],
         properties: { label: { type: 'string' }, why: { type: 'string' }, newCost: nullableNum(),
@@ -285,10 +282,6 @@ function buildSystemPrompt() {
     '- Les effets sur les adversaires (retirer des plantes, des ressources) comptent peu dans l’équilibrage mais peuvent compter à 2 joueurs.',
     '',
     window.TMSynthese ? TMSynthese.consigne() : '',
-    '',
-    window.TMIcone ? TMIcone.consigne() : '',
-    '',
-    window.TMClarte ? TMClarte.consigneAvis() : '',
     '',
     '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. Très court : label = 4 à 10 mots, why = une ligne de 12 mots au plus. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
     '   "action" : ce que le site doit faire sur la carte quand l’utilisateur coche la proposition (il peut en appliquer plusieurs et les annuler). Préfère toujours une proposition que le site sait faire. type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), "add" (AJOUTER une icône ou un badge absent de la carte : newKey = sa clé, delta = combien, ex. un badge Construction = tags/building, delta 1), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
@@ -434,7 +427,6 @@ function callClaude(key, model, src, signal) {
   var content = [];
   if (src.b64) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: src.b64 } });
   if (src.text) content.push({ type: 'text', text: src.text });
-  var lex = window.TMClarte ? TMClarte.lexique(!src.text) : ''; if (lex) content.push({ type: 'text', text: lex });   // point 298
   return TMClaude.appeler({ key: key, model: model, maxTokens: 12000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema,
     content: function (useSchema) { return content.concat([
       { type: 'text', text: useSchema ? 'Analyse l’équilibrage de cette carte.'
@@ -1233,13 +1225,14 @@ function renderResult(r, c, keepScroll) {
   if (locked) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cette analyse' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') +
     ' : le texte de Claude ci-dessous est périmé et les propositions ne s’appliquent plus.' +
     ' <button class="btn btn-g" type="button" id="eq-redo">Nouvelle analyse' + (window.TMCost ? TMCost.indice('equilibrage') : '') + '</button></div>');
+  var actif = !!st.fromCurrent && hasCardInProgress() && !autreCarte();   // l'avis porte sur la carte en cours
   var x = r.expert || {}, cp = r.composition || {}, old = locked ? ' eqp-stale-txt' : '';
   h.push('<div class="eq-claude' + old + '">');
   // Points 166 à 168 : nouvel avis synthétique (anciennes analyses de l'historique : présentation d'avant, plus bas).
   if (r.synthese && window.TMSynthese) {
     h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.preview, appliquer: !!st.fromCurrent && hasCardInProgress(), proche: !!st.fromCurrent && !autreCarte(), source: 'claude',
       extra: { equilibrage: r.engine && r.engine.reasoning ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine.reasoning) + '</p>' : '' },
-      apres: (window.TMIcone ? TMIcone.section(r.iconography, 'claude') : '') + (window.TMClarte ? TMClarte.section(r.clarity, 'claude') : '') }));
+      apres: TMAvisDemande.bas(r, 'claude', actif) }));
   } else {
   h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (cp.style && STYLE_FR[cp.style] ? ' <span class="eq-style ' + STYLE_FR[cp.style][1] + '">' + STYLE_FR[cp.style][0] + '</span>' : '') + '</div>');
   if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
@@ -1252,8 +1245,7 @@ function renderResult(r, c, keepScroll) {
   if (idea) h.push('<div class="eq-sec"><div class="eq-lab">💡 Idées pour la carte</div>' + idea + '</div>');
   if (cp.unique) h.push('<div class="eq-sec"><div class="eq-lab">✨ Effets uniques : place dans le jeu</div>' + para(cp.unique) + '</div>');
   if (r.engine && r.engine.reasoning) h.push('<div class="eq-sec"><div class="eq-lab">⚙️ Action ou effet</div>' + para(r.engine.reasoning) + '</div>');
-  if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'claude'));
-  if (window.TMClarte) h.push(TMClarte.section(r.clarity, 'claude'));   // point 214
+  h.push(TMAvisDemande.bas(r, 'claude', actif));   // points 214 et 492
   }
   h.push('</div>');
   // Propositions : on en coche une ou plusieurs, la carte change tout de suite (image à gauche) ; décocher annule.
