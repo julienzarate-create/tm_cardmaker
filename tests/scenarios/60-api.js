@@ -108,7 +108,7 @@ module.exports = [
     await page.evaluate(async () => {
       await T.demarrer('red_normal'); T.clic('globalparameters/temperature'); T.deselectionner(); T.clic('tiles/ocean'); TMErgo.applyCost(21); TMErgo.applyTitle('Comète');
       localStorage.setItem('tm_import_key', 'cle-de-test-claude');
-      TMBalance.open(); document.getElementById('eq-model').value = 'claude-sonnet-5-5';
+      TMBalance.open();
     });
     await page.click('#eq-current');
     await attendreFin(page, '#eq-result');
@@ -228,7 +228,7 @@ module.exports = [
       await T.demarrer('red_normal'); T.clic('tiles/city'); TMErgo.applyTitle('Duopolis');
       const id = TMErgo.roles().description; aLayers[id].data = '(Gagnez 3 M€. Placez 2 tuiles Cité côte à côte\nmais seules. Piochez une carte.)'; delete aLayers[id]._autoText; drawProject(); saveToHistory();
       localStorage.setItem('tm_import_key', 'cle-de-test-claude');
-      TMBalance.open(); document.getElementById('eq-model').value = 'claude-sonnet-5-5';
+      TMBalance.open();
     });
     await page.click('#eq-current');
     await attendreFin(page, '#eq-result');

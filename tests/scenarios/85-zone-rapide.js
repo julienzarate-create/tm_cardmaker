@@ -2,7 +2,7 @@
 // droite de la carte, résumé des avis, image d'origine, piste ancrée dans la réalité, logos d'extension, cartes citées.
 // AUCUN appel réel (IA simulées de 80-optimiser.js).
 'use strict';
-const { FICHES, SYNTHESE, CARTE_TEST, ic, sy, fiche, titre, texte, poserIA, serie, pretes } = require('./80-optimiser.js').outils;
+const { FICHES, SYNTHESE, CARTE_TEST, ic, sy, fiche, titre, texte, poserIA, serie, pretes, demanderAvis } = require('./80-optimiser.js').outils;
 const M = 'resources/microbe';
 const OXY = fiche({ cardType: 'blue', cost: 18, title: titre('Bactéries antioxydantes'), tags: ['science', 'microbe'],
   effectAction: { kind: 'action', source: 'x', fr: 'Action : Ajoutez 1 microbe sur cette carte ou retirez 2 microbes de cette carte pour augmenter l’oxygène de 1 cran.' },
@@ -39,7 +39,7 @@ module.exports = [
   { nom: 'zone-rapide-et-avis', image: true, noeud: async page => {
     const s = JSON.parse(JSON.stringify(SYNTHESE)), out = {};
     s.resume = [{ changement: 'baisser le coût de 13 à 11', quoi: 'cout', valeur: '11', pourquoi: 'Elle rapporte moins que les Mangeurs de régolithe.' }]; s.cartes = [{ cite: 'Mangeurs de régolithe', anglais: 'Regolith Eaters' }];
-    await page.setViewportSize({ width: 1886, height: 870 }); await poserIA(page, { synthese: s }); await serie(page); await ajouter(page); await page.waitForTimeout(600);
+    await page.setViewportSize({ width: 1886, height: 870 }); await poserIA(page, { synthese: s }); await serie(page); await ajouter(page); await demanderAvis(page);
     out.illustrations = await illustrations(page);
     const zone = () => page.evaluate(() => { const z = document.getElementById('zone-rapide'), r = z.getBoundingClientRect(), c = document.getElementById('cmcanvas').getBoundingClientRect(); return { aDroiteDeLaCarte: r.left >= c.right - 2, boutons: [...z.querySelectorAll('button')].filter(b => b.offsetParent && b.style.visibility !== 'hidden').map(b => b.textContent.replace(/≈.*/, '').trim()).filter(Boolean) }; });
     out.zone = await zone();

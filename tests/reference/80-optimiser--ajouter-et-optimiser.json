@@ -62,9 +62,9 @@
    "Chaque badge joué devient un costume.",
    "🎤",
    "Variante de celle-ci",
-   "≈ 0,020 €",
+   "≈ 0,019 €",
    "Autre proposition",
-   "≈ 0,020 €",
+   "≈ 0,019 €",
    "Revenir à l’original",
    "Masquer la carte d’origine",
    "Voir la critique de l’original"
@@ -107,6 +107,10 @@
    "titre": "CAMÉLÉONS MOLÉCULAIRES",
    "validee": false
   },
+  "sansAvis": [
+   false,
+   false
+  ],
   "suivante": {
    "ambiance": "Elles ont appris à chanter comme les autres",
    "avisPerimes": [

@@ -66,10 +66,10 @@
     if (it.err) h += '<div class="ic-err">⚠️ ' + esc(it.err) + '</div>';
     if (it.posee) h += '<div class="eq-muted">✓ Éléments posés sur la carte (groupe sélectionné) : déplace-les ou modifie-les comme les autres calques (Ctrl+Z pour annuler).</div>';
     h += '<div class="ic-act">';
-    if (!r) h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + ' title="ChatGPT compose l’icône avec les vrais éléments du site (aucun dessin)">🧩 Composer l’icône</button>';
+    if (!r) h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + ' title="ChatGPT compose l’icône avec les vrais éléments du site (aucun dessin)">🧩 Composer l’icône' + prix() + '</button>';
     else {
       if (r.elements.length) h += '<button class="btn btn-g" type="button" data-ic-pose="' + i + '"' + (it.busy ? ' disabled' : '') + '>📌 Poser sur la carte</button>';
-      h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + '>🔄 Autre composition</button>';
+      h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + '>🔄 Autre composition' + prix() + '</button>';
     }
     return h + '</div>';
   }
@@ -111,17 +111,8 @@
     if (o.possible === false) els = [];
     return { elements: els, manque: String(o.manque || '') };
   }
-  function appelGPT(key, sys, user, nom, sch) {
-    var corps = { model: (window.TMAvisGPT && TMAvisGPT.modele) || 'chat-latest', messages: [{ role: 'system', content: sys }, { role: 'user', content: user }],
-      response_format: { type: 'json_schema', json_schema: { name: nom, strict: true, schema: sch } } };
-    return fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
-      .then(function (r) {
-        if (!r.res.ok) throw TMErreurApi.erreur('openai', r.res.status, r.d);   // point 299
-        var msg = ((r.d.choices || [])[0] || {}).message || {};
-        try { return JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
-      });
-  }
+  function appelGPT(sys, user, nom, sch) { return TMAvisGPT.appelerJson(sys, user, sch, nom, 'icones'); }
+  function prix() { return TMCost.indice('icones', 1, null, 'gpt'); }
   function cleOai(it, qui) {
     var a = IMG(), key = a && a.keyOai();
     if (!key) { var m = 'Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API (la même que pour les illustrations).'; if (it) { it.err = m; } else FERR[qui] = m; if (a) a.openKeys(); return null; }
@@ -130,10 +121,10 @@
   // « Composer l'icône » : ChatGPT renvoie la recette pour l'idée d'icône de l'avis.
   function composer(i) {
     var it = ITEMS[i]; if (!it || it.busy) return;
-    var key = cleOai(it); if (!key) { majZones(i); return; }
+    if (!cleOai(it)) { majZones(i); return; }
     it.busy = true; it.err = null; it.posee = false; majZones(i);
     var user = 'Carte :\n' + (carteSig() || '(carte en cours)') + '\n\nPhrase à illustrer : ' + (it.ic.texte || '') + '\nIdée d’icône : ' + (it.ic.icone || '') + (it.ic.dessin ? ' (' + it.ic.dessin + ')' : '');
-    appelGPT(key, consigneRecette(), user, 'recette_icone', schemaRecette())
+    appelGPT(consigneRecette(), user, 'recette_icone', schemaRecette())
       .then(function (o) { it.recette = nettoyerRecette(o); sauver(it.k.split('|')[0]); }, function (e) { it.err = 'Composition impossible : ' + ((e && e.message) || String(e)) + '.'; })
       .then(function () { it.busy = false; majZones(i); });
   }
@@ -218,7 +209,7 @@
   function forceeDe(qui) { var f = FORCE[qui]; return f && f.sig === carteSig() ? f.ic : null; }
   function zoneForce(qui) {
     var h = '<div class="ic-act"><button class="btn btn-g" type="button" data-ic-force="' + esc(qui) + '"' + (FBUSY[qui] ? ' disabled' : '') + ' title="Demande quand même une icône d’après l’action de la carte, fidèle à la charte graphique du jeu original (comme si elle existait dans la boîte de base)">' +
-      (FBUSY[qui] ? 'Recherche de l’icône…' : '🔣 Forcer une iconographie') + '</button></div>';
+      (FBUSY[qui] ? 'Recherche de l’icône…' : '🔣 Forcer une iconographie' + prix()) + '</button></div>';
     if (FERR[qui]) h += '<div class="ic-err">⚠️ ' + esc(FERR[qui]) + '</div>';
     return h;
   }
@@ -258,10 +249,10 @@
   }
   function forcer(qui) {
     if (FBUSY[qui]) return;
-    var key = cleOai(null, qui); if (!key) { majForce(qui); return; }
+    if (!cleOai(null, qui)) { majForce(qui); return; }
     var txt = carteSig(); if (!txt) { FERR[qui] = 'Aucune carte en cours.'; majForce(qui); return; }
     FBUSY[qui] = true; FERR[qui] = ''; majForce(qui);
-    appelGPT(key, consigneForce(), 'Voici la carte :\n\n' + txt, 'icone_forcee', forceSchema())
+    appelGPT(consigneForce(), 'Voici la carte :\n\n' + txt, 'icone_forcee', forceSchema())
       .then(function (o) {
         var ic = nettoyer({ verdict: 'à améliorer', texte: o.texte, icone: o.icone || o.dessin, dessin: o.dessin || o.icone, proposition: o.proposition });
         if (!ic.icone.trim()) throw new Error('ChatGPT n’a pas proposé d’icône, réessaie.');

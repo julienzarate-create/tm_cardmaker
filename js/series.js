@@ -173,8 +173,8 @@
       // Point 82 (habillage 6) : bouton orange (payant), prix en euros en bas à droite du bouton.
       if (opts.optimiser) txt = lot.items.length + ' cartes à ajouter' + (code ? ' à la série « ' + (serie.nom || code) + ' »' : '') + ' et à optimiser, dans cet ordre :\n' +
         lot.items.slice(0, 12).map(function (it, k) { return (k + 1) + '. ' + it.nom; }).join('\n') + (lot.items.length > 12 ? '\n… et ' + (lot.items.length - 12) + ' de plus' : '') +
-        '\nToutes les cartes sont lues d’abord. Les propositions se préparent ensuite une carte après l’autre : ' + (opts.optimiser.parCarte > 1 ? 'les ' + opts.optimiser.parCarte + ' propositions' : 'la proposition') + ' de la carte que tu regardes, puis ' + (opts.optimiser.parCarte > 1 ? 'celles' : 'celle') + ' de la carte suivante. Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.';
-      var go = opts.optimiser ? TMDialogue.confirmer(txt, { oui: 'Ajouter et optimiser', non: 'Annuler', prix: window.TMCost ? prix * claude + opts.optimiser.prix * aLire.length : null }) :
+        '\nToutes les cartes sont lues d’abord. Les propositions se préparent ensuite ' + (opts.optimiser.fond ? 'une carte après l’autre : ' + (opts.optimiser.parCarte > 1 ? 'les ' + opts.optimiser.parCarte + ' propositions' : 'la proposition') + ' de la carte que tu regardes, puis ' + (opts.optimiser.parCarte > 1 ? 'celles' : 'celle') + ' de la carte suivante.' : 'quand tu ouvres une carte.') + ' Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.';
+      var go = opts.optimiser ? TMDialogue.confirmer(txt, { oui: 'Ajouter et optimiser', non: 'Annuler', prix: window.TMCost ? prix * claude + TMCost.CALCULS.optimiser() * aLire.length : null }) :
         claude && !opts.sansQuestion ? TMDialogue.confirmer(txt, { oui: 'Lancer la lecture', non: 'Annuler', prix: window.TMCost ? prix * claude : null }) : Promise.resolve(true);
       return go.then(function (ok) {
         if (!ok) { lot.fini = true; fermerPanneau(); lot = null; majBande(); return; }

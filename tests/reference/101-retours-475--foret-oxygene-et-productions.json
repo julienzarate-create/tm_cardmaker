@@ -17,13 +17,15 @@
    "acierEtTitane": {
     "crans": 0,
     "foretIgnoree": true,
-    "risques": []
+    "risques": [
+     "Trop de crans (température) : 37 crans, il en faudrait 31. La partie finira en moins de générations, et rien dans le jeu ne la freine."
+    ]
    },
    "chaleurEtPlantes": {
     "crans": 0,
     "foretIgnoree": true,
     "risques": [
-     "Trop de production de chaleur et de plantes : elle fait monter la température et l’oxygène. La partie finira en moins de générations, et rien dans le jeu ne la freine."
+     "Trop de crans (température) : 37 crans, il en faudrait 31. Trop de production de chaleur et de plantes : elle fait monter la température et l’oxygène. La partie finira en moins de générations, et rien dans le jeu ne la freine."
     ]
    },
    "ignoreesDOffice": [
@@ -33,12 +35,16 @@
    "quatreVingtsForets": {
     "crans": 80,
     "foretIgnoree": true,
-    "risques": []
+    "risques": [
+     "Trop de crans (température et oxygène) : 117 crans, il en faudrait 31. La partie finira en moins de générations, et rien dans le jeu ne la freine."
+    ]
    },
    "sans": {
     "crans": 0,
     "foretIgnoree": true,
-    "risques": []
+    "risques": [
+     "Trop de crans (température) : 37 crans, il en faudrait 31. La partie finira en moins de générations, et rien dans le jeu ne la freine."
+    ]
    }
   },
   "tuiles": [

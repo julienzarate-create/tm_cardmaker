@@ -71,8 +71,8 @@ module.exports = [
   { nom: 'foret-oxygene-et-productions', noeud: async page => {
     const out = {}; await grande(page);
     out.carte = await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('tiles/greenery'); drawProject(); saveToHistory(); autoSaveImmediately(); const c = TMSerie.evaluerCarte({ json: lastAutoSave }); return { foret: !!c.foret, oxygene: c.params.oxygene, texte: TMErgo.generateDescription() }; });
-    out.serie = await page.evaluate(() => { const K = TMSerieConseils, o = TMSerie.stats(), rg = { tol: 10, ignores: {} }, r = {}, nue = c => ({ ...c, foret: false, params: { temperature: 0, oxygene: 0, ocean: 0, venus: 0 }, prodNet: {}, prodRes: [] });
-      const lire = P => { const M = K.mesures(P, o.R, rg), q = K.parId(M); return { crans: q['g:oxygene'].cnt, foretIgnoree: q['t:foret'].ignoree, risques: K.risques(M, o.R.pv, 9).filter(x => /courte/.test(x.titre)).map(x => x.texte) }; };
+    out.serie = await page.evaluate(() => { const K = TMSerieConseils, o = TMSerie.stats(), rg = { tol: 10, ignores: {} }, r = {}, nue = (c, i) => ({ ...c, foret: false, params: { temperature: i > 130 ? 1 : 0, oxygene: 0, ocean: 0, venus: 0 }, prodNet: {}, prodRes: [] });
+      const lire = P => { const M = K.mesures(P, o.R, rg), q = K.parId(M); return { crans: q['g:oxygene'].cnt, foretIgnoree: q['t:foret'].ignoree, risques: K.risques(M, 10, 9).filter(x => /courte/.test(x.titre)).map(x => x.texte) }; };
       const P = o.P.map(nue); r.sans = lire(P); r.quatreVingtsForets = lire(P.map((c, i) => i < 80 ? { ...c, foret: true, params: { ...c.params, oxygene: 1 } } : c));
       r.chaleurEtPlantes = lire(P.map((c, i) => i < 40 ? { ...c, prodNet: { heat: 3, plants: 2 }, prodRes: ['heat', 'plants'], f: { ...c.f, production: true } } : c)); r.acierEtTitane = lire(P.map((c, i) => i < 40 ? { ...c, prodNet: { steel: 3, titanium: 3 } } : c));
       const M = K.mesures(o.P, o.R, rg); r.produisent = M.filter(m => /^d:|Cartes qui produisent/.test(m.id + m.nom)).length; r.ignoreesDOffice = M.filter(m => m.ignoree).map(m => m.id); return r; });

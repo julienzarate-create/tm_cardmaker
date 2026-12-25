@@ -4,7 +4,7 @@
   "debut": [
    "Claude vérifie que le texte de la carte ne laisse aucune ambiguïté de règle. Il pose ses questions ; tu réponds (ou tu laisses vide : il tranche lui-même) ; puis il écrit le texte complet, le plus court et le plus clair possible.",
    "Vérifier la clarté du texte",
-   "≈ 0,045 €",
+   "≈ 0,023 €",
    "Demander plutôt à ChatGPT"
   ],
   "description": "(Diminuez l’oxygène de 1, même au maximum. La fin de partie reste amorcée. Le bonus de piste ne se regagne pas.)",
@@ -14,9 +14,9 @@
    "1. Peut-on la jouer quand l’oxygène est au maximum ?",
    "2. Regagne-t-on le bonus de piste ?",
    "Réécrire le texte avec mes réponses",
-   "≈ 0,073 €",
+   "≈ 0,036 €",
    "Nouvelle relecture",
-   "≈ 0,073 €",
+   "≈ 0,036 €",
    "Texte complet proposé",
    "(Diminuez l’oxygène de 1, même au maximum. La fin de partie reste amorcée. Le bonus de piste ne se regagne pas.)",
    "Ce que Claude a choisi pour toi",
@@ -31,9 +31,9 @@
    "1. Peut-on la jouer quand l’oxygène est au maximum ?",
    "2. Regagne-t-on le bonus de piste ?",
    "Écrire le texte complet",
-   "≈ 0,073 €",
+   "≈ 0,036 €",
    "Nouvelle relecture",
-   "≈ 0,073 €",
+   "≈ 0,036 €",
    "Demander plutôt à ChatGPT"
   ],
   "requetes": [
@@ -46,7 +46,7 @@
        "content": [
         {
          "source": {
-          "data": "(image 113884 car., sha256 c045978c76b7a831)",
+          "data": "(image 58240 car., sha256 988cd2702627c503)",
           "media_type": "image/jpeg",
           "type": "base64"
          },
@@ -64,7 +64,7 @@
        "role": "user"
       }
      ],
-     "model": "claude-opus-5-5",
+     "model": "claude-sonnet-5-6",
      "output_config": {
       "effort": "medium",
       "format": {
@@ -141,7 +141,7 @@
        "content": [
         {
          "source": {
-          "data": "(image 113884 car., sha256 c045978c76b7a831)",
+          "data": "(image 58240 car., sha256 988cd2702627c503)",
           "media_type": "image/jpeg",
           "type": "base64"
          },
@@ -159,7 +159,7 @@
        "role": "user"
       }
      ],
-     "model": "claude-opus-5-5",
+     "model": "claude-sonnet-5-6",
      "output_config": {
       "effort": "medium",
       "format": {

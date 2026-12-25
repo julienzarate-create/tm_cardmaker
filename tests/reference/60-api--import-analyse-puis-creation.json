@@ -472,7 +472,6 @@
   "fenetreFermee": true,
   "memoire": {
    "tm_import_key": "cle-de-test-claude",
-   "tm_import_model": "claude-opus-5-5",
    "tm_import_stats": "{\"count\":1,\"usd\":0.081}"
   },
   "requetes": [
@@ -499,7 +498,7 @@
        "role": "user"
       }
      ],
-     "model": "claude-opus-5-5",
+     "model": "claude-opus-5-6",
      "output_config": {
       "effort": "medium",
       "format": {

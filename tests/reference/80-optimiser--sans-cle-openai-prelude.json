@@ -8,8 +8,8 @@
     false
    ],
    "avisPrets": [
-    true,
-    true
+    false,
+    false
    ],
    "ecran": [
     "opt-vue",

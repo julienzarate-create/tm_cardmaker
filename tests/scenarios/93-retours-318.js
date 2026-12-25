@@ -49,7 +49,7 @@ module.exports = [
   } },
   // 321 : sept images choisies ; la suivante préparée d'avance (point 338), sans toucher à la carte affichée ; la suite quand on avance.
   { nom: 'ajouter-et-optimiser-plusieurs', noeud: async page => {
-    const { journal } = await poserIA(page), out = {}, n = m => journal.filter(x => x.includes(m)).length; await serie(page); await page.evaluate(() => localStorage.setItem('tm_optim_avance_338', '0'));
+    const { journal } = await poserIA(page), out = {}, n = m => journal.filter(x => x.includes(m)).length; await serie(page); await page.evaluate(() => localStorage.setItem('tm_optim_avance_490', '0'));
     out.plusieurs = await choisir(page, ['zebre.jpg', 'b2.jpg', 'a1.jpg', 'c9.jpg', 'd.jpg', 'e.jpg', 'f.jpg']);
     await page.waitForSelector('.tm-dialogue'); out.question = await page.evaluate(() => document.querySelector('.tm-dialogue').innerText.split('\n').map(x => x.trim()).filter(Boolean)); out.rienAvantOui = journal.length;
     await page.click('.tm-dialogue .btn-o, .tm-dialogue .tm-paye, .tm-dialogue .btn-p'); await pretes(page, 1);
@@ -74,7 +74,7 @@ module.exports = [
     const memes = () => page.evaluate(async () => { const l = () => JSON.stringify(TMErgo.artLayer()._lum || null), a = l(); document.querySelector('[data-zr="auto"]').click(); await T.pause(200); return { optimisation: a, bouton: l() }; });
     await choisir(page, ['carte.jpg']); await pretes(page, 1); out.nouvelle = await memes();
     await page.evaluate(() => { ['titre', 'ambiance', 'illustration'].forEach(k => { const c = document.querySelector('[data-opt-case="' + k + '"]'); if (c.checked) c.click(); }); });
-    await choisir(page, ['carte.jpg']); await page.waitForFunction(() => TMOptim.etat() && !TMOptim.etat().actif && TMAvisGPT.etat().has, null, { timeout: 25000 }); await page.waitForTimeout(700); out.origine = await memes(); return out;
+    await choisir(page, ['carte.jpg']); await page.waitForFunction(() => TMOptim.etat() && !TMOptim.etat().actif && TMOptim.etat()._place && !TMOptim.etat()._installe, null, { timeout: 25000 }); await page.waitForTimeout(700); out.origine = await memes(); return out;
   } },
   // 323 : cadre de l'ambiance élargi ou rétréci à la souris, puis « Centrer » : la petite ligne, déjà au milieu, ne bouge pas.
   { nom: 'ambiance-centrer-ligne-fixe', noeud: async page => {

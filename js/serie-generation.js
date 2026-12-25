@@ -32,8 +32,8 @@
     return { total: reste ? F.total : 0, enCours: F.enCours + F.jobs.length, code: F.code,
       texte: reste ? 'Génération : ' + F.faites + ' / ' + F.total + ' carte' + (F.total > 1 ? 's' : '') + '…' : '' };
   }
-  function prixUnite() { return window.TMCost ? TMCost.moyenne('generateur') + TMCost.moyenne('images') : 0; }
-  function prixHtml(n) { return window.TMCost ? TMCost.indice('autre', n || 1, prixUnite()) : ''; }
+  TMCost.CALCULS.carteGeneree = function () { return TMCost.moyenne('generateur') + TMCost.CALCULS.image(); };
+  function prixHtml(n) { return window.TMCost ? TMCost.indice('autre', n || 1, ['carteGeneree']) : ''; }
   function maj() { if (window.TMSeries && TMSeries.majBande) TMSeries.majBande(); }
   function toast2(t) { if (typeof toast === 'function') toast(t); else if (window.TMErgo && TMErgo.toast) TMErgo.toast(t); }
 

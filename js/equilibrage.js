@@ -353,20 +353,11 @@ function openFromButton(b) {
   if (st.busy || (st.result && st.fromCurrent && !isStale() && !autreCarte())) { openBalance(); return; }
   openBalance({ choix: true }); analyzeCurrentCard();
 }
-// Point 267 : l'avis de Claude a SON modèle (Claude Sonnet 5.5 par défaut, plus rapide), gardé à part de celui de l'import et du
-// générateur ; la liste « Modèle » permet toujours d'en changer.
-var LS_MODELE_AVIS = 'tm_avis_modele', MODELE_AVIS = 'claude-sonnet-5-5';
-function listeModeles(sel, sh) {
-  var noms = { 'claude-sonnet-5-5': 'Claude Sonnet 5.5 (rapide, recommandé pour les avis)', 'claude-opus-5-5': 'Claude Opus 5.5 (plus lent, plus cher)' };
-  sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(noms[k] || sh.models[k].label) + '</option>'; }).join('');
-  sel.value = sh.models[lsGet(LS_MODELE_AVIS)] ? lsGet(LS_MODELE_AVIS) : MODELE_AVIS;
-}
 function openBalance(opt) {
   opt = opt || {};
   var sh = S();
   if (!sh) { TMDialogue.alerte('Le module d’import n’est pas chargé.'); return; }
   $('eq-key').value = lsGet(sh.lsKey) || '';
-  listeModeles($('eq-model'), sh);
   renderStats(); status('');
   // Point 165 : on rouvre sur la dernière analyse (ou sur l'analyse en cours), sans repayer Claude.
   if (st.busy && !(opt.dernier && st.result)) showStep('busy');
@@ -381,9 +372,12 @@ function closeBalance() { $('eq-overlay').classList.add('hidden'); notify(); }
 function hasCardInProgress() {
   return typeof aLayers !== 'undefined' && Object.keys(aLayers).length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
 }
-function currentCardB64() {
+// cote : plus grand côté voulu. Point 490 : une image de carte jointe à une demande est réduite (l'IA reçoit déjà tous les textes et toutes les
+// icônes par écrit), elle coûte environ deux fois moins ; sans cote, la carte entière.
+var COTE_AVIS = 800;
+function currentCardB64(cote) {
   var c = $('cmcanvas');
-  return withCleanCanvas(function () { return c.toDataURL('image/jpeg', 0.9).split(',')[1]; });
+  return withCleanCanvas(function () { return (cote ? TMFinitions.reduite(c, cote, 0.85) : c.toDataURL('image/jpeg', 0.9)).split(',')[1]; });
 }
 // Description texte des calques de la carte en cours (utilisée en plus de l'image, ou seule si le navigateur
 // interdit de lire le dessin, par exemple quand le site est ouvert en fichier local).
@@ -452,7 +446,7 @@ function analyze(src) {
   var key = ($('eq-key').value || '').trim();
   if (!key) { status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('eq-settings').open = true; return; }
   lsSet(sh.lsKey, key);
-  var model = $('eq-model').value; lsSet(LS_MODELE_AVIS, model);
+  var model = TMNiveaux.modele('claude', 'equilibrage');
   showStep('busy'); status('');
   st.abort = new AbortController(); st.busy = true;
   var signal = st.abort.signal, fromCurrent = st.fromCurrent, sig = fromCurrent ? cardSig() : null, preview = st.preview;
@@ -461,7 +455,7 @@ function analyze(src) {
   var cost = 0;
   function lire(r, essai) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-    var c1 = sh.usageCost(model, r.data.usage); cost += c1; sh.addStats(c1); if (window.TMCost) TMCost.noter('equilibrage', c1); renderStats();
+    var c1 = TMCost.appel('equilibrage', model, r.data.usage); cost += c1; sh.addStats(c1); renderStats();
     if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé d’analyser cette image.');
     var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     try { return sh.extractJson(text); } catch (e) {
@@ -1374,7 +1368,7 @@ function analyzeCurrentCard() {
   var ch = window.TMProches ? TMProches.trois() : null;
   if (ch) { src.text = (src.text ? src.text + '\n\n' : '') + TMProches.consigneProches(ch); src.proches = ch; }
   // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
-  try { src.b64 = currentCardB64(); } catch (e) { src.b64 = null; }
+  try { src.b64 = currentCardB64(COTE_AVIS); } catch (e) { src.b64 = null; }
   try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }
   st.fromCurrent = true; st.carte = carteId();
   analyze(src);
@@ -1383,7 +1377,6 @@ function analyzeCurrentCard() {
 function startBackground() {
   var sh = S(); if (!sh) return;
   $('eq-key').value = lsGet(sh.lsKey) || '';
-  listeModeles($('eq-model'), sh);
   if (!$('eq-key').value.trim()) { openBalance(); showStep('pick'); status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('eq-settings').open = true; return; }
   analyzeCurrentCard();
 }
@@ -1422,7 +1415,7 @@ function init() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
+window.TMBalance = { COTE_AVIS: COTE_AVIS, open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
   startBackground: startBackground, texteEffet: texteEffet, cancel: cancelAnalysis, bgState: bgState, avis: function () { return st.result && st.fromCurrent && !autreCarte() ? st.result : null; }, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

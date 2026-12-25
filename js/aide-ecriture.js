@@ -675,14 +675,14 @@ function renderWriting() {
   // Point 188 : après une série, le bouton garde « 10 » dans son nom (« 🔄 10 autres titres ») : on voit qu'il existe toujours.
   // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? '10 autres noms' : '10 autres titres') : (isCorp() ? '10 noms' : '10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '1 nom' : '1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
+    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '1 nom' : '1 titre')) + (busy.t1 ? '' : cout('titres', 1, ['unSeul', 'titres'])) + '</button></div>';
   // Point 145 : la liste des titres seule (ni explication ni angle).
   h += revoirHtml('t') + propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; }) + consigneHtml('t');
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '10 autres textes d’ambiance' : '10 textes d’ambiance') + (busy.f ? '' : cout('ambiance')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
+    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, ['unSeul', 'ambiance'])) + '</button></div>';
   h += revoirHtml('f') + propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); }) + consigneHtml('f');
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Point 183 (habillage 13) : le bouton « Cohérence » est retiré (les avis Claude et ChatGPT vérifient déjà la cohérence).
@@ -966,13 +966,13 @@ function ask(kind, ct, extra, around, one) {
 function callClaude(kind, text) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
   var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
-  var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  var genre = { t: 'titres', f: 'ambiance', c: 'verification', i: 'idees', is: 'idees', lc: 'idees' }[kind] || 'autre', model = TMNiveaux.modele('claude', genre);
   return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' || kind === 'is' || kind === 'lc' ? SYS_IMG : SYS; }, schema: function () { return SCHEMAS[kind]; },
     content: function (schema) { return [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }]; }
   }).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost);
-    if (window.TMCost) TMCost.noter({ t: 'titres', f: 'ambiance', c: 'verification', i: 'idees', is: 'idees', lc: 'idees' }[kind] || 'autre', cost);
+    var cost = TMCost.appel(genre, model, r.data.usage); sh.addStats(cost);
+    if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de répondre.');
     var txt = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var j; try { j = sh.extractJson(txt); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
     return { j: j, cost: cost };
@@ -1528,13 +1528,18 @@ var REFINE_TIP = 'Ouvrir cette image dans l’Atelier d’images : retouches pr�
 // Point 162 : petit prix estimé à côté de chaque bouton payant.
 var SPIN = '<span class="as-spin"></span>';
 // Prix d'un seul titre / texte : environ 40 % d'une série de 10 (la consigne et la fiche de la carte restent envoyées).
-function TMCostOne(genre) { return window.TMCost ? TMCost.moyenne(genre) * 0.4 : null; }
+TMCost.CALCULS.unSeul = function (genre) { return TMCost.moyenne(genre) * 0.4; };
 // Point 1 (habillage) : icône du jeu à la place d'un émoji dans un bouton.
 // Point 26 (habillage 2) : ic(src, 1) = pictogramme dessiné pour l'interface (icones_interface/), quand aucune icône du jeu n'a de sens.
 function ic(src, picto) { return '<img class="tm-ico' + (picto ? ' tm-picto' : '') + '" src="' + src + '" alt="">'; }
 function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
-function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
+// Prix d'une illustration (q : qualité ; d'office celle d'un brouillon) et de n illustrations avec leurs idées.
+TMCost.CALCULS.image = function (q) { var p = priceOne(q); return p != null ? p : TMCost.DEFAUT.images; };
+TMCost.CALCULS.illustrations = function (n, idees) { return TMCost.CALCULS.image() * n + (idees ? TMCost.moyenne('idees') : 0); };
+function coutImg(n, withIdeas) { return ' ' + TMCost.indice('images', 1, ['illustrations', n, !!withIdeas]); }
 function fmtUsd(v) { return TMCost.format(v); }   // audit C3
+// Prix écrits dans des phrases ou des bulles (pas sur un bouton) : la colonne est refaite quand le niveau de modèle change (point 490).
+document.addEventListener('tm-niveau', function () { if (tab === 'wri') renderWritingKeep(); });
 // ---------- Lot B, point 62 : Créateur de logo (corporations) ----------
 // Points 84, 86, 87 et 93 : logo très fini sur FOND TRANSPARENT (PNG transparent demandé à OpenAI ; détourage
 // automatique seulement en secours), seul texte possible = le nom de la corporation, et à chaque série des univers
@@ -2140,9 +2145,9 @@ function keysSection() {
   sec.className = 'smod-section'; sec.id = 'keys-section';
   sec.innerHTML = '<div class="smod-section-title">Clés API</div>' +
     '<div class="smod-label" style="margin-bottom:4px">Clé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambiance</div>' +
-    '<input class="as-in" id="key-claude" type="password" autocomplete="off" placeholder="sk-ant-…">' +
-    '<div class="smod-label" style="margin:8px 0 4px">Clé OpenAI : illustrations</div>' +
-    '<input class="as-in" id="key-openai" type="password" autocomplete="off" placeholder="sk-…">' +
+    '<input class="as-in" id="key-claude" type="password" autocomplete="off" placeholder="sk-ant-…"><div data-niveaux-de="claude"></div>' +
+    '<div class="smod-label" style="margin:8px 0 4px">Clé OpenAI : illustrations, avis ChatGPT et propositions de « Optimiser »</div>' +
+    '<input class="as-in" id="key-openai" type="password" autocomplete="off" placeholder="sk-…"><div data-niveaux-de="chatgpt"></div>' +
     '<div class="smod-row" style="margin-top:6px"><span class="smod-label">Modèle d’image</span><select class="as-in" id="key-oai-model" style="width:60%"></select></div>' +
     '<div class="smod-row"><span class="smod-label">Qualité d’image</span><select class="as-in" id="key-oai-q" style="width:60%"><option value="low">Basse</option><option value="medium">Moyenne</option><option value="high">Haute</option></select></div>' +
     '<div class="smod-row"><span class="smod-label">Autre modèle (nom exact)</span><input class="as-in" id="key-oai-custom" style="width:60%" placeholder="facultatif"></div>' +
@@ -2161,7 +2166,7 @@ function keysSection() {
     var sh = S(); try { if (sh) localStorage.removeItem(sh.lsKey); localStorage.removeItem(LS_OAI); } catch (e) { console.warn("[TM]", e); }
     fillKeys(); $('key-msg').textContent = 'Clés effacées de ce navigateur.'; syncKeyFields(); if (tab === 'wri') renderWritingKeep();
   };
-  fillKeys();
+  fillKeys(); TMNiveaux.rendre(sec);
   var btn = $('settings-btn'); if (btn) btn.addEventListener('click', fillKeys);
 }
 function fillKeys() {
@@ -2210,7 +2215,7 @@ function renderDepenses() {
     h += '<div class="smod-label">Par jour</div><table>' + Object.keys(byD).slice(0, 14).map(function (x) { return '<tr><td>' + esc(x) + '</td><td class="n">' + F(byD[x]) + '</td></tr>'; }).join('') + '</table>';
     h += '<div class="smod-label">Derniers appels</div><table>' + l.slice(0, 60).map(function (e) {
       var d = new Date(e.t);
-      return '<tr><td>' + esc(d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })) + '</td><td>' + esc(TMCost.NOMS[e.k] || e.k) + '</td><td class="n">' + F(e.usd) + '</td></tr>';
+      return '<tr><td>' + esc(d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })) + '</td><td>' + esc(TMCost.NOMS[e.k] || e.k) + (TMNiveaux.MODELES[e.m] ? '<br><small>' + esc(TMNiveaux.MODELES[e.m].nom) + '</small>' : '') + '</td><td class="n">' + F(e.usd) + '</td></tr>';
     }).join('') + '</table>';
     h += '<div class="smod-row"><button class="smod-btn" id="dep-reset">Remettre à zéro</button></div></details>';
   }

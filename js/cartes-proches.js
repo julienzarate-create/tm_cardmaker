@@ -104,6 +104,8 @@
   function lireTexte(texte, out, devant) {
     var t = String(texte || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
     function plus(k, n) { k = devant + k; out[k] = (out[k] || 0) + n; }
+    // « Retirez 2 microbes de cette carte pour augmenter l'oxygène » : un prix payé avec ses propres ressources, pas une attaque.
+    t = t.replace(/(?:retirez|remove) [^.]*?(?:cette carte|this card|here|d'ici) (?:pour|to) /g, ' ');
     t = t.replace(/(?:diminuez|decrease) (?:n'importe quelle|any)[^.]*/g, ' ').replace(/(?:retirez|remove|volez|steal)[^.]*/g, ' ');   // subi par un adversaire
     // Dépense d'une action : « Dépensez 2 énergies pour… » ; seul le gain compte ici.
     t = t.replace(/(?:d[eé]pensez|payez|spend|pay) [^.]*?(?:pour|to|→) /g, ' ');
@@ -116,7 +118,7 @@
     chaque(t, '(?:piochez|piocher|draw)[^.]*? ' + Q + ' (?:[a-z]+ )?(?:cartes?|cards?)', function (m) { plus('card', chiffre(m[1])); });
     chaque(t, '(?:r[eé]v[eé]lez|reveal)(?=[^.]*(?:cartes?|cards?))', function () { plus('card', 1); });
     Object.keys(POSES).forEach(function (k) { chaque(t, '(?:placez|place|posez)[^.]*?' + Q + ' (?:tuiles? )?(?:' + POSES[k] + ')(?![a-zé])', function (m) { plus(k, chiffre(m[1])); }); });
-    Object.keys(PISTES).forEach(function (k) { chaque(t, '(?:augmentez|increase|raise)[^.]*?(?:' + PISTES[k] + ')(?![a-zé])(?: de)? ' + Q + '?', function (m) { plus(k, chiffre(m[1])); }); });
+    Object.keys(PISTES).forEach(function (k) { chaque(t, '(?:augmente[zr]|increase|raise)[^.]*?(?:' + PISTES[k] + ')(?![a-zé])(?: de)? ' + Q + '?', function (m) { plus(k, chiffre(m[1])); }); });
     Object.keys(SUR_CARTE).forEach(function (k) { chaque(t, '(?:ajoutez|ajouter|add)[^.]*? ' + Q + ' (?:' + SUR_CARTE[k] + ')(?![a-zé])', function (m) { plus(k, chiffre(m[1])); }); });
   }
   var SANS_EFFET = /^(?:tag_|req_|eng_|vp$|vp_|res_here$)/;
@@ -143,6 +145,7 @@
   }
   // Ressemblance de 0 à 1 : la part de valeur (M€ du barème) que les deux cartes ont en commun. Production de 4 M€ et de 1 M€ : 1/4.
   function valeur(k) { var B = TMBalance.bareme().B, n = k.replace(/^a:/, ''), v = B[n] ? Math.abs(B[n][0]) : /^res_/.test(n) ? 2 : 3; return Math.max(0.5, v) * (n === k ? 1 : 4); }
+  var PARAMS = ['a:temperature', 'a:oxygen', 'a:venus', 'a:ocean', 'a:tr'];
   function commun(a, b) {
     var tout = 0, ens = 0, vus = {}, cle = '', part = 0;
     Object.keys(a).concat(Object.keys(b)).forEach(function (k) {
@@ -153,6 +156,9 @@
     });
     // Le même gain, une fois par action chez l'une et une seule fois chez l'autre : un air de famille seulement.
     Object.keys(a).forEach(function (k) { var j = k.indexOf('a:') === 0 ? k.slice(2) : 'a:' + k; if (!(k in b) && j in b && !(j in a)) ens += 0.25 * Math.min(valeur(k), valeur(j)); });
+    // Une action qui fait monter un AUTRE paramètre global (microbes → oxygène, microbes → température) : même mécanique.
+    var reste = function (x, y) { return PARAMS.filter(function (k) { return k in x && !(k in y); }); }, pa = reste(a, b), pb = reste(b, a);
+    if (pa.length && pb.length) { var g = Math.min(valeur(pa[0]), valeur(pb[0])); ens += 0.4 * g; tout -= 0.5 * g; }
     return { e: tout ? Math.min(1, ens / tout) : 0, cle: cle };   // cle : ce que les deux cartes ont surtout en commun
   }
   function noter(r) {

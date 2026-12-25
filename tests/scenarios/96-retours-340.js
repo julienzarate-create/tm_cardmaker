@@ -1,7 +1,7 @@
 // Points 340 à 356 (24 décembre 2026) : panneau « Claude propose » qui défile, carte suivante après validation, titres sans article, fin
 // d'enregistrement claire, et la nouvelle fenêtre « Analyser la série » (filtres, tolérance, solutions, plan). AUCUN appel réel.
 'use strict';
-const { poserIA, serie, pretes } = require('./80-optimiser.js').outils;
+const { poserIA, serie, pretes, demanderAvis } = require('./80-optimiser.js').outils;
 const { choisir } = require('./93-retours-318.js').outils;
 const photo = async (page, nom) => { if (process.env.PHOTO) await page.screenshot({ path: process.env.PHOTO + nom + '.png' }); };
 
@@ -40,7 +40,7 @@ module.exports = [
   // 340 : fenêtre basse : le panneau des avis défile jusqu'à sa dernière ligne et ne recouvre aucun bouton.
   { nom: 'avis-defilables-petite-fenetre', noeud: async page => {
     const out = {}, long = { ok: false, puces: ['Le prix est trop bas pour ce que fait la carte', 'Le badge ne sert à rien ici', 'La carte se joue trop tôt'], solution: 'Monte le prix de 3 M€ et retire un badge. '.repeat(4), details: 'x', appliquer: [] };
-    await poserIA(page, { synthese: { style: 'classique', verdict: 'À revoir. '.repeat(6), equilibrage: long, jouer: long, composition: long, coherence: Object.assign({ controles: [] }, long) } }); await serie(page); await choisir(page, ['a.jpg']); await pretes(page, 2);
+    await poserIA(page, { synthese: { style: 'classique', verdict: 'À revoir. '.repeat(6), equilibrage: long, jouer: long, composition: long, coherence: Object.assign({ controles: [] }, long) } }); await serie(page); await choisir(page, ['a.jpg']); await pretes(page, 2); await demanderAvis(page);
     for (const [l, h] of [[1600, 1000], [1400, 700], [1280, 580]]) {
       await page.setViewportSize({ width: l, height: h }); await page.waitForTimeout(700);
       out[l + ' x ' + h] = await page.evaluate(() => {
