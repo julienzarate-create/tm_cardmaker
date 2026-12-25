@@ -1,7 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "alerte": "✕\nInformation\n\nCette carte a été créée parce qu’il manquait le badge Construction, une carte verte, un coût de 10 M€, un prérequis à la série.\n\nTon changement éloigne la série de l’équilibre :\n• 1 badge : il n’y en a pas assez\n• Badge Espace : il y en a trop\n\nJe ne te le conseille pas, mais tu peux le garder (Ctrl+Z pour revenir en arrière).\n\nOK",
+  "alerte": "✕\nInformation\n\nCette carte a été créée parce qu’il manquait le badge Construction, une carte verte, un coût de 10 M€, un prérequis à la série.\n\nTon changement éloigne la série de l’équilibre :\n• Paramètre Océans : il y en a trop\n\nJe ne te le conseille pas, mais tu peux le garder (Ctrl+Z pour revenir en arrière).\n\nOK",
   "bande": [
    "PREMIÈRE",
    "FONDERIE"

@@ -173,7 +173,7 @@ module.exports = [
     await page.evaluate(id => TMSeries.construire(id), id);
     await page.waitForTimeout(1600);
     const bandeau = await texte(page, '#protege-bandeau');
-    await page.evaluate(() => { T.deselectionner(); T.clic('tags/space'); T.deselectionner(); });
+    await page.evaluate(() => { T.deselectionner(); T.clic('tags/space'); T.deselectionner(); T.clic('tiles/ocean'); T.deselectionner(); T.clic('tiles/ocean'); T.deselectionner(); });   // 2 océans : hors du vert même avec le minimum d'une carte et demie (406)
     await page.waitForFunction(() => document.querySelector('.tm-dialogue'), null, { timeout: 5000 });
     const alerte = await page.evaluate(() => document.querySelector('.tm-dialogue .modal').innerText);
     await page.evaluate(() => document.querySelector('.tm-dialogue .btn').click());

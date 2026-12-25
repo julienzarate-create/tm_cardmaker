@@ -1,0 +1,34 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "pioche 2 cartes": {
+   "action": false,
+   "net": {},
+   "pioche": [
+    true,
+    false,
+    2
+   ]
+  },
+  "production de 3 M€": {
+   "action": false,
+   "net": {
+    "megacredits": 3
+   },
+   "pioche": [
+    false,
+    false,
+    0
+   ]
+  },
+  "rien": {
+   "action": false,
+   "net": {},
+   "pioche": [
+    false,
+    false,
+    0
+   ]
+  }
+ }
+}

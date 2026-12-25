@@ -339,3 +339,20 @@ ressource, 2,5 pour un badge ou une tuile, 2 sinon). **384** : quantités retir�
 **378, 379** : l'alerte d'une carte créée par l'analyse passe par `TMSerie.aggrave(code, id, avant, apres)` : seulement si une statistique hors du vert
 s'éloigne encore, par rapport à la carte telle qu'elle était à l'ouverture ; jamais sur une autre carte. Coche « Afficher les messages d'alerte » :
 champ facultatif `sansAlerte` de la fiche de « Mes cartes ». Corrigé au passage : `_consigne` est de nouveau relu à l'ouverture d'une carte.
+
+Points 386 à 426 (25 décembre 2026), `FORMAT_RAW` inchangé, aucun champ de sauvegarde nouveau. Remplace ce que les points 340 à 384 disaient de la
+tolérance, des tableaux et du bouton « Proposer des pistes » (retiré, comme « Tableaux détaillés »).
+**405 à 412, règle unique** : `TMSerieConseils.tolerance(ref, v, N)` : vert = ± v % de l'officiel, jamais moins d'une carte et demie (`150 / N`) ; orange =
+2,5 fois le vert ; rouge au-delà. La même pour tout, moyennes comprises (sans le minimum, faute de nombre de cartes). Réglage conseillé `TOL` = 10.
+Le curseur est aussi gardé en mémoire (`S.tol`), au cas où le navigateur refuse d'enregistrer. Aide « ? Comprendre la tolérance » : `majAide()`.
+**386, 387** : 4 colonnes ; « Vue simplifiée » = clé du navigateur `tm_serie_simplifie` (`1` ou `0`). Une ligne « dont » suit sa mère.
+**398 à 404, 422, 423** : solution = `cartes` (conseillées) et `toutes` (concernées) ; filtres de la bande `s:<id>` (toutes) et `sc:<id>` (conseillées).
+**388 à 397, 424 à 426, statistiques nouvelles** : `y:<ressource>` production nette par carte ; `i:pioche`, `h:action`, `h:effet`, `h:total`, `hb:<badge>`
+pioche ; `a:moy`, `a:med` coût ; `cb:<badge>` coût moyen par badge ; `a:valeur` barème. Une moyenne a `moyenne(carte)`, une part a `compte(carte)`.
+Référence : `pioches` (suit la référence choisie) et `boites` (production nette et coût par badge, toujours les 356 cartes des boîtes, sans « Ère des
+corporations »), écrits par `tests/outils/reference-serie.js` ; `VOIR=1` y montre les pioches douteuses, `PROD=1` les productions lues.
+**390 à 394, note sur 10** : `note()`, poids 3, 2, 1 ou 0 (`poidsDe`), 1 point dans le vert, dégressif dans l'orange, 0 dans le rouge ; trop de
+paramètres globaux compte double. `problemes()` et `risques()` donnent les trois premiers de chaque.
+**411** : la moyenne du coût a une action (« Baisser de 3 M€ le coût de N cartes »), seule exception à « jamais change le coût ».
+**415 à 421** : `amelioration(P, R, reglages, avant, vues)` = la carte qui corrige le plus sans rien aggraver (`effetDe`) ; « Autre idée » = au moins
+4 critères sur 7 différents de la précédente, dont l'effet ou les badges (`differente`).

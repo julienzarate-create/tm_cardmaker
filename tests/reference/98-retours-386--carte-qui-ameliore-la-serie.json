@@ -1,0 +1,39 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "affichee": [
+   "Carte rouge, badges Science et Terre, environ 6 M€, piocher 2 cartes, prérequis : Température maximum de −28 à −18 °C. | Corrige : Font piocher des cartes Cartes piochées par carte Ressources, cartes Cartes qui piochent quand on les joue Prérequis maximum Badge Science Cartes rouges 3 badges ou plus | Autre idée | Pour la créer d’un clic, ouvre l’analyse depuis la bande de ta série."
+  ],
+  "autre": [
+   "Carte rouge, badges Terre et Énergie, environ 6 M€, retirer 3 M€ aux autres joueurs, prérequis : Température maximum de −16 à −6 °C. | Corrige : Prérequis maximum Cartes rouges 3 badges ou plus Retirent : M€ Coût 0 à 9 M€ Coût moyen Prérequis maximum : milieu de partie Badge Terre | Autre idée | Pour la créer d’un clic, ouvre l’analyse depuis la bande de ta série."
+  ],
+  "bouton": false,
+  "dix": {
+   "faux": [],
+   "idees": [
+    "1 carte rouge Science + Terre, 0 à 9 M€, piocher 2 cartes, prérequis : température maximum de −28 à −18 °C => i:pioche h:total p:ressources h:effet r:max b:science k:rouge n:3 c:0 a:moy hb:science cb:science b:earth r:max-temperature hb:event m:max-debut cb:event hb:earth",
+    "1 carte rouge Terre + Énergie, 0 à 9 M€, retirer 3 M€ aux autres joueurs, prérequis : température maximum de −16 à −6 °C => r:max k:rouge n:3 q:megacredits c:0 a:moy m:max-milieu b:earth x:tous b:power r:max-temperature cb:power cb:event x:megacredits",
+    "1 carte rouge Science + Terre, 0 à 9 M€, piocher 2 cartes, prérequis : oxygène maximum de 1 à 4 % => i:pioche h:total p:ressources h:effet r:max b:science k:rouge n:3 c:0 a:moy hb:science cb:science b:earth r:max-oxygene hb:event m:max-debut cb:event hb:earth",
+    "1 carte rouge Terre + Énergie, 0 à 9 M€, retirer 3 M€ aux autres joueurs, prérequis : température maximum de −28 à −18 °C => r:max k:rouge n:3 q:megacredits c:0 a:moy b:earth x:tous b:power r:max-temperature m:max-debut cb:power cb:event x:megacredits",
+    "1 carte rouge Science + Terre, 0 à 9 M€, piocher 2 cartes, prérequis : température maximum de −16 à −6 °C => i:pioche h:total p:ressources h:effet r:max b:science k:rouge n:3 c:0 a:moy hb:science m:max-milieu cb:science b:earth r:max-temperature hb:event cb:event hb:earth",
+    "1 carte rouge Terre + Énergie, 0 à 9 M€, retirer 3 M€ aux autres joueurs, prérequis : oxygène maximum de 1 à 4 % => r:max k:rouge n:3 q:megacredits c:0 a:moy b:earth x:tous r:max-oxygene b:power m:max-debut cb:power cb:event x:megacredits"
+   ],
+   "rapide": true
+  },
+  "petite": [
+   "Créer une carte qui améliore ma série | Le site cherche la carte qui corrige le plus de statistiques à la fois, sans en abîmer aucune, et te la montre avant de la créer. | Aucune carte simple n’améliore ta série sans abîmer une autre statistique. Passe par les solutions ci-dessous."
+  ],
+  "trois": {
+   "faux": [],
+   "idees": [
+    "1 carte rouge Science + Terre, 0 à 9 M€, piocher 2 cartes, prérequis : température maximum de −28 à −18 °C => p:ressources c:0 i:pioche a:moy h:total b:science k:rouge cb:science h:effet r:max n:3 cb:event b:earth hb:science cb:earth r:max-temperature hb:event m:max-debut hb:earth",
+    "1 carte rouge Terre + Énergie, 0 à 9 M€, retirer 3 M€ aux autres joueurs, prérequis : température maximum de −16 à −6 °C => c:0 a:moy k:rouge r:max n:3 q:megacredits cb:power cb:event b:earth m:max-milieu x:tous b:power cb:earth r:max-temperature x:megacredits",
+    "1 carte rouge Science + Terre, 0 à 9 M€, piocher 2 cartes, prérequis : oxygène maximum de 1 à 4 % => p:ressources c:0 i:pioche a:moy h:total b:science k:rouge cb:science h:effet r:max n:3 cb:event b:earth hb:science r:max-oxygene cb:earth hb:event m:max-debut hb:earth",
+    "1 carte rouge Terre + Énergie, 0 à 9 M€, retirer 3 M€ aux autres joueurs, prérequis : température maximum de −28 à −18 °C => c:0 a:moy k:rouge r:max n:3 q:megacredits cb:power cb:event b:earth x:tous b:power cb:earth r:max-temperature m:max-debut x:megacredits",
+    "1 carte rouge Science + Terre, 0 à 9 M€, piocher 2 cartes, prérequis : température maximum de −16 à −6 °C => p:ressources c:0 i:pioche a:moy h:total b:science k:rouge cb:science h:effet r:max n:3 cb:event b:earth hb:science m:max-milieu cb:earth r:max-temperature hb:event hb:earth",
+    "1 carte rouge Terre + Énergie, 0 à 9 M€, retirer 3 M€ aux autres joueurs, prérequis : oxygène maximum de 1 à 4 % => c:0 a:moy k:rouge r:max n:3 q:megacredits cb:power cb:event b:earth x:tous r:max-oxygene b:power cb:earth m:max-debut x:megacredits"
+   ],
+   "rapide": true
+  }
+ }
+}

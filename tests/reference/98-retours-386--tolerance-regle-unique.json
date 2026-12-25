@@ -1,0 +1,74 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "dOffice": [
+   10,
+   "10 %"
+  ],
+  "moyenne": {
+   "1": [
+    14.5,
+    11.9,
+    "bad",
+    "Coût moyen | Trop : +2,6 M€ | encore 2,5 M€ pour passer au vert | 14,5 M€, officiel 11,9 M€ (+22,1 %) | Baisser de 3 M€ le coût de 141 cartes | ignorer"
+   ],
+   "3": [
+    14.5,
+    11.9,
+    "bad",
+    "Coût moyen | Trop : +2,6 M€ | encore 2,3 M€ pour passer au vert | 14,5 M€, officiel 11,9 M€ (+22,1 %) | Baisser de 3 M€ le coût de 128 cartes | ignorer"
+   ],
+   "6": [
+    14.5,
+    11.9,
+    "bad",
+    "Coût moyen | Trop : +2,6 M€ | encore 1,9 M€ pour passer au vert | 14,5 M€, officiel 11,9 M€ (+22,1 %) | Baisser de 3 M€ le coût de 108 cartes | ignorer"
+   ],
+   "20": [
+    14.5,
+    11.9,
+    "warn",
+    "Coût moyen | Trop : +2,6 M€ | encore 0,2 M€ pour passer au vert | 14,5 M€, officiel 11,9 M€ (+22,1 %) | Baisser de 3 M€ le coût de 14 cartes | ignorer"
+   ]
+  },
+  "notes": {
+   "1": "1,9 / 10",
+   "5": "2,1 / 10",
+   "10": "2,9 / 10",
+   "20": "4,8 / 10"
+  },
+  "regle": [
+   [
+    54.4,
+    10,
+    5.44,
+    13.6
+   ],
+   [
+    54.4,
+    20,
+    10.88,
+    27.2
+   ],
+   [
+    4.7,
+    20,
+    0.94,
+    2.35
+   ],
+   [
+    4.7,
+    1,
+    0.89,
+    2.23
+   ],
+   [
+    11.9,
+    1,
+    0.89,
+    2.23
+   ]
+  ],
+  "stockagePlein": "À 17 % de tolérance. L"
+ }
+}
