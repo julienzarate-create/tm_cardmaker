@@ -1,0 +1,211 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresF5": "Fourchette : non | Référence : | Base + Prélude | Base + Vénus | Base + Colonies | Tout ensemble | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+  "aucune": {
+   "a:moy": {
+    "ecart": 2.6,
+    "jauge": "trait",
+    "officiel": [
+     11.9,
+     11.9
+    ],
+    "serie": 14.5,
+    "verdict": "warn"
+   },
+   "b:animal": {
+    "ecart": 2,
+    "jauge": "trait",
+    "officiel": [
+     4.6,
+     4.6
+    ],
+    "serie": 6.5,
+    "verdict": "warn"
+   },
+   "b:building": {
+    "ecart": -1.6,
+    "jauge": "trait",
+    "officiel": [
+     32,
+     32
+    ],
+    "serie": 30.4,
+    "verdict": "ok"
+   },
+   "base": "Fourchette : oui | Extensions que les joueurs peuvent avoir : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. Aucune extension cochée : valeur unique, très strict. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "k:vert": {
+    "ecart": 0.9,
+    "jauge": "trait",
+    "officiel": [
+     53.9,
+     53.9
+    ],
+    "serie": 54.8,
+    "verdict": "ok"
+   }
+  },
+  "bandes": 0,
+  "casesApresF5": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "dedans": [
+   true,
+   true
+  ],
+  "lignesVenus": 0,
+  "sansVenus": {
+   "a:moy": {
+    "ecart": 2.4,
+    "jauge": "trait",
+    "officiel": [
+     11.3,
+     12.1
+    ],
+    "serie": 14.5,
+    "verdict": "warn"
+   },
+   "b:animal": {
+    "ecart": 1.6,
+    "jauge": "bande",
+    "officiel": [
+     3.6,
+     4.9
+    ],
+    "serie": 6.5,
+    "verdict": "warn"
+   },
+   "b:building": {
+    "ecart": 0,
+    "jauge": "bande",
+    "officiel": [
+     26.1,
+     32
+    ],
+    "serie": 30.4,
+    "verdict": "ok"
+   },
+   "base": "Fourchette : oui | Extensions que les joueurs peuvent avoir : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "k:vert": {
+    "ecart": 0.9,
+    "jauge": "bande",
+    "officiel": [
+     48.1,
+     53.9
+    ],
+    "serie": 54.8,
+    "verdict": "ok"
+   }
+  },
+  "strict": {
+   "a:moy": {
+    "ecart": 2.6,
+    "jauge": "trait",
+    "officiel": [
+     11.9,
+     11.9
+    ],
+    "serie": 14.5,
+    "verdict": "warn"
+   },
+   "b:animal": {
+    "ecart": 2,
+    "jauge": "trait",
+    "officiel": [
+     4.6,
+     4.6
+    ],
+    "serie": 6.5,
+    "verdict": "warn"
+   },
+   "b:building": {
+    "ecart": -1.6,
+    "jauge": "trait",
+    "officiel": [
+     32,
+     32
+    ],
+    "serie": 30.4,
+    "verdict": "ok"
+   },
+   "base": "Fourchette : non | Référence : | Base + Prélude | Base + Vénus | Base + Colonies | Tout ensemble | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "k:vert": {
+    "ecart": 0.9,
+    "jauge": "trait",
+    "officiel": [
+     53.9,
+     53.9
+    ],
+    "serie": 54.8,
+    "verdict": "ok"
+   }
+  },
+  "strictTous": {
+   "ecart": 6.4,
+   "jauge": "trait",
+   "officiel": [
+    24,
+    24
+   ],
+   "serie": 30.4,
+   "verdict": "bad"
+  },
+  "toutes": {
+   "a:moy": {
+    "ecart": 2.4,
+    "jauge": "trait",
+    "officiel": [
+     11.3,
+     12.1
+    ],
+    "serie": 14.5,
+    "verdict": "warn"
+   },
+   "b:animal": {
+    "ecart": 1.6,
+    "jauge": "bande",
+    "officiel": [
+     3.6,
+     4.9
+    ],
+    "serie": 6.5,
+    "verdict": "warn"
+   },
+   "b:building": {
+    "ecart": 0,
+    "jauge": "bande",
+    "officiel": [
+     22.9,
+     32
+    ],
+    "serie": 30.4,
+    "verdict": "ok"
+   },
+   "b:venus": {
+    "ecart": 0,
+    "jauge": "bande",
+    "officiel": [
+     0,
+     14.4
+    ],
+    "serie": 0,
+    "verdict": "ok"
+   },
+   "base": "Fourchette : oui | Extensions que les joueurs peuvent avoir : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "k:vert": {
+    "ecart": 0.9,
+    "jauge": "bande",
+    "officiel": [
+     47.4,
+     53.9
+    ],
+    "serie": 54.8,
+    "verdict": "ok"
+   }
+  }
+ }
+}

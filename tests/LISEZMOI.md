@@ -51,6 +51,12 @@ Règle permanente : **un témoin de plus à chaque lot** qui touche aux sauvegar
 
 ## Référence officielle de l’« Analyse de série »
 
-`equilibrage/reference-serie.js` est fabriqué (ne pas le modifier à la main) à partir de la base des cartes officielles du
-projet : `node tests/outils/reference-serie.js chemin/vers/cartes-officielles.csv`. Les pourcentages de badges sont ceux du
-tableau de Julien (écrits dans l’outil).
+`equilibrage/reference-serie.js` est fabriqué (ne pas le modifier à la main) par
+`node tests/outils/reference-serie.js chemin/vers/cartes-officielles.csv`, à partir de deux sources :
+
+- `tests/outils/cartes-officielles-tableur.tsv` : la valeur de base depuis le 25 décembre 2026 (points 442 et 448). Couleur, coût,
+  badges, prérequis, paramètres et boîte de chaque carte projet. Pour corriger une carte, corriger ce fichier puis relancer la commande.
+  L'ancien tableau de badges écrit dans l'outil n'existe plus.
+- le CSV : seulement les textes des cartes (production, pioche, attaques, PV), absents du tableur.
+
+L'outil écrit les quatre références (mode strict) et les 32 combinaisons d'extensions (fourchettes). `VOIR=1` et `DETAIL=1` montrent les détails.

@@ -1,0 +1,25 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "Créer 10 cartes avec un badge Science": [
+   "juste assez",
+   ""
+  ],
+  "Créer 2 cartes avec un badge Terre": [
+   "juste assez",
+   "une de trop"
+  ],
+  "Retirer le badge Animal de 2 cartes": [
+   "juste assez",
+   ""
+  ],
+  "Retirer le badge Microbe de 5 cartes": [
+   "juste assez",
+   "une de trop"
+  ],
+  "Retirer le badge Plante de 15 cartes": [
+   "juste assez",
+   ""
+  ]
+ }
+}

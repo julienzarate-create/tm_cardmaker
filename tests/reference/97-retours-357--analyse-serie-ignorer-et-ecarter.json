@@ -6,7 +6,6 @@
   "avant": [
    "ote:r:min-oxygene",
    "ote:m:min-milieu",
-   "creer:r:min-temperature",
    "creer:r:min-badge"
   ],
   "ecartee": [
@@ -18,7 +17,7 @@
     "{\"B\":{\"sans:plant\":1}}",
     false
    ],
-   "Plante | Trop : +48,1 pts | encore 42,3 pts pour passer au vert | 15 cartes, 57,7 %, officiel 9,6 % | Retirer ce badge de 12 cartes | ignorer"
+   "Plante | limite : 1,5 carte | Trop : +47,2 pts | encore 41,4 pts pour passer au vert | 15 cartes, 57,7 %, officiel 8,1 à 10,5 % | Retirer ce badge de 11 cartes | ignorer"
   ],
   "mere": [
    [
@@ -38,6 +37,11 @@
    ],
    [
     "r:min-ocean",
+    true,
+    true
+   ],
+   [
+    "r:min-venus",
     true,
     true
    ],
@@ -69,7 +73,7 @@
    "{}"
   ],
   "resume": [
-   "À faire en premier | 20 statistiques sur 48 sont dans le vert. | Ajouter 14 PV fixes en tout, sur 14 cartes | Changer le badge Plante en Science sur 1 carte | Créer 14 cartes avec des PV"
+   "À faire en premier | 26 statistiques sur 51 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Changer le badge Plante en Science sur 1 carte | Créer 13 cartes avec des PV"
   ]
  }
 }
