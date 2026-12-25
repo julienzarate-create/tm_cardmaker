@@ -1,0 +1,50 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "carte": {
+   "foret": true,
+   "oxygene": 1,
+   "texte": "Placez une tuile Forêt."
+  },
+  "choixSuivant": [
+   "b:jovian"
+  ],
+  "migration": [
+   "b:jovian",
+   "t:foret"
+  ],
+  "serie": {
+   "acierEtTitane": {
+    "crans": 0,
+    "foretIgnoree": true,
+    "risques": []
+   },
+   "chaleurEtPlantes": {
+    "crans": 0,
+    "foretIgnoree": true,
+    "risques": [
+     "Trop de production de chaleur et de plantes : elle fait monter la température et l’oxygène. La partie finira en moins de générations, et rien dans le jeu ne la freine."
+    ]
+   },
+   "ignoreesDOffice": [
+    "t:foret"
+   ],
+   "produisent": 0,
+   "quatreVingtsForets": {
+    "crans": 80,
+    "foretIgnoree": true,
+    "risques": []
+   },
+   "sans": {
+    "crans": 0,
+    "foretIgnoree": true,
+    "risques": []
+   }
+  },
+  "tuiles": [
+   "Posent une Cité | limite : 1,5 carte | Pas assez | Créer 9 cartes | ignorer",
+   "Posent une tuile spéciale | limite : 1,5 carte | Pas assez | Créer 7 cartes | ignorer",
+   "Posent une Forêt | limite : 1,5 carte | Pas assez | Créer 1 carte | ignorer"
+  ]
+ }
+}

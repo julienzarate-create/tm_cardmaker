@@ -1,0 +1,49 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calcul": {
+   "animal": {
+    "enRetirant": [
+     78,
+     57,
+     35,
+     13
+    ],
+    "orange": 51,
+    "vert": 100
+   },
+   "b:animal": [
+    "retirer : Retirer ce badge de 10 cartes",
+    "diluer : Créer 216 cartes sans badge Animal (166 pour passer à l’orange)",
+    "melange : Un mélange : en retirer 2 et créer 172 cartes, ou 4 et 128, ou 6 et 84, ou 8 et 41"
+   ],
+   "c:2": [
+    "prix : Passer 9 cartes de 27-28 à 30 M€ (et renforce un peu leur effet)",
+    "retirer : Enlever 27 cartes",
+    "diluer : Créer 232 cartes hors de 20 à 29 M€ (206 pour passer à l’orange)",
+    "melange : Un mélange : en retirer 5 et créer 185 cartes, ou 10 et 137, ou 14 et 97, ou 19 et 47"
+   ],
+   "g:ocean": [
+    "retirer : Retirer 10 tuiles Océan",
+    "compenser : Créer 9 cartes qui retirent 1 tuile Océan",
+    "diluer : Créer 121 cartes sans tuile Océan (92 pour passer à l’orange)",
+    "melange : Un mélange : en retirer 2 et créer 95 cartes, ou 4 et 70, ou 6 et 44, ou 8 et 18"
+   ],
+   "tient": [
+    "ok",
+    "warn",
+    "warn",
+    "bad"
+   ]
+  },
+  "fenetre": [
+   "Paramètre Oxygène : trop (18 crans, officiel 5,4 crans). | Retirer 12 crans | ou créer 11 cartes qui baissent l’oxygène de 1 cran | ou créer 344 cartes qui ne montent pas l’oxygène (278 pour passer à l’orange) | ou un mélange : en retirer 2 et créer 286 cartes, ou 5 et 192, ou 7 et 129, ou 10 et 36",
+   "Retirer 12 crans",
+   "ou créer 11 cartes qui baissent l’oxygène de 1 cran",
+   "ou créer 344 cartes qui ne montent pas l’oxygène (278 pour passer à l’orange)",
+   "ou un mélange : en retirer 2 et créer 286 cartes, ou 5 et 192, ou 7 et 129, ou 10 et 36",
+   "Total de PV par carte : pas assez (0,25 PV par carte, officiel 0,58 PV par carte). Ajouter 47 PV en tout.",
+   "Production de M€ par carte : pas assez (0,14 par carte, officiel 0,24 par carte). Il manque 14 de production de M€."
+  ]
+ }
+}

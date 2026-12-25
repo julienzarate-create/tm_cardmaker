@@ -870,19 +870,19 @@ function similar(r, nMax, texte) {
   var group = (code === 'R' || code === 'C') ? [code] : ['P', 'E', 'A'];
   return db.filter(function (c) { return group.indexOf(c.k) >= 0; }).map(function (c) {
     var inter = 0; c.x.forEach(function (x) { if (f[x]) inter++; });
-    var union = fk.length + c.x.length - inter;
+    var union = fk.length + c.x.length - inter, bonus = 0;
     var score = union ? inter / union : 0;
     if (c.k === code) score += 0.1;
     if (r.cost !== null && c.c !== null) score -= Math.min(0.15, Math.abs(c.c - r.cost) / 100);
     if (eff) {
       var ec = c._eff === undefined ? (c._eff = lireEffet(c.d)) : c._eff;
       if (ec) { 
-        var pd = part(eff.d, ec.d); score += 0.4 * pd + 0.15 * (pd ? part(eff.g, ec.g) : 0);
+        var pd = part(eff.d, ec.d); bonus += 0.4 * pd + 0.15 * (pd ? part(eff.g, ec.g) : 0);
         // Point 325 : une ressource posée AILLEURS que sur la carte est un autre effet (Bactéries mimétiques → Améliorateurs de Virus, pas Agents de décomposition).
-        if (pd && (eff.g.autreCarte || eff.g.ici) && (ec.g.autreCarte || ec.g.ici)) score += 0.15 * pd * (!!eff.g.autreCarte === !!ec.g.autreCarte ? 1 : -1);
+        if (pd && (eff.g.autreCarte || eff.g.ici) && (ec.g.autreCarte || ec.g.ici)) bonus += 0.15 * pd * (!!eff.g.autreCarte === !!ec.g.autreCarte ? 1 : -1);
       }
     }
-    return { c: c, s: score, inter: inter };
+    return { c: c, s: score + bonus, inter: inter, eff: bonus };   // eff : part de l'effet permanent (js/cartes-proches.js)
   }).filter(function (o) { return o.inter > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, nMax || 3);
 }
 

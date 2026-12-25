@@ -99,6 +99,9 @@
   function setExpert(v) { try { localStorage.setItem(LS_EXPERT, v ? '1' : '0'); } catch (e) { console.warn('[TM]', e); } }
   // Points 444 et 445 : à quoi la série est comparée. Lettres : les mêmes que dans equilibrage/reference-serie.js. Comme la tolérance, chaque réglage
   // est aussi gardé dans S, au cas où le navigateur refuse de l'enregistrer.
+  // 482 : une ligne par case.
+  var BULLE_EXT = { V: 'Coche si ta série utilise des badges Vénus ou des cartes qui montent Vénus.', C: 'Coche si ta série utilise des colonies, des flottes commerciales ou des flotteurs.', T: 'Coche si ta série utilise des délégués ou des partis.',
+    D: 'Coche si ta série se joue avec les cartes de la boîte Prélude 2.', P: 'Coche si ta série se joue avec les cartes Promo.' };
   var EXTENSIONS = [['V', 'Vénus'], ['C', 'Colonies'], ['T', 'Turmoil'], ['D', 'Prélude 2'], ['P', 'Promo']], LS_FOURCH = 'tm_serie_fourchette', LS_EXT = 'tm_serie_extensions', LS_REF = 'tm_serie_reference';
   function fourchetteOn() { return S.fourchette !== null ? S.fourchette : lsGet(LS_FOURCH) !== '0'; }
   function setFourchette(v) { S.fourchette = !!v; lsSet(LS_FOURCH, v ? '1' : '0'); }
@@ -215,6 +218,8 @@
         if (neg && autre) out.retireProd = true;
         else if (!neg && !autre && res && !act[id]) ajoute(out.prodRes, res);
       });
+      // Point 479 : « − tuile Océan » vaut 0 au prix, mais retire bien un océan : compté en moins dans le solde net de la série.
+      else if (l.type === 'block' && cat(l) === 'tiles' && src(l) === 'ocean' && l._sm && l._sm.neg) out.params.ocean -= nOf(l);
       else if (l.type === 'block' && l.obg && l._sm && l._sm.neg && !boxOf(l)) {
         var k = cat(l) === 'resources' || src(l) === 'megacredit' ? BAL_RES[src(l)] || src(l) : '';
         if (k === 'animal_x2') k = 'animal';
@@ -370,7 +375,14 @@
   var LS_TOL = 'tm_serie_tolerance', LS_IGN = 'tm_serie_ignore', LS_SIMPLE = 'tm_serie_simplifie', TOL_MIN = 1, TOL_MAX = 20;
   // S.tol : réglage de cette page, valable même si le navigateur refuse de l'enregistrer (stockage plein).
   function tolPct() { if (S.tol) return S.tol; var v = Number(lsGet(LS_TOL)); return v >= TOL_MIN && v <= TOL_MAX ? v : K().TOL; }
-  function ignores() { try { return JSON.parse(lsGet(LS_IGN) || '{}') || {}; } catch (e) { return {}; } }
+  // 489 : plus rien d'ignoré d'office, sauf la Forêt. Seul ce que Julien coche est gardé ; l'ancien « Recommencer l'analyse » avait décoché la Forêt
+  // tout seul : effacé une fois, sinon elle compterait deux fois (elle vaut déjà 1 cran d'oxygène).
+  var LS_IGN2 = 'tm_serie_ignore_489';
+  function ignores() {
+    var g; try { g = JSON.parse(lsGet(LS_IGN) || '{}') || {}; } catch (e) { g = {}; }
+    if (!lsGet(LS_IGN2)) { lsSet(LS_IGN2, '1'); if (g['t:foret'] === false) { delete g['t:foret']; lsSet(LS_IGN, JSON.stringify(g)); } }
+    return g;
+  }
   function ignorer(id, oui) { var g = ignores(); g[id] = !!oui; lsSet(LS_IGN, JSON.stringify(g)); }
   function simplifiee() { return lsGet(LS_SIMPLE) === '1'; }
   function reglages() { return { tol: tolPct(), venus: avecVenus(), ignores: ignores(), simple: !expert() }; }
@@ -406,11 +418,9 @@
   function gardees(L) { return trierEcartees(L).oui; }
   // 463 : tout ce que Julien a choisi pour cette série repart à zéro. La tolérance, la Vue simplifiée et les cartes exclues d'un compte restent.
   function recommencer() {
-    TMDialogue.confirmer('Recommencer l’analyse de cette série ?\n\nCe qui sera effacé :\n• les solutions refusées (« Impossible / je ne veux pas ») ;\n• toutes les cases « ignorer », même celles cochées d’office (cités, tuiles spéciales, forêts, gains) ; elles sont communes à toutes tes séries ;\n• les solutions cochées ;\n• le filtre de la bande.\n\nTes cartes, la tolérance, la Vue simplifiée et les cartes exclues d’un compte ne changent pas.', { oui: 'Recommencer', non: 'Annuler' }).then(function (ok) {
+    TMDialogue.confirmer('Recommencer l’analyse de cette série ?\n\nCe qui sera effacé :\n• les solutions refusées (« Impossible / je ne veux pas ») ;\n• toutes les cases « ignorer » que tu as cochées ; elles sont communes à toutes tes séries ;\n• les solutions cochées ;\n• le filtre de la bande.\n\nTes cartes, la tolérance, la Vue simplifiée et les cartes exclues d’un compte ne changent pas.', { oui: 'Recommencer', non: 'Annuler' }).then(function (ok) {
       if (!ok) return;
-      var o = stats(), g = {}, rg = reglages(); rg.ignores = {}; rg.simple = false;
-      if (o.R && o.N) K().mesures(o.P, o.R, rg).forEach(function (m) { if (m.role === 'discret') g[m.id] = false; });
-      lsSet(LS_IGN, JSON.stringify(g)); garderEcartees({});
+      lsSet(LS_IGN, '{}'); garderEcartees({});
       S.coches = {}; S.filtres = []; S.idee = null; S.avant = null; rendre();
     });
   }
@@ -558,11 +568,10 @@
       if (b === 'param') pied = 'Au total : ' + fr1(M.reduce(function (a, m) { return a + (m.bloc === 'param' ? m.cnt : 0); }, 0)) + ' crans, il en faudrait ' + entre(crans, parN) + '. On compte ce que les cartes font quand on les joue, pas leurs actions. Une Forêt compte pour 1 cran d’oxygène.';
       if (b === 'pv') pied = 'Total = PV fixes + estimation des PV « par quelque chose » en fin de partie (' + K().PV_ESTIME.ressource + ' ressources, ' + fr1(K().PV_ESTIME.badge) + ' badges ou tuiles), comptée pareil pour les cartes officielles.';
       if (b === 'retire') pied = 'Les lignes « (cartes) » comptent des cartes ; « quantité retirée en tout » compte les ressources. « 2 animaux ou 5 plantes » compte pour les deux.';
-      if (b === 'gain') pied = 'Ignoré d’office : ne casse pas le jeu. Décoche « ignorer » pour en tenir compte.';
-      if (b === 'tuile') pied = 'Difficile à corriger : ignoré d’office. Décoche « ignorer » pour avoir des solutions.';
+      if (b === 'tuile') pied = 'La Forêt est là pour information : elle compte déjà pour 1 cran d’oxygène dans « Paramètres globaux ».';
       if (b === 'valeur') pied = 'Le prix d’une carte = son coût + 3 M€ pour l’acheter. ' + pl(v.n, 'carte') + ' comptée' + (v.n > 1 ? 's' : '') + '.' + (v.malLues ? ' ' + pl(v.malLues, 'carte') + ' laissée' + (v.malLues > 1 ? 's' : '') + ' de côté : le site lit mal leur effet, ça ne veut pas dire qu’elles sont déséquilibrées.' : '') + (v.nonEval ? ' ' + pl(v.nonEval, 'carte') + ' avec un élément absent du barème, laissée' + (v.nonEval > 1 ? 's' : '') + ' de côté aussi.' : '');
       h.push('<div class="sr-bloc"' + (b === 'valeur' ? ' id="sr-valeur"' : '') + '><div class="sr-h">' + iconeBloc(b) + NOM_BLOC[b] + '</div><div class="sr-jauges">' + l.map(function (m) { return jauge(m, L, ex); }).join('') + '</div>' +
-        (b === 'cout' && l.some(function (m) { return m.moyenne; }) ? '<p class="sr-muted"><b>Moyenne</b> : tous les coûts additionnés, divisés par le nombre de cartes ; quelques cartes très chères la font monter. <b>Médiane</b> : le coût de la carte du milieu ; la moitié coûte moins, l’autre moitié plus.</p>' : '') + (ex && pied ? '<p class="sr-muted">' + pied + '</p>' : '') + '</div>');
+        (b === 'cout' && l.some(function (m) { return m.moyenne; }) ? '<p class="sr-muted"><b>Moyenne</b> : tous les coûts additionnés, divisés par le nombre de cartes ; quelques cartes très chères la font monter. <b>Médiane</b> : le coût de la carte du milieu ; la moitié coûte moins, l’autre moitié plus.</p>' : '') + ((ex || b === 'tuile') && pied ? '<p class="sr-muted">' + pied + '</p>' : '') + '</div>');
     });
     return '<h4 class="sr-titre">Statistiques <button type="button" class="as-btn alt sr-simple' + (simple ? ' on' : '') + '" id="sr-simple" aria-pressed="' + simple + '" title="' + (simple ? 'Remontrer toutes les lignes' : 'Ne montrer que les lignes qui ont un problème') + '">Vue simplifiée : ' + (simple ? 'activée' : 'désactivée') + '</button></h4><p class="sr-muted">' + (ex ? (o.R.combos ? 'Bande claire entre deux traits blancs = fourchette officielle (un seul trait si elle est très étroite), pastille = ta série. ' : 'Repère blanc = cartes officielles, pastille = ta série. ') + 'À droite, il y en a trop ; à gauche, pas assez. ' : '') + 'Clique sur une ligne pour ne voir que ses cartes' + (S.dock ? ' dans la bande' : '') + '.</p>' +
       (h.length ? '<div class="sr-grille quatre">' + h.join('') + '</div>' : '<p>Aucun problème : toutes les statistiques suivies sont dans le vert.</p>');
@@ -599,12 +608,18 @@
       '<p>Quel réglage choisir ? <b>1 à 3 %, clone officiel</b> : presque chaque carte compte. <b>5 %, fidèle</b> : très proche du jeu. <b>' + K().TOL + ' %, conseillé</b>. <b>15 à 20 %, libre</b> : au-dessus de 15 %, ta série peut se jouer très différemment du jeu officiel.</p>' +
       exemples(EXEMPLES).map(ligneAide).join('') + '<p class="sr-muted">' + (f ? 'Bande claire entre deux traits blancs = fourchette officielle, ou un seul trait blanc si elle est très étroite' : 'Trait blanc = valeur officielle') + ', pastille = ta série. « Limite : 1,5 carte » : le curseur ne resserre plus cette ligne, il y a trop peu de cartes de ce genre.</p></div>';
   }
+  // 484 : toujours affiché, même si Vénus est décochée ; chiffres lus dans la référence.
+  function exempleVenus() {
+    function part(l) { var c = K().combinaison(l); return c ? Math.round(100 * (c.badges.venus || 0) / c.badges.n) : 0; }
+    var a = part(''), b = part('V');
+    return '<b>Exemple avec le badge Vénus.</b> Le jeu de base n’en a aucun : ' + a + ' %. Avec la boîte Vénus, ' + b + ' % des cartes en ont un. Si tu coches Vénus, la fourchette va donc de ' + a + ' à ' + b + ' %, et un peu plus haut avec d’autres extensions. Si tu décoches Vénus, la ligne disparaît.';
+  }
   function htmlAideFourch() {
     var f = fourchetteOn(), l = exemples(EXEMPLES_F), noms = EXTENSIONS.filter(function (e) { return lettres().indexOf(e[0]) >= 0; }).map(function (e) { return e[1]; });
-    return '<div class="sr-aide sr-aide-f"><p>La fourchette est ce que le jeu officiel s’autorise lui-même. Ses chiffres changent selon les extensions que les joueurs possèdent : le site calcule chaque statistique pour toutes les combinaisons possibles des extensions cochées, puis garde le plus bas et le plus haut chiffre. Base, Ère des corporations et Prélude sont toujours comptés.</p>' +
+    return '<div class="sr-aide sr-aide-f"><p>La fourchette est ce que le jeu officiel s’autorise lui-même. Ses chiffres changent selon les extensions : le site calcule chaque statistique pour toutes les combinaisons possibles des extensions cochées, puis garde le plus bas et le plus haut chiffre. Base, Ère des corporations et Prélude sont toujours comptés.</p>' +
       (f && noms.length ? '<p>Les <b>deux traits blancs</b> sont ce plus bas et ce plus haut. Entre les deux, tout va bien : rien à corriger. Le <b class="sr-oktxt">vert</b> continue de chaque côté, selon ta tolérance.' + (l.length > 1 ? ' Exemple avec tes cases : ' + l.map(function (m) { return esc(nomSeul(m)) + ' ' + (m.min === m.max ? '' : 'de ') + entre(m, fr1) + ' %'; }).join(', ') + '.' : '') + '</p>' + l.map(ligneAide).join('')
         : '<p><b>En ce moment, ta série est comparée à une seule référence</b> : un seul trait blanc.' + (f ? ' Coche une ou plusieurs extensions pour retrouver une fourchette.' : ' Remets « Fourchette : oui » pour retrouver les deux traits.') + '</p>') +
-      '<p>Décoche une extension que ta série ne vise pas. Sans Vénus, par exemple, la part de Vénus disparaît et celle des autres badges remonte.</p><p>Pour être plus strict : mets « Fourchette : non » et choisis une seule référence. Si tu décoches toutes les extensions, ta série est comparée à Base + Prélude seulement.</p></div>';
+      '<p>' + exempleVenus() + '</p><p>Coche seulement les extensions que ta série utilise.</p><p>Pour être plus strict : mets « Fourchette : non » et choisis une seule référence. Si tu décoches toutes les extensions, ta série est comparée à Base + Prélude seulement.</p></div>';
   }
   function majAide(refaire) {
     [['sr-aide-b', S.aide], ['sr-aide-fb', S.aideF]].forEach(function (x) { var b = $(x[0]); if (b) { b.classList.toggle('on', !!x[1]); b.setAttribute('aria-pressed', !!x[1]); } });
@@ -620,13 +635,13 @@
 
   // ---------- 390, 392, 394 et 426 : note sur 10, problèmes et risques ----------
   function phraseProbleme(m) {
-    var trop = m.ecart > 0, a = K().action(m);
-    return '<button type="button" class="sr-lien" data-sr-f="' + m.id + '" title="Ne voir que ces cartes">' + esc(nomSeul(m)) + '</button> : ' + (m.moyenne ? trop ? 'trop haut' : 'trop bas' : trop ? 'trop' : 'pas assez') + ' (' + K().enUnite(m, m.serie) + ', officiel ' + K().officiel(m) + ').' + (a ? ' ' + esc(a) + '.' : '');
+    var trop = m.ecart > 0, a = K().action(m), c = K().choix(m, stats0.P, S.M || []);   // 485 : plusieurs choix pour un excès
+    return '<button type="button" class="sr-lien" data-sr-f="' + m.id + '" title="Ne voir que ces cartes">' + esc(nomSeul(m)) + '</button> : ' + (m.moyenne ? trop ? 'trop haut' : 'trop bas' : trop ? 'trop' : 'pas assez') + ' (' + K().enUnite(m, m.serie) + ', officiel ' + K().officiel(m) + ').' + (c.length ? '<ul class="sr-choix">' + c.map(function (x, i) { return '<li data-sr-choix="' + x.id + '">' + (i ? '<b>ou</b> ' + esc(x.id === 'melange' ? 'un' + x.t.slice(2) : x.t.charAt(0).toLowerCase() + x.t.slice(1)) : esc(x.t)) + (x.ops ? ' <button type="button" class="sr-lien" data-sr-f="' + filtreDe('px:' + m.id, x.t.replace(/ \(et .*$/, ''), function (k) { return x.ops.some(function (o) { return o.c === k; }); }) + '">voir ces cartes</button>' : '') + '</li>'; }).join('') + '</ul>' : a ? ' ' + esc(a) + '.' : '');
   }
   function htmlNote(M) {
     var n = K().note(M), p = K().problemes(M, 3), q = K().risques(M, tolPct(), 3), e = 10 - n.note, x = e <= 2.5 ? e * 4 : e <= 5 ? 10 + (e - 2.5) * 7.2 : 28 + (e - 5) * 4;
     return '<div class="sr-bloc sr-note"><div class="sr-h">Note de la série</div><div class="sr-note-n ' + VCL[n.verdict] + 'txt"><b>' + fr1(n.note) + '</b> / 10</div><span class="sr-j-barre"><span class="sr-j-ref"></span><span class="sr-j-pt" style="left:' + (50 + (n.sens < 0 ? -x : x)).toFixed(1) + '%"></span></span><div class="sr-note-l"><span>surtout des manques</span><span>surtout des excès</span></div><p class="sr-muted">À ' + tolPct() + ' % de tolérance. Les statistiques les plus importantes comptent plus ; celles que tu ignores ne comptent pas.</p></div>' +
-      '<div class="sr-bloc sr-probl"><div class="sr-h">Les 3 plus gros problèmes</div>' + (p.length ? '<ol>' + p.map(function (m) { return '<li>' + phraseProbleme(m) + '</li>'; }).join('') + '</ol>' : '<p>Aucun : tout est dans le vert.</p>') + '</div>' +
+      '<div class="sr-bloc sr-probl"><div class="sr-h">Les 3 plus gros problèmes</div>' + (p.length ? '<ol>' + p.map(function (m) { return '<li>' + phraseProbleme(m) + '</li>'; }).join('') + '</ol>' + (p.some(function (m) { return K().choix(m, stats0.P, S.M || []).length; }) ? '<p class="sr-muted">Les mêmes cartes créées peuvent régler plusieurs problèmes à la fois.</p>' : '') : '<p>Aucun : tout est dans le vert.</p>') + '</div>' +
       '<div class="sr-bloc sr-risques"><div class="sr-h">Les 3 plus gros risques</div>' + (q.length ? '<ol>' + q.map(function (r) { return '<li><b>' + esc(r.titre) + '.</b> ' + esc(r.texte) + '</li>'; }).join('') + '</ol>' : '<p>Aucun risque particulier.</p>') + '</div>';
   }
 
@@ -667,7 +682,7 @@
   function htmlHors(o) {
     var q = K().parId(S.M || []), l = []; o.P.forEach(function (c) { Object.keys(c.hors || {}).forEach(function (id) { l.push([c, id]); }); });
     return l.length ? '<details class="sr-autres sr-cartes" data-sr-d="hors"' + (S.ouverts.hors ? ' open' : '') + '><summary>Cartes exclues d’un compte (' + l.length + ')</summary>' + l.map(function (x) {
-      return '<div class="sr-cl">' + lienCarte(x[0]) + '<span class="sr-muted">exclue du compte : ' + esc(q[x[1]] ? libelleHors(q[x[1]]) : 'statistique absente de cette comparaison') + '</span><button type="button" class="sr-hors" data-sr-rec="' + S.cartes.indexOf(x[0]) + '" data-sr-stat="' + esc(x[1]) + '">Recompter</button></div>';
+      return '<div class="sr-cl"><button type="button" class="btn btn-g sr-mini sr-remettre" data-sr-rec="' + S.cartes.indexOf(x[0]) + '" data-sr-stat="' + esc(x[1]) + '">Recompter</button>' + lienCarte(x[0]) + '<span class="sr-muted">exclue du compte : ' + esc(q[x[1]] ? libelleHors(q[x[1]]) : 'statistique absente de cette comparaison') + '</span></div>';
     }).join('') + '</details>' : '';
   }
   function exclure(i, id, oui) {
@@ -676,12 +691,17 @@
     var l = Object.keys(c.hors); S.avant = null; rendre();
     if (c.idCarte && window.TMCartes) TMCartes.modifierFond(c.idCarte, function (b) { if (l.length) b._horsCompte = l; else delete b._horsCompte; });
   }
+  // 485 : sous un retrait, l'autre façon de faire : créer des cartes qui n'ont pas cet élément (nombre toujours dit).
+  function ouDiluer(s) {
+    var m = s.type === 'retouche' && s.corrige.length === 1 && K().parId(S.M || [])[s.corrige[0]], d = m && K().choix(m, stats0.P, S.M).filter(function (x) { return x.id === 'diluer'; })[0];
+    return d ? '<small class="sr-ou">ou créer' + esc(d.t.slice(5)) + '</small>' : '';
+  }
   // 403 : case, titre, « Impossible / je ne veux pas » ; le détail avant → après est au survol.
   function solution(s) {
     var on = S.coches[s.id], k = s.cartes.length ? filtreSolution(s) : '', kc = k && s.toutes.length > s.cartes.length ? filtreConseil(s) : '';
     return '<div class="sr-solu' + (on ? ' on' : '') + ((k && filtreOn(k)) || (kc && filtreOn(kc)) ? ' filtre' : '') + '" data-sr-s="' + esc(s.id) + '" title="' + esc([s.r, s.suite].filter(Boolean).join('. ')) + '">' + (s.type === 'info' ? '' : '<input type="checkbox" data-sr-coche="' + esc(s.id) + '"' + (on ? ' checked' : '') + ' aria-label="Voir le résultat : ' + esc(s.t) + '">') + '<div>' +
       (k ? '<button type="button" class="sr-lien" data-sr-f="' + k + '">' + esc(s.t) + '</button>' : '<b>' + esc(s.t) + '</b>') + (kc ? '<div><button type="button" class="btn btn-g sr-mini sr-conseil' + (filtreOn(kc) ? ' on' : '') + '" data-sr-f="' + kc + '" title="Ne voir que les cartes que le site te conseille de modifier : d’abord celles qui règlent plusieurs problèmes à la fois. Tu peux en choisir d’autres.">' + pl(s.cartes.length, 'carte') + ' conseillée' + (s.cartes.length > 1 ? 's' : '') + '</button></div>' : '') +
-      (s.revenue ? '<small class="sr-revenue">Revenue : l’écart a changé depuis ton refus.</small>' : '') + (s.type === 'creer' ? boutonsCreer('s:' + s.id, s.n) : '') + htmlCartes(s) + '</div><button type="button" class="sr-non" data-sr-non="' + esc(s.id) + '" title="Range cette solution dans « Solutions écartées », pour cette série seulement. Elle revient toute seule si l’écart change nettement, et tu peux la remettre quand tu veux.">Impossible / je ne veux pas</button></div>';
+      (s.revenue ? '<small class="sr-revenue">Revenue : l’écart a changé depuis ton refus.</small>' : '') + ouDiluer(s) + (s.type === 'creer' ? boutonsCreer('s:' + s.id, s.n) : '') + htmlCartes(s) + '</div><button type="button" class="sr-non" data-sr-non="' + esc(s.id) + '" title="Range cette solution dans « Solutions écartées », pour cette série seulement. Elle revient toute seule si l’écart change nettement, et tu peux la remettre quand tu veux.">Impossible / je ne veux pas</button></div>';
   }
   // Une liste (« À retirer » ou « À créer »), les plus graves en haut (370).
   function htmlListe(titre, aide, l, cle, plus) {
@@ -692,7 +712,7 @@
   // 371 : les solutions écartées sont rangées à part, repliées.
   function htmlSolutions(o, L, tout) {
     var non = trierEcartees(tout).non, cr = L.filter(function (s) { return s.type === 'creer'; }), re = L.filter(function (s) { return s.type !== 'creer'; }), toutes = cr.length && cr.every(function (s) { return S.coches[s.id]; });
-    var d = non.length ? '<details class="sr-autres sr-ecartees" data-sr-d="ecart"' + (S.ouverts.ecart ? ' open' : '') + '><summary>Solutions écartées (' + non.length + ')</summary>' + non.map(function (s) { return '<div class="sr-solu"><div>' + esc(s.t) + '</div><button type="button" class="sr-non" data-sr-oui="' + esc(s.id) + '">Remettre</button></div>'; }).join('') + '</details>' : '';
+    var d = non.length ? '<details class="sr-autres sr-ecartees" data-sr-d="ecart"' + (S.ouverts.ecart ? ' open' : '') + '><summary>Solutions écartées (' + non.length + ')</summary>' + non.map(function (s) { return '<div class="sr-solu"><button type="button" class="btn btn-g sr-mini sr-remettre" data-sr-oui="' + esc(s.id) + '">Remettre</button><div>' + esc(s.t) + '</div></div>'; }).join('') + '</details>' : '';
     return '<h4 class="sr-titre">Solutions</h4>' + htmlIdee(o) + (L.length ? '<p class="sr-muted">Les plus importantes en haut. Coche ce que tu veux faire : le résultat s’affiche à droite. Clique sur un titre pour voir toutes les cartes concernées, et choisis celles que tu modifies.</p>' : '') + '<div class="sr-solus"><div>' +
       (L.length ? '<div class="sr-deux">' + htmlListe('À retirer', 'ou à changer sur tes cartes', re, 'retirer') + htmlListe('À créer', 'nouvelles cartes', cr, 'creer', cr.length ? '<button type="button" class="btn btn-g sr-mini" id="sr-cocher">' + (toutes ? 'Tout décocher' : 'Tout cocher') + '</button>' : '') + '</div>' : '<p>' + (non.length ? 'Plus rien à corriger, à part les solutions écartées.' : 'Rien à corriger.') + '</p>') + d + htmlHors(o) + '</div>' + (L.length ? htmlSi(o, L) : '') + '</div>';
   }
@@ -819,7 +839,7 @@
   function htmlBase(o) {
     var h = [], f = fourchetteOn(), l = lettres(), k = refUnique();
     h.push('<div class="sr-top sr-base"><button type="button" class="as-btn alt' + (f ? ' on' : '') + '" id="sr-fourch" aria-pressed="' + f + '" title="' + (f ? 'Passer au mode strict : une seule référence, un seul trait blanc' : 'Comparer à une fourchette : ce que le jeu officiel autorise selon les extensions') + '">Fourchette : ' + (f ? 'oui' : 'non') + '</button>' +
-      (f ? '<span>Extensions que les joueurs peuvent avoir :</span>' + EXTENSIONS.map(function (e) { return '<label><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) >= 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + '<span class="sr-muted">Base, Ère des corporations et Prélude toujours comptés.' + (l ? '' : ' Aucune extension cochée : valeur unique, très strict.') + '</span>'
+      (f ? '<span>Extensions utilisées par ma série :</span>' + EXTENSIONS.map(function (e) { return '<label title="' + BULLE_EXT[e[0]] + '"><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) >= 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + '<span class="sr-muted">Base, Ère des corporations et Prélude toujours comptés.' + (l ? '' : ' Aucune extension cochée : valeur unique, très strict.') + '</span>'
         : '<label>Référence : <select id="sr-ref">' + Object.keys(REFS).map(function (x) { return '<option value="' + x + '"' + (k === x ? ' selected' : '') + '>' + REFS[x] + '</option>'; }).join('') + '</select></label>') +
       (o.R && o.N >= minCartes() ? '<button type="button" class="as-btn alt" id="sr-aide-fb" aria-pressed="false">? Comprendre la fourchette</button>' : '') + '</div>');
     if (!S.dock) h.push('<p class="sr-muted">Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.</p>');
@@ -835,7 +855,7 @@
     if (o.N < minCartes()) return h.join('') + '<div class="sr-band bad">Il faut au moins ' + MIN_CARTES + ' cartes projet pour analyser une série (ici ' + o.N + '). Sur si peu de cartes, les statistiques ne servent à rien.</div>' + htmlListes(o);
     // Toutes les statistiques (note, risques, filtres), puis celles du mode choisi. Un filtre posé en Mode expert reste valable en Mode normal.
     var rg = reglages(), ex = expert(), M = K().mesures(o.P, o.R, rg), tous = M; if (!ex) { rg.simple = false; tous = K().mesures(o.P, o.R, rg); }
-    S.M = tous; tous.forEach(function (m) { filtreDe(m.id, nomFiltre(m), dedans(m)); });
+    S.M = tous; stats0 = o; tous.forEach(function (m) { filtreDe(m.id, nomFiltre(m), dedans(m)); });
     var tout = S.tout = solutions(o), L = S.solus = gardees(tout), jauges = htmlJauges(o, M, tout, ex), sol = htmlSolutions(o, L, tout), resume = htmlResume(o, M, L, tous, ex);
     S.filtres = S.filtres.filter(function (k) { return FILTRES[k]; });   // solution terminée : son filtre s'en va
     h.push(resume, htmlConcernees(o), jauges, sol, ex ? htmlListes(o) : '');

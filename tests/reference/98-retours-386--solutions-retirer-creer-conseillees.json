@@ -6,11 +6,12 @@
     "À retirer | ou à changer sur tes cartes",
     [
      "Ajouter 13 PV fixes en tout, sur 13 cartes | Voir les 13 cartes | Impossible / je ne veux pas [survol : Total de PV par carte : 0 PV par carte → 0,5 PV par carte (officiel 0,55 à 0,63 PV par carte)]",
-     "Retirer le badge Plante de 10 cartes | 10 cartes conseillées | Voir les 15 cartes | Impossible / je ne veux pas [survol : Plante : 57,7 % → 19,2 % (officiel 8,1 à 10,5 %). Les autres cartes Plante n’ont que ce badge.]",
-     "Retirer le prérequis minimum de milieu de partie de 7 cartes | 7 cartes conseillées | Voir les 11 cartes | Impossible / je ne veux pas [survol : Prérequis minimum : milieu de partie : 42,3 % → 15,4 % (officiel 7 à 11,9 %)]",
-     "Retirer le badge Construction de 4 cartes | 4 cartes conseillées | Voir les 14 cartes | Impossible / je ne veux pas [survol : Construction : 53,8 % → 38,5 % (officiel 22,9 à 32 %). Les autres cartes Construction n’ont que ce badge.]",
-     "Retirer un badge à 3 cartes à 2 badges | 3 cartes conseillées | Voir les 15 cartes | Impossible / je ne veux pas [survol : 2 badges : 57,7 % → 46,2 % (officiel 33,6 à 40,8 %). Ce sont les mêmes cartes que pour les badges en trop.]",
-     "Retirer 3 crans d’oxygène sur 3 cartes | 3 cartes conseillées | Voir les 5 cartes | Impossible / je ne veux pas [survol : Oxygène : 5 crans → 2 crans (officiel 0,4 à 0,9 cran)]"
+     "Retirer le badge Plante de 10 cartes | 10 cartes conseillées | ou créer 103 cartes sans badge Plante (82 pour passer à l’orange) | Voir les 15 cartes | Impossible / je ne veux pas [survol : Plante : 57,7 % → 19,2 % (officiel 8,1 à 10,5 %). Les autres cartes Plante n’ont que ce badge.]",
+     "Passer 11 cartes de 10-12 à 9 M€ | 11 cartes conseillées | ou créer 22 cartes hors de 10 à 19 M€ (17 pour passer à l’orange) | Voir les 23 cartes | Impossible / je ne veux pas [survol : 10 à 19 M€ : 88,5 % → 46,2 % (officiel 38,7 à 43,7 %). Garde ces cartes équilibrées : allège un peu leur effet.]",
+     "Retirer le prérequis minimum de milieu de partie de 7 cartes | 7 cartes conseillées | ou créer 54 cartes sans prérequis minimum (milieu de partie) (35 pour passer à l’orange) | Voir les 11 cartes | Impossible / je ne veux pas [survol : Prérequis minimum : milieu de partie : 42,3 % → 15,4 % (officiel 7 à 11,9 %)]",
+     "Retirer le badge Construction de 4 cartes | 4 cartes conseillées | ou créer 14 cartes sans badge Construction (7 pour passer à l’orange) | Voir les 14 cartes | Impossible / je ne veux pas [survol : Construction : 53,8 % → 38,5 % (officiel 22,9 à 32 %). Les autres cartes Construction n’ont que ce badge.]",
+     "Retirer un badge à 3 cartes à 2 badges | 3 cartes conseillées | ou créer 8 cartes avec un autre nombre de badges (2 pour passer à l’orange) | Voir les 15 cartes | Impossible / je ne veux pas [survol : 2 badges : 57,7 % → 46,2 % (officiel 33,6 à 40,8 %). Ce sont les mêmes cartes que pour les badges en trop.]",
+     "Retirer 3 crans d’oxygène sur 3 cartes | 3 cartes conseillées | ou créer 77 cartes qui ne montent pas l’oxygène (11 pour passer à l’orange) | Voir les 5 cartes | Impossible / je ne veux pas [survol : Oxygène : 5 crans → 2 crans (officiel 0,4 à 0,9 cran)]"
     ]
    ],
    [

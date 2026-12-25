@@ -232,7 +232,10 @@
    "Ressources, cartes | limite : 1,5 carte | Pas assez | Créer 7 cartes | ignorer",
    "Action ou effet | limite : 1,5 carte | Pas assez | Créer 2 cartes | ignorer",
    "Donnent des PV | limite : 1,5 carte | Pas assez | Créer 13 cartes | ignorer",
-   "Mixtes (2 types d’effets ou plus) | limite : 1,5 carte | Pas assez | Créer 4 cartes | ignorer"
+   "Mixtes (2 types d’effets ou plus) | limite : 1,5 carte | Pas assez | Créer 4 cartes | ignorer",
+   "Posent une Cité | limite : 1,5 carte | OK | ignorer",
+   "Posent une tuile spéciale | limite : 1,5 carte | OK | ignorer",
+   "Posent une Forêt | limite : 1,5 carte | OK | ignorer"
   ],
   "ordre": [
    "À faire en premier",
@@ -246,15 +249,16 @@
    "sousLaBande": true
   },
   "resume": [
-   "À faire en premier | 29 statistiques sur 55 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Retirer le badge Plante de 10 cartes | Créer 13 cartes avec des PV"
+   "À faire en premier | 31 statistiques sur 57 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Retirer le badge Plante de 10 cartes | Passer 11 cartes de 10-12 à 9 M€"
   ],
   "solutions": [
    "Ajouter 13 PV fixes en tout, sur 13 cartes | Voir les 13 cartes | Impossible / je ne veux pas",
-   "Retirer le badge Plante de 10 cartes | 10 cartes conseillées | Voir les 15 cartes | Impossible / je ne veux pas",
-   "Retirer le prérequis minimum de milieu de partie de 7 cartes | 7 cartes conseillées | Voir les 11 cartes | Impossible / je ne veux pas",
-   "Retirer le badge Construction de 4 cartes | 4 cartes conseillées | Voir les 14 cartes | Impossible / je ne veux pas",
-   "Retirer un badge à 3 cartes à 2 badges | 3 cartes conseillées | Voir les 15 cartes | Impossible / je ne veux pas",
-   "Retirer 3 crans d’oxygène sur 3 cartes | 3 cartes conseillées | Voir les 5 cartes | Impossible / je ne veux pas",
+   "Retirer le badge Plante de 10 cartes | 10 cartes conseillées | ou créer 103 cartes sans badge Plante (82 pour passer à l’orange) | Voir les 15 cartes | Impossible / je ne veux pas",
+   "Passer 11 cartes de 10-12 à 9 M€ | 11 cartes conseillées | ou créer 22 cartes hors de 10 à 19 M€ (17 pour passer à l’orange) | Voir les 23 cartes | Impossible / je ne veux pas",
+   "Retirer le prérequis minimum de milieu de partie de 7 cartes | 7 cartes conseillées | ou créer 54 cartes sans prérequis minimum (milieu de partie) (35 pour passer à l’orange) | Voir les 11 cartes | Impossible / je ne veux pas",
+   "Retirer le badge Construction de 4 cartes | 4 cartes conseillées | ou créer 14 cartes sans badge Construction (7 pour passer à l’orange) | Voir les 14 cartes | Impossible / je ne veux pas",
+   "Retirer un badge à 3 cartes à 2 badges | 3 cartes conseillées | ou créer 8 cartes avec un autre nombre de badges (2 pour passer à l’orange) | Voir les 15 cartes | Impossible / je ne veux pas",
+   "Retirer 3 crans d’oxygène sur 3 cartes | 3 cartes conseillées | ou créer 77 cartes qui ne montent pas l’oxygène (11 pour passer à l’orange) | Voir les 5 cartes | Impossible / je ne veux pas",
    "Créer 13 cartes avec des PV | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,40 € | Impossible / je ne veux pas",
    "Créer 13 cartes à 0-9 M€ | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,40 € | Impossible / je ne veux pas",
    "Créer 7 cartes qui gagnent des ressources | Préparer 7 cartes à compléter (gratuit) | Cartes complètes (7) | ≈ 0,76 € | Impossible / je ne veux pas",

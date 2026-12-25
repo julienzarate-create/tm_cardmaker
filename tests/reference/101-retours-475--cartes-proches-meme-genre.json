@@ -1,0 +1,56 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "actionPiocheEtProduction": [
+   "prix | P | Navettes d'Immigration | 31",
+   "effet | P | Hôtels spatiaux | 12",
+   "effet | A | Mesure de la Sous-croûte | 20",
+   "effet | P | Contrat de Terraformation | 8",
+   "effet | A | Centre de Développement | 11 | Claude",
+   "effet | P | Pénitencier Minier de Callisto | 24",
+   "effet | A | Zone Interdite | 11",
+   "effet | A | Pépinière d'Entreprises | 10",
+   "effet | A | Robots Auto-réplicants | 7"
+  ],
+  "corporation": [
+   "effet | C | Manutech | 35",
+   "effet | C | Arcadian Communities | 40",
+   "effet | C | Recyclon | 38",
+   "effet | C | Cinématiques Interplanétaires | 30",
+   "effet | C | Utopia Invest | 40",
+   "effet | C | Nirgal Enterprises | 30",
+   "effet | C | Factorum | 37"
+  ],
+  "prelude": [
+   "effet | R | Banque Partenaire | 0",
+   "effet | R | Empire Financier | 0",
+   "effet | R | Accession au pouvoir | 0",
+   "effet | R | Réseau de Recherche | 0",
+   "effet | R | Culture en Dôme | 0",
+   "effet | R | Campement Autonome | 0",
+   "effet | R | Nouveau partenaire | 0"
+  ],
+  "productionMC1": [
+   "prix | A | Supercondensateurs | 4",
+   "prix | P | Gouverneur de la Lune | 4",
+   "prix | P | Gouverneur de Vénus | 4",
+   "effet | P | Cartel | 8",
+   "effet | P | Location de Flotteurs | 3",
+   "effet | P | Combinaison Anti-Radiation | 6",
+   "effet | P | Chambre du Parlement | 8",
+   "effet | P | Satellites | 10",
+   "effet | P | Nutrition en microgravité | 11"
+  ],
+  "productionMC4": [
+   "prix | P | Avions de Ligne | 11",
+   "prix | P | Bastion de la Corpo. | 11",
+   "prix | P | Nutrition en microgravité | 11",
+   "effet | P | Contrat de Terraformation | 8",
+   "effet | P | Hôtels spatiaux | 12",
+   "effet | P | Achat d'une Société | 10",
+   "effet | P | Soutien de la Planète-Soeur | 7",
+   "effet | P | Casinos | 5",
+   "effet | P | Noctis Ville | 18"
+  ]
+ }
+}

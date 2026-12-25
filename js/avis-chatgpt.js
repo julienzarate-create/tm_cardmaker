@@ -79,7 +79,7 @@
     try { sum = tb.siteSummary(); } catch (e) { console.warn("[TM]", e); }
     try {
       var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null;
-      if (inp && inp.r) proches = (tb.similar(inp.r, 8, tb.texteEffet()) || []).map(function (o) { return o.c.f || o.c.n; }).join(', ');
+      if (inp && inp.r) proches = (window.TMProches ? TMProches.liste(inp.r) : []).slice(0, 9).map(function (o) { return o.c.f || o.c.n; }).join(', ');
     } catch (e) { console.warn("[TM]", e); }
     var texte = txt + (sum ? '\n\n' + sum : '') + (TMErgo.notePrerequis ? '\n\n' + TMErgo.notePrerequis() : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '') + (ch ? '\n\n' + TMProches.consigneProches(ch) : '');
     var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte + (window.TMClarte ? '\n\n' + TMClarte.lexique() : '') }];

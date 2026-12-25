@@ -136,6 +136,11 @@ function shortTile(l) {
   if (s === "city_or_special") return "une tuile spéciale ou Cité";
   return "une tuile spéciale";
 }
+// Point 478 : une tuile Océan n'appartient à personne : elle ne se retire pas de « vos » tuiles, elle retourne à sa réserve de départ.
+function oceanRetire(n) {
+  return n > 1 ? { imp: "Retirez " + n + " tuiles Océan en jeu et remettez-les dans leur réserve de départ", inf: "retirer " + n + " tuiles Océan en jeu et les remettre dans leur réserve de départ" }
+    : { imp: "Retirez 1 tuile Océan en jeu et remettez-la dans sa réserve de départ", inf: "retirer 1 tuile Océan en jeu et la remettre dans sa réserve de départ" };
+}
 function tilePlural(l) {
   var s = src(l);
   if (s === "empty" || s === "any_tile") return "tuiles";
@@ -299,6 +304,7 @@ function clauseBase0(l, nOverride) {
     if (s === "mars_space" || s === "mars_space_group3") return null;
     if ((s === "empty" || s === "any_tile") && neg) return { imp: "Retirez " + n + " de vos tuiles", inf: "retirer " + n + " de vos tuiles" };
     // Tuile retirée (signe moins, Kaguya Tech, point 22) : « Retirez 1 de vos tuiles Forêt ».
+    if (neg && s === "ocean") return oceanRetire(n);
     if (neg) return { imp: "Retirez " + n + " de vos " + tilePlural(l), inf: "retirer " + n + " de vos " + tilePlural(l) };
     t2 = tileNoun(l, n);
     return { imp: "Placez " + t2, inf: "placer " + t2 };
@@ -830,6 +836,7 @@ function actionCost(left) {
     if (s0 === "TR" && cat(l) === "resources") { prods.push((l.obg ? "le NT de n’importe quel joueur de " : "votre NT de ") + nOf(l)); return; }
     if (s0 === "card" && !l.obg) { discard.push(nOf(l) > 1 ? nOf(l) + " cartes" : "une carte"); return; }   // point 124
     // Session 6, point 214 : une tuile du côté coût d'une flèche = « Retirez 1 tuile Océan ».
+    if (cat(l) === "tiles" && s0 === "ocean") { remove.push("@" + oceanRetire(nOf(l)).imp); return; }   // point 478
     if (cat(l) === "tiles") { var k0 = nOf(l); remove.push(k0 + " " + tileWord(s0, k0)); return; }
     if (CARD_RES[s0]) {
       var r = astRule(l);
@@ -1130,8 +1137,8 @@ function bodyClauses(rows, skip0) {
     if (l._sm && l._sm.neg && !l.obg && nx && isPlus(nx.l)) {
       var cn = clauseFor(nx.l, nx.n);
       if (cat(l) === "tiles" && cat(nx.l) === "tiles" && cn) {
-        dire(l, "Retirez " + e.n + " de vos " + tilePlural(l));
-        dire(l, cn.imp.replace(/^Placez /, "Placez-y "));
+        dire(l, src(l) === "ocean" ? oceanRetire(e.n).imp : "Retirez " + e.n + " de vos " + tilePlural(l));
+        dire(l, src(l) === "ocean" ? cn.imp : cn.imp.replace(/^Placez /, "Placez-y "));
         k++; continue;
       }
       // « − carte + carte » (point 124) : « Défaussez une carte pour piocher une carte ».

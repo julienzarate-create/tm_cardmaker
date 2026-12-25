@@ -1,0 +1,14 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "alerte": [
+   "Copie de backup faite, mais à regarder. B05 COPIE : le fichier est différent de la carte de la bande : texte « 31 » devenu texte « 33 ».",
+   "Remplacer la copie par la carte de la bande",
+   "Fermer"
+  ],
+  "bandeauParti": true,
+  "memesFichiers": true,
+  "message": "Copie remplacée par la carte de la bande.",
+  "prixDuRaw": []
+ }
+}

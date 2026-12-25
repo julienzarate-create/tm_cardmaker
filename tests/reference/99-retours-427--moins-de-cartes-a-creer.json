@@ -3,22 +3,22 @@
  "resultat": {
   "calcul": {
    "3": {
-    "creees": 31,
-    "demandees": 48,
+    "creees": 34,
+    "demandees": 52,
     "minimum": 6,
     "nonTenues": [],
     "rapide": true
    },
    "10": {
-    "creees": 32,
-    "demandees": 59,
+    "creees": 35,
+    "demandees": 63,
     "minimum": 6,
     "nonTenues": [],
     "rapide": true
    },
    "20": {
-    "creees": 34,
-    "demandees": 50,
+    "creees": 33,
+    "demandees": 55,
     "minimum": 6,
     "nonTenues": [],
     "rapide": true
@@ -35,11 +35,11 @@
    }
   },
   "quatreCases": [
-   "50 → 60 statistiques dans le vert sur 112. | 12 cartes à créer au lieu de 32.",
+   "49 → 65 statistiques dans le vert sur 117. | 20 cartes à créer au lieu de 30.",
    "Une même carte répond à plusieurs cases cochées à la fois."
   ],
   "uneCase": [
-   "50 → 58 statistiques dans le vert sur 112. | 10 cartes à créer."
+   "49 → 65 statistiques dans le vert sur 117. | 10 cartes à créer."
   ]
  }
 }

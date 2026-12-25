@@ -9,6 +9,7 @@
   'use strict';
   if (window.TM_COULISSES) return;
   var LS_NOM = 'tm_backup_dossier', LS_ATTENTE = 'tm_backup_attente', CLE = 'backup', DESSIN_MS = 60000;
+  var aRemplacer = [];   // point 477 : copies faites mais différentes de la carte : [{ c, noms: [image, raw] }]
   var fiches = {}, enCours = false, encore = false, dossier = null;   // fiches : version exacte à la validation, par copie en attente
   function $(id) { return document.getElementById(id); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -58,18 +59,19 @@
     if (enCours) { encore = true; return; }
     if (!nomDossier() || !attente().length) return;
     enCours = true; encore = false;
-    var cadre = null, faites = [], ratees = [], alertes = [];
+    var cadre = null, faites = [], ratees = [], alertes = [], diffs = [];
     function coulisses() { return cadre ? Promise.resolve(cadre) : TMExportSerie.ouvrirCoulisses(function (f) { cadre = f; }).catch(function (e) { cadre = null; throw e; }); }
     function fermer() { if (cadre) cadre.remove(); cadre = null; }
     function dessin(c) { return coulisses().then(function (f) { return delai(f.contentWindow.TMCoulisses.rendre(c.id, fiches[cle(c)])); }); }
     function une(d, vues) {
       var c = attente().filter(function (x) { return vues.indexOf(cle(x)) < 0; })[0];
       if (!c) return null;
-      vues.push(cle(c));
+      vues.push(cle(c)); var noms;
       return finExport().then(function () { return dessin(c).catch(function () { fermer(); return dessin(c); }); }).then(function (r) {
         return autorise(d).then(present).then(function () { return nomLibre(d, r, suffixe(c.quand), 1); }).then(function (v) {
-          return TMNum.disque.ecrire(d, r.nom + v + '.png', r.image).then(function () { return TMNum.disque.ecrire(d, r.nomRaw + v + '.png', r.raw); });
-        }).then(function () { retirer(c); faites.push(c); r.alertes.forEach(function (a) { alertes.push(c.nom + ' : ' + a); }); });
+          noms = [r.nom + v + '.png', r.nomRaw + v + '.png'];
+          return TMNum.disque.ecrire(d, noms[0], r.image).then(function () { return TMNum.disque.ecrire(d, noms[1], r.raw); });
+        }).then(function () { retirer(c); faites.push(c); if (differe(r)) diffs.push({ c: c, noms: noms }); r.alertes.forEach(function (a) { alertes.push(c.nom + ' : ' + a); }); });
       }).catch(function (e) {
         e = traduire(e); console.warn('[TM] copie de backup non écrite', e);
         if (e.genre !== 'carte') throw e;
@@ -80,10 +82,30 @@
     function seul(f) { return navigator.locks ? navigator.locks.request('tm-backup', f) : f(); }
     seul(function () { return lireDossier().then(autorise).then(present).then(function (d) { return une(d, []); }); }).then(function () {
       if (ratees.length) bandeau('carte', ratees.join(' ; '));
-      else if (alertes.length) bandeau('alerte', alertes.join(' ; '));
+      else if (alertes.length) { aRemplacer = diffs; bandeau('alerte', alertes.join(' ; ')); }
       else masquer();
       if (faites.length) TMErgo.toast((faites.length > 1 ? faites.length + ' cartes copiées' : faites[0].nom + ' : image et RAW copiés') + ' dans le dossier de backup « ' + nomDossier() + ' ».');
     }, function (e) { e = traduire(e); bandeau(e.genre, e.message); }).then(function () { fermer(); enCours = false; if (encore) ecrireTout(); });
+  }
+  // Point 477 : « Remplacer la copie par la carte de la bande » : les deux mêmes fichiers sont récrits d'après la carte telle qu'elle est
+  // maintenant dans la bande, puis comparés à nouveau. C'est le seul cas où un fichier du dossier est récrit, et toujours sur un clic.
+  function differe(r) { return r.alertes.some(function (a) { return /différent de la carte/.test(a); }); }
+  function remplacer() {
+    var liste = aRemplacer.slice(), cadre = null, alertes = []; if (!liste.length || enCours) return Promise.resolve();
+    enCours = true; masquer(); TMErgo.toast('Copie de backup en cours de remplacement…');
+    function une(d) {
+      var x = liste[0]; if (!x) return null;
+      return delai(cadre.contentWindow.TMCoulisses.rendre(x.c.id)).then(function (r) {
+        return TMNum.disque.ecrire(d, x.noms[0], r.image).then(function () { return TMNum.disque.ecrire(d, x.noms[1], r.raw); }).then(function () {
+          liste.shift(); if (!differe(r)) aRemplacer = aRemplacer.filter(function (y) { return y !== x; });
+          r.alertes.forEach(function (a) { alertes.push(x.c.nom + ' : ' + a); }); return une(d);
+        });
+      });
+    }
+    var n = liste.length;
+    return (window.TMCartes ? TMCartes.enregistrer(true) : Promise.resolve()).then(finExport).then(function () { return TMExportSerie.ouvrirCoulisses(function (f) { cadre = f; }); }).then(lireDossier).then(autorise).then(present).then(une).then(function () {
+      if (alertes.length) bandeau('alerte', alertes.join(' ; ')); else TMErgo.toast(n > 1 ? n + ' copies remplacées par les cartes de la bande.' : 'Copie remplacée par la carte de la bande.');
+    }).catch(function (e) { e = traduire(e); bandeau(e.genre, e.message); }).then(function () { if (cadre) cadre.remove(); enCours = false; if (encore) ecrireTout(); });
   }
   // Un export de série en cours passe d'abord (une seule copie cachée au travail).
   function finExport() { return new Promise(function (ok) { (function b() { if (TMExportSerie.enCours()) setTimeout(b, 500); else ok(); })(); }); }
@@ -97,17 +119,17 @@
       introuvable: ['Le dossier de backup ' + nom + ' est introuvable : déplacé, supprimé, ou disque débranché.' + suite, [['reconnecter', 'Réessayer'], ['choisir', 'Choisir un autre dossier']]],
       disque: ['Copie de backup impossible : ' + detail + '.' + suite, [['reconnecter', 'Réessayer'], ['choisir', 'Choisir un autre dossier']]],
       carte: ['Copie de backup non faite. ' + detail + '.', [['reconnecter', 'Réessayer']]],
-      alerte: ['Copie de backup faite, mais à regarder. ' + detail + '.', []]
+      alerte: ['Copie de backup faite, mais à regarder. ' + detail + '.', aRemplacer.length ? [['remplacer', aRemplacer.length > 1 ? 'Remplacer les copies par les cartes de la bande' : 'Remplacer la copie par la carte de la bande']] : []]
     }[genre];
     masquer();
     var b = document.createElement('div'), s = document.createElement('span'); b.id = 'backup-alerte'; b.setAttribute('role', 'alert'); b.setAttribute('data-genre', genre);
     s.textContent = t[0]; b.appendChild(s);
-    t[1].concat([['fermer', t[1].length ? 'Plus tard' : 'Fermer']]).forEach(function (x) { var k = document.createElement('button'); k.type = 'button'; k.setAttribute('data-bk', x[0]); k.textContent = x[1]; b.appendChild(k); });
+    t[1].concat([['fermer', t[1].length && genre !== 'alerte' ? 'Plus tard' : 'Fermer']]).forEach(function (x) { var k = document.createElement('button'); k.type = 'button'; k.setAttribute('data-bk', x[0]); k.textContent = x[1]; b.appendChild(k); });
     b.addEventListener('click', function (e) { var k = e.target.closest('[data-bk]'); if (k) agir(k.getAttribute('data-bk')); });
     document.body.appendChild(b);
   }
   function agir(a) {
-    if (a === 'fermer') masquer(); else if (a === 'choisir') choisir(); else if (a === 'arreter') arreter(); else reconnecter();
+    if (a === 'fermer') masquer(); else if (a === 'remplacer') remplacer(); else if (a === 'choisir') choisir(); else if (a === 'arreter') arreter(); else reconnecter();
   }
   // Appelé par un clic : le navigateur n'accepte de reposer sa question qu'à ce moment-là.
   function reconnecter() {

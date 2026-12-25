@@ -19,11 +19,13 @@
     "Points de victoire : 1",
     "Attaques contre les autres joueurs : 2",
     "Effets des cartes : 2",
-    "Actions et ressources posées : 2"
+    "Actions et ressources posées : 2",
+    "Gains immédiats : 2",
+    "Tuiles posées : 1"
    ],
    "colonnes": 4,
    "deborde": true,
-   "lignes": 81,
+   "lignes": 87,
    "ok": 0
   },
   "titres": [
@@ -52,8 +54,8 @@
    ],
    "colonnes": 4,
    "deborde": true,
-   "lignes": 114,
-   "ok": 23
+   "lignes": 108,
+   "ok": 20
   }
  }
 }

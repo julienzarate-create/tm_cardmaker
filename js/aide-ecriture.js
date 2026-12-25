@@ -160,9 +160,7 @@ function majPastille() {
 function tick() {
   if (!E || !E.balanceInput || !TB()) return;
   try { majPastille(); } catch (e) { console.warn("[TM]", e); }
-  // Point 6 (13 décembre) : la valeur d'un PV revient à 5 quand on change de carte (nouvelle carte, projet ouvert…).
-  var base = window.aLayers && aLayers.dragdropdiv0;
-  if (base && bal.base !== base && !(bal.base && bal.cid && base._cid === bal.cid)) { bal.base = base; bal.cid = base._cid; delete bal.adj.vp; bal.count = null; }
+  lireEquil();
   if (tab !== 'bal') return;
   if (document.hidden || bal.dragging) return;
   var inp;
@@ -181,7 +179,25 @@ function prep(inp) {
   TB().applyManual(r);
   return { r: r, zeros: zeros };
 }
-function calc(r) { return TB().compute(r, bal.uses, bal.count, bal.adj); }
+function calc(r) { lireEquil(); return TB().compute(r, bal.uses, bal.count, bal.adj); }
+// Point 477 : les réglages de l'onglet Équilibrage (utilisations, quantité comptée, valeurs réglées, valeur de X) sont ceux de LA carte :
+// gardés dans le champ facultatif _equil du fond, relus dès que le fond change (autre carte, F5, Annuler / Refaire). Rien de réglé = pas de champ.
+var X_DEFAUT = 3;
+function lireEquil() {
+  var b = window.aLayers && aLayers.dragdropdiv0; if (!b || bal.base === b) return;
+  var q = b._equil && typeof b._equil === 'object' ? b._equil : {}, nb = function (v) { return typeof v === 'number' && isFinite(v) ? v : null; };
+  bal.base = b; bal.uses = nb(q.uses); bal.count = nb(q.count); bal.adj = {};
+  if (q.adj && typeof q.adj === 'object') Object.keys(q.adj).forEach(function (k) { if (nb(q.adj[k]) !== null) bal.adj[k] = q.adj[k]; });
+  if (E) E.balX = nb(q.x) === null ? X_DEFAUT : q.x;
+}
+function garderEquil() {
+  var b = window.aLayers && aLayers.dragdropdiv0, q = {}; if (!b) return;
+  if (bal.uses != null) q.uses = bal.uses;
+  if (bal.count != null) q.count = bal.count;
+  if (Object.keys(bal.adj).length) q.adj = Object.assign({}, bal.adj);
+  if (E.balX !== X_DEFAUT) q.x = E.balX;
+  if (Object.keys(q).length) b._equil = q; else delete b._equil;
+}
 // Distance à l'équilibre (0 = équilibre parfait), pour comparer les micro-ajustements.
 function gap(r, c) { return c.ecart == null ? 99 : Math.abs(c.ecart); }
 function renderBalance(inp) {
@@ -240,8 +256,9 @@ function renderBalance(inp) {
       else if (k === 'unite') { var uk = b.getAttribute('data-mk'), ul = (bal.calc.lines || []).filter(function (x) { return uk === (x.tag ? 'tag:' + x.tag : x.key); })[0], uv = TB().expertStore()[uk]; TB().expertSet(uk, (uv != null ? uv : ul ? (ul.tag ? ul.v : ul.unit) : 0) + d); }
       else if (k === 'unite-reset') TB().expertSet(b.getAttribute('data-mk'), null);
       else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
-      // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…).
-      if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
+      // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…). Point 477 : le réglage est gardé dans la carte.
+      if (/^(uses|count|adj|x|vpv|eff)(-reset)?$/.test(k)) { garderEquil(); autoCost(); drawProject(); saveToHistory(); }
+      else if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
       lastSig = ''; tick();
     };
   });
@@ -260,6 +277,7 @@ function renderBalance(inp) {
   if (ac) ac.onchange = function () {
     var b1 = aLayers.dragdropdiv0; if (!b1) return;
     b1._autoCost = ac.checked; delete b1._autoLast;
+    prixFige = null;
     if (ac.checked) autoCost();
     drawProject(); saveToHistory(); lastSig = ''; tick();
   };
@@ -305,26 +323,40 @@ function wireAjouts() {
 // Point 11 (13 décembre) : en bas de l'onglet, les cartes officielles (boîtes officielles seulement) qui ressemblent le
 // plus à la carte en cours : nom, prix, extension, et un lien qui ouvre la carte. Calcul local, sans frais.
 function simsHtml(r) {
-  // Points 253 et 254 : 8 cartes, plus toutes celles que les avis de Claude et de ChatGPT nomment.
+  // Points 475 et 476 : même genre de carte ; d'abord les cartes au même prix, puis celles à l'effet très proche.
   var list = []; try { list = TMProches.liste(r); } catch (e) { console.warn('[TM]', e); }
   var h = '<div class="as-sec">Cartes officielles proches</div>';
   if (!list.length) return h + '<div class="as-muted">Aucune carte officielle proche pour l’instant.</div>';
-  h += '<div class="as-sims">' + list.map(function (o) {
+  h += '<div class="as-sims">' + list.map(function (o, i) {
     var cc = o.c, price = cc.k === 'R' ? 'Prélude' : cc.c == null ? '?' : cc.k === 'C' ? cc.c + ' M€ de départ' : cc.c + ' M€';
-    return '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + '</span></div>';
+    var t = i && list[i - 1].groupe === o.groupe ? '' : '<div class="as-sims-t">' + (o.groupe === 'prix' ? 'Même prix et effet le plus proche' : list[0].groupe === 'prix' ? 'Effet très proche, autre prix' : 'Effet très proche') + '</div>';
+    return t + '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + '</span></div>';
   }).join('') + '</div>';
   return h + '<div class="as-muted">Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).</div>';
 }
 // Point 10 (13 décembre) : « Auto » : le coût imprimé prend le prix conseillé par le barème (écart 0). Appelé à chaque
 // enregistrement de l'historique (donc après chaque ajout, retrait ou réglage), avant la photo de l'état : Ctrl+Z reste
 // cohérent. Un coût changé à la main (boutons −/+, jauge, texte du coût) décoche la case.
+// Point 477 : OUVRIR une carte ne change jamais son prix. prixFige : ce que la carte valait à l'ouverture (tout sauf le prix) ; tant que
+// rien de cela ne bouge, « Auto » laisse le prix imprimé. true = carte ouverte avant que le site soit prêt, lue au premier passage.
+var prixFige = null;
+function signaturePrix(r) { var s = JSON.parse(JSON.stringify(r)); delete s.cost; return JSON.stringify([s, bal.uses, bal.count, bal.adj, E.balX, lsGet('tm_eq_valeurs_perso'), lsGet('tm_eq_unites_perso')]); }
+function figerPrix(oui) {
+  prixFige = oui ? true : null; if (!oui) return;
+  try { lireEquil(); prixFige = signaturePrix(E.balanceInput().r); } catch (e) { console.warn('[TM]', e); }
+}
 function autoCost() {
+  if (typeof reloading !== "undefined" && reloading) return false;   // carte en cours de lecture : pas encore entière
+  if (window.TM_COULISSES) return false;   // la copie cachée dessine la carte telle qu'elle est
+  lireEquil();
   var b = window.aLayers && aLayers.dragdropdiv0; if (!b || !b._autoCost || !E || !E.balanceInput || !TB()) return false;
   if (b._prixCible != null) { b._autoCost = false; return false; }   // point 79 (habillage 5) : prix cible verrouillé
   if (autoCost.busy) return false;
   autoCost.busy = true;
   try {
-    var inp = E.balanceInput(), r0 = inp.r;
+    var inp = E.balanceInput(), r0 = inp.r, prixSig = signaturePrix(r0);
+    if (prixFige === true) prixFige = prixSig;
+    if (prixFige === prixSig && !(b._autoLast != null && r0.cost !== b._autoLast)) return false;
     // Point 90 (14 décembre) : corporation : « Auto » règle les M€ de départ (icône M€ de la zone de départ) pour viser 65.
     if (r0.kind === 'corporation') {
       if (!E.corpStartId || !E.corpStartId()) return false;
@@ -2194,7 +2226,7 @@ var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, lo
   priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
-  try { if (!E || !E.balanceInput || !TB()) return null; var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
+  try { if (!E || !E.balanceInput || !TB()) return null; lireEquil(); var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
   catch (e) { console.warn('Verdict d’équilibrage indisponible', e); return null; }
 }
 // Points 240 et 241 (22 décembre) : la zone à droite de la carte (js/zone-rapide.js) se sert des mêmes propositions que la colonne Écriture.
@@ -2217,7 +2249,7 @@ var RAPIDE = {
   styleName: styleName, lignes: flavorLines, titreTient: function (t) { return /native/.test(fitLabel(t)); },
   idee: function (v) { if (v === undefined) return ideeAuteur(); W.hint = { t: v, f: '', i: '' }; saveW(); return v; }
 };
-window.TMAssist = { rapide: RAPIDE, voirAvis: voirAvis, dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
+window.TMAssist = { rapide: RAPIDE, voirAvis: voirAvis, dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, figerPrix: figerPrix, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
   // Point 164 : idées de l'Atelier d'images (💡) gardées avec la carte.
   ideesAtelier: function (l) { if (l === undefined) { propsSuivre(); return W.idAtl || null; } propsSuivre(); W.idAtl = l && l.length ? l : null; propsGarder(); return W.idAtl; }, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();
