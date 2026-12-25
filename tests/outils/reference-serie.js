@@ -63,6 +63,37 @@ function auJeu(r, c) {
   }
   return o;
 }
+// Points 388, 396, 424 et 425 (25 décembre) : production NETTE de la carte quand on la joue (données moins consommées), lue dans le texte anglais.
+// Écartés, comme dans l'analyse d'une série : les actions, les effets, la production « par badge / par tuile », celle d'un adversaire. « Ou » : le
+// premier choix compte. PROD_MAIN : cartes sans texte anglais ou à la phrase inhabituelle.
+const PROD_NOM = { 'm€': 'megacredits', steel: 'steel', titanium: 'titanium', plant: 'plants', energy: 'energy', heat: 'heat' };
+const PROD_MAIN = { 'Capital': { energy: -2, megacredits: 5 }, 'Mohole Area': { heat: 4 }, 'Natural Preserve': { megacredits: 1 }, 'Freyja Biodomes': { energy: -1, megacredits: 2 }, 'Fuel Factory': { energy: -1, titanium: 1, megacredits: 1 } };
+function prodNette(r) {
+  if (PROD_MAIN[r['nom EN']]) return PROD_MAIN[r['nom EN']];
+  const o = {};
+  String(r['effet EN'] || '').split(' | ').forEach((p) => {
+    p = p.trim().replace(/^\(|\)$/g, ''); if (/^(action|effect|spend|when|after|pay)\b/i.test(p)) return;
+    p.split(/\.\s+|\.$/).forEach((s) => {
+      s = s.trim(); if (/^requires|must be|any number|for each|for every|\bper\b|that production|production box/i.test(s) || /production( \d)? steps? to /i.test(s)) return;
+      s = s.replace(/,? or .*$/i, '');
+      let signe = 0, attente = [], der = null, m;
+      const re = /\b(increase|decrease|reduce)\b|\b(any )?(M€|steel|titanium|plant|energy|heat) production|\b(your own)\b|(\d+|one) steps?/gi;
+      while ((m = re.exec(s))) {
+        if (m[1]) signe = /^inc/i.test(m[1]) ? 1 : -1;
+        else if (m[3]) attente.push(der = { k: PROD_NOM[m[3].toLowerCase()], autre: !!m[2], signe });
+        else if (m[4]) attente.push({ k: der && der.k, autre: false, signe });
+        else { const n = /one/i.test(m[5]) ? 1 : +m[5]; attente.forEach((w) => { if (!w.autre && w.k) o[w.k] = (o[w.k] || 0) + w.signe * n; }); attente = []; }
+      }
+    });
+  });
+  return o;
+}
+// Points 388, 389 et 392 : cartes qui font piocher, classées à la main : cartes prises en main en jouant la carte (nombre), par une action, par un effet.
+const PIOCHE = {};
+[['jeu', { 'Large Convoy': 2, 'Convoy From Europa': 1, 'Research': 2, 'Business Contacts': 2, 'Invention Contest': 1, 'Lagrange Observatory': 1, 'Technology Demonstration': 2, 'Martian Survey': 2, 'SF Memorial': 1,
+  'Atalanta Planitia Lab': 2, 'Io Sulphur Research': 1, 'Solarnet': 2, 'Sponsored Academies': 2, 'Red Spot Observatory': 2, 'Research Colony': 2, 'Solar Probe': 1 }],
+['action', { "Inventors' Guild": 1, 'Development Center': 1, 'Restricted Area': 1, 'AI Central': 1, 'Business Network': 1, 'Aerial Mappers': 1, 'Red Spot Observatory': 1 }],
+['effet', { 'Mars University': 1, 'Olympus Conference': 1 }]].forEach(([t, l]) => { Object.keys(l).forEach((n) => { (PIOCHE[cle(n)] = PIOCHE[cle(n)] || {})[t] = l[n]; }); });
 function features(r) {
   const c = OFF[cle(r['nom EN'])] || null, x = (c && c.x) || [], j = auJeu(r, c);
   const tags = r['badges EN'].split(',').map((s) => TAG_EN[s.trim()]).filter(Boolean);
@@ -100,8 +131,20 @@ function features(r) {
     prod: ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'].filter((k) => x.indexOf('prod_' + k) >= 0),
     pioche: x.indexOf('card') >= 0 || /\bdraw\b/i.test(String(r['effet EN'] || '')), action: x.indexOf('eng_action') >= 0,
     pose: x.filter((k) => /^res_/.test(k)), prodAutres: /decrease any [^.]*production|-\d any [^.]*production|and any [^.]*production/i.test(String(r['effet EN'] || '')),
-    speciale: x.indexOf('special_tile') >= 0, pvFixe };
+    speciale: x.indexOf('special_tile') >= 0, pvFixe, net: prodNette(r), pi: PIOCHE[cle(r['nom EN'])] || {} };
 }
+// Points 391, 393 et 396 : coût moyen par badge et production nette par carte : TOUTES les boîtes de référence de Julien, sans « Ère des corporations »,
+// quelle que soit la référence choisie dans la fenêtre (peu de cartes par badge dans une seule boîte).
+const BOITES = ['Jeu de base', 'Promo', 'Vénus', 'Colonies', 'Prélude', 'Prélude 2', 'Turmoil'];
+const PROD6 = ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'], BADGES12 = ['building', 'space', 'event', 'science', 'earth', 'power', 'plant', 'microbe', 'city', 'jovian', 'animal', 'venus'];
+const boites = (() => {
+  const L = rows.filter((r) => BOITES.indexOf(r.extension) >= 0).map(features), n = L.length, m3 = (v) => Math.round(v * 1000) / 1000, o = { n, coutBadge: {}, prodNette: {}, energie: {} };
+  BADGES12.forEach((b) => { const l = L.filter((c) => c.tags.indexOf(b) >= 0); o.coutBadge[b] = { n: l.length, moy: r1(l.reduce((s, c) => s + c.cout, 0) / l.length) }; });
+  PROD6.forEach((k) => { o.prodNette[k] = m3(L.reduce((s, c) => s + (c.net[k] || 0), 0) / n); });
+  o.energie = { donnee: m3(L.reduce((s, c) => s + Math.max(0, c.net.energy || 0), 0) / n), consommee: m3(L.reduce((s, c) => s + Math.max(0, -(c.net.energy || 0)), 0) / n) };
+  if (process.env.PROD) rows.filter((r) => BOITES.indexOf(r.extension) >= 0).forEach((r) => { const p = prodNette(r); if (Object.keys(p).length) console.log(r['nom EN'] + ' ' + JSON.stringify(p)); });
+  return o;
+})();
 const out = {};
 let manquantes = 0;
 Object.keys(REFS).forEach((k) => {
@@ -130,11 +173,16 @@ Object.keys(REFS).forEach((k) => {
       quantites: somme(['plants', 'energy', 'steel', 'titanium', 'megacredits', 'animal', 'microbe'], (c, t) => c.j.retire[t]) },
     production: types(['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'], (c, t) => c.prod.indexOf(t) >= 0),
     gains: { total: pc(cnt((c) => Object.keys(c.j.gains).length), n), types: types(['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'], (c, t) => c.j.gains[t]) },
+    // Pioche : part des cartes à action qui piochent, part des cartes qui piochent quand on les joue, cartes piochées par carte, part des cartes de chaque badge.
+    pioches: { action: pc(cnt((c) => c.pi.action), cnt((c) => c.action)), effet: pc(cnt((c) => c.pi.jeu), n), parCarte: r3(L.reduce((s, c) => s + (c.pi.jeu || 0), 0) / n),
+      badges: BADGES12.reduce((o, b) => { o[b] = pc(cnt((c) => c.tags.indexOf(b) >= 0 && c.pioche), cnt((c) => c.tags.indexOf(b) >= 0)); return o; }, {}) },
+    boites,
     pioche: pc(cnt((c) => c.pioche), n), action: pc(cnt((c) => c.action), n),
     pose: { total: pc(cnt((c) => c.pose.length), n), types: types(['animal', 'microbe', 'floater'], (c, t) => c.pose.indexOf('res_' + t) >= 0) },
     pvTotal: r3(L.reduce((s, c) => s + c.pvTotal, 0) / n),
     pvMoyen: r3(L.reduce((s, c) => s + c.pvFixe, 0) / n),
     tuiles: { ville: pc(cnt((c) => c.j.ville > 0), n), speciale: pc(cnt((c) => c.speciale), n), foret: pc(cnt((c) => c.j.foret > 0), n) } };
+  if (process.env.VOIR) L.forEach((c, i) => { const p = !!(c.pi.jeu || c.pi.action || c.pi.effet); if (p !== c.pioche) console.log('  pioche à vérifier : ' + rows.filter((r) => REFS[k].indexOf(r.extension) >= 0)[i]['nom EN']); });
   function reqD(est) { const L1 = ['temperature', 'oxygene', 'ocean', 'venus', 'badge'], o = { par: {}, moment: {} }; L1.forEach((t) => { o.par[t] = pc(cnt((c) => est(c) && c.reqPar === t), n); }); ['debut', 'milieu', 'fin'].forEach((t) => { o.moment[t] = pc(cnt((c) => est(c) && c.reqMoment === t), n); }); return o; }
   function r3(v) { return Math.round(v * 1000) / 1000; }
   function par(k, l) { return r3(l.reduce((s, c) => s + c.j[k], 0) / n); }
@@ -157,6 +205,8 @@ const js = '// FICHIER FABRIQUÉ par tests/outils/reference-serie.js (ne pas mod
   '// en jouant la carte (température, oxygène, Vénus, océans), lus dans le texte des cartes (estimation) ; params = crans par carte ;\n' +
   '// retire = cartes qui retirent des ressources aux autres ; production, gains, pose, tuiles… en % des cartes ; pvMoyen = PV fixes par carte ;\n' +
   '// pvTotal = PV fixes + estimation des PV « par ressource, badge, tuile » ; retire.quantites = ressources retirées aux autres, par carte.\n' +
+  '// pioches = ce qui fait piocher (cartes à action, cartes jouées, cartes piochées par carte, part des cartes de chaque badge) ; boites = coût moyen par\n' +
+  '// badge et production nette par carte sur les 356 cartes de toutes les boîtes de référence (sans Ère des corporations).\n' +
   'window.TM_REFERENCE_SERIE = ' + JSON.stringify(out, null, 1).replace(/\n\s*/g, ' ') + ';\n';
 fs.writeFileSync(path.join(__dirname, '../../equilibrage/reference-serie.js'), js);
 console.log('equilibrage/reference-serie.js écrit. Cartes sans éléments repérés : ' + manquantes);

@@ -3,9 +3,9 @@
  "resultat": {
   "apresCorrection": {
    "pastilles": [
-    "9 cartes sur 26 Retirer le badge Plante (9) ✕ Tout afficher"
+    "14 cartes sur 26 Retirer le badge Plante : 9 cartes à modifier parmi les 14 ✕ Tout afficher"
    ],
-   "visibles": 9
+   "visibles": 14
   },
   "carteOuverte": [
    {
@@ -15,9 +15,9 @@
    },
    {
     "pastilles": [
-     "10 cartes sur 26 Retirer le badge Plante (10) ✕ Tout afficher"
+     "15 cartes sur 26 Retirer le badge Plante : 10 cartes à modifier parmi les 15 ✕ Tout afficher"
     ],
-    "visibles": 10
+    "visibles": 15
    }
   ],
   "depart": {
@@ -38,9 +38,9 @@
    },
    {
     "pastilles": [
-     "9 cartes sur 26 Retirer le badge Plante (9) ✕ Tout afficher"
+     "14 cartes sur 26 Retirer le badge Plante : 9 cartes à modifier parmi les 14 ✕ Tout afficher"
     ],
-    "visibles": 9
+    "visibles": 14
    }
   ],
   "microbeRetire": {
@@ -73,13 +73,13 @@
     "fenetre": true,
     "titre": "SERRE 0"
    },
-   "Retirer le badge Plante de 9 cartes | Impossible / je ne veux pas"
+   "Ajouter 14 PV fixes en tout, sur 14 cartes | Impossible / je ne veux pas"
   ],
   "solution": {
    "pastilles": [
-    "10 cartes sur 26 Retirer le badge Plante (10) ✕ Tout afficher"
+    "15 cartes sur 26 Retirer le badge Plante : 10 cartes à modifier parmi les 15 ✕ Tout afficher"
    ],
-   "visibles": 10
+   "visibles": 15
   },
   "tout": {
    "pastilles": [],

@@ -204,10 +204,7 @@
    "comete comete.jpg ✔ tout est reconnu",
    "mine-profonde mine-profonde.jpg ✔ tout est reconnu",
    "Coût affiché",
-   "Médiane 9 M€ (officiel 11), moyenne 13,2 M€ (officiel 11,9).",
-   "Coût affiché (5 cartes)",
-   "≈ Moyenne 13,2 M€ (officiel 11,9)",
-   "≈ Médiane 9 M€ (officiel 11)"
+   "Moyenne : tous les coûts additionnés, divisés par le nombre de cartes ; quelques cartes très chères la font monter. Médiane : le coût de la carte du milieu ; la moitié coûte moins, l’autre moitié plus."
   ],
   "tolerance": [
    [
@@ -218,12 +215,12 @@
    [
     33.3,
     27.9,
-    "bad"
+    "warn"
    ],
    [
     58.8,
     54.4,
-    "warn"
+    "ok"
    ],
    [
     18.7,
@@ -233,7 +230,7 @@
    [
     6.3999999999999995,
     5.6,
-    "ok"
+    "warn"
    ],
    [
     53,
@@ -243,7 +240,7 @@
    [
     53.5,
     50,
-    "warn"
+    "ok"
    ],
    [
     56.6,
@@ -253,7 +250,7 @@
    [
     6,
     5,
-    "ok"
+    "warn"
    ],
    [
     6.1,
@@ -268,7 +265,7 @@
    [
     33.7,
     36,
-    "warn"
+    "ok"
    ],
    [
     38.1,

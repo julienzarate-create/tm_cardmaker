@@ -1,0 +1,59 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresF5": "Vue simplifiée : activée",
+  "dontSansMere": 0,
+  "imagesCassees": [],
+  "pistes": false,
+  "simplifiee": {
+   "blocs": [
+    "Couleur des cartes : 3",
+    "Paramètres globaux : 2",
+    "Production par ressource : 1",
+    "Pioche de cartes : 1",
+    "Coût affiché : 1",
+    "Coût moyen par badge : 2",
+    "Badges : 1",
+    "Nombre de badges par carte : 2",
+    "Prérequis : 1",
+    "Points de victoire : 1",
+    "Attaques contre les autres joueurs : 2",
+    "Effets des cartes : 2",
+    "Actions et ressources posées : 2"
+   ],
+   "colonnes": 4,
+   "deborde": true,
+   "lignes": 84,
+   "ok": 0
+  },
+  "titres": [
+   "Statistiques Vue simplifiée : activée",
+   "Solutions",
+   "Listes de cartes"
+  ],
+  "toutes": {
+   "blocs": [
+    "Couleur des cartes : 3",
+    "Paramètres globaux : 2",
+    "Production par ressource : 1",
+    "Pioche de cartes : 1",
+    "Coût affiché : 1",
+    "Coût moyen par badge : 2",
+    "Badges : 1",
+    "Nombre de badges par carte : 2",
+    "Prérequis : 1",
+    "Points de victoire : 1",
+    "Attaques contre les autres joueurs : 2",
+    "Effets des cartes : 2",
+    "Actions et ressources posées : 2",
+    "Gains immédiats : 2",
+    "Valeur au barème du site : 1",
+    "Tuiles posées : 1"
+   ],
+   "colonnes": 4,
+   "deborde": true,
+   "lignes": 114,
+   "ok": 20
+  }
+ }
+}

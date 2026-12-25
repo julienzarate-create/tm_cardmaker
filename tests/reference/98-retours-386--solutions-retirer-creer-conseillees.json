@@ -1,0 +1,68 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "colonnes": [
+   [
+    "À retirer | ou à changer sur tes cartes",
+    [
+     "Ajouter 14 PV fixes en tout, sur 14 cartes | Impossible / je ne veux pas [survol : Total de PV par carte : 0 PV par carte → 0,54 PV par carte (officiel 0,56 PV par carte)]",
+     "Retirer le badge Plante de 10 cartes | 10 cartes conseillées | Impossible / je ne veux pas [survol : Plante : 57,7 % → 19,2 % (officiel 9,6 %). Les autres cartes Plante n’ont que ce badge.]",
+     "Changer le badge Plante en Science sur 1 carte | 1 carte conseillée | Impossible / je ne veux pas [survol : Plante : 57,7 % → 53,8 % (officiel 9,6 %) ; Science : 3,8 % → 7,7 % (officiel 16 %). Leur titre ou leur ambiance s’y prête.]",
+     "Retirer ou déplacer le prérequis minimum de milieu de partie de 7 cartes | 7 cartes conseillées | Impossible / je ne veux pas [survol : Prérequis minimum : milieu de partie : 42,3 % → 15,4 % (officiel 11,2 %)]",
+     "Retirer le badge Construction de 4 cartes | 4 cartes conseillées | Impossible / je ne veux pas [survol : Construction : 53,8 % → 38,5 % (officiel 32 %). Les autres cartes Construction n’ont que ce badge.]",
+     "Retirer un badge à 5 cartes à 2 badges | 5 cartes conseillées | Impossible / je ne veux pas [survol : 2 badges : 57,7 % → 38,5 % (officiel 36,3 %). Ce sont les mêmes cartes que pour les badges en trop.]",
+     "Retirer 3 crans d’oxygène sur 3 cartes | 3 cartes conseillées | Impossible / je ne veux pas [survol : Oxygène : 5 crans → 2 crans (officiel 0,9 cran)]",
+     "Retirer le prérequis minimum de 3 cartes | 3 cartes conseillées | Impossible / je ne veux pas [survol : Prérequis minimum : 42,3 % → 30,8 % (officiel 28,4 %)]"
+    ]
+   ],
+   [
+    "À créer | nouvelles cartes | Tout cocher",
+    [
+     "Créer 14 cartes avec des PV | Préparer 14 cartes à compléter (gratuit) | Cartes complètes (14) | ≈ 1,51 € | Impossible / je ne veux pas [survol : Donnent des PV : 0 % → 35 % (officiel 39,5 %)]",
+     "Créer 14 cartes à 0-9 M€ | Préparer 14 cartes à compléter (gratuit) | Cartes complètes (14) | ≈ 1,51 € | Impossible / je ne veux pas [survol : 0 à 9 M€ : 3,8 % → 37,5 % (officiel 42,3 %)]",
+     "Créer 8 cartes qui gagnent des ressources | Préparer 8 cartes à compléter (gratuit) | Cartes complètes (8) | ≈ 0,86 € | Impossible / je ne veux pas [survol : Ressources, cartes : 3,8 % → 26,5 % (officiel 30,2 %)]",
+     "Créer 5 cartes à 2 types d’effets | Préparer 5 cartes à compléter (gratuit) | Cartes complètes (5) | ≈ 0,54 € | Impossible / je ne veux pas [survol : Mixtes (2 types d’effets ou plus) : 3,8 % → 19,4 % (officiel 25,1 %)]",
+     "Créer 2 cartes avec 2 de production de chaleur | Préparer 2 cartes à compléter (gratuit) | Cartes complètes (2) | ≈ 0,22 € | Impossible / je ne veux pas [survol : Production de chaleur par carte : 0 par carte → 0,14 par carte (officiel 0,14 par carte)]",
+     "Créer 3 cartes bleues | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,32 € | Impossible / je ne veux pas [survol : Cartes bleues : 15,4 % → 24,1 % (officiel 27,9 %)]",
+     "Créer 3 cartes avec un badge Espace | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,32 € | Impossible / je ne veux pas [survol : Espace : 7,7 % → 17,2 % (officiel 20,1 %)]",
+     "Créer 2 cartes avec un badge Science | Préparer 2 cartes à compléter (gratuit) | Cartes complètes (2) | ≈ 0,22 € | Impossible / je ne veux pas [survol : Science : 3,8 % → 10,7 % (officiel 16 %)]",
+     " [survol : Action ou effet : 15,4 % → 21,4 % (officiel 26,5 %)]",
+     " [survol : Terre : 0 % → 7,1 % (officiel 10,5 %)]",
+     " [survol : Cartes rouges : 7,7 % → 14,3 % (officiel 17,7 %)]",
+     " [survol : Production : 38,5 % → 42,9 % (officiel 47,4 %)]",
+     " [survol : Énergie : 3,8 % → 7,4 % (officiel 12,3 %)]",
+     " [survol : Océans : 0 cran → 1 cran (officiel 2,1 crans)]",
+     " [survol : Font piocher des cartes : 0 % → 3,7 % (officiel 7,4 %)]"
+    ]
+   ]
+  ],
+  "conseillees": {
+   "pastilles": [
+    "10 cartes sur 26 Retirer le badge Plante : 10 cartes conseillées ✕ Tout afficher"
+   ],
+   "visibles": 10
+  },
+  "retire": {
+   "pastilles": [],
+   "visibles": 26
+  },
+  "toutCoche": [
+   15,
+   15,
+   0,
+   "Tout décocher"
+  ],
+  "toutDecoche": [
+   0,
+   15,
+   0,
+   "Tout cocher"
+  ],
+  "toutes": {
+   "pastilles": [
+    "15 cartes sur 26 Retirer le badge Plante : 10 cartes à modifier parmi les 15 ✕ Tout afficher"
+   ],
+   "visibles": 15
+  }
+ }
+}
