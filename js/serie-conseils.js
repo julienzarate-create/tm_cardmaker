@@ -309,7 +309,9 @@
   function diluer(m, retire, couleur) {
     var cnt = m.cnt - (retire || 0), N0 = m.N - (/^k:/.test(m.id) ? retire || 0 : 0), tol = m.tolPct;
     function bon(X) { var N = N0 + X, s = cnt * 100 / N, v = s <= m.max ? 'ok' : verdict(s, m.max, tol, N); return v === 'ok' || (couleur === 'orange' && v === 'warn'); }
-    var a = 0, b = 1; if (bon(0)) return 0; while (!bon(b) && b < 1e6) { a = b; b *= 2; }
+    if (bon(0)) return 0;
+    var a = 0, b = 1; while (!bon(b) && b < 1e6) { a = b; b *= 2; }
+    if (!bon(b)) return 0;   // officiel à 0 : aucun nombre de cartes n'y suffit, ce choix n'est pas proposé
     while (b - a > 1) { var c = (a + b) >> 1; if (bon(c)) b = c; else a = c; }
     return b;
   }
