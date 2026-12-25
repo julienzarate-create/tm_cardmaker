@@ -37,8 +37,10 @@
     "titre": "SERRE 0"
    },
    {
-    "pastilles": [],
-    "visibles": 26
+    "pastilles": [
+     "9 cartes sur 26 Retirer le badge Plante (9) ✕ Tout afficher"
+    ],
+    "visibles": 9
    }
   ],
   "microbeRetire": {
@@ -71,7 +73,7 @@
     "fenetre": true,
     "titre": "SERRE 0"
    },
-   "Retirer le badge Plante de 9 cartes | Plante : 53,8 % → 19,2 % (officiel 9,6 %). Les autres cartes Plante n’ont que ce badge."
+   "Retirer le badge Plante de 9 cartes | Impossible / je ne veux pas"
   ],
   "solution": {
    "pastilles": [

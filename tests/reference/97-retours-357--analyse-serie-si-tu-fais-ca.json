@@ -1,0 +1,30 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cadre": [
+   "Si tu fais ça | 20 → 35 statistiques dans le vert sur 81. | 8 cartes à créer. | Badge Science | ✘ → ✔ | 3,8 → 14,7 % | Ressources gagnées tout de suite | ✘ → ✔ | 3,8 → 14,7 % | Cartes rouges | ✘ → ✔ | 7,7 → 17,6 % | Cartes vertes | ✘ → ≈ | 76,9 → 61,8 % | 3 badges ou plus | ✘ → ✔ | 0 → 5,9 % | Coût 30 M€ et plus | ≈ → ✔ | 0 → 5,9 % | Prérequis minimum : température | ✘ → ≈ | 0 → 5,9 % | Prérequis minimum : badges | ✘ → ✔ | 0 → 5,9 % | Prérequis minimum : fin de partie | ✘ → ✔ | 0 → 5,9 % | Paramètre Océans | ✘ → ≈ | 0 sur 2 → 2 sur 3 | Gain plantes | ✘ → ≈ | 0 → 5,9 % | Production M€ | ✘ → ✔ | 23,1 → 17,6 % | 1 badge | ✘ → ≈ | 38,5 → 47,1 % | Production Plantes | ✘ → ≈ | 15,4 → 11,8 % | Prérequis minimum : océans | ≈ → ✔ | 0 → 2,9 % | Prérequis minimum : début de partie | ≈ → ✔ | 0 → 2,9 % | Prérequis maximum : température | ≈ → ✔ | 0 → 2,9 % | Prérequis maximum : milieu de partie | ≈ → ✔ | 0 → 2,9 % | Cartes à PV par ressource | ✘ → ≈ | 0 → 2,9 % | Posent animaux | ≈ → ✔ | 0 → 2,9 % | Retirent : Plantes | ≈ → ✘ | 3 sur 4 → 3 sur 5 | Paramètres globaux, NT | ≈ → ✔ | 23,1 → 20,6 % | Prérequis maximum | ≈ → ✔ | 3,8 → 5,9 % | Gain titane | ≈ → ✘ | 3,8 → 5,9 % | Coût 20 à 29 M€ | ≈ → ✔ | 7,7 → 8,8 % | Sans badge | ✔ → ≈ | 3,8 → 2,9 % | Prérequis maximum : début de partie | ≈ → ✔ | 3,8 → 2,9 % | Paramètre Température | ≈ → ✘ | 1 sur 2 → 1 sur 2 | Cartes qui retirent des ressources aux autres | ✔ → ≈ | 3,8 → 2,9 % | 25 statistiques qui bougent sans changer de couleur | 1 carte rouge Espace + Terre, 0 à 9 M€, gain de M€, prérequis : température maximum de −16 à −6 °C | 1 carte rouge Espace + Terre, 0 à 9 M€, gain de plantes | 1 carte rouge, 0 à 9 M€, gain de plantes, prérequis : badges | 1 carte bleue Science, 10 à 19 M€, une action qui pose des animaux + PV par ressource, prérequis : température minimum de −4 à +8 °C | 1 carte bleue Science, 10 à 19 M€, une action + PV, prérequis : océans minimum de 6 à 9 tuiles | 1 carte verte Science, 20 à 29 M€, production de titane et gain de titane + PV, prérequis : badges | 1 carte bleue Science, 30 M€ et plus, un effet permanent + PV | 1 carte rouge, 30 M€ et plus, 2 tuiles Océan, prérequis : température minimum de −28 à −18 °C | Préparer 8 cartes à compléter (gratuit) | Cartes complètes (8) | ≈ 0,86 €"
+  ],
+  "normal": false,
+  "pastilles": true,
+  "plusieurs": {
+   "bouton": "Préparer 8 cartes à compléter (gratuit)",
+   "coches": {
+    "creer:b:science": 4,
+    "creer:c:3": 1,
+    "creer:k:rouge": 3
+   },
+   "phrase": "20 → 35 statistiques dans le vert sur 81.\n8 cartes à créer."
+  },
+  "toutesLesCreations": {
+   "faux": [],
+   "rapide": true
+  },
+  "une": {
+   "bouton": "Préparer 1 carte à compléter (gratuit)",
+   "coches": {
+    "creer:c:3": 1
+   },
+   "phrase": "20 → 24 statistiques dans le vert sur 81.\n1 carte à créer."
+  }
+ }
+}

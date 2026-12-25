@@ -220,7 +220,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez une tuile.)",
+    "description": "(Gagnez 1 acier. Placez une tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -281,7 +281,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et une tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et une tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1220,7 +1220,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez une tuile Cité.)",
+    "description": "(Gagnez 1 acier. Placez une tuile Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1281,7 +1281,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez 2 tuiles Cité et gagnez 1 plante.)",
+    "description": "(Placez 2 tuiles Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3220,7 +3220,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez une colonie.)",
+    "description": "(Gagnez 1 acier. Placez une colonie.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3281,7 +3281,7 @@
      "x": 214,
      "y": 689
     },
-    "description": "(Placez une tuile Cité et une colonie, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et une colonie. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4215,7 +4215,7 @@
      "x": 180,
      "y": 683
     },
-    "description": "(Gagnez 1 acier et progressez TOUTES les tuiles Colonie de 1.)",
+    "description": "(Gagnez 1 acier. Progressez TOUTES les tuiles Colonie de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4274,7 +4274,7 @@
      "x": 360,
      "y": 704
     },
-    "description": "(Placez une tuile Cité, progressez TOUTES les tuiles Colonie de 1 et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Progressez TOUTES les tuiles Colonie de 1. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5183,7 +5183,7 @@
      "x": 180,
      "y": 683
     },
-    "description": "(Gagnez 1 acier et placez une colonie.)",
+    "description": "(Gagnez 1 acier. Placez une colonie.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5242,7 +5242,7 @@
      "x": 214,
      "y": 704
     },
-    "description": "(Placez une tuile Cité et une colonie, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et une colonie. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6162,7 +6162,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez une tuile.)",
+    "description": "(Gagnez 1 acier. Placez une tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6223,7 +6223,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et une tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et une tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7168,7 +7168,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez une tuile Forêt.)",
+    "description": "(Gagnez 1 acier. Placez une tuile Forêt.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7229,7 +7229,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et une tuile Forêt, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et une tuile Forêt. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8173,7 +8173,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
+    "description": "(Gagnez 1 acier. Placez une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8241,7 +8241,7 @@
      "x": 363,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et une tuile Forêt SANS AUGMENTER L’OXYGÈNE, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et une tuile Forêt SANS AUGMENTER L’OXYGÈNE. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9260,7 +9260,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10194,7 +10194,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11123,7 +11123,7 @@
      "x": 214,
      "y": 701
     },
-    "description": "(Placez une tuile Cité, et gagnez 1 flotte de commerce et 1 plante.)",
+    "description": "(Placez une tuile Cité. Gagnez 1 flotte de commerce et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12038,7 +12038,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez une tuile Océan.)",
+    "description": "(Gagnez 1 acier. Placez une tuile Océan.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12099,7 +12099,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et une tuile Océan, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et une tuile Océan. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13039,7 +13039,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13100,7 +13100,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14039,7 +14039,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14100,7 +14100,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15039,7 +15039,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15100,7 +15100,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16039,7 +16039,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16100,7 +16100,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17039,7 +17039,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17100,7 +17100,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18039,7 +18039,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18100,7 +18100,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19039,7 +19039,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19100,7 +19100,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20039,7 +20039,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20100,7 +20100,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21043,7 +21043,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile ADJACENTE À UNE TUILE FORÊT.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile ADJACENTE À UNE TUILE FORÊT.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21106,7 +21106,7 @@
      "x": 363,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile ADJACENTE À UNE TUILE FORÊT, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile ADJACENTE À UNE TUILE FORÊT. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22053,7 +22053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22114,7 +22114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23053,7 +23053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23114,7 +23114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24053,7 +24053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24114,7 +24114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25053,7 +25053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25114,7 +25114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26053,7 +26053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26114,7 +26114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27053,7 +27053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27114,7 +27114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -28053,7 +28053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -28114,7 +28114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29053,7 +29053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29114,7 +29114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30053,7 +30053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30114,7 +30114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -31053,7 +31053,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -31114,7 +31114,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32057,7 +32057,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile ADJACENTE À UNE TUILE CITÉ.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile ADJACENTE À UNE TUILE CITÉ.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32120,7 +32120,7 @@
      "x": 363,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile ADJACENTE À UNE TUILE CITÉ, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile ADJACENTE À UNE TUILE CITÉ. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33067,7 +33067,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33128,7 +33128,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34071,7 +34071,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile SUR UNE ZONE VOLCANIQUE.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile SUR UNE ZONE VOLCANIQUE.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34134,7 +34134,7 @@
      "x": 363,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE VOLCANIQUE, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE VOLCANIQUE. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -35081,7 +35081,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -35142,7 +35142,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -36081,7 +36081,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -36142,7 +36142,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37081,7 +37081,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37142,7 +37142,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -40113,7 +40113,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile ADJACENTE À AUCUNE AUTRE TUILE.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile ADJACENTE À AUCUNE AUTRE TUILE.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -40176,7 +40176,7 @@
      "x": 363,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile ADJACENTE À AUCUNE AUTRE TUILE, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile ADJACENTE À AUCUNE AUTRE TUILE. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -41123,7 +41123,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -41184,7 +41184,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -42123,7 +42123,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -42184,7 +42184,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -43127,7 +43127,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile SUR UNE TUILE OCÉAN.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile SUR UNE TUILE OCÉAN.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -43190,7 +43190,7 @@
      "x": 363,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile SUR UNE TUILE OCÉAN, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -44141,7 +44141,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile SUR UNE TUILE OCÉAN.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile SUR UNE TUILE OCÉAN.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -44204,7 +44204,7 @@
      "x": 363,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile SUR UNE TUILE OCÉAN, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -46165,7 +46165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -46226,7 +46226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -47165,7 +47165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -47226,7 +47226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -48165,7 +48165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -48226,7 +48226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -49165,7 +49165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -49226,7 +49226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -50165,7 +50165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -50226,7 +50226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -51165,7 +51165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -51226,7 +51226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -52165,7 +52165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -52226,7 +52226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -53165,7 +53165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -53226,7 +53226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -54165,7 +54165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et placez cette tuile.)",
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -54226,7 +54226,7 @@
      "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et cette tuile, et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -55165,7 +55165,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et commercez avec une colonie.)",
+    "description": "(Gagnez 1 acier. Commercez avec une colonie.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -55226,7 +55226,7 @@
      "x": 372,
      "y": 689
     },
-    "description": "(Placez une tuile Cité, commercez avec une colonie et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Commercez avec une colonie. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

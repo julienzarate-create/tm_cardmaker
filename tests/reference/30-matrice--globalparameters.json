@@ -204,7 +204,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et augmentez l’oxygène de 1.)",
+    "description": "(Gagnez 1 acier. Augmentez l’oxygène de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -261,7 +261,7 @@
      "x": 207,
      "y": 680
     },
-    "description": "(Placez une tuile Cité, augmentez l’oxygène de 1 et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Augmentez l’oxygène de 1. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1099,7 +1099,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et augmentez la température de 1.)",
+    "description": "(Gagnez 1 acier. Augmentez la température de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1156,7 +1156,7 @@
      "x": 207,
      "y": 680
     },
-    "description": "(Placez une tuile Cité, augmentez la température de 1 et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Augmentez la température de 1. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1994,7 +1994,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et augmentez Vénus de 1.)",
+    "description": "(Gagnez 1 acier. Augmentez Vénus de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2051,7 +2051,7 @@
      "x": 350,
      "y": 696
     },
-    "description": "(Placez une tuile Cité, augmentez Vénus de 1 et gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Augmentez Vénus de 1. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

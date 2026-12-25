@@ -67,7 +67,7 @@ module.exports = [
     out.evaluees = await page.evaluate(() => TMSerie.etat().cartes.filter((c, i) => [0, 1, 9, 17, 18, 19, 20, 21].includes(i)).map(c => [c.titre, c.cout, c.req, c.params, c.prodRes, c.gains, c.retire, [c.ville, c.speciale, c.foret], c.pvFixe]));
     out.place = await page.evaluate(() => { const m = document.querySelector('#serie-overlay .modal').getBoundingClientRect(), z = document.getElementById('serie-zone').getBoundingClientRect(), b = document.getElementById('sr-body'); return { sousLaBande: Math.round(m.top) >= Math.round(z.bottom) - 1, pleineLargeur: m.width === innerWidth, jusquEnBas: Math.round(m.bottom) === innerHeight, deborde: b.scrollWidth > b.clientWidth + 1 }; });
     out.ordre = await page.evaluate(() => [...document.querySelectorAll('#sr-body .sr-titre, #sr-body .sr-resume2 .sr-h')].map(x => x.innerText));
-    out.resume = await texte(page, '.sr-resume2'); out.jauges = await texte(page, '.sr-j'); out.solutions = await texte(page, '.sr-solu'); out.plan = await texte(page, '.sr-plan-bloc');
+    out.resume = await texte(page, '.sr-resume2'); out.jauges = await texte(page, '.sr-j'); out.solutions = await texte(page, '.sr-solu');
     await page.evaluate(() => TMSerie.setExpert(true)); await analyser(page); out.expert = await page.evaluate(() => [...document.querySelectorAll('#sr-body .sr-titre')].map(x => x.innerText)); out.valeur = await texte(page, '#sr-valeur');
     out.jamaisDesequilibree = await page.evaluate(() => /plus déséquilibrée|Retoucher|changer (son|le) coût/i.test(document.getElementById('sr-body').innerText)); await photo(page, '2');
     return out;
@@ -89,19 +89,20 @@ module.exports = [
     await page.click('#sr-retour'); await page.waitForTimeout(300); out.retour = [await rangee(), await texte(page, '.sr-solu')].flat().slice(0, 2);
     await page.click('#serie-overlay .fen-x'); await page.waitForTimeout(300); out.fermee = [await rangee(), await bande(page)]; return out;
   } },
-  // 347, 353, 354 et 356 : cases cochées, curseur (plus sévère = plus de cartes), « ignorer » gardé après F5, cartes préparées.
+  // 347, 353, 356 et 373 : cases cochées, curseur (plus sévère = plus de solutions), « ignorer » gardé après F5, cartes préparées.
   { nom: 'analyse-serie-tolerance-et-plan', noeud: async page => {
-    const out = {}, plan = async () => (await texte(page, '.sr-plan-bloc p'))[0], si = async () => (await texte(page, '.sr-si'))[0];
-    await preparerSerie(page); await analyser(page); out.six = [await plan(), await page.evaluate(() => TMSerie.etat().solus.map(s => s.t))];
-    await curseur(page, 2); out.deux = [await plan(), await page.evaluate(() => TMSerie.etat().solus.map(s => s.t))]; await curseur(page, 10); out.dix = [await plan(), await page.evaluate(() => TMSerie.etat().solus.map(s => s.t))]; await curseur(page, 6);
+    const out = {}, si = async () => (await texte(page, '.sr-si'))[0];
+    await preparerSerie(page); await analyser(page); out.six = await page.evaluate(() => TMSerie.etat().solus.map(s => s.t));
+    await curseur(page, 2); out.deux = await page.evaluate(() => TMSerie.etat().solus.map(s => s.t)); await curseur(page, 10); out.dix = await page.evaluate(() => TMSerie.etat().solus.map(s => s.t)); await curseur(page, 6);
     out.siVide = await si();
-    for (const id of ['sans:plant', 'creer:c:3']) await page.check('[data-sr-coche="' + id + '"]'); out.si = await si(); out.planApresRetouche = await plan(); await photo(page, '5');
+    await page.evaluate(() => document.querySelectorAll('.sr-autres').forEach(d => { d.open = true; })); for (const id of ['sans:plant', 'creer:c:3']) await page.check('[data-sr-coche="' + id + '"]'); out.si = await si(); await photo(page, '5');
     out.projection = await page.evaluate(() => { const o = TMSerie.stats(), K = TMSerieConseils, s = TMSerie.solutions(o).find(x => x.id === 'sans:plant'), q = K.appliquer(o.P, [s]); return { avant: o.P.filter(c => c.tags.includes('plant')).length, apres: q.filter(c => c.tags.includes('plant')).length, memesObjets: o.P.length === q.length }; });
-    await page.check('[data-sr-ign="b:plant"]'); await page.uncheck('[data-sr-ign="t:foret"]'); out.ignore = await page.evaluate(() => [TMSerie.etat().solus.some(s => /plant/.test(s.id)), localStorage.getItem('tm_serie_ignore'), localStorage.getItem('tm_serie_tolerance')]);
+    await page.evaluate(() => TMSerie.setExpert(true)); await analyser(page); await page.check('[data-sr-ign="b:plant"]'); await page.uncheck('[data-sr-ign="t:foret"]'); out.ignore = await page.evaluate(() => [TMSerie.etat().solus.some(s => /plant/.test(s.id)), localStorage.getItem('tm_serie_ignore'), localStorage.getItem('tm_serie_tolerance')]);
     await page.reload(); await page.waitForFunction(() => window.TMSerie && window.TMErgo); await page.waitForTimeout(800); await analyser(page); out.apresF5 = await page.evaluate(() => [document.querySelector('[data-sr-ign="b:plant"]').checked, document.querySelector('[data-sr-ign="t:foret"]').checked, document.getElementById('sr-tol-v').textContent]);
-    const n = await page.evaluate(() => +document.querySelector('.sr-plan-bloc [data-sr-prep]').innerText.match(/\d+/)[0]); await page.click('.sr-plan-bloc [data-sr-prep]');
+    await page.evaluate(() => document.querySelectorAll('.sr-autres').forEach(d => { d.open = true; })); await page.check('[data-sr-coche="creer:c:3"]'); const n = await page.evaluate(() => +document.querySelector('.sr-si [data-sr-prep]').innerText.match(/\d+/)[0]); await page.click('.sr-si [data-sr-prep]');
     await page.waitForFunction(k => TMSerie.etat().cartes.length === 26 + k, n, { timeout: 60000 }); await page.waitForTimeout(600);
     out.preparees = await page.evaluate(async k => (await TMSeries.cartesDeLaSerie('B')).slice(-k).map(c => { const b = JSON.parse(c.json).find(l => l.type === 'base'); return [b._prixCible, b._consigne]; }), n);
     out.fenetreRevenue = await page.evaluate(() => !document.getElementById('serie-overlay').classList.contains('hidden')); return out;
   } }
 ];
+module.exports.outils = { preparerSerie, analyser, bande, texte, curseur, photo };

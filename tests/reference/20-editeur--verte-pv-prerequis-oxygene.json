@@ -151,12 +151,12 @@
    },
    {
     "calque": {
-     "_autoFull": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes et placez une tuile Forêt.)",
-     "_autoText": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes et placez une tuile Forêt.)",
+     "_autoFull": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.)",
+     "_autoText": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.)",
      "_evit": -12,
      "_evitBord": -4,
      "color": "#000000",
-     "data": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes et placez une tuile Forêt.)",
+     "data": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.)",
      "font": "Pagella",
      "height": 28,
      "justify": "center",
@@ -518,7 +518,7 @@
   "modele": "green_normal",
   "textes": {
    "cost": "12",
-   "description": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes et placez une tuile Forêt.)",
+   "description": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.)",
    "effects": [],
    "flavor": "Un coin de verdure",
    "flavorId": "dragdropdiv8",

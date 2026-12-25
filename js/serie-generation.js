@@ -9,6 +9,9 @@
 // officielle »). La carte est rangée « à ouvrir » à la fin de la bande (dernier numéro + 1), puis ouverte toute seule quand
 // l'éditeur est libre (js/series.js). Elle garde la liste de ce qui ne doit pas bouger (champ « protege » de Mes cartes) :
 // bandeau « À ne pas toucher » au-dessus des Calques et alerte forte, non bloquante, si on le change (point 108).
+// Points 378 et 379 (24 décembre) : l'alerte ne vient que si le changement ÉLOIGNE la série des cartes officielles (TMSerie.aggrave), pour les cartes
+// créées par l'analyse (générées ou préparées, champ « protege »), jamais pour les autres. Case « Afficher les messages d'alerte » du bandeau,
+// carte par carte : champ facultatif « sansAlerte » de la fiche de Mes cartes.
 // Personnes réelles : nom et effets possibles, illustration jamais ressemblante ; jamais de personnage protégé (règle du site).
 // Fichier fermé : n'expose que TMSerieGen.
 (function () {
@@ -53,7 +56,7 @@
     if (typeof spec.coutMin === 'number' && typeof spec.coutMax === 'number') o.besoins.push('Coût affiché imposé : entre ' + spec.coutMin + ' et ' + spec.coutMax + ' M€ : ajuste la puissance des effets pour que le barème donne ce coût');
     else if (!horsProjet && typeof spec.cout === 'number') o.besoins.push('Coût affiché visé : ' + spec.cout + ' M€ (entre ' + Math.max(0, spec.cout - 3) + ' et ' + (spec.cout + 3) + ' M€) : ajuste la puissance des effets pour que le barème donne ce coût');
     if (!horsProjet) o.besoins.push(spec.req ? 'Prérequis OBLIGATOIRE, de type « ' + spec.reqNom + ' »' : 'Pas de prérequis');
-    if (!horsProjet) o.besoins.push(spec.pv ? 'La carte donne des PV' : 'La carte ne donne pas de PV');
+    if (!horsProjet) o.besoins.push(spec.pv ? 'La carte donne des ' + (spec.pvNom || 'PV') : 'La carte ne donne pas de PV');
     // Point 354 : carte type du plan d'action : UN seul type d'effet, celui qui manque à la série.
     if (spec.effet) o.besoins.push('Effet principal IMPOSÉ : ' + spec.effet + '. C’est le seul type d’effet de la carte (carte simple : pas d’autre famille d’effet en plus, à part les PV s’ils sont demandés)');
     else if (spec.prod) o.besoins.push('La carte augmente au moins une production');
@@ -349,41 +352,49 @@
   }
   var ELEMENTS = [['badges', 'Badges'], ['cout', 'Coût'], ['pv', 'PV'], ['prod', 'Production'], ['req', 'Prérequis'], ['couleur', 'Couleur']];
   var KIND_FR = { automated: 'verte', active: 'bleue', event: 'rouge' };
-  var P = { id: null, prot: null, alerte: {}, relire: false };
+  // P.base = la carte telle qu'elle était à l'ouverture (ou une fois construite) : les changements sont jugés par rapport à elle.
+  var P = { id: null, prot: null, alerte: {}, relire: false, base: null, serie: '', modifie: 0, muet: false, occupe: false };
   function lireProt(id) {
-    return C().lire(id).then(function (r) { if (P.id !== id) return; var p = r && !r.attente && r.protege; P.prot = p && typeof p.plan === 'object' ? p : null; bandeau(); }).catch(function (e) { console.warn('[TM]', e); });
+    return C().lire(id).then(function (r) {
+      if (P.id !== id) return;
+      var p = r && !r.attente && r.protege; P.prot = p && typeof p.plan === 'object' ? p : null; P.muet = !!(r && r.sansAlerte); bandeau();
+      if (!P.prot || !r.json || !window.TMSerie) return;
+      // Les premières secondes, le site finit de régler la carte (coût automatique…) : pas d'alerte, la carte sert de départ.
+      if (!P.base || (P.prot.quand && Date.now() - P.prot.quand < 8000)) { P.base = TMSerie.evaluerCarte(r); P.serie = r.serie; P.modifie = r.modifie; return; }
+      if (P.muet || P.modifie === r.modifie) return;
+      P.modifie = r.modifie;
+      return TMSerie.aggrave(r.serie, id, P.base, TMSerie.evaluerCarte(r)).then(function (l) { if (P.id === id) prevenir(l); });
+    }).catch(function (e) { console.warn('[TM]', e); });
   }
   function bandeau() {
     var b = $('protege-bandeau'); if (!b) return;
     if (!P.prot) { b.classList.add('cache'); b.innerHTML = ''; return; }
-    b.innerHTML = '<b class="pb-t">À ne pas toucher</b>' + ELEMENTS.filter(function (e) { return e[0] !== 'prod' || (P.prot.prod && P.prot.prod.length); })
-      .map(function (e) { return '<span class="pb-p">' + e[1] + '</span>'; }).join('');
+    b.innerHTML = (P.muet ? '' : P.prot.prepare ? '<b class="pb-t">Carte créée pour la série</b><span>Il manquait ' + esc(besoin(P.prot)) + '.</span>' :
+      '<b class="pb-t">À ne pas toucher</b>' + ELEMENTS.filter(function (e) { return e[0] !== 'prod' || (P.prot.prod && P.prot.prod.length); }).map(function (e) { return '<span class="pb-p">' + e[1] + '</span>'; }).join('')) +
+      '<label class="pb-al" title="Pour cette carte seulement. Le site prévient quand un changement éloigne la série des cartes officielles."><input type="checkbox" id="pb-alerte"' + (P.muet ? '' : ' checked') + '> Afficher les messages d’alerte</label>';
     b.classList.remove('cache');
+    $('pb-alerte').onchange = function () { P.muet = !this.checked; bandeau(); C().marquer({ sansAlerte: P.muet ? true : null }); };
   }
-  function egal(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function verifier() {
     var C0 = C(); if (!C0) return;
     var id = C0.courante(), s = $('start-screen');
     if (s && s.style.display !== 'none') id = null;
     if (window.TMSeries && TMSeries.enLot && TMSeries.enLot()) return;
     if (id !== P.id) {
-      P.id = id; P.prot = null; P.alerte = {}; P.relire = false; bandeau();
+      P.id = id; P.prot = null; P.alerte = {}; P.relire = false; P.base = null; P.muet = false; bandeau();
       if (id) lireProt(id);
       return;
     }
-    if (P.relire && id) { P.relire = false; lireProt(id); }
-    if (!P.prot || document.querySelector('.tm-dialogue')) return;
-    var n = instantane(); if (!n) return;
-    // Les premières secondes, le site finit de régler la carte (coût automatique…) : on reprend ses valeurs sans alerte.
-    if (P.prot.quand && Date.now() - P.prot.quand < 8000) { ELEMENTS.forEach(function (e) { P.prot[e[0]] = n[e[0]]; }); return; }
-    var change = ELEMENTS.filter(function (e) { return !egal(n[e[0]], P.prot[e[0]]); }).map(function (e) { return e[0]; });
-    var nouveaux = change.filter(function (k) { return !P.alerte[k]; });
-    Object.keys(P.alerte).forEach(function (k) { if (change.indexOf(k) < 0) delete P.alerte[k]; });
-    if (!nouveaux.length) return;
-    nouveaux.forEach(function (k) { P.alerte[k] = 1; });
-    var noms = nouveaux.map(function (k) { return ELEMENTS.filter(function (e) { return e[0] === k; })[0][1]; });
-    TMDialogue.alerte('Attention : cette carte a été créée parce qu’il manquait ' + besoin(P.prot) + ' à la série.\n\n' +
-      'Tu viens de changer : ' + noms.join(', ') + '. La carte ne répond plus à ce besoin : la série ne sera pas parfaite.\n\nTu peux quand même le faire (Ctrl+Z pour revenir en arrière).');
+    if (!P.relire || !id || P.occupe || document.querySelector('.tm-dialogue')) return;
+    P.relire = false; P.occupe = true; lireProt(id).then(function () { P.occupe = false; });
+  }
+  function prevenir(l) {
+    var ids = l.map(function (x) { return x.id; }), neuves = l.filter(function (x) { return !P.alerte[x.id]; });
+    P.alerte = {}; ids.forEach(function (k) { P.alerte[k] = 1; });   // une seule fois par problème ; corrigé puis refait = prévenu de nouveau
+    if (!neuves.length) return;
+    TMDialogue.alerte('Cette carte a été créée parce qu’il manquait ' + besoin(P.prot) + ' à la série.\n\nTon changement éloigne la série de l’équilibre :\n' +
+      neuves.slice(0, 4).map(function (x) { return '• ' + x.nom + ' : ' + (x.trop ? 'il y en a trop' : 'il n’y en a pas assez'); }).join('\n') +
+      '\n\nJe ne te le conseille pas, mais tu peux le garder (Ctrl+Z pour revenir en arrière).');
   }
   function besoin(p) {
     var l = [];
@@ -393,6 +404,7 @@
     if (typeof p.cout === 'number') l.push('un coût de ' + p.cout + ' M€');
     if (p.req) l.push('un prérequis');
     if (p.pv) l.push('des PV');
+    if (p.effet && !/PV/.test(p.effet)) l.push('cet effet : ' + p.effet);
     return l.join(', ');
   }
   setInterval(verifier, 1200);
