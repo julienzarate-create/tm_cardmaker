@@ -1,0 +1,72 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "1": {
+   "limites": [
+    "limite : 1,5 carte",
+    "limite : 1,5 carte",
+    "limite : 1,5 carte"
+   ],
+   "palier": [
+    "Clone officiel"
+   ],
+   "phrase": "À 1 %, avec 168 cartes, les cartes vertes doivent être entre 53 et 55 %, soit environ 2 cartes d’écart. Aussi bas, presque chaque carte compte."
+  },
+  "3": {
+   "limites": [
+    "limite : 1,5 carte",
+    "limite : 1,5 carte",
+    ""
+   ],
+   "palier": [
+    "Clone officiel"
+   ],
+   "phrase": "À 3 %, avec 168 cartes, les cartes vertes doivent être entre 52 et 56 %, soit environ 3 cartes d’écart. Aussi bas, presque chaque carte compte."
+  },
+  "5": {
+   "limites": [
+    "limite : 1,5 carte",
+    "limite : 1,5 carte",
+    ""
+   ],
+   "palier": [
+    "Fidèle"
+   ],
+   "phrase": "À 5 %, avec 168 cartes, les cartes vertes doivent être entre 51 et 57 %, soit environ 5 cartes d’écart."
+  },
+  "10": {
+   "limites": [
+    "limite : 1,5 carte",
+    "",
+    ""
+   ],
+   "palier": [
+    "Conseillé"
+   ],
+   "phrase": "À 10 %, avec 168 cartes, les cartes vertes doivent être entre 49 et 59 %, soit environ 9 cartes d’écart."
+  },
+  "15": {
+   "limites": [
+    "limite : 1,5 carte",
+    "",
+    ""
+   ],
+   "palier": [
+    "Libre"
+   ],
+   "phrase": "À 15 %, avec 168 cartes, les cartes vertes doivent être entre 46 et 62 %, soit environ 14 cartes d’écart."
+  },
+  "20": {
+   "limites": [
+    "",
+    "",
+    ""
+   ],
+   "palier": [
+    "Libre"
+   ],
+   "phrase": "À 20 %, avec 168 cartes, les cartes vertes doivent être entre 43 et 65 %, soit environ 18 cartes d’écart. Aussi haut, ta série peut se jouer très différemment du jeu officiel."
+  },
+  "fourchette": "À 20 %, avec 168 cartes, les cartes vertes doivent être entre 38 et 65 %, soit environ 17 cartes d’écart de chaque côté de la fourchette officielle. Aussi haut, ta série peut se jouer très différemment du jeu officiel."
+ }
+}

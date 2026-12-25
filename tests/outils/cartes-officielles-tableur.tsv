@@ -1,0 +1,428 @@
+extension	type	nom EN	n°	coût	badges	prérequis	PV fixes	PV variables	promo d’origine
+Jeu de base	bleue	Adaptation Technology	153	12	Science		1		0
+Jeu de base	verte	Adapted Lichen	048	9	Plante		0		0
+Jeu de base	verte	Advanced Ecosystems	135	11	Plante, Microbe, Animal	Plante ≥ 1 ; Animal ≥ 1 ; Microbe ≥ 1	3		0
+Jeu de base	rouge	Aerobraked Ammonia Asteroid	170	26	Espace, Événement		0		0
+Jeu de base	bleue	Ants	035	9	Microbe	oxygen ≥ 4	0	{"resourcesHere": {}, "per": 2}	0
+Jeu de base	bleue	Aquifer Pumping	187	18	Construction		0		0
+Jeu de base	verte	Algae	047	10	Plante	oceans ≥ 5	0		0
+Jeu de base	verte	ArchaeBacteria	042	6	Microbe	temperature ≤ -18	0		0
+Jeu de base	bleue	Arctic Algae	023	12	Plante	temperature ≤ -12	0		0
+Jeu de base	verte	Artificial Lake	116	15	Construction	temperature ≥ -6	1		0
+Jeu de base	verte	Artificial Photosynthesis	115	12	Science		0		0
+Jeu de base	rouge	Asteroid	009	14	Espace, Événement		0		0
+Jeu de base	verte	Asteroid Mining	040	30	Jovien, Espace		2		0
+Jeu de base	verte	Beam From A Thorium Asteroid	058	32	Jovien, Espace, Énergie	Jovien ≥ 1	1		0
+Jeu de base	rouge	Big Asteroid	011	27	Espace, Événement		0		0
+Jeu de base	verte	Biomass Combustors	183	4	Énergie, Construction	oxygen ≥ 6	-1		0
+Jeu de base	bleue	Birds	072	10	Animal	oxygen ≥ 13	0	{"resourcesHere": {}}	0
+Jeu de base	verte	Black Polar Dust	022	15			0		0
+Jeu de base	verte	Breathing Filters	114	11	Science	oxygen ≥ 7	2		0
+Jeu de base	verte	Bushes	093	10	Plante	temperature ≥ -10	0		0
+Jeu de base	verte	Capital		26	Cité, Construction	oceans ≥ 4	0	{"oceans": {}, "nextToThis": {}}	0
+Jeu de base	verte	Carbonate Processing	043	6	Construction		0		0
+Jeu de base	verte	Cloud Seeding	004	11		oceans ≥ 3	0		0
+Jeu de base	verte	Colonizer Training Camp	001	8	Jovien, Construction	oxygen ≤ 5	2		0
+Jeu de base	rouge	Comet	010	21	Espace, Événement		0		0
+Jeu de base	rouge	Convoy From Europa	161	15	Espace, Événement		0		0
+Jeu de base	verte	Cupola City	029	16	Cité, Construction	oxygen ≤ 9	0		0
+Jeu de base	bleue	Decomposers	131	5	Microbe	oxygen ≥ 3	0	{"resourcesHere": {}, "per": 3}	0
+Jeu de base	verte	Deep Well Heating	003	13	Énergie, Construction		0		0
+Jeu de base	rouge	Deimos Down	039	31	Espace, Événement		0		0
+Jeu de base	verte	Designed Microorganisms	155	16	Science, Microbe	temperature ≤ -14	0		0
+Jeu de base	verte	Domed Crater	016	24	Cité, Construction	oxygen ≤ 7	1		0
+Jeu de base	verte	Dust Seals	119	2		oceans ≤ 3	1		0
+Jeu de base	bleue	Ecological Zone		12	Animal, Plante	greeneries ≥ 1	0	{"resourcesHere": {}, "per": 2}	0
+Jeu de base	verte	Energy Saving	189	15	Énergie		0		0
+Jeu de base	verte	Eos Chasma National Park	026	16	Plante, Construction	temperature ≥ -12	1		0
+Jeu de base	bleue	Equatorial Magnetizer	015	11	Construction		0		0
+Jeu de base	bleue	Extreme-Cold Fungus	134	13	Microbe	temperature ≤ -10	0		0
+Jeu de base	verte	Farming	118	16	Plante	temperature ≥ 4	2		0
+Jeu de base	bleue	Fish	052	9	Animal	temperature ≥ 2	0	{"resourcesHere": {}}	0
+Jeu de base	rouge	Flooding	188	7	Événement		-1		0
+Jeu de base	verte	Food Factory	041	12	Construction		1		0
+Jeu de base	verte	Fusion Power	132	14	Science, Énergie, Construction	Énergie ≥ 2	0		0
+Jeu de base	verte	Fueled Generators	100	1	Énergie, Construction		0		0
+Jeu de base	verte	Ganymede Colony	081	20	Jovien, Espace, Cité		0	{"tag": "<Tag.JOVIAN>"}	0
+Jeu de base	verte	Geothermal Power	117	11	Énergie, Construction		0		0
+Jeu de base	verte	GHG Factories	126	11	Construction		0		0
+Jeu de base	bleue	GHG Producing Bacteria	034	8	Science, Microbe	oxygen ≥ 4	0		0
+Jeu de base	rouge	Giant Ice Asteroid	080	36	Espace, Événement		0		0
+Jeu de base	verte	Giant Space Mirror	083	17	Énergie, Espace		0		0
+Jeu de base	verte	Grass	087	11	Plante	temperature ≥ -16	0		0
+Jeu de base	verte	Great Dam	136	12	Énergie, Construction	oceans ≥ 4	1		0
+Jeu de base	verte	Greenhouses	096	6	Plante, Construction		0		0
+Jeu de base	verte	Heather	88	6	Plante	temperature ≥ -14	0		0
+Jeu de base	verte	Heat Trappers	178	6	Énergie, Construction		-1		0
+Jeu de base	bleue	Herbivores	147	12	Animal	oxygen ≥ 8	0	{"resourcesHere": {}, "per": 2}	0
+Jeu de base	rouge	Ice Asteroid	078	23	Espace, Événement		0		0
+Jeu de base	rouge	Ice Cap Melting	181	5	Événement	temperature ≥ 2	0		0
+Jeu de base	bleue	Immigrant City	200	13	Cité, Construction		0		0
+Jeu de base	verte	Immigration Shuttles	198	31	Terre, Espace		0	{"cities": {}, "all": true, "per": 3}	0
+Jeu de base	rouge	Imported GHG	162	7	Terre, Espace, Événement		0		0
+Jeu de base	rouge	Imported Hydrogen	019	16	Terre, Espace, Événement		0		0
+Jeu de base	rouge	Imported Nitrogen	163	23	Terre, Espace, Événement		0		0
+Jeu de base	rouge	Import of Advanced GHG	167	9	Terre, Espace, Événement		0		0
+Jeu de base	verte	Industrial Microbes	158	12	Microbe, Construction		0		0
+Jeu de base	verte	Insects	148	9	Microbe	oxygen ≥ 6	0		0
+Jeu de base	verte	Insulation	152	2			0		0
+Jeu de base	bleue	Ironworks	101	11	Construction		0		0
+Jeu de base	verte	Kelp Farming	055	17	Plante	oceans ≥ 6	1		0
+Jeu de base	verte	Lake Marineris	053	18		temperature ≥ 0	2		0
+Jeu de base	rouge	Large Convoy	143	36	Terre, Espace, Événement		2		0
+Jeu de base	rouge	Lava Flows		18	Événement		0		0
+Jeu de base	verte	Lichen	159	7	Plante	temperature ≥ -24	0		0
+Jeu de base	bleue	Livestock	184	13	Animal	oxygen ≥ 9	0	{"resourcesHere": {}}	0
+Jeu de base	rouge	Local Heat Trapping	190	1	Événement		0		0
+Jeu de base	verte	Lunar Beam	030	13	Terre, Énergie		0		0
+Jeu de base	verte	Magnetic Field Dome	171	5	Construction		0		0
+Jeu de base	verte	Magnetic Field Generators	165	20	Construction		0		0
+Jeu de base	verte	Mangrove	059	12	Plante	temperature ≥ 4	1		0
+Jeu de base	bleue	Martian Rails	007	13	Construction		0		0
+Jeu de base	verte	Methane From Titan	018	28	Jovien, Espace	oxygen ≥ 2	2		0
+Jeu de base	verte	Micro-Mills	164	3			0		0
+Jeu de base	rouge	Mining Expedition	063	12	Événement		0		0
+Jeu de base	verte	Mining Rights		9	Construction		0		0
+Jeu de base	verte	Mohole Area		20	Construction		0		0
+Jeu de base	verte	Moss	122	4	Plante	oceans ≥ 3	0		0
+Jeu de base	verte	Natural Preserve		9	Science, Construction	oxygen ≤ 4	1		0
+Jeu de base	bleue	Nitrite Reducing Bacteria	157	11	Microbe		0		0
+Jeu de base	rouge	Nitrogen-Rich Asteroid	037	31	Espace, Événement		0		0
+Jeu de base	verte	Nitrophilic Moss	146	8	Plante	oceans ≥ 3	0		0
+Jeu de base	verte	Noctis City	017	18	Cité, Construction		0		0
+Jeu de base	verte	Noctis Farming	176	10	Plante, Construction	temperature ≥ -20	1		0
+Jeu de base	verte	Nuclear Power	045	10	Énergie, Construction		0		0
+Jeu de base	verte	Nuclear Zone		10	Terre		-2		0
+Jeu de base	verte	Open City	108	23	Cité, Construction	oxygen ≥ 12	1		0
+Jeu de base	bleue	Optimal Aerobraking	031	7	Espace		0		0
+Jeu de base	bleue	Ore Processor	104	13	Construction		0		0
+Jeu de base	rouge	Permafrost Extraction	191	8	Événement	temperature ≥ -8	0		0
+Jeu de base	verte	Peroxide Power	089	7	Énergie, Construction		0		0
+Jeu de base	bleue	Pets	172	10	Terre, Animal		0	{"resourcesHere": {}, "per": 2}	0
+Jeu de base	verte	Phobos Space Haven	021	25	Espace, Cité		3		0
+Jeu de base	verte	Plantation	193	15	Plante	Science ≥ 2	0		0
+Jeu de base	verte	Power Grid	102	18	Énergie		0		0
+Jeu de base	verte	Power Plant	141	4	Énergie, Construction		0		0
+Jeu de base	bleue	Predators	024	14	Animal	oxygen ≥ 11	0	{"resourcesHere": {}}	0
+Jeu de base	verte	Protected Valley	174	23	Plante, Construction		0		0
+Jeu de base	verte	Rad-Chem Factory	205	8	Construction		0		0
+Jeu de base	bleue	Regolith Eaters	033	13	Science, Microbe		0		0
+Jeu de base	rouge	Release of Inert Gases	036	14	Événement		0		0
+Jeu de base	bleue	Research Outpost	020	18	Science, Cité, Construction		0		0
+Jeu de base	bleue	Rover Construction	038	8	Construction		1		0
+Jeu de base	bleue	Search For Life	005	3	Science	oxygen ≤ 6	0	"special"	0
+Jeu de base	bleue	Shuttles	166	10	Espace	oxygen ≥ 5	1		0
+Jeu de base	bleue	Small Animals	054	6	Animal	oxygen ≥ 6	0	{"resourcesHere": {}, "per": 2}	0
+Jeu de base	verte	Soil Factory	179	9	Construction		1		0
+Jeu de base	verte	Solar Power	113	11	Énergie, Construction		1		0
+Jeu de base	verte	Solar Wind Power	077	11	Science, Espace, Énergie		0		0
+Jeu de base	verte	Soletta	203	35	Espace		0		0
+Jeu de base	bleue	Space Mirrors	076	3	Énergie, Espace		0		0
+Jeu de base	rouge	Special Design	206	4	Science, Événement		0		0
+Jeu de base	bleue	Steelworks	103	15	Construction		0		0
+Jeu de base	verte	Strip Mine	138	25	Construction		0		0
+Jeu de base	rouge	Subterranean Reservoir	127	11	Événement		0		0
+Jeu de base	bleue	Symbiotic Fungus	133	4	Microbe	temperature ≥ -14	0		0
+Jeu de base	verte	Tectonic Stress Power	145	18	Énergie, Construction	Science ≥ 2	1		0
+Jeu de base	rouge	Towing A Comet	075	23	Espace, Événement		0		0
+Jeu de base	verte	Trees	060	13	Plante	temperature ≥ -4	1		0
+Jeu de base	verte	Tundra Farming	169	16	Plante	temperature ≥ -6	2		0
+Jeu de base	verte	Underground City	032	18	Cité, Construction		0		0
+Jeu de base	bleue	Underground Detonations	202	6	Construction		0		0
+Jeu de base	verte	Urbanized Area	120	10	Cité, Construction		0		0
+Jeu de base	bleue	Water Import From Europa	012	25	Jovien, Espace		0	{"tag": "<Tag.JOVIAN>"}	0
+Jeu de base	bleue	Water Splitting Plant	177	12	Construction	oceans ≥ 2	0		0
+Jeu de base	verte	Wave Power	139	8	Énergie	oceans ≥ 3	1		0
+Jeu de base	verte	Windmills	168	6	Énergie, Construction	oxygen ≥ 7	1		0
+Jeu de base	verte	Worms	130	8	Microbe	oxygen ≥ 4	0		0
+Jeu de base	verte	Zeppelins	129	13		oxygen ≥ 5	1		0
+Ère des corporations	verte	Acquired Company	106	10	Terre		0		0
+Ère des corporations	bleue	Advanced Alloys	071	9	Science		0		0
+Ère des corporations	bleue	AI Central	208	21	Science, Construction	Science ≥ 3	1		0
+Ère des corporations	bleue	Anti-Gravity Technology	150	14	Science	Science ≥ 7	3		0
+Ère des corporations	verte	Asteroid Mining Consortium	002	13	Jovien	production ≥ Resource.TITANIUM	1		0
+Ère des corporations	rouge	Bribed Committee	112	7	Terre, Événement		-2		0
+Ère des corporations	verte	Building Industries	065	6	Construction		0		0
+Ère des corporations	rouge	Business Contacts	111	7	Terre, Événement		0		0
+Ère des corporations	bleue	Business Network	110	4	Terre		0		0
+Ère des corporations	verte	Callisto Penal Mines	082	24	Jovien, Espace		2		0
+Ère des corporations	bleue	Caretaker Contract	154	3		temperature ≥ 0	0		0
+Ère des corporations	verte	Cartel	137	8	Terre		0		0
+Ère des corporations	rouge	CEO's Favorite Project	149	1	Événement		0		0
+Ère des corporations	verte	Commercial District		16	Construction		0	{"cities": {}, "nextToThis": {}}	0
+Ère des corporations	verte	Corporate Stronghold	182	11	Cité, Construction		-2		0
+Ère des corporations	bleue	Development Center	014	11	Science, Construction		0		0
+Ère des corporations	bleue	Earth Catapult	070	23	Terre		2		0
+Ère des corporations	bleue	Earth Office	105	1	Terre		0		0
+Ère des corporations	bleue	Electro Catapult	069	17	Construction	oxygen ≤ 8	1		0
+Ère des corporations	verte	Energy Tapping	201	3	Énergie		-1		0
+Ère des corporations	verte	Fuel Factory	180	6	Construction		0		0
+Ère des corporations	verte	Gene Repair	091	12	Science	Science ≥ 3	2		0
+Ère des corporations	verte	Great Escarpment Consortium	061	6		production ≥ Resource.STEEL	0		0
+Ère des corporations	verte	Hackers	125	3			-1		0
+Ère des corporations	rouge	Hired Raiders	124	1	Événement		0		0
+Ère des corporations	rouge	Indentured Workers	195	0	Événement		-1		0
+Ère des corporations	bleue	Industrial Center		4	Construction		0		0
+Ère des corporations	rouge	Interstellar Colony Ship	027	24	Terre, Espace, Événement	Science ≥ 5	4		0
+Ère des corporations	rouge	Invention Contest	192	2	Science, Événement		0		0
+Ère des corporations	bleue	Inventors' Guild	006	9	Science		0		0
+Ère des corporations	rouge	Investment Loan	151	3	Terre, Événement		0		0
+Ère des corporations	verte	Io Mining Industries	092	41	Jovien, Espace		0	{"tag": "<Tag.JOVIAN>"}	0
+Ère des corporations	verte	Lagrange Observatory	196	9	Science, Espace		1		0
+Ère des corporations	rouge	Land Claim	066	1	Événement		0		0
+Ère des corporations	verte	Lightning Harvest	046	8	Énergie	Science ≥ 3	1		0
+Ère des corporations	bleue	Mars University	073	8	Science, Construction		1		0
+Ère des corporations	bleue	Mass Converter	094	8	Science, Énergie	Science ≥ 5	0		0
+Ère des corporations	verte	Media Archives	107	8	Terre		0		0
+Ère des corporations	bleue	Media Group	109	6	Terre		0		0
+Ère des corporations	verte	Medical Lab	207	13	Science, Construction		1		0
+Ère des corporations	verte	Mine	056	4	Construction		0		0
+Ère des corporations	rouge	Mineral Deposit	062	5	Événement		0		0
+Ère des corporations	verte	Mining Area		4	Construction		0		0
+Ère des corporations	verte	Miranda Resort	051	12	Jovien, Espace		1		0
+Ère des corporations	bleue	Olympus Conference	185	10	Science, Terre, Construction		1		0
+Ère des corporations	bleue	Physics Complex	095	12	Science, Construction		0	{"resourcesHere": {}, "each": 2}	0
+Ère des corporations	bleue	Power Infrastructure	194	4	Énergie, Construction		0		0
+Ère des corporations	verte	Power Supply Consortium	160	5	Énergie	Énergie ≥ 2	0		0
+Ère des corporations	bleue	Protected Habitats	173	5			0		0
+Ère des corporations	bleue	Quantum Extractor	079	13	Science, Énergie	Science ≥ 4	0		0
+Ère des corporations	verte	Rad-Suits	186	6		cities ≥ 2	1		0
+Ère des corporations	verte	Research	090	11	Science, Science		1		0
+Ère des corporations	bleue	Restricted Area		11	Science		0		0
+Ère des corporations	verte	Robotic Workforce	086	9	Science		0		0
+Ère des corporations	rouge	Sabotage	121	1	Événement		0		0
+Ère des corporations	verte	Satellites	175	10	Espace		0		0
+Ère des corporations	bleue	Security Fleet	028	12	Espace		0	{"resourcesHere": {}}	0
+Ère des corporations	bleue	Space Elevator	013	27	Espace, Construction		2		0
+Ère des corporations	bleue	Space Station	025	10	Espace		1		0
+Ère des corporations	verte	Sponsors	068	6	Terre		0		0
+Ère des corporations	bleue	Standard Technology	156	6	Science		0		0
+Ère des corporations	bleue	Tardigrades	049	4	Microbe		0	{"resourcesHere": {}, "per": 4}	0
+Ère des corporations	rouge	Technology Demonstration	204	5	Science, Espace, Événement		0		0
+Ère des corporations	verte	Terraforming Ganymede	197	33	Jovien, Espace		2		0
+Ère des corporations	verte	Titanium Mine	144	7	Construction		0		0
+Ère des corporations	verte	Toll Station	099	12	Espace		0		0
+Ère des corporations	verte	Trans-Neptune Probe	084	6	Science, Espace		1		0
+Ère des corporations	verte	Tropical Resort	098	13	Construction		2		0
+Ère des corporations	verte	Vesta Shipyard	057	15	Jovien, Espace		1		0
+Ère des corporations	bleue	Viral Enhancers	074	9	Science, Microbe		0		0
+Ère des corporations	rouge	Virus	050	1	Microbe, Événement		0		0
+Colonies	verte	Airliners	C01	11		floaters ≥ 3	1		0
+Colonies	rouge	Air Raid	C02	0	Événement		0		0
+Colonies	bleue	Atmo Collectors	C03	15			0		0
+Colonies	verte	Community Services	C04	13			1		0
+Colonies	rouge	Conscription	C05	5	Terre, Événement	Terre ≥ 2	-1		0
+Colonies	verte	Corona Extractor	C06	10	Espace, Énergie	Science ≥ 4	0		0
+Colonies	bleue	Cryo-Sleep	C07	10	Science		1		0
+Colonies	verte	Earth Elevator	C08	43	Espace, Terre		4		0
+Colonies	verte	Ecology Research	C09	21	Science, Plante, Animal, Microbe		1		0
+Colonies	verte	Floater Leasing	C10	3			0		0
+Colonies	rouge	Floater Prototypes	C11	2	Science, Événement		0		0
+Colonies	bleue	Floater Technology	C12	7	Science		0		0
+Colonies	verte	Galilean Waystation	C13	15	Espace		1		0
+Colonies	verte	Heavy Taxation	C14	3	Terre	Terre ≥ 2	-1		0
+Colonies	verte	Ice Moon Colony	C15	23	Espace		0		0
+Colonies	rouge	Impactor Swarm	C16	11	Espace, Événement	Jovien ≥ 2	0		0
+Colonies	rouge	Interplanetary Colony Ship	C17	12	Espace, Terre, Événement		0		0
+Colonies	bleue	Jovian Lanterns	C18	20	Jovien	Jovien ≥ 1	0	{"resourcesHere": {}, "per": 2}	0
+Colonies	bleue	Jupiter Floating Station	C19	9	Jovien	Science ≥ 3	1		0
+Colonies	verte	Luna Governor	C20	4	Terre, Terre	Terre ≥ 3	0		0
+Colonies	verte	Lunar Exports	C21	19	Terre, Espace		0		0
+Colonies	verte	Lunar Mining	C22	11	Terre		0		0
+Colonies	bleue	Martian Zoo	C24	12	Animal, Construction	cities ≥ 2	1		0
+Colonies	rouge	Market Manipulation	C23	1	Terre, Événement		0		0
+Colonies	verte	Mining Colony	C25	20	Espace		0		0
+Colonies	verte	Minority Refuge	C26	5	Espace		0		0
+Colonies	verte	Molecular Printing	C27	11	Science		1		0
+Colonies	verte	Nitrogen from Titan	C28	25	Jovien, Espace		1		0
+Colonies	verte	Pioneer Settlement	C29	13	Espace	colonies ≤ 1	2		0
+Colonies	verte	Productive Outpost	C30	0			0		0
+Colonies	verte	Quantum Communications	C31	8		Science ≥ 4	1		0
+Colonies	bleue	Red Spot Observatory	C32	17	Jovien, Science	Science ≥ 3	2		0
+Colonies	verte	Research Colony	C34	20	Espace, Science		0		0
+Colonies	bleue	Rim Freighters	C35	4	Espace		0		0
+Colonies	bleue	Refugee Camps	C33	10	Terre		0	{"resourcesHere": {}}	0
+Colonies	rouge	Solar Probe	C37	9	Espace, Science, Événement		1		0
+Colonies	verte	Solar Reflectors	C38	23	Espace		0		0
+Colonies	bleue	Sky Docks	C36	18	Espace, Terre	Terre ≥ 2	2		0
+Colonies	verte	Space Port	C39	22	Cité, Construction	colonies ≥ 1	0		0
+Colonies	verte	Space Port Colony	C40	27	Espace	colonies ≥ 1	0	{"colonies": {"colonies": {}}, "all": true, "per": 2}	0
+Colonies	bleue	Spin-off Department	C41	10	Construction		0		0
+Colonies	bleue	Sub-zero Salt Fish	C42	5	Animal	temperature ≥ -6	0	{"resourcesHere": {}, "per": 2}	0
+Colonies	bleue	Titan Air-scrapping	C43	21	Jovien		2		0
+Colonies	bleue	Titan Floating Launch-pad	C44	18	Jovien		1		0
+Colonies	bleue	Titan Shuttles	C45	23	Jovien, Espace		1		0
+Colonies	bleue	Trading Colony	C47	18	Espace		0		0
+Colonies	bleue	Trade Envoys	C46	6			0		0
+Colonies	verte	Urban Decomposers	C48	6	Microbe	colonies ≥ 1 ; cities ≥ 1	0		0
+Colonies	bleue	Warp Drive	C49	14	Science	Science ≥ 5	2		0
+Prélude	verte	SF Memorial	P41	7	Construction		1		0
+Prélude	verte	House Printing	P36	10	Construction		1		0
+Prélude	verte	Space Hotels	P42	12	Espace, Terre	Terre ≥ 2	0		0
+Prélude	rouge	Martian Survey	P38	9	Science, Événement	oxygen ≤ 4	1		0
+Prélude	verte	Research Coordination	P40	4	Joker		0		0
+Prélude	verte	Lava Tube Settlement	P37	15	Construction, Cité		0		0
+Prélude	bleue	Psychrophiles	P39	2	Microbe	temperature ≤ -20	0		0
+Prélude 2	rouge	Ishtar Expedition	P76	6	Vénus, Événement	venus ≥ 10	0		0
+Prélude 2	verte	Summit Logistics	P85	10	Construction, Espace	party ≥ PartyName.SCIENTISTS	0		0
+Prélude 2	bleue	Ceres Tech Market	P68	12	Science, Espace		1		0
+Prélude 2	rouge	Red Appeasement	P80	0	Événement	party ≥ PartyName.REDS	0		0
+Prélude 2	bleue	L1 Trade Terminal	P78	25	Espace		2		0
+Prélude 2	bleue	Cloud Tourism	P69	11	Jovien, Vénus		0	{"resourcesHere": 1, "per": 3}	0
+Prélude 2	rouge	GHG Shipment	P75	3	Espace, Événement	party ≥ PartyName.KELVINISTS	0		0
+Prélude 2	verte	Sponsoring Nation	P83	21	Terre	Terre ≥ 4	0		0
+Prélude 2	bleue	Colonial Representation	P71	10			0		0
+Prélude 2	rouge	Envoys From Venus	P72	1	Vénus, Événement	Vénus ≥ 3	0		0
+Prélude 2	rouge	Colonial Envoys	P70	4	Événement	party ≥ PartyName.UNITY	0		0
+Prélude 2	rouge	Special Permit	P82	5	Plante, Événement	party ≥ PartyName.GREENS	0		0
+Prélude 2	bleue	Floating Refinery	P73	7	Vénus		0		0
+Prélude 2	verte	Frontier Town	P74	11	Cité, Construction	party ≥ PartyName.MARS	0		0
+Prélude 2	rouge	Jovian Envoys	P77	2	Événement	Jovien ≥ 2	0		0
+Prélude 2	verte	Microgravity Nutrition	P79	11	Microbe, Plante		1		0
+Prélude 2	rouge	Soil Studies	P81	13	Microbe, Plante, Événement	temperature ≤ -4	0		0
+Prélude 2	rouge	Stratospheric Expedition	P84	12	Vénus, Espace, Événement		1		0
+Prélude 2	rouge	Unexpected Application	P86	4	Vénus, Événement		0		0
+Prélude 2	verte	Venus Allies	P87	30	Vénus, Espace		2		0
+Prélude 2	bleue	Venus Orbital Survey	P88	18	Vénus, Espace		0		0
+Prélude 2	bleue	Venus Shuttles	P89	9	Vénus		0		0
+Prélude 2	bleue	Venus Trade Hub	P90	12	Vénus, Espace	Vénus ≥ 2	1		0
+Prélude 2	verte	WG Project	P91	9	Terre	chairman ≥ True	0		0
+Promo	bleue	Penguins	212	7	Animal	oceans ≥ 8	0	{"resourcesHere": {}}	1
+Promo	bleue	Self-replicating Robots	210	7		Science ≥ 2	0		1
+Promo	rouge	Small Asteroid	209	10	Espace, Événement		0		1
+Promo	verte	Snow Algae	211	12	Plante	oceans ≥ 2	0		1
+Promo	verte	Dusk Laser Mining	X01	8	Espace	Science ≥ 2	0		0
+Promo	bleue	Mercurian Alloys	X07	3	Espace	Science ≥ 2	0		0
+Promo	bleue	Rego Plastics	X10	10	Construction		1		0
+Promo	verte	Interplanetary Trade	X05	27	Espace		1		0
+Promo	bleue	Orbital Cleanup	X08	14	Terre, Espace		2		0
+Promo	rouge	Project Inspection	X02	0	Événement		0		0
+Promo	bleue	Hi-Tech Lab	X04	17	Science, Construction		1		0
+Promo	bleue	Energy Market	X03	3	Énergie		0		0
+Promo	rouge	Law Suit	X06	2	Terre, Événement		0	"special"	0
+Promo	verte	Stanford Torus	X12	12	Espace, Cité		2		0
+Promo	bleue	Asteroid Hollowing	X15	16	Espace		0	{"resourcesHere": {}, "per": 2}	0
+Promo	bleue	Asteroid Rights	X34	10	Terre, Espace		0		0
+Promo	bleue	Comet Aiming	X16	17	Espace		0		0
+Promo	bleue	Cutting Edge Technology	X18	12	Science		1		0
+Promo	rouge	Crash Site Cleanup	X17	4	Événement	plantsRemoved ≥ True	1		0
+Promo	bleue	Directed Impactors	X19	8	Espace		0		0
+Promo	verte	Field-Capped City	X21	29	Cité, Construction, Énergie		0		0
+Promo	verte	Magnetic Shield	X24	24	Espace	Énergie ≥ 3	0		0
+Promo	bleue	Meltworks	X26	4	Construction		0		0
+Promo	bleue	Mohole Lake	X27	31	Construction		0		0
+Promo	rouge	Diversity Support	X20	1	Événement	resourceTypes ≥ 9	0		0
+Promo	verte	Jovian Embassy	X23	14	Jovien, Construction		1		0
+Promo	bleue	Topsoil Contract	X30	8	Microbe, Terre		0		0
+Promo	rouge	Imported Nutrients	X22	14	Terre, Espace, Événement		0		0
+Promo	bleue	Asteroid Deflection System	X14	13	Espace, Terre, Construction		0	{"resourcesHere": {}}	0
+Promo	bleue	Sub-Crust Measurements	X29	20	Science, Construction, Terre	Science ≥ 2	2		0
+Promo	verte	Potatoes	X28	2	Plante		0		0
+Promo	bleue	Meat Industry	X25	5	Construction		0		0
+Promo	bleue	Advertising	X13	4	Terre		0		0
+Promo	rouge	Deimos Down:promo		31	Espace, Événement		0		0
+Promo	verte	Great Dam:promo		15	Énergie, Construction	oceans ≥ 4	1		0
+Promo	verte	Magnetic Field Generators:promo		22	Construction		0		0
+Promo	bleue	Saturn Surfing	X11	13	Jovien, Terre		1		0
+Promo	bleue	Bio Printing Facility	X36	7	Construction		0		0
+Promo	verte	Bactoviral Research	X35	10	Microbe, Science		0		0
+Promo	rouge	Harvest	X37	4	Plante, Événement	greeneries ≥ 3	0		0
+Promo	verte	Outdoor Sports	X38	8		cities ≥ 1 ; nextTo ≥ True ; oceans ≥ 1	1		0
+Promo	verte	16 Psyche	X44	31	Espace		2		0
+Promo	verte	Robot Pollinators	X45	9		oxygen ≥ 4	0		0
+Promo	bleue	Supercapacitors	X46	4	Énergie, Construction		0		0
+Promo	verte	Aqueduct Systems	X50	9	Construction	cities ≥ 1 ; nextTo ≥ True ; oceans ≥ 1	1		0
+Promo	verte	Astra Mechanica	X51	7	Science		0		0
+Promo	bleue	St. Joseph of Cupertino Mission	X64	7			0	"special"	0
+Promo	bleue	Carbon Nanosystems	X52	14	Science, Construction		1		0
+Promo	verte	Cyberia Systems	X53	16			0		0
+Promo	verte	Hermetic Order of Mars	X56	10		oxygen ≤ 4	0		0
+Promo	bleue	Homeostasis Bureau	X57	16	Construction		0		0
+Promo	verte	Kaguya Tech	X58	10	Cité, Plante		0		0
+Promo	bleue	Mars Nomads	X59	13			0		0
+Promo	bleue	Neptunian Power Consultants	X61	14	Énergie		0	{"resourcesHere": {}}	0
+Promo	bleue	Martian Lumber Corp	X60	6	Construction, Plante	greeneries ≥ 2	0		0
+Promo	bleue	Red Ships	X62	2		oxygen ≥ 4	0		0
+Promo	bleue	Solar Logistics	X63	20	Terre, Espace		1		0
+Promo	bleue	Teslaract	X66	14	Énergie, Construction		0		0
+Promo	bleue	Directed Heat Usage	X48	1			0		0
+Promo	bleue	Icy Impactors	X47	15	Espace		0		0
+Promo	rouge	Soil Enrichment	X67	6	Microbe, Plante, Événement		0		0
+Promo	verte	City Parks	X71	7	Plante	cities ≥ 3	2		0
+Promo	verte	Supermarkets	X68	9		cities ≥ 2	1		0
+Promo	bleue	Hospitals	X69	8	Construction		1		0
+Promo	verte	Casinos	X72	5	Construction	cities ≥ 1	0		0
+Promo	verte	Public Baths	X70	6	Construction	oceans ≥ 6	1		0
+Promo	rouge	Protected Growth	X73	2	Plante, Événement	oxygen ≤ 7	0		0
+Promo	bleue	Vermin	X75	8	Microbe, Animal		0	"special"	0
+Promo	rouge	Public Plans	X77	7	Événement		1		0
+Promo	verte	Static Harvesting	X74	5	Énergie	oceans ≤ 3	0		0
+Promo	bleue	Weather Balloons	033	11	Science		0		0
+Promo	verte	Sterling Vents	X79	5	Énergie, Construction		1		0
+Promo	rouge	Shipment to Earth	X87	17	Espace, Événement		0		0
+Turmoil	verte	Aerial Lenses	T01	2		party ≥ PartyName.KELVINISTS	-1		0
+Turmoil	rouge	Banned Delegate	T02	0	Événement	chairman ≥ True	0		0
+Turmoil	verte	Cultural Metropolis	T03	20	Cité, Construction	party ≥ PartyName.UNITY	0		0
+Turmoil	verte	Diaspora Movement	TO4	7	Jovien	party ≥ PartyName.REDS	1		0
+Turmoil	bleue	Event Analysts	T05	5	Science	party ≥ PartyName.SCIENTISTS	0		0
+Turmoil	bleue	GMO Contract	T06	3	Microbe, Science	party ≥ PartyName.GREENS	0		0
+Turmoil	bleue	Martian Media Center	T07	7	Construction	party ≥ PartyName.MARS	0		0
+Turmoil	verte	Parliament Hall	T08	8	Construction	party ≥ PartyName.MARS	1		0
+Turmoil	verte	PR Office	T09	7	Terre	party ≥ PartyName.UNITY	0		0
+Turmoil	rouge	Political Alliance	X09	4	Événement	partyLeader ≥ 2	0		0
+Turmoil	rouge	Public Celebrations	T10	8	Événement	chairman ≥ True	2		0
+Turmoil	rouge	Recruitment	T11	2	Événement		0		0
+Turmoil	rouge	Red Tourism Wave	T12	3	Terre, Événement	party ≥ PartyName.REDS	0		0
+Turmoil	verte	Sponsored Mohole	T13	5	Construction	party ≥ PartyName.KELVINISTS	0		0
+Turmoil	verte	Supported Research	T14	3	Science	party ≥ PartyName.SCIENTISTS	0		0
+Turmoil	verte	Wildlife Dome	T15	15	Animal, Plante, Construction	party ≥ PartyName.GREENS	0		0
+Turmoil	rouge	Vote Of No Confidence	T16	5	Événement	partyLeader ≥ 1	0		0
+Vénus	bleue	Aerial Mappers	213	11	Vénus		1		0
+Vénus	rouge	Aerosport Tournament	214	7	Événement	floaters ≥ 5	1		0
+Vénus	rouge	Air-Scrapping Expedition	215	13	Vénus, Événement		0		0
+Vénus	verte	Atalanta Planitia Lab	216	10	Vénus, Science	Science ≥ 3	2		0
+Vénus	verte	Atmoscoop	217	22	Jovien, Espace	Science ≥ 3	1		0
+Vénus	rouge	Comet for Venus	218	11	Espace, Événement		0		0
+Vénus	verte	Corroder Suits	219	8	Vénus		0		0
+Vénus	verte	Dawn City	220	15	Cité, Espace	Science ≥ 4	3		0
+Vénus	bleue	Deuterium Export	221	11	Espace, Vénus, Énergie		0		0
+Vénus	bleue	Dirigibles	222	11	Vénus		0		0
+Vénus	bleue	Extractor Balloons	223	21	Vénus		0		0
+Vénus	bleue	Extremophiles	224	3	Vénus, Microbe	Science ≥ 2	0	{"resourcesHere": {}, "per": 3}	0
+Vénus	bleue	Floating Habs	225	5	Vénus	Science ≥ 2	0	{"resourcesHere": {}, "per": 2}	0
+Vénus	bleue	Forced Precipitation	226	8	Vénus		0		0
+Vénus	verte	Freyja Biodomes	227	14	Plante, Vénus	venus ≥ 10	2		0
+Vénus	verte	Giant Solar Shade	229	27	Espace, Vénus		0		0
+Vénus	rouge	GHG Import From Venus	228	23	Espace, Vénus, Événement		0		0
+Vénus	verte	Gyropolis	230	20	Cité, Construction		0		0
+Vénus	rouge	Hydrogen to Venus	231	11	Espace, Événement		0		0
+Vénus	verte	Io Sulphur Research	232	17	Science, Jovien		2		0
+Vénus	verte	Ishtar Mining	233	5	Vénus	venus ≥ 8	0		0
+Vénus	bleue	Jet Stream Microscrappers	234	12	Vénus		0		0
+Vénus	verte	Luna Metropolis	236	21	Cité, Espace, Terre		2		0
+Vénus	bleue	Local Shading	235	4	Vénus		0		0
+Vénus	bleue	Maxwell Base	238	18	Cité, Vénus	venus ≥ 12	3		0
+Vénus	bleue	Rotator Impacts	243	6	Espace	venus ≤ 14	0		0
+Vénus	verte	Sister Planet Support	244	7	Vénus, Terre	Vénus ≥ 1 ; Terre ≥ 1	0		0
+Vénus	verte	Solarnet	245	7		Vénus ≥ 1 ; Terre ≥ 1 ; Jovien ≥ 1	1		0
+Vénus	rouge	Spin-Inducing Asteroid	246	16	Espace, Événement	venus ≤ 10	0		0
+Vénus	verte	Sponsored Academies	247	9	Terre, Science		1		0
+Vénus	bleue	Stratopolis	248	22	Cité, Vénus	Science ≥ 2	0	{"resourcesHere": {}, "per": 3}	0
+Vénus	bleue	Stratospheric Birds	249	12	Vénus, Animal	venus ≥ 12	0	{"resourcesHere": {}}	0
+Vénus	bleue	Sulphur-Eating Bacteria	251	6	Vénus, Microbe	venus ≥ 6	0		0
+Vénus	verte	Sulphur Exports	250	21	Vénus, Espace		0		0
+Vénus	verte	Terraforming Contract	252	8	Terre	tr ≥ 25	0		0
+Vénus	bleue	Thermophiles	253	9	Vénus, Microbe	venus ≥ 6	0		0
+Vénus	verte	Venus Governor	255	4	Vénus, Vénus	Vénus ≥ 2	0		0
+Vénus	bleue	Venusian Animals	259	15	Vénus, Animal, Science	venus ≥ 18	0	{"resourcesHere": {}}	0
+Vénus	bleue	Venusian Insects	260	5	Vénus, Microbe	venus ≥ 12	0	{"resourcesHere": {}, "per": 2}	0
+Vénus	verte	Venusian Plants	261	13	Vénus, Plante	venus ≥ 16	1		0
+Vénus	bleue	Venus Magnetizer	256	7	Vénus	venus ≥ 10	0		0
+Vénus	verte	Venus Soils	257	20	Vénus, Plante		0		0
+Vénus	bleue	Venus Waystation	258	9	Vénus, Espace		1		0
+Vénus	rouge	Water to Venus	254	9	Espace, Événement		0		0
+Vénus	verte	Luxury Foods	237	8		Vénus ≥ 1 ; Terre ≥ 1 ; Jovien ≥ 1	2		0
+Vénus	verte	Neutralizer Factory	240	7	Vénus	venus ≥ 10	0		0
+Vénus	verte	Orbital Reflectors	242	26	Vénus, Espace		0		0
+Vénus	verte	Omnicourt	241	11	Construction	Vénus ≥ 1 ; Terre ≥ 1 ; Jovien ≥ 1	0		0
+Vénus	verte	Mining Quota	239	5	Construction	Vénus ≥ 1 ; Terre ≥ 1 ; Jovien ≥ 1	0		0

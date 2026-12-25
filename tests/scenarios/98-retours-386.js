@@ -107,3 +107,4 @@ module.exports = [
     await lire('rien', 'green_normal', () => {}); return out;
   }) }
 ];
+module.exports.outils = { grande };

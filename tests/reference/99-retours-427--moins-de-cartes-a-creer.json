@@ -1,0 +1,45 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calcul": {
+   "3": {
+    "creees": 30,
+    "demandees": 46,
+    "minimum": 6,
+    "nonTenues": [],
+    "rapide": true
+   },
+   "10": {
+    "creees": 30,
+    "demandees": 57,
+    "minimum": 6,
+    "nonTenues": [],
+    "rapide": true
+   },
+   "20": {
+    "creees": 33,
+    "demandees": 49,
+    "minimum": 6,
+    "nonTenues": [],
+    "rapide": true
+   },
+   "casDeJulien": {
+    "creees": 9,
+    "demandees": 18,
+    "tenues": [
+     5,
+     5,
+     4,
+     5
+    ]
+   }
+  },
+  "quatreCases": [
+   "50 → 60 statistiques dans le vert sur 112. | 12 cartes à créer au lieu de 32.",
+   "Une même carte répond à plusieurs cases cochées à la fois."
+  ],
+  "uneCase": [
+   "50 → 58 statistiques dans le vert sur 112. | 10 cartes à créer."
+  ]
+ }
+}

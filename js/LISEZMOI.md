@@ -330,8 +330,8 @@ disaient du plan d'action, et pour les textes, la règle « même rangée = et �
 partout ailleurs. **358, 369** : mode normal = verdict et action, sans chiffre ; mode expert = tout (les statistiques `avance` n'existent que là).
 **362** : tolérance de 1 à 20 %. **365, 366** : toute statistique s'ignore (`tm_serie_ignore`) ; une statistique ignorée ignore ses « dont » (`mere`).
 **371** : « Impossible / je ne veux pas » = clé du navigateur `tm_serie_ecartees`, `{ CODE: { idSolution: 1 } }`, par série. **372 à 376, 383** : plus
-de plan global (`plan()` n'existe plus) ; `TMSerieConseils.creations(P, R, options, buts)` rend exactement une carte par but, les buts étant ceux des
-solutions cochées ; « Si tu fais ça » compare les `mesures` avant et après. **368** : fermer la fenêtre garde le filtre de la bande.
+de plan global (`plan()` n'existe plus) ; `TMSerieConseils.creations(P, R, options, buts)` rend les cartes qui tiennent tous les buts (une
+seule case cochée : une carte par but ; plusieurs : voir le point 449), les buts étant ceux des solutions cochées ; « Si tu fais ça » compare les `mesures` avant et après. **368** : fermer la fenêtre garde le filtre de la bande.
 **380 à 382** : bloc « Points de victoire ». Les PV variables sont estimés, pareil pour la série et pour l'officiel (`PV_ESTIME` : 4 fois pour une
 ressource, 2,5 pour un badge ou une tuile, 2 sinon). **384** : quantités retirées aux autres (`retire.quantites` de la référence).
 **Prérequis détaillés** : type (température, oxygène, océans, badges) et moment (`moment(parametre, valeur)` : chaque piste est coupée en trois tiers
@@ -356,3 +356,18 @@ paramètres globaux compte double. `problemes()` et `risques()` donnent les troi
 **411** : la moyenne du coût a une action (« Baisser de 3 M€ le coût de N cartes »), seule exception à « jamais change le coût ».
 **415 à 421** : `amelioration(P, R, reglages, avant, vues)` = la carte qui corrige le plus sans rien aggraver (`effetDe`) ; « Autre idée » = au moins
 4 critères sur 7 différents de la précédente, dont l'effet ou les badges (`differente`).
+
+Points 427 à 449 (25 décembre 2026), `FORMAT_RAW` inchangé, aucun champ de sauvegarde nouveau.
+**442, 448** : la base officielle est `tests/outils/cartes-officielles-tableur.tsv` (voir `tests/LISEZMOI.md`) ; `TM_REFERENCE_SERIE` garde les quatre
+références du mode strict, `TM_REFERENCE_COMBOS` (`cles`, `valeurs`) les 32 combinaisons d'extensions (lettres V, C, T, D, P : Vénus, Colonies, Turmoil,
+Prélude 2, Promo). Sans Vénus : ni les cartes dont Vénus est le seul badge, ni le badge et les crans de Vénus des autres.
+**430 à 436, 444, 445, fourchette** : `TMSerieConseils.fourchette(lettres)` = toutes les combinaisons des extensions cochées ; chaque mesure a `min` et
+`max`, et `ref` = le bord le plus proche de la série (la série elle-même si elle est dedans, donc `ecart` 0). Le vert déborde de la tolérance de chaque
+côté (`situer`). Une seule référence : `min` = `max`. Bande claire si elle se voit, sinon un trait. Production et coût par badge (`boites`) n'ont qu'une valeur.
+Clés du navigateur : `tm_serie_fourchette` (`1` ou `0`), `tm_serie_extensions` (lettres, `-` = aucune), `tm_serie_reference` (mode strict).
+`TMSerie.choisirFourchette(lettres)` et `TMSerie.choisirReference(cle)` changent aussi de mode.
+**427** : `m.limite` = le vert est tenu par le minimum d'une carte et demie ; `limiteTxt()` l'écrit sur la ligne. **428** : `EXEMPLES` (10 lignes).
+**446** : `htmlAideFourch()`. **447** : `PALIERS` sous le curseur et `phraseTol()`, refaits à chaque mouvement (`majPhrase`).
+**449** : `creations(P, R, options, buts)` rend `{ n, demandees, specs, groupes, types }`. Plusieurs cases cochées : plus petit nombre de cartes où chaque
+case garde son nombre, puis jusqu'à 7 cartes de plus si cela évite d'abîmer des statistiques (une statistique vaut 3 cartes). Une carte garde un seul
+effet : deux cases qui demandent deux effets différents ne se partagent donc pas une carte.

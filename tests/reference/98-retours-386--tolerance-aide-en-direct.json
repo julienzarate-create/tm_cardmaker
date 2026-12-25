@@ -2,10 +2,16 @@
  "erreursJs": [],
  "resultat": {
   "exemples": [
-   "Cartes vertes | officiel 54,4 %, ta série 54,8 % | OK | vert de 49 à 59,8 %",
-   "Cartes bleues | officiel 27,9 %, ta série 32,7 % | Enlever 5 cartes | vert de 25,1 à 30,7 %",
-   "Coût 20 à 29 M€ | officiel 10,2 %, ta série 19 % | Enlever 15 cartes | vert de 9,2 à 11,2 %",
-   "Coût 30 M€ et plus | officiel 4,7 %, ta série 5,4 % | OK | vert de 3,8 à 5,6 %"
+   "Cartes vertes | officiel 53,9 %, ta série 54,8 % | OK | vert de 48,5 à 59,3 %",
+   "Cartes bleues | officiel 28,3 %, ta série 32,7 % | Enlever 4 cartes | vert de 25,5 à 31,1 %",
+   "Cartes rouges | officiel 17,8 %, ta série 12,5 % | Créer 8 cartes | vert de 16 à 19,6 %",
+   "Badge Espace | officiel 20,1 %, ta série 23,2 % | Retirer ce badge de 2 cartes | vert de 18,1 à 22,1 %",
+   "Badge Construction | officiel 32 %, ta série 30,4 % | OK | vert de 28,8 à 35,2 %",
+   "Badge Science | officiel 15,5 %, ta série 6,5 % | Créer 15 cartes avec ce badge | vert de 14 à 17,1 %",
+   "Badge Jovien | officiel 5,5 %, ta série 4,8 % | OK | vert de 4,6 à 6,4 %, limite : 1,5 carte",
+   "Badge Terre | officiel 10,5 %, ta série 8,3 % | Créer 3 cartes avec ce badge | vert de 9,5 à 11,6 %",
+   "Coût 20 à 29 M€ | officiel 10 %, ta série 19 % | Enlever 16 cartes | vert de 9 à 11 %",
+   "Coût 30 M€ et plus | officiel 4,6 %, ta série 5,4 % | OK | vert de 3,7 à 5,5 %, limite : 1,5 carte"
   ],
   "immediat": [
    "20 %",
@@ -16,9 +22,21 @@
    10,
    10,
    10,
+   10,
+   10,
+   10,
+   16,
+   10,
+   10,
    19
   ],
   "zones20": [
+   20,
+   20,
+   20,
+   20,
+   20,
+   20,
    20,
    20,
    19,
