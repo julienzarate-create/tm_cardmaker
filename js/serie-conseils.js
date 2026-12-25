@@ -10,11 +10,13 @@
 //    possible les autres statistiques ; le reste de la carte est choisi pour combler aussi d'autres manques ;
 //  - action(mesure) (360) : quoi faire, en quelques mots, pour qu'une statistique revienne au vert ;
 //  - note(mesures), problemes(...) et risques(...) (390, 392, 394, 426) : note sur 10 de la série, ses 3 plus gros problèmes, ses 3 plus gros risques ;
-//  - amelioration(...) (415 à 421) : UNE carte type qui corrige le plus de statistiques à la fois sans en abîmer aucune.
 //  - fourchette(lettres) (430 à 436, 444) : référence à fourchettes ; chaque statistique va du plus petit au plus grand chiffre officiel de toutes les
 //    combinaisons des extensions cochées. m.min et m.max = la fourchette ; m.ref = le chiffre officiel LE PLUS PROCHE de la série (la valeur de la
 //    série elle-même quand elle est dans la fourchette) : écart, tolérance, solutions et note visent donc toujours le bord le plus proche.
 //    Avec une seule référence (mode strict), min = max = ref.
+//  - idees(...) (470 à 474) : la liste des cartes types à proposer. Seul ce qui est orange ou rouge guide le choix, jamais une statistique verte.
+//  - solde net (466, 467) : une carte qui baisse un paramètre global compte en négatif.
+//  - c.hors = { statistique: 1 } (465) : la carte ne compte pas dans cette statistique, choix de Julien gardé sur la carte.
 // Une carte = résultat de evaluer() (js/analyse-serie.js). Une statistique ignorée (365), ou dont la mère est ignorée (366), n'entre nulle part.
 // o.simple (358) = Mode normal : les statistiques « avance » (détails, production, gains, actions, tuiles) sont absentes.
 // Fichier fermé : n'expose que TMSerieConseils.
@@ -32,22 +34,18 @@
   var FAM_EFFET = ['production', 'parametres', 'ressources', 'tuiles'];
   var EFFETS = [['production', 'Production'], ['parametres', 'Paramètres globaux, NT'], ['ressources', 'Ressources, cartes'], ['moteur', 'Action ou effet'], ['pv', 'Donnent des PV'], ['mixte', 'Mixtes (2 types d’effets ou plus)'], ['tuiles', 'Tuiles (cité, spéciale, colonie)']];
   var TRANCHES = [[0, 9, '0 à 9 M€'], [10, 19, '10 à 19 M€'], [20, 29, '20 à 29 M€'], [30, 999, '30 M€ et plus']], COUT_TYPE = [6, 14, 24, 33];
-  // Mots du titre ou du texte d'ambiance qui montrent qu'un badge irait bien à la carte (352 d : échange de badge).
-  var THEME = {
-    building: /\b(mines?|minière|usines?|constru|bâti|dômes?|fonderie|tunnel|barrage|chantier|béton|tours?)\b/i, space: /espace|orbit|satellit|astéro|comète|vaisseau|fusée|étoile|\blunes?\b/i,
-    science: /labo|scien|recherch|étude|expéri|génét|théor|analyse|données|ordinateur|robot|intelligence artificielle/i, earth: /\bterre\b|terrien|mondial|\bonu\b|nations/i,
-    power: /énerg|électr|réacteur|solaire|éolien|centrale|batterie|fusion/i, plant: /plante|algue|forêt|arbre|herbe|mousse|fleur|lichen|végét|jardin|serre\b/i,
-    microbe: /microb|bactéri|virus|champignon|levure|spore|plancton/i, city: /\bvilles?\b|\bcités?\b|habitat|colonie|quartier|métropole|habitants/i,
-    jovian: /jupiter|jovien|ganymède|callisto|\btitan\b|saturne/i, animal: /anim|poisson|oiseau|insecte|élevage|\bchiens?\b|mammif|troupeau|baleine/i, venus: /vénus/i
-  };
 
   var RETIRE = [['plants', 'Plantes'], ['energy', 'Énergie'], ['steel', 'Acier'], ['titanium', 'Titane'], ['megacredits', 'M€'], ['animal', 'Animaux'], ['microbe', 'Microbes']], POSE = [['animal', 'Animaux'], ['microbe', 'Microbes'], ['floater', 'Flotteurs']];
   // Prérequis détaillés (Julien, 25 décembre) : type et MOMENT de la partie. Chaque piste est coupée en trois tiers égaux : un minimum de −24 °C se joue au
   // début, un minimum de +4 °C à la fin. Un prérequis de badges n'a pas de moment. bornes : valeurs de chaque tiers (texte des cartes à créer).
   var REQ_PAR = [['temperature', 'température'], ['oxygene', 'oxygène'], ['ocean', 'océans'], ['venus', 'Vénus'], ['badge', 'badges']], MOMENTS = [['debut', 'début de partie'], ['milieu', 'milieu de partie'], ['fin', 'fin de partie']];
-  var PISTES = { temperature: { de: -30, a: 8, nom: 'Température', bornes: ['de −28 à −18 °C', 'de −16 à −6 °C', 'de −4 à +8 °C'] }, oxygene: { de: 0, a: 14, nom: 'Oxygène', bornes: ['de 1 à 4 %', 'de 5 à 9 %', 'de 10 à 14 %'] },
-    ocean: { de: 0, a: 9, nom: 'Océans', bornes: ['1 ou 2 tuiles', 'de 3 à 5 tuiles', 'de 6 à 9 tuiles'] }, venus: { de: 0, a: 30, nom: 'Vénus', bornes: ['de 2 à 8 %', 'de 10 à 18 %', 'de 20 à 30 %'] } };
+  // plages : les mêmes valeurs en nombres ; pas : écart entre deux cases de la piste (469).
+  var PISTES = { temperature: { de: -30, a: 8, nom: 'Température', plages: [[-28, -18], [-16, -6], [-4, 8]], pas: 2, bornes: ['de −28 à −18 °C', 'de −16 à −6 °C', 'de −4 à +8 °C'] }, oxygene: { de: 0, a: 14, nom: 'Oxygène', plages: [[1, 4], [5, 9], [10, 14]], pas: 1, bornes: ['de 1 à 4 %', 'de 5 à 9 %', 'de 10 à 14 %'] },
+    ocean: { de: 0, a: 9, nom: 'Océans', plages: [[1, 2], [3, 5], [6, 9]], pas: 1, bornes: ['1 ou 2 tuiles', 'de 3 à 5 tuiles', 'de 6 à 9 tuiles'] }, venus: { de: 0, a: 30, nom: 'Vénus', plages: [[2, 8], [10, 18], [20, 30]], pas: 2, bornes: ['de 2 à 8 %', 'de 10 à 18 %', 'de 20 à 30 %'] } };
   function moment(par, v) { var t = PISTES[par]; if (!t || typeof v !== 'number' || !isFinite(v)) return ''; var x = (v - t.de) / (t.a - t.de); return x < 1 / 3 ? 'debut' : x < 2 / 3 ? 'milieu' : 'fin'; }
+  // 469 : la même place dans un autre tiers de la piste : −24 °C (début) devient −12 °C (milieu). de, vers : 0 début, 1 milieu, 2 fin.
+  function deplacer(par, v, de, vers) { var t = PISTES[par], a = t.plages[de], b = t.plages[vers], x = borner((v - a[0]) / (a[1] - a[0]), 0, 1); return b[0] + Math.round(x * (b[1] - b[0]) / t.pas) * t.pas; }
+  function valeurPiste(par, v) { return par === 'ocean' ? pl(v, 'tuile') : (v < 0 ? '−' : v > 0 && par === 'temperature' ? '+' : '') + Math.abs(v) + (par === 'temperature' ? ' °C' : ' %'); }
   // « de plantes », « d’énergie », « de M€ »
   function de(nom) { var t = nom === 'M€' ? nom : nom.toLowerCase(); return (/^[aeiouyéèê]/.test(t) ? 'd’' : 'de ') + t; }
   // Carte prise en compte dans la valeur au barème : tout est évalué, et l'écart au prix n'est pas une erreur de lecture (352).
@@ -180,17 +178,19 @@
   }
   // o : { tol, venus, simple, ignores: { id: true ou false } } ; ignores[id] absent = réglage d'office.
   function ignoree(d, o) { var g = (o && o.ignores) || {}; return g[d.id] !== undefined ? !!g[d.id] : d.role === 'discret'; }
+  // 465 : carte que Julien ne veut pas compter dans une statistique.
+  function horsDe(c, id) { return !!(c.hors && c.hors[id]); }
   function mesures(P, R, o) {
     var D = definitions(R, o), F = R.combos ? bornes(R, o) : null, qui = {}; D.forEach(function (d) { qui[d.id] = d; });
     return D.filter(function (d) { return !(o && o.simple && d.avance); }).map(function (d) {
-      var B = d.compte ? P.filter(d.compte) : P, N = B.length, s = 0, mere = !!d.mere && ignoree(qui[d.mere], o), fixe = d.refDe ? d.refDe(B) : d.ref, f = (!d.refDe && F && F[d.id]) || [fixe, fixe], serie, val = d.val, V = null, m;
+      var B = d.moyenne ? P.filter(function (c) { return d.compte(c) && !horsDe(c, d.id); }) : d.compte ? P.filter(d.compte) : P, N = B.length, s = 0, mere = !!d.mere && ignoree(qui[d.mere], o), fixe = d.refDe ? d.refDe(B) : d.ref, f = (!d.refDe && F && F[d.id]) || [fixe, fixe], serie, val = d.val && function (c) { return horsDe(c, d.id) ? 0 : d.val(c); }, V = null, m;
       if (d.moyenne) {
         V = B.map(d.moyenne).sort(function (a, b) { return a - b; }); s = N; serie = d.med ? mediane(V) : moyenne(V);
         // Cartes montrées par un clic : hors du vert, celles qui tirent du mauvais côté.
-        var ref = borner(serie, f[0], f[1]), hors = N && verdict(serie, ref, o && o.tol) !== 'ok' ? (serie > ref ? 1 : -1) : 0; val = function (c) { return un(d.compte(c) && (!hors || (d.moyenne(c) - ref) * hors > 0)); };
-      } else { B.forEach(function (c) { s += d.val(c); }); serie = N ? s * 100 / N : 0; }
+        var ref = borner(serie, f[0], f[1]), hors = N && verdict(serie, ref, o && o.tol) !== 'ok' ? (serie > ref ? 1 : -1) : 0; val = function (c) { return un(d.compte(c) && !horsDe(c, d.id) && (!hors || (d.moyenne(c) - ref) * hors > 0)); };
+      } else { B.forEach(function (c) { s += val(c); }); serie = N ? s * 100 / N : 0; }
       m = { id: d.id, bloc: d.bloc, nom: d.nom, court: d.court || '', plein: d.plein || '', unite: d.unite, role: d.role, sous: !!d.sous, mere: d.mere || '', parMere: mere, avance: !!d.avance, vide: !!d.vide, note: d.note || '', parmi: d.parmi || '', cnt: s, N: N, serie: serie, min: f[0], max: f[1],
-        ignoree: mere || ignoree(d, o), val: val, compte: d.compte || null, moyenne: d.moyenne || null, med: !!d.med, valeurs: V };
+        ignoree: mere || ignoree(d, o), val: val, compte: d.compte || null, moyenne: d.moyenne || null, med: !!d.med, valeurs: V, hors: P.filter(function (c) { return horsDe(c, d.id); }).length };
       return situer(m, o && o.tol, d.moyenne ? 0 : N);
     }).filter(function (m) { return m.moyenne || (m.compte && m.bloc === 'pioche') ? m.N : !m.vide || m.cnt || m.max; });
   }
@@ -202,12 +202,13 @@
 
   // ---------- Retouches : une carte telle qu'elle serait après ----------
   // op : { c: carte, sans: [badges], plus: [badges], req: true (retiré), fam: [familles d'effet retirées], cran: { parametre: n }, retire: true,
-  //        ote: identifiant de la statistique dont la carte sort, pv: PV fixes en plus ou en moins, moins: { ressource: quantité retirée en moins } }
+  //        moment: nouveau moment du prérequis, ote: identifiant de la statistique dont la carte sort, pv: PV fixes en plus ou en moins, moins: { ressource: quantité retirée en moins } }
   function copie(c) { var n = {}; for (var k in c) n[k] = c[k]; n.tags = (c.tags || []).slice(); n.f = {}; for (var j in c.f || {}) n.f[j] = c.f[j]; n.retireQ = {}; for (var q in c.retireQ || {}) n.retireQ[q] = c.retireQ[q]; n.params = {}; for (var p in c.params || {}) n.params[p] = c.params[p]; n.prodNet = {}; for (var y in c.prodNet || {}) n.prodNet[y] = c.prodNet[y]; return n; }
   function retoucher(c, op) {
     (op.sans || []).forEach(function (t) { var i = c.tags.indexOf(t); if (i >= 0) c.tags.splice(i, 1); });
     (op.plus || []).forEach(function (t) { if (c.tags.indexOf(t) < 0) c.tags.push(t); });
     if (op.req) sansReq(c);
+    if (op.moment) c.reqMoment = op.moment;
     (op.fam || []).forEach(function (f) {
       c.f[f] = false;
       if (f === 'production') { c.prodRes = []; c.prodNet = {}; } if (f === 'ressources') { c.gains = []; c.piocheN = 0; c.pioche = c.pioche && c.f.moteur; }
@@ -240,6 +241,8 @@
   function enTrop(m) { return m.serie > m.ref && m.verdict !== 'ok' ? Math.max(1, Math.ceil(m.cnt - (m.ref + m.tol.vert) / 100 * m.N - 1e-9)) : 0; }
   // par : ce qu'une carte créée apporte (1 carte, ou 3 plantes retirées…).
   function manque(m, par) { if (m.serie >= m.ref || m.verdict === 'ok') return 0; var p = Math.max(0, m.ref - m.tol.vert) / 100; par = par || 1; return Math.max(1, Math.ceil((p * m.N - m.cnt) / (par - Math.min(0.95 * par, p)) - 1e-9)); }
+  // 466 : cartes à créer, chacune à −1, pour ramener un solde net dans le vert.
+  function baisser(m) { if (m.serie <= m.ref || m.verdict === 'ok') return 0; var p = (m.ref + m.tol.vert) / 100; return Math.max(1, Math.ceil((m.cnt - p * m.N) / (1 + p) - 1e-9)); }
   // Unités à ajouter sans créer de carte (PV).
   function ajout(m) { return m.serie >= m.ref || m.verdict === 'ok' ? 0 : Math.max(1, Math.ceil((m.ref - m.tol.vert) / 100 * m.N - m.cnt - 1e-9)); }
   // Cartes à enlever de la série (le total baisse aussi).
@@ -261,9 +264,8 @@
     if (g === 'g') return 'Retirer ' + (k === 'ocean' ? pl(n, 'tuile') + ' Océan' : pl(n, 'cran'));
     if (g === 'h' || g === 'hb' || m.id === 'i:pioche') return 'Ne plus faire piocher sur ' + sur;
     if (m.id === 'o:action') return 'Retirer l’action de ' + sur;
-    if (g === 'm') return 'Retirer ou déplacer ce prérequis sur ' + sur;
     if (g === 'o') return 'Ne plus en poser sur ' + sur;
-    return 'Retirer ' + ({ b: 'ce badge', r: 'ce prérequis', p: k === 'pv' ? 'les PV' : 'cet effet', x: 'cette attaque', d: 'cette production', i: 'ce gain', v: 'ces PV', t: 'cette tuile' }[g] || 'cet élément') + ' de ' + sur;
+    return 'Retirer ' + ({ b: 'ce badge', r: 'ce prérequis', m: 'ce prérequis', p: k === 'pv' ? 'les PV' : 'cet effet', x: 'cette attaque', d: 'cette production', i: 'ce gain', v: 'ces PV', t: 'cette tuile' }[g] || 'cet élément') + ' de ' + sur;
   }
 
   // 410 et 411 : ce qu'il faut faire quand une moyenne ou une médiane sort du vert. PAS = changement proposé par carte, en M€.
@@ -290,6 +292,7 @@
     function suivie(id) { var x = m[id]; return x && !x.ignoree && x.verdict !== 'ok' ? x : null; }
     function trop(id) { var x = suivie(id); return x ? enTrop(x) : 0; }
     function peu(id) { var x = suivie(id); return x ? manque(x) : 0; }
+    function vu(id) { return function (c) { return m[id].val(c) > 0; }; }   // cartes comptées dans la statistique (celles qu'on a exclues n'y sont pas)
     function deja(c) { return touchees.get(c) || 0; }
     function noter(ops) { ops.forEach(function (op) { if (!touchees.has(op.c)) touchees.set(op.c, 1); }); return ops; }
     // Nombre d'excès qu'une carte porte : on retouche d'abord celles qui règlent plusieurs problèmes.
@@ -304,7 +307,9 @@
       s.gain = s.corrige.reduce(function (t, id) { var x = m[id]; return t + Math.min(20, Math.abs(x.ecart) / x.tol.vert) - (ap ? Math.min(20, Math.abs(ap[id].ecart) / x.tol.vert) : 1); }, 0);
       // 370 : gravité = plus gros écart corrigé, en « fois la tolérance ».
       s.grave = s.corrige.reduce(function (t, id) { return Math.max(t, Math.abs(m[id].ecart) / m[id].tol.vert); }, s.grave || 0);
-      s.r = s.corrige.map(function (id) { var x = m[id], fin = ap ? ap[id].serie : (x.cnt + s.n * (s.par || 1)) * 100 / (x.N + s.n); return (x.plein || x.nom.replace(/^dont /, '')) + ' : ' + valeurFr(x, x.serie) + ' → ' + (x.unite === 'cran' ? crans1(ap ? ap[id].cnt : x.cnt + s.n) : x.unite === 'res' ? fr1(ap ? ap[id].cnt : x.cnt + s.n * (s.par || 1)) : valeurFr(x, fin)) + ' (officiel ' + officiel(x) + ')'; }).join(' ; ');
+      s.r = s.corrige.map(function (id) { var x = m[id], fin = ap ? ap[id].serie : (x.cnt + s.n * (s.par || 1)) * 100 / (x.N + s.n); return (x.plein || x.nom.replace(/^dont /, '')) + ' : ' + valeurFr(x, x.serie) + ' → ' + (x.unite === 'cran' ? crans1(ap ? ap[id].cnt : x.cnt + s.n * (s.par || 1)) : x.unite === 'res' ? fr1(ap ? ap[id].cnt : x.cnt + s.n * (s.par || 1)) : valeurFr(x, fin)) + ' (officiel ' + officiel(x) + ')'; }).join(' ; ');
+      // 461 : l'écart du moment, retenu quand la solution est écartée.
+      var vise = m[s.vise || s.corrige[0]]; s.ecart = vise.ecart; s.vert = vise.tol.vert;
       // 401, 402 et 422 : toutes les cartes concernées (parmi lesquelles Julien choisit) ; s.cartes = celles que le site conseille.
       if (s.ops) { var v0 = m[s.corrige[0]]; s.toutes = s.toutes || P.filter(function (c) { return v0.val(c) > 0; }); s.cartes.forEach(function (c) { if (s.toutes.indexOf(c) < 0) s.toutes.push(c); }); } else s.toutes = [];
       out.push(s);
@@ -320,7 +325,7 @@
     var badgesTrop = B.map(function (b) { return { b: b, n: trop('b:' + b[0]) }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; });
     var retraits = {};
     badgesTrop.forEach(function (x) {
-      var k = x.b[0], cand = P.filter(function (c) { return peutPerdre(c, k); });
+      var k = x.b[0], cand = P.filter(function (c) { return peutPerdre(c, k) && vu('b:' + k)(c); });
       // Une carte qui porte un seul badge en excès lui est réservée ; à égalité, celle qui règle aussi « 2 badges ».
       function autres(c) { return badgesTrop.filter(function (y) { return y !== x && !retraits[y.b[0]] && (c.tags || []).indexOf(y.b[0]) >= 0; }).length; }
       cand.sort(function (a, b) { return un(sans.has(a)) - un(sans.has(b)) || utile(b) - utile(a) || autres(a) - autres(b) || poids.get(b) - poids.get(a); });
@@ -333,7 +338,7 @@
     // 346 : trop de cartes à 2 (ou 3) badges : les retraits ci-dessus comptent, complétés par le badge le plus au-dessus de l'officiel.
     [[2, n2, 'à 2 badges'], [3, n3, 'à 3 badges ou plus']].forEach(function (q) {
       if (!q[1]) return;
-      var aNb = function (c) { var l = badgesDe(c).length; return q[0] === 2 ? l === 2 : l >= 3; };
+      var aNb = vu('n:' + q[0]);
       var l = P.filter(function (c) { return aNb(c) && sans.has(c); }), dejaN = Math.min(l.length, q[1]);
       var ops = l.slice(0, q[1]).map(function (c) { return { c: c, sans: sans.get(c).slice() }; });
       ordre(P.filter(function (c) { return aNb(c) && !sans.has(c); })).map(function (c) {
@@ -344,23 +349,9 @@
       sol({ id: 'nb:' + q[0], grp: 'badges', type: 'retouche', n: ops.length, t: 'Retirer un badge à ' + pl(ops.length, 'carte') + ' ' + q[2], ops: noter(ops), corrige: ['n:' + q[0]],
         suite: dejaN ? (dejaN === ops.length ? 'Ce sont les mêmes cartes que pour les badges en trop.' : 'Dont ' + dejaN + ' déjà comptée' + (dejaN > 1 ? 's' : '') + ' pour les badges en trop.') : '' });
     });
-    // 352 d : échange, seulement si le titre ou le texte d'ambiance de la carte parle du badge qui manque.
-    var paires = [];
-    badgesTrop.forEach(function (x) {
-      B.forEach(function (b) {
-        var nb = peu('b:' + b[0]); if (!nb || !THEME[b[0]]) return;
-        var l = P.filter(function (c) { return (c.tags || []).indexOf(x.b[0]) >= 0 && (c.tags || []).indexOf(b[0]) < 0 && THEME[b[0]].test(c.texte || ''); });
-        l.sort(function (a, z) { return un(retraits[x.b[0]].indexOf(z) >= 0) - un(retraits[x.b[0]].indexOf(a) >= 0); });
-        l = l.slice(0, Math.min(x.n, nb)); if (l.length) paires.push({ x: x, b: b, l: l });
-      });
-    });
-    paires.sort(function (a, z) { return z.l.length - a.l.length; }).slice(0, 2).forEach(function (q) {
-      sol({ id: 'echange:' + q.x.b[0] + '-' + q.b[0], grp: 'badges', type: 'retouche', n: q.l.length, t: 'Changer le badge ' + q.x.b[1] + ' en ' + q.b[1] + ' sur ' + pl(q.l.length, 'carte'), ops: q.l.map(function (c) { return { c: c, sans: [q.x.b[0]], plus: [q.b[0]] }; }),
-        corrige: ['b:' + q.x.b[0], 'b:' + q.b[0]], suite: 'Leur titre ou leur ambiance s’y prête.' });
-    });
     B.map(function (b) { return [b, peu('b:' + b[0])]; }).filter(function (x) { return x[1]; }).sort(function (a, z) { return z[1] - a[1]; }).forEach(function (x) { creer('b:' + x[0][0], 'badges', x[1], 'Créer ' + pl(x[1], 'carte') + ' avec un badge ' + x[0][1]); });
     if (trop('n:0')) {
-      var bm = B.slice().sort(function (a, z) { return parEcart(m['b:' + a[0]], m['b:' + z[0]]); })[0], l0 = P.filter(function (c) { return !(c.tags || []).length; }).slice(0, trop('n:0'));
+      var bm = B.slice().sort(function (a, z) { return parEcart(m['b:' + a[0]], m['b:' + z[0]]); })[0], l0 = P.filter(vu('n:0')).slice(0, trop('n:0'));
       sol({ id: 'nb:0', grp: 'badges', type: 'retouche', n: l0.length, t: 'Mettre un badge sur ' + pl(l0.length, 'carte') + ' sans badge', ops: l0.map(function (c) { return { c: c, plus: [bm[0]] }; }), corrige: ['n:0'], suite: 'Celui qui colle au thème ; ' + bm[1] + ' est le plus rare dans ta série.' });
     }
     if (!n2 && !n3) [1, 2, 3].forEach(function (i) { creer('n:' + i, 'badges', peu('n:' + i), 'Créer ' + pl(peu('n:' + i), 'carte') + ' avec ' + (i === 1 ? '1 seul badge' : i === 2 ? '2 badges' : '3 badges')); });
@@ -376,20 +367,20 @@
     var famSans = new Map();
     function familles(c) { return FAM_EFFET.concat(['moteur', 'pv']).filter(function (f) { return c.f && c.f[f] && (famSans.get(c) || []).indexOf(f) < 0; }); }
     // Prérequis : minimum et maximum séparés (352 g).
-    [['r:min', 'minimum', function (c) { return c.req && c.req !== 'maximum'; }], ['r:max', 'maximum', function (c) { return c.req === 'maximum'; }]].forEach(function (q) {
+    [['r:min', 'minimum'], ['r:max', 'maximum']].forEach(function (q) {
       var n = trop(q[0]), c = peu(q[0]);
-      if (n) sol({ id: 'sansreq:' + q[1], grp: 'effets', type: 'retouche', n: n, t: 'Retirer le prérequis ' + q[1] + ' de ' + pl(n, 'carte'), ops: noter(ordre(P.filter(q[2])).slice(0, n).map(function (x) { return { c: x, req: true }; })), corrige: [q[0]] });
+      if (n) sol({ id: 'sansreq:' + q[1], grp: 'effets', type: 'retouche', n: n, t: 'Retirer le prérequis ' + q[1] + ' de ' + pl(n, 'carte'), ops: noter(ordre(P.filter(vu(q[0]))).slice(0, n).map(function (x) { return { c: x, req: true }; })), corrige: [q[0]] });
       creer(q[0], 'effets', c, 'Créer ' + pl(c, 'carte') + ' avec un prérequis ' + q[1]);
     });
     fam.forEach(function (x) {
-      var l = P.filter(function (c) { return c.f && c.f[x.f] && familles(c).length >= 2 && !(x.f === 'moteur' && c.kind === 'active'); }).sort(function (a, b) { return un(mixte(b)) - un(mixte(a)) || un(famSans.has(a)) - un(famSans.has(b)) || deja(b) - deja(a) || poids.get(b) - poids.get(a); }).slice(0, x.n);
+      var l = P.filter(function (c) { return vu('p:' + x.f)(c) && familles(c).length >= 2 && !(x.f === 'moteur' && c.kind === 'active'); }).sort(function (a, b) { return un(mixte(b)) - un(mixte(a)) || un(famSans.has(a)) - un(famSans.has(b)) || deja(b) - deja(a) || poids.get(b) - poids.get(a); }).slice(0, x.n);
       if (!l.length) return;
       l.forEach(function (c) { famSans.set(c, (famSans.get(c) || []).concat([x.f])); });
       sol({ id: 'sansfam:' + x.f, grp: 'effets', type: 'retouche', n: l.length, t: 'Retirer ' + NOMF[x.f] + ' de ' + pl(l.length, 'carte'), ops: noter(l.map(function (c) { return { c: c, fam: [x.f] }; })), corrige: ['p:' + x.f], suite: 'Ces cartes gardent leur autre effet.' });
     });
     var nm = trop('p:mixte');
     if (nm) {
-      var dm = P.filter(function (c) { return mixte(c); }), dejaM = dm.filter(function (c) { return famSans.has(c); }), lm = dejaM.concat(ordre(dm.filter(function (c) { return !famSans.has(c); }))).slice(0, nm);
+      var dm = P.filter(vu('p:mixte')), dejaM = dm.filter(function (c) { return famSans.has(c); }), lm = dejaM.concat(ordre(dm.filter(function (c) { return !famSans.has(c); }))).slice(0, nm);
       var nd = lm.filter(function (c) { return famSans.has(c); }).length;
       sol({ id: 'simple', grp: 'effets', type: 'retouche', n: lm.length, t: 'Simplifier ' + pl(lm.length, 'carte') + ' : un seul type d’effet', ops: noter(lm.map(function (c) {
         function ec(f) { return m['p:' + f] ? m['p:' + f] : { ecart: 0, pos: 0 }; }   // « Tuiles » n'est comptée qu'en mode expert
@@ -404,18 +395,21 @@
     PARAMS.forEach(function (p) {
       var id = 'g:' + p[0], n = trop(id), k = peu(id);
       if (n) {
-        var lp = ordre(P.filter(function (c) { return c.params && c.params[p[0]] > 0; })), ops = [], q = n;
+        var lp = ordre(P.filter(vu(id))), ops = [], q = n;
         for (var tour = 1; q > 0 && tour < 9; tour++) lp.forEach(function (c) { if (q > 0 && c.params[p[0]] >= tour) { var op = ops.filter(function (y) { return y.c === c; })[0]; if (op) op.cran[p[0]]++; else { op = { c: c, cran: {} }; op.cran[p[0]] = 1; ops.push(op); } q--; } });
         sol({ id: 'moins:' + p[0], grp: 'parametres', type: 'retouche', n: ops.length, t: 'Retirer ' + pl(n, 'cran') + ' ' + DE[p[0]] + (p[0] === 'ocean' ? ' (tuiles Océan)' : '') + ' sur ' + pl(ops.length, 'carte'), ops: noter(ops), corrige: [id] });
+        // 466 : ou compenser : une carte qui baisse le paramètre compte en négatif dans le solde.
+        var nb = baisser(m[id]), tb = 'Créer ' + pl(nb, 'carte') + ' qui ' + (p[0] === 'ocean' ? (nb > 1 ? 'retirent' : 'retire') + ' 1 tuile Océan' : (nb > 1 ? 'baissent ' : 'baisse ') + LE[p[0]] + ' de 1 cran');
+        sol({ id: 'creer:moins:' + p[0], grp: 'parametres', type: 'creer', n: nb, par: -1, t: tb, court: tb, corrige: [id], but: 'moins:' + p[0] });
       }
       creer(id, 'parametres', k, 'Créer ' + pl(k, 'carte') + ' avec 1 ' + (p[0] === 'ocean' ? 'tuile Océan' : 'cran ' + DE[p[0]]));
     });
     var nx = trop('x:tous');
-    if (nx) sol({ id: 'moins:retire', grp: 'parametres', type: 'retouche', n: nx, t: 'Ne plus retirer de ressources aux autres sur ' + pl(nx, 'carte'), ops: noter(ordre(P.filter(function (c) { return c.retire && c.retire.length; })).slice(0, nx).map(function (c) { return { c: c, retire: true }; })), corrige: ['x:tous'] });
+    if (nx) sol({ id: 'moins:retire', grp: 'parametres', type: 'retouche', n: nx, t: 'Ne plus retirer de ressources aux autres sur ' + pl(nx, 'carte'), ops: noter(ordre(P.filter(vu('x:tous'))).slice(0, nx).map(function (c) { return { c: c, retire: true }; })), corrige: ['x:tous'] });
     creer('x:tous', 'parametres', peu('x:tous'), 'Créer ' + pl(peu('x:tous'), 'carte') + ' qui retire' + (peu('x:tous') > 1 ? 'nt' : '') + ' des plantes aux autres');
     [['ville', 'une Cité'], ['speciale', 'une tuile spéciale'], ['foret', 'une Forêt']].forEach(function (t) {
       var n = peu('t:' + t[0]), k = trop('t:' + t[0]); creer('t:' + t[0], 'parametres', n, 'Créer ' + pl(n, 'carte') + ' qui pose' + (n > 1 ? 'nt ' : ' ') + t[1]);
-      if (k) sol({ id: 'trop:' + t[0], grp: 'parametres', type: 'info', n: 0, t: 'Ne plus créer de carte qui pose ' + t[1] + ' (' + k + ' en trop)', corrige: [], grave: Math.abs(m['t:' + t[0]].ecart) / m['t:' + t[0]].tol.vert });
+      if (k) sol({ id: 'trop:' + t[0], grp: 'parametres', type: 'info', n: 0, t: 'Ne plus créer de carte qui pose ' + t[1] + ' (' + k + ' en trop)', corrige: [], vise: 't:' + t[0], grave: Math.abs(m['t:' + t[0]].ecart) / m['t:' + t[0]].tol.vert });
     });
 
     // 365, 380 à 384 : détails des attaques, PV, production, gains, actions (Mode expert).
@@ -437,14 +431,24 @@
     });
     [['min', 'minimum'], ['max', 'maximum']].forEach(function (q) {
       REQ_PAR.forEach(function (t) { var nom = 'prérequis ' + q[1] + (t[0] === 'oxygene' ? ' d’' : t[0] === 'ocean' ? ' d’' : ' de ') + t[1]; detail('r:' + q[0] + '-' + t[0], 'effets', function (c) { return 'Retirer le ' + nom + ' de ' + c; }, function (c) { return c + ' avec un ' + nom; }); });
-      MOMENTS.forEach(function (t) { var nom = 'prérequis ' + q[1] + ' de ' + t[1]; detail('m:' + q[0] + '-' + t[0], 'effets', function (c) { return 'Retirer ou déplacer le ' + nom + ' de ' + c; }, function (c) { return c + ' avec un ' + nom; }); });
+      // 469 : « déplacer » dit toujours vers où : le moment qui manque le plus. Aucun ne manque : seulement « Retirer ».
+      MOMENTS.forEach(function (t, i) {
+        var nom = 'prérequis ' + q[1] + ' de ' + t[1], id = 'm:' + q[0] + '-' + t[0], n = trop(id), vers = -1, pire = 0;
+        MOMENTS.forEach(function (v, j) { var y = suivie('m:' + q[0] + '-' + v[0]), g = y && y.serie < y.ref ? -y.ecart / y.tol.vert : 0; if (j !== i && g > pire) { pire = g; vers = j; } });
+        if (!n || vers < 0) return detail(id, 'effets', function (c) { return 'Retirer le ' + nom + ' de ' + c; }, function (c) { return c + ' avec un ' + nom; });
+        var l = ordre(P.filter(vu(id))).slice(0, n), ex = l.filter(function (c) { return PISTES[c.reqPar] && typeof c.reqVal === 'number' && isFinite(c.reqVal); })[0], total = !!trop('r:' + q[0]), cible = 'm:' + q[0] + '-' + MOMENTS[vers][0];
+        var ou = 'le ' + (vers > i ? 'monter' : 'baisser') + ' vers ' + ['le début', 'le milieu', 'la fin'][vers] + ' de partie', combien = ex ? ' (exemple : ' + PISTES[ex.reqPar].nom.toLowerCase().replace('vénus', 'Vénus') + ' ' + valeurPiste(ex.reqPar, deplacer(ex.reqPar, ex.reqVal, i, vers)) + ' au lieu de ' + valeurPiste(ex.reqPar, ex.reqVal) + ')' : '';
+        // Trop de prérequis en tout : le retirer suffit, le déplacer n'en enlève pas. Sinon, le déplacer corrige les deux moments.
+        sol({ id: 'ote:' + id, grp: 'effets', type: 'retouche', n: l.length, t: (total ? 'Retirer le ' : 'Déplacer le ') + nom + ' de ' + pl(l.length, 'carte') + (total ? ', ou ' : ' : ') + ou + combien, court: total ? '' : ou.charAt(0).toUpperCase() + ou.slice(1) + ', sur ' + pl(l.length, 'carte'),
+          ops: noter(l.map(function (c) { return total ? { c: c, ote: id } : { c: c, moment: MOMENTS[vers][0] }; })), corrige: total ? [id] : [id, cible] });
+      });
     });
     detail('x:prod', 'parametres', function (c) { return 'Ne plus baisser la production des autres sur ' + c; }, function (c, s) { return c + ' qui baisse' + (s ? 'nt' : '') + ' une production des autres'; });
     ['pv:total', 'o:pv'].forEach(function (id) {
       var x = suivie(id); if (!x) return;
       var n = enTrop(x), k = ajout(x), l;
-      if (n) l = repartir(ordre(P.filter(function (c) { return c.pvFixe > 0; })), n, function (c) { return c.pvFixe; });
-      else { l = P.filter(function (c) { return c.pvFixe > 0; }); l = repartir(l.length ? l : P.filter(function (c) { return !c.pvPar && c.kind !== 'event'; }), k, function () { return 4; }); }
+      if (n) l = repartir(ordre(P.filter(function (c) { return c.pvFixe > 0 && !horsDe(c, id); })), n, function (c) { return c.pvFixe; });
+      else { l = P.filter(function (c) { return c.pvFixe > 0 && !horsDe(c, id); }); l = repartir(l.length ? l : P.filter(function (c) { return !c.pvPar && c.kind !== 'event' && !horsDe(c, id); }), k, function () { return 4; }); }
       if (!l.length) return;
       var t = l.reduce(function (a, e) { return a + e[1]; }, 0);
       sol({ id: 'pv:' + id, grp: 'pv', type: 'retouche', n: l.length, t: (n ? 'Retirer ' : 'Ajouter ') + t + ' PV fixe' + (t > 1 ? 's' : '') + ' en tout, sur ' + pl(l.length, 'carte'), ops: noter(l.map(function (e) { return { c: e[0], pv: n ? -e[1] : e[1] }; })), corrige: [id] });
@@ -497,8 +501,12 @@
     mixte: { nom: 'une production et un gain de ressources', c: ['vert'], f: ['production', 'ressources'], t: 1, d: CLES },
     ville: { nom: 'une tuile Cité', c: ['vert'], f: ['tuiles'], u: 'ville', t: 1 }, speciale: { nom: 'une tuile spéciale', c: ['vert'], f: ['tuiles'], u: 'speciale', t: 0 }, foret: { nom: 'une tuile Forêt', c: ['vert'], f: ['parametres'], g: 'oxygene', u: 'foret', t: 2 }
   };
+  // 466 : baisser un paramètre ne vaut rien au barème : la carte type y ajoute un gain de ressources.
+  var LE = { temperature: 'la température', oxygene: 'l’oxygène', ocean: 'les océans', venus: 'Vénus' };
+  function enBaissant(p) { return p === 'ocean' ? 'en retirant 1 tuile Océan' : 'en baissant ' + LE[p] + ' de 1 cran'; }
+  PARAMS.forEach(function (p) { EFFET['moins_' + p[0]] = { nom: 'un gain de ressources, ' + enBaissant(p[0]), c: ['vert', 'rouge'], f: ['ressources'], g: p[0], signe: -1, t: 0, max: 2, d: CLES }; });
   var PV_NOM = { fixe: 'PV', ressource: 'PV par ressource', badge: 'PV par badge', tuile: 'PV par tuile' };
-  function crans(s) { return EFFET[s.effet].g && !EFFET[s.effet].u && s.tranche >= 2 ? 2 : 1; }   // une carte à 20 M€ ou plus en porte 2
+  function crans(s) { return EFFET[s.effet].g && !EFFET[s.effet].u && !EFFET[s.effet].signe && s.tranche >= 2 ? 2 : 1; }   // une carte à 20 M€ ou plus en porte 2
   // req : '' ou « min-temperature-fin », « max-oxygene-debut », « min-badge ».
   function carteType(s) {
     var e = EFFET[s.effet], d = s.detail, f = { production: false, pv: !!s.pv, parametres: false, ressources: false, tuiles: false, moteur: false }, c, q = {}, y = {}, rq = s.req.split('-'), piocheA = s.effet === 'moteur' && d === 'pioche', piocheJ = s.effet === 'ressources' && d === 'pioche';
@@ -508,7 +516,7 @@
     c = { kind: KIND[s.couleur], tags: s.badges.slice(), cout: COUT_TYPE[s.tranche], req: !s.req ? '' : rq[0] === 'max' ? 'maximum' : rq[1] === 'badge' ? 'badges' : 'parametre', reqPar: rq[1] || '', reqMoment: rq[2] || '', f: f, params: {}, retire: Object.keys(q), retireQ: q, retireProd: s.effet === 'retire' && d === 'prod',
       prodRes: f.production ? [d] : [], gains: f.ressources && d !== 'pioche' ? [d] : [], prodNet: y, pioche: piocheA || piocheJ, piocheAction: piocheA, piocheN: piocheJ ? PIOCHE_N : 0, action: s.effet === 'moteur' && d !== 'effet', pose: s.effet === 'moteur' && d !== 'effet' && d !== 'action' && d !== 'pioche' ? [d] : [],
       pvK: !s.pv ? '' : s.pv === 'fixe' ? '1' : s.pv === 'ressource' ? 'ressource' : 'autre', pvPar: s.pv && s.pv !== 'fixe' ? s.pv : '', pvTaux: 1, pvFixe: s.pv === 'fixe' ? 1 : 0, type: true };
-    if (e.g) c.params[e.g] = crans(s); if (e.u) c[e.u] = true;
+    if (e.g) c.params[e.g] = crans(s) * (e.signe || 1); if (e.u) c[e.u] = true;
     return c;
   }
   function permis(s) {
@@ -520,7 +528,8 @@
   }
   // Tout ce qu'une carte type peut porter, selon les statistiques suivies. M : mesures, but[i] : vrai si la statistique i est réclamée.
   function bg(k, b) { return k === 'rouge' ? ['event'].concat(b) : b; }
-  function choix(M, o, but) {
+  // demandes : { but: 1 } des solutions cochées (« moins:oxygene » n'est pas une statistique).
+  function choix(M, o, but, demandes) {
     var rang = {}; M.forEach(function (x, i) { rang[x.id] = i; });
     var avant = M.map(function (x) { return x.verdict !== 'ok' && x.serie > x.ref; }), actif = M.map(function (x) { return !x.ignoree && !(o && o.simple && x.avance); });
     var badges = BADGES.map(function (b) { return b[0]; }).filter(function (b) { return b !== 'event' && rang['b:' + b] !== undefined; });
@@ -529,11 +538,16 @@
     var ens = [[]].concat(libres.map(function (b) { return [b]; })); libres.forEach(function (a, i) { libres.slice(i + 1).forEach(function (b) { ens.push([a, b]); }); });
     var ens3 = []; if (but[rang['n:3']]) libres.slice(0, 5).forEach(function (a, i, l) { l.slice(i + 1).forEach(function (b, j) { l.slice(i + j + 2).forEach(function (c) { ens3.push([a, b, c]); }); }); });
     function tuileOk(e) { return ['ville', 'speciale', 'foret'].indexOf(e) < 0 || actif[rang['t:' + e]] || (e !== 'foret' && actif[rang['p:tuiles']]); }
-    var effets = Object.keys(EFFET).filter(function (e) { return (e !== 'venus' || (o && o.venus)) && tuileOk(e); });
+    var effets = Object.keys(EFFET).filter(function (e) { return (e !== 'venus' || (o && o.venus)) && tuileOk(e) && baisseOk(e); });
+    // Baisser un paramètre : seulement s'il est en excès (ou demandé). Retirer un océan : seulement sur demande, le jeu officiel ne le fait jamais.
+    function baisseOk(e) { var p = e.slice(6), g = rang['g:' + p]; return e.indexOf('moins_') !== 0 || !!(demandes && demandes['moins:' + p]) || (p !== 'ocean' && g !== undefined && avant[g] && actif[g]); }
     function precisions(e) { return (EFFET[e].d || ['']).filter(function (d) { return e !== 'moteur' || d !== 'floater' || rang['o:floater'] !== undefined; }); }
+    // 470 à 473 : un prérequis maximum n'est jamais ajouté d'office : seulement s'il est demandé, ou si une statistique de maximum manque vraiment.
+    function manqueMax(id) { var i = rang[id]; return i !== undefined && (but[i] || (actif[i] && M[i].verdict !== 'ok' && M[i].serie < M[i].ref)); }
+    function permisReq(k, par, mom) { return k === 'min' || manqueMax('r:max') || manqueMax('r:max-' + par) || manqueMax('m:max-' + mom); }
     var REQS = ['']; ['min', 'max'].forEach(function (k) { REQ_PAR.forEach(function (t) {
       if (rang['r:' + k + '-' + t[0]] === undefined) return;
-      if (t[0] === 'badge') { if (k === 'min') REQS.push('min-badge'); } else MOMENTS.forEach(function (q) { REQS.push(k + '-' + t[0] + '-' + q[0]); }); }); });
+      if (t[0] === 'badge') { if (k === 'min') REQS.push('min-badge'); } else MOMENTS.forEach(function (q) { if (permisReq(k, t[0], q[0])) REQS.push(k + '-' + t[0] + '-' + q[0]); }); }); });
     var PVS = ['', 'fixe', 'ressource', 'badge', 'tuile'];
     function avec(s, x) { var q = { couleur: s.couleur, effet: s.effet, detail: s.detail, badges: s.badges, tranche: s.tranche, req: s.req, pv: s.pv }; for (var k in x) q[k] = x[k]; return q; }
     function variantes(s) {
@@ -555,12 +569,12 @@
     if (!buts || !buts.length) return { n: 0, specs: [], groupes: [], types: [] };
     var tout = {}; for (var k0 in o || {}) tout[k0] = o[k0]; tout.simple = false;
     var M = mesures(P, R, tout).filter(function (x) { return !x.moyenne; }), K = M.length, n, cnt = M.map(function (x) { return x.cnt; }), val = M.map(function (x) { return x.val; }), rang = {}; M.forEach(function (x, i) { rang[x.id] = i; });
-    var actif = M.map(function (x) { return !x.ignoree && !(o && o.simple && x.avance); }), oriente = M.map(function (x) { return !x.ignoree && /^([diomy]:|r:m..-)/.test(x.id); });
+    var actif = M.map(function (x) { return !x.ignoree && !(o && o.simple && x.avance); }), oriente = M.map(function (x) { return !x.ignoree && /^([diomy]:|r:m..-)/.test(x.id); }), horsVert = M.map(function (x) { return x.verdict !== 'ok'; });
     var avant = M.map(function (x) { return x.verdict !== 'ok' && x.serie > x.ref; }), enRetard = M.map(function (x) { return x.verdict !== 'ok' && x.serie < x.ref; }), but = M.map(function (x) { return buts.indexOf(x.id) >= 0; });
     // Pour N + n cartes : bornes du vert, puis fourchette officielle et son milieu.
     var B;
     function zone(x, N) { var b = N ? tolerance(x.min, o && o.tol, N).vert : 0, h = N ? tolerance(x.max, o && o.tol, N).vert : 0; return [Math.ceil((x.min - b) / 100 * N - 1e-6), Math.floor((x.max + h) / 100 * N + 1e-6), x.min / 100 * N, x.max / 100 * N]; }
-    // À égalité, rester dans la fourchette et plutôt vers son milieu (une seule référence : rester près de l'officiel).
+    // À égalité, ramener ce qui est orange ou rouge (ou demandé) dans la fourchette, plutôt vers son milieu.
     function loin(v, z) { return 0.9 * Math.abs(v - borner(v, z[2], z[3])) + 0.1 * Math.abs(v - (z[2] + z[3]) / 2); }
     // « Parmi les cartes à action, parmi les cartes Science… » : le nombre de cartes comptées dépend des cartes choisies. Rangé après les K sommes.
     var C = []; M.forEach(function (x, i) { if (x.compte && x.bloc !== 'cout') C.push(i); });
@@ -568,9 +582,9 @@
     function score(s) {
       var sc = 0; ajuster(s);
       for (var i = 0; i < K; i++) {
-        if (!actif[i]) { if (oriente[i]) sc += 0.02 * loin(s[i], B[i]); continue; }   // seulement pour choisir la ressource la plus en retard
         var bas = B[i][0] - s[i], haut = s[i] - B[i][1];
-        sc += 0.1 * loin(s[i], B[i]);
+        if (!actif[i]) { if (oriente[i]) sc += 0.02 * Math.max(0, bas, haut); continue; }   // détails cachés : seulement pour choisir la ressource, sans sortir du vert
+        if (horsVert[i] || but[i]) sc += 0.1 * loin(s[i], B[i]);   // 472 et 473 : une statistique verte n'attire jamais
         if (bas > 0) sc += (but[i] ? 10 : enRetard[i] ? 5 : 6) * bas;
         if (haut > 0) sc += (avant[i] ? 3 : 8) * haut;   // ni nouvel excès, ni excès aggravé
       }
@@ -579,9 +593,11 @@
     }
     var cache = {}, libre = false, KC = K + C.length, BUTS = [];
     buts.forEach(function (id) { var b = BUTS.filter(function (y) { return y.id === id; })[0]; if (b) b.n++; else BUTS.push({ id: id, n: 1 }); });
-    function vec(s) { var k = [s.couleur, s.badges.join('.'), s.tranche, s.req, s.effet, s.detail, s.pv].join('|'); if (!cache[k]) { var c = carteType(s); cache[k] = val.map(function (f) { return f(c); }).concat(C.map(function (i) { return M[i].compte(c) ? 1 : 0; })); var w = cache[k]; BUTS.forEach(function (b) { w.push(rang[b.id] === undefined || w[rang[b.id]] > 0 ? 1 : 0); }); } return cache[k]; }
-    function sert(s, id) { return rang[id] === undefined || vec(s)[rang[id]] > 0; }
-    var ch = choix(M, o, but), libres = ch.libres, ens3 = ch.ens3, effets = ch.effets, precisions = ch.precisions, REQS = ch.reqs, PVS = ch.pvs, variantes = ch.variantes;
+    function vec(s) { var k = [s.couleur, s.badges.join('.'), s.tranche, s.req, s.effet, s.detail, s.pv].join('|'); if (!cache[k]) { var c = carteType(s); cache[k] = val.map(function (f) { return f(c); }).concat(C.map(function (i) { return M[i].compte(c) ? 1 : 0; })); var w = cache[k]; BUTS.forEach(function (b) { w.push(sertCarte(c, w, b.id) ? 1 : 0); }); } return cache[k]; }
+    function sertCarte(c, w, id) { return id.indexOf('moins:') === 0 ? c.params[id.slice(6)] < 0 : rang[id] === undefined || w[rang[id]] > 0; }
+    function sert(s, id) { return BUTS.some(function (b, j) { return b.id === id && vec(s)[KC + j] > 0; }); }
+    var demandes = {}; buts.forEach(function (id) { demandes[id] = 1; });
+    var ch = choix(M, o, but, demandes), libres = ch.libres, ens3 = ch.ens3, effets = ch.effets, precisions = ch.precisions, REQS = ch.reqs, PVS = ch.pvs, variantes = ch.variantes;
     // Première carte simple qui sert le but.
     function depart(id) {
       var bs = /^h?b:/.test(id) ? [[id.split(':')[1]]] : [[], [libres[0]], libres.slice(0, 2)].concat(ens3.slice(0, 1)), trouve = null;
@@ -647,29 +663,44 @@
     if (s.effet === 'mixte') nom = 'production ' + de(noms[d]) + ' et gain ' + de(noms[d]);
     if (s.effet === 'moteur') { nom = d === 'action' ? 'une action' : d === 'effet' ? 'un effet permanent' : d === 'pioche' ? 'une action qui fait piocher' : 'une action qui pose des ' + noms[d].toLowerCase(); det = d === 'action' ? 'action' : d === 'effet' ? 'effet permanent' : d === 'pioche' ? 'pioche' : noms[d]; }
     if (s.effet === 'retire') { nom = d === 'prod' ? 'baisser une production des autres joueurs' : 'retirer ' + RETIRE_N[d] + ' ' + (d === 'megacredits' ? 'M€' : noms[d].toLowerCase()) + ' aux autres joueurs'; det = d === 'prod' ? 'production' : noms[d]; }
+    if (e.signe) { nom = 'gain ' + de(noms[d]) + ', ' + enBaissant(e.g); det = noms[d]; }
     if (s.effet === 'pv' && s.pv !== 'fixe') nom = 'seulement des ' + PV_NOM[s.pv];
     var q = s.req.split('-'), pi = PISTES[q[1]], rq = carteType(s).req, rn = !s.req ? '' : q[1] === 'badge' ? 'Badges' : pi.nom + ' ' + (q[0] === 'max' ? 'maximum ' : 'minimum ') + pi.bornes[{ debut: 0, milieu: 1, fin: 2 }[q[2]]];
     return { couleur: s.couleur, type: { vert: 'green', bleu: 'blue', rouge: 'red' }[s.couleur], badges: s.badges.slice(), cout: COUT_TYPE[s.tranche], tranche: s.tranche, req: rq, reqNom: rn, pv: !!s.pv, pvNom: s.pv ? PV_NOM[s.pv] : '', prod: s.effet === 'production' || s.effet === 'mixte', effet: nom, genre: s.effet, detail: det };
   }
   var BNOM = {}; BADGES.forEach(function (b) { BNOM[b[0]] = b[1]; });
 
-  // ---------- « Créer une carte qui améliore ma série » (points 415 à 421) ----------
-  // Rend { spec, type, texte, corrige: [mesures], s } ou null. avant : carte montrée juste avant ; vues : { cle: 1 } déjà montrées.
-  // Une statistique dans le vert y reste ; hors du vert, la carte ne l'éloigne jamais elle-même (une carte de plus change tous les pourcentages d'un
-  // cheveu : toléré si la couleur ne change pas). Autre idée = au moins 4 critères sur 7 différents de la précédente, dont l'effet ou les badges.
-  var CRITERES = ['couleur', 'badges', 'tranche', 'req', 'effet', 'detail', 'pv'];
+  // ---------- « Créer une carte qui améliore ma série » (points 415 à 421, puis 470 à 474) ----------
+  // idees(P, R, options) rend { liste, bloque }. liste : les cartes à proposer, la meilleure d'abord : { s, cle, spec, type, corrige, abime, rang }.
+  // rang 1 : corrige sans rien abîmer, vraiment différente des précédentes (4 critères sur 7, dont l'effet ou les badges) ; 2 : pareil, mais plus
+  // proche d'une idée déjà donnée ; 3 : fait passer une ou deux statistiques du vert à l'orange (« abime »), jamais au rouge ;
+  // seul un détail visible en Mode expert seulement peut l'être davantage (« fort »), et il est annoncé aussi. bloque : les statistiques
+  // qui écartent le plus de cartes (pour dire pourquoi il n'y a plus d'idée).
+  // Une statistique dans le vert ne guide jamais le choix : elle doit seulement y rester. Hors du vert, la carte ne l'éloigne jamais elle-même (une
+  // carte de plus change tous les pourcentages d'un cheveu : toléré si la couleur ne change pas).
+  var CRITERES = ['couleur', 'badges', 'tranche', 'req', 'effet', 'detail', 'pv'], MAX_IDEES = 10;
   function cleType(s) { return CRITERES.map(function (k) { return k === 'badges' ? s.badges.join('.') : s[k]; }).join('|'); }
-  function differente(a, b) {
+  function differente(a, b, min) {
     var d = CRITERES.filter(function (k) { return k === 'badges' ? a.badges.slice().sort().join() !== b.badges.slice().sort().join() : a[k] !== b[k]; });
-    return d.length >= 4 && (d.indexOf('effet') >= 0 || d.indexOf('badges') >= 0);
+    return d.length >= (min || 4) && (d.indexOf('effet') >= 0 || d.indexOf('badges') >= 0);
   }
-  function amelioration(P, R, o, avant, vues) {
-    if (!P.length) return null;
+  function idees(P, R, o) {
+    if (!P.length) return { liste: [], bloque: [] };
     var tout = {}; for (var k in o || {}) tout[k] = o[k]; tout.simple = false;
-    var M = mesures(P, R, tout).filter(function (m) { return !m.ignoree; });
-    return ameliorer(M, o, avant, vues || {}) || (o && o.simple ? ameliorer(M.filter(function (m) { return !m.avance; }), o, avant, vues || {}) : null);
+    var M = mesures(P, R, tout).filter(function (m) { return !m.ignoree; }), x = chercher(M, o), l = [], tol = o && o.tol;
+    // Mode normal : si les détails cachés bloquent tout, on ne regarde que les statistiques affichées.
+    if (!x.nettes.length && o && o.simple) { var y = chercher(M.filter(function (m) { return !m.avance; }), o); if (y.nettes.length) x = y; }
+    function prendre(cartes, criteres, max, rang) {
+      cartes.sort(function (a, b) { return b.z - a.z; }).forEach(function (c) {
+        if (max <= 0 || l.length >= MAX_IDEES || !l.every(function (i) { return differente(c.s, i.s, criteres); })) return;
+        var type = carteType(c.s), fort = false; max--;
+        l.push({ s: c.s, cle: c.cle, spec: specDe(c.s), type: type, rang: rang, corrige: c.bon.sort(function (a, b) { return poidsDe(b) * gravite(b) - poidsDe(a) * gravite(a); }), abime: M.filter(function (m) { var e = effetDe(m, type, tol) || {}; if (e.interdit && !e.leger) fort = true; return e.interdit; }), fort: fort });
+      });
+    }
+    prendre(x.nettes, 4, MAX_IDEES, 1); prendre(x.nettes, 3, MAX_IDEES, 2); prendre(x.legeres, 4, 3, 3);
+    return { liste: l, bloque: M.filter(function (m) { return x.bloque[m.id]; }).sort(function (a, b) { return x.bloque[b.id] - x.bloque[a.id]; }).slice(0, 3) };
   }
-  // Effet d'une carte de plus sur une statistique : { interdit, gain, corrige }.
+  // Effet d'une carte de plus sur une statistique : { gain, corrige }, { interdit, leger, perte } ou null (rien). leger : du vert à l'orange.
   function effetDe(m, c, tol) {
     var compte = !m.compte || m.compte(c), apport, serie, N = m.N + un(compte), t, ref;
     if (m.moyenne) {
@@ -677,17 +708,21 @@
       var x = m.moyenne(c); serie = m.med ? mediane(m.valeurs.concat([x]).sort(function (a, b) { return a - b; })) : (m.serie * m.N + x) / N; apport = true; ref = borner(serie, m.min, m.max); t = tolerance(ref, tol);
     } else { var v = m.val(c); serie = N ? (m.cnt + v) * 100 / N : 0; apport = v !== 0 || (!!m.compte && compte && m.bloc !== 'cout'); ref = borner(serie, m.min, m.max); t = tolerance(ref, tol, N); }
     var a0 = Math.abs(m.ecart), a1 = Math.abs(serie - ref), ok1 = a1 <= t.vert + 1e-9;
-    if (m.verdict === 'ok') return ok1 ? null : { interdit: true };
+    if (m.verdict === 'ok') return ok1 ? null : { interdit: true, leger: a1 <= t.orange + 1e-9, perte: poidsDe(m) * (a1 - a0) / m.tol.vert };
     if ((apport && a1 > a0 + 1e-9) || (m.verdict === 'warn' && a1 > t.orange + 1e-9)) return { interdit: true };
     return { gain: poidsDe(m) * (a0 - a1) / m.tol.vert, corrige: apport && a1 < a0 - 1e-9 };
   }
-  function ameliorer(M, o, avant, vues) {
-    var ch = choix(M, o, M.map(function () { return false; })), tol = o && o.tol, cache = {}, pool = {};
+  function chercher(M, o) {
+    var ch = choix(M, o, M.map(function () { return false; })), tol = o && o.tol, cache = {}, r = { nettes: [], legeres: [], bloque: {} };
     function juger(s) {
       var k = cleType(s); if (cache[k] !== undefined) return cache[k];
-      var c = carteType(s), z = 0, bon = [], non = 0;
-      M.forEach(function (m) { var e = effetDe(m, c, tol); if (!e) return; if (e.interdit) { non++; return; } z += e.gain; if (e.corrige) bon.push(m); });
-      if (!non && bon.length) pool[k] = { s: s, z: z, bon: bon, cle: k };
+      var c = carteType(s), z = 0, bon = [], non = 0, legers = 0, perte = 0;
+      M.forEach(function (m) {
+        var e = effetDe(m, c, tol); if (!e) return;
+        if (e.interdit) { non++; r.bloque[m.id] = (r.bloque[m.id] || 0) + 1; if (e.leger) { legers++; perte += e.perte; } return; }
+        z += e.gain; if (e.corrige) bon.push(m);
+      });
+      if (bon.length && z - perte > 0 && (!non || (legers === non && non <= 2))) (non ? r.legeres : r.nettes).push({ s: s, z: z - perte, bon: bon, cle: k });
       return (cache[k] = z - 1000 * non);
     }
     // Pour chaque effet, la meilleure carte autour (badges, coût, prérequis, PV), critère par critère.
@@ -702,11 +737,7 @@
         }
       });
     }); });
-    var l = Object.keys(pool).map(function (k) { return pool[k]; }).filter(function (x) { return x.z > 0 && (!avant || differente(x.s, avant)); });
-    var neuves = l.filter(function (x) { return !vues[x.cle]; }); if (neuves.length) l = neuves;   // jamais deux fois la même tant qu'il en reste
-    if (!l.length) return null;
-    var x = l.reduce(function (a, b) { return b.z > a.z + 1e-9 ? b : a; }), spec = specDe(x.s);
-    return { s: x.s, cle: x.cle, spec: spec, type: carteType(x.s), texte: phrase({ n: 1, spec: spec, specs: [spec] }), corrige: x.bon.sort(function (a, b) { return poidsDe(b) * Math.abs(b.ecart) / b.tol.vert - poidsDe(a) * Math.abs(a.ecart) / a.tol.vert; }) };
+    return r;
   }
 
   // ---------- Note sur 10, problèmes et risques (points 390, 392, 394 et 426) ----------
@@ -719,8 +750,8 @@
   }
   // 1 dans le vert, puis de 1 à 0 en traversant l'orange, 0 dans le rouge.
   function scoreDe(m) { var a = Math.abs(m.ecart); return m.verdict === 'ok' ? 1 : m.verdict === 'bad' ? 0 : 1 - (a - m.tol.vert) / (m.tol.orange - m.tol.vert); }
-  // 394 : trop de paramètres globaux = partie trop courte, sans garde-fou : compte double.
-  function perteDe(m) { return poidsDe(m) * (1 - scoreDe(m)) * (m.bloc === 'param' && m.ecart > 0 ? 2 : 1); }
+  // 455 : trop de paramètres globaux compte comme le reste ; le danger est dit dans les risques (« Partie trop courte »).
+  function perteDe(m) { return poidsDe(m) * (1 - scoreDe(m)); }
   function gravite(m) { return m.verdict === 'ok' || m.ignoree ? 0 : Math.min(4, Math.abs(m.ecart) / m.tol.vert); }
   // sens : −1 (surtout des manques) à +1 (surtout des excès).
   function note(M) {
@@ -730,13 +761,13 @@
   }
   function problemes(M, n) {
     var vus = {}, l = M.filter(function (m) { return poidsDe(m) && m.verdict !== 'ok'; });
-    function force(m) { return poidsDe(m) * gravite(m) * (m.bloc === 'param' && m.ecart > 0 ? 2 : 1); }
+    function force(m) { return poidsDe(m) * gravite(m); }
     // Un détail ne répète pas sa ligne mère ; une seule ligne pour la pioche et une seule pour les coûts par badge.
     return l.sort(function (a, b) { return force(b) - force(a); }).filter(function (m) { var k = m.mere || (/^(pioche|coutbadge)$/.test(m.bloc) ? m.bloc : m.id); if (vus[k]) return false; vus[k] = 1; return true; }).slice(0, n || 3);
   }
   function nomBas(m) { return m.nom.charAt(0).toLowerCase() + m.nom.slice(1); }
   function liste(l) { return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]; }
-  // Les onze risques validés par Julien (392, 397). { id, titre, texte, stats: [identifiants], force }
+  // Les onze risques validés par Julien (392, 397), plus les cartes mortes (452, 455). { id, titre, texte, stats: [identifiants], force }
   function risques(M, tol, n) {
     var q = parId(M), out = [];
     function g(id) { return q[id] ? gravite(q[id]) * (q[id].ecart > 0 ? 1 : -1) : 0; }
@@ -772,10 +803,13 @@
     // 10 : coûts par badge (au moins 3 cartes : en dessous, une moyenne ne veut rien dire).
     var cb = BADGES.map(function (b) { return q['cb:' + b[0]]; }).filter(function (m) { return m && m.N >= 3 && gravite(m); }).sort(function (a, b) { return gravite(b) - gravite(a); })[0];
     if (cb) dire('couts', 2, gravite(cb), 'Coûts inhabituels', 'Tes cartes ' + cb.nom + ' coûtent ' + fr1(cb.serie) + ' M€ en moyenne, ' + officiel(cb) + ' dans le jeu : les habitués seront surpris.', [cb.id]);
-    // 11 : prérequis.
-    var rd = pire(['r:min', 'r:max'], 1)[0], rm = pire(['r:min', 'r:max'], -1)[0];
-    if (rd && (!rm || rd.f >= rm.f)) dire('prerequis', 2, rd.f, 'Prérequis trop durs', 'Trop de cartes avec un ' + nomBas(rd.m) + ' : elles resteront longtemps injouables en main.', [rd.m.id]);
+    // 11 : prérequis minimum : la carte attend en main, mais finit par se jouer : risque léger.
+    var rd = pire(['r:min'], 1)[0], rm = pire(['r:min', 'r:max'], -1)[0];
+    if (rd && (!rm || rd.f >= rm.f)) dire('prerequis', 1, rd.f, 'Prérequis trop durs', 'Trop de cartes avec un prérequis minimum : elles resteront longtemps en main avant d’être jouables.', ['r:min']);
     else if (rm) dire('prerequis', 2, rm.f, 'Prérequis trop mous', 'Pas assez de cartes avec un ' + nomBas(rm.m) + ' : trop de cartes se jouent à n’importe quel moment.', [rm.m.id]);
+    // 12 : prérequis maximum dépassé = carte morte. Plus grave quand il se ferme tôt.
+    var mo = [['r:max', 1], ['m:max-debut', 1.5], ['m:max-milieu', 1.25], ['m:max-fin', 0.75]].map(function (x) { return { id: x[0], f: g(x[0]) * x[1] }; }).filter(function (x) { return x.f > 0; }).sort(function (a, b) { return b.f - a.f; })[0];
+    if (mo) dire('mortes', 3, mo.f, 'Cartes mortes en fin de partie', 'Trop de prérequis maximum' + ({ 'm:max-debut': ' de début de partie', 'm:max-milieu': ' de milieu de partie', 'm:max-fin': ' de fin de partie' }[mo.id] || '') + ' : une fois le maximum dépassé, ces cartes ne se jouent plus jamais.', [mo.id]);
     return out.sort(function (a, b) { return b.force - a.force; }).slice(0, n || 3);
   }
 
@@ -790,10 +824,10 @@
   function phrase(g) {
     var s = g.spec, n = g.n, d = [], eff = s.effet;
     g.specs.forEach(function (x) { if (x.detail && d.indexOf(x.detail) < 0) d.push(x.detail); });
-    if (d.length > 1) eff = { production: 'une production', ressources: 'un gain', retire: 'retirer aux autres', moteur: 'une action ou un effet' }[s.genre] + ' (' + d.join(', ') + ')';
+    if (d.length > 1) eff = { production: 'une production', ressources: 'un gain', retire: 'retirer aux autres', moteur: 'une action ou un effet' }[s.genre.replace(/^moins_.*/, 'ressources')] + ' (' + d.join(', ') + ')' + (s.genre.indexOf('moins_') ? '' : ', ' + enBaissant(s.genre.slice(6)));
     var b = s.badges.filter(function (t) { return t !== 'event'; }).map(function (t) { return BNOM[t]; });
     return pl(n, 'carte') + ' ' + { vert: 'verte', bleu: 'bleue', rouge: 'rouge' }[s.couleur] + (n > 1 ? 's' : '') + (b.length ? ' ' + b.join(' + ') : s.couleur === 'rouge' ? '' : ' sans badge') + ', ' + TRANCHES[s.tranche][2] + ', ' + eff + (s.pv && s.genre !== 'pv' ? ' + ' + s.pvNom : '') + (s.reqNom ? ', prérequis : ' + (/^V/.test(s.reqNom) ? s.reqNom : s.reqNom.charAt(0).toLowerCase() + s.reqNom.slice(1)) : '');
   }
 
-  window.TMSerieConseils = { TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, amelioration: amelioration, differente: differente, effetDe: effetDe, note: note, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };
+  window.TMSerieConseils = { TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, idees: idees, differente: differente, effetDe: effetDe, note: note, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };
 })();

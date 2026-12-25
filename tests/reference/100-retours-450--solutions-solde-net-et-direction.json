@@ -1,0 +1,35 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calcul": {
+   "avant": {
+    "compenser": "Créer 11 cartes qui baissent l’oxygène de 1 cran",
+    "crans": 18,
+    "retirer": 12
+   },
+   "creees": [
+    true,
+    true,
+    "ok"
+   ],
+   "deplacer": [
+    [
+     "Déplacer le prérequis minimum de début de partie de 34 cartes : le monter vers le milieu de partie (exemple : température −12 °C au lieu de −24 °C)",
+     "m:min-debut 42 → 8, m:min-milieu 0 → 34"
+    ]
+   ],
+   "echanges": 0,
+   "retirerOu": [
+    [
+     "Retirer le prérequis minimum de début de partie de 62 cartes, ou le monter vers le milieu de partie (exemple : température −12 °C au lieu de −24 °C)",
+     "m:min-debut 70 → 8"
+    ]
+   ],
+   "troisBaissent": {
+    "compenser": "Créer 8 cartes qui baissent l’oxygène de 1 cran",
+    "crans": 15,
+    "retirer": 9
+   }
+  }
+ }
+}

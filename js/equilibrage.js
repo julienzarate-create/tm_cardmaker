@@ -1369,6 +1369,7 @@ function analyzeCurrentCard() {
   var src = { b64: null, text: currentCardText() };
   // Point 126 : Claude commente le résultat du site (avis extérieur), au lieu de le refaire.
   var sum = siteSummary(); if (sum) src.text = (src.text ? src.text + '\n\n' : '') + sum;
+  if (TE() && TE().notePrerequis) src.text += '\n\n' + TE().notePrerequis();   // point 460
   // Points 325 et 339 : les cartes officielles proches, avec leurs vraies données (les mêmes que pour l'« Avis ChatGPT »).
   var ch = window.TMProches ? TMProches.trois() : null;
   if (ch) { src.text = (src.text ? src.text + '\n\n' : '') + TMProches.consigneProches(ch); src.proches = ch; }

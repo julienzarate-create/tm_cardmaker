@@ -14,10 +14,10 @@
     "Solutions écartées (1)"
    ],
    [
-    "{\"B\":{\"sans:plant\":1}}",
+    "{\"B\":{\"sans:plant\":{\"e\":47.188106011635426}}}",
     false
    ],
-   "Plante | limite : 1,5 carte | Trop : +47,2 pts | encore 41,4 pts pour passer au vert | 15 cartes, 57,7 %, officiel 8,1 à 10,5 % | Retirer ce badge de 11 cartes | ignorer"
+   "Plante | limite : 1,5 carte | Trop : +47,2 pts | encore 41,4 pts pour passer au vert | 15 cartes, 57,7 %, officiel 8,1 à 10,5 % | Solution écartée | ignorer"
   ],
   "mere": [
    [
@@ -73,7 +73,7 @@
    "{}"
   ],
   "resume": [
-   "À faire en premier | 26 statistiques sur 51 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Changer le badge Plante en Science sur 1 carte | Créer 13 cartes avec des PV"
+   "À faire en premier | 26 statistiques sur 51 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Créer 13 cartes avec des PV | Créer 13 cartes à 0-9 M€"
   ]
  }
 }

@@ -243,6 +243,20 @@
     }).catch(function (e) { console.warn('[TM]', e); });
     _enCours = fin; return fin;
   }
+  // Point 465 : change un champ du fond d'une carte (fn(fond)), ouverte dans l'éditeur ou non. Le dessin ne change pas : la vignette, la coche verte et
+  // l'image déjà exportée restent bonnes ; le RAW déjà exporté, lui, n'a pas ce champ.
+  function modifierFond(id, fn) {
+    if (id === courant && aLayers.dragdropdiv0) { fn(aLayers.dragdropdiv0); drawProject(); saveToHistory(); if (typeof autoSaveImmediately === 'function') autoSaveImmediately(); return enregistrer(true); }
+    var fin = _enCours.then(function () { return lire('cartes', id); }).then(function (r) {
+      var cal = r && r.json ? JSON.parse(r.json) : [], fond = cal.filter(function (l) { return l && l.type === 'base'; })[0]; if (!fond) return;
+      fn(fond); var h = empreinte(JSON.stringify(cal));
+      if (r.expImage && r.expImage === r.h) r.expImage = h;
+      if (r.p) r.p.raw = false;
+      r.json = JSON.stringify(cal); r.h = h; r.modifie = maintenant();
+      return ecrire('cartes', r).then(notifier);
+    }).catch(function (e) { console.warn('Mes cartes : enregistrement impossible', e); if (window.TMMemoire) TMMemoire.echec(e); });
+    _enCours = fin; return fin;
+  }
   // Point 317 : une carte vient de passer en « Carte validée » (js/dossier-backup.js en écrit une copie sur le disque).
   function vientDEtreValidee(fiche) { try { document.dispatchEvent(new CustomEvent('tm-carte-validee', { detail: fiche })); } catch (e) { console.warn('[TM]', e); } }
   // Prévient la bande des cartes (js/series.js) qu'une fiche a changé.
@@ -340,6 +354,7 @@
     return enregistrer(true).then(function () { return dernierNumero(num0.serie || '', sc0 && sc0.id); }).then(function (m) { dernier = m; }).then(function () {
       var num = window.TMNum ? TMNum.etat() : {}, tete = cal[0] || {};
       var garde = cal.filter(function (l, i) { return i === 0 || !estImage(l); });
+      garde.forEach(function (l) { delete l._horsCompte; });   // point 465 : choix fait pour la carte d'origine
       resetProject(false);
       if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
       loadFrom(garde, false);
@@ -758,6 +773,6 @@
     preparer: function (id) { ouverture = id; _perdues = 0; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
     ecrireSerie: function (s) { return ecrire('series', s).then(chargerSeries); }, effacerSerie: function (id) { return effacer('series', id).then(chargerSeries); },
     serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, nettoyerImages: nettoyerImages, renumeroter: renumeroter, dernierNumero: dernierNumero,
-    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee, signer: signer, devalider: devalider,
+    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee, signer: signer, devalider: devalider, modifierFond: modifierFond,
     pastillesHtml: pastillesHtml, NOMS_P: NOMS_P };
 })();

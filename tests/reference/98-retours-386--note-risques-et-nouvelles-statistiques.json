@@ -2,7 +2,7 @@
  "erreursJs": [],
  "resultat": {
   "asymetrie": [
-   5,
+   7.5,
    7.5
   ],
   "expert": [
@@ -59,17 +59,17 @@
    "Cartes Science qui piochent | limite : 1,5 carte | Pas assez | Créer 3 cartes qui font piocher | ignorer",
    "Coût moyen | Trop | Baisser de 3 M€ le coût de 81 cartes | ignorer",
    "Coût médian | OK | ignorer",
-   "dont début de partie | limite : 1,5 carte | Trop | Retirer ou déplacer ce prérequis sur 3 cartes | ignorer",
-   "dont milieu de partie | Trop | Retirer ou déplacer ce prérequis sur 16 cartes | ignorer",
-   "dont fin de partie | limite : 1,5 carte | Trop | Retirer ou déplacer ce prérequis sur 4 cartes | ignorer",
+   "dont début de partie | limite : 1,5 carte | Trop | Retirer ce prérequis de 3 cartes | ignorer",
+   "dont milieu de partie | Trop | Retirer ce prérequis de 16 cartes | ignorer",
+   "dont fin de partie | limite : 1,5 carte | Trop | Retirer ce prérequis de 4 cartes | ignorer",
    "dont début de partie | limite : 1,5 carte | Pas assez | Créer 2 cartes | ignorer",
    "dont milieu de partie | limite : 1,5 carte | Pas assez | Créer 6 cartes | ignorer"
   ],
   "tete": [
-   "Note de la série | 3,1 / 10 | surtout des manques | surtout des excès | À 10 % de tolérance. Les statistiques les plus importantes comptent plus ; celles que tu ignores ne comptent pas.",
+   "Note de la série | 3,4 / 10 | surtout des manques | surtout des excès | À 10 % de tolérance. Les statistiques les plus importantes comptent plus ; celles que tu ignores ne comptent pas.",
    "Les 3 plus gros problèmes | Paramètre Oxygène : trop (18 crans, officiel 5,4 crans). Retirer 12 crans. | Total de PV par carte : pas assez (0,25 PV par carte, officiel 0,58 PV par carte). Ajouter 47 PV en tout. | Production de M€ par carte : pas assez (0,14 par carte, officiel 0,24 par carte). Il manque 14 de production de M€.",
    "Les 3 plus gros risques | Partie trop courte. Trop de crans (température et oxygène) : 45 crans, il en faudrait 31. La partie finira en moins de générations, et rien dans le jeu ne la freine. | Trop peu de pioche. Un joueur Science ne retrouvera pas son moteur de cartes, et les mains se videront vite. | Moteur difficile à lancer. Trop de cartes chères et pas assez de production de M€ : les premières générations seront bloquées.",
-   "À faire en premier | 9 statistiques sur 52 sont dans le vert. | Retirer le badge Plante de 16 cartes | Créer 63 cartes qui gagnent des ressources | Retirer ou déplacer le prérequis minimum de milieu de partie de 16 cartes"
+   "À faire en premier | 9 statistiques sur 52 sont dans le vert. | Retirer le badge Plante de 16 cartes | Créer 63 cartes qui gagnent des ressources | Retirer le prérequis minimum de milieu de partie de 16 cartes"
   ]
  }
 }

@@ -333,7 +333,8 @@
   }
   function avis() {
     var c = etat('claude'), g = etat('gpt'), bons = [['claude', c], ['gpt', g]].every(function (x) { var l = x[1].has && !x[1].stale && !x[1].busy ? resume(x[0]) : null; return l && !l.length; });
-    ecrire(el('zr-avis'), bons ? '<div class="zr-ligne">' + verdict('claude', 'Validé par Claude et ChatGPT', 'zr-ok', 'Ouvrir l’avis complet de Claude') + verdict('gpt', 'Voir l’avis de ChatGPT', 'zr-vieux') + '</div>' : ligneAvis('claude') + ligneAvis('gpt'));
+    var al = TMErgo.alertePrerequis ? TMErgo.alertePrerequis() : ''; al = al ? '<div class="zr-err zr-prereq">' + esc(al) + '</div>' : '';   // point 460
+    ecrire(el('zr-avis'), al + (bons ? '<div class="zr-ligne">' + verdict('claude', 'Validé par Claude et ChatGPT', 'zr-ok', 'Ouvrir l’avis complet de Claude') + verdict('gpt', 'Voir l’avis de ChatGPT', 'zr-vieux') + '</div>' : ligneAvis('claude') + ligneAvis('gpt')));
     ['claude', 'gpt'].forEach(function (k) { TMProches.lier(q('.zr-ligne[data-ia="' + k + '"]'), synthese(k)); });   // point 254
   }
 

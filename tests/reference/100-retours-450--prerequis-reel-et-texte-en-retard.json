@@ -1,0 +1,38 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cas": {
+   "alerte": "Avant de demander un avis : la description parle de « −20 °C » et le texte d’ambiance parle de « −20 °C », mais ce n’est pas le prérequis de la carte. Corrige le texte ou le prérequis.",
+   "avisPerime": true,
+   "badges": [],
+   "badgesFaux": [
+    "la description : 2 badges Science"
+   ],
+   "change": [
+    "la description : −20°C",
+    "le texte d’ambiance : −20 °C"
+   ],
+   "juste": [],
+   "mauvaisSens": [
+    "la description : 5% d’oxygène"
+   ],
+   "max": [],
+   "note": "PRÉREQUIS RÉEL DE LA CARTE (encadré du haut, seul valable) : aucun.\nTEXTE EN RETARD : la description parle de « −20 °C » ; le texte d’ambiance parle de « −20 °C », ce n’est pas (ou plus) le prérequis de la carte.",
+   "noteJuste": "PRÉREQUIS RÉEL DE LA CARTE (encadré du haut, seul valable) : Nécessite une température d’au moins -20°C.",
+   "oceans": [],
+   "retire": [
+    "la description : −20 °C",
+    "le texte d’ambiance : −20 °C"
+   ],
+   "vide": [
+    [],
+    "",
+    "PRÉREQUIS RÉEL DE LA CARTE (encadré du haut, seul valable) : aucun."
+   ]
+  },
+  "regle": true,
+  "visible": [
+   "Avant de demander un avis : le texte d’ambiance parle de « −20 °C », mais ce n’est pas le prérequis de la carte. Corrige le texte ou le prérequis."
+  ]
+ }
+}

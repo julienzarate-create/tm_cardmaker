@@ -1,0 +1,41 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancien": [
+   false,
+   true
+  ],
+  "annule": false,
+  "apres": [
+   true,
+   "{}",
+   {
+    "coches": 0,
+    "filtres": 0,
+    "ignorees": 0,
+    "tolerance": "10"
+   },
+   {
+    "pastilles": [],
+    "visibles": 26
+   }
+  ],
+  "nettement": [
+   true,
+   [
+    "Revenue : l’écart a changé depuis ton refus."
+   ]
+  ],
+  "peu": false,
+  "question": [
+   "Recommencer l’analyse de cette série ? | Ce qui sera effacé : | • les solutions refusées (« Impossible / je ne veux pas ») ; | • toutes les cases « ignorer », même celles cochées d’office (cités, tuiles spéciales, forêts, gains) ; elles sont communes à toutes tes séries ; | • les solutions cochées ; | • le filtre de la bande. | Tes cartes, la tolérance, la Vue simplifiée et les cartes exclues d’un compte ne changent pas."
+  ],
+  "refusee": [
+   false,
+   [
+    "Solutions écartées (1)"
+   ]
+  ],
+  "refuseeEncore": false
+ }
+}

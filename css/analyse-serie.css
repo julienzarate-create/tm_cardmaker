@@ -6,7 +6,13 @@ body #serie-overlay { z-index: 1100; }
 #serie-overlay.sr-dock { inset: 0; padding: 0; display: block; background: #000a; }
 #serie-overlay.sr-dock.hidden { display: none; }
 #serie-overlay.sr-dock .modal { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; padding: 14px 22px; box-sizing: border-box; }
-body #sr-retour { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1050; width: auto; padding: 12px 26px; font-size: 16px; box-shadow: 0 0 0 2px #000, 0 10px 30px #000c; }
+/* 456 à 458 : onglet ▲ pour remonter l'analyse, comme la flèche qui replie la colonne de gauche (.pli-colonne). */
+body #sr-retour { position: fixed; left: 50%; bottom: 0; z-index: 1050; display: flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 64px; height: 20px; margin: 0; padding: 0 12px; border-radius: 6px 6px 0 0; transform: translateX(-50%); }
+#sr-body #sr-baisser { min-width: 34px; padding-left: 9px; padding-right: 9px; }
+#serie-overlay.sr-dock.sr-descend .modal { animation: sr-glisse .24s ease-in forwards; } #serie-overlay.sr-dock.sr-monte .modal { animation: sr-glisse .24s ease-out reverse; } #serie-overlay.sr-descend, #serie-overlay.sr-monte { overflow: hidden; }
+@keyframes sr-glisse { to { transform: translateY(100%); } }
+/* 463 : discret, au bout de la barre, à gauche de la croix de la fenêtre. */
+#sr-body .sr-reprise { width: auto; margin: 0 40px 0 auto; padding: 2px 0; border: 0; background: none; box-shadow: none; color: #C9C2B5; font: 500 13px Barlow, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } #sr-body .sr-reprise:hover { color: #fff; }
 body #sr-body { font: 500 14px/1.45 Barlow, sans-serif; color: #E9E4DA; }
 #sr-body .sr-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 8px; }
 #sr-body .sr-top label { display: inline-flex; align-items: center; gap: 8px; margin: 0; } #sr-body .sr-top select { width: auto; } #sr-body .sr-top .btn, #sr-body .sr-top .as-btn { width: auto; margin: 0; }
@@ -90,6 +96,10 @@ body .modal #sr-body p { color: inherit; font-size: 14px; } body .modal #sr-body
 #sr-body .sr-img { border-top: 1px solid #ffffff14; padding: 6px 0; } #sr-body .sr-img.ko { border-left: 3px solid #e5533d; padding-left: 6px; } #sr-body .sr-imgh { font-size: 13px; margin-bottom: 4px; }
 #sr-body .sr-imgf { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; align-items: center; } #sr-body .sr-imgf label { display: inline-flex; align-items: center; gap: 4px; margin: 0; } #serie-overlay .sr-imgf input.sr-cout { width: 52px; padding: 2px 5px; display: inline-block; } #sr-body .sr-imgf select, #sr-body .sr-chip select { width: auto; font-size: 12px; max-width: 170px; }
 #sr-body .sr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; } #sr-body .sr-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; padding: 2px 4px; } #sr-body .sr-chip.ko { background: #e5533d1f; } #sr-body .sr-chip img { height: 30px; width: auto; max-width: 50px; background: #ccc; border-radius: 3px; } #sr-body .sr-n { font-size: 11px; color: #C9C2B5; }
-body #sr-retour small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; }
+body #sr-retour small { font-size: 12px; font-weight: 600; }
+/* 465 : cartes d'une solution, à sortir d'un compte. */
+#sr-body .sr-cl { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 4px 0; border-top: 1px solid #ffffff14; font-size: 13px; } #sr-body .sr-cartes { margin-top: 6px; font-size: 13px; }
+#sr-body .sr-hors { width: auto; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: #C9C2B5; font: 500 12px/1.3 Barlow, sans-serif; text-align: right; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } #sr-body .sr-hors:hover { color: #fff; }
+#sr-body .sr-revenue { display: block; margin-top: 4px; color: #ffd23c; font-size: 12.5px; } #sr-body .sr-puce.orange { background: #d9680066; } body .modal #sr-body .sr-si-note { font-size: 16px; }
 @media (max-width: 1500px) { #sr-body .sr-tete4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } #sr-body .sr-solus { grid-template-columns: minmax(0, 1fr) 360px; } }
 @media (max-width: 1100px) { #sr-body .sr-tete4, #sr-body .sr-deux, #sr-body .sr-aide-l { grid-template-columns: 1fr; } #sr-body .sr-solus { grid-template-columns: 1fr; } #sr-body .sr-si { position: static; max-height: none; order: -1; } #serie-overlay.sr-dock .modal { padding: 12px; } #serie-overlay.sr-dock #sr-tete { top: -12px; } }

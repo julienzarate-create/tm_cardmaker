@@ -1,0 +1,60 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": [
+   "Retirer 2 crans d’oxygène sur 2 cartes",
+   "Oxygène | limite : 1,5 cran | 1 carte exclue du compte | Trop : +3,1 crans | encore 1,6 cran pour passer au vert | 4 crans, il en faudrait 0 à 1 (0,15 par carte, officiel 0,02 à 0,03) | Retirer 2 crans | ignorer",
+   [
+    [
+     "BOIS",
+     [
+      "g:oxygene"
+     ],
+     false
+    ]
+   ]
+  ],
+  "apresF5": "Oxygène | limite : 1,5 cran | 1 carte exclue du compte | Trop : +3,1 crans | encore 1,6 cran pour passer au vert | 4 crans, il en faudrait 0 à 1 (0,15 par carte, officiel 0,02 à 0,03) | Retirer 2 crans | ignorer",
+  "avant": [
+   "Retirer 3 crans d’oxygène sur 3 cartes",
+   "Oxygène | limite : 1,5 cran | Trop : +4,1 crans | encore 2,6 crans pour passer au vert | 5 crans, il en faudrait 0 à 1 (0,19 par carte, officiel 0,02 à 0,03) | Retirer 3 crans | ignorer"
+  ],
+  "cartes": [
+   "BOIS B21 | Ne pas compter comme : monte l’oxygène",
+   "LABORATOIRE DE BOTANIQUE B10 | Ne pas compter comme : monte l’oxygène",
+   "PRAIRIE 1 B11 | Ne pas compter comme : monte l’oxygène",
+   "PRAIRIE 2 B12 | Ne pas compter comme : monte l’oxygène",
+   "PRAIRIE 3 B13 | Ne pas compter comme : monte l’oxygène"
+  ],
+  "courante": [
+   [
+    "g:oxygene",
+    "b:plant"
+   ],
+   [
+    "g:oxygene",
+    "b:plant"
+   ]
+  ],
+  "exclues": [
+   "Cartes exclues d’un compte (2) | BOIS B21 | exclue du compte : monte l’oxygène | Recompter | BOIS B21 | exclue du compte : badge Plante | Recompter"
+  ],
+  "recomptee": [
+   "Retirer 3 crans d’oxygène sur 3 cartes",
+   [
+    [
+     "BOIS",
+     [
+      "b:plant"
+     ],
+     false
+    ]
+   ]
+  ],
+  "resteCompte": [
+   0,
+   1,
+   1
+  ]
+ }
+}

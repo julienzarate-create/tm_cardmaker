@@ -463,6 +463,49 @@ E.jeuSig = function () {
 };
 // Un avis porte-t-il encore sur la carte affichée ? sig : signature rangée avec lui ; ancien : fonction qui rend l'ancienne.
 E.memeJeu = function (sig, ancien) { return /^J1:/.test(sig || "") ? sig === E.jeuSig() : sig === ancien(); };
+// Point 460 (25 décembre) : le prérequis de la carte est celui de l'encadré du haut. Un texte (description, effet, ambiance) peut encore citer un
+// prérequis retiré ou changé : → [{ ou, cite }], vide si tout concorde. Ambiance : seulement une température de la piste ou un taux
+// d'oxygène ou de Vénus. « Si la température est de… » est une condition d'effet, pas un prérequis.
+var PHRASE_REQ = /n[ée]cessit|pr[ée]requis|requi(?:s|ert)|doit (?:être|avoir)|ait atteint|ou plus|ou moins|au moins|au plus|(?:min|max)imum/i, PHRASE_COND = /(?:^|[^a-zà-ü])s(?:i|['’]ils?)[^a-zà-ü]/i, PHRASE_GAIN = /augment|[ée]l[eè]v|baiss|diminu|r[ée]dui/i, PHRASE_FERME = /n[ée]cessit|doit [êe]tre|ait atteint/i, NOMBRE_FR = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9 };
+function sansAccents(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+function reqCites(phrase, ambiance) {
+  var l = [], t = phrase.replace(/[−–]/g, "-"), re, m, n;
+  function dit(par, val, cite) { l.push({ par: par, val: val, max: /ou moins|au plus|maximum/i.test(t), min: /ou plus|au moins|minimum|ait atteint/i.test(t), cite: cite.trim().replace(/^-/, "−") }); }
+  if (!ambiance && (!PHRASE_REQ.test(t) || PHRASE_COND.test(t) || (PHRASE_GAIN.test(t) && !PHRASE_FERME.test(t)))) return l;
+  re = /([+-]?\s?\d+)\s*°\s*C?/gi; while ((m = re.exec(t))) { n = Number(m[1].replace(/\s/g, "")); if (n >= -30 && n <= 8 && n % 2 === 0) dit("temperature", n, m[0]); }
+  re = /(\d+)\s*%\s*d['’]\s*oxyg[èe]ne/gi; while ((m = re.exec(t))) if (Number(m[1]) <= 14) dit("oxygen", Number(m[1]), m[0]);
+  if (!ambiance && (m = /oxyg[èe]ne[^.%]*?(\d+)\s*%/i.exec(t)) && !/%\s*d['’]\s*oxyg/i.test(t)) dit("oxygen", Number(m[1]), m[1] + " % d’oxygène");
+  if ((m = /v[ée]nus[^.%]*?(\d+)\s*%/i.exec(t) || /(\d+)\s*%\s*(?:de|pour|sur)\s*v[ée]nus/i.exec(t)) && Number(m[1]) <= 30) dit("venus", Number(m[1]), "Vénus à " + m[1] + " %");
+  if (ambiance) return l;
+  m = /(\d+|une?|deux|trois|quatre|cinq|six|sept|huit|neuf)\s+(?:tuiles?\s+)?oc[ée]ans?/i.exec(t); if (m) dit("ocean", NOMBRE_FR[m[1].toLowerCase()] || Number(m[1]), m[0]);
+  re = /(\d+|une?|deux|trois|quatre|cinq|six)\s+badges?\s+([a-zà-ü]+)/gi; while ((m = re.exec(t))) if (!/diff[ée]rent/i.test(m[2])) dit("badge:" + sansAccents(m[2]).replace(/s$/, ""), NOMBRE_FR[m[1].toLowerCase()] || Number(m[1]), m[0]);
+  return l;
+}
+E.prerequisCites = function () {
+  var box = reqBoxLayer(), max = !!box && src(box) === "max_big", vrais = (box ? reqIcons(box) : []).map(function (l) {
+    var s = src(l), c = cat(l), n = l._sm && l._sm.x === "0" ? 0 : nOf(l); return c === "globalparameters" ? { par: s, val: gpValue(l) } : c === "tags" ? { par: "badge:" + sansAccents(tagName(s)).replace(/s$/, ""), val: n } : { par: s, val: n };
+  });
+  var t = E.cardTexts(), vus = {}, out = [];
+  [["la description", t.description], ["le texte d’effet", t.effects.join(". ")], ["le texte d’ambiance", t.flavor]].forEach(function (x) {
+    var ambiance = x[0] === "le texte d’ambiance";
+    aPlat(x[1]).split(/[.;!?]\s+|\.$/).forEach(function (p) { reqCites(p, ambiance).forEach(function (r) {
+      var bon = vrais.some(function (v) { return v.par === r.par && v.val === r.val && (ambiance || r.min === r.max || r.max === max); }), k = x[0] + r.par + r.val;
+      if (!bon && !vus[k]) { vus[k] = 1; out.push({ ou: x[0], cite: r.cite }); }
+    }); });
+  });
+  return out;
+};
+// Ce que lisent les deux avis : le prérequis réel, et les textes en retard sur lui.
+E.notePrerequis = function () {
+  var q = {}, d = []; try { q = E.balanceInput().r.requirement || {}; d = E.prerequisCites(); } catch (e) { console.warn("[TM]", e); }
+  return "PRÉREQUIS RÉEL DE LA CARTE (encadré du haut, seul valable) : " + (q.kind && q.kind !== "none" ? q.label || "voir l’icône" : "aucun") + "." +
+    (d.length ? "\nTEXTE EN RETARD : " + d.map(function (x) { return x.ou + " parle de « " + x.cite + " »"; }).join(" ; ") + ", ce n’est pas (ou plus) le prérequis de la carte." : "");
+};
+// Avertissement affiché au-dessus des boutons d'avis ("" si tout concorde).
+E.alertePrerequis = function () {
+  var d = []; try { d = E.prerequisCites(); } catch (e) { console.warn("[TM]", e); }
+  return d.length ? "Avant de demander un avis : " + d.map(function (x) { return x.ou + " parle de « " + x.cite + " »"; }).join(" et ") + ", mais ce n’est pas le prérequis de la carte. Corrige le texte ou le prérequis." : "";
+};
 // Point 22 (habillage, tutoriel) : la carte a-t-elle un vrai texte de description (écrit, pas celui par défaut) ?
 E.texteEcrit = function () {
   var ro = roles(); if (!ro.description) return false;

@@ -3,22 +3,22 @@
  "resultat": {
   "calcul": {
    "3": {
-    "creees": 30,
-    "demandees": 46,
+    "creees": 31,
+    "demandees": 48,
     "minimum": 6,
     "nonTenues": [],
     "rapide": true
    },
    "10": {
-    "creees": 30,
-    "demandees": 57,
+    "creees": 32,
+    "demandees": 59,
     "minimum": 6,
     "nonTenues": [],
     "rapide": true
    },
    "20": {
-    "creees": 33,
-    "demandees": 49,
+    "creees": 34,
+    "demandees": 50,
     "minimum": 6,
     "nonTenues": [],
     "rapide": true

@@ -371,3 +371,20 @@ Clés du navigateur : `tm_serie_fourchette` (`1` ou `0`), `tm_serie_extensions` 
 **449** : `creations(P, R, options, buts)` rend `{ n, demandees, specs, groupes, types }`. Plusieurs cases cochées : plus petit nombre de cartes où chaque
 case garde son nombre, puis jusqu'à 7 cartes de plus si cela évite d'abîmer des statistiques (une statistique vaut 3 cartes). Une carte garde un seul
 effet : deux cases qui demandent deux effets différents ne se partagent donc pas une carte.
+
+Points 450 à 474 (25 décembre 2026), `FORMAT_RAW` inchangé. Nouveau champ **facultatif** du fond de carte : `_horsCompte` (point 465, liste d'identifiants
+de statistiques de l'analyse où la carte ne compte pas, par exemple `["g:ocean"]`) ; absent = la carte compte partout.
+**465** : `c.hors` dans l'analyse ; `mesures()` rend 0 pour cette carte dans cette seule statistique, et `m.hors` = nombre de cartes exclues.
+`TMCartes.modifierFond(id, fn)` change le fond d'une carte, ouverte ou non, sans toucher à la coche verte ni à la vignette.
+**455** : la note ne compte plus double les paramètres globaux en trop (remplace les points 390 à 394). Risque nouveau `mortes` (prérequis maximum en trop,
+plus grave en début et milieu de partie) ; `prerequis` (minimum en trop) devient un risque léger.
+**456 à 458** : `abaisser()` (▼) et `reduire()` ; l'onglet ▲ (`#sr-retour`) ne montre que le nombre de cartes du filtre. **459** : `aMontrer()` garde un
+« dont » hors du vert et ajoute sa mère grisée (`m.contexte`). **468** : note avant et après dans « Si tu fais ça ».
+**461 à 463** : `tm_serie_ecartees` = `{ CODE: { idSolution: { e: écart } } }` (l'ancienne valeur `1` est toujours lue) ; la solution revient si l'écart
+bouge de plus de la moitié et de plus que le vert (`trierEcartees`). `recommencer()` met à `false` les statistiques ignorées d'office.
+**464** : plus d'échange de badges. **469** : `ote:m:<min ou max>-<moment>` déplace vers le moment qui manque le plus (`deplacer`), sinon retire.
+**466, 467** : `params` d'une carte peut être négatif ; solution `creer:moins:<paramètre>` (but `moins:<paramètre>`, effets `moins_<paramètre>`).
+**470 à 474** : `idees(P, R, reglages)` remplace `amelioration()` : `{ liste, bloque }`, dix idées au plus, rang 1 (sans dégât), 2 (proche d'une idée déjà
+donnée) ou 3 (abîme une ou deux statistiques, annoncées). Une statistique verte n'attire plus ; un prérequis maximum seulement s'il manque vraiment.
+**460** : `TMErgo.prerequisCites()` (textes qui citent un autre prérequis que l'encadré), `alertePrerequis()` (au-dessus des boutons d'avis),
+`notePrerequis()` (jointe aux deux demandes d'avis). La signature du jeu (`jeuSig`) contenait déjà le prérequis : elle n'a pas changé.

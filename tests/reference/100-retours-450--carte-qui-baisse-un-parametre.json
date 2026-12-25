@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "oxygene": {
+   "ocean": 0,
+   "oxygene": -2,
+   "temperature": 0,
+   "venus": 0
+  },
+  "temperature": {
+   "ocean": 0,
+   "oxygene": 0,
+   "temperature": -2,
+   "venus": 0
+  },
+  "venus": {
+   "ocean": 0,
+   "oxygene": 0,
+   "temperature": 0,
+   "venus": -2
+  }
+ }
+}

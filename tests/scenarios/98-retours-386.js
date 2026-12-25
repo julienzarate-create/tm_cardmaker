@@ -50,7 +50,7 @@ module.exports = [
     const out = {}; await grande(page); await page.evaluate(() => { TMSerie.setExpert(true); TMSerie.choisirReference('bp'); });
     const vue = () => page.evaluate(() => { const g = document.querySelector('.sr-grille'), x = new Set([...g.querySelectorAll('.sr-bloc')].map(b => Math.round(b.getBoundingClientRect().left))), b = document.getElementById('sr-body'); return { colonnes: x.size, blocs: [...g.querySelectorAll('.sr-h')].map(e => e.innerText + ' : ' + e.querySelectorAll('img').length), lignes: g.querySelectorAll('.sr-j').length, ok: g.querySelectorAll('.sr-j-txt.ok').length, deborde: b.scrollWidth > b.clientWidth + 1 }; });
     out.toutes = await vue(); await photo(page, 'x1'); await voir(page, '.sr-grille'); await photo(page, 'x2'); await haut(page, 1500); await photo(page, 'x3'); await page.click('#sr-simple'); out.simplifiee = await vue(); await voir(page, '.sr-grille'); await photo(page, 'x4');
-    out.dontSansMere = await page.evaluate(() => { const M = TMSerieConseils.parId(TMSerie.etat().M); return [...document.querySelectorAll('.sr-grille [data-sr-ign]')].map(e => M[e.getAttribute('data-sr-ign')]).filter(m => m.mere && M[m.mere].verdict === 'ok').length; });
+    out.dontSansMere = await page.evaluate(() => { const M = TMSerieConseils.parId(TMSerie.etat().M); return [...document.querySelectorAll('.sr-grille [data-sr-ign]')].map(e => M[e.getAttribute('data-sr-ign')]).filter(m => m.mere && M[m.mere].verdict === 'ok').every(m => m.verdict !== 'ok' && [...document.querySelectorAll('.sr-j-gris [data-sr-ign]')].some(e => e.getAttribute('data-sr-ign') === m.mere)); });   // 459 : la mère reste, grisée
     out.imagesCassees = await page.evaluate(() => [...document.querySelectorAll('#sr-body img')].filter(i => i.complete && !i.naturalWidth).map(i => i.getAttribute('src')));
     out.titres = await page.evaluate(() => [...document.querySelectorAll('#sr-body .sr-titre')].map(x => x.innerText.split('\n')[0])); out.pistes = await page.evaluate(() => /Proposer des pistes|Tableaux détaillés/.test(document.getElementById('sr-body').innerText));
     await page.reload(); await page.waitForFunction(() => window.TMSerie && window.TMErgo); await page.waitForTimeout(500); await grande(page); out.apresF5 = await page.evaluate(() => document.getElementById('sr-simple').innerText); return out;
@@ -62,7 +62,7 @@ module.exports = [
     await page.evaluate(() => { TMSerie.setExpert(true); TMSerie.choisirReference('bp'); }); out.memeNoteEnExpert = (await texte(page, '.sr-tete4 > .sr-note'))[0] === out.tete[0];
     out.expert = await page.evaluate(() => [...document.querySelectorAll('.sr-grille .sr-j')].filter(e => /^(y|h|hb|i|a|cb):/.test(e.querySelector('[data-sr-f]').getAttribute('data-sr-f'))).map(e => e.innerText.replace(/\s*\n\s*/g, ' | ')));
     out.gains = await page.evaluate(() => TMSerie.etat().M.filter(m => m.bloc === 'gain').every(m => m.ignoree));
-    // 394 : à écart égal, trop de crans coûte deux fois plus que pas assez.
+    // 455 : à écart égal, trop de crans coûte autant que pas assez (plus de poids double).
     out.asymetrie = await page.evaluate(() => { const K = TMSerieConseils, f = e => ({ id: 'g:ocean', bloc: 'param', unite: 'cran', ecart: e, verdict: 'warn', tol: { vert: 1, orange: 2.5 } }), v = { id: 'k:vert', bloc: 'couleur', ecart: 0, verdict: 'ok', tol: { vert: 1, orange: 2.5 } }; return [K.note([f(1.75), v]).note, K.note([f(-1.75), v]).note]; });
     return out;
   } },
@@ -80,22 +80,22 @@ module.exports = [
   { nom: 'carte-qui-ameliore-la-serie', noeud: async page => {
     const out = {}; await grande(page);
     const etudier = () => page.evaluate(() => {
-      const o = TMSerie.stats(), K = TMSerieConseils, rg = { tol: Number(document.getElementById('sr-tol').value), ignores: {}, simple: true }, t0 = performance.now(), idees = [], vues = {}; let avant = null, x;
+      const o = TMSerie.stats(), K = TMSerieConseils, rg = { tol: Number(document.getElementById('sr-tol').value), ignores: {}, simple: true }, t0 = performance.now(), x = K.idees(o.P, o.R, rg), rapide = performance.now() - t0 < 6000;
       const M = K.mesures(o.P, o.R, { tol: rg.tol, ignores: {} }), faux = [];
-      for (let i = 0; i < 6 && (x = K.amelioration(o.P, o.R, rg, avant, vues)); i++) {
-        const A = K.parId(K.mesures(o.P.concat([x.type]), o.R, { tol: rg.tol, ignores: {} }));
-        // Contrôle indépendant : aucune verte ne change de couleur ; une ligne hors du vert ne passe pas de l'orange au rouge ; ce qui est annoncé corrigé se rapproche.
-        M.filter(m => !m.ignoree && A[m.id]).forEach(m => { const a = A[m.id]; if ((m.verdict === 'ok' && a.verdict !== 'ok') || (m.verdict === 'warn' && a.verdict === 'bad')) faux.push(i + ' ' + m.id); });
-        x.corrige.forEach(m => { if (Math.abs(A[m.id].ecart) >= Math.abs(m.ecart)) faux.push(i + ' ne corrige pas ' + m.id); });
-        if (avant && !K.differente(x.s, avant)) faux.push(i + ' trop proche'); if (vues[x.cle]) faux.push(i + ' déjà vue');
-        idees.push(x.texte + ' => ' + x.corrige.map(m => m.id).join(' ')); vues[x.cle] = 1; avant = x.s;
-      }
-      return { idees, faux, rapide: performance.now() - t0 < 6000 };
+      const idees = x.liste.map((d, i) => {
+        const A = K.parId(K.mesures(o.P.concat([d.type]), o.R, { tol: rg.tol, ignores: {} })), abime = d.abime.map(m => m.id);
+        // Contrôle indépendant : aucune verte ne change de couleur, sauf celles annoncées (à l'orange au plus) ; une ligne hors du vert ne passe pas de l'orange au rouge ; ce qui est annoncé corrigé se rapproche.
+        M.filter(m => !m.ignoree && A[m.id]).forEach(m => { const a = A[m.id]; if ((m.verdict === 'ok' && a.verdict !== 'ok' && !(abime.includes(m.id) && a.verdict === 'warn')) || (m.verdict === 'warn' && a.verdict === 'bad')) faux.push(i + ' ' + m.id); });
+        d.corrige.forEach(m => { if (m.verdict === 'ok' || Math.abs(A[m.id].ecart) >= Math.abs(m.ecart)) faux.push(i + ' ne corrige pas ' + m.id); });
+        x.liste.slice(0, i).forEach((y, j) => { if (!K.differente(d.s, y.s, 3)) faux.push(i + ' trop proche de ' + j); });
+        return 'rang ' + d.rang + ' : ' + d.spec.effet + ', ' + d.s.badges.join(' ') + ', ' + (d.s.req || 'sans prérequis') + ' => ' + d.corrige.map(m => m.id).join(' ') + (abime.length ? ' ; abîme ' + abime.join(' ') : '');
+      });
+      return { idees, bloque: x.bloque.map(m => m.id), faux, rapide };
     });
     out.dix = await etudier(); await curseur(page, 3); out.trois = await etudier(); await curseur(page, 10);
     await page.click('#sr-idee'); out.affichee = await texte(page, '.sr-idee-c'); await voir(page, '.sr-idee'); await photo(page, 'i1'); await page.click('#sr-autre'); out.autre = await texte(page, '.sr-idee-c');
     await page.setViewportSize({ width: 1600, height: 1000 }); await preparerSerie(page); await analyser(page); await page.click('#sr-idee'); out.petite = await texte(page, '.sr-idee'); out.bouton = await page.evaluate(() => !!document.querySelector('[data-sr-prep="idee"]'));
-    if (out.bouton) { const cible = await page.evaluate(() => TMSerie.etat().idee.x.spec.cout); await page.click('[data-sr-prep="idee"]'); await page.waitForFunction(() => TMSerie.etat().cartes.length === 27, null, { timeout: 60000 }); await page.waitForTimeout(600); out.preparee = await page.evaluate(async c => { const l = await TMSeries.cartesDeLaSerie('B'), b = JSON.parse(l[l.length - 1].json).find(x => x.type === 'base'); return [b._prixCible === c, b._consigne]; }, cible); }
+    if (out.bouton) { const cible = await page.evaluate(() => TMSerie.etat().idee.liste[0].spec.cout); await page.click('[data-sr-prep="idee"]'); await page.waitForFunction(() => TMSerie.etat().cartes.length === 27, null, { timeout: 60000 }); await page.waitForTimeout(600); out.preparee = await page.evaluate(async c => { const l = await TMSeries.cartesDeLaSerie('B'), b = JSON.parse(l[l.length - 1].json).find(x => x.type === 'base'); return [b._prixCible === c, b._consigne]; }, cible); }
     return out;
   } },
   // 388, 396 : production nette et pioche lues sur de vraies cartes de l'éditeur.

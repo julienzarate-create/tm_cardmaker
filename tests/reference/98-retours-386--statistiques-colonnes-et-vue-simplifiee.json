@@ -2,7 +2,7 @@
  "erreursJs": [],
  "resultat": {
   "apresF5": "Vue simplifiée : activée",
-  "dontSansMere": 0,
+  "dontSansMere": true,
   "imagesCassees": [],
   "pistes": false,
   "simplifiee": {
