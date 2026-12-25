@@ -33,7 +33,7 @@
     "serie": 30.4,
     "verdict": "ok"
    },
-   "base": "Fourchette : oui | Extensions que les joueurs peuvent avoir : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. Aucune extension cochée : valeur unique, très strict. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "base": "Fourchette : oui | Extensions utilisées par ma série : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. Aucune extension cochée : valeur unique, très strict. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
    "k:vert": {
     "ecart": 0.9,
     "jauge": "trait",
@@ -89,7 +89,7 @@
     "serie": 30.4,
     "verdict": "ok"
    },
-   "base": "Fourchette : oui | Extensions que les joueurs peuvent avoir : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "base": "Fourchette : oui | Extensions utilisées par ma série : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
    "k:vert": {
     "ecart": 0.9,
     "jauge": "bande",
@@ -195,7 +195,7 @@
     "serie": 0,
     "verdict": "ok"
    },
-   "base": "Fourchette : oui | Extensions que les joueurs peuvent avoir : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "base": "Fourchette : oui | Extensions utilisées par ma série : | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Base, Ère des corporations et Prélude toujours comptés. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
    "k:vert": {
     "ecart": 0.9,
     "jauge": "bande",

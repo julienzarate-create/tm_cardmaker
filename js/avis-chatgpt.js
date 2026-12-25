@@ -15,8 +15,24 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function TB() { return window.TMBalance; }
   function IMG() { return window.TMAssist && TMAssist.img; }
-  // « chat-latest » = le modèle utilisé dans ChatGPT (documentation OpenAI : Chat Completions, sorties structurées, images).
-  var MODELE = 'chat-latest', PRIX = { entree: 5, sortie: 30 };   // $ par million de jetons
+  // Point 490 : TOUTES les demandes de texte à ChatGPT passent ici. Le modèle est celui du niveau choisi (js/niveaux-ia.js), la dépense est notée.
+  // d = { key, consigne (partie fixe, en tête : OpenAI la garde en cache), contenu, schema, nom, genre, signal } → promesse de l'objet lu.
+  var PLAFOND = 10000;   // jetons de réponse, réflexion comprise : une demande qui s'emballe s'arrête là
+  function demander(d) {
+    var m = TMNiveaux.modele('chatgpt', d.genre), effort = TMNiveaux.MODELES[m].effort;
+    var corps = { model: m, max_completion_tokens: PLAFOND, messages: [{ role: 'system', content: d.consigne }, { role: 'user', content: d.contenu }],
+      response_format: { type: 'json_schema', json_schema: { name: d.nom, strict: true, schema: d.schema } } };
+    if (effort) corps.reasoning_effort = effort;
+    return fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: d.signal, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + d.key }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (x) { return { res: r, d: x }; }); })
+      .then(function (r) {
+        if (!r.res.ok) throw TMErreurApi.erreur('openai', r.res.status, r.d);   // point 299
+        TMCost.appel(d.genre, m, r.d.usage);
+        var c = (r.d.choices || [])[0] || {}, msg = c.message || {};
+        if (msg.refusal) throw new Error('ChatGPT a refusé de répondre.');
+        try { return JSON.parse(msg.content || ''); } catch (e) { throw new Error(c.finish_reason === 'length' ? 'Réponse de ChatGPT trop longue, coupée. Réessaie.' : 'Réponse de ChatGPT illisible. Réessaie.'); }
+      });
+  }
   var st = { busy: false, res: null, sig: null, when: 0, error: null, abort: null };
 
   function sig() { try { return TB() && TB().hasCardInProgress() ? TMErgo.jeuSig() : ''; } catch (e) { return ''; } }
@@ -39,22 +55,15 @@
   // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js), même plan que l'« Avis Claude ».
   // Les anciens champs (siteOpinion, timing…) ne sont plus demandés ; un ancien avis encore ouvert s'affiche comme avant.
   var SCHEMA = { type: 'object', additionalProperties: false,
-    required: ['name', 'synthese', 'engine', 'iconography', 'proposals'],
+    required: ['name', 'synthese', 'engine', 'proposals'],
     properties: {
       name: chaine(),
       synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       engine: chaine(),
-      iconography: window.TMIcone ? TMIcone.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why'], properties: { label: chaine(), why: chaine() } } }
     } };
 
-  // Point 214 (habillage 17) : section « Clarté du texte » (js/clarte-texte.js, chargé après ce fichier) ajoutée au schéma
-  // au moment de l'appel.
-  function schemaAvis() {
-    if (!window.TMClarte || !TMClarte.schemaAvis) return SCHEMA;
-    var s = JSON.parse(JSON.stringify(SCHEMA)); s.properties.clarity = TMClarte.schemaAvis(); s.required = s.required.slice(0, -1).concat(['clarity', 'proposals']);
-    return s;
-  }
+  // Point 492 : Iconographie et Clarté du texte ne sont plus demandées d'office (boutons : js/avis-demande.js).
   function consigne() {
     return [
       'Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).',
@@ -64,8 +73,6 @@
       window.TMSynthese ? TMSynthese.consigne() : '',
       '"engine" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte, en une ligne ; sinon vide.',
       '"proposals" : 1 à 3 changements concrets que je ferais (label = le changement en 4 à 10 mots, why = pourquoi, une ligne de 12 mots au plus).',
-      window.TMIcone ? TMIcone.consigne() : '',
-      window.TMClarte ? TMClarte.consigneAvis() : '',
       'Règles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.'
     ].join('\n');
   }
@@ -79,29 +86,17 @@
     try { sum = tb.siteSummary(); } catch (e) { console.warn("[TM]", e); }
     try {
       var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null;
-      if (inp && inp.r) proches = (tb.similar(inp.r, 8, tb.texteEffet()) || []).map(function (o) { return o.c.f || o.c.n; }).join(', ');
+      if (inp && inp.r) proches = (window.TMProches ? TMProches.liste(inp.r) : []).slice(0, 9).map(function (o) { return o.c.f || o.c.n; }).join(', ');
     } catch (e) { console.warn("[TM]", e); }
     var texte = txt + (sum ? '\n\n' + sum : '') + (TMErgo.notePrerequis ? '\n\n' + TMErgo.notePrerequis() : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '') + (ch ? '\n\n' + TMProches.consigneProches(ch) : '');
-    var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte + (window.TMClarte ? '\n\n' + TMClarte.lexique() : '') }];
+    var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte }];
     var apercu = null;
-    try { var b64 = tb.currentCardB64(); if (b64) { apercu = 'data:image/jpeg;base64,' + b64; contenu.push({ type: 'image_url', image_url: { url: apercu } }); } } catch (e) { console.warn("[TM]", e); }
-    var corps = { model: MODELE, messages: [{ role: 'system', content: consigne() }, { role: 'user', content: contenu }],
-      response_format: { type: 'json_schema', json_schema: { name: 'avis_joueur', strict: true, schema: schemaAvis() } } };
+    try { var b64 = tb.currentCardB64(); if (b64) { apercu = 'data:image/jpeg;base64,' + b64; contenu.push({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + tb.currentCardB64(tb.COTE_AVIS) } }); } } catch (e) { console.warn("[TM]", e); }
     st.busy = true; st.error = null; st.abort = new AbortController();
     var s0 = sig(), c0 = carteId();
     notify();
-    fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: st.abort.signal, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
-      .then(function (r) {
-        if (!r.res.ok) {
-          var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
-          throw TMErreurApi.erreur('openai', r.res.status, r.d);   // point 299 (m reste pour les anciens journaux)
-        }
-        var u = r.d.usage || {}, cout = ((u.prompt_tokens || 0) * PRIX.entree + (u.completion_tokens || 0) * PRIX.sortie) / 1e6;
-        if (window.TMCost) TMCost.noter('avis_chatgpt', cout);
-        var msg = ((r.d.choices || [])[0] || {}).message || {};
-        if (msg.refusal) throw new Error('ChatGPT a refusé de donner son avis.');
-        var o; try { o = JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse de ChatGPT illisible. Réessaie.'); }
+    demander({ key: key, consigne: consigne(), contenu: contenu, schema: SCHEMA, nom: 'avis_joueur', genre: 'avis_chatgpt', signal: st.abort.signal })
+      .then(function (o) {
         if (window.TMProches) TMProches.completer(o.synthese, ch);   // points 325 et 339
         st.res = o; st.sig = s0; st.carte = c0; st.when = Date.now(); st.apercu = apercu; st.busy = false; st.abort = null;
         st.vu = false;
@@ -148,8 +143,8 @@
     h.push('<div class="eq-claude">');
     if (r.synthese && window.TMSynthese) {
       h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.apercu, appliquer: true, proche: true, source: 'gpt',
-        extra: { jouer: r.engine ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine) + '</p>' : '' },
-        apres: (window.TMIcone ? TMIcone.section(r.iconography, 'gpt') : '') + (window.TMClarte ? TMClarte.section(r.clarity, 'gpt') : '') }));
+        extra: { equilibrage: r.engine ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine) + '</p>' : '' },
+        apres: TMAvisDemande.bas(r, 'gpt', true) }));
     } else {
     h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (r.style && STYLE_FR[r.style] ? ' <span class="eq-style ' + STYLE_FR[r.style][1] + '">' + STYLE_FR[r.style][0] + '</span>' : '') + '</div>');
     if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
@@ -159,8 +154,7 @@
     h.push(sec('💡 Idées pour la carte', para(r.add, 'À ajouter') + para(r.remove, 'À enlever')));
     h.push(sec('✨ Effets uniques : place dans le jeu', para(r.unique)));
     h.push(sec('⚙️ Action ou effet', para(r.engine)));
-    if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'gpt'));
-    if (window.TMClarte) h.push(TMClarte.section(r.clarity, 'gpt'));   // point 214
+    h.push(TMAvisDemande.bas(r, 'gpt', true));   // points 214 et 492
     }
     h.push('</div>');
     var props = (r.proposals || []).filter(function (p) { return p && (p.label || p.why); });
@@ -185,18 +179,7 @@
   function appelerJson(consigneTxt, contenu, schema, nom, genre, signal) {
     var a = IMG(), key = a && a.keyOai();
     if (!key) { if (a) a.openKeys(); return Promise.reject(new Error('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.')); }
-    var corps = { model: MODELE, messages: [{ role: 'system', content: consigneTxt }, { role: 'user', content: contenu }],
-      response_format: { type: 'json_schema', json_schema: { name: nom, strict: true, schema: schema } } };
-    return fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: signal, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
-      .then(function (r) {
-        if (!r.res.ok) throw TMErreurApi.erreur('openai', r.res.status, r.d);
-        var u = r.d.usage || {}, cout = ((u.prompt_tokens || 0) * PRIX.entree + (u.completion_tokens || 0) * PRIX.sortie) / 1e6;
-        if (window.TMCost) TMCost.noter(genre || 'autre', cout);
-        var msg = ((r.d.choices || [])[0] || {}).message || {};
-        if (msg.refusal) throw new Error('ChatGPT a refusé de répondre.');
-        try { return JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse de ChatGPT illisible. Réessaie.'); }
-      });
+    return demander({ key: key, consigne: consigneTxt, contenu: contenu, schema: schema, nom: nom, genre: genre || 'autre', signal: signal });
   }
   // Point 41 : la fenêtre s'ouvre aussi sans avis (pour l'onglet « Clarté du texte »).
   function fenetre() {
@@ -214,5 +197,5 @@
     if (ev.detail.memeJeu && window.TMAvisDernier) TMAvisDernier.garder('gpt', st.carte, { res: st.res, sig: st.sig, when: st.when });
     var o = $('gpt-overlay'); if (o && !o.classList.contains('hidden')) try { montrer(); } catch (e) { console.warn('[TM]', e); }
   });
-  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, avis: function () { return st.res && !autre() ? st.res : null; }, consigne: consigne, schema: SCHEMA, schemaAvis: schemaAvis, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
+  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, avis: function () { return st.res && !autre() ? st.res : null; }, consigne: consigne, schema: SCHEMA, appelerJson: appelerJson, fenetre: fenetre };
 })();

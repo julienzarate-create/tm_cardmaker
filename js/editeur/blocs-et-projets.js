@@ -363,6 +363,7 @@ function resetProject(loadautosave) {
   document.getElementById("layerlist").innerHTML = "";
   ddcount = 0; aLayers = {}; tagCount = 0;
   undoHistory = []; undoIndex = -1;
+  if (window.TMAssist && TMAssist.figerPrix) TMAssist.figerPrix(false);
   antiOverlapCounters = {}; wrapPositions = {};
   groupSelection = [];
   document.getElementById("xcanvases").innerHTML = "";
@@ -530,6 +531,8 @@ function loadFrom(saved, autoload, origine) {
       if (_c28 && origine !== "modele" && window.TMConv28) TMConv28.noter(_c28);
     }
   } catch (e) { console.warn("[TM]", e); }
+  // Point 477 : ouvrir une carte ne change jamais son prix, même avec « Auto ».
+  if (origine !== "modele" && window.TMAssist && TMAssist.figerPrix) TMAssist.figerPrix(true);
   drawProject();
   if (origine !== "modele") messageOuverture(); else { _ignores = 0; _formatRecent = false; }
 }
@@ -583,6 +586,8 @@ function autoSaveImmediately() {
 // icônes) ; absent = automatique : pas de nouvelle version, un RAW plus ancien s'ouvre comme avant.
 // Point 465 (25 décembre 2026) : champ facultatif base._horsCompte (statistiques de l'analyse de série où la carte ne compte pas) ; pas de
 // nouvelle version, un RAW plus ancien s'ouvre comme avant et compte partout.
+// Point 477 (25 décembre 2026) : champ facultatif base._equil { uses, count, adj, x } : réglages de l'onglet Équilibrage propres à la carte ;
+// absent = valeurs d'office. Pas de nouvelle version.
 var FORMAT_RAW = 6;
 // Point 155 : image exportée en 600 DPI.
 // Point 157 (habillage 10) : gabarit Make Playing Cards, format poker (63 × 88 mm, fond perdu de 1/8" tout autour) :

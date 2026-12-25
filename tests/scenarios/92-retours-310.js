@@ -107,3 +107,5 @@ module.exports = [
     return out;
   } }
 ];
+
+module.exports.outils = { serie, DOSSIER, contenu, fini };

@@ -2,7 +2,7 @@
 // Flux de création de séries (22 décembre 2026) : « AJOUTER UNE CARTE ET L'OPTIMISER »
 //  - Boutons du bandeau au-dessus de la carte : « Ajouter une carte et l'optimiser » (choix de l'image, import habituel, puis tout
 //    s'enchaîne) et « Optimiser cette carte » (carte déjà dans la série). Cases mémorisées : Titre, Ambiance, Illustration.
-//  - Enchaînement : place (textes et icônes natifs), avis d'équilibrage de Claude et de ChatGPT lancés tout seuls, puis
+//  - Enchaînement : place (textes et icônes natifs), puis (les avis d'équilibrage ne partent plus tout seuls, point 490 : ils se demandent)
 //    ASSOCIATIONS titre + ambiance + illustration. ChatGPT, dans la peau d'un auteur, regarde l'IMAGE ENTIÈRE de la carte
 //    d'origine (jamais le résultat de l'import) ; Claude classe les propositions ; OpenAI dessine ; Claude repère le sujet.
 //  - Écran avant / après : carte d'origine (simple image) à gauche, carte optimisée à droite, colonnes repliées.
@@ -12,8 +12,9 @@
 //  - Plusieurs images choisies (point 321) : la première s'ouvre et s'optimise ; les suivantes se préparent en coulisses, une à la
 //    fois et seulement quand la carte affichée n'attend plus rien. Point 338 : la carte affichée d'abord, avec ses 4 propositions ;
 //    dès qu'elles sont prêtes, celles de la carte suivante, puis on s'arrête : la suivante de la suivante attend qu'on avance. Leur
-//    place, leur première proposition et leurs avis sont posés à l'ouverture. Fiche : champ facultatif aOptimiser jusqu'à cette ouverture.
-//  - « Propositions d'avance » (Paramètres) : 0, 1, 2 ou 4 (d'office : les quatre d'emblée), une après l'autre, pour chaque carte.
+//    place et leur première proposition sont posées à l'ouverture. Point 490 : seulement si la case de Paramètres est cochée (elle ne l'est
+//    pas d'office) ; sinon, chaque carte s'optimise à son ouverture. Fiche : champ facultatif aOptimiser jusqu'à cette ouverture.
+//  - « Propositions d'avance » (Paramètres) : 0, 1 (d'office, point 490), 2 ou 4, une après l'autre, pour chaque carte.
 // Mémoire : base du navigateur « tm_optim » (une fiche par carte de « Mes cartes ») ; l'original est gardé après validation.
 // Fiche de « Mes cartes » : champ facultatif aVerifier (vrai jusqu'à la coche verte). Rien de nouveau dans le RAW.
 // ============================================================
@@ -27,12 +28,13 @@
   function el(id) { return document.getElementById(id); }
 
   // ---------- Réglages ----------
-  var LS_CASES = 'tm_optim_cases', LS_AVANCE = 'tm_optim_avance_338', LS_SUIVANTE = 'tm_coche_suivante';
+  var LS_CASES = 'tm_optim_cases', LS_AVANCE = 'tm_optim_avance_490', LS_FOND = 'tm_optim_fond_490', LS_SUIVANTE = 'tm_coche_suivante';
   function cases() {
     var c = null; try { c = JSON.parse(lsGet(LS_CASES) || 'null'); } catch (e) { c = null; }
     c = c || {}; return { titre: c.titre !== false, ambiance: c.ambiance !== false, illustration: c.illustration !== false };
   }
-  function avance() { var v = Number(lsGet(LS_AVANCE)); return lsGet(LS_AVANCE) !== null && [0, 1, 2, 4].indexOf(v) >= 0 ? v : 4; }   // point 338 : 4 d'office (nouvelle clé : l'ancien choix, fait quand la règle était autre, ne compte plus)
+  function avance() { var v = Number(lsGet(LS_AVANCE)); return lsGet(LS_AVANCE) !== null && [0, 1, 2, 4].indexOf(v) >= 0 ? v : 1; }   // point 490 : 1 d'office (nouvelle clé : l'ancien choix, fait quand la règle était autre, ne compte plus)
+  function fond() { return lsGet(LS_FOND) === '1'; }   // point 490 : préparer aussi la carte suivante de la bande, jamais d'office
   function cocheSuivante() { return lsGet(LS_SUIVANTE) !== '0'; }   // point 341 : d'office
 
   // ---------- Mémoire (IndexedDB) ----------
@@ -85,7 +87,7 @@
   }
   function original() {
     var t = E.cardTexts(), a = E.artLayer(), im = a && userImageList[a.iNum], o = { titre: t.title, ambiance: t.flavor, carte: photoOriginale(), illustration: null };
-    if (im) o.illustration = { url: enJpeg(im, 0.95, { x: a.sx || 0, y: a.sy || 0, w: a.swidth, h: a.sheight }), nom: a.filename || 'illustration importée', lum: a._lum || null, idee: a._artIdea || '', prompt: a._artPrompt || '', sujet: a._sujet || null };
+    if (im) o.illustration = { url: enJpeg(im, 0.95, { x: a.sx || 0, y: a.sy || 0, w: a.swidth, h: a.sheight }), nom: a.filename || 'illustration importée', lum: a._lum || null, brouillon: !!a._brouillon, idee: a._artIdea || '', prompt: a._artPrompt || '', sujet: a._sujet || null };
     return o;
   }
 
@@ -102,6 +104,7 @@
     if (it.sujet) { l._sujet = it.sujet; TMFinitions.cadrer(l, true); }
     if (it.lum) l._lum = it.lum;
     if (it.agr) l._agr = { f: it.agr };
+    if (it.q === 'low') l._brouillon = true;
     if (it.conservee) l._origine = true;   // point 257 : l'image posée est celle d'origine
     return l;
   }
@@ -160,35 +163,16 @@
     return _enAppli;
   }
 
-  // ---------- Équilibrage : les deux avis partent tout seuls ----------
+  // ---------- Équilibrage : les avis déjà donnés restent valables ----------
   // Le titre, l'ambiance et l'illustration ne changent rien à l'équilibrage : tant que le jeu de la carte est le même, les avis
   // restent valables d'une association à l'autre.
   function jeu() { try { return E.jeuSig(); } catch (e) { return ''; } }
-  var _avisJeu = {};   // jeu de la carte au moment où chaque avis a été demandé
   function etats() { return { claude: TMBalance.bgState(), gpt: window.TMAvisGPT ? TMAvisGPT.etat() : {} }; }
   function jugeAvis() { var e = etats(); return { jeu: jeu(), claude: e.claude.has && !e.claude.stale, gpt: e.gpt.has && !e.gpt.stale }; }
   function avisGardes(av) {
     if (av.jeu !== jeu()) return;
     ['claude', 'gpt'].forEach(function (x) { if (av[x]) document.dispatchEvent(new CustomEvent('tm-avis-applique', { detail: { source: x, memeJeu: true } })); });
   }
-  function lancerAvis(s) {
-    var sh = TMImport.shared, e = etats(), j = jeu();
-    if (lsGet(sh.lsKey) && !e.claude.busy && !(e.claude.has && !e.claude.stale)) { _avisJeu.claude = { id: s.id, jeu: j }; TMBalance.startBackground(); }
-    if (A() && A().keyOai() && window.TMAvisGPT && !e.gpt.busy && !(e.gpt.has && !e.gpt.stale)) { _avisJeu.gpt = { id: s.id, jeu: j }; TMAvisGPT.lancer(); }
-  }
-  document.addEventListener('tm-balance-state', function () {
-    if (!_avisJeu.claude && !_avisJeu.gpt) return;
-    setTimeout(function () {
-      var e = etats();
-      ['claude', 'gpt'].forEach(function (x) {
-        var a = _avisJeu[x]; if (!a || e[x].busy) return;
-        if (a.id !== courante()) return;
-        delete _avisJeu[x];
-        if (e[x].has && e[x].stale && a.jeu === jeu()) document.dispatchEvent(new CustomEvent('tm-avis-applique', { detail: { source: x, memeJeu: true } }));
-        if (window.TMAssist) TMAssist.tick();
-      });
-    }, 0);
-  });
 
   // ---------- Les associations : ChatGPT auteur, Claude lecteur ----------
   function normal(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
@@ -259,18 +243,20 @@
     else if (vus.length) l.push('Trouve complètement autre chose que ce qui a déjà été proposé : autre angle, autre titre, autre idée de dessin, autre style.');
     return l.join('\n');
   }
+  // La carte d'origine, à la taille juste suffisante pour être lue (point 490).
+  function photoReduite(s, cote) { return TMFinitions.chargerImage(s.original.carte).then(function (im) { return TMFinitions.reduite(im, cote, 0.88); }); }
   // Claude relit : il classe les propositions et écarte un titre passe-partout. Sans clé Claude ou en cas d'échec : ordre de ChatGPT.
   function juger(s, l) {
     var sh = TMImport.shared, key = lsGet(sh.lsKey); if (!key || l.length < 2) return Promise.resolve(l);
-    var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+    var model = TMNiveaux.modele('claude', 'classement');
     var sch = objet({ classement: { type: 'array', items: objet({ numero: { type: 'integer' }, specifique: { type: 'boolean' } }) } });
     var txt = 'Un auteur propose ' + l.length + ' associations titre + ambiance + dessin pour la carte de jeu ci-dessus :\n' + l.map(function (a, i) { return (i + 1) + '. « ' + a.titre + ' » | ' + a.ambiance + ' | dessin : ' + a.image.fr; }).join('\n') +
       '\nClasse-les de la plus iconique à la moins iconique : on devine l’effet de la carte rien qu’avec le titre, et titre, ambiance et dessin racontent la même idée. "specifique" = false seulement si le titre irait aussi bien à dix autres cartes du jeu. Donne tous les numéros, une seule fois chacun.';
-    return TMClaude.appeler({ key: key, model: model, maxTokens: 2000, effort: 'low', system: function () { return 'Tu relis des propositions pour un créateur de cartes Terraforming Mars. Tu juges l’iconicité et la cohérence, sans rien réécrire.'; }, schema: function () { return sch; },
-      content: function (avec) { return [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: s.original.carte.split(',')[1] } }, { type: 'text', text: txt + (avec ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(sch)) }]; }
-    }).then(function (r) {
+    return photoReduite(s, 800).then(function (carte) { return TMClaude.appeler({ key: key, model: model, maxTokens: 2000, effort: 'low', system: function () { return 'Tu relis des propositions pour un créateur de cartes Terraforming Mars. Tu juges l’iconicité et la cohérence, sans rien réécrire.'; }, schema: function () { return sch; },
+      content: function (avec) { return [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: carte.split(',')[1] } }, { type: 'text', text: txt + (avec ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(sch)) }]; }
+    }); }).then(function (r) {
       if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-      var c = sh.usageCost(model, r.data.usage); sh.addStats(c); TMCost.noter('associations', c);
+      sh.addStats(TMCost.appel('classement', model, r.data.usage));
       var j = sh.extractJson((r.data.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join('')), out = [], faibles = [], pris = {};
       (j.classement || []).forEach(function (x) { var a = l[x.numero - 1]; if (!a || pris[x.numero]) return; pris[x.numero] = 1; (x.specifique === false && !a.titreGarde ? faibles : out).push(a); });
       l.forEach(function (a, i) { if (!pris[i + 1]) out.push(a); });
@@ -278,8 +264,9 @@
     }).catch(function (e) { console.warn('[TM] classement des propositions :', e); return l; });
   }
   function chercher0(s, d, encore) {
-    return titresSerie(s.id).then(function (serie) {
-      return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie, d) }, { type: 'image_url', image_url: { url: s.original.carte } }], SCHEMA, 'associations', 'associations').then(function (r) {
+    return Promise.all([titresSerie(s.id), photoReduite(s, 1100)]).then(function (x) {
+      var serie = x[0];
+      return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie, d) }, { type: 'image_url', image_url: { url: x[1] } }], SCHEMA, 'associations', 'associations').then(function (r) {
         if (r.origine && !(d && s.lecture)) s.lecture = r.origine;
         var pris = {}, off = officiels(); serie.forEach(function (t) { pris[normal(t)] = 1; }); s.associations.forEach(function (a) { if (!a.titreGarde && !(d && d.de === a)) pris[normal(a.titre)] = 1; });
         if (r.ancrage && !d) s.ancrage = r.ancrage;
@@ -340,7 +327,8 @@
     if (a.image.conservee) return conserver(s, a);
     var im = a.image, prompt = im.prompt + '. Art style: ' + im.style.consigne + '. ' + s.cadrage.regles;
     return A().drawOne(A().keyOai(), prompt, s.cadrage.taille).then(function (url) {
-      if (s.id === courante()) A().galAdd({ url: url, fr: im.fr, prompt: im.prompt, style: im.style });
+      im.q = 'low';   // point 491 : un brouillon ; « Améliorer cette image » (à droite de la carte) en fait une version finie
+      if (s.id === courante()) A().galAdd({ url: url, fr: im.fr, prompt: im.prompt, style: im.style, q: im.q });
       else im.galerie = true;   // carte préparée en coulisses : rangée dans l'Atelier à son ouverture
       return Promise.all([TMFinitions.chargerImage(url).then(function (x) { im.url = enJpeg(x, 0.93); }), TMFinitions.localiser(url).then(function (b) { if (b) im.sujet = b; })]);
     }).then(function () { a.etat = 'prete'; });
@@ -391,10 +379,10 @@
   }
   function aller(s, i) {
     var o = s.original, p;
-    if (i < 0) p = { titre: o.titre, ambiance: o.ambiance, image: o.illustration && s.options.illustration ? { url: o.illustration.url, nom: o.illustration.nom, fr: o.illustration.idee, prompt: o.illustration.prompt, sujet: o.illustration.sujet, lum: o.illustration.lum } : null };
+    if (i < 0) p = { titre: o.titre, ambiance: o.ambiance, image: o.illustration && s.options.illustration ? { url: o.illustration.url, nom: o.illustration.nom, fr: o.illustration.idee, prompt: o.illustration.prompt, sujet: o.illustration.sujet, lum: o.illustration.lum, q: o.illustration.brouillon ? 'low' : undefined } : null };
     else {
       if (!prete(s, i)) return Promise.resolve();
-      var a = s.associations[i], im = a.image; p = { image: im.url ? { url: im.url, fr: im.conservee ? '' : im.fr, prompt: im.prompt, sujet: im.sujet, nom: im.conservee ? 'illustration de la carte d’origine' : '', agr: im.agr, conservee: im.conservee } : null };
+      var a = s.associations[i], im = a.image; p = { image: im.url ? { url: im.url, fr: im.conservee ? '' : im.fr, prompt: im.prompt, sujet: im.sujet, nom: im.conservee ? 'illustration de la carte d’origine' : '', agr: im.agr, conservee: im.conservee, q: im.q } : null };
       if (s.options.titre) p.titre = a.titre;
       if (s.options.ambiance) p.ambiance = a.ambiance;
     }
@@ -416,7 +404,7 @@
   function imageRetouchee(it) {
     var s = memoire[courante()], a = s && !s.validee && s.associations[s.pos]; if (!a || !it || !it.url) return;
     TMFinitions.chargerImage(it.url).then(function (im) {
-      a.image.url = enJpeg(im, 0.93); a.image.fr = it.fr || a.image.fr; a.image.prompt = it.prompt || a.image.prompt; a.image.retouchee = true;
+      a.image.url = enJpeg(im, 0.93); a.image.fr = it.fr || a.image.fr; a.image.prompt = it.prompt || a.image.prompt; a.image.retouchee = true; a.image.q = it.q;
       delete a.image.conservee; delete a.image.agr; if (it.sujet) a.image.sujet = it.sujet; else if (!it.cad) delete a.image.sujet;
       garder(s); rendre();
     }).catch(function (e) { console.warn('[TM]', e); });
@@ -448,8 +436,7 @@
         if (!ok) { s.aInstaller = true; if (_vu === s.id) _vu = null; return; }   // carte quittée entre-temps : reprise à sa prochaine ouverture
         s._place = signePlace();
         s.cadrage = cadrageIci();
-        lancerAvis(s);
-        s.associations.forEach(function (a) { var im = a.image; if (im.galerie && im.url) { A().galAdd({ url: im.url, fr: im.fr, prompt: im.prompt, style: im.style }); delete im.galerie; } });
+        s.associations.forEach(function (a) { var im = a.image; if (im.galerie && im.url) { A().galAdd({ url: im.url, fr: im.fr, prompt: im.prompt, style: im.style, q: im.q }); delete im.galerie; } });
         C().marquer({ aVerifier: true, aOptimiser: null });
         garder(s);
         if (pas) { s.erreur = 'Place optimisée. Pour les propositions de titre, d’ambiance et d’illustration, ajoute ta clé API OpenAI dans Paramètres.'; rendre(); return; }
@@ -488,12 +475,13 @@
     return !carteStable(id) || _vu !== id || !!(s && s.actif && !s.validee && !s.erreur && (s._occupe || s._applique || s._demande || s._installe || (s.pos < 0 && !s.surOriginal)));
   }
   function suivante() {
+    if (!fond()) return;
     if (_fond || window.TM_COULISSES || !C() || !A() || !A().keyOai() || occupee()) return;
     if (window.TMExportSerie.enCours() || (window.TMBackup && TMBackup.enCours())) return;   // une seule copie cachée à la fois
     var l = TMSeries.cartesVue(), i = l.map(function (c) { return c.id; }).indexOf(courante()); if (i < 0) return;
     var c = plan(l.slice(i + 1)); if (c && !(_pretes[c.id] >= parCarte())) preparer(c.id, parCarte());
   }
-  // Point 338 : autant de propositions pour la carte suivante que pour la carte affichée (4, sauf autre choix dans Paramètres).
+  // Point 338 : autant de propositions pour la carte suivante que pour la carte affichée.
   function parCarte() { return Math.min(AUTO_MAX, 1 + avance()); }
   // La seule carte à préparer : la prochaine carte à optimiser de la bande, après celle affichée. Une carte ratée est sautée une fois
   // (la suivante est tentée), mais une panne ne parcourt pas toute la bande.
@@ -528,7 +516,7 @@
     s.associations = garde ? [garde] : []; s.pos = garde ? 0 : -1; s.attendue = 0; s.erreur = null;
     delete s.memoAmbiance;
     if (garde) delete garde.commentaire;   // point 272 : les commentaires servent jusqu'à la coche verte
-    if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet, conservee: garde.image.conservee, agr: garde.image.agr };   // l'image choisie est déjà dans la carte
+    if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet, conservee: garde.image.conservee, agr: garde.image.agr, q: garde.image.q };   // l'image choisie est déjà dans la carte
     return s;
   }
   // Valider = coche verte : ce qui n'est pas commencé est annulé, les colonnes reviennent.
@@ -588,6 +576,7 @@
     p.innerHTML = '<div></div><div class="opt-comm cache"><textarea class="as-in" id="opt-commentaire" rows="2" placeholder="Ta consigne ou ton commentaire : « ambiance sur 2 lignes », « plus humoristique », « parle plutôt de… », ce qui ne va pas"></textarea>' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="opt-comm-mic" title="Dicter : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div><div></div>';
     brancherCommentaire(p);
     p.addEventListener('click', function (ev) {
+      if (ev.target.closest('.zr-affiner')) { TMZone.clic(ev); rendre(); return; }   // point 491 : « Améliorer cette image », « Revenir au brouillon »
       var b = ev.target.closest('[data-o]'), s = memoire[courante()]; if (!b || b.disabled || !s) return;
       var a = b.getAttribute('data-o');
       if (a === 'prec') aller(s, s.pos - 1);
@@ -632,7 +621,8 @@
     var a = s._cherche ? null : s.associations[s._rang];
     return '<div class="opt-prep"><span class="as-spin"></span>Proposition ' + (s._rang + 1) + ' en préparation… <small>' + (a ? (a.image.conservee ? 'amélioration de la résolution de l’image d’origine' : 'dessin de l’illustration') : 'recherche du titre, de l’ambiance et de l’idée du dessin') + '</small></div>';
   }
-  function prixProposition() { return (A() && A().priceOne() || TMCost.moyenne('images')) + TMCost.moyenne('cadrage') + TMCost.moyenne('associations') / 2; }
+  TMCost.CALCULS.proposition = function () { return TMCost.CALCULS.image() + TMCost.moyenne('cadrage') + TMCost.moyenne('associations') / 2; };
+  function prixProposition() { return TMCost.indice('associations', 1, ['proposition']); }
   function note(v) { v = Number(v); return isFinite(v) ? Math.round(v) + '/10' : '?'; }
   function rendre() {
     var p = panneau(), id = courante(), s = memoire[id] || null;
@@ -647,7 +637,7 @@
       h += '<div class="opt-nav"><button type="button" class="as-btn alt" data-o="prec" title="' + (s.pos > 0 ? 'Proposition précédente' : 'Carte d’origine') + '"' + (s.pos < 0 || s._applique ? ' disabled' : '') + '>◀</button>' +
         '<span class="opt-pos">' + (s.pos < 0 ? (s.surOriginal ? 'Contenu d’origine' : 'En attente de la 1<sup>re</sup> proposition') : 'Proposition <b>' + (s.pos + 1) + '/' + Math.max(nbPretes(s), avance() === 4 ? AUTO_MAX : 0) + '</b>') + '</span>' +
         '<button type="button" class="as-btn alt" data-o="suiv" title="' + (suiv ? 'Proposition suivante' : neuve ? 'Demande une nouvelle proposition, ajoutée à la suite' : 'La proposition suivante n’est pas encore prête') + '"' + ((suiv || neuve) && !s._applique ? '' : ' disabled') + '>▶</button></div>' +
-        (neuve ? '<div class="opt-neuve">▶ demande une nouvelle proposition' + TMCost.indice('associations', 1, prixProposition()) + '</div>' : '');
+        (neuve ? '<div class="opt-neuve">▶ demande une nouvelle proposition' + prixProposition() + '</div>' : '');
     }
     h += etatTexte(s);
     // Point 273 : titre, ambiance et dessin se voient déjà sur la carte : le panneau dit seulement « pourquoi ça colle ».
@@ -655,12 +645,13 @@
       h += '<div class="opt-asso">' + (a.pourquoi ? '<p>' + esc(a.pourquoi) + '</p>' : '') + (a.reel ? '<div class="opt-reel"><b>Ancrée dans la réalité</b> : ' + esc(a.reel) + '</div>' : '') +
         (s.options.illustration && a.image.conservee ? '<div class="opt-img"><b class="opt-conservee">Image conservée</b>' + (a.image.agr ? ' <small>résolution améliorée (400 dpi visés)</small>' : a.image.sansAgr ? ' <small>résolution inchangée : l’IA d’agrandissement n’a pas répondu</small>' : '') + '</div>' : '') + '</div>';
     }
+    var aff = window.TMZone && s.options.illustration ? TMZone.affinerBloc() : ''; if (aff) h += '<div class="zr-affiner">' + aff + '</div>';
     if (a && s.ambianceLongue) h += '<div class="opt-long">Texte d’ambiance trop long : même réduit, il touche un autre élément.</div>';
     var b = '', sansPiste = s.ancrage && s.ancrage.possible === false && s.ancrage.explication, dispo = s.actif && !s.validee && !s._demande && !s._applique;
-    if (s.erreur && s.actif) b += '<button type="button" class="as-btn" data-o="encore">Réessayer' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
+    if (s.erreur && s.actif) b += '<button type="button" class="as-btn" data-o="encore">Réessayer' + prixProposition() + '</button>';
     if (s.actif && !s.validee && !s.erreur && a) {
-      b += '<button type="button" class="as-btn" data-o="variante"' + (dispo ? '' : ' disabled') + ' title="' + (_avecConsigne ? 'Refait cette proposition en suivant ton texte ci-dessus. Elle s’ajoute à la suite : ◀ revient à celle-ci' : 'Garde l’idée de cette proposition et cherche une meilleure façon de la dire. Elle s’ajoute à la suite') + '">' + (_avecConsigne ? 'Régénérer avec cette consigne' : 'Variante de celle-ci') + TMCost.indice('associations', 1, prixProposition()) + '</button>' +
-        '<button type="button" class="as-btn" data-o="autre"' + (dispo ? '' : ' disabled') + ' title="Une proposition très différente, qui tient compte de tous tes commentaires. Elle s’ajoute à la suite">Autre proposition' + TMCost.indice('associations', 1, prixProposition()) + '</button>';
+      b += '<button type="button" class="as-btn" data-o="variante"' + (dispo ? '' : ' disabled') + ' title="' + (_avecConsigne ? 'Refait cette proposition en suivant ton texte ci-dessus. Elle s’ajoute à la suite : ◀ revient à celle-ci' : 'Garde l’idée de cette proposition et cherche une meilleure façon de la dire. Elle s’ajoute à la suite') + '">' + (_avecConsigne ? 'Régénérer avec cette consigne' : 'Variante de celle-ci') + prixProposition() + '</button>' +
+        '<button type="button" class="as-btn" data-o="autre"' + (dispo ? '' : ' disabled') + ' title="Une proposition très différente, qui tient compte de tous tes commentaires. Elle s’ajoute à la suite">Autre proposition' + prixProposition() + '</button>';
     }
     if (s.pos >= 0) b += '<button type="button" class="as-btn alt" data-o="original" title="Remet le titre, l’ambiance et l’illustration de la carte d’origine (la mise en page ne bouge pas)">Revenir à l’original</button>';
     b += '<button type="button" class="as-btn alt" data-o="montrer">' + (_vue && _montrer ? 'Masquer la carte d’origine' : 'Afficher la carte d’origine') + '</button>';
@@ -690,15 +681,16 @@
   }
 
   // ---------- Bandeau : boutons et cases ----------
-  function prixTout() {
-    var c = cases(), p = TMCost.moyenne('equilibrage') + TMCost.moyenne('avis_chatgpt');
-    if (c.titre || c.ambiance || c.illustration) p += TMCost.moyenne('associations') * 2 + (c.illustration ? parCarte() * ((A() && A().priceOne()) || TMCost.moyenne('images')) + parCarte() * TMCost.moyenne('cadrage') : 0);
+  // Une demande à ChatGPT, le classement de Claude, puis les illustrations préparées. lire : la carte est d'abord lue par Claude (import).
+  TMCost.CALCULS.optimiser = function (lire) {
+    var c = cases(), p = lire ? TMCost.moyenne('import') : 0;
+    if (c.titre || c.ambiance || c.illustration) p += TMCost.moyenne('associations') + TMCost.moyenne('classement') + (c.illustration ? parCarte() * (TMCost.CALCULS.image() + TMCost.moyenne('cadrage')) : 0);
     return p;
-  }
+  };
   function bandeauHtml(carteOuverte) {
     var c = cases();
-    return '<button type="button" class="sb-b opt-b" data-a="optimiser-ajout" title="Tu choisis une ou plusieurs cartes (image ou RAW) ; le site les lit, range la place, puis propose un titre, une ambiance et une nouvelle illustration. Les avis de Claude et de ChatGPT partent tout seuls.">Ajouter une carte et l’optimiser' + TMCost.indice('associations', 1, prixTout() + TMCost.moyenne('import')) + '</button>' +
-      (carteOuverte ? '<button type="button" class="sb-b opt-b" data-a="optimiser" title="Même chose sur la carte affichée">Optimiser cette carte' + TMCost.indice('associations', 1, prixTout()) + '</button>' : '') +
+    return '<button type="button" class="sb-b opt-b" data-a="optimiser-ajout" title="Tu choisis une ou plusieurs cartes (image ou RAW) ; le site les lit, range la place, puis propose un titre, une ambiance et une nouvelle illustration. Les avis d’équilibrage se demandent ensuite avec leurs boutons.">Ajouter une carte et l’optimiser' + TMCost.indice('associations', 1, ['optimiser', true]) + '</button>' +
+      (carteOuverte ? '<button type="button" class="sb-b opt-b" data-a="optimiser" title="Même chose sur la carte affichée">Optimiser cette carte' + TMCost.indice('associations', 1, ['optimiser']) + '</button>' : '') +
       '<span class="opt-cases" title="Ce que l’optimisation a le droit de changer (choix gardé)">' + [['titre', 'Titre'], ['ambiance', 'Ambiance'], ['illustration', 'Illustration']].map(function (x) {
         return '<label><input type="checkbox" data-opt-case="' + x[0] + '"' + (c[x[0]] ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</span>';
   }
@@ -717,7 +709,7 @@
     if (l.length > 1) return Promise.all([C().series(), C().enregistrer(true)]).then(function (r) {
       // Aucune carte affichée : la série choisie est celle de la prochaine carte.
       if (!s && Object.keys(aLayers).length < 2 && window.TMNum) s = C().ficheDeCode(r[0], TMNum.etat().compteurs.serie || '') || null;
-      var o = { sansQuestion: true, optimiser: { parCarte: parCarte(), prix: prixTout() } }; if (s) { o.serie = s; o.aLaSuite = true; }
+      var o = { sansQuestion: true, optimiser: { parCarte: parCarte(), fond: fond() } }; if (s) { o.serie = s; o.aLaSuite = true; }
       return TMSeries.importerFichiers(l, o);
     });
     return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers(l, s ? { serie: s, aLaSuite: true, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
@@ -732,15 +724,19 @@
     var host = el('stab-params'); if (!host || el('optim-section')) return;
     var d = document.createElement('div'); d.className = 'smod-section'; d.id = 'optim-section';
     d.innerHTML = '<div class="smod-section-title">Optimisation des cartes</div>' +
-      '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[4, 'Les quatre d’emblée'], [2, '2 d’avance'], [1, '1 : la suivante se prépare pendant que tu regardes'], [0, '0 : seulement la première']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="smod-label">Titre, ambiance et illustration préparés à l’avance pour la carte affichée, puis pour la carte suivante de la série. Valider la carte annule ce qui n’est pas commencé.</div>' +
+      '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[0, '0 : seulement la première (le moins cher)'], [1, '1 : la suivante se prépare pendant que tu regardes'], [2, '2 d’avance'], [4, 'Les quatre d’emblée (le plus cher)']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="smod-label">Titre, ambiance et illustration préparés à l’avance pour la carte affichée. Valider la carte annule ce qui n’est pas commencé.</div>' +
+      '<label class="smod-label opt-regl"><input type="checkbox" id="optim-fond"> Préparer aussi la carte suivante de la bande en arrière-plan (plus cher : ses propositions sont payées même si tu ne l’ouvres pas)</label>' +
       '<label class="smod-label opt-regl"><input type="checkbox" id="optim-suivante"> « Valider la carte » ouvre tout de suite la carte suivante de la bande (les cartes déjà validées sont sautées)</label>';
     host.appendChild(d);
     el('optim-avance').value = String(avance());
     el('optim-avance').onchange = function () { lsSet(LS_AVANCE, this.value); var s = memoire[courante()]; if (s && s.actif && _vue) avancer(s); if (window.TMSeries) TMSeries.majBande(); };
+    el('optim-fond').checked = fond();
+    el('optim-fond').onchange = function () { lsSet(LS_FOND, this.checked ? '1' : null); };
     el('optim-suivante').checked = cocheSuivante();
     el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? null : '0'); };
   }
+  ['tm-affiner', 'tm-image-origine'].forEach(function (n) { document.addEventListener(n, function () { if (memoire[courante()]) rendre(); }); });
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 

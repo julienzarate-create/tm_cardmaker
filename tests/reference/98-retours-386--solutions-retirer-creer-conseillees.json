@@ -6,24 +6,25 @@
     "À retirer | ou à changer sur tes cartes",
     [
      "Ajouter 13 PV fixes en tout, sur 13 cartes | Voir les 13 cartes | Impossible / je ne veux pas [survol : Total de PV par carte : 0 PV par carte → 0,5 PV par carte (officiel 0,55 à 0,63 PV par carte)]",
-     "Retirer le badge Plante de 10 cartes | 10 cartes conseillées | Voir les 15 cartes | Impossible / je ne veux pas [survol : Plante : 57,7 % → 19,2 % (officiel 8,1 à 10,5 %). Les autres cartes Plante n’ont que ce badge.]",
-     "Retirer le prérequis minimum de milieu de partie de 7 cartes | 7 cartes conseillées | Voir les 11 cartes | Impossible / je ne veux pas [survol : Prérequis minimum : milieu de partie : 42,3 % → 15,4 % (officiel 7 à 11,9 %)]",
-     "Retirer le badge Construction de 4 cartes | 4 cartes conseillées | Voir les 14 cartes | Impossible / je ne veux pas [survol : Construction : 53,8 % → 38,5 % (officiel 22,9 à 32 %). Les autres cartes Construction n’ont que ce badge.]",
-     "Retirer un badge à 3 cartes à 2 badges | 3 cartes conseillées | Voir les 15 cartes | Impossible / je ne veux pas [survol : 2 badges : 57,7 % → 46,2 % (officiel 33,6 à 40,8 %). Ce sont les mêmes cartes que pour les badges en trop.]",
-     "Retirer 3 crans d’oxygène sur 3 cartes | 3 cartes conseillées | Voir les 5 cartes | Impossible / je ne veux pas [survol : Oxygène : 5 crans → 2 crans (officiel 0,4 à 0,9 cran)]"
+     "Retirer le badge Plante de 10 cartes | 10 cartes conseillées | ou créer 103 cartes sans badge Plante (82 pour passer à l’orange) | Voir les 15 cartes | Impossible / je ne veux pas [survol : Plante : 57,7 % → 19,2 % (officiel 8,1 à 10,5 %). Les autres cartes Plante n’ont que ce badge.]",
+     "Passer 11 cartes de 10-12 à 9 M€ | 11 cartes conseillées | ou créer 22 cartes hors de 10 à 19 M€ (17 pour passer à l’orange) | Voir les 23 cartes | Impossible / je ne veux pas [survol : 10 à 19 M€ : 88,5 % → 46,2 % (officiel 38,7 à 43,7 %). Garde ces cartes équilibrées : allège un peu leur effet.]",
+     "Retirer le prérequis minimum de milieu de partie de 7 cartes | 7 cartes conseillées | ou créer 54 cartes sans prérequis minimum (milieu de partie) (35 pour passer à l’orange) | Voir les 11 cartes | Impossible / je ne veux pas [survol : Prérequis minimum : milieu de partie : 42,3 % → 15,4 % (officiel 7 à 11,9 %)]",
+     "Retirer le badge Construction de 4 cartes | 4 cartes conseillées | ou créer 14 cartes sans badge Construction (7 pour passer à l’orange) | Voir les 14 cartes | Impossible / je ne veux pas [survol : Construction : 53,8 % → 38,5 % (officiel 22,9 à 32 %). Les autres cartes Construction n’ont que ce badge.]",
+     "Retirer un badge à 3 cartes à 2 badges | 3 cartes conseillées | ou créer 8 cartes avec un autre nombre de badges (2 pour passer à l’orange) | Voir les 15 cartes | Impossible / je ne veux pas [survol : 2 badges : 57,7 % → 46,2 % (officiel 33,6 à 40,8 %). Ce sont les mêmes cartes que pour les badges en trop.]",
+     "Retirer 3 crans d’oxygène sur 3 cartes | 3 cartes conseillées | ou créer 77 cartes qui ne montent pas l’oxygène (11 pour passer à l’orange) | Voir les 5 cartes | Impossible / je ne veux pas [survol : Oxygène : 5 crans → 2 crans (officiel 0,4 à 0,9 cran)]"
     ]
    ],
    [
     "À créer | nouvelles cartes | Tout cocher",
     [
-     "Créer 13 cartes avec des PV | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,40 € | Impossible / je ne veux pas [survol : Donnent des PV : 0 % → 33,3 % (officiel 38,2 à 41,8 %)]",
-     "Créer 13 cartes à 0-9 M€ | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,40 € | Impossible / je ne veux pas [survol : 0 à 9 M€ : 3,8 % → 35,9 % (officiel 40,4 à 46,9 %)]",
-     "Créer 7 cartes qui gagnent des ressources | Préparer 7 cartes à compléter (gratuit) | Cartes complètes (7) | ≈ 0,76 € | Impossible / je ne veux pas [survol : Ressources, cartes : 3,8 % → 24,2 % (officiel 29,2 à 35,7 %)]",
-     "Créer 4 cartes à 2 types d’effets | Préparer 4 cartes à compléter (gratuit) | Cartes complètes (4) | ≈ 0,43 € | Impossible / je ne veux pas [survol : Mixtes (2 types d’effets ou plus) : 3,8 % → 16,7 % (officiel 19,7 à 24,7 %)]",
-     "Créer 3 cartes qui baissent l’oxygène de 1 cran | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,32 € | Impossible / je ne veux pas [survol : Oxygène : 5 crans → 2 crans (officiel 0,4 à 0,9 cran)]",
-     "Créer 2 cartes avec 2 de production de chaleur | Préparer 2 cartes à compléter (gratuit) | Cartes complètes (2) | ≈ 0,22 € | Impossible / je ne veux pas [survol : Production de chaleur par carte : 0 par carte → 0,14 par carte (officiel 0,14 à 0,24 par carte)]",
-     "Créer 3 cartes bleues | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,32 € | Impossible / je ne veux pas [survol : Cartes bleues : 15,4 % → 24,1 % (officiel 27,5 à 34,5 %)]",
-     "Créer 2 cartes avec un badge Espace | Préparer 2 cartes à compléter (gratuit) | Cartes complètes (2) | ≈ 0,22 € | Impossible / je ne veux pas [survol : Espace : 7,7 % → 14,3 % (officiel 18,6 à 24,9 %)]",
+     "Créer 13 cartes avec des PV | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,24 € | Impossible / je ne veux pas [survol : Donnent des PV : 0 % → 33,3 % (officiel 38,2 à 41,8 %)]",
+     "Créer 13 cartes à 0-9 M€ | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,24 € | Impossible / je ne veux pas [survol : 0 à 9 M€ : 3,8 % → 35,9 % (officiel 40,4 à 46,9 %)]",
+     "Créer 7 cartes qui gagnent des ressources | Préparer 7 cartes à compléter (gratuit) | Cartes complètes (7) | ≈ 0,67 € | Impossible / je ne veux pas [survol : Ressources, cartes : 3,8 % → 24,2 % (officiel 29,2 à 35,7 %)]",
+     "Créer 4 cartes à 2 types d’effets | Préparer 4 cartes à compléter (gratuit) | Cartes complètes (4) | ≈ 0,38 € | Impossible / je ne veux pas [survol : Mixtes (2 types d’effets ou plus) : 3,8 % → 16,7 % (officiel 19,7 à 24,7 %)]",
+     "Créer 3 cartes qui baissent l’oxygène de 1 cran | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,29 € | Impossible / je ne veux pas [survol : Oxygène : 5 crans → 2 crans (officiel 0,4 à 0,9 cran)]",
+     "Créer 2 cartes avec 2 de production de chaleur | Préparer 2 cartes à compléter (gratuit) | Cartes complètes (2) | ≈ 0,19 € | Impossible / je ne veux pas [survol : Production de chaleur par carte : 0 par carte → 0,14 par carte (officiel 0,14 à 0,24 par carte)]",
+     "Créer 3 cartes bleues | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,29 € | Impossible / je ne veux pas [survol : Cartes bleues : 15,4 % → 24,1 % (officiel 27,5 à 34,5 %)]",
+     "Créer 2 cartes avec un badge Espace | Préparer 2 cartes à compléter (gratuit) | Cartes complètes (2) | ≈ 0,19 € | Impossible / je ne veux pas [survol : Espace : 7,7 % → 14,3 % (officiel 18,6 à 24,9 %)]",
      " [survol : Action ou effet : 15,4 % → 21,4 % (officiel 26,3 à 32,7 %)]",
      " [survol : Terre : 0 % → 7,1 % (officiel 9,9 à 12,8 %)]",
      " [survol : Cartes rouges : 7,7 % → 11,1 % (officiel 16,6 à 20,4 %)]",

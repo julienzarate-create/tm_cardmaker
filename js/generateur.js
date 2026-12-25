@@ -32,9 +32,6 @@ function openGen() {
   var sh = S();
   if (!sh || !window.TMBalance) { TMDialogue.alerte('Les modules d’import et d’équilibrage ne sont pas chargés.'); return; }
   $('gen-key').value = lsGet(sh.lsKey) || '';
-  var sel = $('gen-model');
-  sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
-  sel.value = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
   renderStats(); status(''); renderList();
   majSeries();
   $('gen-overlay').classList.remove('hidden');
@@ -143,10 +140,10 @@ function genererFiche(o, signal) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import absent.'));
   var key = (lsGet(sh.lsKey) || '').trim();
   if (!key) return Promise.reject(new Error('Ajoute ta clé API Anthropic (⚙️ Paramètres → Clés API).'));
-  var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  var model = TMNiveaux.modele('claude', 'generateur');
   return callClaude(key, model, signal, o || {}).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); if (window.TMCost) TMCost.noter('generateur', cost);
+    var cost = TMCost.appel('generateur', model, r.data.usage); sh.addStats(cost);
     if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de générer cette carte.');
     var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var out;
@@ -182,14 +179,14 @@ function generate() {
   if (!key) { status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('gen-settings').open = true; return; }
   if (st.busy) return;
   lsSet(sh.lsKey, key);
-  var model = $('gen-model').value; lsSet(sh.lsModel, model);
+  var model = TMNiveaux.modele('claude', 'generateur');
   st.busy = true; $('gen-go').disabled = true; $('gen-cancel').style.display = '';
   status('Claude invente la carte… (environ 20 à 60 secondes)', false, true);
   st.abort = new AbortController();
   var signal = st.abort.signal;
   callClaude(key, model, signal).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); if (window.TMCost) TMCost.noter('generateur', cost); renderStats();
+    var cost = TMCost.appel('generateur', model, r.data.usage); sh.addStats(cost); renderStats();
     if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de générer cette carte.');
     var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var out;

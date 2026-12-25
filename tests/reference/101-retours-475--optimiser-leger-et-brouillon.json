@@ -1,0 +1,81 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": {
+   "brouillon": false,
+   "lum": {
+    "c": 5,
+    "l": 12
+   },
+   "oublis": 0,
+   "place": "49,327,777,518",
+   "zone": [
+    "Revenir au brouillon"
+   ]
+  },
+  "avant": {
+   "brouillon": true,
+   "lum": {
+    "c": 5,
+    "l": 12
+   },
+   "oublis": 1,
+   "place": "49,326,777,519",
+   "zone": [
+    "Brouillon Elle te plaît ?",
+    "Améliorer cette image",
+    "≈ 0,018 €",
+    "En haute qualité",
+    "≈ 0,054 €"
+   ]
+  },
+  "avis": [],
+  "demandes": [
+   "chat/completions | gpt-6.2-sol",
+   "messages | claude-sonnet-5-6",
+   "images/generations | gpt-image-2.6-flare | low",
+   "messages | claude-sonnet-5-6",
+   "images/generations | gpt-image-2.6-flare | low",
+   "messages | claude-sonnet-5-6"
+  ],
+  "depenses": [
+   0.006,
+   0.02,
+   0.006,
+   0.006
+  ],
+  "fleches": [
+   true,
+   true
+  ],
+  "gardee": [
+   true,
+   null
+  ],
+  "retouche": [
+   [
+    "gpt-image-2.6-flare",
+    "medium",
+    "1536x1024",
+    "This picture is a quick draft of a card illustration. Redraw it as the finished artwork: E"
+   ]
+  ],
+  "revenu": {
+   "brouillon": true,
+   "lum": {
+    "c": 5,
+    "l": 12
+   },
+   "oublis": 1,
+   "place": "49,327,777,518",
+   "zone": [
+    "Brouillon Elle te plaît ?",
+    "Améliorer cette image",
+    "≈ 0,018 €",
+    "En haute qualité",
+    "≈ 0,054 €"
+   ]
+  },
+  "suivante": 2
+ }
+}

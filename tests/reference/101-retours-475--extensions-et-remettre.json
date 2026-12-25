@@ -1,0 +1,17 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bulles": [
+   "Coche si ta série utilise des badges Vénus ou des cartes qui montent Vénus.",
+   "Coche si ta série utilise des colonies, des flottes commerciales ou des flotteurs.",
+   "Coche si ta série utilise des délégués ou des partis.",
+   "Coche si ta série se joue avec les cartes de la boîte Prélude 2.",
+   "Coche si ta série se joue avec les cartes Promo."
+  ],
+  "ecartee": [
+   "Remettre",
+   "Retirer le badge Plante de 10 cartes",
+   true
+  ]
+ }
+}

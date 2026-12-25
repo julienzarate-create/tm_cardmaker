@@ -32,8 +32,8 @@
     return { total: reste ? F.total : 0, enCours: F.enCours + F.jobs.length, code: F.code,
       texte: reste ? 'Génération : ' + F.faites + ' / ' + F.total + ' carte' + (F.total > 1 ? 's' : '') + '…' : '' };
   }
-  function prixUnite() { return window.TMCost ? TMCost.moyenne('generateur') + TMCost.moyenne('images') : 0; }
-  function prixHtml(n) { return window.TMCost ? TMCost.indice('autre', n || 1, prixUnite()) : ''; }
+  TMCost.CALCULS.carteGeneree = function () { return TMCost.moyenne('generateur') + TMCost.CALCULS.image(); };
+  function prixHtml(n) { return window.TMCost ? TMCost.indice('autre', n || 1, ['carteGeneree']) : ''; }
   function maj() { if (window.TMSeries && TMSeries.majBande) TMSeries.majBande(); }
   function toast2(t) { if (typeof toast === 'function') toast(t); else if (window.TMErgo && TMErgo.toast) TMErgo.toast(t); }
 
@@ -120,7 +120,7 @@
       return C().dernierNumero(fiche.code, fiche.id).then(function (m) {
         var num = m + 1, titre = (item.fiche.title && (item.fiche.title.short || item.fiche.title.fr)) || 'Carte générée';
         if (window.TMNum && TMNum.auMoins) TMNum.auMoins(fiche.code, num);
-        return C().ajouterAttente({ attente: true, contenu: { genre: 'genere', item: item, image: image || null }, serie: fiche.code, serieId: fiche.id || undefined, num: num,
+        return C().ajouterAttente({ attente: true, contenu: { genre: 'genere', item: item, image: image || null, brouillon: !!image }, serie: fiche.code, serieId: fiche.id || undefined, num: num,
           titre: titre, genere: true, protege: { badges: (spec.badges || []).slice(), cout: spec.cout, pv: !!spec.pv, req: spec.req || '', couleur: spec.couleur, prod: !!spec.prod, plan: true } });
       }).then(function () {
         if (F.ouvrirApres && (F.ouvrirApres === fiche.id || F.ouvrirApres === fiche.code)) { F.ouvrirApres = null; if (window.TMSeries && TMSeries.ouvrirBande) TMSeries.ouvrirBande(fiche); }
@@ -303,13 +303,13 @@
     var c = rec.contenu || {}, item = c.item;
     if (!item || !window.TMGenerator || !TMGenerator.construire) return Promise.reject(new Error('carte générée illisible'));
     return TMGenerator.construire(item, null, false, { sansImage: true, silence: true, sansEnregistrer: true }).then(function () {
-      return c.image ? poserImage(c.image, item) : null;
+      return c.image ? poserImage(c.image, item, c.brouillon) : null;
     }).then(function () { return poserIcones(rec); }).then(function () {
       // Ce qui ne doit pas bouger = ce que la carte porte vraiment une fois construite.
       var p = instantane(); if (p) { p.plan = rec.protege || {}; p.quand = Date.now(); return C().marquer({ protege: p, genere: true }); }
     });
   }
-  function poserImage(url, item) {
+  function poserImage(url, item, brouillon) {
     return new Promise(function (ok) {
       var im = new Image(); im.crossOrigin = 'anonymous';
       im.onload = function () {
@@ -318,6 +318,7 @@
           TMErgo.retirerIllustrations();
           var id = TMImport.placeArt(cv, TMErgo.templateName(), 'illustration générée', 'entiere');
           if (id && aLayers[id]) aLayers[id]._artPrompt = (item.fiche && item.fiche.artPrompt) || '';
+          if (brouillon && id && aLayers[id]) aLayers[id]._brouillon = true;   // point 491
           drawProject(); saveToHistory();
         } catch (e) { console.warn('[TM]', e); }
         ok();

@@ -160,9 +160,7 @@ function majPastille() {
 function tick() {
   if (!E || !E.balanceInput || !TB()) return;
   try { majPastille(); } catch (e) { console.warn("[TM]", e); }
-  // Point 6 (13 décembre) : la valeur d'un PV revient à 5 quand on change de carte (nouvelle carte, projet ouvert…).
-  var base = window.aLayers && aLayers.dragdropdiv0;
-  if (base && bal.base !== base && !(bal.base && bal.cid && base._cid === bal.cid)) { bal.base = base; bal.cid = base._cid; delete bal.adj.vp; bal.count = null; }
+  lireEquil();
   if (tab !== 'bal') return;
   if (document.hidden || bal.dragging) return;
   var inp;
@@ -181,7 +179,25 @@ function prep(inp) {
   TB().applyManual(r);
   return { r: r, zeros: zeros };
 }
-function calc(r) { return TB().compute(r, bal.uses, bal.count, bal.adj); }
+function calc(r) { lireEquil(); return TB().compute(r, bal.uses, bal.count, bal.adj); }
+// Point 477 : les réglages de l'onglet Équilibrage (utilisations, quantité comptée, valeurs réglées, valeur de X) sont ceux de LA carte :
+// gardés dans le champ facultatif _equil du fond, relus dès que le fond change (autre carte, F5, Annuler / Refaire). Rien de réglé = pas de champ.
+var X_DEFAUT = 3;
+function lireEquil() {
+  var b = window.aLayers && aLayers.dragdropdiv0; if (!b || bal.base === b) return;
+  var q = b._equil && typeof b._equil === 'object' ? b._equil : {}, nb = function (v) { return typeof v === 'number' && isFinite(v) ? v : null; };
+  bal.base = b; bal.uses = nb(q.uses); bal.count = nb(q.count); bal.adj = {};
+  if (q.adj && typeof q.adj === 'object') Object.keys(q.adj).forEach(function (k) { if (nb(q.adj[k]) !== null) bal.adj[k] = q.adj[k]; });
+  if (E) E.balX = nb(q.x) === null ? X_DEFAUT : q.x;
+}
+function garderEquil() {
+  var b = window.aLayers && aLayers.dragdropdiv0, q = {}; if (!b) return;
+  if (bal.uses != null) q.uses = bal.uses;
+  if (bal.count != null) q.count = bal.count;
+  if (Object.keys(bal.adj).length) q.adj = Object.assign({}, bal.adj);
+  if (E.balX !== X_DEFAUT) q.x = E.balX;
+  if (Object.keys(q).length) b._equil = q; else delete b._equil;
+}
 // Distance à l'équilibre (0 = équilibre parfait), pour comparer les micro-ajustements.
 function gap(r, c) { return c.ecart == null ? 99 : Math.abs(c.ecart); }
 function renderBalance(inp) {
@@ -240,8 +256,9 @@ function renderBalance(inp) {
       else if (k === 'unite') { var uk = b.getAttribute('data-mk'), ul = (bal.calc.lines || []).filter(function (x) { return uk === (x.tag ? 'tag:' + x.tag : x.key); })[0], uv = TB().expertStore()[uk]; TB().expertSet(uk, (uv != null ? uv : ul ? (ul.tag ? ul.v : ul.unit) : 0) + d); }
       else if (k === 'unite-reset') TB().expertSet(b.getAttribute('data-mk'), null);
       else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
-      // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…).
-      if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
+      // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…). Point 477 : le réglage est gardé dans la carte.
+      if (/^(uses|count|adj|x|vpv|eff)(-reset)?$/.test(k)) { garderEquil(); autoCost(); drawProject(); saveToHistory(); }
+      else if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
       lastSig = ''; tick();
     };
   });
@@ -260,6 +277,7 @@ function renderBalance(inp) {
   if (ac) ac.onchange = function () {
     var b1 = aLayers.dragdropdiv0; if (!b1) return;
     b1._autoCost = ac.checked; delete b1._autoLast;
+    prixFige = null;
     if (ac.checked) autoCost();
     drawProject(); saveToHistory(); lastSig = ''; tick();
   };
@@ -305,26 +323,40 @@ function wireAjouts() {
 // Point 11 (13 décembre) : en bas de l'onglet, les cartes officielles (boîtes officielles seulement) qui ressemblent le
 // plus à la carte en cours : nom, prix, extension, et un lien qui ouvre la carte. Calcul local, sans frais.
 function simsHtml(r) {
-  // Points 253 et 254 : 8 cartes, plus toutes celles que les avis de Claude et de ChatGPT nomment.
+  // Points 475 et 476 : même genre de carte ; d'abord les cartes au même prix, puis celles à l'effet très proche.
   var list = []; try { list = TMProches.liste(r); } catch (e) { console.warn('[TM]', e); }
   var h = '<div class="as-sec">Cartes officielles proches</div>';
   if (!list.length) return h + '<div class="as-muted">Aucune carte officielle proche pour l’instant.</div>';
-  h += '<div class="as-sims">' + list.map(function (o) {
+  h += '<div class="as-sims">' + list.map(function (o, i) {
     var cc = o.c, price = cc.k === 'R' ? 'Prélude' : cc.c == null ? '?' : cc.k === 'C' ? cc.c + ' M€ de départ' : cc.c + ' M€';
-    return '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + '</span></div>';
+    var t = i && list[i - 1].groupe === o.groupe ? '' : '<div class="as-sims-t">' + (o.groupe === 'prix' ? 'Même prix et effet le plus proche' : list[0].groupe === 'prix' ? 'Effet très proche, autre prix' : 'Effet très proche') + '</div>';
+    return t + '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + '</span></div>';
   }).join('') + '</div>';
   return h + '<div class="as-muted">Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).</div>';
 }
 // Point 10 (13 décembre) : « Auto » : le coût imprimé prend le prix conseillé par le barème (écart 0). Appelé à chaque
 // enregistrement de l'historique (donc après chaque ajout, retrait ou réglage), avant la photo de l'état : Ctrl+Z reste
 // cohérent. Un coût changé à la main (boutons −/+, jauge, texte du coût) décoche la case.
+// Point 477 : OUVRIR une carte ne change jamais son prix. prixFige : ce que la carte valait à l'ouverture (tout sauf le prix) ; tant que
+// rien de cela ne bouge, « Auto » laisse le prix imprimé. true = carte ouverte avant que le site soit prêt, lue au premier passage.
+var prixFige = null;
+function signaturePrix(r) { var s = JSON.parse(JSON.stringify(r)); delete s.cost; return JSON.stringify([s, bal.uses, bal.count, bal.adj, E.balX, lsGet('tm_eq_valeurs_perso'), lsGet('tm_eq_unites_perso')]); }
+function figerPrix(oui) {
+  prixFige = oui ? true : null; if (!oui) return;
+  try { lireEquil(); prixFige = signaturePrix(E.balanceInput().r); } catch (e) { console.warn('[TM]', e); }
+}
 function autoCost() {
+  if (typeof reloading !== "undefined" && reloading) return false;   // carte en cours de lecture : pas encore entière
+  if (window.TM_COULISSES) return false;   // la copie cachée dessine la carte telle qu'elle est
+  lireEquil();
   var b = window.aLayers && aLayers.dragdropdiv0; if (!b || !b._autoCost || !E || !E.balanceInput || !TB()) return false;
   if (b._prixCible != null) { b._autoCost = false; return false; }   // point 79 (habillage 5) : prix cible verrouillé
   if (autoCost.busy) return false;
   autoCost.busy = true;
   try {
-    var inp = E.balanceInput(), r0 = inp.r;
+    var inp = E.balanceInput(), r0 = inp.r, prixSig = signaturePrix(r0);
+    if (prixFige === true) prixFige = prixSig;
+    if (prixFige === prixSig && !(b._autoLast != null && r0.cost !== b._autoLast)) return false;
     // Point 90 (14 décembre) : corporation : « Auto » règle les M€ de départ (icône M€ de la zone de départ) pour viser 65.
     if (r0.kind === 'corporation') {
       if (!E.corpStartId || !E.corpStartId()) return false;
@@ -643,14 +675,14 @@ function renderWriting() {
   // Point 188 : après une série, le bouton garde « 10 » dans son nom (« 🔄 10 autres titres ») : on voit qu'il existe toujours.
   // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? '10 autres noms' : '10 autres titres') : (isCorp() ? '10 noms' : '10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '1 nom' : '1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
+    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '1 nom' : '1 titre')) + (busy.t1 ? '' : cout('titres', 1, ['unSeul', 'titres'])) + '</button></div>';
   // Point 145 : la liste des titres seule (ni explication ni angle).
   h += revoirHtml('t') + propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; }) + consigneHtml('t');
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '10 autres textes d’ambiance' : '10 textes d’ambiance') + (busy.f ? '' : cout('ambiance')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
+    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, ['unSeul', 'ambiance'])) + '</button></div>';
   h += revoirHtml('f') + propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); }) + consigneHtml('f');
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Point 183 (habillage 13) : le bouton « Cohérence » est retiré (les avis Claude et ChatGPT vérifient déjà la cohérence).
@@ -934,13 +966,13 @@ function ask(kind, ct, extra, around, one) {
 function callClaude(kind, text) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
   var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
-  var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  var genre = { t: 'titres', f: 'ambiance', c: 'verification', i: 'idees', is: 'idees', lc: 'idees' }[kind] || 'autre', model = TMNiveaux.modele('claude', genre);
   return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' || kind === 'is' || kind === 'lc' ? SYS_IMG : SYS; }, schema: function () { return SCHEMAS[kind]; },
     content: function (schema) { return [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }]; }
   }).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost);
-    if (window.TMCost) TMCost.noter({ t: 'titres', f: 'ambiance', c: 'verification', i: 'idees', is: 'idees', lc: 'idees' }[kind] || 'autre', cost);
+    var cost = TMCost.appel(genre, model, r.data.usage); sh.addStats(cost);
+    if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de répondre.');
     var txt = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var j; try { j = sh.extractJson(txt); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
     return { j: j, cost: cost };
@@ -1452,20 +1484,22 @@ function vignettesZip() {
     return l.length;
   });
 }
-var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality';
+var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model';   // l'ancien réglage de qualité (tm_openai_quality) ne sert plus (point 491)
 var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
 // Prix approximatifs par image (en $), d'après la grille publique d'OpenAI (décembre 2026).
 var OAI_PRICE = { 'gpt-image-2.6-flare': { low: 0.006, medium: 0.02, high: 0.06 }, 'gpt-image-2.6-sunburst': { low: 0.013, medium: 0.053, high: 0.21 } };
 var IMG = { ideas: null, styles: null, items: [], busy: false, vus: { carte: null, styles: [], idees: [] } };
 function oaiModel() { var m = lsGet(LS_OAI_M); return m || 'gpt-image-2.6-flare'; }
-function oaiQuality() { var q = lsGet(LS_OAI_Q); return q === 'low' || q === 'high' ? q : 'medium'; }
-function priceOne(q) { var p = OAI_PRICE[oaiModel()]; return p ? p[q || oaiQuality()] : null; }
+// Point 491 : une illustration est d'abord un BROUILLON (qualité basse) ; « Améliorer cette image » en fait une version finie. Les logos sont
+// dessinés directement en qualité moyenne.
+var QUALITE_LOGO = 'medium';
+function priceOne(q) { var p = OAI_PRICE[oaiModel()]; return p ? p[q || 'low'] : null; }
 var IMG_LAST_N = 4;
 function imagesHtml() {
   var key = lsGet(LS_OAI), p = priceOne();
   var h = '<div class="as-sec">Illustrations</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
-  else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  else h += '<div class="as-muted">Les illustrations arrivent en brouillon, bien moins cher. « Améliorer cette image » redessine celle que tu gardes. Modèle d’image : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   // Session 6, point 204 : on choisit 1 ou 4 illustrations à chaque fois.
   if (IMG.busy) h += '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>';
   // Point 34 (habillage 2) : même ordre que les titres et les textes d'ambiance : le gros lot à gauche, le choix unique à droite.
@@ -1473,18 +1507,19 @@ function imagesHtml() {
     '<button class="as-btn alt" id="as-img-one">' + (IMG.items.length ? '1 autre illustration' : '1 illustration') + coutImg(1, true) + '</button></div>';
   h += '<button class="as-btn alt" id="as-atelier" title="Grande fenêtre : assistant en étapes, retouches cumulables, historique">' + ic('tags/galactic.png') + 'Atelier d’images</button>';
   if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>' + 'Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
-  if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par image + quelques centimes de Claude pour les idées.</div>';
+  if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par brouillon, ' + esc(fmtUsd(priceOne('medium'))) + ' pour en améliorer un, + les idées de Claude.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
-        '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
+        (it.url && it.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') + '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
+        (it.url && it.q === 'low' ? '<div class="as-affiner">' + (it.finit ? '<button class="as-btn as-compact" disabled>' + SPIN + 'Version finie en cours…</button>' : (it.finErr ? '<div class="as-warn">' + esc(it.finErr) + '</div>' : '') + TMAtelier.affinerHtml('data-aff-i="' + i + '" data-aff', 'as-btn as-compact', false)) + '</div>' : '') +
         (it.url ? '<br><button class="as-btn alt as-refine as-compact" data-refine="' + i + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace tout de suite l’illustration de la carte, quelle qu’elle soit, avec son sujet centré et sa luminosité réglée (Ctrl+Z pour annuler).</div>' + revoirHtml('i') + consigneHtml('i');
   }
   // Session 5, point 176 : toutes les images générées, gardées dans ce navigateur (même après fermeture de la page).
   if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>' + ic('icones_interface/images.svg', 1) + 'Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
     var d = new Date(it.t);
-    return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
+    return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte">' + (it.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') + '<button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
       '<b>' + esc(styleName(it.style)) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
       // Point 125 : les mêmes boutons que les images du moment.
       '<br><button class="as-btn alt as-refine as-compact" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button></div>';
@@ -1496,13 +1531,18 @@ var REFINE_TIP = 'Ouvrir cette image dans l’Atelier d’images : retouches pr�
 // Point 162 : petit prix estimé à côté de chaque bouton payant.
 var SPIN = '<span class="as-spin"></span>';
 // Prix d'un seul titre / texte : environ 40 % d'une série de 10 (la consigne et la fiche de la carte restent envoyées).
-function TMCostOne(genre) { return window.TMCost ? TMCost.moyenne(genre) * 0.4 : null; }
+TMCost.CALCULS.unSeul = function (genre) { return TMCost.moyenne(genre) * 0.4; };
 // Point 1 (habillage) : icône du jeu à la place d'un émoji dans un bouton.
 // Point 26 (habillage 2) : ic(src, 1) = pictogramme dessiné pour l'interface (icones_interface/), quand aucune icône du jeu n'a de sens.
 function ic(src, picto) { return '<img class="tm-ico' + (picto ? ' tm-picto' : '') + '" src="' + src + '" alt="">'; }
 function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
-function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
+// Prix d'une illustration (q : qualité ; d'office celle d'un brouillon) et de n illustrations avec leurs idées.
+TMCost.CALCULS.image = function (q) { var p = priceOne(q); return p != null ? p : TMCost.DEFAUT.images; };
+TMCost.CALCULS.illustrations = function (n, idees) { return TMCost.CALCULS.image() * n + (idees ? TMCost.moyenne('idees') : 0); };
+function coutImg(n, withIdeas, q) { return ' ' + (q ? TMCost.indice('images', n, ['image', q]) : TMCost.indice('images', 1, ['illustrations', n, !!withIdeas])); }
 function fmtUsd(v) { return TMCost.format(v); }   // audit C3
+// Prix écrits dans des phrases ou des bulles (pas sur un bouton) : la colonne est refaite quand le niveau de modèle change (point 490).
+document.addEventListener('tm-niveau', function () { if (tab === 'wri') renderWritingKeep(); });
 // ---------- Lot B, point 62 : Créateur de logo (corporations) ----------
 // Points 84, 86, 87 et 93 : logo très fini sur FOND TRANSPARENT (PNG transparent demandé à OpenAI ; détourage
 // automatique seulement en secours), seul texte possible = le nom de la corporation, et à chaque série des univers
@@ -1665,7 +1705,7 @@ function logoHtml() {
   h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-want" placeholder="Je veux (facultatif) : une fusée, des tons bleus…">' + esc(LOGO.want) + '</textarea>' + mic('logo-want') + '</div>';
   h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-avoid" placeholder="Je ne veux pas (facultatif) : pas de planète, pas de rouge…">' + esc(LOGO.avoid) + '</textarea>' + mic('logo-avoid') + '</div>';
   h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
-  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
+  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false, QUALITE_LOGO) + '</button>';
   if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
     return '<div class="as-img as-logo">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
       (it.p ? '<span class="as-muted">' + esc(it.lien ? it.lien + ' · ' : '') + esc(logoLib(it.p)) + '</span>' : '') +
@@ -1771,10 +1811,26 @@ function wireImages(box) {
   box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))], { proposition: true }); }; });
   box.querySelectorAll('[data-gal]').forEach(function (im) { im.onclick = function () { galGet(im.getAttribute('data-gal')).then(function (rec) { if (rec) useImage(rec, { proposition: true }); else wst('Image introuvable.', true); }); }; });
   box.querySelectorAll('[data-gal-del]').forEach(function (b) { b.onclick = function () { galDel(b.getAttribute('data-gal-del')); }; });
+  box.querySelectorAll('[data-aff]').forEach(function (b) { b.onclick = function () { affinerProposition(IMG.items[Number(b.getAttribute('data-aff-i'))], b.getAttribute('data-aff')); }; });
   var gb = $('as-gal-box'); if (gb) gb.ontoggle = function () { GAL.open = gb.open; };
   box.querySelectorAll('[data-refine]').forEach(function (b) { b.onclick = function () { if (window.TMAtelier) TMAtelier.open(IMG.items[Number(b.getAttribute('data-refine'))]); }; });
   box.querySelectorAll('[data-gal-ref]').forEach(function (b) { b.onclick = function () { galGet(b.getAttribute('data-gal-ref')).then(function (rec) { if (rec && window.TMAtelier) TMAtelier.open(rec); else if (!rec) wst('Image introuvable.', true); }); }; });
   var at = $('as-atelier'); if (at) at.onclick = function () { if (window.TMAtelier) TMAtelier.open(null); };
+}
+// Point 491 : version finie d'un brouillon de la liste. Elle se range juste après lui (rien n'est perdu) ; si ce brouillon est sur la carte,
+// elle prend sa place, avec le même cadrage et la même lumière.
+function affinerProposition(it, q) {
+  if (!it || !it.url || it.finit) return Promise.resolve(false);
+  if (!lsGet(LS_OAI)) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
+  var liste = IMG.items, cid = carteId() || '';
+  it.finit = true; it.finErr = ''; renderWritingKeep(); wst('OpenAI dessine la version finie du brouillon (20 à 90 secondes)…');
+  return TMAtelier.finir(it, q).then(function (url) {
+    var n = { url: url, fr: it.fr, prompt: it.prompt, style: it.style, styles: it.styles, sujet: it.sujet, q: q };
+    galAdd(n); liste.splice(liste.indexOf(it) + 1, 0, n);
+    var l = (carteId() || '') === cid && E.artLayer && E.artLayer();
+    if (l && it.id && l._atlId === it.id) { TMAtelier.noterCadrage(it); if (it.cad) n.cad = { z: it.cad.z, dx: it.cad.dx, dy: it.cad.dy }; if (it.lum) n.lum = { l: it.lum.l, c: it.lum.c, v: it.lum.v }; useImage(n, { proposition: !n.cad }); if (window.TMOptim) TMOptim.imageRetouchee(n); }
+    wst('Version finie prête' + (n.id ? ' et posée sur la carte' : '') + '. Le brouillon reste juste avant.'); return true;
+  }, function (e) { it.finErr = (e && e.message) || String(e); wst(it.finErr, true); return false; }).then(function (ok) { delete it.finit; renderWritingKeep(); return ok; });
 }
 // Point 112 (habillage 6) : les fonctions de cadrage acceptent un modèle de carte (tpl) pour dessiner l'illustration d'une
 // carte de série générée en arrière-plan, avant qu'elle ne soit ouverte (sinon : modèle de la carte à l'écran).
@@ -1834,7 +1890,7 @@ function images(newIdeas, n, autoUse, consigne) {
     return Promise.all(items.map(function (it, i) {
       var idea = ids[i] || ids[0];
       var prompt = idea.prompt + '. Art style: ' + styleText(it.style) + '. ' + artRules();
-      return drawOne(key, prompt).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+      return drawOne(key, prompt).then(function (url) { it.url = url; it.q = 'low'; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
     var bad = items.filter(function (x) { return !x.url; }), ok = items.filter(function (x) { return x.url; });
@@ -1928,7 +1984,7 @@ function drawOne(key, prompt, size, opts) {
   });
 }
 function drawOne0(key, prompt, size, opts) {
-  var model = oaiModel(), q = (opts && opts.quality) || oaiQuality(), tr = !!(opts && opts.transparent);
+  var model = oaiModel(), tr = !!(opts && opts.transparent), q = (opts && opts.quality) || (tr ? QUALITE_LOGO : 'low');
   function go(withQ) {
     var body = { model: model, prompt: prompt, n: 1, size: size || artSize() };
     if (withQ) body.quality = q;
@@ -1953,7 +2009,7 @@ function drawOne0(key, prompt, size, opts) {
       throw new Error(m);
     }
     var d0 = (r.d.data || [])[0] || {};
-    if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne(q || undefined) || TMCost.DEFAUT.images);   // point 267 : prix de la qualité réellement demandée
+    if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne(q || 'medium') || TMCost.DEFAUT.images);   // point 267 : prix de la qualité réellement demandée
     var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
     if (!u) throw new Error('réponse sans image');
     return opts && opts.transparent ? detourer(u) : u;
@@ -1982,6 +2038,7 @@ function useImage(it, opts) {
     if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
     // Point 179 : l'idée et la description de l'image restent attachées à elle, pour les prochains titres et textes.
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }
+    if (aLayers[ok] && it.q === 'low') aLayers[ok]._brouillon = true;   // point 491 : champ facultatif du RAW, seulement pour un brouillon
     // Point 142 : cadrage fait dans l'Atelier (déplacer, zoomer, dézoomer) appliqué tel quel sur la carte.
     if (aLayers[ok] && it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)) cadApply(aLayers[ok], it.cad);
     // Point 148 : image agrandie par IA : la pastille dpi de la carte le dit (jamais confondue avec une vraie haute résolution).
@@ -2057,7 +2114,7 @@ function galLoad() {
     var out = [], q = db.transaction('img').objectStore('img').openCursor();
     q.onsuccess = function (e) {
       var c = e.target.result;
-      if (c) { var v = c.value; out.push({ id: v.id, thumb: v.thumb, fr: v.fr, prompt: v.prompt, style: v.style, t: v.t }); c.continue(); return; }
+      if (c) { var v = c.value; out.push({ id: v.id, thumb: v.thumb, fr: v.fr, prompt: v.prompt, style: v.style, t: v.t, q: v.q }); c.continue(); return; }
       // Une image ajoutée pendant la lecture (galAdd) est gardée : la lecture ne l'écrase pas.
       var have = {}; out.forEach(function (x) { have[x.id] = 1; });
       GAL.list = GAL.list.filter(function (x) { return !have[x.id]; }).concat(out).sort(function (a, b) { return b.t - a.t; });
@@ -2081,11 +2138,11 @@ function galThumb(url) {
 function galAdd(it) {
   if (!it || !it.url) return;
   galThumb(it.url).then(function (thumb) {
-    var rec = { id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', style: it.style, t: Date.now() };
+    var rec = { id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', style: it.style, t: Date.now(), q: it.q };
     return galDb().then(function (db) {
       var tx = db.transaction('img', 'readwrite'), os = tx.objectStore('img');
       os.put(rec);
-      GAL.list.unshift({ id: rec.id, thumb: thumb, fr: rec.fr, prompt: rec.prompt, style: rec.style, t: rec.t });
+      GAL.list.unshift({ id: rec.id, thumb: thumb, fr: rec.fr, prompt: rec.prompt, style: rec.style, t: rec.t, q: rec.q });
       while (GAL.list.length > GAL_MAX) os.delete(GAL.list.pop().id);
       tx.oncomplete = function () { if (tab === 'wri') renderWritingKeep(); };
       setTimeout(function () { if (tab === 'wri') renderWritingKeep(); }, 0);
@@ -2108,11 +2165,11 @@ function keysSection() {
   sec.className = 'smod-section'; sec.id = 'keys-section';
   sec.innerHTML = '<div class="smod-section-title">Clés API</div>' +
     '<div class="smod-label" style="margin-bottom:4px">Clé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambiance</div>' +
-    '<input class="as-in" id="key-claude" type="password" autocomplete="off" placeholder="sk-ant-…">' +
-    '<div class="smod-label" style="margin:8px 0 4px">Clé OpenAI : illustrations</div>' +
-    '<input class="as-in" id="key-openai" type="password" autocomplete="off" placeholder="sk-…">' +
+    '<input class="as-in" id="key-claude" type="password" autocomplete="off" placeholder="sk-ant-…"><div data-niveaux-de="claude"></div>' +
+    '<div class="smod-label" style="margin:8px 0 4px">Clé OpenAI : illustrations, avis ChatGPT et propositions de « Optimiser »</div>' +
+    '<input class="as-in" id="key-openai" type="password" autocomplete="off" placeholder="sk-…"><div data-niveaux-de="chatgpt"></div>' +
     '<div class="smod-row" style="margin-top:6px"><span class="smod-label">Modèle d’image</span><select class="as-in" id="key-oai-model" style="width:60%"></select></div>' +
-    '<div class="smod-row"><span class="smod-label">Qualité d’image</span><select class="as-in" id="key-oai-q" style="width:60%"><option value="low">Basse</option><option value="medium">Moyenne</option><option value="high">Haute</option></select></div>' +
+    '<div class="smod-label">Qualité des images : les illustrations arrivent en brouillon (qualité basse, bien moins chère), puis « Améliorer cette image » redessine celle que tu gardes en qualité moyenne ou haute. Le brouillon n’est pas perdu.</div>' +
     '<div class="smod-row"><span class="smod-label">Autre modèle (nom exact)</span><input class="as-in" id="key-oai-custom" style="width:60%" placeholder="facultatif"></div>' +
     '<div class="smod-row"><button class="smod-btn" id="key-save">Enregistrer</button><button class="smod-btn" id="key-forget">Effacer les clés</button></div>' +
     '<div class="smod-label" id="key-msg">Les clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.</div>';
@@ -2121,15 +2178,15 @@ function keysSection() {
     var sh = S(), c = $('key-claude').value.trim(), o = $('key-openai').value.trim(), cu = $('key-oai-custom').value.trim();
     if (sh) { if (c) lsSet(sh.lsKey, c); else try { localStorage.removeItem(sh.lsKey); } catch (e) { console.warn("[TM]", e); } }
     if (o) lsSet(LS_OAI, o); else try { localStorage.removeItem(LS_OAI); } catch (e) { console.warn("[TM]", e); }
-    lsSet(LS_OAI_M, cu || $('key-oai-model').value); lsSet(LS_OAI_Q, $('key-oai-q').value);
+    lsSet(LS_OAI_M, cu || $('key-oai-model').value);
     $('key-msg').textContent = '✅ Enregistré : clé Claude ' + (c ? 'présente' : 'absente') + ', clé OpenAI ' + (o ? 'présente' : 'absente') + '.';
-    syncKeyFields(); if (tab === 'wri') renderWritingKeep();
+    syncKeyFields(); TMCost.rafraichir(); if (tab === 'wri') renderWritingKeep();
   };
   $('key-forget').onclick = function () {
     var sh = S(); try { if (sh) localStorage.removeItem(sh.lsKey); localStorage.removeItem(LS_OAI); } catch (e) { console.warn("[TM]", e); }
     fillKeys(); $('key-msg').textContent = 'Clés effacées de ce navigateur.'; syncKeyFields(); if (tab === 'wri') renderWritingKeep();
   };
-  fillKeys();
+  fillKeys(); TMNiveaux.rendre(sec);
   var btn = $('settings-btn'); if (btn) btn.addEventListener('click', fillKeys);
 }
 function fillKeys() {
@@ -2139,7 +2196,7 @@ function fillKeys() {
   var m = oaiModel();
   $('key-oai-model').innerHTML = Object.keys(OAI_MODELS).map(function (k) { return '<option value="' + k + '">' + esc(OAI_MODELS[k]) + '</option>'; }).join('') +
     (OAI_MODELS[m] ? '' : '<option value="' + esc(m) + '">' + esc(m) + '</option>');
-  $('key-oai-model').value = m; $('key-oai-q').value = oaiQuality(); $('key-oai-custom').value = '';
+  $('key-oai-model').value = m; $('key-oai-custom').value = '';
 }
 // Les champs de clé des autres fenêtres (import, équilibrage, générateur) suivent.
 function syncKeyFields() { var sh = S(); ['imp-key', 'eq-key', 'gen-key'].forEach(function (id) { if ($(id) && sh) $(id).value = lsGet(sh.lsKey) || ''; }); }
@@ -2178,7 +2235,7 @@ function renderDepenses() {
     h += '<div class="smod-label">Par jour</div><table>' + Object.keys(byD).slice(0, 14).map(function (x) { return '<tr><td>' + esc(x) + '</td><td class="n">' + F(byD[x]) + '</td></tr>'; }).join('') + '</table>';
     h += '<div class="smod-label">Derniers appels</div><table>' + l.slice(0, 60).map(function (e) {
       var d = new Date(e.t);
-      return '<tr><td>' + esc(d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })) + '</td><td>' + esc(TMCost.NOMS[e.k] || e.k) + '</td><td class="n">' + F(e.usd) + '</td></tr>';
+      return '<tr><td>' + esc(d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })) + '</td><td>' + esc(TMCost.NOMS[e.k] || e.k) + (TMNiveaux.MODELES[e.m] ? '<br><small>' + esc(TMNiveaux.MODELES[e.m].nom) + '</small>' : '') + '</td><td class="n">' + F(e.usd) + '</td></tr>';
     }).join('') + '</table>';
     h += '<div class="smod-row"><button class="smod-btn" id="dep-reset">Remettre à zéro</button></div></details>';
   }
@@ -2191,10 +2248,10 @@ function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHist
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
 var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
-  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
+  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
-  try { if (!E || !E.balanceInput || !TB()) return null; var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
+  try { if (!E || !E.balanceInput || !TB()) return null; lireEquil(); var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
   catch (e) { console.warn('Verdict d’équilibrage indisponible', e); return null; }
 }
 // Points 240 et 241 (22 décembre) : la zone à droite de la carte (js/zone-rapide.js) se sert des mêmes propositions que la colonne Écriture.
@@ -2217,7 +2274,7 @@ var RAPIDE = {
   styleName: styleName, lignes: flavorLines, titreTient: function (t) { return /native/.test(fitLabel(t)); },
   idee: function (v) { if (v === undefined) return ideeAuteur(); W.hint = { t: v, f: '', i: '' }; saveW(); return v; }
 };
-window.TMAssist = { rapide: RAPIDE, voirAvis: voirAvis, dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
+window.TMAssist = { rapide: RAPIDE, voirAvis: voirAvis, dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, figerPrix: figerPrix, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
   // Point 164 : idées de l'Atelier d'images (💡) gardées avec la carte.
   ideesAtelier: function (l) { if (l === undefined) { propsSuivre(); return W.idAtl || null; } propsSuivre(); W.idAtl = l && l.length ? l : null; propsGarder(); return W.idAtl; }, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

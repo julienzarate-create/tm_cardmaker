@@ -51,6 +51,13 @@ var TMClaude = {
     }
     return envoyer(true).then(function (r) {
       if (!r.res.ok && r.res.status === 400 && /output_config|format|schema/i.test(JSON.stringify(r.data))) return envoyer(false);
+      // Format imposé non tenu : réponse inutilisable. Redemandée une fois ; les deux appels sont comptés dans le prix.
+      if (r.res.ok && r.data.stop_reason === 'schema_enforcement_failed') return envoyer(true).then(function (r2) {
+        var u = r.data.usage || {}, v = r2.data.usage || (r2.data.usage = {});
+        ['input_tokens', 'output_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens'].forEach(function (k) { v[k] = (v[k] || 0) + (u[k] || 0); });
+        if (r2.data.stop_reason === 'schema_enforcement_failed') r2.data.content = [];   // jamais lue : l'appelant dit « réponse illisible »
+        return r2;
+      });
       return r;
     });
   }
@@ -96,31 +103,66 @@ var TMErreurApi = {
 var TMCost = {
   LS: 'tm_depenses_api', MAX: 400,
   NOMS: { import: 'Import d’une carte', equilibrage: 'Avis Claude (équilibrage)', avis_chatgpt: 'Avis ChatGPT (OpenAI)', generateur: 'Générateur de cartes', titres: 'Titres', ambiance: 'Textes d’ambiance',
-    verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', serie: 'Analyse de série (pistes de Claude)', images: 'Illustrations (OpenAI)', clarte: 'Clarté du texte', associations: 'Propositions titre + ambiance + illustration', cadrage: 'Centrage du sujet d’une illustration', autre: 'Autre' },
-  // Estimation par défaut d'un clic (en $), utilisée tant qu'il n'y a pas d'historique pour ce bouton.
-  DEFAUT: { import: 0.08, equilibrage: 0.12, avis_chatgpt: 0.04, generateur: 0.1, titres: 0.03, ambiance: 0.02, verification: 0.02, idees: 0.02, serie: 0.06, images: 0.02, clarte: 0.05, associations: 0.05, cadrage: 0.01 },
+    verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', serie: 'Analyse de série (pistes de Claude)', images: 'Illustrations (OpenAI)', clarte: 'Clarté du texte', composition: 'Avis sur la composition', associations: 'Propositions titre + ambiance + illustration', icones: 'Icônes proposées', classement: 'Classement des propositions (Claude)', cadrage: 'Centrage du sujet d’une illustration', autre: 'Autre' },
+  // Jetons d'un clic (entrée, sortie), utilisés tant qu'il n'y a pas d'appel noté pour ce bouton ; le prix suit le modèle du moment (point 490).
+  JETONS: { import: [11000, 1800], equilibrage: [7500, 900], avis_chatgpt: [3500, 1000], generateur: [9000, 3200], titres: [3500, 800], ambiance: [2500, 500], verification: [2500, 500], idees: [2500, 500], serie: [6000, 1800],
+    clarte: [5000, 1500], composition: [2500, 500], icones: [3500, 700], associations: [4500, 1200], classement: [2500, 300], cadrage: [1200, 300], autre: [5000, 1500] },
+  DEFAUT: { images: 0.006 },
+  // Qui répond pour chaque genre de dépense ; « clarté » et « icônes » dépendent de l'avis d'où part la demande.
+  CHATGPT: { avis_chatgpt: 1, associations: 1 },
+  // Avant le point 492, un avis était bien plus long : ces anciennes dépenses ne servent plus d'estimation.
+  AVIS: { equilibrage: 1, avis_chatgpt: 1, clarte: 1, associations: 1 },
   liste: function () { try { var l = JSON.parse(localStorage.getItem(TMCost.LS) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } },
-  noter: function (genre, usd, n) {
+  // info : { m: modèle, j: [entrée, sortie, écrits en cache, lus en cache] }, notés par TMCost.appel.
+  noter: function (genre, usd, n, info) {
     if (!(usd >= 0)) return;
-    var l = TMCost.liste(); l.unshift({ t: Date.now(), k: TMCost.NOMS[genre] ? genre : 'autre', usd: usd, n: n || 1 });
-    try { localStorage.setItem(TMCost.LS, JSON.stringify(l.slice(0, TMCost.MAX))); } catch (e) { console.warn("[TM]", e); }
-    try { document.dispatchEvent(new CustomEvent('tm-depense')); } catch (e) { console.warn("[TM]", e); }
+    var e = { t: Date.now(), k: TMCost.NOMS[genre] ? genre : 'autre', usd: usd, n: n || 1 }; if (info) { e.m = info.m; e.j = info.j; }
+    var l = TMCost.liste(); l.unshift(e);
+    try { localStorage.setItem(TMCost.LS, JSON.stringify(l.slice(0, TMCost.MAX))); } catch (e2) { console.warn("[TM]", e2); }
+    try { document.dispatchEvent(new CustomEvent('tm-depense')); } catch (e3) { console.warn("[TM]", e3); }
+  },
+  // Note un appel à Claude ou à ChatGPT avec son modèle ; rend son prix en $. usage : tel que renvoyé par l'API.
+  appel: function (genre, modele, usage) {
+    var j = TMNiveaux.jetons(usage), usd = TMNiveaux.prix(modele, j);
+    TMCost.noter(genre, usd, 1, { m: modele, j: j }); return usd;
   },
   vider: function () { try { localStorage.removeItem(TMCost.LS); } catch (e) { console.warn("[TM]", e); } },
-  // Coût moyen d'un clic sur ce bouton (les 10 derniers), sinon l'estimation par défaut.
-  moyenne: function (genre) {
-    var l = TMCost.liste().filter(function (e) { return e.k === genre; }).slice(0, 10);
-    if (!l.length) return TMCost.DEFAUT[genre] || 0.05;
-    return l.reduce(function (s, e) { return s + e.usd / (e.n || 1); }, 0) / l.length;
+  // Prix attendu d'un clic avec CE modèle (point 490) : les 10 derniers appels faits avec lui ; sinon les jetons des appels d'un autre modèle de
+  // la même IA, au tarif de celui-ci ; sinon les anciennes dépenses (sans modèle noté) ramenées à son tarif ; sinon l'estimation de départ.
+  prixPour: function (genre, modele) {
+    var M = TMNiveaux.MODELES, l = TMCost.liste().filter(function (e) { return e.k === genre; }), m = M[modele];
+    var notes = l.filter(function (e) { return e.j && M[e.m] && M[e.m].f === m.f; }), exacts = notes.filter(function (e) { return e.m === modele; });
+    function moy(x, f) { x = x.slice(0, 10); return x.reduce(function (s, e) { return s + f(e) / (e.n || 1); }, 0) / x.length; }
+    if (notes.length) return moy(exacts.length ? exacts : notes, function (e) { return TMNiveaux.prix(modele, e.j); });
+    var vieux = l.filter(function (e) { return !e.m; });
+    if (vieux.length && !TMCost.AVIS[genre] && m.f === 'claude') return moy(vieux, function (e) { return e.usd; }) * m.sortie / M['claude-opus-5-6'].sortie;
+    return TMNiveaux.prix(modele, TMCost.JETONS[genre] || TMCost.JETONS.autre);
+  },
+  // Prix d'un clic sur ce bouton, avec le niveau de modèle choisi. qui : 'gpt' pour une demande à ChatGPT (d'office selon le genre).
+  moyenne: function (genre, qui) {
+    if (genre === 'images') { var l = TMCost.liste().filter(function (e) { return e.k === genre; }).slice(0, 10); return l.length ? l.reduce(function (s, e) { return s + e.usd / (e.n || 1); }, 0) / l.length : TMCost.DEFAUT.images; }
+    return TMCost.prixPour(genre, TMNiveaux.modele(qui || (TMCost.CHATGPT[genre] ? 'chatgpt' : 'claude'), genre));
   },
   // Point 36 (habillage 3) : prix affichés en EUROS. Les montants restent notés en dollars (prix des API) et sont convertis
   // à l'affichage avec un taux fixe approximatif (le même que pour les vignettes de l'Atelier).
   EUR: 0.9,
   format: function (usd) { var v = (Number(usd) || 0) * TMCost.EUR; return (v < 0.1 ? v.toFixed(3) : v.toFixed(2)).replace('.', ',') + ' €'; },
-  // Petit texte « ≈ 0,05 € » en bas à droite d'un bouton payant. n = nombre d'unités (ex. 4 images).
-  indice: function (genre, n, prixUnite) {
-    var u = prixUnite != null ? prixUnite : TMCost.moyenne(genre);
-    return '<span class="tm-cout" title="Estimation du coût de ce clic (ta clé API). Détail dans ⚙️ Paramètres → Dépenses d’API.">≈ ' + TMCost.format(u * (n || 1)) + '</span>';
+  // Prix composés (« Optimiser », « 4 illustrations »…) : TMCost.CALCULS.nom = fonction. Un prix affiché retient comment il se calcule,
+  // pour être refait sur place quand le niveau de modèle change (point 490).
+  CALCULS: {},
+  valeur: function (genre, n, prix, qui) {
+    var u = Array.isArray(prix) ? TMCost.CALCULS[prix[0]].apply(null, prix.slice(1)) : prix != null ? prix : TMCost.moyenne(genre, qui);
+    return '≈ ' + TMCost.format(u * (n || 1));
+  },
+  // Petit texte « ≈ 0,05 € » en bas à droite d'un bouton payant. n = nombre d'unités (ex. 4 images). prix : nombre, ou [nom du calcul, valeurs…].
+  indice: function (genre, n, prix, qui) {
+    var d = typeof prix === 'number' ? '' : ' data-prix="' + esc(JSON.stringify([genre, n || 1, prix || null, qui || null])) + '"';
+    return '<span class="tm-cout"' + d + ' title="Estimation du coût de ce clic (ta clé API). Détail dans ⚙️ Paramètres → Dépenses d’API.">' + TMCost.valeur(genre, n, prix, qui) + '</span>';
+  },
+  // Tous les prix affichés, refaits tout de suite.
+  rafraichir: function () {
+    if (TMCost.majBoutons) TMCost.majBoutons();
+    document.querySelectorAll('.tm-cout[data-prix]').forEach(function (e) { try { var t = TMCost.valeur.apply(null, JSON.parse(e.getAttribute('data-prix'))); if (e.textContent !== t) e.textContent = t; } catch (x) { console.warn("[TM]", x); } });
   }
 };
 // Point 69 (14 décembre) : texte affiché en MAJUSCULES (É, È, À compris) sans toucher au texte saisi.

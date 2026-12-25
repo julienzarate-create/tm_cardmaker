@@ -47,11 +47,11 @@
    "Illustrations",
    "Clé API OpenAI manquante : ⚙️ Paramètres → Clés API",
    "4 illustrations",
-   "≈ 0,090 €",
+   "≈ 0,040 €",
    "1 illustration",
-   "≈ 0,036 €",
+   "≈ 0,023 €",
    "Atelier d’images",
-   "Environ 0,018 € par image + quelques centimes de Claude pour les idées.",
+   "Environ 0,005 € par brouillon, 0,018 € pour en améliorer un, + les idées de Claude.",
    "Fait (0,073 €).",
    "Historique (10)",
    "Claude : 1 appel(s), 0,073 € au total (import, équilibrage et écriture)."
@@ -140,11 +140,11 @@
    "Illustrations",
    "Clé API OpenAI manquante : ⚙️ Paramètres → Clés API",
    "4 illustrations",
-   "≈ 0,090 €",
+   "≈ 0,040 €",
    "1 illustration",
-   "≈ 0,036 €",
+   "≈ 0,023 €",
    "Atelier d’images",
-   "Environ 0,018 € par image + quelques centimes de Claude pour les idées.",
+   "Environ 0,005 € par brouillon, 0,018 € pour en améliorer un, + les idées de Claude.",
    "Mis sur la carte (Ctrl+Z pour annuler).",
    "Historique (20)",
    "Claude : 2 appel(s), 0,15 € au total (import, équilibrage et écriture)."
@@ -170,7 +170,7 @@
        "role": "user"
       }
      ],
-     "model": "claude-opus-5-5",
+     "model": "claude-opus-5-6",
      "output_config": {
       "effort": "medium",
       "format": {
@@ -246,7 +246,7 @@
        "role": "user"
       }
      ],
-     "model": "claude-opus-5-5",
+     "model": "claude-opus-5-6",
      "output_config": {
       "effort": "low",
       "format": {

@@ -2,10 +2,10 @@
  "erreursJs": [],
  "resultat": {
   "affichee": [
-   "Carte rouge, badges Science et Terre, environ 6 M€, piocher 2 cartes, prérequis : Température maximum de −28 à −18 °C. | Corrige : Font piocher des cartes Cartes qui piochent quand on les joue Cartes piochées par carte Cartes rouges Badge Science Prérequis maximum Ressources, cartes Coût 0 à 9 M€ Coût moyen Cartes Science qui piochent Badge Terre 3 badges ou plus Coût moyen des cartes Science Prérequis maximum : température Cartes Événement qui piochent Prérequis maximum : début de partie Coût moyen des cartes Événement Cartes Terre qui piochent | Autre idée | Idée 1 sur 10 | Pour la créer d’un clic, ouvre l’analyse depuis la bande de ta série."
+   "Carte rouge, badges Science et Terre, environ 6 M€, piocher 2 cartes, prérequis : Température maximum de −28 à −18 °C. | Corrige : Font piocher des cartes Cartes qui piochent quand on les joue Cartes piochées par carte Cartes rouges Badge Science Prérequis maximum Ressources, cartes Coût 0 à 9 M€ Coût moyen Badge Événement Cartes Science qui piochent Badge Terre 3 badges ou plus Coût moyen des cartes Science Prérequis maximum : température Cartes Événement qui piochent Prérequis maximum : début de partie Coût moyen des cartes Événement Cartes Terre qui piochent | Autre idée | Idée 1 sur 10 | Pour la créer d’un clic, ouvre l’analyse depuis la bande de ta série."
   ],
   "autre": [
-   "Carte rouge, badges Terre et Énergie, environ 6 M€, retirer 3 M€ aux autres joueurs, prérequis : Température maximum de −16 à −6 °C. | Corrige : Cartes rouges Prérequis maximum Coût 0 à 9 M€ Coût moyen Cartes qui retirent des ressources aux autres Badge Terre 3 badges ou plus Prérequis maximum : milieu de partie Retirent : M€ Badge Énergie Prérequis maximum : température Coût moyen des cartes Énergie Coût moyen des cartes Événement Retirent M€ | Autre idée | Idée 2 sur 10 | Pour la créer d’un clic, ouvre l’analyse depuis la bande de ta série."
+   "Carte rouge, badges Terre et Énergie, environ 6 M€, retirer 3 M€ aux autres joueurs, prérequis : Température maximum de −16 à −6 °C. | Corrige : Cartes rouges Prérequis maximum Coût 0 à 9 M€ Coût moyen Badge Événement Cartes qui retirent des ressources aux autres Badge Terre 3 badges ou plus Prérequis maximum : milieu de partie Retirent : M€ Badge Énergie Prérequis maximum : température Coût moyen des cartes Énergie Coût moyen des cartes Événement Retirent M€ | Autre idée | Idée 2 sur 10 | Pour la créer d’un clic, ouvre l’analyse depuis la bande de ta série."
   ],
   "bouton": false,
   "dix": {
@@ -16,16 +16,16 @@
    ],
    "faux": [],
    "idees": [
-    "rang 1 : piocher 2 cartes, event science earth, max-temperature-debut => i:pioche h:effet h:total k:rouge b:science r:max p:ressources c:0 a:moy hb:science b:earth n:3 cb:science r:max-temperature hb:event m:max-debut cb:event hb:earth",
-    "rang 1 : retirer 3 M€ aux autres joueurs, event earth power, max-temperature-milieu => k:rouge r:max c:0 a:moy x:tous b:earth n:3 m:max-milieu q:megacredits b:power r:max-temperature cb:power cb:event x:megacredits",
-    "rang 1 : gain d’acier, en baissant la température de 1 cran, event earth building, max-oxygene-debut => k:rouge r:max p:ressources c:0 a:moy g:temperature b:earth n:3 r:max-oxygene cb:building m:max-debut cb:event",
-    "rang 1 : gain de M€, en baissant la température de 1 cran, power, max-temperature-debut => r:max p:ressources c:0 a:moy g:temperature b:power r:max-temperature m:max-debut cb:power n:1",
-    "rang 1 : gain d’acier, en baissant l’oxygène de 1 cran, earth, max-temperature-milieu => g:oxygene r:max p:ressources c:0 a:moy b:earth m:max-milieu r:max-temperature n:1",
+    "rang 1 : piocher 2 cartes, event science earth, max-temperature-debut => i:pioche h:effet h:total k:rouge b:science r:max p:ressources c:0 a:moy b:event hb:science b:earth n:3 cb:science r:max-temperature hb:event m:max-debut cb:event hb:earth",
+    "rang 1 : retirer 3 M€ aux autres joueurs, event earth power, max-temperature-milieu => k:rouge r:max c:0 a:moy b:event x:tous b:earth n:3 m:max-milieu q:megacredits b:power r:max-temperature cb:power cb:event x:megacredits",
+    "rang 1 : gain d’acier, en baissant la température de 1 cran, event earth building, max-oxygene-debut => k:rouge r:max p:ressources c:0 a:moy b:event g:temperature b:earth n:3 i:tous r:max-oxygene cb:building m:max-debut cb:event i:steel",
+    "rang 1 : gain de M€, en baissant la température de 1 cran, power, max-temperature-debut => r:max p:ressources c:0 a:moy g:temperature i:tous b:power r:max-temperature m:max-debut i:megacredits cb:power n:1",
+    "rang 1 : gain d’acier, en baissant l’oxygène de 1 cran, earth, max-temperature-milieu => g:oxygene r:max p:ressources c:0 a:moy b:earth m:max-milieu i:tous r:max-temperature i:steel n:1",
     "rang 1 : seulement des PV par badge, power, max-temperature-milieu => pv:total r:max p:pv c:0 a:moy m:max-milieu b:power r:max-temperature cb:power v:badge n:1",
     "rang 2 : piocher 2 cartes, science, max-temperature-milieu => i:pioche h:effet h:total b:science r:max p:ressources c:0 a:moy hb:science cb:science m:max-milieu r:max-temperature n:1",
-    "rang 2 : gain de titane, en baissant la température de 1 cran, event earth power, max-temperature-debut => k:rouge r:max p:ressources c:0 a:moy g:temperature b:earth n:3 b:power r:max-temperature m:max-debut cb:power cb:event",
-    "rang 2 : gain d’acier, en baissant l’oxygène de 1 cran, event earth power, max-oxygene-milieu => g:oxygene k:rouge r:max p:ressources c:0 a:moy b:earth n:3 m:max-milieu r:max-oxygene b:power cb:power cb:event",
-    "rang 2 : retirer 2 acier aux autres joueurs, event power building, max-temperature-debut => k:rouge r:max c:0 a:moy x:tous n:3 q:steel b:power r:max-temperature cb:building m:max-debut cb:power cb:event x:steel"
+    "rang 2 : gain de titane, en baissant la température de 1 cran, event earth power, max-temperature-debut => k:rouge r:max p:ressources c:0 a:moy b:event g:temperature b:earth n:3 i:tous b:power r:max-temperature m:max-debut cb:power cb:event i:titanium",
+    "rang 2 : gain d’acier, en baissant l’oxygène de 1 cran, event earth power, max-oxygene-milieu => g:oxygene k:rouge r:max p:ressources c:0 a:moy b:event b:earth n:3 m:max-milieu i:tous r:max-oxygene b:power cb:power cb:event i:steel",
+    "rang 2 : gain de M€, en baissant l’oxygène de 1 cran, event power building, max-temperature-debut => g:oxygene k:rouge r:max p:ressources c:0 a:moy b:event n:3 i:tous b:power r:max-temperature cb:building m:max-debut i:megacredits cb:power cb:event"
    ],
    "rapide": true
   },
@@ -40,16 +40,16 @@
    ],
    "faux": [],
    "idees": [
-    "rang 1 : piocher 2 cartes, event science earth, max-temperature-debut => k:rouge a:moy i:pioche h:effet h:total b:science c:0 r:max p:ressources b:earth hb:science n:3 cb:event cb:science cb:earth r:max-temperature hb:event m:max-debut hb:earth",
-    "rang 1 : retirer 3 M€ aux autres joueurs, event earth power, max-temperature-milieu => k:rouge a:moy c:0 r:max b:earth x:tous n:3 cb:event cb:power m:max-milieu q:megacredits b:power cb:earth r:max-temperature x:megacredits",
-    "rang 1 : gain d’acier, en baissant la température de 1 cran, event earth building, max-oxygene-debut => k:rouge a:moy c:0 r:max p:ressources g:temperature b:earth n:3 cb:building cb:event r:max-oxygene b:building cb:earth m:max-debut",
-    "rang 1 : seulement des PV par badge, earth, max-temperature-debut => a:moy pv:total c:0 r:max p:pv b:earth n:1 cb:earth r:max-temperature m:max-debut v:badge",
-    "rang 1 : production de M€, earth, max-oxygene-debut => a:moy y:megacredits c:0 r:max p:production b:earth d:megacredits r:max-oxygene n:1 cb:earth m:max-debut",
-    "rang 1 : gain de titane, en baissant la température de 1 cran, power, max-temperature-debut => a:moy c:0 r:max p:ressources g:temperature cb:power b:power n:1 r:max-temperature m:max-debut",
+    "rang 1 : piocher 2 cartes, event science earth, max-temperature-debut => k:rouge a:moy i:pioche h:effet h:total b:event b:science c:0 r:max p:ressources b:earth hb:science n:3 cb:event cb:science cb:earth r:max-temperature hb:event m:max-debut hb:earth",
+    "rang 1 : gain de M€, en baissant la température de 1 cran, event earth power, max-temperature-milieu => k:rouge a:moy b:event c:0 r:max p:ressources g:temperature b:earth n:3 cb:event cb:power m:max-milieu i:tous b:power cb:earth r:max-temperature i:megacredits",
+    "rang 1 : gain d’acier, en baissant l’oxygène de 1 cran, event earth building, max-oxygene-debut => k:rouge a:moy g:oxygene b:event c:0 r:max p:ressources b:earth n:3 cb:building cb:event i:tous r:max-oxygene b:building cb:earth m:max-debut i:steel",
+    "rang 1 : gain d’acier, en baissant la température de 1 cran, earth, max-temperature-debut => a:moy c:0 r:max p:ressources g:temperature b:earth i:tous n:1 cb:earth r:max-temperature m:max-debut i:steel",
+    "rang 1 : seulement des PV par badge, earth, max-temperature-milieu => a:moy pv:total c:0 r:max p:pv b:earth m:max-milieu n:1 cb:earth r:max-temperature v:badge",
+    "rang 2 : gain de titane, en baissant l’oxygène de 1 cran, event earth power, max-temperature-debut => k:rouge a:moy g:oxygene b:event c:0 r:max p:ressources b:earth n:3 cb:event cb:power i:tous b:power cb:earth r:max-temperature m:max-debut i:titanium",
     "rang 2 : piocher 2 cartes, science, max-temperature-milieu => a:moy i:pioche h:effet h:total b:science c:0 r:max p:ressources hb:science cb:science m:max-milieu n:1 r:max-temperature",
-    "rang 2 : gain de titane, en baissant la température de 1 cran, event earth power, max-oxygene-milieu => k:rouge a:moy c:0 r:max p:ressources g:temperature b:earth n:3 cb:event cb:power m:max-milieu b:power r:max-oxygene cb:earth",
-    "rang 2 : gain d’acier, en baissant l’oxygène de 1 cran, event earth power, max-temperature-debut => k:rouge a:moy g:oxygene c:0 r:max p:ressources b:earth n:3 cb:event cb:power b:power cb:earth r:max-temperature m:max-debut",
-    "rang 2 : retirer 3 plantes aux autres joueurs, event earth building, max-temperature-debut => k:rouge a:moy c:0 r:max b:earth x:tous n:3 cb:building cb:event q:plants b:building cb:earth r:max-temperature m:max-debut"
+    "rang 2 : gain de titane, en baissant la température de 1 cran, event earth building, max-oxygene-milieu => k:rouge a:moy b:event c:0 r:max p:ressources g:temperature b:earth n:3 cb:building cb:event m:max-milieu i:tous r:max-oxygene b:building cb:earth i:titanium",
+    "rang 2 : gain de plantes, en baissant la température de 1 cran, event power building, max-temperature-debut => k:rouge a:moy b:event c:0 r:max p:ressources g:temperature n:3 cb:building cb:event cb:power i:tous i:plants b:power b:building r:max-temperature m:max-debut",
+    "rang 2 : retirer 2 acier aux autres joueurs, event earth power, max-oxygene-milieu => k:rouge a:moy b:event c:0 r:max b:earth x:tous n:3 cb:event cb:power m:max-milieu b:power r:max-oxygene q:steel cb:earth x:steel"
    ],
    "rapide": true
   }

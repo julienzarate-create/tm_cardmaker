@@ -17,14 +17,15 @@
   ],
   "html": "<p><span>Comme les <a class=\"tm-carte-off\" href=\"https://ssimeonoff.github.io/cards-list#034\" target=\"_blank\" rel=\"noopener\" title=\"Voir la carte officielle « Bactéries Productrices de GES » (nouvel onglet)\">Bactéries GHG</a>, </span><button>Bactéries GHG</button> &lt;b&gt;</p>",
   "liste": [
+   "Aquifer Pumping",
+   "Comet Aiming",
    "Regolith Eaters",
    "GHG Producing Bacteria",
+   "Water Splitting Plant",
    "Nitrite Reducing Bacteria",
-   "Physics Complex",
-   "Tardigrades",
-   "Ants",
+   "Ironworks",
    "Thermophiles",
-   "Psychrophiles"
+   "Ore Processor"
   ],
   "noms": {
    "Améliorateur de virus": "Viral Enhancers",

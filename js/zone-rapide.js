@@ -34,6 +34,7 @@
         ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="zr-mic" title="Dicter ton idée : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div></div>' +
       '<div class="zr-bloc" data-z="avis"><div class="zr-avis" id="zr-avis"></div></div>' +
       '<div class="zr-bloc" data-z="image"><button type="button" class="as-btn" data-zr="i"></button>' +
+        '<div class="zr-affiner cache"></div>' +
         '<button type="button" class="as-btn alt" data-zr="modif" title="Dis ce que tu veux changer sur l’image de la carte, ou choisis un autre style, sans quitter cet écran"></button>' +
         '<div class="zr-duo"><button type="button" class="as-btn alt" data-zr="atelier" title="Grande fenêtre : retouches précises, styles, historique">Atelier d’images</button></div>' +
         '<button type="button" class="as-btn alt" data-zr="remplir"></button>' +
@@ -75,7 +76,8 @@
     else if (a === 'modif-go') modifier();
     else if (a === 'modif-mode') M.zero = b.getAttribute('data-v') === '1';
     else if (a === 'modif-style') { var y = b.getAttribute('data-v'); M.style = M.style === y ? null : y; }
-    else if (a === 'modif-essai') { var x2 = lesEssais()[Number(b.getAttribute('data-i'))]; if (x2) poserEssai(x2); }
+    else if (a === 'affiner') affiner(b.getAttribute('data-q'));
+    else if (a === 'modif-essai' || a === 'brouillon') { var x2 = lesEssais()[Number(b.getAttribute('data-i'))]; if (x2) poserEssai(x2); }
     else if (a === 'atelier') TMAtelier.open(null);
     else if (a === 'remplir') remplir();
     else if (a === 'origine') TMOrigine.remettre();
@@ -193,7 +195,7 @@
   // ---------- Modifier l'illustration (260) ----------
   // M : ce qui est tapé ou choisi. essais : par carte, les 4 dernières images essayées (celle d'avant comprise), le temps de la
   // session ; un clic remet l'image avec son cadrage et sa lumière.
-  var M = { style: null, zero: false, enCours: null, err: '' }, essais = {};
+  var M = { style: null, zero: false, enCours: null, affine: false, err: '' }, essais = {};
   function carteId() { return (window.TMCartes && TMCartes.courante()) || 'sans-fiche'; }
   function lesEssais() { return essais[carteId()] || []; }
   function modifHtml() {
@@ -232,12 +234,38 @@
     }).catch(function (e) { M.err = (e && e.message) || String(e); }).then(function () { M.enCours = null; sigs = {}; maj(); });
     maj();
   }
+  // Point 491 : l'illustration de la carte est un brouillon : sa version finie prend sa place (même cadrage, même lumière). Le brouillon reste
+  // dans « Dernières images essayées », et « Revenir au brouillon » le remet d'un clic.
+  var affErr = '';
+  function affiner(qualite) {
+    var id = carteId(); if (M.enCours || !art()) return;
+    M.enCours = id; M.affine = true; affErr = '';
+    TMAtelier.affinerCarte(qualite).then(function (r) {
+      r.apres.de = r.avant.url;
+      if (carteId() !== id) { essais[id] = (essais[id] || []).concat(r.avant, r.apres).filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(-4); E.toast('La version finie est prête : elle t’attend dans « Modifier l’illustration » de l’autre carte.'); return; }
+      retenir(r.avant); retenir(r.apres); poserEssai(r.apres);
+    }).catch(function (e) { affErr = (e && e.message) || String(e); }).then(function () { M.enCours = null; M.affine = false; sigs = {}; maj(); document.dispatchEvent(new CustomEvent('tm-affiner')); });
+    maj(); document.dispatchEvent(new CustomEvent('tm-affiner'));
+  }
+  // Ce bloc se voit ici, ou dans le panneau « Optimisation de la carte » quand il est ouvert (js/optimiser-carte.js) : l'écran avant / après ne
+  // laisse pas toujours de place à droite de la carte.
+  function affinerBloc() {
+    var l = art(), h = '', es = lesEssais();
+    if (M.affine && M.enCours === carteId()) h = '<div class="zr-alv"><span class="as-spin"></span>Version finie en cours (20 à 90 secondes)…</div>';
+    else if (l && l._brouillon) {
+      h = '<div class="zr-alv"><span class="tm-brouillon">Brouillon</span> Elle te plaît ?</div>' + '<div class="zr-aff-b">' + TMAtelier.affinerHtml('data-zr="affiner" data-q', 'as-btn', !!M.enCours) + '</div>' + (affErr ? '<div class="zr-err">' + esc(affErr) + '</div>' : '');
+    } else if (l) {
+      var x = es.filter(function (y) { return y.id === l._atlId; })[0], i = x && x.de ? es.map(function (y) { return y.url; }).indexOf(x.de) : -1;
+      if (i >= 0) h = '<button type="button" class="as-btn alt" data-zr="brouillon" data-i="' + i + '" title="Remet le brouillon sur la carte ; la version finie reste dans « Modifier l’illustration »">Revenir au brouillon</button>';
+    }
+    return h;
+  }
   function panneauModif() {
     var p = el('zr-modif'), l = art(), A = TMAssist.img, zero = M.zero || !l; p.classList.toggle('cache', ouvert !== 'm'); if (ouvert !== 'm') return;
     p.querySelectorAll('[data-zr="modif-mode"]').forEach(function (b) { var z1 = b.getAttribute('data-v') === '1'; b.classList.toggle('on', z1 === zero); b.disabled = !z1 && !l; });
     var t = el('zr-modif-txt'), ph = zero ? 'Décris l’image que tu veux' : 'Dis ce que tu veux changer : « ajoute un rover au loin »'; if (t.placeholder !== ph) t.placeholder = ph;
     var g = q('[data-zr="modif-go"]'); g.disabled = !!M.enCours; g.classList.toggle('tm-paye', !M.enCours);
-    ecrire(g, M.enCours ? '<span class="as-spin"></span>Image en cours (20 à 60 secondes)…' : (zero ? 'Dessiner la nouvelle image' : 'Modifier l’image') + A.coutImg(1, false));
+    ecrire(g, M.enCours ? '<span class="as-spin"></span>Image en cours (20 à 60 secondes)…' : (zero ? 'Dessiner la nouvelle image' : 'Modifier l’image') + A.coutImg(1, false, !zero && !l._brouillon && l._artPrompt ? 'medium' : 'low'));
     ecrire(el('zr-modif-etat'), M.err ? '<div class="zr-err">' + esc(M.err) + '</div>' : '');
     ecrire(el('zr-modif-sty'), M.style ? esc(A.styleName(M.style)) : zero ? 'libre' : 'celui de l’image');
     var es = lesEssais();
@@ -269,10 +297,12 @@
       b.classList.toggle('tm-paye', !n && !occ); b.classList.toggle('on', ouvert === k); b.classList.toggle('tm-sans-cle', !R().cle(k));
     });
     var l = art(), im = q('[data-zr="remplir"]'), A = window.TMAssist.img;
-    ecrire(im, remplit ? '<span class="as-spin"></span>Remplissage en cours…' : 'Remplir les zones vides' + A.coutImg(1, false));
+    ecrire(im, remplit ? '<span class="as-spin"></span>Remplissage en cours…' : 'Remplir les zones vides' + A.coutImg(1, false, l && l._brouillon ? 'low' : 'medium'));
     im.classList.toggle('tm-paye', !remplit); im.disabled = remplit || !l;
     im.title = errRempl || 'OpenAI prolonge l’illustration là où elle ne couvre pas la fenêtre de la carte (dézoome ou déplace-la d’abord)';
     ecrire(q('[data-zr="modif"]'), M.enCours ? '<span class="as-spin"></span>Image en cours…' : 'Modifier l’illustration');
+    q('[data-zr="modif"]').disabled = M.affine;
+    var af = q('.zr-affiner'), po = el('opt-panneau'), ha = po && !po.classList.contains('cache') ? '' : affinerBloc(); ecrire(af, ha); af.classList.toggle('cache', !ha);
     q('[data-zr="origine"]').classList.toggle('cache', !(window.TMOrigine && TMOrigine.lire() && !TMOrigine.posee()));
     var i = el('zr-idee'), v = R().idee(); if (document.activeElement !== i && i.value !== v) i.value = v;
   }
@@ -348,7 +378,7 @@
       (occ ? '<span class="as-spin"></span>' : '<button type="button" class="as-btn tm-paye" data-zr="encore">' + titreBouton(k, l.length) + R().cout(k) + '</button>') +
       '<button type="button" class="as-btn alt" data-zr="fermer" title="Fermer la liste (les propositions restent)">✕</button></div>';
     if (k === 'i') h += '<div class="zr-imgs">' + l.slice(0, 4).map(function (x, i) {
-      return '<button type="button" class="zr-img' + (choisi.i === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '"' + (x.url ? '' : ' disabled') + ' title="' + esc(x.fr || '') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' : '<div class="zr-att">' + (x.err ? esc(x.err) : '<span class="as-spin big"></span>') + '</div>') + '<span class="lg">' + esc(x.fr || R().styleName(x.style)) + '</span></button>';
+      return '<button type="button" class="zr-img' + (choisi.i === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '"' + (x.url ? '' : ' disabled') + ' title="' + esc(x.fr || '') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' + (x.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') : '<div class="zr-att">' + (x.err ? esc(x.err) : '<span class="as-spin big"></span>') + '</div>') + '<span class="lg">' + esc(x.fr || R().styleName(x.style)) + '</span></button>';
     }).join('') + '</div>';
     else h += '<div class="zr-liste">' + l.map(function (x, i) {
       return '<button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + '</button>';
@@ -432,7 +462,7 @@
   var vue = null;
   function suivre() {
     if (document.hidden) return;
-    var id = window.TMCartes ? TMCartes.courante() : null; if (id !== vue) { vue = id; ouvert = null; pourquoi = {}; choisi = {}; errRempl = ''; }
+    var id = window.TMCartes ? TMCartes.courante() : null; if (id !== vue) { vue = id; ouvert = null; pourquoi = {}; choisi = {}; errRempl = ''; affErr = ''; }
     maj();
   }
   function init() {
@@ -450,5 +480,5 @@
     setInterval(suivre, 500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.TMZone = { PLACE: LARGEUR_MIN - 8, suivreCarte: suivreCarte, maj: maj, ouvrir: function (k) { ouvert = k; maj(); } };
+  window.TMZone = { PLACE: LARGEUR_MIN - 8, suivreCarte: suivreCarte, maj: maj, affinerBloc: affinerBloc, clic: function (ev) { clic(ev); }, ouvrir: function (k) { ouvert = k; maj(); } };
 })();

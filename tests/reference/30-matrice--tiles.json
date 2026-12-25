@@ -11849,11 +11849,11 @@
      "type": "block",
      "width": 104,
      "x": 259,
-     "y": 267
+     "y": 286
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile Océan pour piocher 1 carte.)"
+     "(Action : Retirez 1 tuile Océan en jeu et remettez-la dans sa réserve de départ pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11980,7 +11980,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez 1 de vos tuiles Océan.)",
+    "description": "(Retirez 1 tuile Océan en jeu et remettez-la dans sa réserve de départ.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12460,7 +12460,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 de vos tuiles Océan.)",
+    "description": "(Retirez 1 tuile Océan en jeu et remettez-la dans sa réserve de départ.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

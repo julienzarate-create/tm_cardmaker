@@ -1,23 +1,41 @@
 {
  "erreursJs": [],
  "resultat": {
-  "oxygene": {
-   "ocean": 0,
-   "oxygene": -2,
-   "temperature": 0,
-   "venus": 0
-  },
-  "temperature": {
-   "ocean": 0,
-   "oxygene": 0,
-   "temperature": -2,
-   "venus": 0
-  },
-  "venus": {
-   "ocean": 0,
-   "oxygene": 0,
-   "temperature": 0,
-   "venus": -2
-  }
+  "ocean": [
+   {
+    "ocean": -2,
+    "oxygene": 0,
+    "temperature": 0,
+    "venus": 0
+   },
+   "Retirez 2 tuiles Océan en jeu et remettez-les dans leur réserve de départ."
+  ],
+  "oxygene": [
+   {
+    "ocean": 0,
+    "oxygene": -2,
+    "temperature": 0,
+    "venus": 0
+   },
+   "Diminuez l’oxygène de 2. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte."
+  ],
+  "temperature": [
+   {
+    "ocean": 0,
+    "oxygene": 0,
+    "temperature": -2,
+    "venus": 0
+   },
+   "Diminuez la température de 2. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte."
+  ],
+  "venus": [
+   {
+    "ocean": 0,
+    "oxygene": 0,
+    "temperature": 0,
+    "venus": -2
+   },
+   "Diminuez Vénus de 2. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte."
+  ]
  }
 }

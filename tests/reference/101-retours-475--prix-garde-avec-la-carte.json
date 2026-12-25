@@ -1,0 +1,47 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancienne": [
+   "13",
+   "null",
+   true
+  ],
+  "ancienneModifiee": [
+   "17",
+   "null",
+   true
+  ],
+  "annule": [
+   "11",
+   "{\"uses\":5}",
+   true
+  ],
+  "apresF5": [
+   "13",
+   "{\"uses\":6}",
+   true
+  ],
+  "autreCarte": "null",
+  "bandeau": "aucune alerte",
+  "depart": [
+   "9",
+   "null",
+   true
+  ],
+  "refait": [
+   "13",
+   "{\"uses\":6}",
+   true
+  ],
+  "regle": [
+   "13",
+   "{\"uses\":6}",
+   true
+  ],
+  "rouverte": [
+   "13",
+   "{\"uses\":6}",
+   true
+  ]
+ }
+}

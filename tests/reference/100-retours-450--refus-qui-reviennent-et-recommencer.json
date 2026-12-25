@@ -12,7 +12,7 @@
    {
     "coches": 0,
     "filtres": 0,
-    "ignorees": 0,
+    "ignorees": 1,
     "tolerance": "10"
    },
    {
@@ -28,7 +28,7 @@
   ],
   "peu": false,
   "question": [
-   "Recommencer l’analyse de cette série ? | Ce qui sera effacé : | • les solutions refusées (« Impossible / je ne veux pas ») ; | • toutes les cases « ignorer », même celles cochées d’office (cités, tuiles spéciales, forêts, gains) ; elles sont communes à toutes tes séries ; | • les solutions cochées ; | • le filtre de la bande. | Tes cartes, la tolérance, la Vue simplifiée et les cartes exclues d’un compte ne changent pas."
+   "Recommencer l’analyse de cette série ? | Ce qui sera effacé : | • les solutions refusées (« Impossible / je ne veux pas ») ; | • toutes les cases « ignorer » que tu as cochées ; elles sont communes à toutes tes séries ; | • les solutions cochées ; | • le filtre de la bande. | Tes cartes, la tolérance, la Vue simplifiée et les cartes exclues d’un compte ne changent pas."
   ],
   "refusee": [
    false,

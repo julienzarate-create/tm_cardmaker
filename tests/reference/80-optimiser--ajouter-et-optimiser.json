@@ -60,11 +60,16 @@
    "Proposition 1/4",
    "▶",
    "Chaque badge joué devient un costume.",
+   "Brouillon Elle te plaît ?",
+   "Améliorer cette image",
+   "≈ 0,018 €",
+   "En haute qualité",
+   "≈ 0,054 €",
    "🎤",
    "Variante de celle-ci",
-   "≈ 0,020 €",
+   "≈ 0,006 €",
    "Autre proposition",
-   "≈ 0,020 €",
+   "≈ 0,006 €",
    "Revenir à l’original",
    "Masquer la carte d’origine",
    "Voir la critique de l’original"
@@ -107,6 +112,10 @@
    "titre": "CAMÉLÉONS MOLÉCULAIRES",
    "validee": false
   },
+  "sansAvis": [
+   false,
+   false
+  ],
   "suivante": {
    "ambiance": "Elles ont appris à chanter comme les autres",
    "avisPerimes": [

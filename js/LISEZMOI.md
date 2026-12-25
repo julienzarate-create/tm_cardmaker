@@ -96,6 +96,8 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `icones-inconnues.js` | 🆕 icônes inconnues vues à l’import (points 275 et 276) : « Télécharger l’icône » dans l’encadré rouge, liste gardée dans le navigateur (IndexedDB `tm_icones_inconnues`), écran « Icônes à ajouter au site » (cases à cocher, ZIP, suppression) |
 | `avis-synthese.js` | 🧾 plan commun des deux avis (points 166 à 168) : 1 Équilibrage, 2 Jouer cette carte, 3 Composition, 4 Cohérence (titre, effets, prérequis, icônes, illustration, texte d’ambiance) ; verdict ✔ / ✘, 3 puces au plus, une solution « Je mettrais… » par section, « Détails » repliés |
 | `avis-dernier.js` | Point 198 : dernier « Avis Claude » et dernier « Avis ChatGPT » gardés carte par carte (localStorage `tm_avis_dernier`, champ facultatif `avis` en tête du RAW), bouton « Revoir le dernier avis » |
+| `avis-demande.js` | Point 492 : ce que les avis ne donnent plus d'office : Composition, Iconographie et Clarté du texte, un bouton et un prix chacun (`TMAvisDemande`) |
+| `niveaux-ia.js` | Point 490 : un niveau par clé (Économique, Conseillé, Meilleure qualité), modèles et tarifs (`TMNiveaux`). **Seul endroit où un modèle de texte est nommé** |
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), avis indépendant : il ne reçoit pas l'« Avis Claude » |
 | `reconnaissance-image.js` | 🔎 lecture d’une **image** de carte pour « Analyser une série » (points 178 et 179), 100 % locale, sans IA : image exportée par le site = calques lus dans le bloc caché « tm_cardmaker » du PNG (exact) ; autre image = modèle, coût, badges, PV, prérequis et icônes du corps reconnus en redessinant les éléments du catalogue et en comparant les pixels ; renvoie des calques au format RAW |
 | `serie-conseils.js` | calculs purs de l’analyse de série (points 344 à 384, aucun affichage) : tolérance réglable (`tolerance`, `verdict`), liste des statistiques (`mesures`), solutions au minimum de cartes (`solutions`), effet des solutions cochées (`appliquer`), ordre des priorités, plan d’action (`plan`). À charger avant `analyse-serie.js` |
@@ -388,3 +390,19 @@ bouge de plus de la moitié et de plus que le vert (`trierEcartees`). `recommenc
 donnée) ou 3 (abîme une ou deux statistiques, annoncées). Une statistique verte n'attire plus ; un prérequis maximum seulement s'il manque vraiment.
 **460** : `TMErgo.prerequisCites()` (textes qui citent un autre prérequis que l'encadré), `alertePrerequis()` (au-dessus des boutons d'avis),
 `notePrerequis()` (jointe aux deux demandes d'avis). La signature du jeu (`jeuSig`) contenait déjà le prérequis : elle n'a pas changé.
+
+Points 475 à 492 (25 décembre 2026), `FORMAT_RAW` inchangé. Champs **facultatifs** nouveaux : `_equil` sur le fond de carte (point 477 : utilisations,
+compte et ajustements du prix « Auto », absent = valeurs d'office) ; `_brouillon: true` sur une illustration (point 491, absent = image finie).
+**477** : `autoCost` ne tourne ni à l'ouverture d'une carte ni dans la copie cachée. **478 à 480** : « − tuile Océan » a sa phrase et compte −1 dans la série.
+**475, 476** : `TMProches.liste` ne rend que des cartes du genre de la carte, en deux groupes (même prix, effet proche), quantités comparées.
+**485** : `TMSerieConseils.choix()` et `diluer()` : plusieurs façons de régler un excès, avec leur nombre, sans plafond. **489** : une tuile Forêt monte
+l'oxygène ; `tm_serie_ignore_489` = les lignes Forêt et Cité décochées autrefois ont retrouvé leur état d'origine (une seule fois).
+**490** : `TMNiveaux.modele(ia, genre)` pour tout appel ; clés `tm_niveau_claude` et `tm_niveau_chatgpt` (`eco`, `max`, absent = Conseillé) ;
+`tm_import_model` et `tm_avis_modele` ne sont plus lus. `TMCost.indice()` garde sa formule (`data-prix`) : `TMCost.rafraichir()` refait tous les prix affichés.
+`tm_optim_avance_490` et `tm_optim_fond_490` remplacent les anciens réglages d'avance d'« Optimiser ».
+**491** : toute illustration naît en qualité `low`. `TMAtelier.affiner(it, q)` la retravaille (images/edits, `medium` ou `high`) en gardant le dessin ;
+l'original reste, « Revenir au brouillon » le remet. Logos et images à fond transparent : `medium` d'office. `tm_openai_quality` n'est plus lu.
+**492** : les deux avis ne demandent plus que verdict, style, changement conseillé, cartes comparées, Équilibrage (avec `details`), Jouer, Cohérence
+(`controles` : seulement ce qui cloche) et propositions. Consignes et schéma envoyés à chaque avis, en caractères : Claude 42 800 → 31 600,
+ChatGPT 20 000 → 8 800. Le reste se demande dans la fenêtre d'avis (`avis-demande.js`) et se range dans l'avis ; `synthese.composition.demande`
+distingue une Composition demandée de celle d'un ancien avis, qui s'affiche toujours avec ses quatre sections.

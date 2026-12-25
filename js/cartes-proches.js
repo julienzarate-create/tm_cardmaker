@@ -6,7 +6,9 @@
 //   de GES, « Améliorateur de virus » → Améliorateurs de Virus). null si aucune n'est assez ressemblante.
 // - TMProches.citees(synthese) : les cartes officielles nommées dans un avis. L'avis en donne la liste (champ « cartes » :
 //   nom écrit dans l'avis + nom anglais exact) ; un ancien avis est relu mot à mot.
-// - TMProches.liste(r) : les cartes les plus proches trouvées par le site (8), plus TOUTES celles citées par les deux avis.
+// - TMProches.liste(r) : la liste « Cartes officielles proches » (points 475 et 476), du même genre que la carte (projet, Prélude ou
+//   corporation). Carte projet : a) les 3 cartes au MÊME PRIX dont l'effet est le plus proche, b) les cartes à l'effet très proche à un
+//   autre prix. Une carte citée par un avis n'est gardée que si elle entre dans a ou b. TMProches.noter(r) : ressemblance de chaque carte.
 // - TMProches.trois() : les cartes comparées à la carte affichée (points 325 et 339), les mêmes pour les deux avis : { cartes, cout } ;
 //   cartes[0] = prérequis semblable et mêmes effets ; cartes[1] = même genre d'effets à son prix actuel ; les suivantes = une carte par
 //   prix voisin : l'avis (puis le site) prend celle du prix qu'il propose. Toujours trois cartes différentes.
@@ -14,7 +16,7 @@
 //   (champ « proches ») rangée avec les cartes du site ; TMProches.encadre(synthese) = l'encadré du « Pourquoi ? ».
 // - TMProches.lier(zone, synthese) : chaque carte nommée dans l'avis affiché devient un lien vers la carte officielle.
 (function () {
-  var N_PROCHES = 8, BOITES = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
+  var N_PRIX_EGAL = 3, N_PROCHES = 9, BOITES = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
   // Autres noms français courants (traductions différentes de la même carte).
   var AUTRES = { 'Regolith Eaters': ['Mangeurs de régolithe', 'Bactéries mangeuses de régolithe'], 'GHG Producing Bacteria': ['Bactéries GHG', 'Bactéries à effet de serre'],
     'Nitrite Reducing Bacteria': ['Bactéries réductrices de nitrites'], 'Extreme-Cold Fungus': ['Champignon des grands froids'], 'Symbiotic Fungus': ['Champignon symbiotique'] };
@@ -90,12 +92,111 @@
   function nom(c) { return c.f || c.n; }
   function lien(c, texte) { return '<a class="tm-carte-off" href="' + esc(url(c)) + '" target="_blank" rel="noopener" title="Voir la carte officielle « ' + esc(nom(c)) + ' » (nouvel onglet)">' + esc(texte || nom(c)) + '</a>'; }
   function synthese(k) { var a = k === 'gpt' ? window.TMAvisGPT && TMAvisGPT.avis() : TMBalance.avis(); return a && a.synthese; }
+  // ---------- Ce que fait une carte, avec les quantités (point 475) ----------
+  // La base ne dit que « production de M€ » : le nombre est lu dans le texte de la carte, français ou anglais. { élément: quantité }, avec
+  // « a: » devant ce que rapporte une ACTION ou un effet permanent (à chaque fois), sans rien devant ce qui se gagne une seule fois.
+  var RES = { megacredits: 'm€|m\\$', steel: 'aciers?|steel', titanium: 'titanes?|titanium', plants: 'plantes?|plants?', energy: '[eé]nergies?|energy', heat: 'chaleurs?|heat' };
+  var POSES = { ocean: 'oc[eé]ans?', greenery: 'for[eê]ts?|greenery', city: 'cit[eé]s?|city|cities', colony: 'colon(?:ies?|y)' }, PISTES = { temperature: 'temp[eé]rature', oxygen: 'oxyg[eè]ne?', venus: 'v[eé]nus', tr: 'nt|tr' };
+  var SUR_CARTE = { res_microbe: 'microbes?', res_animal: 'anim(?:al|als|aux)', res_floater: 'flotteurs?|floaters?', res_science: 'ressources? science|science resources?' };
+  var CHIFFRES = { un: 1, une: 1, a: 1, an: 1, one: 1, two: 2, deux: 2, three: 3, trois: 3, four: 4 }, Q = '(\\d+|une?|an?|one|two|three|four|deux|trois)';
+  function chiffre(x) { return CHIFFRES[x] || Number(x) || 1; }
+  function chaque(t, motif, f) { var re = new RegExp(motif, 'g'), m; while ((m = re.exec(t))) { f(m); if (!m[0]) re.lastIndex++; } }
+  function lireTexte(texte, out, devant) {
+    var t = String(texte || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+    function plus(k, n) { k = devant + k; out[k] = (out[k] || 0) + n; }
+    // « Retirez 2 microbes de cette carte pour augmenter l'oxygène » : un prix payé avec ses propres ressources, pas une attaque.
+    t = t.replace(/(?:retirez|remove) [^.]*?(?:cette carte|this card|here|d'ici) (?:pour|to) /g, ' ');
+    t = t.replace(/(?:diminuez|decrease) (?:n'importe quelle|any)[^.]*/g, ' ').replace(/(?:retirez|remove|volez|steal)[^.]*/g, ' ');   // subi par un adversaire
+    // Dépense d'une action : « Dépensez 2 énergies pour… » ; seul le gain compte ici.
+    t = t.replace(/(?:d[eé]pensez|payez|spend|pay) [^.]*?(?:pour|to|→) /g, ' ');
+    function signe(i) { var p = t.slice(0, i), h = Math.max(p.lastIndexOf('augment'), p.lastIndexOf('increase'), p.lastIndexOf('raise')), b = Math.max(p.lastIndexOf('diminu'), p.lastIndexOf('decrease'), p.lastIndexOf('reduce')); return b > h ? -1 : 1; }
+    function prod(liste, n, i) { Object.keys(RES).forEach(function (r) { if (new RegExp('(?:^|[^a-zé])(?:' + RES[r] + ')(?![a-zé])').test(liste)) plus('prod_' + r, n * signe(i)); }); }
+    chaque(t, "productions? (?:de |d')([^.]*?) de (\\d+)", function (m) { prod(m[1], Number(m[2]), m.index); });
+    chaque(t, '(?:increase|decrease|raise|reduce) your ([^.]*?) productions? ' + Q + ' steps?', function (m) { prod(m[1], chiffre(m[2]), m.index + 9); });
+    t = t.replace(/productions? (?:de |d')[^.]*? de \d+/g, ' ');
+    chaque(t, '(?:gagnez|recevez|gain|gagner)([^.]*)', function (m) { Object.keys(RES).forEach(function (r) { chaque(m[1], Q + ' ?(?:' + RES[r] + ')(?![a-zé])', function (x) { plus(r, chiffre(x[1])); }); }); });
+    chaque(t, '(?:piochez|piocher|draw)[^.]*? ' + Q + ' (?:[a-z]+ )?(?:cartes?|cards?)', function (m) { plus('card', chiffre(m[1])); });
+    chaque(t, '(?:r[eé]v[eé]lez|reveal)(?=[^.]*(?:cartes?|cards?))', function () { plus('card', 1); });
+    Object.keys(POSES).forEach(function (k) { chaque(t, '(?:placez|place|posez)[^.]*?' + Q + ' (?:tuiles? )?(?:' + POSES[k] + ')(?![a-zé])', function (m) { plus(k, chiffre(m[1])); }); });
+    Object.keys(PISTES).forEach(function (k) { chaque(t, '(?:augmente[zr]|increase|raise)[^.]*?(?:' + PISTES[k] + ')(?![a-zé])(?: de)? ' + Q + '?', function (m) { plus(k, chiffre(m[1])); }); });
+    Object.keys(SUR_CARTE).forEach(function (k) { chaque(t, '(?:ajoutez|ajouter|add)[^.]*? ' + Q + ' (?:' + SUR_CARTE[k] + ')(?![a-zé])', function (m) { plus(k, chiffre(m[1])); }); });
+  }
+  var SANS_EFFET = /^(?:tag_|req_|eng_|vp$|vp_|res_here$)/;
+  function profilOfficiel(c) {
+    if (c._profil) return c._profil;
+    var p = {}, fixe = {}, reste = String(c.d || '').replace(/(?:Action|Effet) ?: ?([^.]*)\.?/g, function (t, x) { lireTexte(x, p, 'a:'); return ' '; });
+    lireTexte(reste, fixe, '');
+    // La liste d'éléments de la base fait foi pour ce qui est gagné ; le texte donne le nombre. Sans nombre lisible : null.
+    c.x.forEach(function (x) {
+      if (SANS_EFFET.test(x) || x === 'discount') { if (x === 'discount') p['a:discount'] = null; return; }
+      var k = x.replace(/_neg$/, ''), n = fixe[k];
+      if (n) p[k] = /_neg$/.test(x) ? -Math.abs(n) : n; else if (p['a:' + k] === undefined) p[k] = null;
+    });
+    return (c._profil = p);
+  }
+  function monProfil(r, effets) {
+    var p = {};
+    (r.items || []).forEach(function (it) { var k = /^card/.test(it.key) ? 'card' : it.key === 'space_city' ? 'city' : it.key, q = Number(it.qty) || 0; if (q && !/^(?:vp|zero|other)$/.test(k)) p[k] = (p[k] || 0) + q; });
+    effets.forEach(function (t) { lireTexte(String(t).replace(/^(?:Action|Effet) ?: ?/, ''), p, 'a:'); });
+    if (r.engine) (r.engine.gains || r.engine.keys || []).forEach(function (k) { k = 'a:' + (/^card/.test(k) ? 'card' : k); if (p[k] === undefined) p[k] = null; });
+    if (r.engine && r.engine.kind === 'discount' && p['a:discount'] === undefined) p['a:discount'] = null;
+    (r.cardRes || []).forEach(function (k) { if (p['a:res_' + k] === undefined && p['res_' + k] === undefined) p['res_' + k] = null; });
+    return p;
+  }
+  // Ressemblance de 0 à 1 : la part de valeur (M€ du barème) que les deux cartes ont en commun. Production de 4 M€ et de 1 M€ : 1/4.
+  function valeur(k) { var B = TMBalance.bareme().B, n = k.replace(/^a:/, ''), v = B[n] ? Math.abs(B[n][0]) : /^res_/.test(n) ? 2 : 3; return Math.max(0.5, v) * (n === k ? 1 : 4); }
+  var PARAMS = ['a:temperature', 'a:oxygen', 'a:venus', 'a:ocean', 'a:tr'];
+  function commun(a, b) {
+    var tout = 0, ens = 0, vus = {}, cle = '', part = 0;
+    Object.keys(a).concat(Object.keys(b)).forEach(function (k) {
+      if (vus[k]) return; vus[k] = 1;
+      var v = valeur(k), x = a[k], y = b[k], ia = k in a, ib = k in b, qx = Math.abs(x || 1), qy = Math.abs(y || 1);
+      if (ia && ib) { var connu = x != null && y != null; if (!connu) { qx = qy = Math.max(qx, qy); } tout += v * Math.max(qx, qy); if (!connu || x > 0 === y > 0) { var m = v * Math.min(qx, qy) * (connu ? 1 : 0.7); ens += m; if (m > part) { part = m; cle = k; } } }
+      else tout += v * (ia ? qx : qy);
+    });
+    // Le même gain, une fois par action chez l'une et une seule fois chez l'autre : un air de famille seulement.
+    Object.keys(a).forEach(function (k) { var j = k.indexOf('a:') === 0 ? k.slice(2) : 'a:' + k; if (!(k in b) && j in b && !(j in a)) ens += 0.25 * Math.min(valeur(k), valeur(j)); });
+    // Une action qui fait monter un AUTRE paramètre global (microbes → oxygène, microbes → température) : même mécanique.
+    var reste = function (x, y) { return PARAMS.filter(function (k) { return k in x && !(k in y); }); }, pa = reste(a, b), pb = reste(b, a);
+    if (pa.length && pb.length) { var g = Math.min(valeur(pa[0]), valeur(pb[0])); ens += 0.4 * g; tout -= 0.5 * g; }
+    return { e: tout ? Math.min(1, ens / tout) : 0, cle: cle };   // cle : ce que les deux cartes ont surtout en commun
+  }
+  function noter(r) {
+    var effets = []; try { effets = window.TMErgo && TMErgo.cardTexts ? TMErgo.cardTexts().effects : []; } catch (e) { console.warn('[TM]', e); }
+    var mien = monProfil(r, effets), tags = (r.tags || []).map(function (t) { return 'tag_' + t; });
+    // similar() : même genre de carte, boîtes officielles, et l'effet permanent (quand il se déclenche, ce qu'il rapporte).
+    var brut = TMBalance.similar(r, 999, TMBalance.texteEffet());
+    return brut.map(function (o) {
+      var t = o.c.x.filter(function (x) { return /^tag_/.test(x); }), n = t.filter(function (x) { return tags.indexOf(x) >= 0; }).length, u = t.length + tags.length - n;
+      var k = commun(mien, profilOfficiel(o.c)); return { c: o.c, e: Math.min(1, k.e + (o.eff || 0)), cle: k.cle, s: 0, t: u ? n / u : 0 };
+    }).map(function (o) { o.s = o.e + 0.08 * o.t; return o; }).sort(function (a, b) { return b.s - a.s; });
+  }
+  var EFFET_MIN = 0.12, EFFET_PROCHE = 0.25;   // a) même prix : au moins un vrai point commun ; b) autre prix : effet vraiment proche
+  function choisir(r) {
+    var l = noter(r), projet = r.kind !== 'prelude' && r.kind !== 'corporation', a = [], b;
+    if (projet && r.cost != null) {
+      var au = function (d) { return l.filter(function (o) { return o.e >= EFFET_MIN && o.c.c != null && Math.abs(o.c.c - r.cost) === d; }); };
+      a = au(0).slice(0, N_PRIX_EGAL); if (a.length < 2) a = a.concat(au(1)).slice(0, 2);
+    }
+    b = l.filter(function (o) { return a.indexOf(o) < 0 && o.e >= (projet ? EFFET_PROCHE : EFFET_MIN); });
+    // Assez de choix proches : l'écart de prix départage (1 M€ d'écart = 1 point sur 100).
+    if (projet && r.cost != null) b.sort(function (x, y) { return y.s - 0.01 * Math.abs(y.c.c - r.cost) - x.s + 0.01 * Math.abs(x.c.c - r.cost); });
+    return { a: a, b: tourATour(b) };
+  }
+  // Une carte à deux effets (action de pioche et production) montre des cartes proches de l'un ET de l'autre : chacun son tour.
+  function tourATour(l) {
+    var g = [], out = []; l.forEach(function (o) { var x = g.filter(function (y) { return y.cle === o.cle; })[0]; if (!x) g.push(x = { cle: o.cle, l: [] }); x.l.push(o); });
+    while (out.length < l.length) g.forEach(function (x) { if (x.l.length) out.push(x.l.shift()); });
+    return out;
+  }
   function liste(r) {
-    var l = TMBalance.similar(r, N_PROCHES, TMBalance.texteEffet()).map(function (o) { return { c: o.c, par: [] }; });
+    var ch = choisir(r), n = N_PROCHES - ch.a.length;
+    var l = ch.a.map(function (o) { return { c: o.c, par: [], groupe: 'prix' }; }).concat(ch.b.slice(0, n).map(function (o) { return { c: o.c, par: [], groupe: 'effet' }; }));
     [['claude', 'Claude'], ['gpt', 'ChatGPT']].forEach(function (x) {
       citees(synthese(x[0])).forEach(function (o) {
-        var e = l.filter(function (y) { return y.c === o.c; })[0]; if (!e) l.push(e = { c: o.c, par: [] });
-        e.par.push(x[1]);
+        var e = l.filter(function (y) { return y.c === o.c; })[0];
+        if (!e && ch.b.some(function (y) { return y.c === o.c; })) l.push(e = { c: o.c, par: [], groupe: 'effet' });
+        if (e) e.par.push(x[1]);
       });
     });
     return l;
@@ -127,7 +228,7 @@
       var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null; if (!inp || !inp.r) return null;
       var r = inp.r, mien = monExigence(r.requirement), sansPrix = r.kind === 'prelude' || r.cost == null, out = [];
       // s : ressemblance des effets. Une carte sans nom français passe après (cartes françaises de préférence).
-      var l = TMBalance.similar(r, 999, TMBalance.texteEffet()).map(function (o) { return { c: o.c, s: o.s - (o.c.f ? 0 : 0.15), q: semblables(mien, exigence(o.c.q)) }; });
+      var l = noter(r).map(function (o) { return { c: o.c, s: o.s - (o.c.f ? 0 : 0.15), q: semblables(mien, exigence(o.c.q)) }; });
       function prendre(note) { var m = null, mn = -Infinity; l.forEach(function (o) { if (out.indexOf(o) >= 0) return; var n = note(o); if (n > mn) { mn = n; m = o; } }); if (m && mn > -Infinity) out.push(m); return m; }
       function auPrix(p) { return prendre(function (o) { var d = Math.abs(o.c.c - p); return d > 3 ? -Infinity : o.s - 0.05 * d; }) || prendre(function (o) { return o.s - 0.05 * Math.abs(o.c.c - p); }); }
       var a = prendre(function (o) { return o.s + 0.6 * o.q; }); if (!a) return null;
@@ -212,5 +313,5 @@
       var sp = document.createElement('span'); sp.innerHTML = h + esc(brut.slice(i)); n.parentNode.replaceChild(sp, n);
     });
   }
-  window.TMProches = { trouver: trouver, citees: citees, liste: liste, lier: lier, lien: lien, trois: trois, consigneProches: consigneProches, completer: completer, encadre: encadre };
+  window.TMProches = { trouver: trouver, citees: citees, liste: liste, noter: noter, lier: lier, lien: lien, trois: trois, consigneProches: consigneProches, completer: completer, encadre: encadre };
 })();

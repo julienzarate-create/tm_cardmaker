@@ -5,28 +5,28 @@
    "differentes": true,
    "liste": [
     "Labo d'Atalanta Planitia 10 M€ [science count 3]",
-    "Réparation Génétique 12 M€ [science count 3]",
     "Recherche 11 M€",
-    "Complexe Physique 12 M€",
-    "Recherches virucides 10 M€",
-    "Énergie de Fusion 14 M€ [power count 2]",
+    "Relevé Martien 9 M€ [oxygen 4 max]",
+    "Expédition stratosphérique 12 M€",
+    "Guilde des inventeurs 9 M€",
+    "Observatoire de la Grande Tâche Rouge 17 M€ [science count 3]",
     "Démonstration Technologique 5 M€",
-    "Observatoire de la Grande Tâche Rouge 17 M€ [science count 3]"
+    "Colonie de Recherche 20 M€"
    ],
    "moinsCher": [
     "prerequis : Labo d'Atalanta Planitia 10 M€ [science count 3]",
-    "prix : Réparation Génétique 12 M€ [science count 3]",
-    "propose : Recherches virucides 10 M€"
+    "prix : Recherche 11 M€",
+    "propose : Relevé Martien 9 M€ [oxygen 4 max]"
    ],
    "plusCher": [
     "prerequis : Labo d'Atalanta Planitia 10 M€ [science count 3]",
-    "prix : Réparation Génétique 12 M€ [science count 3]",
+    "prix : Recherche 11 M€",
     "propose : Observatoire de la Grande Tâche Rouge 17 M€ [science count 3]"
    ],
    "prixGarde": [
     "prerequis : Labo d'Atalanta Planitia 10 M€ [science count 3]",
-    "prix : Réparation Génétique 12 M€ [science count 3]",
-    "autre : Complexe Physique 12 M€"
+    "prix : Recherche 11 M€",
+    "autre : Expédition stratosphérique 12 M€"
    ],
    "requis": {
     "amount": 1,
@@ -44,29 +44,29 @@
   "maximum d’océans, océan, 12 M€": {
    "differentes": true,
    "liste": [
-    "Joints Anti-Poussière 2 M€ [oceans 3 max]",
     "Réservoir Souterrain 11 M€",
-    "Ordre hermétique de Mars 10 M€ [oxygen 4 max]",
-    "Colonie Pionnière 13 M€ [colonies 1 max]",
+    "Lac Artificiel 15 M€ [temperature -6]",
     "Extraction du Pergélisol 8 M€ [temperature -8]",
-    "Poussière Noire Polaire 15 M€",
-    "Archéobactéries 6 M€ [temperature -18 max]",
+    "Hydrogène Importé 16 M€",
+    "Préservation de la Nature 9 M€ [oxygen 4 max]",
+    "Convoi depuis Europe 15 M€",
+    "Fusion de la Calotte Glaciaire 5 M€ [temperature 2]",
     "Lac Marineris 18 M€ [temperature 0]"
    ],
    "moinsCher": [
-    "prerequis : Joints Anti-Poussière 2 M€ [oceans 3 max]",
-    "prix : Réservoir Souterrain 11 M€",
+    "effets : Réservoir Souterrain 11 M€",
+    "prix : Lac Artificiel 15 M€ [temperature -6]",
     "propose : Extraction du Pergélisol 8 M€ [temperature -8]"
    ],
    "plusCher": [
-    "prerequis : Joints Anti-Poussière 2 M€ [oceans 3 max]",
-    "prix : Réservoir Souterrain 11 M€",
-    "propose : Poussière Noire Polaire 15 M€"
+    "effets : Réservoir Souterrain 11 M€",
+    "prix : Lac Artificiel 15 M€ [temperature -6]",
+    "propose : Hydrogène Importé 16 M€"
    ],
    "prixGarde": [
-    "prerequis : Joints Anti-Poussière 2 M€ [oceans 3 max]",
-    "prix : Réservoir Souterrain 11 M€",
-    "autre : Colonie Pionnière 13 M€ [colonies 1 max]"
+    "effets : Réservoir Souterrain 11 M€",
+    "prix : Lac Artificiel 15 M€ [temperature -6]",
+    "autre : Préservation de la Nature 9 M€ [oxygen 4 max]"
    ],
    "requis": {
     "amount": 1,
@@ -82,26 +82,26 @@
     "Robots pollinisateurs 9 M€ [oxygen 4]",
     "Herbe 11 M€ [temperature -16]",
     "Insectes 9 M€ [oxygen 6]",
-    "Arbres 13 M€ [temperature -4]",
-    "Vers 8 M€ [oxygen 4]",
-    "Agriculture 16 M€ [temperature 4]",
+    "Buissons 10 M€ [temperature -10]",
     "Bruyère 6 M€ [temperature -14]",
-    "Culture du Varech 17 M€ [oceans 6]"
+    "Agriculture dans la Toundra 16 M€ [temperature -6]",
+    "Archéobactéries 6 M€ [temperature -18 max]",
+    "Recherche Écologique 21 M€"
    ],
    "moinsCher": [
     "prerequis : Robots pollinisateurs 9 M€ [oxygen 4]",
     "prix : Herbe 11 M€ [temperature -16]",
-    "propose : Vers 8 M€ [oxygen 4]"
+    "propose : Insectes 9 M€ [oxygen 6]"
    ],
    "plusCher": [
     "prerequis : Robots pollinisateurs 9 M€ [oxygen 4]",
     "prix : Herbe 11 M€ [temperature -16]",
-    "propose : Agriculture 16 M€ [temperature 4]"
+    "propose : Agriculture dans la Toundra 16 M€ [temperature -6]"
    ],
    "prixGarde": [
     "prerequis : Robots pollinisateurs 9 M€ [oxygen 4]",
     "prix : Herbe 11 M€ [temperature -16]",
-    "autre : Arbres 13 M€ [temperature -4]"
+    "autre : Buissons 10 M€ [temperature -10]"
    ],
    "requis": {
     "amount": 5,
@@ -113,37 +113,37 @@
   "prelude": {
    "cout": null,
    "liste": [
-    "Larguage de Ravitaillement",
+    "Bactéries du sol",
     "Biocarburants",
-    "Bactéries du sol"
+    "Larguage de Ravitaillement"
    ]
   },
   "sans prérequis, titane, 12 M€": {
    "differentes": true,
    "liste": [
-    "Astéroïde 14 M€",
     "Énergie des Vents Solaires 11 M€",
-    "Station de Péage 12 M€",
-    "Colonie Pionnière 13 M€ [colonies 1 max]",
+    "Astéroïde 14 M€",
     "Forage Crépusculaire au Laser 8 M€ [science count 2]",
+    "Colonie Pionnière 13 M€ [colonies 1 max]",
+    "Expédition Ishtar 6 M€ [venus 10]",
     "Escale de Galilée 15 M€",
-    "Refuge des Minorités 5 M€",
-    "Exportations Lunaires 19 M€"
+    "Impacts Rotatifs 6 M€ [venus 14 max]",
+    "Logistique solaire 20 M€"
    ],
    "moinsCher": [
-    "sans_prerequis : Astéroïde 14 M€",
-    "prix : Énergie des Vents Solaires 11 M€",
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
+    "prix : Astéroïde 14 M€",
     "propose : Forage Crépusculaire au Laser 8 M€ [science count 2]"
    ],
    "plusCher": [
-    "sans_prerequis : Astéroïde 14 M€",
-    "prix : Énergie des Vents Solaires 11 M€",
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
+    "prix : Astéroïde 14 M€",
     "propose : Escale de Galilée 15 M€"
    ],
    "prixGarde": [
-    "sans_prerequis : Astéroïde 14 M€",
-    "prix : Énergie des Vents Solaires 11 M€",
-    "autre : Station de Péage 12 M€"
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
+    "prix : Astéroïde 14 M€",
+    "autre : Colonie Pionnière 13 M€ [colonies 1 max]"
    ],
    "requis": {
     "amount": null,
@@ -155,29 +155,29 @@
   "sans prérequis, titane, 3 M€": {
    "differentes": true,
    "liste": [
-    "Refuge des Minorités 5 M€",
-    "Alliages Mercuriens 3 M€ [science count 2]",
-    "Cargaison de GES 3 M€ [kelvinists]",
-    "Cargos de la Bordure 4 M€",
-    "Miroirs Spatiaux 3 M€",
-    "Forage Crépusculaire au Laser 8 M€ [science count 2]",
     "Énergie des Vents Solaires 11 M€",
+    "Expédition Ishtar 6 M€ [venus 10]",
+    "Alliages Mercuriens 3 M€ [science count 2]",
+    "Cargos de la Bordure 4 M€",
+    "Cargaison de GES 3 M€ [kelvinists]",
+    "Forage Crépusculaire au Laser 8 M€ [science count 2]",
+    "Eau pour Vénus 9 M€",
     "Astéroïde 14 M€"
    ],
    "moinsCher": [
-    "sans_prerequis : Refuge des Minorités 5 M€",
-    "prix : Alliages Mercuriens 3 M€ [science count 2]",
-    "propose : Cargaison de GES 3 M€ [kelvinists]"
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
+    "prix : Expédition Ishtar 6 M€ [venus 10]",
+    "propose : Alliages Mercuriens 3 M€ [science count 2]"
    ],
    "plusCher": [
-    "sans_prerequis : Refuge des Minorités 5 M€",
-    "prix : Alliages Mercuriens 3 M€ [science count 2]",
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
+    "prix : Expédition Ishtar 6 M€ [venus 10]",
     "propose : Forage Crépusculaire au Laser 8 M€ [science count 2]"
    ],
    "prixGarde": [
-    "sans_prerequis : Refuge des Minorités 5 M€",
-    "prix : Alliages Mercuriens 3 M€ [science count 2]",
-    "autre : Cargaison de GES 3 M€ [kelvinists]"
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
+    "prix : Expédition Ishtar 6 M€ [venus 10]",
+    "autre : Alliages Mercuriens 3 M€ [science count 2]"
    ],
    "requis": {
     "amount": null,
@@ -189,27 +189,27 @@
   "sans prérequis, titane, 40 M€": {
    "differentes": true,
    "liste": [
-    "Astéroïde Géant 27 M€",
+    "Énergie des Vents Solaires 11 M€",
     "Industries minières sur IO 41 M€",
     "Astéroïde de Glace Géant 36 M€",
     "Ascenseur Terrestre 43 M€",
-    "Soletta 35 M€",
+    "Grand Convoi 36 M€",
     "(16) Psyché 31 M€",
     "Terraformation de Ganymède 33 M€",
-    "Grand Convoi 36 M€"
+    "Soletta 35 M€"
    ],
    "moinsCher": [
-    "sans_prerequis : Astéroïde Géant 27 M€",
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
     "prix : Industries minières sur IO 41 M€",
     "propose : Astéroïde de Glace Géant 36 M€"
    ],
    "plusCher": [
-    "sans_prerequis : Astéroïde Géant 27 M€",
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
     "prix : Industries minières sur IO 41 M€",
     "propose : Ascenseur Terrestre 43 M€"
    ],
    "prixGarde": [
-    "sans_prerequis : Astéroïde Géant 27 M€",
+    "sans_prerequis : Énergie des Vents Solaires 11 M€",
     "prix : Industries minières sur IO 41 M€",
     "autre : Ascenseur Terrestre 43 M€"
    ],

@@ -72,14 +72,14 @@
   // src : image (adresse data:) ; rend une promesse de [x0, y0, x1, y1] (0 à 1), ou null si Claude n'est pas joignable.
   function localiser(src, signal) {
     var s = sh(), key = cleClaude(); if (!s || !key) return Promise.resolve(null);
-    var model = s.models[lsGet(s.lsModel)] ? lsGet(s.lsModel) : 'claude-opus-5-5';
+    var model = TMNiveaux.modele('claude', 'cadrage');
     return chargerImage(src).then(function (im) {
-      var b64 = reduite(im, 768).split(',')[1];
+      var b64 = reduite(im, 512).split(',')[1];
       return TMClaude.appeler({ key: key, model: model, maxTokens: 2000, effort: 'low', signal: signal, system: function () { return CONSIGNE; }, schema: function () { return SCHEMA; },
         content: function (avec) { return [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b64 } }, { type: 'text', text: 'Où est le sujet principal ?' + (avec ? '' : ' Réponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMA)) }]; } });
     }).then(function (r) {
       if (!r.res.ok) throw new Error(s.apiErrorMessage(r.res, r.data));
-      var c = s.usageCost(model, r.data.usage); s.addStats(c); if (window.TMCost) TMCost.noter('cadrage', c);
+      s.addStats(TMCost.appel('cadrage', model, r.data.usage));
       var j = s.extractJson((r.data.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join(''));
       var b = [j.x0, j.y0, j.x1, j.y1].map(function (v) { return Math.max(0, Math.min(1, Number(v) / 1000)); });
       if (!valide(b)) return null;

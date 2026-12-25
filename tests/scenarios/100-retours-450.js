@@ -26,9 +26,9 @@ module.exports = [
       r.deplacer = dep(moments(50, 42)); r.retirerOu = dep(moments(80, 70)); return r; });
     return out;
   } },
-  // 466 : sur une vraie carte, l'icône Oxygène en négatif retire un cran.
+  // 466, 479, 480 : sur une vraie carte, un paramètre en négatif retire ses crans (l'Océan aussi) et le texte automatique le dit.
   { nom: 'carte-qui-baisse-un-parametre', noeud: async page => page.evaluate(async () => {
-    const r = {}; for (const [k, src] of [['temperature', 'temperature'], ['oxygene', 'oxygen'], ['venus', 'venus']]) { await T.demarrer('red_normal'); T.clic('globalparameters/' + src); await T.pause(30); const l = Object.values(aLayers).filter(x => x.type === 'block' && blockList[x.iNum].src === src).pop(); l._sm.n = 2; l._sm.neg = true; drawProject(); saveToHistory(); autoSaveImmediately(); r[k] = TMSerie.evaluerCarte({ json: lastAutoSave }).params; }
+    const r = {}; for (const [k, src] of [['temperature', 'temperature'], ['oxygene', 'oxygen'], ['venus', 'venus'], ['ocean', 'ocean']]) { await T.demarrer('red_normal'); T.clic((k === 'ocean' ? 'tiles/' : 'globalparameters/') + src); await T.pause(30); const l = Object.values(aLayers).filter(x => x.type === 'block' && blockList[x.iNum].src === src).pop(); l._sm.n = 2; l._sm.neg = true; drawProject(); saveToHistory(); autoSaveImmediately(); r[k] = [TMSerie.evaluerCarte({ json: lastAutoSave }).params, TMErgo.generateDescription()]; }
     return r;
   }) },
   // 456 à 459 et 468 : ▼ abaisse, ▲ remonte, filtre gardé, nombre de cartes, note avant et après ; « dont » hors du vert visible.

@@ -181,7 +181,7 @@ function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] 
 function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
-    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'iconography', 'clarity', 'proposals'],
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'proposals'],
     properties: {
       cardFound: { type: 'boolean' },
       name: { type: 'string' },
@@ -204,10 +204,7 @@ function buildSchema() {
       // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js). Les anciens champs (explanation,
       // expert, composition) ne sont plus demandés ; ils restent lisibles dans les anciennes analyses de l'historique.
       synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
-      // Point 163 (14 décembre) : avis sur l'iconographie (cohérence icônes ↔ texte de description), js/icone-proposee.js.
-      iconography: window.TMIcone ? TMIcone.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
-      // Point 214 (habillage 17) : section « Clarté du texte » de l'avis (js/clarte-texte.js).
-      clarity: window.TMClarte ? TMClarte.schemaAvis() : { type: 'object', additionalProperties: false, required: [], properties: {} },
+      // Point 492 : Iconographie et Clarté du texte ne sont plus demandées d'office (boutons : js/avis-demande.js).
       // Point 159 : chaque proposition porte une action que le site sait faire.
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why', 'newCost', 'action'],
         properties: { label: { type: 'string' }, why: { type: 'string' }, newCost: nullableNum(),
@@ -286,10 +283,6 @@ function buildSystemPrompt() {
     '',
     window.TMSynthese ? TMSynthese.consigne() : '',
     '',
-    window.TMIcone ? TMIcone.consigne() : '',
-    '',
-    window.TMClarte ? TMClarte.consigneAvis() : '',
-    '',
     '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. Très court : label = 4 à 10 mots, why = une ligne de 12 mots au plus. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
     '   "action" : ce que le site doit faire sur la carte quand l’utilisateur coche la proposition (il peut en appliquer plusieurs et les annuler). Préfère toujours une proposition que le site sait faire. type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), "add" (AJOUTER une icône ou un badge absent de la carte : newKey = sa clé, delta = combien, ex. un badge Construction = tags/building, delta 1), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
     '   target = clé de l’icône concernée telle qu’elle apparaît dans la liste des calques (« Icône dossier/image », ex. tiles/city), sinon "". newKey = clé de la nouvelle icône pour "replace" ou "add" (choisie dans la liste ci-dessous), sinon "". delta = null sauf pour "quantity" et "add".',
@@ -353,20 +346,11 @@ function openFromButton(b) {
   if (st.busy || (st.result && st.fromCurrent && !isStale() && !autreCarte())) { openBalance(); return; }
   openBalance({ choix: true }); analyzeCurrentCard();
 }
-// Point 267 : l'avis de Claude a SON modèle (Claude Sonnet 5.5 par défaut, plus rapide), gardé à part de celui de l'import et du
-// générateur ; la liste « Modèle » permet toujours d'en changer.
-var LS_MODELE_AVIS = 'tm_avis_modele', MODELE_AVIS = 'claude-sonnet-5-5';
-function listeModeles(sel, sh) {
-  var noms = { 'claude-sonnet-5-5': 'Claude Sonnet 5.5 (rapide, recommandé pour les avis)', 'claude-opus-5-5': 'Claude Opus 5.5 (plus lent, plus cher)' };
-  sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(noms[k] || sh.models[k].label) + '</option>'; }).join('');
-  sel.value = sh.models[lsGet(LS_MODELE_AVIS)] ? lsGet(LS_MODELE_AVIS) : MODELE_AVIS;
-}
 function openBalance(opt) {
   opt = opt || {};
   var sh = S();
   if (!sh) { TMDialogue.alerte('Le module d’import n’est pas chargé.'); return; }
   $('eq-key').value = lsGet(sh.lsKey) || '';
-  listeModeles($('eq-model'), sh);
   renderStats(); status('');
   // Point 165 : on rouvre sur la dernière analyse (ou sur l'analyse en cours), sans repayer Claude.
   if (st.busy && !(opt.dernier && st.result)) showStep('busy');
@@ -381,9 +365,12 @@ function closeBalance() { $('eq-overlay').classList.add('hidden'); notify(); }
 function hasCardInProgress() {
   return typeof aLayers !== 'undefined' && Object.keys(aLayers).length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
 }
-function currentCardB64() {
+// cote : plus grand côté voulu. Point 490 : une image de carte jointe à une demande est réduite (l'IA reçoit déjà tous les textes et toutes les
+// icônes par écrit), elle coûte environ deux fois moins ; sans cote, la carte entière.
+var COTE_AVIS = 800;
+function currentCardB64(cote) {
   var c = $('cmcanvas');
-  return withCleanCanvas(function () { return c.toDataURL('image/jpeg', 0.9).split(',')[1]; });
+  return withCleanCanvas(function () { return (cote ? TMFinitions.reduite(c, cote, 0.85) : c.toDataURL('image/jpeg', 0.9)).split(',')[1]; });
 }
 // Description texte des calques de la carte en cours (utilisée en plus de l'image, ou seule si le navigateur
 // interdit de lire le dessin, par exemple quand le site est ouvert en fichier local).
@@ -440,7 +427,6 @@ function callClaude(key, model, src, signal) {
   var content = [];
   if (src.b64) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: src.b64 } });
   if (src.text) content.push({ type: 'text', text: src.text });
-  var lex = window.TMClarte ? TMClarte.lexique(!src.text) : ''; if (lex) content.push({ type: 'text', text: lex });   // point 298
   return TMClaude.appeler({ key: key, model: model, maxTokens: 12000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema,
     content: function (useSchema) { return content.concat([
       { type: 'text', text: useSchema ? 'Analyse l’équilibrage de cette carte.'
@@ -452,7 +438,7 @@ function analyze(src) {
   var key = ($('eq-key').value || '').trim();
   if (!key) { status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('eq-settings').open = true; return; }
   lsSet(sh.lsKey, key);
-  var model = $('eq-model').value; lsSet(LS_MODELE_AVIS, model);
+  var model = TMNiveaux.modele('claude', 'equilibrage');
   showStep('busy'); status('');
   st.abort = new AbortController(); st.busy = true;
   var signal = st.abort.signal, fromCurrent = st.fromCurrent, sig = fromCurrent ? cardSig() : null, preview = st.preview;
@@ -461,7 +447,7 @@ function analyze(src) {
   var cost = 0;
   function lire(r, essai) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-    var c1 = sh.usageCost(model, r.data.usage); cost += c1; sh.addStats(c1); if (window.TMCost) TMCost.noter('equilibrage', c1); renderStats();
+    var c1 = TMCost.appel('equilibrage', model, r.data.usage); cost += c1; sh.addStats(c1); renderStats();
     if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé d’analyser cette image.');
     var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     try { return sh.extractJson(text); } catch (e) {
@@ -870,19 +856,19 @@ function similar(r, nMax, texte) {
   var group = (code === 'R' || code === 'C') ? [code] : ['P', 'E', 'A'];
   return db.filter(function (c) { return group.indexOf(c.k) >= 0; }).map(function (c) {
     var inter = 0; c.x.forEach(function (x) { if (f[x]) inter++; });
-    var union = fk.length + c.x.length - inter;
+    var union = fk.length + c.x.length - inter, bonus = 0;
     var score = union ? inter / union : 0;
     if (c.k === code) score += 0.1;
     if (r.cost !== null && c.c !== null) score -= Math.min(0.15, Math.abs(c.c - r.cost) / 100);
     if (eff) {
       var ec = c._eff === undefined ? (c._eff = lireEffet(c.d)) : c._eff;
       if (ec) { 
-        var pd = part(eff.d, ec.d); score += 0.4 * pd + 0.15 * (pd ? part(eff.g, ec.g) : 0);
+        var pd = part(eff.d, ec.d); bonus += 0.4 * pd + 0.15 * (pd ? part(eff.g, ec.g) : 0);
         // Point 325 : une ressource posée AILLEURS que sur la carte est un autre effet (Bactéries mimétiques → Améliorateurs de Virus, pas Agents de décomposition).
-        if (pd && (eff.g.autreCarte || eff.g.ici) && (ec.g.autreCarte || ec.g.ici)) score += 0.15 * pd * (!!eff.g.autreCarte === !!ec.g.autreCarte ? 1 : -1);
+        if (pd && (eff.g.autreCarte || eff.g.ici) && (ec.g.autreCarte || ec.g.ici)) bonus += 0.15 * pd * (!!eff.g.autreCarte === !!ec.g.autreCarte ? 1 : -1);
       }
     }
-    return { c: c, s: score, inter: inter };
+    return { c: c, s: score + bonus, inter: inter, eff: bonus };   // eff : part de l'effet permanent (js/cartes-proches.js)
   }).filter(function (o) { return o.inter > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, nMax || 3);
 }
 
@@ -1239,13 +1225,14 @@ function renderResult(r, c, keepScroll) {
   if (locked) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cette analyse' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') +
     ' : le texte de Claude ci-dessous est périmé et les propositions ne s’appliquent plus.' +
     ' <button class="btn btn-g" type="button" id="eq-redo">Nouvelle analyse' + (window.TMCost ? TMCost.indice('equilibrage') : '') + '</button></div>');
+  var actif = !!st.fromCurrent && hasCardInProgress() && !autreCarte();   // l'avis porte sur la carte en cours
   var x = r.expert || {}, cp = r.composition || {}, old = locked ? ' eqp-stale-txt' : '';
   h.push('<div class="eq-claude' + old + '">');
   // Points 166 à 168 : nouvel avis synthétique (anciennes analyses de l'historique : présentation d'avant, plus bas).
   if (r.synthese && window.TMSynthese) {
     h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.preview, appliquer: !!st.fromCurrent && hasCardInProgress(), proche: !!st.fromCurrent && !autreCarte(), source: 'claude',
       extra: { equilibrage: r.engine && r.engine.reasoning ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine.reasoning) + '</p>' : '' },
-      apres: (window.TMIcone ? TMIcone.section(r.iconography, 'claude') : '') + (window.TMClarte ? TMClarte.section(r.clarity, 'claude') : '') }));
+      apres: TMAvisDemande.bas(r, 'claude', actif) }));
   } else {
   h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (cp.style && STYLE_FR[cp.style] ? ' <span class="eq-style ' + STYLE_FR[cp.style][1] + '">' + STYLE_FR[cp.style][0] + '</span>' : '') + '</div>');
   if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
@@ -1258,8 +1245,7 @@ function renderResult(r, c, keepScroll) {
   if (idea) h.push('<div class="eq-sec"><div class="eq-lab">💡 Idées pour la carte</div>' + idea + '</div>');
   if (cp.unique) h.push('<div class="eq-sec"><div class="eq-lab">✨ Effets uniques : place dans le jeu</div>' + para(cp.unique) + '</div>');
   if (r.engine && r.engine.reasoning) h.push('<div class="eq-sec"><div class="eq-lab">⚙️ Action ou effet</div>' + para(r.engine.reasoning) + '</div>');
-  if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'claude'));
-  if (window.TMClarte) h.push(TMClarte.section(r.clarity, 'claude'));   // point 214
+  h.push(TMAvisDemande.bas(r, 'claude', actif));   // points 214 et 492
   }
   h.push('</div>');
   // Propositions : on en coche une ou plusieurs, la carte change tout de suite (image à gauche) ; décocher annule.
@@ -1374,7 +1360,7 @@ function analyzeCurrentCard() {
   var ch = window.TMProches ? TMProches.trois() : null;
   if (ch) { src.text = (src.text ? src.text + '\n\n' : '') + TMProches.consigneProches(ch); src.proches = ch; }
   // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
-  try { src.b64 = currentCardB64(); } catch (e) { src.b64 = null; }
+  try { src.b64 = currentCardB64(COTE_AVIS); } catch (e) { src.b64 = null; }
   try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }
   st.fromCurrent = true; st.carte = carteId();
   analyze(src);
@@ -1383,7 +1369,6 @@ function analyzeCurrentCard() {
 function startBackground() {
   var sh = S(); if (!sh) return;
   $('eq-key').value = lsGet(sh.lsKey) || '';
-  listeModeles($('eq-model'), sh);
   if (!$('eq-key').value.trim()) { openBalance(); showStep('pick'); status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('eq-settings').open = true; return; }
   analyzeCurrentCard();
 }
@@ -1422,7 +1407,7 @@ function init() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
+window.TMBalance = { COTE_AVIS: COTE_AVIS, open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
   startBackground: startBackground, texteEffet: texteEffet, cancel: cancelAnalysis, bgState: bgState, avis: function () { return st.result && st.fromCurrent && !autreCarte() ? st.result : null; }, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

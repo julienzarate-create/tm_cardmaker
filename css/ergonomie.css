@@ -133,3 +133,28 @@ body .overlay.tm-cote #eq-preview, body .overlay.tm-cote #gpt-preview { display:
 @media (max-width: 900px) { body .overlay.tm-cote > .modal { width: 96vw; } }
 /* Point 198 (habillage 16) : petit bouton « Revoir le dernier avis » sous chaque avis (Claude, ChatGPT). */
 body .as-avis-duo .as-btn.as-revoir { width: 100% !important; max-width: none; margin: 5px 0 0; padding: 4px 8px; font-size: 12px; opacity: 0.9; }
+
+/* Point 490 : niveau de modèle de chaque clé API (Paramètres → Clés API) : trois choix côte à côte, avec le prix des actions courantes. */
+.niv { margin: 8px 0 14px; }
+.niv-t { font-weight: 700; font-size: 13.5px; margin-bottom: 5px; }
+.niv-c { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.niv-b { display: flex; flex-direction: column; gap: 5px; text-align: left; padding: 8px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; font-size: 12px; line-height: 1.35; cursor: pointer; }
+.niv-b:hover { border-color: var(--gold); }
+.niv-b:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.niv-b.on { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.niv-b b { font-size: 13.5px; }
+.niv-b.on b::before { content: '✓ '; color: var(--gold); }
+.niv-b .niv-p { margin-top: auto; padding-top: 5px; border-top: 1px solid var(--border); }
+.niv-b small { opacity: .75; }
+@media (max-width: 700px) { .niv-c { grid-template-columns: 1fr; } }
+
+/* Point 491 : illustrations en brouillon, puis « Améliorer cette image ». */
+.tm-brouillon { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #f3c14b; color: #2b1a00; font: 700 10px/1.4 Barlow, sans-serif; vertical-align: middle; }
+.as-img, .atl-th, body #zone-rapide .zr-img { position: relative; }
+.as-img > .tm-brouillon, .atl-th > .tm-brouillon, body #zone-rapide .zr-img > .tm-brouillon { position: absolute; left: 6px; top: 6px; z-index: 1; pointer-events: none; }
+.as-affiner { display: grid; gap: 4px; margin: 4px 0; }
+.zr-affiner { display: grid; gap: 5px; margin: 6px 0; } .zr-affiner.cache { display: none; } body #zone-rapide .zr-affiner { margin: 0; }
+.zr-aff-b { display: grid; grid-template-columns: 3fr 2fr; gap: 5px; } .zr-aff-b .as-btn { margin: 0; width: auto; }
+.atl-th > .atl-neuf ~ .tm-brouillon { top: 21px; }
+body .atl-barre .tm-paye .tm-cout { position: static; margin-left: 5px; font-size: 9px; }
+body .atl-prev .tm-cout { margin: 0; font-size: inherit; color: inherit; }

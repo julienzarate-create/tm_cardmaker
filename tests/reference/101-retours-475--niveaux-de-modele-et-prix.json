@@ -1,0 +1,58 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "conversion": [
+   [
+    "claude-opus-5-6 0.026",
+    "claude-sonnet-5-6 0.013"
+   ],
+   [
+    "gpt-6.1-terra 0.0065",
+    "gpt-6.2-sol 0.013",
+    "chat-latest 0.04"
+   ]
+  ],
+  "dOffice": [
+   "conseille",
+   "conseille",
+   "claude-opus-5-6",
+   "claude-sonnet-5-6",
+   "gpt-6.2-sol",
+   "propositions d’avance 1"
+  ],
+  "envoyes": [
+   "messages | claude-sonnet-5-6",
+   "chat/completions | gpt-6.1-terra",
+   "messages | claude-opus-5-6",
+   "chat/completions | chat-latest"
+  ],
+  "monte": [
+   "Ajouter une carte et l’optimiser : monte",
+   "Optimiser cette carte : monte",
+   "Avis Claude : monte",
+   "Avis ChatGPT : monte",
+   "Analyser l'image entière : monte",
+   "Analyser la zone choisie : monte",
+   "Analyser la carte en cours : monte",
+   " : monte",
+   "Générer une carte : monte",
+   "10 titres : monte",
+   "4 illustrations : monte",
+   "Remplir les zones vides : pareil",
+   "10 textes d’ambiance : monte"
+  ],
+  "parametres": [
+   "eco",
+   "Économique",
+   [
+    "Claude Sonnet 5.6",
+    "Claude Opus 5.6 et Sonnet 5.6",
+    "Claude Opus 5.6",
+    "GPT-6.1 Terra",
+    "GPT-6.2 Sol",
+    "chat-latest, le modèle de l’application ChatGPT"
+   ]
+  ],
+  "tousJustes": true
+ }
+}

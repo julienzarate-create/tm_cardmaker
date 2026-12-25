@@ -7,10 +7,13 @@
     "(clic = aperçu au centre)",
     "📎 Importer une image",
     "Nouveau",
+    "Brouillon",
     "Animation 3D façon Pixar",
     "Nouveau",
+    "Brouillon",
     "Animation 3D façon Pixar",
     "Nouveau",
+    "Brouillon",
     "Charte officielle (photo réaliste)"
    ],
    "historique": [
@@ -58,6 +61,7 @@
       "_artIdea": "Message 2 (Animation 3D façon Pixar) (modifiée : ajoute un rover au loin)",
       "_artPrompt": "A scene suggesting the effect, number 2. Changes: ajoute un rover au loin. Art style: 3D animated feature film still, soft global illumination, appealing rounded stylized shapes, expressive, rich warm colors. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
       "_atlId": "a3",
+      "_brouillon": true,
       "alpha": 100,
       "filename": "illustration générée",
       "height": 450,
@@ -385,13 +389,13 @@
    "2. Générer",
    "Images par style :124",
    "Générer 2 images (une par style)",
-   "≈ 0,036 €",
+   "≈ 0,011 €",
    "Styles : Charte officielle (photo réaliste), Animation 3D façon Pixar.",
    "3. Surprends-moi",
    "Même style, autre image",
    "Même image, autre style",
    "Tout changer",
-   "Une image à chaque clic ≈ 0,018 €, elle arrive dans la bande du bas.",
+   "Un brouillon à chaque clic (≈ 0,005 €) : il arrive dans la bande du bas.",
    "Référence de style (facultatif)",
    "📎 Choisir une image",
    "Consigne envoyée : Message 2 · marge de 15 à 20 % sur chaque bord"
@@ -401,9 +405,9 @@
    "Subtile",
    "Forte",
    "Générer la variation",
-   "≈ 0,018 €",
+   "≈ 0,005 €",
    "Variante de cette idée",
-   "≈ 0,018 €"
+   "≈ 0,005 €"
   ],
   "requetes": [
    {
@@ -421,7 +425,7 @@
        "role": "user"
       }
      ],
-     "model": "claude-opus-5-5",
+     "model": "claude-opus-5-6",
      "output_config": {
       "effort": "low",
       "format": {
@@ -480,7 +484,7 @@
      "model": "gpt-image-2.6-flare",
      "n": 1,
      "prompt": "A scene suggesting the effect, number 2. Art style: realistic photograph, like a real photo, natural light, true-to-life colors. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
-     "quality": "medium",
+     "quality": "low",
      "size": "1536x1024"
     },
     "entetes": {
@@ -495,7 +499,7 @@
      "model": "gpt-image-2.6-flare",
      "n": 1,
      "prompt": "A scene suggesting the effect, number 2. Art style: 3D animated feature film still, soft global illumination, appealing rounded stylized shapes, expressive, rich warm colors. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
-     "quality": "medium",
+     "quality": "low",
      "size": "1536x1024"
     },
     "entetes": {
@@ -511,7 +515,7 @@
      "model": "gpt-image-2.6-flare",
      "n": "1",
      "prompt": "Edit this card illustration following this request (it may be written in French): ajoute un rover au loin. Keep everything else (subject, composition, framing, colour palette, art style) unless the request asks to change it. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
-     "quality": "medium",
+     "quality": "low",
      "size": "1536x1024"
     },
     "entetes": {

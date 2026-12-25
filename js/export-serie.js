@@ -174,7 +174,10 @@
   }
   function enZip(ids, nom, planche) {
     if (occupe()) return Promise.resolve();
-    return Promise.all(ids.map(function (id) { return C().lire(id); })).then(function (l) { return lancerZip(l.filter(Boolean), nom, planche, false); });
+    return Promise.all(ids.map(function (id) { return C().lire(id); })).then(function (l) {
+      l = l.filter(Boolean);
+      return brouillons(l).then(function (br) { return br.length ? TMDialogue.confirmer(phraseBrouillons(br), { titre: 'Avant d’exporter', oui: 'Exporter quand même', non: 'Annuler' }) : true; }).then(function (ok) { if (ok && !occupe()) return lancerZip(l, nom, planche, false); });
+    });
   }
 
   // ---------- Dossiers ----------
@@ -207,6 +210,7 @@
       ligne('images', 'Dossier des images', 'à imprimer, 600 DPI') + ligne('raw', 'Dossier des RAW', 'pour rouvrir les cartes') +
       '<p class="es-message" role="alert"></p><div class="mact"></div></div>';
     document.body.appendChild(o);
+    brouillons(cartes).then(function (l) { if (!l.length) return; var p = document.createElement('p'); p.className = 'es-alerte'; p.textContent = phraseBrouillons(l); o.querySelector('.es-dossier').before(p); });
     function message(t) { o.querySelector('.es-message').textContent = t || ''; }
     function rendre() {
       ['images', 'raw'].forEach(function (k) { var s = o.querySelector('[data-nom="' + k + '"]'); s.textContent = d[k] ? d[k].name : 'pas encore choisi'; s.classList.toggle('vide', !d[k]); o.querySelector('[data-choix="' + k + '"]').textContent = d[k] ? 'Changer…' : 'Choisir…'; });
@@ -251,12 +255,20 @@
     });
   }
 
+  // Point 491 : cartes dont l'illustration est encore un brouillon : rappelées avant l'export.
+  function brouillons(cartes) { return Promise.all(cartes.map(function (c) { return C().lire(c.id); })).then(function (l) { return cartes.filter(function (c, i) { return l[i] && /"_brouillon":true/.test(l[i].json || ''); }); }, function (e) { console.warn('[TM]', e); return []; }); }
+  function abrege(l) { return l.slice(0, 6).map(nomDe).join(', ') + (l.length > 6 ? '…' : '.'); }
+  function phraseBrouillons(l) { return (l.length === 1 ? 'L’illustration de ' + nomDe(l[0]) + ' est encore un brouillon.' : l.length + ' illustrations sont encore des brouillons : ' + abrege(l)) + ' « Améliorer cette image », à droite de la carte, la redessine avec plus de détails.'; }
   // « Enregistrer toutes les cartes de la série » : cartes = fiches de la série, dans l'ordre.
   function serie(code, cartes) {
     if (occupe()) return Promise.resolve();
     if (TMNum.disque.possible()) return fenetre(code, cartes).then(function (r) { if (r && !occupe()) return lancerDossiers(cartes, r.d, r.dedans, r.remplacer); });
-    var nv = cartes.filter(function (c) { return !c.valide; });
-    return (nv.length ? TMDialogue.confirmer((nv.length === 1 ? 'La carte ' + nomDe(nv[0]) + ' n’est pas validée.' : nv.length + ' cartes ne sont pas validées : ' + nv.slice(0, 6).map(nomDe).join(', ') + (nv.length > 6 ? '…' : '.')) + '\nSûr de vouloir tout exporter ?', { oui: 'Tout exporter', non: 'Annuler' }) : Promise.resolve(true))
+    return brouillons(cartes).then(function (br) {
+      var nv = cartes.filter(function (c) { return !c.valide; }), t = [];
+      if (nv.length) t.push((nv.length === 1 ? 'La carte ' + nomDe(nv[0]) + ' n’est pas validée.' : nv.length + ' cartes ne sont pas validées : ' + abrege(nv)));
+      if (br.length) t.push(phraseBrouillons(br));
+      return t.length ? TMDialogue.confirmer(t.join('\n') + '\nSûr de vouloir tout exporter ?', { oui: 'Tout exporter', non: 'Annuler' }) : true;
+    })
       .then(function (ok) { if (ok && !occupe()) return lancerZip(cartes, 'SERIE_' + code, false, true); });
   }
 

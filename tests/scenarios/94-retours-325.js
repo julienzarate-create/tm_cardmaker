@@ -74,7 +74,7 @@ module.exports = [
       if (r.request().method() === 'OPTIONS') return r.fallback(); const p = JSON.parse(r.request().postData()).prompt, st = panne(p); vus.push(p.slice(0, 22) + (st ? ' : ' + st : ''));
       return st ? r.fulfill({ status: st, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ error: { message: 'x' } }) }) : r.fallback();
     });
-    await serie(page); await page.evaluate(() => localStorage.setItem('tm_optim_avance_338', '1')); const lire = () => page.evaluate(() => { const s = TMOptim.etat(); return { titres: s.associations.map(a => a.titre + ' : ' + a.etat), erreur: s.erreur }; });
+    await serie(page); await page.evaluate(() => localStorage.setItem('tm_optim_avance_490', '1')); const lire = () => page.evaluate(() => { const s = TMOptim.etat(); return { titres: s.associations.map(a => a.titre + ' : ' + a.etat), erreur: s.erreur }; });
     await choisir(page, ['a.jpg']); await pretes(page, 2); out.passeALaSuivante = await lire(); out.demandes = vus.splice(0);
     panne = () => 401; await page.click('[data-o="suiv"]'); await page.waitForFunction(() => TMOptim.etat().erreur, null, { timeout: 15000 }); out.cleRefusee = await lire(); out.demandesCle = vus.splice(0); out.recherches = journal.filter(x => /associations/.test(x)).length;
     return out;
