@@ -3,7 +3,7 @@
  "resultat": {
   "accueil": "Analyser une série",
   "basePrelude": [
-   "📂 Ajouter des fichiers (RAW ou images)",
+   "Ajouter le fichier Excel",
    "🗑 Tout retirer",
    "Tolérance",
    "10 %",
@@ -15,6 +15,8 @@
    "Mode expert : activé",
    "Recommencer l’analyse",
    "À 10 %, avec 19 cartes, les cartes vertes doivent être entre 46 et 62 %, soit environ 2 cartes d’écart.",
+   "Séries à analyser :",
+   "aucune série sur le site pour l’instant.",
    "Fourchette : non",
    "Référence :",
    "Base + Prélude",
@@ -22,7 +24,9 @@
    "Base + Colonies",
    "Tout ensemble",
    "? Comprendre la fourchette",
-   "Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée.",
+   "Chercher une carte",
+   "dans toutes tes séries du site et les fichiers Excel cochés",
    "20 cartes lues.",
    "Série très petite (19 cartes projet) : résultats peu fiables.",
    "19 cartes projet dans les statistiques ; à part : 1 prélude.",
@@ -1450,7 +1454,7 @@
    ]
   ],
   "toutEnsemble": [
-   "📂 Ajouter des fichiers (RAW ou images)",
+   "Ajouter le fichier Excel",
    "🗑 Tout retirer",
    "Tolérance",
    "10 %",
@@ -1462,6 +1466,8 @@
    "Mode expert : activé",
    "Recommencer l’analyse",
    "À 10 %, avec 19 cartes, les cartes vertes doivent être entre 44 et 60 %, soit environ 2 cartes d’écart.",
+   "Séries à analyser :",
+   "aucune série sur le site pour l’instant.",
    "Fourchette : non",
    "Référence :",
    "Base + Prélude",
@@ -1469,7 +1475,9 @@
    "Base + Colonies",
    "Tout ensemble",
    "? Comprendre la fourchette",
-   "Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée.",
+   "Chercher une carte",
+   "dans toutes tes séries du site et les fichiers Excel cochés",
    "20 cartes lues.",
    "Série très petite (19 cartes projet) : résultats peu fiables.",
    "19 cartes projet dans les statistiques ; à part : 1 prélude.",
@@ -2228,7 +2236,7 @@
    "Toutes les cartes projet : 19"
   ],
   "versionSimple": [
-   "📂 Ajouter des fichiers (RAW ou images)",
+   "Ajouter le fichier Excel",
    "🗑 Tout retirer",
    "Tolérance",
    "10 %",
@@ -2240,6 +2248,8 @@
    "Mode expert : désactivé",
    "Recommencer l’analyse",
    "À 10 %, avec 19 cartes, les cartes vertes doivent être entre 46 et 62 %, soit environ 2 cartes d’écart.",
+   "Séries à analyser :",
+   "aucune série sur le site pour l’instant.",
    "Fourchette : non",
    "Référence :",
    "Base + Prélude",
@@ -2247,7 +2257,9 @@
    "Base + Colonies",
    "Tout ensemble",
    "? Comprendre la fourchette",
-   "Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.",
+   "Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée.",
+   "Chercher une carte",
+   "dans toutes tes séries du site et les fichiers Excel cochés",
    "20 cartes lues.",
    "Série très petite (19 cartes projet) : résultats peu fiables.",
    "19 cartes projet dans les statistiques ; à part : 1 prélude.",
@@ -2590,6 +2602,6 @@
    "Si tu fais ça",
    "Coche une ou plusieurs solutions : tu verras ici ta série après."
   ],
-  "vide": "📂 Ajouter des fichiers (RAW ou images)\nFourchette : oui\nExtensions utilisées par ma série :\nJeu de base\nÈre des Corporations\nVénus\nColonies\nTurmoil\nPrélude 2\nPromo\nPrélude toujours compté.\n\nTout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.\n\nCharge les fichiers de ta série (ou de toutes tes cartes), RAW ou images : « 📂 Ajouter des fichiers (RAW ou images) »."
+  "vide": "Ajouter le fichier Excel\nSéries à analyser :\naucune série sur le site pour l’instant.\nFourchette : oui\nExtensions utilisées par ma série :\nJeu de base\nÈre des Corporations\nVénus\nColonies\nTurmoil\nPrélude 2\nPromo\nPrélude toujours compté.\n\nTout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée.\n\nChercher une carte\ndans toutes tes séries du site et les fichiers Excel cochés\nCoche une ou plusieurs séries en haut (« Séries à analyser »)."
  }
 }

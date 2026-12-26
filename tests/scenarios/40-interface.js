@@ -308,7 +308,7 @@ const S = [
     const c = document.createElement('canvas'); c.width = 100; c.height = 60; const x = c.getContext('2d');
     x.fillStyle = '#fff'; x.fillRect(0, 0, 100, 60); vignetteDessin(x, 0, 0, 100, 60, { l: 0, c: 0, v: 80 });
     out.vignette = { coin: x.getImageData(1, 1, 1, 1).data[0], centre: x.getImageData(50, 30, 1, 1).data[0], sansV: vignetteForce({ l: 10, c: 0 }) };
-    // 166 b : boutons « Appliquer » (titre et coût), la carte change tout de suite.
+    // 166 b, 580 : un ancien avis garde son bouton pour le titre ; plus aucun bouton pour le coût.
     const vide = { ok: true, puces: [], solution: '', details: '', appliquer: [] };
     const html = TMSynthese.html({ style: 'classique', verdict: 'v', equilibrage: Object.assign({}, vide, { solution: 'Je mettrais 15 M€', appliquer: [{ quoi: 'cout', valeur: '15 M€' }, { quoi: 'cout', valeur: '' }] }),
       jouer: vide, composition: vide, coherence: Object.assign({}, vide, { controles: [], appliquer: [{ quoi: 'titre', valeur: '« Forge solaire »' }, { quoi: 'pv', valeur: '2' }] }) }, { appliquer: true, source: 'essai' });

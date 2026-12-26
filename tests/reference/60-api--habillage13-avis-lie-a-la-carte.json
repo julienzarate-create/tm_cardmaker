@@ -2,16 +2,15 @@
  "erreursJs": [],
  "resultat": {
   "retourSurA": [
-   "as-deep-see",
-   "as-gpt"
+   "as-avis",
+   "as-deep-see"
   ],
   "surA": [
-   "as-deep-see",
-   "as-gpt"
+   "as-avis",
+   "as-deep-see"
   ],
   "surB": [
-   "as-deep",
-   "as-gpt"
+   "as-avis"
   ]
  }
 }

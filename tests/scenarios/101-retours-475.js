@@ -147,16 +147,16 @@ module.exports = [
     page.evaluate(i => { TMExportSerie.enZip([i], 'ESSAI'); }, id).catch(() => {}); await page.waitForSelector('.tm-dialogue'); out.dialogue = await page.evaluate(() => document.querySelector('.tm-dialogue').innerText.split('\n').filter(Boolean)); await page.evaluate(() => [...document.querySelectorAll('.tm-dialogue button')].find(b => b.textContent === 'Annuler').click());
     out.demandes = demandes.filter(x => /images/.test(x)); return out;
   } },
-  // 492 : avis courts. Rien de Composition, Iconographie ou Clarté dans l'envoi d'office ; un bouton par partie, avec son prix, chez l'IA de l'avis ;
+  // 492, 555 à 557 : avis courts. La clarté part avec l'avis, la composition est dans l'équilibrage ; l'iconographie se demande à part, avec son prix ;
   // la réponse reste dans l'avis (fenêtre rouverte, page rechargée). Un avis d'avant ce point garde ses quatre sections et ses « Détails ».
   { nom: 'avis-courts-et-a-la-demande', noeud: async page => {
     const out = {}, envois = []; await page.setViewportSize({ width: 1600, height: 1000 });
     const P = { ok: true, puces: ['Bien placée'], solution: 'Je garderais tel quel.', appliquer: [] };
-    const S = { style: 'classique', verdict: 'Correcte.', resume: [], cartes: [], proches: [], equilibrage: Object.assign({ details: '- Coût juste\n- Rien à craindre' }, P), jouer: P, coherence: Object.assign({}, P, { ok: false, controles: [{ element: 'illustration', statut: 'non', note: 'pas de plante visible' }] }) };
+    const S = { style: 'classique', verdict: 'Correcte.', proposition: { titre: 'Serre ancienne', ambiance: 'Elle a poussé avant nous' }, resume: [], cartes: [], proches: [], equilibrage: Object.assign({ details: '- Coût juste\n- Rien à craindre' }, P), jouer: P, coherence: Object.assign({}, P, { ok: false, controles: [{ element: 'illustration', statut: 'non', note: 'pas de plante visible' }] }) };
     const COMPOSITION = { ok: false, puces: ['Proche de Lichen'], solution: 'Je mettrais le titre « Serre ancienne ».', appliquer: [{ quoi: 'titre', valeur: 'Serre ancienne' }] };
-    const reponse = champs => champs.composition ? { composition: COMPOSITION } : champs.clarity && !champs.synthese ? { clarity: { verdict: 'clair', remarques: 'Texte conforme.', phrases: [{ phrase: 'Gagnez 1 plante', probleme: '', formulations: [{ texte: 'Recevez 1 plante.', change: 'Verbe différent.', carte: 'Lichen', modele: 'x' }] }] } }
+    const reponse = champs => champs.composition ? { composition: COMPOSITION } : champs.clarity && !champs.synthese ? { clarity: { verdict: 'clair', remarques: 'Texte conforme.', effets: [], description: '', phrases: [{ phrase: 'Gagnez 1 plante', probleme: '', formulations: [{ texte: 'Recevez 1 plante.', change: 'Verbe différent.', carte: 'Lichen', modele: 'x' }] }] } }
       : champs.iconography && !champs.synthese ? { iconography: { verdict: 'rien à dire', texte: '', avis: '', proposition: '', icone: '', dessin: '' } }
-      : { cardFound: true, name: 'Serre', kind: 'automated', cost: 9, tags: [], items: [], requirement: { kind: 'none', label: '', amount: null, tag: null }, scaling: null, engine: champs.cardFound ? null : 'Une fois par génération.', synthese: S, proposals: [] };
+      : { cardFound: true, name: 'Serre', kind: 'automated', cost: 9, tags: [], items: [], requirement: { kind: 'none', label: '', amount: null, tag: null }, scaling: null, engine: champs.cardFound ? null : 'Une fois par génération.', synthese: S, clarity: { verdict: 'clair', remarques: '', effets: [], description: '' }, proposals: [] };
     await page.route(/^https:\/\/(api\.anthropic\.com|api\.openai\.com)\//, async r => {
       const q = r.request(), h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }; if (q.method() === 'OPTIONS') return r.fulfill({ status: 200, headers: h });
       const c = JSON.parse(q.postData()), oai = /openai/.test(q.url()), sch = oai ? c.response_format.json_schema.schema : c.output_config.format.schema, t = JSON.stringify(c);
@@ -172,15 +172,16 @@ module.exports = [
     for (const k of ['claude', 'gpt']) {
       const z = ZONES[k], r = out[k] = {}; await ouvrir(k); await page.waitForTimeout(300); r.avant = await texte(page, z); await photo(page, 'avis-' + k);
       r.detailsSections = await page.evaluate(z => [...document.querySelectorAll(z + ' .sy-det')].map(d => d.closest('[data-sy]').getAttribute('data-sy')), z);
-      for (const g of ['composition', 'icones']) { await page.click(z + ' [data-ad-go="' + g + '"]'); await page.waitForFunction(s => !document.querySelector(s), z + ' [data-ad="' + k + '|' + g + '"].ad-ligne'); }
-      await page.click(z + ' [data-cla="verifier"]'); await page.waitForSelector(z + ' .cl-form'); r.demandes = envois.splice(0);
+      for (const g of ['icones']) { await page.click(z + ' [data-ad-go="' + g + '"]'); await page.waitForFunction(s => !document.querySelector(s), z + ' [data-ad="' + k + '|' + g + '"].ad-ligne'); }
+      r.demandes = envois.splice(0);
       const bas = () => page.evaluate(z => [...document.querySelectorAll(z + ' [data-ad], ' + z + ' [data-cl-sec]')].map(e => e.innerText.split('\n').filter(Boolean).slice(0, 4).join(' | ')), z);
       r.apres = await bas(); await photo(page, 'avis-demande-' + k); await fermer(); await ouvrir(k); r.rouvert = JSON.stringify(await bas()) === JSON.stringify(r.apres); await fermer();
     }
     out.depenses = await page.evaluate(() => TMCost.liste().map(e => TMCost.NOMS[e.k] + ' : ' + e.m).sort());
-    out.garde = await page.evaluate(() => ['claude', 'gpt'].map(k => { const a = TMAvisDernier.lire(k).res; return [a.synthese.composition.demande, a.iconography.verdict, a.clarity.verdict].join(' / '); }));
-    // « Appliquer » de la Composition : la carte change, l'avis reste valable.
-    await ouvrir('gpt'); await page.click('#gpt-body [data-ad] .sy-app'); await page.waitForTimeout(300); out.applique = await page.evaluate(() => [aLayers[TMErgo.roles().title].data, TMAvisGPT.etat().stale, !!document.querySelector('#gpt-body [data-ad="gpt|composition"] .sy-sec')]);
+    out.garde = await page.evaluate(() => ['claude', 'gpt'].map(k => { const a = TMAvisDernier.lire(k).res; return [a.iconography.verdict, a.clarity.verdict].join(' / '); }));
+    // 581 : la proposition de titre et d'ambiance, bien visible ; posée, l'avis reste valable. 580 : plus aucun bouton pour le coût.
+    await ouvrir('gpt'); out.proposition = await texte(page, '#gpt-body .sy-prop'); await page.click('#gpt-body .sy-prop [data-sy-app="duo"]'); await page.waitForTimeout(300);
+    out.applique = await page.evaluate(() => [TMErgo.cardTexts().title, TMErgo.cardTexts().flavor, TMAvisGPT.etat().stale, [...document.querySelectorAll('#gpt-body button')].filter(b => /co[ûu]t|prix/i.test(b.textContent)).length]);
     out.ancien = await page.evaluate(() => { const p = { ok: true, puces: ['x'], solution: 'Je garderais.', details: '- creuser' }, d = document.createElement('div'); d.innerHTML = TMSynthese.html({ style: 'banale', verdict: 'v', equilibrage: p, jouer: p, composition: p, coherence: Object.assign({ controles: [{ element: 'titre', statut: 'oui', note: 'colle' }] }, p) }, { nom: 'Ancienne' }); return [...d.querySelectorAll('.sy-sec')].map(s => s.querySelector('.sy-head').textContent + (s.querySelector('.sy-det') ? ' (Détails)' : '') + [...s.querySelectorAll('.sy-chip')].map(c => ' ' + c.textContent).join()); });
     return out;
   } }

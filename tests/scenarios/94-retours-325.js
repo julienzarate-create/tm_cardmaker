@@ -84,7 +84,7 @@ module.exports = [
   { nom: 'trois-cartes-proches-dans-pourquoi', noeud: async page => {
     await page.setViewportSize({ width: 2400, height: 1000 }); const out = {}, demandes = {};
     const s = JSON.parse(JSON.stringify(SYNTHESE)); s.resume = [{ changement: 'baisser le coût de 13 à 11', quoi: 'cout', valeur: '11', pourquoi: 'Trop chère.' }];
-    s.proches = [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ numero: n, effet: 'effet de la carte ' + n, differences: ['va sur n’importe quelle carte : +1 M€', '2 plantes en plus : +3 M€'], bilan: 'Bilan de la carte ' + n }));
+    s.proches = [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ numero: n, choix: 'Raison de la carte ' + n }));
     await poserIA(page, { synthese: s });
     await page.route(/^https:\/\/(api\.anthropic\.com|api\.openai\.com)\//, async r => {
       const q = r.request(); if (q.method() === 'OPTIONS') return r.fallback(); const c = JSON.parse(q.postData()), t = JSON.stringify(c), m = /CARTES OFFICIELLES PROCHES, choisies.*?synthese\.proches/.exec(t);

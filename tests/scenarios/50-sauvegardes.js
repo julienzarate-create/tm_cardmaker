@@ -602,6 +602,12 @@ S.push({ nom: 'image-origine-dans-le-raw', noeud: async page => {
 } });
 // Points 169 à 177 (15 décembre) : « 📊 Analyser une série » lit plusieurs RAW (anciens témoins compris) sans toucher à la
 // carte en cours ; statistiques comparées aux cartes officielles, tri, filtre, solutions, carte rechargée = remplacée.
+// RAW et images dans « Analyser une série » : glissés dans la fenêtre (552 : le bouton ne prend plus que des fichiers Excel).
+async function glisser(page, fichiers) {
+  await page.evaluate(() => { let i = document.getElementById('essai-fichiers'); if (!i) { i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.id = 'essai-fichiers'; i.hidden = true; document.body.appendChild(i); } });
+  await page.setInputFiles('#essai-fichiers', fichiers);
+  await page.evaluate(() => { const d = new DataTransfer(); [...document.getElementById('essai-fichiers').files].forEach(f => d.items.add(f)); document.querySelector('#serie-overlay .modal').dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: d })); });
+}
 S.push({ nom: 'analyse-de-serie', noeud: async page => {
   await preparer(page);
   await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('resources/plant'); });
@@ -609,7 +615,7 @@ S.push({ nom: 'analyse-de-serie', noeud: async page => {
   await page.evaluate(() => { showStart(); document.querySelector('.serie-open').click(); });
   await page.waitForSelector('#serie-overlay:not(.hidden) #sr-files', { state: 'attached' });
   const out = { accueil: await page.evaluate(() => document.querySelector('.serie-open').textContent), vide: await page.evaluate(() => document.getElementById('sr-body').innerText) };
-  await page.setInputFiles('#sr-files', NOMS.map(fichierDe));
+  await glisser(page, NOMS.map(fichierDe));
   await page.waitForFunction(n => TMSerie.etat().cartes.length === n, NOMS.length, { timeout: 15000 });
   await page.waitForTimeout(300);
   const lire = () => page.evaluate(() => document.getElementById('sr-body').innerText.replace(/\n{2,}/g, '\n').split('\n').map(x => x.trim()).filter(Boolean));
@@ -631,7 +637,7 @@ S.push({ nom: 'analyse-de-serie', noeud: async page => {
   await page.click('[data-sr-tri="cout"]'); await page.waitForTimeout(100);
   out.filtreMicrobeTriCout = await page.evaluate(() => Array.from(document.querySelectorAll('.sr-grp')).map(g => g.innerText.replace(/\n{2,}/g, '\n')));
   // Carte rechargée (modifiée) : elle remplace l'ancienne version au lieu de s'ajouter.
-  await page.setInputFiles('#sr-files', [fichierDe(NOMS[0])]);
+  await glisser(page, [fichierDe(NOMS[0])]);
   await page.waitForFunction(() => /remplacée/.test(document.getElementById('sr-body').innerText), null, { timeout: 15000 });
   out.recharge = await page.evaluate(() => [TMSerie.etat().cartes.length, document.querySelector('.sr-msg').textContent]);
   out.solutions = await page.evaluate(() => TMSerie.solutions(TMSerie.stats()).map(x => [x.t, x.effort, x.r]));

@@ -414,6 +414,7 @@ var TMClarte = (function () {
     var e = etatSection(cl, actif); if (!e) return '';   // avis gardé d'avant le point 214 : rien à montrer
     var h = '<div class="eq-sec cl-sec" data-cl-sec="' + qui + '"><div class="eq-lab">✍️ Clarté du texte <span class="eq-style ' + (e.clair ? 'good' : 'low') + '">' + (e.clair ? 'Texte clair' : 'À revoir') + '</span></div>';
     if (e.clair) return h + '</div>';
+    if (!e.t && !e.c.remarques) return '';   // avis gardé d'avant le point 555 : plus rien à en montrer
     if (e.c.remarques) h += '<p>' + esc(e.c.remarques) + '</p>';
     if (!e.t) return h + '</div>';
     function un(avant, apres) { return e.ici ? changements(avant || '', apres) : esc(apres); }
