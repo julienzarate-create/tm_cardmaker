@@ -144,11 +144,11 @@
    },
    {
     "calque": {
-     "_autoText": "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)",
+     "_autoText": "(Effet : Le coût des cartes Espace que vous jouez est réduit de 2 M€.)",
      "_evit": -12,
      "_evitBord": -4,
      "color": "#000000",
-     "data": "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)",
+     "data": "(Effet : Le coût des cartes Espace que vous jouez est réduit de 2 M€.)",
      "font": "Pagella",
      "height": 28,
      "justify": "center",
@@ -506,7 +506,7 @@
    "cost": "11",
    "description": "(Gagnez 2 titanes.)",
    "effects": [
-    "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)"
+    "(Effet : Le coût des cartes Espace que vous jouez est réduit de 2 M€.)"
    ],
    "flavor": "",
    "flavorId": "dragdropdiv10",

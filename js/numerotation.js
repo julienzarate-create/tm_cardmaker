@@ -257,6 +257,18 @@
     ctx.restore();
   }
 
+  // ---------- Chemin complet du dossier, pour mémoire (points 495 et 496) ----------
+  // Un site n'a jamais accès au chemin d'un dossier : le navigateur ne donne que son nom. Le chemin est donc collé une fois par Julien dans
+  // Paramètres › Enregistrement, et montré aux deux endroits. Simple rappel : il n'est ni contrôlé ni utilisé pour écrire.
+  var LS_CHEMIN = 'tm_chemin_dossier';
+  // « Copier en tant que chemin » de Windows ajoute des guillemets.
+  function changeChemin(v) { v = String(v || '').trim().replace(/^"(.*)"$/, '$1').replace(/(.)[\\/]+$/, '$1').slice(0, 300); lsSet(LS_CHEMIN, v || null); majDossiers(); if (window.TMBackup) TMBackup.majReglage(); return v; }
+  // Le chemin remplace le nom quand il finit par ce dossier ; sinon les deux sont écrits (les deux dossiers peuvent être différents).
+  function cheminTexte(nom) {
+    var c = lsGet(LS_CHEMIN); if (!c) return '« ' + nom + ' »';
+    return c.split(/[\\/]/).pop().toLowerCase() === String(nom).toLowerCase() ? c : '« ' + nom + ' » (chemin noté : ' + c + ')';
+  }
+
   // ---------- Dossiers d'arrivée automatiques (option, Chrome / Edge) ----------
   var LS_OPT = 'tm_dossiers_auto', dossiers = { raw: null, image: null }, dossiersLus = false;
   function optionActive() { return lsGet(LS_OPT) === '1'; }
@@ -264,7 +276,7 @@
   function majDossiers() {
     var on = optionActive(), b2 = $('ligne-export-deux'), bd = $('btn-dossiers');
     if (b2) b2.style.display = on ? '' : 'none';
-    if (bd) { bd.style.display = on ? '' : 'none'; bd.innerHTML = '<img class="tm-ico tm-picto" src="icones_interface/dossier.svg" alt="">' + (dossiers.raw ? 'Dossier : ' + esc(dossiers.raw.name) : 'Choisir le dossier d’arrivée'); }
+    if (bd) { bd.style.display = on ? '' : 'none'; bd.innerHTML = '<img class="tm-ico tm-picto" src="icones_interface/dossier.svg" alt="">' + (dossiers.raw ? 'Dossier : ' + esc(cheminTexte(dossiers.raw.name)) : 'Choisir le dossier d’arrivée'); }
     var cb = $('cb-dossiers'); if (cb) cb.checked = on;
   }
   function base() {
@@ -397,6 +409,7 @@
   function init() {
     construire();
     var cb = $('cb-dossiers'); if (cb) cb.onchange = function () { activerOption(cb.checked); };
+    var ch = $('chemin-dossier'); if (ch) { ch.value = lsGet(LS_CHEMIN) || ''; ch.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') ch.blur(); }); ch.addEventListener('change', function () { ch.value = changeChemin(ch.value); }); }
     if (optionActive()) lireDossiers().then(majDossiers);
     // Le titre change : l'aperçu du nom de fichier suit (relu de temps en temps, sans calcul lourd).
     setInterval(function () { var a = $('num-apercu'); if (a && a.offsetParent) majChamps(); }, 1500);
@@ -407,5 +420,5 @@
     nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie, fixerProchain: fixerProchain, auMoins: auMoins,
     etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
     disque: { possible: possible, lire: dossierGarde, garder: garderDossier, permission: permission, ecrire: ecrire },
-    activerOption: activerOption, majChamps: majChamps };
+    activerOption: activerOption, majChamps: majChamps, cheminTexte: cheminTexte };
 })();

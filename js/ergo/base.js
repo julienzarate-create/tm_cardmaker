@@ -241,6 +241,8 @@ E.titreVue = function (l) {
   var m = _mctx.measureText(txt);
   var kW = m.width / nat, kA = (m.actualBoundingBoxAscent || nat * 0.73) / nat, kD = Math.max(0, m.actualBoundingBoxDescent || 0) / nat;
   if (!(kW > 0)) return l;
+  // Point 502 : police ajoutée : centrée sur ses capitales (le A de SpaceX descend très bas, il ferait remonter tout le titre).
+  var ajoutee = !!(window.TMPolices && TMPolices.connue(l.font)); if (ajoutee) { kA = _mctx.measureText("E").actualBoundingBoxAscent / nat; kD = 0; }
   var cx = Number(l.x), s, yc;
   if (Math.abs(cx - 413) < 30) {
     var B = TITRE_BANDE;
@@ -251,7 +253,7 @@ E.titreVue = function (l) {
     // (plus grande si on descend le titre sous la case du coût).
     yc = TITRE_YC_DEFAUT + (Number(l.y) - TITRE_Y_DEFAUT);
     var sLarg = 2 * (Math.min(cx - B.x0, B.x1 - cx) - B.margeX) / kW;   // bords du bandeau arrondis : marge plus large
-    var sHaut = 2 * Math.max(1, Math.min(yc - B.y0 - 2, B.y1 - 2 - yc)) / (kA + kD);   // le texte reste dans le bandeau
+    var sHaut = 2 * Math.max(1, Math.min(yc - B.y0 - 2, B.y1 - 2 - yc)) / (kA + kD + (ajoutee ? 0.38 : 0));   // le texte (et ses accents) reste dans le bandeau
     var sGauche = 2 * (cx - (B.coutX + 2)) / kW;            // début du texte à droite de la case du coût (1 px de vide)
     var sDessous = 2 * (yc - (B.coutY + 2)) / (kA + kD);     // texte entier sous la case du coût (1 px de vide), sans le déplacer
     // Point 224 : l'ajustement propre au titre (_ajustCadre) ne regarde que le cadre bleu du bandeau (largeur, hauteur) ;

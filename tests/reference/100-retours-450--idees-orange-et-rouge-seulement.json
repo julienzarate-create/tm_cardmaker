@@ -21,18 +21,14 @@
     "Idée 1 sur 10"
    ],
    "differentes": 10,
-   "message": "Tu as fait le tour des 10 idées : on reprend la première. Les autres abîmeraient surtout : Coût 10 à 19 M€, 2 badges, Prérequis minimum. Pour corriger autre chose, passe par les solutions ci-dessous.",
+   "message": "Tu as fait le tour des 10 idées : on reprend la première. Les autres abîmeraient surtout : Coût 10 à 19 M€, Prérequis minimum, 2 badges. Pour corriger autre chose, passe par les solutions ci-dessous.",
    "n": 10,
    "retour": true
   },
   "sansMaximum": {
-   "cause": [
-    "max-temperature-milieu",
-    "max-oxygene-milieu",
-    "max-venus-milieu"
-   ],
-   "maximums": 3,
-   "minimums": 4,
+   "cause": [],
+   "maximums": 0,
+   "minimums": 7,
    "n": true,
    "stats": [
     "r:min 61 ok",

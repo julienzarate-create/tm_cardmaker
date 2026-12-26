@@ -104,6 +104,7 @@ function drawProject() {
               o += " " + spl.shift();
             }
             ctx.fillText(o, layer.x, layer.y + (layer.height + layer.lineSpace) * cnt);
+            if (layer._titreVue && layer.font !== "Prototype" && window.TMPolices) TMPolices.accents(ctx, layer);   // point 502
             cnt++;
           }
         }

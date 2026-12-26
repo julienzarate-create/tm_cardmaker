@@ -1,0 +1,56 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apercu": [
+   2,
+   [
+    "titre déplacé de 4 px vers le bas",
+    "icône Cité déplacée de 12 px vers le bas"
+   ]
+  ],
+  "briefing": [
+   [
+    "Briefing prêt",
+    "10 cartes validées. Télécharge le journal et envoie-le dans le fil : on en parle ensemble.",
+    "Télécharger le journal",
+    "Plus tard"
+   ],
+   false,
+   {
+    "rappel": 20,
+    "validees": 10
+   }
+  ],
+  "clePresente": false,
+  "clesTapees": 2,
+  "differences": [
+   "titre déplacé de 4 px vers le bas",
+   "icône Cité déplacée de 12 px vers le bas"
+  ],
+  "etats": [
+   "origine",
+   "optimisee",
+   "validee"
+  ],
+  "fichiers": [
+   "RESUME.txt",
+   "cartes/EnergieSolaire/1-origine.jpg",
+   "cartes/EnergieSolaire/2-apres-optimisation.jpg",
+   "cartes/EnergieSolaire/3-validee.jpg",
+   "cartes/EnergieSolaire/differences.txt",
+   "cartes/EnergieSolaire/etape1-apres.jpg",
+   "cartes/EnergieSolaire/etape1-avant.jpg",
+   "journal.json"
+  ],
+  "gestes": [
+   "touche Alt+P (Optimiser la place)",
+   "touche Alt+V (Valider la carte)"
+  ],
+  "info": "1 carte validée depuis le dernier briefing (proposé à 10).",
+  "reglages": [
+   false,
+   true
+  ],
+  "resume": true
+ }
+}

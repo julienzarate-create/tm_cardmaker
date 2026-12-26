@@ -1,0 +1,22 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bande": [
+   [
+    1,
+    false
+   ],
+   [
+    2,
+    true
+   ],
+   [
+    3,
+    false
+   ]
+  ],
+  "dansLOrdre": 2,
+  "fenetreOuverte": 3,
+  "sureDabord": 3
+ }
+}

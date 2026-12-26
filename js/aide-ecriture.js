@@ -2181,6 +2181,8 @@ function keysSection() {
     lsSet(LS_OAI_M, cu || $('key-oai-model').value);
     $('key-msg').textContent = '✅ Enregistré : clé Claude ' + (c ? 'présente' : 'absente') + ', clé OpenAI ' + (o ? 'présente' : 'absente') + '.';
     syncKeyFields(); TMCost.rafraichir(); if (tab === 'wri') renderWritingKeep();
+    // Point 494 : « Enregistrer » ferme aussi la fenêtre ; le message part avec elle, il est donc redit en bas de l'écran.
+    closeSettings(); if (window.TMErgo && TMErgo.toast) TMErgo.toast($('key-msg').textContent.replace(/^✅ /, ''));
   };
   $('key-forget').onclick = function () {
     var sh = S(); try { if (sh) localStorage.removeItem(sh.lsKey); localStorage.removeItem(LS_OAI); } catch (e) { console.warn("[TM]", e); }

@@ -109,25 +109,23 @@ body .sb-ready { font-size: 12.5px; padding: 7px 9px; }
 body .sb-ready:hover { color: #fff; }
 
 /* Bouton principal : pièce méga-crédit (octogone, dégradé jaune → orange, encoches) */
-body .sbtn-primary, body .btn-p, body .new-btn, body #harmo-bar #harmo-go, body .atl-btn.gros, body .atl-go .atl-btn,
-body #num-bloc #btn-export-image, body #key-save, body #num-bloc #btn-export-deux {
+body .sbtn-primary, body .btn-p, body .new-btn, body #harmo-bar #harmo-go, body .atl-btn.gros, body .atl-go .atl-btn {
   position: relative; border: 0; border-radius: 0; clip-path: var(--tm-coin-clip);
   font-family: Prototype, sans-serif; font-weight: 400; letter-spacing: .02em; text-transform: none;
   color: #2A1600; text-shadow: 0 1px 0 #fff6; background: var(--tm-coin-bg);
   box-shadow: inset 0 0 0 2px #00000099, inset 0 0 0 4px #FFF59A88, inset 0 -6px 8px #C8600044;
 }
-body .sbtn-primary:hover, body .btn-p:hover, body .new-btn:hover, body #harmo-bar #harmo-go:hover, body .atl-btn.gros:hover, body .atl-go .atl-btn:hover,
-body #num-bloc #btn-export-image:hover, body #key-save:hover, body #num-bloc #btn-export-deux:hover {
+body .sbtn-primary:hover, body .btn-p:hover, body .new-btn:hover, body #harmo-bar #harmo-go:hover, body .atl-btn.gros:hover, body .atl-go .atl-btn:hover {
   background: var(--tm-coin-bg); filter: brightness(1.08) saturate(1.05); color: #2A1600; border: 0;
 }
 body .sbtn-primary::before, body .sbtn-primary::after, body .btn-p::before, body .btn-p::after, body #harmo-bar #harmo-go::before, body #harmo-bar #harmo-go::after,
-body #num-bloc #btn-export-image::before, body #num-bloc #btn-export-image::after, body .atl-btn.gros::before, body .atl-btn.gros::after,
+body .atl-btn.gros::before, body .atl-btn.gros::after,
 body .atl-go .atl-btn::before, body .atl-go .atl-btn::after {
   content: ""; position: absolute; left: 32%; right: 32%; height: 4px; border: 2px solid #FFF7A0aa; pointer-events: none;
 }
-body .sbtn-primary::before, body .btn-p::before, body #harmo-bar #harmo-go::before, body #num-bloc #btn-export-image::before, body .atl-btn.gros::before, body .atl-go .atl-btn::before { top: 3px; border-top: 0; border-radius: 0 0 5px 5px; }
-body .sbtn-primary::after, body .btn-p::after, body #harmo-bar #harmo-go::after, body #num-bloc #btn-export-image::after, body .atl-btn.gros::after, body .atl-go .atl-btn::after { bottom: 3px; border-bottom: 0; border-radius: 5px 5px 0 0; border-color: #C2650099; }
-body .btn-p, body #key-save { font-size: 15px; padding: 8px 18px; }
+body .sbtn-primary::before, body .btn-p::before, body #harmo-bar #harmo-go::before, body .atl-btn.gros::before, body .atl-go .atl-btn::before { top: 3px; border-top: 0; border-radius: 0 0 5px 5px; }
+body .sbtn-primary::after, body .btn-p::after, body #harmo-bar #harmo-go::after, body .atl-btn.gros::after, body .atl-go .atl-btn::after { bottom: 3px; border-bottom: 0; border-radius: 5px 5px 0 0; border-color: #C2650099; }
+body .btn-p { font-size: 15px; padding: 8px 18px; }
 body .sbtn-primary { font-size: 20px; padding: 12px 26px; }
 body .btn-p:disabled { filter: grayscale(.7) brightness(.8); opacity: .7; }
 /* Petits textes (prix d'un clic) dans une pièce : texte normal, lisible */
@@ -317,13 +315,11 @@ body #num-bloc { border-bottom: 1px solid #00000088; padding: 8px 4px 6px; }
 body #num-bloc .num-ligne { font-size: 12px; }
 body #num-bloc input { background-image: var(--tm-well); border: 0; }
 body #num-bloc .num-apercu, body #num-bloc .num-nom { color: var(--muted); }
-/* Export image = grosse pièce M€, Export RAW = bouton ressource */
+/* Point 497 : Export image, Export RAW et Enregistrer les deux : le même bouton gris */
 body #num-bloc .num-export { margin: 4px 0 6px; }
 body #num-bloc #btn-export-image, body #num-bloc #btn-export-raw, body #num-bloc #btn-export-deux { display: block; text-align: center; padding: 10px 12px; margin: 0 0 4px; }
-body #num-bloc #btn-export-image { font-size: 19px; }
-body #num-bloc #btn-export-deux { font-size: 16px; }
-body #num-bloc #btn-export-raw { font-size: 15px; border-radius: 5px; color: #F3F1EC; background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); text-shadow: 0 1px 1px #000; font-weight: 600; }
-body #num-bloc #btn-export-raw:hover { background: var(--tm-btn-bg-hover); }
+body #num-bloc #btn-export-image, body #num-bloc #btn-export-raw, body #num-bloc #btn-export-deux { font-size: 15px; border-radius: 5px; color: #F3F1EC; background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); text-shadow: 0 1px 1px #000; font-weight: 600; }
+body #num-bloc #btn-export-image:hover, body #num-bloc #btn-export-raw:hover, body #num-bloc #btn-export-deux:hover { background: var(--tm-btn-bg-hover); }
 body #num-bloc .num-nom { padding: 0 4px 4px; text-align: center; margin-top: 0; }
 body #sidebar-resize-handle:hover, body #sidebar-resize-handle.dragging { background: #F6CF1E40; }
 
@@ -764,7 +760,7 @@ body #assist-panel #as-img-new, body #assist-panel #as-img-one { flex: 0 1 auto;
   --tm-coin-cote-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='40' viewBox='0 0 8 40' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFF7A0' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%23C26500' stop-opacity='.75'/%3E%3C/linearGradient%3E%3Cpath d='M8 1H3.5Q1 1 1 3.5V36.5Q1 39 3.5 39H8' fill='none' stroke='url(%23g)' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --tm-coin-cotes: var(--tm-coin-cote-g) left 4px center / 8px 52% no-repeat, var(--tm-coin-cote-d) right 4px center / 8px 52% no-repeat;
 }
-body .sbtn-primary:not(.tm-paye), body .btn-p:not(.tm-paye), body .atl-btn.gros:not(.tm-paye), body .atl-go .atl-btn:not(.tm-paye), body #num-bloc #btn-export-image {
+body .sbtn-primary:not(.tm-paye), body .btn-p:not(.tm-paye), body .atl-btn.gros:not(.tm-paye), body .atl-go .atl-btn:not(.tm-paye) {
   background: var(--tm-coin-cotes), var(--tm-coin-bg);
 }
 

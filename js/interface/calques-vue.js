@@ -306,6 +306,10 @@ function majPanneauTitre(l) {
     row.innerHTML = '<span class="pl titre-info" id="titre-defaut-info"></span>' +
       '<button type="button" class="btn-bascule" id="titre-defaut">Taille par défaut</button>' +
       '<button type="button" class="btn-bascule" id="titre-auto-off">Désactiver les automatismes</button>';
+    // Point 502 : police du titre, sur sa propre ligne.
+    var pol = document.createElement("div"); pol.className = "pr"; pol.id = "titre-police-row"; pol.innerHTML = '<span class="pl">Police</span><select class="pi" id="titre-police" title="Police du titre"></select>';
+    row._police = pol;
+    pol.querySelector("#titre-police").onchange = function () { var t = aLayers[_calqueVu]; if (t) TMPolices.choix(this.value, t); majPanneauTitre(t); };
     row.querySelector("#titre-defaut").onclick = function (e) {
       e.stopPropagation(); var t = aLayers[_calqueVu]; if (!t || !Eg.titreDefaut) return;
       t.height = Eg.titreDefaut(t); delete t._tailleForcee; var i2 = document.getElementById("inputheight"); if (i2) i2.value = t.height;
@@ -321,8 +325,10 @@ function majPanneauTitre(l) {
   }
   if (!row) return;
   if (rh && row.previousSibling !== rh) rh.parentNode.insertBefore(row, rh.nextSibling);
-  row.style.display = titre ? "" : "none";
+  if (row.nextSibling !== row._police) row.parentNode.insertBefore(row._police, row.nextSibling);
+  row.style.display = row._police.style.display = titre ? "" : "none";
   if (!titre) return;
+  document.getElementById("titre-police").innerHTML = TMPolices.options(l.font);
   var def = Eg.titreDefaut ? Eg.titreDefaut(l) : 46, v = Eg.titreVue ? Eg.titreVue(l) : l, vh = Math.round(Number(v.height) * 10) / 10;
   var info = "Taille par défaut : " + def + " px";
   if (Math.abs(vh - Number(l.height)) > 0.05) info += " · affichée : " + String(vh).replace(".", ",") + " px (ajustée au cadre)";

@@ -1,0 +1,48 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "applique": 6,
+  "arretee": [
+   "Sur toutes les cartes, baisser le titre de 3 px. arrêtée (souvent annulée), gardée 2 fois sur 8 (25 %), recalée 1 fois (avant : 6 px)"
+  ],
+  "nouvelle": 3,
+  "plusRien": 0,
+  "proposition": "« Sur toutes les cartes, baisser le titre de 6 px. » Vu sur 10 cartes sur 10. L’appliquer d’emblée ?",
+  "recalee": [
+   "Sur toutes les cartes, baisser le titre de 3 px. active, gardée 1 fois sur 4 (25 %), recalée 1 fois (avant : 6 px)"
+  ],
+  "recherche": {
+   "bruit": null,
+   "partout": [
+    "Sur toutes les cartes, monter le titre de 4 px.",
+    12,
+    12
+   ],
+   "pente": [
+    "Quand le titre dépasse 16 caractères, baisser le titre de 1 px par caractère en plus.",
+    6,
+    6
+   ],
+   "peu": null,
+   "rien": null,
+   "titreLong": [
+    "Quand le titre dépasse 16 caractères, baisser le titre de 8 px.",
+    6,
+    6
+   ],
+   "type": [
+    "Sur les cartes bleues, baisser le titre de 6 px.",
+    6,
+    6
+   ]
+  },
+  "reglages": [
+   "Activer",
+   "Oublier"
+  ],
+  "sansAccord": 0,
+  "suivi1": [
+   "Sur toutes les cartes, baisser le titre de 6 px. active, gardée 1 fois sur 1 (100 %)"
+  ]
+ }
+}

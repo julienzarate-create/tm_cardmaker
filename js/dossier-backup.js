@@ -26,11 +26,19 @@
   function deux(n) { return (n < 10 ? '0' : '') + n; }
   function suffixe(quand) { var d = new Date(quand); return '_' + d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate()) + '_' + deux(d.getHours()) + 'h' + deux(d.getMinutes()) + 'm' + deux(d.getSeconds()); }
 
-  function validee(fiche) {
-    if (!nomDossier() || !fiche) return;
+  function validee(fiche) { if (nomDossier() && fiche) mettreEnAttente(fiche); }
+  function mettreEnAttente(fiche) {
     var c = { id: fiche.id, quand: Date.now(), nom: [TMNum.codePour(fiche.serie, fiche.num), fiche.titre].filter(Boolean).join(' ') || 'carte sans titre' };
     fiches[cle(c)] = fiche; garderAttente(attente().concat(c));
     ecrireTout();
+  }
+
+  // Point 499 : « Sauvegarder maintenant » copie aussi la carte en cours, validée ou non. La même version n'est pas copiée deux fois.
+  var copiees = {}, fins = [];   // copiees : empreinte de la dernière version copiée, par carte ; fins : à prévenir quand tout est écrit
+  function copier(fiche) {
+    if (!nomDossier() || !fiche) return Promise.resolve();
+    if (copiees[fiche.id] !== fiche.h) mettreEnAttente(fiche); else if (attente().length) ecrireTout();
+    return new Promise(function (ok) { if (enCours) fins.push(ok); else ok(); });
   }
 
   // ---------- Écriture ----------
@@ -71,7 +79,7 @@
         return autorise(d).then(present).then(function () { return nomLibre(d, r, suffixe(c.quand), 1); }).then(function (v) {
           noms = [r.nom + v + '.png', r.nomRaw + v + '.png'];
           return TMNum.disque.ecrire(d, noms[0], r.image).then(function () { return TMNum.disque.ecrire(d, noms[1], r.raw); });
-        }).then(function () { retirer(c); faites.push(c); if (differe(r)) diffs.push({ c: c, noms: noms }); r.alertes.forEach(function (a) { alertes.push(c.nom + ' : ' + a); }); });
+        }).then(function () { if (fiches[cle(c)]) copiees[c.id] = fiches[cle(c)].h; retirer(c); faites.push(c); if (differe(r)) diffs.push({ c: c, noms: noms }); r.alertes.forEach(function (a) { alertes.push(c.nom + ' : ' + a); }); });
       }).catch(function (e) {
         e = traduire(e); console.warn('[TM] copie de backup non écrite', e);
         if (e.genre !== 'carte') throw e;
@@ -85,7 +93,7 @@
       else if (alertes.length) { aRemplacer = diffs; bandeau('alerte', alertes.join(' ; ')); }
       else masquer();
       if (faites.length) TMErgo.toast((faites.length > 1 ? faites.length + ' cartes copiées' : faites[0].nom + ' : image et RAW copiés') + ' dans le dossier de backup « ' + nomDossier() + ' ».');
-    }, function (e) { e = traduire(e); bandeau(e.genre, e.message); }).then(function () { fermer(); enCours = false; if (encore) ecrireTout(); });
+    }, function (e) { e = traduire(e); bandeau(e.genre, e.message); }).then(function () { fermer(); enCours = false; if (encore) ecrireTout(); if (!enCours) fins.splice(0).forEach(function (f) { f(); }); });
   }
   // Point 477 : « Remplacer la copie par la carte de la bande » : les deux mêmes fichiers sont récrits d'après la carte telle qu'elle est
   // maintenant dans la bande, puis comparés à nouveau. C'est le seul cas où un fichier du dossier est récrit, et toujours sur un clic.
@@ -152,8 +160,11 @@
   function arreter() { dossier = null; fiches = {}; lsSet(LS_NOM, null); garderAttente([]); TMNum.disque.garder(CLE, null); masquer(); majReglage(); }
   function majReglage() {
     var n = nomDossier(), s = $('backup-nom'), b = $('btn-backup'), x = $('btn-backup-stop'); if (!s) return;
-    s.textContent = !possible() ? 'Chrome ou Edge seulement' : n ? '« ' + n + ' »' : 'Aucun dossier'; b.textContent = n ? 'Changer…' : 'Choisir…'; b.disabled = !possible(); x.style.display = n ? '' : 'none';
+    s.textContent = !possible() ? 'Chrome ou Edge seulement' : n ? TMNum.cheminTexte(n) : 'Aucun dossier'; b.textContent = n ? 'Changer…' : 'Choisir…'; b.disabled = !possible(); x.style.display = n ? '' : 'none';
   }
+
+  // Le navigateur ne redonne l'accès au dossier que sur un clic : demandé ici, avant d'enregistrer.
+  function autoriser() { return nomDossier() && possible() ? lireDossier().then(TMNum.disque.permission).catch(function (e) { console.warn('[TM]', e); }) : Promise.resolve(); }
 
   function init() {
     majReglage();
@@ -163,5 +174,5 @@
     if (nomDossier() && possible()) lireDossier().then(autorise).then(present).then(ecrireTout).catch(function (e) { e = traduire(e); bandeau(e.genre, e.message); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.TMBackup = { choisir: choisir, reconnecter: reconnecter, arreter: arreter, attente: attente, enCours: function () { return enCours; } };
+  window.TMBackup = { choisir: choisir, reconnecter: reconnecter, arreter: arreter, attente: attente, enCours: function () { return enCours; }, nom: nomDossier, copier: copier, autoriser: autoriser, majReglage: majReglage };
 })();

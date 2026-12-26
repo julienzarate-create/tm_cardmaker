@@ -50,7 +50,8 @@
     // La zone n'est pas la carte : ni sélection perdue, ni glisser, ni touche de l'éditeur.
     ['mousedown', 'pointerdown', 'click', 'keydown', 'wheel'].forEach(function (n) { z.addEventListener(n, function (ev) { if (!(n === 'click' && ev.target.closest('.sy-app'))) ev.stopPropagation(); }, n === 'wheel' ? { passive: true } : false); });
     z.addEventListener('click', clic);
-    z.addEventListener('change', function (ev) { if (ev.target.hasAttribute('data-zr-police')) { reglerTexte('police', ev.target.value); sigs = {}; maj(); } });   // point 295
+    z.addEventListener('change', function (ev) { if (ev.target.hasAttribute('data-zr-police-titre')) { var tt = texteChoisi(); if (tt) TMPolices.choix(ev.target.value, tt.l); sigs = {}; maj(); return; }   // point 502
+      if (ev.target.hasAttribute('data-zr-police')) { reglerTexte('police', ev.target.value); sigs = {}; maj(); } });   // point 295
     z.querySelectorAll('[data-reg]').forEach(function (e) { e.oninput = function () { regler(e.getAttribute('data-reg'), Number(e.value) || 0); }; e.onchange = function () { saveToHistory(); }; });
     var i = el('zr-idee'); i.oninput = function () { R().idee(i.value); };
     brancherModif();
@@ -183,6 +184,7 @@
         bt('plus', '+', g === 'titre' ? (bute ? 'Taille maximale : ' + TITRE_MAX + ' px' : reduit ? 'Agrandir quand même : le titre dépassera du bandeau' : 'Plus grand') : reduit ? 'Le texte touche déjà les bords : raccourcis-le pour l’agrandir' : 'Plus grand', bute) + '</div>' + bt('defaut', 'Taille par défaut (' + n.d + ')', g === 'titre' ? 'Remet le titre à sa taille normale, réduite toute seule s’il dépasse du bandeau' : 'Remet le texte à sa taille normale', n.r === n.d && !force);
     }
     if (libre) h += '<label class="zr-tx-police"><span>Police</span><select class="as-in" data-zr-police>' + [].map.call(el('inputfont').options, function (o) { return '<option value="' + esc(o.value) + '"' + (o.value === t.l.font ? ' selected' : '') + '>' + esc(o.textContent) + '</option>'; }).join('') + '</select></label>';
+    if (g === 'titre') h += '<label class="zr-tx-police"><span>Police du titre</span><select class="as-in" data-zr-police-titre>' + TMPolices.options(t.l.font) + '</select></label>';
     if (g === 'titre') h += bt('centrer', 'Centrer le titre', 'Remet le titre au milieu de la carte. Sa taille et sa hauteur ne changent pas');
     else {
       h += bt('centrer', 'Centrer', 'Glisse le cadre du texte au milieu de la carte. Sa taille, ses lignes et son alignement ne changent pas') +

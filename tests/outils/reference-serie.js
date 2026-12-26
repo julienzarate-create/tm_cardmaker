@@ -148,9 +148,11 @@ function lire(r) {
   // Points 380 à 382 : PV « par quelque chose » : famille, taux (1 PV pour 3 microbes = 0,33) et estimation en fin de partie, la même que PV_ESTIME
   // (js/serie-conseils.js) pour que la série et les cartes officielles soient comptées pareil.
   const EST = { ressource: 4, badge: 2.5, tuile: 2.5, autre: 2 };
+  // Point 493 : nombre de badges Science demandés par le prérequis (0 = aucun).
+  const sci = /(?:^|; )Science ≥ (\d+)/.exec(q), reqSci = sci ? Number(sci[1]) : 0;
   const pvPar = !pvv ? '' : pvv.resourcesHere ? 'ressource' : pvv.tag ? 'badge' : /cities|colonies|oceans|greeneries/.test(r.pvVar) ? 'tuile' : 'autre';
   const taux = pvPar ? (pvv.each || 1) / (pvv.per || 1) : 0, pvFixe = r.pvFixe;
-  return { tags, reqPar, reqMoment, pvPar, pvTotal: pvFixe + (pvPar ? taux * EST[pvPar] : 0), cout: r.cout, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
+  return { tags, reqSci, reqPar, reqMoment, pvPar, pvTotal: pvFixe + (pvPar ? taux * EST[pvPar] : 0), cout: r.cout, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
     crans: j.temperature + j.oxygene + j.ocean + j.venus,
     prod: ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'].filter((k) => x.indexOf('prod_' + k) >= 0),
     pioche: x.indexOf('card') >= 0 || /\bdraw\b/i.test(String(r['effet EN'] || '')), action: x.indexOf('eng_action') >= 0,
@@ -175,6 +177,10 @@ function boites(L) {
   const n = L.length, m3 = (v) => Math.round(v * 1000) / 1000, o = { n, coutBadge: {}, prodNette: {}, energie: {} };
   BADGES12.forEach((b) => { const l = L.filter((c) => c.tags.indexOf(b) >= 0); o.coutBadge[b] = { n: l.length, moy: l.length ? r1(l.reduce((s, c) => s + c.cout, 0) / l.length) : null }; });
   PROD6.forEach((k) => { o.prodNette[k] = m3(L.reduce((s, c) => s + (c.net[k] || 0), 0) / n); });
+  // Point 493 : prérequis Science : part des cartes, puis part de chaque valeur parmi elles (5 = 5 badges ou plus), et combien par carte à badge Science.
+  const S = L.filter((c) => c.reqSci), nS = L.filter((c) => c.tags.indexOf('science') >= 0).length;
+  o.reqScience = { cartes: S.length, badges: nS, pct: pc(S.length, n), valeurs: {} };
+  [2, 3, 4, 5].forEach((v) => { o.reqScience.valeurs['v' + v] = pcOu(S.filter((c) => (v === 5 ? c.reqSci >= 5 : c.reqSci === v)).length, S.length); });
   o.energie = { donnee: m3(L.reduce((s, c) => s + Math.max(0, c.net.energy || 0), 0) / n), consommee: m3(L.reduce((s, c) => s + Math.max(0, -(c.net.energy || 0)), 0) / n) };
   return o;
 }
@@ -236,7 +242,7 @@ const js = '// FICHIER FABRIQUÉ par tests/outils/reference-serie.js (ne pas mod
   '// TM_REFERENCE_SERIE : une seule référence (bp ; bv = + Vénus ; bc = + Colonies ; tous = + Vénus et Colonies). Pourcentages en %. badges = nombre de\n' +
   '// cartes par badge ; crans = crans de paramètres globaux posés en jouant la carte, params = par carte ; retire = ce qui est retiré aux autres ;\n' +
   '// production, gains, pose, tuiles… en % des cartes ; pvMoyen = PV fixes par carte ; pvTotal = avec l’estimation des PV « par quelque chose » ;\n' +
-  '// pioches = ce qui fait piocher ; boites = coût moyen par badge et production nette par carte sur ' + toutesBoites.n + ' cartes (sans Ère des corporations).\n' +
+  '// pioches = ce qui fait piocher ; boites = coût moyen par badge, prérequis Science et production nette par carte sur ' + toutesBoites.n + ' cartes (sans Ère des corporations).\n' +
   '// TM_REFERENCE_COMBOS (points 435 et 444) : les mêmes nombres pour chaque combinaison de V (Vénus), C (Colonies), T (Turmoil), D (Prélude 2) et\n' +
   '// P (Promo). cles = chemin de chaque nombre, valeurs = les nombres dans le même ordre ; null = aucune carte de ce genre.\n' +
   'window.TM_REFERENCE_SERIE = ' + JSON.stringify(out, null, 1).replace(/\n\s*/g, ' ') + ';\n' +

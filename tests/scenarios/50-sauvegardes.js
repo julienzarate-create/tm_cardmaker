@@ -276,6 +276,14 @@ const CONSTRUIRE = {
       aLayers.dragdropdiv0._horsCompte = ['g:ocean']; drawProject(); saveToHistory(); autoSaveImmediately();
       if (!aLayers[o]._sm.neg || !/_horsCompte/.test(lastAutoSave)) throw new Error('réglages absents du témoin');
     });
+  },
+  // Point 502 (26 décembre) : police du titre ajoutée par Julien, portée par le RAW (tête « polices ») : le navigateur qui l'ouvre ne la connaît pas.
+  'police-du-titre': async page => {
+    await page.evaluate(async b => {
+      await T.demarrer('blue_normal'); T.clic('resources/heat'); T.habiller(7, 'Forge à ciel ouvert', 'Le métal chante'); TMNum.changeSerie('S'); TMNum.changeNumero(7); T.deselectionner();
+      TMDialogue.confirmer = () => Promise.resolve(true); await TMPolices.recevoir(new File([Uint8Array.from(atob(b), c => c.charCodeAt(0))], 'Police_de_Julien.woff2'), aLayers[TMErgo.roles().title]);
+      drawProject(); saveToHistory(); autoSaveImmediately(); if (!/^police-/.test(aLayers[TMErgo.roles().title].font)) throw new Error('police absente du témoin');
+    }, fs.readFileSync(path.join(__dirname, '..', '..', 'fonts', 'RobotoCondensed-Bold.woff2')).toString('base64'));
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

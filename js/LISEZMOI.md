@@ -116,6 +116,11 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `export-serie.js` | point 296 : « Enregistrer toutes les cartes de la série » en coulisses : deux dossiers demandés au début, « Carte X sur N », Annuler, reprise d'une carte dans une page neuve après un écart, bilan « N cartes enregistrées et vérifiées » ou liste « À regarder », zips en secours (`TMExportSerie`) |
 | `comparaison-carte.js` | point 310 : `TMComparaison.differences(avant, après)` dit en clair ce qui diffère entre deux cartes, `manques(calques)` repère un encadré de prérequis perdu, `lireRaw(fichier)` relit un RAW. Ne modifie rien |
 | `dossier-backup.js` | point 317 : à chaque passage en « Carte validée » (événement `tm-carte-validee`), copie datée de l'image et du RAW dans le dossier choisi (Paramètres › Enregistrement), jamais par-dessus un fichier. Copies en attente gardées dans `tm_backup_attente`, bandeau si le dossier ou l'autorisation manque (`TMBackup`) |
+| `sauvegarde-page.js` | point 499 : bloc « Sauvegarde de la page » de l'onglet « Fichier » : bouton, heure du dernier enregistrement, avertissement à la fermeture |
+| `polices-titre.js` | point 502 : polices du titre (`TMPolices`) : SpaceX et celles ajoutées par Julien (IndexedDB `tm_polices_titre`), accents dessinés quand la police n'en a pas, place dans le RAW |
+| `journal-apprentissage.js` | point 500 : journal d'apprentissage automatique (`TMApprentissage`) : trois états par carte, différences en français, gestes, temps, fichier ZIP, aperçu avant / après |
+| `regles-apprises.js` | point 501 : règles apprises en local (`TMRegles`) : recherche d'une cause mesurable, proposition, application, suivi et recalage |
+| `touches-cartes.js` | point 501 : touches Alt + P, H, V, N, S |
 | `cartes-proches.js` | cartes officielles proches et cartes citées par les avis : noms approchés, liste, liens (`TMProches`) |
 | `logos-extension.js` | menu Fichier : logos d'extension des nouvelles cartes, posés aussi à l'import et à l'optimisation (`TMLogos` ; champ `icones` de la série, `tm_logos_hors_serie` hors série) |
 | `memoire-navigateur.js` | jauge de mémoire dans Paramètres, alerte visible seulement si un enregistrement échoue ou si la limite approche (`TMMemoire`) |
@@ -406,3 +411,17 @@ l'original reste, « Revenir au brouillon » le remet. Logos et images à fond t
 (`controles` : seulement ce qui cloche) et propositions. Consignes et schéma envoyés à chaque avis, en caractères : Claude 42 800 → 31 600,
 ChatGPT 20 000 → 8 800. Le reste se demande dans la fenêtre d'avis (`avis-demande.js`) et se range dans l'avis ; `synthese.composition.demande`
 distingue une Composition demandée de celle d'un ancien avis, qui s'affiche toujours avec ses quatre sections.
+
+Points 493 à 502 (26 décembre 2026), `FORMAT_RAW` inchangé. Champ **facultatif** nouveau en tête du RAW : `polices` (point 502, liste de
+`{ cle, nom, octets }`, octets en base64), présent seulement si le titre utilise une police ajoutée ou SpaceX ; un RAW doit rester lisible sans elle.
+**493** : statistique « Prérequis Science » (nombre de badges Science demandés), référence écrite par `tests/outils/reference-serie.js`.
+**495, 496** : `tm_chemin_dossier` = chemin recopié à la main, jamais contrôlé ; `TMNum.cheminTexte(nom)` l'écrit partout où un dossier est nommé.
+**498** : la décote d'un badge s'écrit comme sur les cartes officielles (« Effet : Le coût des cartes Terre que vous jouez est réduit de 3 M€ »).
+**499** : `TMCartes.sauvegarde()` = `{ attente, quand, ratee }` ; `TMBackup.copier(fiche)` ne recopie pas deux fois la même version.
+**500** : IndexedDB `tm_apprentissage` (`cartes`, `images` avec la clé `carte|état`), 200 cartes au plus ; `tm_apprentissage` (navigateur) = compteur du
+briefing. États : `origine` (premier enregistrement), `optimisee` (événement `tm-optimisee`, ou « Optimiser la place », « Harmoniser », autre disposition),
+`validee`. Les gestes viennent de `TMJournal.action`, qui ne note ni les mots de passe ni les champs de clés ; le site n'envoie rien.
+**501** : `tm_regles_apprises` = `{ regles, cas, poses }`. Une règle est proposée après 10 cartes mesurées, si au moins 5 cartes et 80 % des cartes
+concernées vont dans le même sens et si les autres cartes ne bougent presque pas (`chercher`). Elle ne s'applique jamais à une carte validée. Trois
+corrections sur les cinq dernières cartes : recalée sur la médiane ; trois annulations : arrêtée. `tm_sures_dabord` = « Cartes sûres d'abord ».
+**502** : `TMErgo.titreVue` centre une police ajoutée sur ses capitales. Une police retirée de la liste reste dans le navigateur pour les cartes qui s'en servent.

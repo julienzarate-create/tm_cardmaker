@@ -109,6 +109,7 @@
     });
     var mm = mapLines(text, lines);
     lines.forEach(function (ln, i) { drawLine(ctx, l, segments(l, ln, mm[i], flags), l.x, l.y + (Number(l.height) + Number(l.lineSpace || 0)) * i, l.justify || "left"); });
+    if (l._titreVue && l.font !== "Prototype" && window.TMPolices) TMPolices.accents(ctx, l);   // point 502
     return true;
   };
 
@@ -222,7 +223,7 @@
     ed.classList.toggle("tx-titre", genre === "titre");
     majAlerte(l0, l);
     var lh = Number(l.height) + Number(l.lineSpace || 0);
-    var police = (l.style || "normal") + " " + (l.weight || "normal") + " " + Math.round(Number(l.height) * sc * 10) / 10 + "px " + l.font;
+    var police = (l.style || "normal") + " " + (l.weight || "normal") + " " + Math.round(Number(l.height) * sc * 10) / 10 + "px " + l.font + (genre === "titre" && l.font !== "Prototype" ? ", Prototype" : "");
     var hl = Math.round(lh * sc * 10) / 10;
     // Point 65 (habillage 5) : la ligne de base du texte tapé tombe EXACTEMENT sur celle du texte dessiné (plus de petit
     // saut au double-clic). Base du dessin : y du titre (vue), sinon haut du cadre + 0,75 × taille (même règle que textBounds).

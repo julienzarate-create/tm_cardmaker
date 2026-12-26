@@ -1,0 +1,21 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ajout": [
+   true,
+   [
+    "Officielle (Prototype)",
+    "SpaceX",
+    "Ma Police",
+    "Ajouter une police…"
+   ],
+   true
+  ],
+  "options": [
+   "Officielle (Prototype)",
+   "SpaceX",
+   "Ajouter une police…"
+  ],
+  "police": "SpaceX"
+ }
+}

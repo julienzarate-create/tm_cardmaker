@@ -397,7 +397,7 @@
   }
 
   // ---------- Bandeau et bande des cartes (points 42, 45, 47) ----------
-  var LS_PLIE = 'tm_bande_pliee', LS_FERMEE = 'tm_bande_fermee';
+  var LS_PLIE = 'tm_bande_pliee', LS_FERMEE = 'tm_bande_fermee', LS_SURES = 'tm_sures_dabord';
   var vue = { serie: null, cartes: [], courant: null };
   function zone() {
     var z = $('serie-zone');
@@ -545,10 +545,16 @@
   // la suivante du filtre). Après la dernière, rien ne se passe. Se coupe dans Paramètres.
   function ouvrirProchaine(id) {
     var l = vue.cartes || [], i = l.map(function (c) { return c.id; }).indexOf(id); if (i < 0) return;
-    var p = l.slice(i + 1).filter(function (c) { return !c.valide && !cachee(c.id); })[0]; if (!p) return;
+    var reste = l.slice(i + 1).filter(function (c) { return !c.valide && !cachee(c.id); }), p = reste[0];
+    // Point 501 : « cartes sûres d'abord » : celles qui ont une alerte ou une lecture à confirmer passent à la fin (toute la bande est relue).
+    if (lsGet(LS_SURES) === '1') { reste = reste.concat(l.slice(0, i).filter(function (c) { return !c.valide && !cachee(c.id); })); p = reste.filter(function (c) { return !delicate(c); })[0] || reste[0]; }
+    if (!p) return;
     if (lot) lot.dernierAuto = null;
     return construire(p.id).then(function () { if (window.TMErgo && TMErgo.deselectAll) { TMErgo.deselectAll(); drawProject(); } });
   }
+  function delicate(c) { return !!(c.aConfirmer || (window.TMExportSerie && TMExportSerie.alerte(c.id))); }
+  // Point 501 : touche Alt + N : la carte suivante à faire, sans valider celle-ci.
+  function prochaine() { var id = C().courante(); return id && Promise.resolve(ouvrirProchaine(id)); }
   // Point 320 : carte ouverte depuis le bilan de « Enregistrer toutes les cartes de la série » ; sa bande se déplie pour la montrer.
   function ouvrirDepuisBilan(id) {
     return C().lire(id).then(function (r) {
@@ -1089,7 +1095,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMSeries = { importerFichiers: importerFichiers, importerDepuisMenu: importerDepuisMenu, ouvrir: ouvrirFenetre, enLot: enLot, construire: construire, convertirInconnues: convertirInconnues,
+  window.TMSeries = { prochaine: prochaine, importerFichiers: importerFichiers, importerDepuisMenu: importerDepuisMenu, ouvrir: ouvrirFenetre, enLot: enLot, construire: construire, convertirInconnues: convertirInconnues,
     numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande, ouvertureEnCours: function () { return !!_ouvr || _enLot > 0; },
     enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie,
     ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, filtrer: filtrer, trous: trous,

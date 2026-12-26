@@ -1,0 +1,17 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "chemin": [
+   "C:\\Cartes\\TM",
+   "C:\\Cartes\\TM",
+   "« Autre » (chemin noté : C:\\Cartes\\TM)"
+  ],
+  "fonds": {
+   "deux": true,
+   "image": true,
+   "validerDifferent": true
+  },
+  "ouvertAvant": true,
+  "visibleApres": false
+ }
+}

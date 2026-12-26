@@ -101,6 +101,7 @@ function lireTete(t, nomFichierOuvert, depuisFichier) {
   // Point 198 (habillage 16) : derniers avis Claude / ChatGPT gardés dans le RAW (champ facultatif « avis »).
   if (window.TMAvisDernier && depuisFichier) TMAvisDernier.depuisRaw(t.avis);
   if (window.TMOrigine && depuisFichier) TMOrigine.depuisRaw(t.imageOrigine);   // point 257 (champ facultatif)
+  if (window.TMPolices && depuisFichier) TMPolices.depuisRaw(t.polices);   // point 502 (champ facultatif)
 }
 // Point 198 : tête d'un RAW exporté = marque, version, série et numéro, et (facultatif) les derniers avis de la carte.
 function avisDansTete(tete) {
@@ -588,6 +589,8 @@ function autoSaveImmediately() {
 // nouvelle version, un RAW plus ancien s'ouvre comme avant et compte partout.
 // Point 477 (25 décembre 2026) : champ facultatif base._equil { uses, count, adj, x } : réglages de l'onglet Équilibrage propres à la carte ;
 // absent = valeurs d'office. Pas de nouvelle version.
+// Point 502 (26 décembre 2026) : champ facultatif `polices` dans la tête : [{ cle, nom, octets }], la police du titre quand ce n'est pas
+// l'officielle (js/polices-titre.js) ; absent = police officielle. Pas de nouvelle version.
 var FORMAT_RAW = 6;
 // Point 155 : image exportée en 600 DPI.
 // Point 157 (habillage 10) : gabarit Make Playing Cards, format poker (63 × 88 mm, fond perdu de 1/8" tout autour) :
@@ -748,6 +751,8 @@ function rawBlob(apart) {
   avisDansTete(tete);
   // Point 257 : l'image d'origine remplacée, à part des calques (RAW seulement, jamais dans l'image exportée).
   try { var orig = window.TMOrigine ? TMOrigine.tete() : null; if (orig) tete.imageOrigine = orig; } catch (e) { console.warn("[TM]", e); }
+  // Point 502 : la police du titre, si ce n'est pas l'officielle, part avec la carte.
+  try { var pol = window.TMPolices ? TMPolices.tete() : null; if (pol) tete.polices = pol; } catch (e) { console.warn("[TM]", e); }
   var donnees = projectDataToJson([tete].concat(layersForSaving(calques)));
   var imgData = {container:{width:200, height:200}, pos:[]};
   if (imagesForSaving.length) {
