@@ -13,6 +13,7 @@
 //     cliquant sur un badge ou une ligne en écart, tri par coût, nombre de badges, écart d'équilibrage ; recharger une carte
 //     modifiée (même série et numéro, ou même nom de fichier) la remplace ;
 //   - environ dix solutions réellement différentes, chiffrées, classées par effort (points 174 et 176) ;
+//   - points 533 et 552 : séries du site à cocher, fichiers Excel branchés comme extensions de comparaison (js/series-excel.js) ;
 // La carte en cours n'est jamais modifiée : chaque RAW est lu dans une liste de calques à part, le temps du calcul.
 // Points 178 à 183 (15 décembre, après la PR 54) :
 //   - IMAGES de cartes en plus des RAW (mélange possible) : lues par js/reconnaissance-image.js (TMReco), 100 % local, sans IA ;

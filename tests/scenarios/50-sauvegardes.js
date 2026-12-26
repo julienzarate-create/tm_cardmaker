@@ -293,6 +293,13 @@ const CONSTRUIRE = {
       TMErgo.useArtCanvas(c, 'illustration'); aLayers.dragdropdiv0._nomCarte = 'Port de fusées'; T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
   }
+  // Points 578 et 583 : trois badges répétés dans le prérequis, réduction du prérequis réglée à 0 pour cette carte (« _equil.adj.req »).
+  ,'prerequis-trois-badges-reduction': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal', { vp: true }); hideStart(); T.clic('resources/plant'); T.deselectionner(); T.clic('tags/earth'); TMErgo.setTagMode('req'); for (let i = 0; i < 3; i++) T.clic('tags/earth');
+      TMErgo.setTagMode('top'); T.deselectionner(); T.clic('VPs/1'); TMErgo.applyTitle('Accord des trois terres'); TMErgo.applyCost(12); aLayers.dragdropdiv0._equil = { adj: { req: 0 } }; T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
+  }
 };
 const NOMS = Object.keys(CONSTRUIRE);
 const fichierDe = n => path.join(DOSSIER, 'projet-' + n + '.png');

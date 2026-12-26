@@ -1,0 +1,16 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "agrandie": [
+   120,
+   -120
+  ],
+  "deplacee": [
+   -300,
+   40,
+   0
+  ],
+  "origine": true,
+  "retrouvee": true
+ }
+}

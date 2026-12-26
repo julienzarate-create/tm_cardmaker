@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cinq": [
+   [
+    5,
+    1.5
+   ]
+  ],
+  "deux icones lues, trois ecrites": [
+   [
+    3,
+    3.2
+   ]
+  ],
+  "une icone lue, deux en lettres": [
+   [
+    2,
+    2.1
+   ]
+  ]
+ }
+}
