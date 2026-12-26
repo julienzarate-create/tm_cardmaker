@@ -81,7 +81,7 @@
     if (minuterie) { clearTimeout(minuterie); minuterie = null; enregistrer(); }
     if (ouverture) { courant = ouverture; ouverture = null; existe = true; depart = null; }
     else { courant = nouvelId(); existe = false; depart = null; }
-    dernier = null; _seuilVierge = 0;
+    dernier = null; _seuilVierge = 0; _quand = 0; _ratee = false;
     lsSet(LS_COURANTE, courant);
     // Point 164 (habillage 10) : les propositions d'écriture de cette carte reviennent (colonne de droite).
     try { if (window.TMAssist && TMAssist.carteChangee) TMAssist.carteChangee(); } catch (e) { console.warn('[TM]', e); }
@@ -155,9 +155,12 @@
   // Enregistre la carte en cours dans « Mes cartes » (force : même si elle n'a pas encore été modifiée).
   var _enCours = Promise.resolve(), _ecritures = 0;   // _ecritures : enregistrements demandés, pas encore finis (point 299)
   function fini() { _ecritures--; }
+  // Point 499 : heure de la dernière écriture réussie de la carte en cours, et dernière écriture ratée (js/sauvegarde-page.js).
+  var _quand = 0, _ratee = false;
+  function sauvegarde() { return { attente: _ecritures > 0 || !!aEcrire(), quand: _quand, ratee: _ratee }; }
   function enregistrer(force) {
     _ecritures++;
-    _enCours = _enCours.then(function () { return enregistrerMaintenant(force); }).catch(function (e) { console.warn('Mes cartes : enregistrement impossible', e); if (window.TMMemoire) TMMemoire.echec(e); });
+    _enCours = _enCours.then(function () { return enregistrerMaintenant(force); }).catch(function (e) { console.warn('Mes cartes : enregistrement impossible', e); _ratee = true; if (window.TMMemoire) TMMemoire.echec(e); });
     _enCours.then(fini);
     return _enCours;
   }
@@ -197,7 +200,7 @@
         rec.p = pastilles(h, ancienne);
         // Point 44 ter (habillage 4) : icônes encore à confirmer (signal sur la vignette de la bande et de « Mes cartes »).
         try { rec.aConfirmer = window.TMImport && TMImport.pendingUnknowns ? TMImport.pendingUnknowns().length : 0; } catch (e) { rec.aConfirmer = 0; }
-        return ecrire('cartes', rec).then(function () { existe = true; dernier = h; if (window.TMMemoire && !_imageRatee) TMMemoire.reussi(); if (ouverte()) rendre(); notifier(); });
+        return ecrire('cartes', rec).then(function () { existe = true; dernier = h; _quand = rec.modifie; _ratee = _imageRatee; if (window.TMMemoire && !_imageRatee) TMMemoire.reussi(); if (ouverte()) rendre(); notifier(); });
       });
     });
   }
@@ -304,7 +307,7 @@
         resetProject(false);
         if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
         poser(cal, images);
-        dernier = rec.h || null;
+        dernier = rec.h || null; _quand = rec.modifie || 0;
         if (window.TMSeries && !opts.fidele) TMSeries.convertirInconnues();   // point 44 bis
         if (typeof saveToHistory === 'function') saveToHistory();
       });
@@ -750,13 +753,14 @@
 
   function init() {
     chargerSeries().catch(function () {});
+    lire('cartes', courant).then(function (r) { if (r && r.id === courant && !_quand) _quand = r.modifie || 0; }).catch(function () { /* base indisponible : déjà signalé */ });
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mc-open'); if (b) { e.preventDefault(); ouvrir(); } });
     // Avant de quitter la page : dernière écriture (si le navigateur en laisse le temps).
     // Point 299 : le navigateur demande confirmation seulement si une écriture attend encore ; elle part aussitôt, donc « Rester sur
     // la page » suffit pour que tout soit enregistré. Rien en attente : aucun message.
     window.addEventListener('beforeunload', function (e) {
       if (minuterie) { clearTimeout(minuterie); minuterie = null; if (aEcrire()) enregistrer(); }
-      if (!_ecritures) return;
+      if (!_ecritures && !(window.TMSauvegarde && TMSauvegarde.manque())) return;   // point 499 : copie de backup en attente, écriture ratée
       e.preventDefault(); e.returnValue = 'Votre carte n’est pas encore enregistrée.';
     });
     window.addEventListener('pagehide', function () { if (minuterie) { clearTimeout(minuterie); minuterie = null; enregistrer(); } });
@@ -766,7 +770,7 @@
   window.TMCartes = { nouvelle: nouvelle, planifier: planifier, enregistrer: enregistrer, mettreAJour: mettreAJour, exporte: exporte, reprendreImages: reprendreImages, ouvrir: ouvrir, ouvrirCarte: ouvrirCarte,
     dupliquer: dupliquerCourante, commencee: commencee, styleSerie: styleSerie, serieCourante: serieCourante, apresNouvelleCarte: apresNouvelleCarte, exporter: exporterCartes, analyser: analyser,
     zip: zip, planchesA4: planchesA4, versOctets: versOctets, attendrePret: attendrePret, imagesPerdues: function () { return _perdues; }, liste: function () { return tout('cartes'); }, series: function () { return tout('series'); }, ajouterSerie: function (s) { s.id = s.id || 's' + maintenant().toString(36); s.cree = s.cree || maintenant(); return ecrire('series', s).then(chargerSeries).then(function () { return s; }); },
-    courante: function () { return courant; }, marquer: marquer,
+    courante: function () { return courant; }, marquer: marquer, sauvegarde: sauvegarde,
     // Points 42 et 43 : carte lue, gardée « à ouvrir » (contenu lu, image d'origine), construite plus tard (js/series.js).
     ajouterAttente: function (rec) { rec.id = nouvelId(); rec.cree = rec.modifie = maintenant(); return ecrire('cartes', rec).then(function () { notifier(); return rec.id; }); },
     // La prochaine carte construite (nouvelle()) reprend cette fiche au lieu d'en créer une.

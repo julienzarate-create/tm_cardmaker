@@ -225,6 +225,7 @@
    "dont début de partie | limite : 1,5 carte | OK | ignorer",
    "dont milieu de partie | limite : 1,5 carte | OK | ignorer",
    "dont fin de partie | limite : 1,5 carte | OK | ignorer",
+   "Prérequis Science | limite : 1,5 carte | OK | ignorer",
    "Total de PV par carte | Pas assez | Ajouter 13 PV en tout | ignorer",
    "Cartes qui retirent des ressources aux autres | limite : 1,5 carte | OK | ignorer",
    "Production | limite : 1,5 carte | OK | ignorer",
@@ -249,7 +250,7 @@
    "sousLaBande": true
   },
   "resume": [
-   "À faire en premier | 31 statistiques sur 57 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Retirer le badge Plante de 10 cartes | Passer 11 cartes de 10-12 à 9 M€"
+   "À faire en premier | 32 statistiques sur 58 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Retirer le badge Plante de 10 cartes | Passer 11 cartes de 10-12 à 9 M€"
   ],
   "solutions": [
    "Ajouter 13 PV fixes en tout, sur 13 cartes | Voir les 13 cartes | Impossible / je ne veux pas",

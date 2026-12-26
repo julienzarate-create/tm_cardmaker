@@ -47,8 +47,10 @@ function note(type, data) {
   save(); refreshUI();
   return e;
 }
-function action(quoi, detail) {
+// plus (point 500) : place de la souris ou déplacement en pixels, pour le journal d'apprentissage (js/journal-apprentissage.js).
+function action(quoi, detail, plus) {
   if (busy || !actionsOn()) return;
+  if (window.TMApprentissage) TMApprentissage.geste(quoi, detail, plus);
   var last = entries[entries.length - 1], t = ms();
   // Même action répétée tout de suite (flèches du clavier, clics rapides) : un seul enregistrement avec un compteur.
   if (last && last.type === 'action' && last.quoi === quoi && last.detail === detail && t - Date.parse(last.t) < 3000) {
@@ -91,6 +93,8 @@ function describeClick(el) {
   var name = txt(btn) || btn.id || btn.className;
   return ['bouton', (where && where.id ? '[' + where.id + '] ' : '') + name];
 }
+// Texte écrit sur le bouton (son nom pour Julien), quand il est court ; sinon la description habituelle.
+function nomVisible(el) { var b = el.closest('button, label'), t = b ? String(b.innerText || '').replace(/\s+/g, ' ').trim() : ''; return t.length > 2 && t.length <= 60 ? t : ''; }
 function rectOfLayer(id) {
   var l = id && aLayers[id]; if (!l) return null;
   return { x: Math.round(Number(l.x) || 0), y: Math.round(Number(l.y) || 0), w: Math.round(Number(l.width) || 0), h: Math.round(Number(l.height) || 0) };
@@ -99,7 +103,7 @@ var down = null;
 function installRecorder() {
   document.addEventListener('click', function (ev) {
     if (busy || !actionsOn() || !ev.isTrusted) return;
-    var d = describeClick(ev.target); if (d) action('clic : ' + d[0], d[1]);
+    var d = describeClick(ev.target); if (d) action('clic : ' + d[0], d[1], { souris: [Math.round(ev.clientX), Math.round(ev.clientY)], nom: nomVisible(ev.target) });
   }, true);
   var cv = document.getElementById('cmcanvas');
   if (cv) {
@@ -114,7 +118,7 @@ function installRecorder() {
         var id = typeof selectedLayerId !== 'undefined' ? selectedLayerId : null, r = rectOfLayer(id);
         if (id && id === was.id && was.r && r) {
           if (r.w !== was.r.w || r.h !== was.r.h) action('calque redimensionné', layerName(id) + ' : ' + was.r.w + '×' + was.r.h + ' → ' + r.w + '×' + r.h);
-          else if (r.x !== was.r.x || r.y !== was.r.y) action('calque déplacé', layerName(id) + ' : (' + was.r.x + ', ' + was.r.y + ') → (' + r.x + ', ' + r.y + ')');
+          else if (r.x !== was.r.x || r.y !== was.r.y) action('calque déplacé', layerName(id) + ' : (' + was.r.x + ', ' + was.r.y + ') → (' + r.x + ', ' + r.y + ')', { dx: r.x - was.r.x, dy: r.y - was.r.y });
         } else if (id && id !== was.id) action('calque sélectionné sur la carte', layerName(id));
       }, 40);
     }, true);

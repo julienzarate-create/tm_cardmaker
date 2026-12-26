@@ -201,7 +201,8 @@ function vignetteDessin(ctx, x, y, w, h, r) {
 function capsText(layer, s) {
   s = String(s == null ? "" : s);
   var up = layer && (layer.caps || (window.TMErgo && TMErgo.isTitle && TMErgo.isTitle(layer)));
-  return up ? s.toLocaleUpperCase("fr-FR") : s;
+  if (up) s = s.toLocaleUpperCase("fr-FR");
+  return up && layer.font !== "Prototype" && window.TMPolices ? TMPolices.lisible(layer.font, s) : s;   // point 502 : lettres accentuées absentes de la police
 }
 // Remplit les emplacements « ≈ prix » posés dans la page (boutons fixes du HTML).
 TMCost.majBoutons = function () {

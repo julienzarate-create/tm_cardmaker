@@ -45,6 +45,10 @@
   function moment(par, v) { var t = PISTES[par]; if (!t || typeof v !== 'number' || !isFinite(v)) return ''; var x = (v - t.de) / (t.a - t.de); return x < 1 / 3 ? 'debut' : x < 2 / 3 ? 'milieu' : 'fin'; }
   // 469 : la même place dans un autre tiers de la piste : −24 °C (début) devient −12 °C (milieu). de, vers : 0 début, 1 milieu, 2 fin.
   function deplacer(par, v, de, vers) { var t = PISTES[par], a = t.plages[de], b = t.plages[vers], x = borner((v - a[0]) / (a[1] - a[0]), 0, 1); return b[0] + Math.round(x * (b[1] - b[0]) / t.pas) * t.pas; }
+  // 493 : valeurs d'un prérequis Science suivies une par une (5 = 5 badges ou plus).
+  var SCI = [2, 3, 4, 5];
+  function nomSci(v) { return v + ' Science' + (v === 5 ? ' ou plus' : ''); }
+  function sciDe(c) { return Math.min(5, c.reqSci || 0); }
   function valeurPiste(par, v) { return par === 'ocean' ? pl(v, 'tuile') : (v < 0 ? '−' : v > 0 && par === 'temperature' ? '+' : '') + Math.abs(v) + (par === 'temperature' ? ' °C' : ' %'); }
   // « de plantes », « d’énergie », « de M€ »
   function de(nom) { var t = nom === 'M€' ? nom : nom.toLowerCase(); return (/^[aeiouyéèê]/.test(t) ? 'd’' : 'de ') + t; }
@@ -137,6 +141,12 @@
       REQ_PAR.forEach(function (t) { if (t[0] === 'venus' && !venus) return; sous('r:' + k + '-' + t[0], t[1], function (c) { return un(est(c) && c.reqPar === t[0]); }, D.par[t[0]], true); });
       MOMENTS.forEach(function (t) { sous('m:' + k + '-' + t[0], t[1], function (c) { return un(est(c) && c.reqMoment === t[0]); }, D.moment[t[0]], false); });   // 397 : début, milieu, fin, aussi en Mode normal
     });
+    // 493 : un joueur Science doit trouver assez de cartes à prérequis Science. La part des cartes, puis chaque valeur parmi ces cartes.
+    if (R.boites && R.boites.reqScience) {
+      var RS = R.boites.reqScience;
+      add('rs:tous', 'req', 'Prérequis Science', function (c) { return un(c.reqSci); }, RS.pct, { note: 'Cartes qui demandent des badges Science pour être jouées : c’est ce qui récompense un joueur qui les accumule.' });
+      SCI.forEach(function (v) { add('rs:' + v, 'req', 'dont ' + nomSci(v), function (c) { return un(sciDe(c) === v); }, RS.valeurs['v' + v], { plein: 'Prérequis ' + nomSci(v), sous: true, mere: 'rs:tous', vide: true, compte: function (c) { return !!c.reqSci; }, parmi: 'à prérequis Science' }); });
+    }
     EFFETS.forEach(function (e) { add('p:' + e[0], 'effet', e[1], function (c) { return un(e[0] === 'mixte' ? mixte(c) : c.f && c.f[e[0]]); }, R.profil[e[0]], e[0] === 'tuiles' ? { avance: true } : null); });
     PARAMS.forEach(function (p) { if (p[0] === 'venus' && !venus) return; add('g:' + p[0], 'param', p[1], function (c) { return (c.params && c.params[p[0]]) || 0; }, R.params[p[0]] * 100, { unite: 'cran' }); });
     add('x:tous', 'retire', 'Cartes qui retirent des ressources aux autres', function (c) { return un(c.retire && c.retire.length); }, R.retire.total);
@@ -192,7 +202,7 @@
       m = { id: d.id, bloc: d.bloc, nom: d.nom, court: d.court || '', plein: d.plein || '', unite: d.unite, role: d.role, sous: !!d.sous, mere: d.mere || '', parMere: mere, avance: !!d.avance, vide: !!d.vide, note: d.note || '', parmi: d.parmi || '', cnt: s, N: N, serie: serie, min: f[0], max: f[1],
         ignoree: mere || ignoree(d, o), val: val, compte: d.compte || null, moyenne: d.moyenne || null, med: !!d.med, valeurs: V, hors: P.filter(function (c) { return horsDe(c, d.id); }).length };
       return situer(m, o && o.tol, d.moyenne ? 0 : N);
-    }).filter(function (m) { return m.moyenne || (m.compte && m.bloc === 'pioche') ? m.N : !m.vide || m.cnt || m.max; });
+    }).filter(function (m) { return m.moyenne || m.parmi ? m.N : !m.vide || m.cnt || m.max; });
   }
   function moyenne(V) { return V.length ? V.reduce(function (a, v) { return a + v; }, 0) / V.length : 0; }
   function mediane(V) { var n = V.length; return n ? (n % 2 ? V[(n - 1) / 2] : (V[n / 2 - 1] + V[n / 2]) / 2) : 0; }
@@ -209,6 +219,7 @@
     (op.plus || []).forEach(function (t) { if (c.tags.indexOf(t) < 0) c.tags.push(t); });
     if (op.req) sansReq(c);
     if (op.moment) c.reqMoment = op.moment;
+    if (op.sci) c.reqSci = op.sci;
     (op.fam || []).forEach(function (f) {
       c.f[f] = false;
       if (f === 'production') { c.prodRes = []; c.prodNet = {}; } if (f === 'ressources') { c.gains = []; c.piocheN = 0; c.pioche = c.pioche && c.f.moteur; }
@@ -223,9 +234,9 @@
     if (op.ote) oter(c, op.ote.split(':')[0], op.ote.split(':')[1]);
   }
   function sansProd(c, k) { c.prodRes = (c.prodRes || []).filter(function (x) { return x !== k; }); if (c.prodNet[k] > 0) c.prodNet[k] = 0; c.f.production = !!c.prodRes.length; }
-  function sansReq(c) { c.req = ''; c.reqPar = ''; c.reqMoment = ''; }
+  function sansReq(c) { c.req = ''; c.reqPar = ''; c.reqMoment = ''; c.reqSci = 0; }
   function oter(c, g, k) {
-    if (g === 'r' || g === 'm') sansReq(c);
+    if (g === 'r' || g === 'm' || g === 'rs') sansReq(c);
     function moins(l) { return (l || []).filter(function (x) { return x !== k; }); }
     if (g === 't') { c[k] = false; if (!c.ville && !c.speciale) c.f.tuiles = false; }
     if (g === 'p' && k === 'tuiles') { c.ville = c.speciale = false; c.f.tuiles = false; }
@@ -260,6 +271,7 @@
     if (m.unite === 'pv') return trop ? 'Retirer ' + n + ' PV en tout' : 'Ajouter ' + ajout(m) + ' PV en tout';
     if (g === 'q') return 'En retirer ' + (trop ? n + ' de moins' : ajout(m) + ' de plus');
     if (m.id === 'b:event') return trop ? 'Enlever ' + pl(enlever(m), 'carte') + ' rouge' + (enlever(m) > 1 ? 's' : '') : 'Créer ' + sur + ' rouge' + (n > 1 ? 's' : '');
+    if (g === 'rs') return trop ? (m.sous ? 'Changer la valeur du prérequis sur ' : 'Retirer ce prérequis de ') + sur : 'Créer ' + sur + ' avec ce prérequis';
     if (!trop) return 'Créer ' + sur + (g === 'b' ? ' avec ce badge' : g === 'h' || g === 'hb' || m.id === 'i:pioche' ? ' qui ' + (n > 1 ? 'font' : 'fait') + ' piocher' : '');
     if (g === 'k' || g === 'c') return 'Enlever ' + pl(enlever(m), 'carte');
     if (g === 'n') return (k === '0' ? 'Ajouter un badge à ' : k === '1' ? 'Ajouter ou retirer un badge à ' : 'Retirer un badge à ') + sur;
@@ -324,6 +336,7 @@
     if (g === 'b') return 'sans badge ' + m.nom;
     if (g === 'c') return 'hors de ' + m.nom;
     if (g === 'r' || g === 'm') return 'sans prérequis ' + q + (m.sous ? ' (' + m.nom.replace(/^dont /, '') + ')' : '');
+    if (g === 'rs') return m.sous ? 'avec un prérequis Science d’une autre valeur' : 'sans prérequis Science';
     if (g === 'p') return { production: 'sans production', parametres: 'sans paramètre global ni NT', ressources: 'sans gain de ressources', moteur: 'sans action ni effet permanent', pv: 'sans PV', mixte: 'à un seul type d’effet', tuiles: 'sans tuile' }[k] || 'sans cet effet';
     if (g === 'g') return { temperature: 'qui ne montent pas la température', oxygene: 'qui ne montent pas l’oxygène', ocean: 'sans tuile Océan', venus: 'qui ne montent pas Vénus' }[k];
     if (g === 'x' || g === 'q') return k === 'tous' ? 'qui ne retirent rien aux autres' : k === 'prod' ? 'qui ne baissent pas la production des autres' : 'qui ne retirent pas ' + de(m.court) + ' aux autres';
@@ -520,6 +533,15 @@
           ops: noter(l.map(function (c) { return total ? { c: c, ote: id } : { c: c, moment: MOMENTS[vers][0] }; })), corrige: total ? [id] : [id, cible] });
       });
     });
+    // 493 : prérequis Science. Une valeur en trop se change en celle qui manque le plus ; aucune ne manque : seulement « Retirer ».
+    detail('rs:tous', 'effets', function (c) { return 'Retirer le prérequis Science de ' + c; }, function (c) { return c + ' avec un prérequis Science'; });
+    SCI.forEach(function (v) {
+      var id = 'rs:' + v, n = trop(id), vers = 0, pire = 0, nom = 'prérequis ' + nomSci(v);
+      SCI.forEach(function (w) { var y = suivie('rs:' + w), g = y && y.serie < y.ref ? -y.ecart / y.tol.vert : 0; if (g > pire) { pire = g; vers = w; } });
+      if (!n || !vers) return detail(id, 'effets', function (c) { return 'Retirer le ' + nom + ' de ' + c; }, function (c) { return c + ' avec un ' + nom; });
+      var l = ordre(P.filter(vu(id))).slice(0, n);
+      sol({ id: 'ote:' + id, grp: 'effets', type: 'retouche', n: l.length, t: 'Passer le ' + nom + ' à ' + vers + ' Science sur ' + pl(l.length, 'carte'), ops: noter(l.map(function (c) { return { c: c, sci: vers }; })), corrige: [id, 'rs:' + vers] });
+    });
     detail('x:prod', 'parametres', function (c) { return 'Ne plus baisser la production des autres sur ' + c; }, function (c, s) { return c + ' qui baisse' + (s ? 'nt' : '') + ' une production des autres'; });
     ['pv:total', 'o:pv'].forEach(function (id) {
       var x = suivie(id); if (!x) return;
@@ -582,13 +604,13 @@
   PARAMS.forEach(function (p) { EFFET['moins_' + p[0]] = { nom: 'un gain de ressources, ' + enBaissant(p[0]), c: ['vert', 'rouge'], f: ['ressources'], g: p[0], signe: -1, t: 0, max: 2, d: CLES }; });
   var PV_NOM = { fixe: 'PV', ressource: 'PV par ressource', badge: 'PV par badge', tuile: 'PV par tuile' };
   function crans(s) { return EFFET[s.effet].g && !EFFET[s.effet].u && !EFFET[s.effet].signe && s.tranche >= 2 ? 2 : 1; }   // une carte à 20 M€ ou plus en porte 2
-  // req : '' ou « min-temperature-fin », « max-oxygene-debut », « min-badge ».
+  // req : '' ou « min-temperature-fin », « max-oxygene-debut », « min-badge », « min-science-3 » (493).
   function carteType(s) {
-    var e = EFFET[s.effet], d = s.detail, f = { production: false, pv: !!s.pv, parametres: false, ressources: false, tuiles: false, moteur: false }, c, q = {}, y = {}, rq = s.req.split('-'), piocheA = s.effet === 'moteur' && d === 'pioche', piocheJ = s.effet === 'ressources' && d === 'pioche';
+    var e = EFFET[s.effet], d = s.detail, f = { production: false, pv: !!s.pv, parametres: false, ressources: false, tuiles: false, moteur: false }, c, q = {}, y = {}, rq = s.req.split('-'), sc = rq[1] === 'science' ? Number(rq[2]) : 0, piocheA = s.effet === 'moteur' && d === 'pioche', piocheJ = s.effet === 'ressources' && d === 'pioche';
     e.f.forEach(function (k) { f[k] = true; });
     if (s.effet === 'retire' && d !== 'prod') q[d] = RETIRE_N[d];
     if (f.production) y[d] = prodN(s);
-    c = { kind: KIND[s.couleur], tags: s.badges.slice(), cout: COUT_TYPE[s.tranche], req: !s.req ? '' : rq[0] === 'max' ? 'maximum' : rq[1] === 'badge' ? 'badges' : 'parametre', reqPar: rq[1] || '', reqMoment: rq[2] || '', f: f, params: {}, retire: Object.keys(q), retireQ: q, retireProd: s.effet === 'retire' && d === 'prod',
+    c = { kind: KIND[s.couleur], tags: s.badges.slice(), cout: COUT_TYPE[s.tranche], req: !s.req ? '' : rq[0] === 'max' ? 'maximum' : rq[1] === 'badge' || sc ? 'badges' : 'parametre', reqPar: sc ? 'badge' : rq[1] || '', reqMoment: sc ? '' : rq[2] || '', reqSci: sc, f: f, params: {}, retire: Object.keys(q), retireQ: q, retireProd: s.effet === 'retire' && d === 'prod',
       prodRes: f.production ? [d] : [], gains: f.ressources && d !== 'pioche' ? [d] : [], prodNet: y, pioche: piocheA || piocheJ, piocheAction: piocheA, piocheN: piocheJ ? PIOCHE_N : 0, action: s.effet === 'moteur' && d !== 'effet', pose: s.effet === 'moteur' && d !== 'effet' && d !== 'action' && d !== 'pioche' ? [d] : [],
       pvK: !s.pv ? '' : s.pv === 'fixe' ? '1' : s.pv === 'ressource' ? 'ressource' : 'autre', pvPar: s.pv && s.pv !== 'fixe' ? s.pv : '', pvTaux: 1, pvFixe: s.pv === 'fixe' ? 1 : 0, type: true };
     if (e.g) c.params[e.g] = crans(s) * (e.signe || 1); if (e.u) c[e.u] = true;
@@ -623,6 +645,8 @@
     var REQS = ['']; ['min', 'max'].forEach(function (k) { REQ_PAR.forEach(function (t) {
       if (rang['r:' + k + '-' + t[0]] === undefined) return;
       if (t[0] === 'badge') { if (k === 'min') REQS.push('min-badge'); } else MOMENTS.forEach(function (q) { if (permisReq(k, t[0], q[0])) REQS.push(k + '-' + t[0] + '-' + q[0]); }); }); });
+    // 493 : un prérequis Science est proposé seulement s'il est demandé ou s'il manque vraiment.
+    SCI.forEach(function (v) { if (manqueMax('rs:' + v) || manqueMax('rs:tous')) REQS.push('min-science-' + v); });
     var PVS = ['', 'fixe', 'ressource', 'badge', 'tuile'];
     function avec(s, x) { var q = { couleur: s.couleur, effet: s.effet, detail: s.detail, badges: s.badges, tranche: s.tranche, req: s.req, pv: s.pv }; for (var k in x) q[k] = x[k]; return q; }
     function variantes(s) {
@@ -740,7 +764,7 @@
     if (s.effet === 'retire') { nom = d === 'prod' ? 'baisser une production des autres joueurs' : 'retirer ' + RETIRE_N[d] + ' ' + (d === 'megacredits' ? 'M€' : noms[d].toLowerCase()) + ' aux autres joueurs'; det = d === 'prod' ? 'production' : noms[d]; }
     if (e.signe) { nom = 'gain ' + de(noms[d]) + ', ' + enBaissant(e.g); det = noms[d]; }
     if (s.effet === 'pv' && s.pv !== 'fixe') nom = 'seulement des ' + PV_NOM[s.pv];
-    var q = s.req.split('-'), pi = PISTES[q[1]], rq = carteType(s).req, rn = !s.req ? '' : q[1] === 'badge' ? 'Badges' : pi.nom + ' ' + (q[0] === 'max' ? 'maximum ' : 'minimum ') + pi.bornes[{ debut: 0, milieu: 1, fin: 2 }[q[2]]];
+    var q = s.req.split('-'), pi = PISTES[q[1]], rq = carteType(s).req, rn = !s.req ? '' : q[1] === 'badge' ? 'Badges' : q[1] === 'science' ? q[2] + ' badges Science' : pi.nom + ' ' + (q[0] === 'max' ? 'maximum ' : 'minimum ') + pi.bornes[{ debut: 0, milieu: 1, fin: 2 }[q[2]]];
     return { couleur: s.couleur, type: { vert: 'green', bleu: 'blue', rouge: 'red' }[s.couleur], badges: s.badges.slice(), cout: COUT_TYPE[s.tranche], tranche: s.tranche, req: rq, reqNom: rn, pv: !!s.pv, pvNom: s.pv ? PV_NOM[s.pv] : '', prod: s.effet === 'production' || s.effet === 'mixte', effet: nom, genre: s.effet, detail: det };
   }
   var BNOM = {}; BADGES.forEach(function (b) { BNOM[b[0]] = b[1]; });
@@ -821,7 +845,7 @@
     if (m.ignoree) return 0;
     if (/^(k:|g:|i:pioche$|h:|y:megacredits$|pv:total$|a:moy$)/.test(m.id)) return 3;
     if (m.sous) return 1;
-    return /^(b:|c:|r:|x:|y:|p:|hb:science$)/.test(m.id) ? 2 : 1;
+    return /^(b:|c:|r:|rs:|x:|y:|p:|hb:science$)/.test(m.id) ? 2 : 1;
   }
   // 1 dans le vert, puis de 1 à 0 en traversant l'orange, 0 dans le rouge.
   function scoreDe(m) { var a = Math.abs(m.ecart); return m.verdict === 'ok' ? 1 : m.verdict === 'bad' ? 0 : 1 - (a - m.tol.vert) / (m.tol.orange - m.tol.vert); }
@@ -887,6 +911,8 @@
     // 12 : prérequis maximum dépassé = carte morte. Plus grave quand il se ferme tôt.
     var mo = [['r:max', 1], ['m:max-debut', 1.5], ['m:max-milieu', 1.25], ['m:max-fin', 0.75]].map(function (x) { return { id: x[0], f: g(x[0]) * x[1] }; }).filter(function (x) { return x.f > 0; }).sort(function (a, b) { return b.f - a.f; })[0];
     if (mo) dire('mortes', 3, mo.f, 'Cartes mortes en fin de partie', 'Trop de prérequis maximum' + ({ 'm:max-debut': ' de début de partie', 'm:max-milieu': ' de milieu de partie', 'm:max-fin': ' de fin de partie' }[mo.id] || '') + ' : une fois le maximum dépassé, ces cartes ne se jouent plus jamais.', [mo.id]);
+    // 13 (493) : un joueur Science accumule des badges pour débloquer des cartes : il en faut assez.
+    if (q['rs:tous'] && q['b:science'] && q['b:science'].cnt) dire('science', 2, -g('rs:tous'), 'Science mal récompensée', 'Pas assez de cartes à prérequis Science : un joueur qui accumule des badges Science l’aura fait presque pour rien.', ['rs:tous']);
     return out.sort(function (a, b) { return b.force - a.force; }).slice(0, n || 3);
   }
 
@@ -903,7 +929,7 @@
     g.specs.forEach(function (x) { if (x.detail && d.indexOf(x.detail) < 0) d.push(x.detail); });
     if (d.length > 1) eff = { production: 'une production', ressources: 'un gain', retire: 'retirer aux autres', moteur: 'une action ou un effet' }[s.genre.replace(/^moins_.*/, 'ressources')] + ' (' + d.join(', ') + ')' + (s.genre.indexOf('moins_') ? '' : ', ' + enBaissant(s.genre.slice(6)));
     var b = s.badges.filter(function (t) { return t !== 'event'; }).map(function (t) { return BNOM[t]; });
-    return pl(n, 'carte') + ' ' + { vert: 'verte', bleu: 'bleue', rouge: 'rouge' }[s.couleur] + (n > 1 ? 's' : '') + (b.length ? ' ' + b.join(' + ') : s.couleur === 'rouge' ? '' : ' sans badge') + ', ' + TRANCHES[s.tranche][2] + ', ' + eff + (s.pv && s.genre !== 'pv' ? ' + ' + s.pvNom : '') + (s.reqNom ? ', prérequis : ' + (/^V/.test(s.reqNom) ? s.reqNom : s.reqNom.charAt(0).toLowerCase() + s.reqNom.slice(1)) : '');
+    return pl(n, 'carte') + ' ' + { vert: 'verte', bleu: 'bleue', rouge: 'rouge' }[s.couleur] + (n > 1 ? 's' : '') + (b.length ? ' ' + b.join(' + ') : s.couleur === 'rouge' ? '' : ' sans badge') + ', ' + TRANCHES[s.tranche][2] + ', ' + eff + (s.pv && s.genre !== 'pv' ? ' + ' + s.pvNom : '') + (s.reqNom ? ', prérequis : ' + (/^(V|\d)/.test(s.reqNom) ? s.reqNom : s.reqNom.charAt(0).toLowerCase() + s.reqNom.slice(1)) : '');
   }
 
   window.TMSerieConseils = { choix: choixExces, diluer: diluer, combinaison: combinaison, TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, idees: idees, differente: differente, effetDe: effetDe, note: note, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };

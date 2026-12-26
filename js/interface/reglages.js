@@ -13,7 +13,7 @@ function openSettings() {
 // (certaines sont ajoutées par d'autres fichiers : clés et dépenses par aide-ecriture.js, journal par journal.js).
 function rangerReglages() {
   var host = document.getElementById('stab-params'); if (!host) return;
-  ['reglages-affichage', 'optim-section', 'keys-section', 'depenses-section', 'memoire-section', 'reglages-enregistrement', 'journal-section'].forEach(function (id) {
+  ['reglages-affichage', 'optim-section', 'regles-section', 'polices-section', 'keys-section', 'depenses-section', 'memoire-section', 'reglages-enregistrement', 'journal-section'].forEach(function (id) {
     var el = document.getElementById(id); if (el) host.appendChild(el);
   });
 }

@@ -156,6 +156,8 @@
         } finally { undoHistory = hist; undoIndex = i; }
         if (s.ambianceLongue) toast('Texte d’ambiance trop long : même réduit, il touche un autre élément. Rien d’autre n’a été décalé, à toi de l’ajuster.');
         E.deselectAll(); drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory();
+        // Point 500 : le site a fini de ranger la carte (ranger = tout a été recalculé, sinon seuls le titre, l'ambiance ou l'image ont changé).
+        document.dispatchEvent(new CustomEvent('tm-optimisee', { detail: { complet: !!ranger } }));
         avisGardes(av);
         return true;
       });
@@ -727,8 +729,10 @@
       '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[0, '0 : seulement la première (le moins cher)'], [1, '1 : la suivante se prépare pendant que tu regardes'], [2, '2 d’avance'], [4, 'Les quatre d’emblée (le plus cher)']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
       '<div class="smod-label">Titre, ambiance et illustration préparés à l’avance pour la carte affichée. Valider la carte annule ce qui n’est pas commencé.</div>' +
       '<label class="smod-label opt-regl"><input type="checkbox" id="optim-fond"> Préparer aussi la carte suivante de la bande en arrière-plan (plus cher : ses propositions sont payées même si tu ne l’ouvres pas)</label>' +
-      '<label class="smod-label opt-regl"><input type="checkbox" id="optim-suivante"> « Valider la carte » ouvre tout de suite la carte suivante de la bande (les cartes déjà validées sont sautées)</label>';
+      '<label class="smod-label opt-regl"><input type="checkbox" id="optim-suivante"> « Valider la carte » ouvre tout de suite la carte suivante de la bande (les cartes déjà validées sont sautées)</label>' +
+      '<label class="smod-label opt-regl"><input type="checkbox" id="optim-sures"> Cartes sûres d’abord : celles qui ont une alerte ou une lecture à confirmer passent à la fin de la série</label>';   // point 501
     host.appendChild(d);
+    el('optim-sures').checked = lsGet('tm_sures_dabord') === '1'; el('optim-sures').onchange = function () { lsSet('tm_sures_dabord', this.checked ? '1' : null); };
     el('optim-avance').value = String(avance());
     el('optim-avance').onchange = function () { lsSet(LS_AVANCE, this.value); var s = memoire[courante()]; if (s && s.actif && _vue) avancer(s); if (window.TMSeries) TMSeries.majBande(); };
     el('optim-fond').checked = fond();

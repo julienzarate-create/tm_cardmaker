@@ -229,6 +229,7 @@
     // Prérequis : ce qu'il demande et à quel moment de la partie (js/serie-conseils.js, moment()).
     var rq = r.requirement || {}, par = { temperature: 'temperature', oxygen: 'oxygene', ocean: 'ocean', venus: 'venus' }[rq.kind === 'max' ? rq.param : String(rq.kind || '').replace(/_min$/, '')];
     out.reqPar = rq.kind === 'tag_min' ? 'badge' : par || ''; out.reqMoment = par ? K().moment(par, Number(rq.amount)) : ''; out.reqVal = par ? Number(rq.amount) : null;
+    out.reqSci = rq.kind === 'tag_min' && rq.tag === 'science' ? Number(rq.amount) || 1 : 0;   // 493
     // PV « par quelque chose » (380 à 382) : par ressource, badge ou tuile, et combien de PV pour chacun.
     var vi = vpIcons()[0]; out.pvPar = ''; out.pvTaux = 0;
     if (vi && vpLayer()) { out.pvPar = cat(vi) === 'tags' ? 'badge' : cat(vi) === 'tiles' ? 'tuile' : r.vpPerRes ? 'ressource' : 'autre'; out.pvTaux = vpForSigned() / Math.max(1, nOf(vi)); }
@@ -548,6 +549,11 @@
     M.forEach(function (m) { m.contexte = false; if (m.ignoree || m.verdict === 'ok') return; garde[m.id] = 1; var p = q[m.mere]; if (p && p.verdict === 'ok') garde[p.id] = 2; });
     return M.filter(function (m) { m.contexte = garde[m.id] === 2; return garde[m.id]; });
   }
+  // 493 : combien de cartes à prérequis Science pour chaque carte à badge Science, dans la série et dans les boîtes officielles.
+  function piedScience(o) {
+    var b = o.P.filter(function (c) { return (c.tags || []).indexOf('science') >= 0; }).length, q = o.P.filter(function (c) { return c.reqSci; }).length;
+    return ' Prérequis Science : ' + (b ? fr2(q / b) + ' par carte à badge Science (' + q + ' pour ' + b + ')' : pl(q, 'carte')) + ', officiel ' + entre(bouts(o.R, function (r) { var s = r.boites.reqScience; return s.badges ? s.cartes / s.badges : null; }), fr2) + '. Les valeurs « dont » sont comptées parmi ces cartes seulement, sur les boîtes sans l’Ère des corporations.';
+  }
   function htmlJauges(o, M, L, ex) {
     var h = [], blocs = {}, simple = simplifiee(), boites = bouts(o.R, function (r) { return r.boites.n; }); stats0 = o;
     var crans = bouts(o.R, function (r) { return r.params.temperature + r.params.oxygene + r.params.ocean + r.params.venus; });
@@ -564,7 +570,7 @@
       if (b === 'cout') pied = 'Moins chère ' + o.cout.min + ' M€ (officiel ' + entre(bouts(o.R, function (r) { return r.cout.min; }), String) + '), plus chère ' + o.cout.max + ' M€ (officiel ' + entre(bouts(o.R, function (r) { return r.cout.max; }), String) + ').';
       if (b === 'coutbadge') pied = 'Officiel : ' + (o.R.combos ? 'les ' + entre(boites, String) + ' cartes des boîtes comptées' : 'les ' + o.R.boites.n + ' cartes des boîtes de base, Prélude 1 et 2, Vénus, Colonies, Turmoil et Promo') + ', sans l’Ère des corporations.';
       if (b === 'production') pied = '« Par carte » : production donnée moins production consommée, comparée aux mêmes ' + entre(boites, String) + ' cartes que le coût par badge. La production « par badge » ou « par tuile » et celle des actions ne comptent pas.';
-      if (b === 'req') pied = 'Début, milieu et fin de partie : chaque piste (température, oxygène, océans, Vénus) est coupée en trois parts égales. Minimum −24 °C = début, minimum +4 °C = fin. Pour un maximum, c’est le moment jusqu’où la carte se joue. Les prérequis de badges n’ont pas de moment.';
+      if (b === 'req') pied = 'Début, milieu et fin de partie : chaque piste (température, oxygène, océans, Vénus) est coupée en trois parts égales. Minimum −24 °C = début, minimum +4 °C = fin. Pour un maximum, c’est le moment jusqu’où la carte se joue. Les prérequis de badges n’ont pas de moment.' + piedScience(o);
       if (b === 'param') pied = 'Au total : ' + fr1(M.reduce(function (a, m) { return a + (m.bloc === 'param' ? m.cnt : 0); }, 0)) + ' crans, il en faudrait ' + entre(crans, parN) + '. On compte ce que les cartes font quand on les joue, pas leurs actions. Une Forêt compte pour 1 cran d’oxygène.';
       if (b === 'pv') pied = 'Total = PV fixes + estimation des PV « par quelque chose » en fin de partie (' + K().PV_ESTIME.ressource + ' ressources, ' + fr1(K().PV_ESTIME.badge) + ' badges ou tuiles), comptée pareil pour les cartes officielles.';
       if (b === 'retire') pied = 'Les lignes « (cartes) » comptent des cartes ; « quantité retirée en tout » compte les ressources. « 2 animaux ou 5 plantes » compte pour les deux.';

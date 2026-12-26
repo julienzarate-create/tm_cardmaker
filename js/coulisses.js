@@ -83,7 +83,7 @@
   // Polices des textes de la carte (une police du système n'a rien à charger).
   function policesDeLaCarte() {
     var d = {}; for (var k in aLayers) { var l = aLayers[k]; if (l && l.type === 'text') d[(l.style || 'normal') + ' ' + (l.weight || 'normal') + ' 28px "' + (l.font || 'Prototype') + '"'] = l.font; }
-    return Promise.all(Object.keys(d).map(function (f) { return document.fonts.load(f).catch(function () { throw new Error('la police ' + d[f] + ' ne s’est pas chargée'); }); }));
+    return (window.TMPolices ? TMPolices.pretes() : Promise.resolve()).then(function () { return Promise.all(Object.keys(d).map(function (f) { return document.fonts.load(f).catch(function () { throw new Error('la police ' + d[f] + ' ne s’est pas chargée'); }); })); });
   }
 
   // ---------- Contrôle de l'image, sur place (pixels comparés dans le navigateur, sans IA) ----------

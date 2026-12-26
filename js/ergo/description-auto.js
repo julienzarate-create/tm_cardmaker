@@ -1004,6 +1004,10 @@ function rowText0(rw) {
   }
   var res, first = realR[0];
   if (egal) { res = low(egal); trig = trig.replace(/, y compris (celui-ci|ces [a-z0-9]+-là)/, ""); }
+  // Point 498 : décote. Tournure officielle (Bureau sur Terre, Catapulte terrestre) : « Le coût des cartes Terre que vous jouez est réduit de 3 M€ ».
+  else if (only && isMcL(only) && only._sm && only._sm.neg && !perR.length && (tg.length ? tg.length === left.length && !tg.some(function (l) { return l.obg || astRule(l); }) : !left.length)) {
+    return "Effet : " + (ntBar ? "Si vous n’avez pas augmenté votre NT, le" : "Le") + " coût des cartes " + (tg.length ? joinFr(tg.map(function (l) { return tagName(src(l)); }), "ou") + " " : "") + "que vous jouez est réduit de " + qtyL(only, nOf(only));
+  }
   else if (only && isMcL(only) && only._sm && only._sm.neg) { res = "vous payez " + qtyL(only, nOf(only)) + " de moins"; trig = trig.replace(/, y compris (celui-ci|ces [a-z0-9]+-là)/, ""); if (!trig) trig = "Lorsque vous jouez une carte"; }
   else if (first && isMcL(first) && first._sm && first._sm.neg && realR.length > 1) {
     // « − 5 M€ + gains » : paiement facultatif (Neptunian Power Consultants, point 40 l).
