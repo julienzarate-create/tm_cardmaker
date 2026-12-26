@@ -199,7 +199,8 @@
     ev.preventDefault();
     var quoi = b.getAttribute('data-sy-app'), v = b.getAttribute('data-sy-val') || '', src = b.getAttribute('data-sy-src');
     var l = quoi === 'duo' ? [{ quoi: 'titre', valeur: v }, { quoi: 'ambiance', valeur: b.getAttribute('data-sy-amb') || '' }] : [{ quoi: quoi, valeur: v }];
-    var faits = l.filter(function (a) { try { return appliquer(a.quoi, a.valeur); } catch (e) { console.warn('[TM]', e); return false; } }), rates = l.filter(function (a) { return faits.indexOf(a) < 0; });
+    var duo = quoi === 'duo' ? TMErgo.applyDuo(l[0].valeur, l[1].valeur) : null;
+    var faits = l.filter(function (a) { if (duo) return duo[a.quoi]; try { return appliquer(a.quoi, a.valeur); } catch (e) { console.warn('[TM]', e); return false; } }), rates = l.filter(function (a) { return faits.indexOf(a) < 0; });
     if (faits.length) { b.classList.add('on'); b.textContent = '✓ Sur la carte'; }
     message((faits.length ? 'Appliqué sur la carte : ' + faits.map(libApp).join(' et ') + ' (Ctrl+Z pour annuler).' : '') +
       (rates.length ? (faits.length ? ' ' : '') + 'Impossible d’appliquer : ' + rates.map(function (a) { return QUOI_FR[a.quoi] || a.quoi; }).join(' et ') + ' introuvable sur la carte.' : ''));

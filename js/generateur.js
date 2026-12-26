@@ -75,7 +75,7 @@ function buildSystemPrompt() {
     '',
     'RÈGLES DE CRÉATION',
     '- La carte doit être originale : pas une copie d’une carte officielle, ni d’une carte déjà générée (liste fournie).',
-    '- Le titre explique les effets et colle à l’illustration (titre court en MAJUSCULES, en français). Texte d’ambiance court et assorti, sans point final.',
+    '- Le titre explique les effets et colle à l’illustration (titre court en MAJUSCULES, en français). ' + REGLE_COULEUR + ' Texte d’ambiance court et assorti, sans point final.',
     '- Les effets utilisent uniquement les icônes du site (liste de la PARTIE A) pour que la carte puisse être construite.',
     '- Comme il n’y a pas d’image : dans "fiche", language = "fr", title.source = title.fr = ton titre, title.coherent = true, title.short = ton titre, title.reason = "", title.shortFlavor = texte d’ambiance ;',
     '  description.source = description.fr et flavor.source = flavor.fr (en français) ; artBox = null ; ignored = [] ; uncertain = [] ; cardFound = true.',
