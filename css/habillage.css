@@ -403,7 +403,7 @@ body .as-ajout-form input { background-image: var(--tm-well); border: 0; }
 body .as-sim a, body .mc-fil a, body .tos-text a, body .eqp-fiche a { color: var(--gold); }
 body .as-chip, body .eqp-fiche-tag, body .sy-chip, body .sr-effort, body .sr-src { border-color: #ffffff30; }
 /* Avis Claude / Avis ChatGPT dans la colonne : boutons ressource, pleine largeur */
-body #as-deep, body #as-gpt { padding: 9px 10px; font-size: 14px; }
+body #as-avis { padding: 9px 14px; font-size: 14px; }
 body .as-btn .tm-cout, body .btn .tm-cout { color: #C9CED4; opacity: .8; }
 
 /* ============================================================
@@ -749,7 +749,7 @@ body .atl-btn.gros.tm-paye .tm-cout, body .atl-go .atl-btn.tm-paye .tm-cout, bod
 body #num-bloc .num-export { text-align: center; }
 body #num-bloc #btn-export-image, body #num-bloc #btn-export-raw { display: inline-block; width: auto; max-width: 100%; padding-left: 26px; padding-right: 26px; }
 body #num-bloc .num-export .num-nom { display: block; }
-body #assist-panel :not(.as-deep-row) > #as-deep, body #assist-panel :not(.as-deep-row) > #as-gpt { display: table; width: auto !important; margin-left: auto; margin-right: auto; }
+body #assist-panel #as-avis { display: table; width: auto !important; margin-left: auto; margin-right: auto; }
 body #assist-panel .as-row2:has(#as-gen-t, #as-gen-f), body #assist-panel .as-deep-row:has(#as-img-new) { justify-content: center; }
 body #assist-panel #as-gen-t, body #assist-panel #as-gen-t1, body #assist-panel #as-gen-f, body #assist-panel #as-gen-f1,
 body #assist-panel #as-img-new, body #assist-panel #as-img-one { flex: 0 1 auto; width: auto; }

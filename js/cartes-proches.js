@@ -290,7 +290,7 @@
     if (ch.cout == null) return 2;
     var k = -1; ch.cartes.forEach(function (c, i) { if (i > 1 && (k < 0 || Math.abs(c.c - prix) < Math.abs(ch.cartes[k].c - prix))) k = i; }); return k;
   }
-  // Réponse de l'avis + cartes du site → s.proches = [{ carte (nom anglais), role, prix, effet, differences, bilan }].
+  // Réponse de l'avis + cartes du site → s.proches = [{ carte (nom anglais), role, prix, choix }]. choix : le verdict de joueur (point 554).
   function completer(s, ch) {
     if (!s || !ch) return s;
     var p = prixPropose(s), vus = Array.isArray(s.proches) ? s.proches : [], prix = p == null ? ch.cout : p, k = troisieme(ch, prix);
@@ -298,8 +298,7 @@
     vus.forEach(function (x) { var i = x && x.numero - 1; if (i > 1 && ch.cartes[i] && ch.cout != null && Math.abs(ch.cartes[i].c - prix) <= Math.abs(ch.cartes[k].c - prix) + 1) k = i; });
     s.proches = [0, 1, k].filter(function (i) { return ch.cartes[i]; }).map(function (i, r) {
       var x = vus.filter(function (y) { return y && y.numero - 1 === i; })[0] || {};
-      return { carte: ch.cartes[i].n, role: r === 0 && ch.prerequis ? (ch.prerequis === 'aucun' ? 'sans_prerequis' : 'prerequis') : ch.cout == null || r === 0 ? 'effets' : r === 1 ? 'prix' : p == null || p === ch.cout ? 'autre' : 'propose', prix: r === 1 ? ch.cout : r === 2 ? prix : null,
-        effet: x.effet || '', differences: x.differences || [], bilan: x.bilan || '' };
+      return { carte: ch.cartes[i].n, role: r === 0 && ch.prerequis ? (ch.prerequis === 'aucun' ? 'sans_prerequis' : 'prerequis') : ch.cout == null || r === 0 ? 'effets' : r === 1 ? 'prix' : p == null || p === ch.cout ? 'autre' : 'propose', prix: r === 1 ? ch.cout : r === 2 ? prix : null, choix: x.choix || '' };
     });
     return s;
   }
@@ -313,26 +312,19 @@
       (ch.cout == null ? '\nAutres cartes aux effets proches :\n' + l.slice(1).join('\n') : (l[1] ? '\nPrix actuel de ma carte (' + ch.cout + ' M€) :\n' + l[1] : '') + (l.length > 2 ? '\nPrix voisins (tu n’en gardes qu’UNE : celle dont le coût est le plus proche du prix que TU proposes, ou de mon prix si tu le gardes) :\n' + l.slice(2).join('\n') : '')) +
       '\nCompare ma carte à trois d’entre elles dans "synthese.proches", et appuie-toi sur elles pour tout ce que tu dis du prix.';
   }
-  // Texte français de la carte : une partie de la base n'a que le texte anglais, jamais montré (site 100 % français).
-  function texteFr(c) {
-    if (c.d && !/\b(?:when|you|your|the|this card|add|gain|draw|spend)\b/i.test(c.d)) return c.d;
-    var k = net(c.f), o = c.f && (window.TM_TEXTES_OFFICIELS || []).filter(function (x) { return net(x[0]) === k; })[0];
-    return o ? o[1].join(' ') : '';
-  }
   var ROLES = { prerequis: 'Prérequis semblable', sans_prerequis: 'Sans prérequis, comme la tienne', prix: 'À ton prix', propose: 'Au prix proposé', autre: 'Autre carte à un prix voisin', effets: 'Effets proches' };
-  function uneCarte(titre, c, x) {
-    var texte = x.effet || texteFr(c), fin = x.bilan || x.prix_ecrit;
-    return '<div class="tm-proche"><div class="tm-proche-t">' + esc(titre) + '</div><div>' + lien(c) + (prix(c) ? ' <b>' + esc(prix(c)) + '</b>' : '') + '</div>' + (texte ? '<div class="tm-proche-e">' + esc(texte) + '</div>' : '') +
-      ((x.differences || []).length ? '<ul>' + x.differences.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') + (fin ? '<div class="tm-proche-p">' + esc(fin) + '</div>' : '') + '</div>';
+  // Point 554 : le nom (lien), le prix et le verdict de joueur ; ni l'effet de la carte ni les calculs.
+  function uneCarte(titre, c, choix) {
+    return '<div class="tm-proche"><div class="tm-proche-t">' + esc(titre) + '</div><div>' + lien(c) + (prix(c) ? ' <b>' + esc(prix(c)) + '</b>' : '') + '</div>' + (choix ? '<div class="tm-proche-p">' + esc(choix) + '</div>' : '') + '</div>';
   }
   // ici : avis de la carte affichée (un avis d'avant le point 325 montre alors les cartes choisies maintenant, sans commentaire).
   function encadre(s, ici) {
     var l = s && s.proches && s.proches.length ? s.proches : null, p = s && s.proche, c = !l && parNom(p && p.carte);
-    if (c) return uneCarte('Carte officielle la plus proche', c, { effet: p.effet, differences: p.differences, prix_ecrit: p.prix });   // avis des points 325 à 338
+    if (c) return '<div class="tm-proches">' + uneCarte('Carte officielle la plus proche', c) + '</div>';   // avis des points 325 à 338
     if (!l && ici) { var ch = trois(); l = ch && completer({ resume: s && s.resume, equilibrage: s && s.equilibrage }, ch).proches; }
     l = (l || []).filter(function (x) { return parNom(x.carte); }); if (!l.length) return '';
     return '<div class="tm-proches"><div class="tm-proches-t">' + (l.length > 1 ? l.length + ' cartes officielles pour comparer' : 'Une carte officielle pour comparer') + '</div>' +
-      l.map(function (x) { return uneCarte((ROLES[x.role] || ROLES.effets) + (x.prix != null && /^prix|^propose/.test(x.role) ? ' (' + x.prix + ' M€)' : ''), parNom(x.carte), x); }).join('') + '</div>';
+      l.map(function (x) { return uneCarte((ROLES[x.role] || ROLES.effets) + (x.prix != null && /^prix|^propose/.test(x.role) ? ' (' + x.prix + ' M€)' : ''), parNom(x.carte), x.choix); }).join('') + '</div>';
   }
   // Transforme en liens les cartes nommées dans une zone déjà affichée (jamais dans un bouton ni dans un autre lien).
   function lier(zone, s) {

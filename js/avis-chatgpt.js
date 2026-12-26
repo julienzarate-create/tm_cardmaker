@@ -55,15 +55,16 @@
   // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js), même plan que l'« Avis Claude ».
   // Les anciens champs (siteOpinion, timing…) ne sont plus demandés ; un ancien avis encore ouvert s'affiche comme avant.
   var SCHEMA = { type: 'object', additionalProperties: false,
-    required: ['name', 'synthese', 'engine', 'proposals'],
+    required: ['name', 'synthese', 'clarity', 'engine', 'proposals'],
     properties: {
       name: chaine(),
       synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
+      clarity: TMClarte.schemaAvis(),
       engine: chaine(),
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why'], properties: { label: chaine(), why: chaine() } } }
     } };
 
-  // Point 492 : Iconographie et Clarté du texte ne sont plus demandées d'office (boutons : js/avis-demande.js).
+  // Point 492 : l'Iconographie n'est pas demandée d'office (bouton : js/avis-demande.js). Point 556 : la clarté du texte l'est de nouveau.
   function consigne() {
     return [
       'Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).',
@@ -73,6 +74,7 @@
       window.TMSynthese ? TMSynthese.consigne() : '',
       '"engine" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte, en une ligne ; sinon vide.',
       '"proposals" : 1 à 3 changements concrets que je ferais (label = le changement en 4 à 10 mots, why = pourquoi, une ligne de 12 mots au plus).',
+      TMClarte.consigneAvis(),
       'Règles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.'
     ].join('\n');
   }
@@ -88,7 +90,7 @@
       var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null;
       if (inp && inp.r) proches = (window.TMProches ? TMProches.liste(inp.r) : []).slice(0, 9).map(function (o) { return o.c.f || o.c.n; }).join(', ');
     } catch (e) { console.warn("[TM]", e); }
-    var texte = txt + (sum ? '\n\n' + sum : '') + (TMErgo.notePrerequis ? '\n\n' + TMErgo.notePrerequis() : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '') + (ch ? '\n\n' + TMProches.consigneProches(ch) : '');
+    var texte = txt + (sum ? '\n\n' + sum : '') + (TMErgo.notePrerequis ? '\n\n' + TMErgo.notePrerequis() : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '') + (ch ? '\n\n' + TMProches.consigneProches(ch) : '') + '\n\n' + TMClarte.lexique();
     var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte }];
     var apercu = null;
     try { var b64 = tb.currentCardB64(); if (b64) { apercu = 'data:image/jpeg;base64,' + b64; contenu.push({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + tb.currentCardB64(tb.COTE_AVIS) } }); } } catch (e) { console.warn("[TM]", e); }
@@ -129,6 +131,7 @@
       '#gpt-preview img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,0.6); display: block; }' +
       '@media (max-width: 760px) { #gpt-preview { position: static; max-width: 300px; margin: 0 auto; } }';
     document.head.appendChild(css);
+    TMFenetresAvis.brancher('gpt');   // point 579
     $('gpt-close').onclick = function () { o.classList.add('hidden'); };
     $('gpt-redo').onclick = function () { o.classList.add('hidden'); lancer(); };
   }
@@ -162,7 +165,7 @@
     $('gpt-body').innerHTML = h.join('');
     TMProches.lier($('gpt-body').querySelector('.eq-claude'), r.synthese);
     if (window.TMIcone) TMIcone.brancher($('gpt-body'));
-    if (window.TMClarte) TMClarte.brancherSection($('gpt-body'), 'gpt', r.clarity);
+    if (window.TMClarte) TMClarte.brancherSection($('gpt-body'), 'gpt', r.clarity, true);
     var pv = $('gpt-preview'), lay = $('gpt-layout');
     pv.innerHTML = '';
     if (st.apercu) { var im = new Image(); im.src = st.apercu; im.alt = 'Carte analysée'; pv.appendChild(im); lay.classList.remove('no-prev'); } else lay.classList.add('no-prev');

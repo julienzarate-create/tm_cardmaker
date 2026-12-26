@@ -380,47 +380,28 @@ function autoCost() {
 }
 // Session 5, point 166 : l'analyse de Claude tourne en arrière-plan, sans fenêtre ; on continue à modifier la carte.
 // Quand elle est prête, le bouton devient « Voir l'analyse » (point 165 : rouvrir ne repaie pas).
+// Point 558 (26 décembre 2026) : un seul bouton pour les deux avis, qui partent ensemble (TMAvisDemande.lancer) ; dessous, l'état de
+// chacun : en cours (✕ = arrêter), « Voir l'avis » (signal ● tant qu'il n'a jamais été ouvert, points 243 à 246) puis « Revoir », erreur.
+// Points 182 et 198 : l'état est celui de la carte affichée ; carte changée depuis : le dernier avis reste derrière « Revoir le dernier avis ».
+function avisHtml(qui, nom, e, icone) {
+  var h = '', id = qui === 'gpt' ? 'as-gpt' : 'as-deep', image = ic('icones_interface/' + icone + '.svg', 1);
+  if (e.busy) h += '<div class="as-deep-row"><button class="as-btn" id="' + id + '-see" disabled>' + SPIN + 'Avis de ' + nom + ' en cours…</button><button class="as-btn alt" id="' + id + '-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
+  else if (e.has && !e.stale) h += '<div class="as-deep-row"><button class="as-btn' + (e.vu ? '' : ' as-pret') + '" id="' + id + '-see">' + image + (e.vu ? 'Revoir l’avis ' + nom : 'Voir l’avis ' + nom + ' <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button></div>';
+  else if (e.error) h += '<div class="as-status err">' + esc(e.error) + '</div>';
+  if (e.has && (e.stale || e.busy)) h += '<button class="as-btn alt as-revoir" id="' + id + '-last" title="Rouvre le dernier avis de ' + nom + ' sur cette carte, tel qu’il était (il peut porter sur une version précédente de la carte)">Revoir le dernier avis de ' + nom + '</button>';
+  return h ? '<div class="as-avis-col">' + h + '</div>' : '';
+}
 function deepHtml() {
-  var b = TB().bgState ? TB().bgState() : {}, prix = window.TMCost ? TMCost.indice('equilibrage') : '', h = '';
-  // Point 135 (habillage 9, audit E3) : « Avis Claude » et « Avis ChatGPT » côte à côte (une colonne chacun) ; « Clarté du
-  // texte » en dessous, pleine largeur.
-  var al = E.alertePrerequis ? E.alertePrerequis() : ''; if (al) h += '<div class="as-status err">' + esc(al) + '</div>';   // point 460
-  h += '<div class="as-avis-duo"><div class="as-avis-col">';
-  // Point 141 : deux avis, deux angles : « Avis Claude » (analyste chiffré) et « Avis ChatGPT » (joueur pro à la table).
-  if (b.busy) h += '<div class="as-deep-row"><button class="as-btn" id="as-deep-see" title="Voir où en est l’avis"><span class="as-spin"></span>Avis de Claude en cours…</button>' +
-    '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
-  // Points 243 à 246 (16 décembre) : « Voir l'avis » tant qu'il n'a jamais été ouvert (avec un signal « prêt »),
-  // « Revoir » ensuite ; « Nouveau » seulement si la carte a changé depuis l'avis (un pixel suffit).
-  // Point 182 (habillage 13) : UN seul bouton par IA, lié à la carte affichée : « Voir / Revoir l'avis » si cette carte a un
-  // avis à jour ; sinon « Avis Claude », qui en lance un (carte sans avis, autre carte, ou carte changée depuis l'avis).
-  else if (b.has && !b.stale) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? ic('icones_interface/avis-claude.svg', 1) + 'Revoir l’avis Claude' : ic('icones_interface/avis-claude.svg', 1) + 'Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button></div>';
-  else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">Avis Claude' + prix + '</button>' +
-    (b.stale ? '<div class="as-muted">La carte a changé depuis le dernier avis : un clic en demande un nouveau.</div>' : '') +
-    (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
-  // Point 198 (habillage 16) : la carte a changé (ou un nouvel avis tourne) : le dernier avis reste visible derrière ce bouton.
-  if (b.has && (b.stale || b.busy)) h += '<button class="as-btn alt as-revoir" id="as-deep-last" title="Rouvre le dernier avis de Claude sur cette carte, tel qu’il était (il peut porter sur une version précédente de la carte)">Revoir le dernier avis</button>';
-  h += '</div><div class="as-avis-col">';
-  var g = window.TMAvisGPT ? TMAvisGPT.etat() : null, pg = window.TMCost ? TMCost.indice('avis_chatgpt') : '';
-  if (g) {
-    var avecC = b.has && !b.stale;
-    if (g.busy) h += '<div class="as-deep-row"><button class="as-btn alt" id="as-gpt-wait"><span class="as-spin"></span>Avis de ChatGPT en cours…</button>' +
-      '<button class="as-btn alt" id="as-gpt-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
-    else if (g.has && !g.stale) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? ic('icones_interface/avis-chatgpt.svg', 1) + 'Revoir l’avis ChatGPT' : ic('icones_interface/avis-chatgpt.svg', 1) + 'Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button></div>';
-    else h += '<button class="as-btn alt" id="as-gpt" style="width:100%" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
-      (g.stale ? '<div class="as-muted">La carte a changé depuis le dernier avis : un clic en demande un nouveau.</div>' : '') +
-      (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
-    if (g.has && (g.stale || g.busy)) h += '<button class="as-btn alt as-revoir" id="as-gpt-last" title="Rouvre le dernier avis de ChatGPT sur cette carte, tel qu’il était (il peut porter sur une version précédente de la carte)">Revoir le dernier avis</button>';
-  }
-  h += '</div></div>';
-  // Point 41 (habillage 4) : la relecture de la clarté du texte (questions, puis texte complet), dans la fenêtre de l'avis.
-  // Point 165 (habillage 10) : plus de bouton « Clarté du texte » ici (doublon) : la clarté est un onglet des fenêtres
-  // « Avis Claude » et « Avis ChatGPT » (TMClarte).
-  if (b.busy || (g && g.busy)) h += '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>';
-  return h;
+  var b = TB().bgState(), g = TMAvisGPT.etat(), al = E.alertePrerequis ? E.alertePrerequis() : '';
+  return (al ? '<div class="as-status err">' + esc(al) + '</div>' : '') +   // point 460
+    TMAvisDemande.bouton('id="as-avis"', 'as-btn') +
+    '<div class="as-avis-duo">' + avisHtml('claude', 'Claude', b, 'avis-claude') + avisHtml('gpt', 'ChatGPT', g, 'avis-chatgpt') + '</div>' +
+    ((b.has && b.stale) || (g.has && g.stale) ? '<div class="as-muted">La carte a changé depuis le dernier avis : un clic en demande un nouveau.</div>' : '') +
+    (b.busy || g.busy ? '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>' : '');
 }
 // Point 146 (habillage 9, audit E15) : sans clé API, les boutons orange (payants) sont GRISÉS ; un clic dessus ouvre
 // le message habituel du bouton (clé manquante, ⚙ Paramètres → Clés API). La clé est relue au moment du clic.
-var CLE_BOUTONS = { claude: ['as-deep', 'as-gen-t', 'as-gen-t1', 'as-gen-f', 'as-gen-f1', 'as-check'], openai: ['as-gpt', 'as-img-new', 'as-img-one'], une: ['as-clarte'] };
+var CLE_BOUTONS = { claude: ['as-gen-t', 'as-gen-t1', 'as-gen-f', 'as-gen-f1', 'as-check'], openai: ['as-img-new', 'as-img-one'], une: ['as-avis'] };
 function cleDe(k) {
   var sh = S(), c = sh ? String(lsGet(sh.lsKey) || '').trim() : '', o = String(lsGet(LS_OAI) || '').trim();
   return k === 'claude' ? !!c : k === 'openai' ? !!o : !!(c || o);
@@ -452,18 +433,11 @@ function voirAvis(lequel) {
 }
 function wireDeep() {
   marquerSansCle($('as-bal'));
-  var go = $('as-deep'), see = $('as-deep-see'), stop = $('as-deep-cancel');
-  if (go) go.onclick = function () { try { (TB().startBackground || TB().analyzeCurrent)(); } catch (e) { console.warn("[TM]", e); } lastSig = ''; tick(); };
-  if (see) see.onclick = function () { voirAvis('claude'); };
-  if (stop) stop.onclick = function () { try { TB().cancel(); } catch (e) { console.warn("[TM]", e); } };
-  var dl = $('as-deep-last'), gl = $('as-gpt-last');   // point 198
-  if (dl) dl.onclick = function () { try { TB().revoir(); } catch (e) { console.warn("[TM]", e); } };
-  if (gl) gl.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.revoir(); };
-  var gg = $('as-gpt'), gs = $('as-gpt-see'), gc = $('as-gpt-cancel');
-  if (gg) gg.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.lancer(); lastSig = ''; tick(); };
-  if (gs) gs.onclick = function () { voirAvis('gpt'); };
-  if (gc) gc.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.annuler(); };
-  var cl = $('as-clarte'); if (cl) cl.onclick = function () { TMClarte.ouvrir('claude'); };
+  function au(id, f) { var x = $(id); if (x) x.onclick = function () { try { f(); } catch (e) { console.warn("[TM]", e); } }; }
+  au('as-avis', function () { TMAvisDemande.lancer(); lastSig = ''; tick(); });
+  au('as-deep-see', function () { voirAvis('claude'); }); au('as-gpt-see', function () { voirAvis('gpt'); });
+  au('as-deep-cancel', function () { TB().cancel(); }); au('as-gpt-cancel', function () { TMAvisGPT.annuler(); });
+  au('as-deep-last', function () { TB().revoir(); }); au('as-gpt-last', function () { TMAvisGPT.revoir(); });   // point 198
 }
 document.addEventListener('tm-balance-state', function () { lastSig = ''; tick(); });
 // Point 146 : jauge. Écart 0 = curseur dans la zone vert foncé du centre (« Équilibre parfait »).

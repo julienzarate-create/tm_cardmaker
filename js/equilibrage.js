@@ -181,7 +181,7 @@ function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] 
 function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
-    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'proposals'],
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'clarity', 'proposals'],
     properties: {
       cardFound: { type: 'boolean' },
       name: { type: 'string' },
@@ -204,7 +204,8 @@ function buildSchema() {
       // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js). Les anciens champs (explanation,
       // expert, composition) ne sont plus demandés ; ils restent lisibles dans les anciennes analyses de l'historique.
       synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
-      // Point 492 : Iconographie et Clarté du texte ne sont plus demandées d'office (boutons : js/avis-demande.js).
+      // Point 492 : l'Iconographie n'est pas demandée d'office (bouton : js/avis-demande.js). Point 556 : la clarté du texte l'est de nouveau.
+      clarity: TMClarte.schemaAvis(),
       // Point 159 : chaque proposition porte une action que le site sait faire.
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why', 'newCost', 'action'],
         properties: { label: { type: 'string' }, why: { type: 'string' }, newCost: nullableNum(),
@@ -282,6 +283,8 @@ function buildSystemPrompt() {
     '- Les effets sur les adversaires (retirer des plantes, des ressources) comptent peu dans l’équilibrage mais peuvent compter à 2 joueurs.',
     '',
     window.TMSynthese ? TMSynthese.consigne() : '',
+    '',
+    TMClarte.consigneAvis(),
     '',
     '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. Très court : label = 4 à 10 mots, why = une ligne de 12 mots au plus. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
     '   "action" : ce que le site doit faire sur la carte quand l’utilisateur coche la proposition (il peut en appliquer plusieurs et les annuler). Préfère toujours une proposition que le site sait faire. type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), "add" (AJOUTER une icône ou un badge absent de la carte : newKey = sa clé, delta = combien, ex. un badge Construction = tags/building, delta 1), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
@@ -460,7 +463,7 @@ function analyze(src) {
     if (src.proches) TMProches.completer(res.synthese, src.proches);   // avant sanitize : le site sait quelle carte porte chaque numéro
     res = sanitize(res);
     if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
-    st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
+    st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
     st.fromCurrent = fromCurrent; st.sig = sig; st.sigOk = sig; st.preview = preview; st.when = Date.now(); st.error = null;
     st.vu = overlayOpen();   // point 246 : vu tout de suite seulement si la fenêtre est ouverte à l'arrivée de l'avis
     saveHistory(res, preview);
@@ -521,7 +524,7 @@ function renderHistory() {
     b.onclick = function () {
       var e = readHistory()[+b.getAttribute('data-hist')]; if (!e) return;
       var res = sanitize(e.r);
-      st.preview = e.img || null; st.fromCurrent = false; st.sig = null; st.sigOk = null; st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
+      st.preview = e.img || null; st.fromCurrent = false; st.sig = null; st.sigOk = null; st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
       renderResult(res, st.calc); showStep('result'); status('Analyse du ' + new Date(e.t).toLocaleString('fr-FR') + ' rouverte.');
     };
   });
@@ -535,7 +538,7 @@ function imageFromDrop(ev) {
 }
 function analyzeFile(f) {
   st.fromCurrent = false;
-  fileB64(f).then(function (b64) { st.preview = 'data:image/jpeg;base64,' + b64; analyze({ b64: b64, text: '' }); }, function (e) { status(e.message, true); });
+  fileB64(f).then(function (b64) { st.preview = 'data:image/jpeg;base64,' + b64; analyze({ b64: b64, text: TMClarte.lexique(true) }); }, function (e) { status(e.message, true); });
 }
 function hasFiles(ev) { var t = ev.dataTransfer && ev.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, 'Files') >= 0; }
 function makeDropTarget(el, onFile) {
@@ -1162,17 +1165,11 @@ function siteSummary() {
     : 'valeur ' + n0(o.value) + ' M€ pour un prix réel de ' + n0(o.price) + ' M€ (coût imprimé + 3 d’achat)';
   return 'RÉSULTAT DU SITE (barème, déjà affiché au créateur) : ' + (v ? v + ', ' : '') + lab + ', écart ' + sgn0(o.ecart) + ' M€.';
 }
-function costOf0() { return st.cost0 !== undefined && st.cost0 !== null ? st.cost0 : (st.result ? st.result.cost : null); }
 // Point 159 (point 126) : que fait cette proposition sur la carte ? null = à faire à la main.
 function propAction(p, r) {
   var a = p.action || {}, E = TE();
   if (!st.fromCurrent || !hasCardInProgress() || !E) return null;
-  if (a.type === 'cost') {
-    var c0 = costOf0();
-    var nc = a.delta !== null && a.delta !== undefined && a.delta !== 0 && p.newCost === null ? (c0 || 0) + a.delta : p.newCost;
-    if (nc === null || nc === undefined || nc === c0 || !E.applyCost) return null;
-    return { lab: 'coût ' + Math.round(nc) + ' M€', run: function () { return E.applyCost(nc); } };
-  }
+  if (a.type === 'cost') return null;   // point 580 : le prix se change dans le panneau Équilibrage
   if (a.type === 'add' && a.newKey && E.addForBalance) {
     var q = Math.max(1, Math.round(a.delta || 1));
     return { lab: 'ajouter ' + (q > 1 ? q + ' × ' : '') + (E.elementName ? E.elementName(a.newKey) : a.newKey), run: function () { return E.addForBalance(a.newKey, q); } };
@@ -1274,7 +1271,7 @@ function renderResult(r, c, keepScroll) {
       var act = locked ? null : propAction(p, r), on = !!(st.on && st.on[i]);
       h.push('<div class="eq-prop' + (on ? ' on' : '') + '"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span><br>' +
         (act ? '<label class="eq-prop-tg"><input type="checkbox" data-eq-on="' + i + '"' + (on ? ' checked' : '') + '> ' + (on ? '✓ Appliquée : ' : 'Appliquer : ') + esc(act.lab) + '</label>'
-          : '<span class="eq-muted">' + (locked ? 'Carte modifiée depuis l’analyse : refais une analyse pour appliquer.' : p.action && p.action.type === 'none' ? 'Idée à faire à la main.' : st.fromCurrent ? 'À faire à la main (je ne trouve pas l’élément sur la carte).' : 'À faire à la main (l’analyse ne porte pas sur la carte en cours).') + '</span>') + '</div>');
+          : '<span class="eq-muted">' + (locked ? 'Carte modifiée depuis l’analyse : refais une analyse pour appliquer.' : p.action && p.action.type === 'cost' ? 'Le prix se change dans le panneau Équilibrage.' : p.action && p.action.type === 'none' ? 'Idée à faire à la main.' : st.fromCurrent ? 'À faire à la main (je ne trouve pas l’élément sur la carte).' : 'À faire à la main (l’analyse ne porte pas sur la carte en cours).') + '</span>') + '</div>');
     });
     var nAct = r.proposals.filter(function (p) { return !locked && propAction(p, r); }).length;
     if (nAct > 1 || nOn) h.push('<div class="eq-prop-all">' + (nAct > nOn ? '<button class="btn btn-g" type="button" id="eq-prop-all">✓ Tout appliquer</button> ' : '') +
@@ -1288,7 +1285,7 @@ function renderResult(r, c, keepScroll) {
   box.innerHTML = h.join('');
   if (window.TMProches) TMProches.lier(box.querySelector('.eq-claude'), r.synthese);   // point 254 : cartes nommées = liens
   if (window.TMIcone) TMIcone.brancher(box);
-  if (window.TMClarte) TMClarte.brancherSection(box, 'claude', r.clarity);
+  if (window.TMClarte) TMClarte.brancherSection(box, 'claude', r.clarity, actif);
   if (!keepScroll) showPreview(); else box.scrollTop = sc;
   // Réglages du calcul (image analysée seulement) : utilisations, badges comptés.
   box.querySelectorAll('[data-eqs]').forEach(function (b) {
@@ -1377,6 +1374,7 @@ function analyzeCurrentCard() {
   // Points 325 et 339 : les cartes officielles proches, avec leurs vraies données (les mêmes que pour l'« Avis ChatGPT »).
   var ch = window.TMProches ? TMProches.trois() : null;
   if (ch) { src.text = (src.text ? src.text + '\n\n' : '') + TMProches.consigneProches(ch); src.proches = ch; }
+  src.text += '\n\n' + TMClarte.lexique();
   // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
   try { src.b64 = currentCardB64(COTE_AVIS); } catch (e) { src.b64 = null; }
   try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }
@@ -1397,7 +1395,7 @@ function reprendreDernier() {
   if (st.result && (!st.fromCurrent || !autreCarte())) return;   // avis de cette carte, ou analyse d'une image : on n'y touche pas
   var d = TMAvisDernier.lire('claude'); if (!d) return;
   var res; try { res = sanitize(d.res); } catch (e) { return; }
-  st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {};
+  st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.uses = null; st.count = null; st.adj = {};
   try { st.calc = compute(res); } catch (e) { st.result = null; return; }
   st.fromCurrent = true; st.carte = TMAvisDernier.carteId(); st.sig = d.sig; st.sigOk = d.sig; st.preview = null; st.when = d.when; st.error = null; st.vu = true;
 }
@@ -1427,5 +1425,5 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 window.TMBalance = { COTE_AVIS: COTE_AVIS, open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
   startBackground: startBackground, texteEffet: texteEffet, cancel: cancelAnalysis, bgState: bgState, avis: function () { return st.result && st.fromCurrent && !autreCarte() ? st.result : null; }, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
-  render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
+  render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();
