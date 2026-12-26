@@ -122,7 +122,7 @@ module.exports = [
       return rend({ content: [{ type: 'text', text: JSON.stringify(o) }], usage: { input_tokens: 10, output_tokens: 10 }, model: c.model, stop_reason: 'end_turn' });
     });
     await page.evaluate(async f => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); hideStart(); TMImport.creer(f); await T.pause(400); T.deselectionner(); }, FICHES.mimetiques); await page.waitForTimeout(700);
-    const liste = () => page.evaluate(() => [...document.querySelectorAll('.zr-prop, .zr-img .lg')].map(e => e.textContent)), pret = k => page.waitForFunction(k => !TMAssist.rapide.occupe(k) && !document.querySelector('[data-zr="regen"]').disabled, k, { timeout: 15000 });
+    const liste = () => page.evaluate(() => [...document.querySelectorAll('.zr-prop, .zr-img .lg:not(.sty)')].map(e => e.textContent)), pret = k => page.waitForFunction(k => !TMAssist.rapide.occupe(k) && !document.querySelector('[data-zr="regen"]').disabled, k, { timeout: 15000 });
     // Ambiance : 5 textes sur 10 trop courts ; le site redemande les 5 puis les 3 qui manquent.
     await page.click('.zr-bloc > [data-zr="f"]'); await page.waitForSelector('#zr-consigne'); await pret('f'); const avant = await liste();
     await page.click('#zr-cons-mic'); await page.evaluate(() => __micro.dit('sur 2 lignes')); out.dicte = await page.inputValue('#zr-consigne'); await page.click('#zr-cons-mic');

@@ -1,0 +1,50 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "claire": {
+   "fenetre": 427,
+   "image": [
+    716,
+    716
+   ],
+   "lumiere": null,
+   "modele": "icônes au-dessus du texte"
+  },
+  "paysage": {
+   "fenetre": 427,
+   "image": [
+    675,
+    450
+   ],
+   "lumiere": {
+    "c": 5,
+    "l": 10
+   },
+   "modele": "icônes au-dessus du texte"
+  },
+  "portrait": {
+   "fenetre": 427,
+   "image": [
+    675,
+    1013
+   ],
+   "lumiere": {
+    "c": 6,
+    "l": 20
+   },
+   "modele": "icônes au-dessus du texte"
+  },
+  "sombre": {
+   "fenetre": 427,
+   "image": [
+    675,
+    450
+   ],
+   "lumiere": {
+    "c": 8,
+    "l": 45
+   },
+   "modele": "icônes au-dessus du texte"
+  }
+ }
+}

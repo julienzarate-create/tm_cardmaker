@@ -4,7 +4,7 @@
   "annulations": 1,
   "annule": true,
   "apres": {
-   "image": 298,
+   "image": 292,
    "textes": [
     66,
     50,
@@ -15,7 +15,7 @@
    ]
   },
   "avant": {
-   "image": 298,
+   "image": 292,
    "textes": [
     66,
     50,
@@ -35,7 +35,7 @@
       "_hmode": 1,
       "_imgH": {
        "b": -8,
-       "t": 43,
+       "t": 49,
        "tpl": "blue_normal"
       },
       "_place": 1,
@@ -64,7 +64,7 @@
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv27",
+     "id": "dragdropdiv26",
      "nom": "Cadre : Carte Bleue"
     },
     {
@@ -216,23 +216,23 @@
        "key": "(Effet : Lorsque vous jouez une carte avec un badge Plante, Animal ou Microbe, y compris celui-ci, ajoutez 1 microbe à N’IMPORTE QUELLE carte.)|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 346,
+         "by": 352,
          "cx": 414,
          "t": "(Effet : Lorsque vous jouez une carte avec un badge"
         },
         {
-         "by": 378,
+         "by": 384,
          "cx": 414,
          "t": "Plante, Animal ou Microbe, y compris celui-ci,"
         },
         {
-         "by": 410,
+         "by": 416,
          "cx": 414,
          "t": "ajoutez 1 microbe à N’IMPORTE QUELLE carte.)"
         }
        ],
        "x0": 413,
-       "y0": 346
+       "y0": 352
       },
       "_frame": {
        "dy": -3,
@@ -255,7 +255,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 346
+      "y": 352
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -318,8 +318,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 9,
-      "x": 513,
-      "y": 255
+      "x": 522,
+      "y": 258
      },
      "id": "dragdropdiv11",
      "nom": "Deux-points"
@@ -382,14 +382,14 @@
        "s": "L"
       },
       "element": "tags/plant",
-      "height": 78,
+      "height": 84,
       "name": "Plante",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
-      "width": 78,
-      "x": 180,
+      "width": 84,
+      "x": 171,
       "y": 240
      },
      "id": "dragdropdiv14",
@@ -408,10 +408,10 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 29,
-      "x": 264,
-      "y": 240
+      "x": 261,
+      "y": 243
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv16",
      "nom": "Slash"
     },
     {
@@ -430,17 +430,17 @@
       "_tagSrc": true,
       "_top": true,
       "element": "tags/animal",
-      "height": 78,
+      "height": 84,
       "name": "Animal",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
-      "width": 78,
-      "x": 299,
+      "width": 84,
+      "x": 296,
       "y": 240
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv17",
      "nom": "Animal"
     },
     {
@@ -456,10 +456,10 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 29,
-      "x": 383,
-      "y": 240
+      "x": 386,
+      "y": 243
      },
-     "id": "dragdropdiv17",
+     "id": "dragdropdiv18",
      "nom": "Slash"
     },
     {
@@ -478,17 +478,17 @@
       "_tagSrc": true,
       "_top": true,
       "element": "tags/microbe",
-      "height": 78,
+      "height": 84,
       "name": "Microbe",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
-      "width": 78,
-      "x": 418,
+      "width": 84,
+      "x": 421,
       "y": 240
      },
-     "id": "dragdropdiv18",
+     "id": "dragdropdiv19",
      "nom": "Microbe"
     },
     {
@@ -520,10 +520,10 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 539,
-      "y": 240
+      "x": 548,
+      "y": 243
      },
-     "id": "dragdropdiv19",
+     "id": "dragdropdiv20",
      "nom": "Microbe"
     },
     {
@@ -542,8 +542,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 611,
-      "y": 228
+      "x": 620,
+      "y": 231
      },
      "id": "dragdropdiv21",
      "nom": "Astérisque"

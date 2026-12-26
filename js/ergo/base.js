@@ -50,7 +50,11 @@ var SLASH_AR = 121 / 327;
 var TEXT_W = 664;                       // largeur pleine d'un cadre de texte centré en x 413
 var TAB_L = 290, TAB_R = 540;           // l'onglet FAN MADE descend au centre
 var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne
-var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 78;   // badge du corps = hauteur d'une ressource (session 2, point 17 ; 78 depuis le point 200)
+var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110;
+// Point 543 (26 décembre) : un rond de la même taille qu'un carré paraît plus petit à l'œil. Dans le corps de la carte (rangées d'action et
+// d'effet comprises) et dans les boîtes de production, un badge rond dépasse donc une ressource carrée de 8 %. La zone des badges
+// (TAG_BIG) et le prérequis ne changent pas.
+var ROND_F = 1.08, TAG_SMALL = Math.round(BODY_H * ROND_F);
 
 // Point 179 : géométrie des modèles, lue par la reconnaissance d'images de l'Analyse de série (js/reconnaissance-image.js).
 E.geo = { ART: ART, BODY_TOP: BODY_TOP, BLUE_TOP: BLUE_TOP };

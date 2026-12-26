@@ -25,7 +25,7 @@ const BILAN = { cardFound: true, name: 'x', kind: 'active', cost: 13, tags: [], 
 // Titre 3 = titre officiel (« Comète ») : le site doit l'écarter. Titre 4 = jugé passe-partout par Claude : dernier.
 const TITRES = [['Le Chant des mimes', 'Elles ont appris à chanter comme les autres'], ['Caméléons moléculaires', 'Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars'], ['Comète', 'y'], ['Technologie avancée', 'x']];
 
-// plus (facultatif) : { dessin, reel, synthese, ambiances }, ce que l'IA simulée répond de particulier (points 232, 254, 256).
+// plus (facultatif) : { dessin, reel, synthese, ambiances, codes (styles « S1 »…, point 536), nomStyle (point 538) }, ce que l'IA simulée répond de particulier (points 232, 254, 256).
 async function poserIA(page, plus = {}) {
   const journal = [], retouches = [], demandes = [], attente = { image: 0 }; let lot = 0;
   const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#35507f'; x.fillRect(0, 0, 384, 256); x.fillStyle = '#ffd257'; x.fillRect(60, 60, 90, 120); return c.toDataURL('image/png').split(',')[1]; });
@@ -46,7 +46,7 @@ async function poserIA(page, plus = {}) {
     if (/anthropic/.test(rq.url())) {
       const sch = c.output_config && c.output_config.format && c.output_config.format.schema, cles = sch ? Object.keys(sch.properties) : [];
       let o = {}, nom = cles[0];
-      if (nom === 'sujet') o = { sujet: 'x', x0: 156, y0: 234, x1: 391, y1: 703 };
+      if (nom === 'sujet') o = { sujet: 'x', x0: 156, y0: 234, x1: 391, y1: 703, ...(plus.nomStyle ? { style: plus.nomStyle } : {}) };
       else if (nom === 'classement') o = { classement: [{ numero: 2, specifique: true }, { numero: 1, specifique: true }, { numero: 3, specifique: false }, { numero: 4, specifique: false }] };
       else if (/"cardType"/.test(JSON.stringify(sch))) { o = FICHES.mimetiques; nom = 'lecture de la carte'; }
       else { o = BILAN; nom = 'avis'; }
@@ -58,7 +58,7 @@ async function poserIA(page, plus = {}) {
       lot++; const n = lot > 1 ? ' ' + lot : '';
       o = { origine: { titre: 'Bactéries mimétiques', ambiance: 'z', effet: 'e', noteTitre: 6, noteAmbiance: 4, avis: 'Le titre dit le mimétisme, pas la récolte.', ...(plus.dessin ? { dessin: plus.dessin } : {}) },
         ...(plus.reel ? { ancrage: { possible: true, explication: '' } } : {}),
-        associations: TITRES.map((t, i) => ({ ...(plus.reel ? { ancree: i === 1, reel: i === 1 ? plus.reel : '' } : {}), titre: t[0] === 'Comète' ? t[0] : t[0] + n, titreGarde: false, ambiance: plus.ambiances ? plus.ambiances[(4 * (lot - 1) + i) % plus.ambiances.length] : t[1], ambianceGardee: false, synthese: 'Chaque badge joué devient un costume.', image: { idee: 'colonie qui change de peau', description: 'a colony ' + t[0], style: 'Gravure ancienne', styleConsigne: 'old engraving' } })) };
+        associations: TITRES.map((t, i) => ({ ...(plus.reel ? { ancree: i === 1, reel: i === 1 ? plus.reel : '' } : {}), titre: t[0] === 'Comète' ? t[0] : t[0] + n, titreGarde: false, ambiance: plus.ambiances ? plus.ambiances[(4 * (lot - 1) + i) % plus.ambiances.length] : t[1], ambianceGardee: false, synthese: 'Chaque badge joué devient un costume.', image: { idee: 'colonie qui change de peau', description: 'a colony ' + t[0], style: plus.codes ? plus.codes[i] : 'Gravure ancienne', styleConsigne: 'old engraving' } })) };
       const m = c.messages[c.messages.length - 1].content;
       nom && journal.push('ChatGPT : ' + nom + (Array.isArray(m) && m.some(x => x.type === 'image_url') ? ' (avec l’image de la carte entière)' : ''));
     } else journal.push('ChatGPT : ' + nom);

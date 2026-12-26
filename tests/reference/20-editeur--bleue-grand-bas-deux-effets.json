@@ -9,7 +9,7 @@
      "_hmode": 1,
      "_imgH": {
       "b": 107,
-      "t": 192,
+      "t": 198,
       "tpl": "blue_normal"
      },
      "_place": 1,
@@ -304,7 +304,7 @@
      "type": "block",
      "width": 9,
      "x": 422,
-     "y": 454
+     "y": 457
     },
     "id": "dragdropdiv12",
     "nom": "Deux-points"
@@ -319,18 +319,18 @@
       "key": "(Effet : Lorsque vous jouez un badge Plante, gagnez 1 plante.)|28|4|Pagella|normal|normal|520|0",
       "lines": [
        {
-        "by": 544,
+        "by": 550,
         "cx": 413,
         "t": "(Effet : Lorsque vous jouez un badge"
        },
        {
-        "by": 576,
+        "by": 582,
         "cx": 413,
         "t": "Plante, gagnez 1 plante.)"
        }
       ],
       "x0": 413,
-      "y0": 544
+      "y0": 550
      },
      "_frame": {
       "dy": -3,
@@ -352,7 +352,7 @@
      "weight": "normal",
      "width": 520,
      "x": 413,
-     "y": 544
+     "y": 550
     },
     "id": "dragdropdiv13",
     "nom": "Texte d’effet (2ᵉ)"
@@ -431,8 +431,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_man": true,
      "_rowA": "umxj3ei3n367k8",
      "_sm": {
@@ -448,14 +448,14 @@
       "s": "L"
      },
      "element": "tags/plant",
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 327,
+     "width": 84,
+     "x": 321,
      "y": 438
     },
     "id": "dragdropdiv19",
@@ -490,7 +490,7 @@
      "type": "block",
      "width": 78,
      "x": 448,
-     "y": 438
+     "y": 441
     },
     "id": "dragdropdiv20",
     "nom": "Plante"

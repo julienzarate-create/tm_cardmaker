@@ -151,8 +151,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 98,
-     "x": 321,
-     "y": 282
+     "x": 324,
+     "y": 280
     },
     "id": "dragdropdiv7",
     "nom": "Action"
@@ -177,7 +177,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 373
+     "y": 371
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -233,8 +233,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 9,
-     "x": 366,
-     "y": 452
+     "x": 369,
+     "y": 451
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -258,7 +258,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 543
+     "y": 545
     },
     "id": "dragdropdiv12",
     "nom": "Texte d’effet (2ᵉ)"
@@ -290,8 +290,8 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 226,
-     "y": 266
+     "x": 229,
+     "y": 264
     },
     "id": "dragdropdiv13",
     "nom": "Titane"
@@ -323,8 +323,8 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 165,
-     "x": 436,
-     "y": 266
+     "x": 439,
+     "y": 264
     },
     "id": "dragdropdiv14",
     "nom": "Flotteur"
@@ -334,8 +334,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ei3n367k8",
      "_sm": {
       "g": "",
@@ -350,15 +350,15 @@
       "s": "L"
      },
      "element": "tags/jovian",
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 271,
-     "y": 436
+     "width": 84,
+     "x": 268,
+     "y": 432
     },
     "id": "dragdropdiv16",
     "nom": "Jovien"
@@ -390,8 +390,8 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 392,
-     "y": 436
+     "x": 395,
+     "y": 435
     },
     "id": "dragdropdiv17",
     "nom": "Flotteur"

@@ -326,7 +326,7 @@
         var c = document.createElement('canvas'); c.width = Math.round(sw); c.height = Math.round(sh);
         c.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height); url = c.toDataURL('image/png');
       }
-      var it = { id: uid(), url: url, fr: l._artIdea || 'Illustration actuelle de la carte', prompt: l._artPrompt || '', style: null, styles: [], importe: !l._artPrompt, styleLib: l._artPrompt ? '' : 'Image de la carte' };
+      var it = { id: uid(), url: url, fr: l._artIdea || 'Illustration actuelle de la carte', prompt: l._artPrompt || '', style: null, styles: [], nomStyle: l._artStyle || '', importe: !l._artPrompt, styleLib: l._artPrompt ? '' : 'Image de la carte' };
       if (l._brouillon) it.q = BROUILLON;
       etatDepuisCouche(it, l);
       l._atlId = it.id;
@@ -795,31 +795,35 @@
     });
   }
   // Point 260 : « Modifier l'illustration » depuis la zone à droite de la carte (js/zone-rapide.js), sans ouvrir la fenêtre.
-  // o = { texte, style (identifiant ou null), zero }. zero = nouvelle image d'après la description ; sinon l'image de la carte est
-  // corrigée. Rend { avant, apres } (images de l'Atelier, avant = null sans illustration) ; l'erreur porte un message clair.
+  // o = { texte, styles (identifiants), zero }. Point 537 : plusieurs styles = une image par style, d'un coup. zero = nouvelle image d'après la description ; sinon l'image de la carte est
+  // corrigée. Rend { avant, apres, toutes, manque } (images de l'Atelier, avant = null sans illustration, apres = la première, toutes = une par
+  // style, manque = message si certaines ont échoué) ; l'erreur porte un message clair.
   function retoucherCarte(o) {
-    var a = A(), l = window.TMErgo && TMErgo.artLayer(), zero = !!o.zero || !l, txt = String(o.texte || '').trim();
+    var a = A(), l = window.TMErgo && TMErgo.artLayer(), zero = !!o.zero || !l, txt = String(o.texte || '').trim(), choix = (o.styles || []).slice();
     if (!a.keyOai()) { a.openKeys(); return Promise.reject(new Error('Ajoute ta clé API OpenAI dans Paramètres.')); }
     if (l) ouvrirCouche(Object.keys(aLayers).filter(function (k) { return aLayers[k] === l; })[0]); else open(null);
     $('atl-overlay').classList.add('hidden');
     if (ST.busy) return Promise.reject(new Error('L’Atelier d’images travaille déjà : attends la fin.'));
-    var base = l ? ST.cur : null, etat = ST, p;
+    var base = l ? ST.cur : null, etat = ST, avant = ST.hist.slice(), p;
     if (zero) {
-      var sty = o.style || { nom: 'Style libre', consigne: 'the art style that best serves this scene' };
-      var pr = (txt ? 'Card illustration. Scene (the description may be written in French): ' + txt : sansStyle(base || {})) + '. Art style: ' + a.styleText(sty) + '. ' + regles();
-      p = serie(1, 'OpenAI dessine la nouvelle image (20 secondes)…', function () { return a.drawOne(a.keyOai(), pr); }, function () { return { fr: txt || (base && base.fr) || '', prompt: pr, style: sty }; });
+      var stys = choix.length ? choix : [{ nom: 'Style libre', consigne: 'the art style that best serves this scene' }];
+      var pr = function (sty) { return (txt ? 'Card illustration. Scene (the description may be written in French): ' + txt : sansStyle(base || {})) + '. Art style: ' + a.styleText(sty) + '. ' + regles(); };
+      p = serie(stys.length, stys.length > 1 ? 'OpenAI dessine ' + stys.length + ' images, une par style (20 secondes)…' : 'OpenAI dessine la nouvelle image (20 secondes)…', function (i) { return a.drawOne(a.keyOai(), pr(stys[i])); },
+        function (url, i) { return { fr: txt || (base && base.fr) || '', prompt: pr(stys[i]), style: stys[i] }; });
     } else {
-      // Même moteur que « Modifier cette image » : une seule image ; les styles cochés de l'Atelier sont remis aussitôt.
-      var g = { styles: ST.s.styles, nb: ST.nb };
-      ST.zone = null; ST.modif = txt || 'change only the art style'; ST.s.styles = o.style ? [o.style] : []; ST.nb = 1;
-      try { p = modifier(); } finally { ST.s.styles = g.styles; ST.nb = g.nb; }
+      // Même moteur que « Modifier cette image » : une image par style ; les styles cochés de l'Atelier sont remis aussitôt.
+      var g = { styles: ST.s.styles, nb: ST.nb, mix: ST.s.mix };
+      ST.zone = null; ST.modif = txt || 'change only the art style'; ST.s.styles = choix; ST.s.mix = false; ST.nb = 1;
+      try { p = modifier(); } finally { ST.s.styles = g.styles; ST.nb = g.nb; ST.s.mix = g.mix; }
     }
     return p.then(function (ok) {
-      if (!ok) throw new Error($('atl-status').textContent || 'Aucune image reçue.');
-      var it = etat.cur, t = a.artSize().split('x'), r = l ? Number(l.swidth) / Number(l.sheight) : 0;
+      var dit = $('atl-status').textContent, toutes = etat.hist.filter(function (x) { return avant.indexOf(x) < 0; });
+      if (!toutes.length) throw new Error(dit || 'Aucune image reçue.');
+      toutes.sort(function (x, y) { return choix.indexOf(x.style) - choix.indexOf(y.style); });   // dans l'ordre des styles choisis
+      var t = a.artSize().split('x'), r = l ? Number(l.swidth) / Number(l.sheight) : 0;
       // Image corrigée : même cadrage (si elle a les mêmes proportions) et mêmes réglages de lumière que celle d'avant.
-      if (!zero && base) { if (base.lum) it.lum = { l: base.lum.l, c: base.lum.c, v: base.lum.v }; if (base.cad && Math.abs(r / (t[0] / t[1]) - 1) < 0.03) it.cad = { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy }; }
-      return { avant: base, apres: it };
+      if (!zero && base) toutes.forEach(function (it) { if (base.lum) it.lum = { l: base.lum.l, c: base.lum.c, v: base.lum.v }; if (base.cad && Math.abs(r / (t[0] / t[1]) - 1) < 0.03) it.cad = { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy }; });
+      return { avant: base, apres: toutes[0], toutes: toutes, manque: ok ? '' : dit };
     });
   }
   // ---------- « Améliorer cette image » (point 491) ----------
@@ -840,7 +844,7 @@
       return editer(A().keyOai(), it, AFFINER + (st ? ' Art style: ' + st + '.' : ''), { q: q, taille: r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024' });
     });
   }
-  function ficheFinie(base) { return { fr: base.fr || '', prompt: base.prompt, style: base.style, styles: base.styles, sujet: base.sujet, cad: base.cad ? { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy } : undefined, lum: base.lum ? { l: base.lum.l || 0, c: base.lum.c || 0, v: base.lum.v || 0 } : undefined }; }
+  function ficheFinie(base) { return { fr: base.fr || '', prompt: base.prompt, style: base.style, styles: base.styles, nomStyle: base.nomStyle, sujet: base.sujet, cad: base.cad ? { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy } : undefined, lum: base.lum ? { l: base.lum.l || 0, c: base.lum.c || 0, v: base.lum.v || 0 } : undefined }; }
   function affiner(q) {
     var base = ST.cur; q = q === 'high' ? 'high' : 'medium';
     if (!cle() || !base || ST.busy || logo()) return Promise.resolve(false);
@@ -1275,7 +1279,7 @@
       function (url, i) {
         var sty = jobs[i];
         return { fr: (base.fr || '') + ' (modifiée : ' + txt + ')', prompt: sansStyle(base) + '. Changes: ' + txt + '.' + (sty ? ' Art style: ' + a.stylesText(sty) + '.' : st0 ? ' Art style: ' + st0 + '.' : '') + ' ' + regles(),
-          style: sty ? sty[0] : base.style, styles: sty || base.styles };
+          style: sty ? sty[0] : base.style, styles: sty || base.styles, nomStyle: sty ? '' : base.nomStyle };
       }, null, q).then(fini);
   }
   function discuHtml() {

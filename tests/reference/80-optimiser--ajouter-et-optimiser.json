@@ -38,7 +38,7 @@
    "illustration": {
     "centree": false,
     "luminosite": {
-     "c": 2,
+     "c": 3,
      "l": -19
     }
    },
@@ -59,6 +59,10 @@
    "◀",
    "Proposition 1/4",
    "▶",
+   "Titre",
+   "Texte d’ambiance",
+   "Image",
+   "Style graphique : Gravure ancienne",
    "Chaque badge joué devient un costume.",
    "Brouillon Elle te plaît ?",
    "Améliorer cette image",
@@ -93,7 +97,7 @@
     "centree": true,
     "luminosite": {
      "c": 20,
-     "l": 9
+     "l": 10
     },
     "sujet": [
      0.156,
@@ -135,7 +139,7 @@
     "centree": true,
     "luminosite": {
      "c": 20,
-     "l": 9
+     "l": 10
     },
     "sujet": [
      0.156,

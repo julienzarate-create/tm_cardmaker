@@ -8,8 +8,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejnuyetg4",
      "_sm": {
       "g": "",
@@ -22,15 +22,15 @@
       "k": "umxj3ejnuyetg4",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -70,8 +70,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejof6xqjn",
      "_sm": {
       "g": "",
@@ -84,15 +84,15 @@
       "k": "umxj3ejof6xqjn",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -148,8 +148,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -327,8 +327,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejp0vd7f5",
      "_sm": {
       "g": "",
@@ -341,15 +341,15 @@
       "k": "umxj3ejp0vd7f5",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -389,8 +389,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejplkyoux",
      "_sm": {
       "g": "",
@@ -403,15 +403,15 @@
       "k": "umxj3ejplkyoux",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -546,8 +546,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -710,7 +710,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejm3c0tm",
       "n": 1,
@@ -720,15 +720,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Animal en votre possession.)",
     "effets": [],
@@ -768,7 +768,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejmovs70",
       "n": 1,
@@ -778,15 +778,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Animal en votre possession.)",
     "effets": [],
@@ -871,8 +871,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ei5lks5mq",
      "_sm": {
       "g": "",
@@ -885,15 +885,15 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 272
+     "width": 84,
+     "x": 269,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -933,8 +933,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ei6680fhp",
      "_sm": {
       "g": "",
@@ -947,15 +947,15 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -1011,8 +1011,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -1190,8 +1190,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ei6rdiusv",
      "_sm": {
       "g": "",
@@ -1204,15 +1204,15 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -1252,8 +1252,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ei7c0x9di",
      "_sm": {
       "g": "",
@@ -1266,15 +1266,15 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -1409,8 +1409,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -1583,7 +1583,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -1593,15 +1593,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Construction en votre possession.)",
     "effets": [],
@@ -1641,7 +1641,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -1651,15 +1651,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Construction en votre possession.)",
     "effets": [],
@@ -1744,8 +1744,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejtv4nndw",
      "_sm": {
       "g": "",
@@ -1758,15 +1758,15 @@
       "k": "umxj3ejtv4nndw",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -1806,8 +1806,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejugza1hl",
      "_sm": {
       "g": "",
@@ -1820,15 +1820,15 @@
       "k": "umxj3ejugza1hl",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -1884,8 +1884,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -2063,8 +2063,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejv13pgan",
      "_sm": {
       "g": "",
@@ -2077,15 +2077,15 @@
       "k": "umxj3ejv13pgan",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -2125,8 +2125,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejvmx6a54",
      "_sm": {
       "g": "",
@@ -2139,15 +2139,15 @@
       "k": "umxj3ejvmx6a54",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -2282,8 +2282,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -2456,7 +2456,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejs4c4c6",
       "n": 1,
@@ -2466,15 +2466,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Cité en votre possession.)",
     "effets": [],
@@ -2514,7 +2514,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejspbbd9",
       "n": 1,
@@ -2524,15 +2524,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Cité en votre possession.)",
     "effets": [],
@@ -2617,8 +2617,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.002202643171806,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eitp5l9e4",
      "_sm": {
       "g": "",
@@ -2631,15 +2631,15 @@
       "k": "umxj3eitp5l9e4",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -2679,8 +2679,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.002202643171806,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eiuatuw8m",
      "_sm": {
       "g": "",
@@ -2693,15 +2693,15 @@
       "k": "umxj3eiuatuw8m",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -2757,8 +2757,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -2936,8 +2936,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.002202643171806,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eiuvgt4q5",
      "_sm": {
       "g": "",
@@ -2950,15 +2950,15 @@
       "k": "umxj3eiuvgt4q5",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -2998,8 +2998,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.002202643171806,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eivg26o8v",
      "_sm": {
       "g": "",
@@ -3012,15 +3012,15 @@
       "k": "umxj3eivg26o8v",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -3155,8 +3155,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -3329,7 +3329,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eiryxyaa",
       "n": 1,
@@ -3339,15 +3339,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Terre en votre possession.)",
     "effets": [],
@@ -3387,7 +3387,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eisjtkny",
       "n": 1,
@@ -3397,15 +3397,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Terre en votre possession.)",
     "effets": [],
@@ -3490,8 +3490,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eizqtvmmj",
      "_sm": {
       "g": "",
@@ -3504,15 +3504,15 @@
       "k": "umxj3eizqtvmmj",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 271
+     "width": 84,
+     "x": 269,
+     "y": 268
     },
     "description": "",
     "effets": [
@@ -3552,8 +3552,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ej0bufjtc",
      "_sm": {
       "g": "",
@@ -3566,15 +3566,15 @@
       "k": "umxj3ej0bufjtc",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -3630,8 +3630,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -3809,8 +3809,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ej0woigwv",
      "_sm": {
       "g": "",
@@ -3823,15 +3823,15 @@
       "k": "umxj3ej0woigwv",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 270
+     "width": 84,
+     "x": 311,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -3871,8 +3871,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ej1hdpgnd",
      "_sm": {
       "g": "",
@@ -3885,15 +3885,15 @@
       "k": "umxj3ej1hdpgnd",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -4028,8 +4028,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -4202,7 +4202,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eixz0t3o",
       "n": 1,
@@ -4212,15 +4212,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Événement en votre possession.)",
     "effets": [],
@@ -4260,7 +4260,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eiykjcbq",
       "n": 1,
@@ -4270,15 +4270,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Événement en votre possession.)",
     "effets": [],
@@ -4363,8 +4363,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekbyvqua5",
      "_sm": {
       "g": "",
@@ -4377,15 +4377,15 @@
       "k": "umxj3ekbyvqua5",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -4425,8 +4425,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekcjtes27",
      "_sm": {
       "g": "",
@@ -4439,15 +4439,15 @@
       "k": "umxj3ekcjtes27",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -4503,8 +4503,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -4682,8 +4682,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekd4p3j4l",
      "_sm": {
       "g": "",
@@ -4696,15 +4696,15 @@
       "k": "umxj3ekd4p3j4l",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -4744,8 +4744,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekdpu7ymp",
      "_sm": {
       "g": "",
@@ -4758,15 +4758,15 @@
       "k": "umxj3ekdpu7ymp",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -4901,8 +4901,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -5075,7 +5075,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eka786kx",
       "n": 1,
@@ -5085,15 +5085,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Galactique en votre possession.)",
     "effets": [],
@@ -5133,7 +5133,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekasozsh",
       "n": 1,
@@ -5143,15 +5143,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Galactique en votre possession.)",
     "effets": [],
@@ -5236,8 +5236,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.0067567567567568,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekhz4jo75",
      "_sm": {
       "g": "",
@@ -5250,15 +5250,15 @@
       "k": "umxj3ekhz4jo75",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 79,
-     "x": 272,
-     "y": 272
+     "width": 85,
+     "x": 269,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -5298,8 +5298,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.0067567567567568,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekikjfliq",
      "_sm": {
       "g": "",
@@ -5312,15 +5312,15 @@
       "k": "umxj3ekikjfliq",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 85,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -5376,8 +5376,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 168,
+     "x": 613,
      "y": 67
     },
     "description": "",
@@ -5555,8 +5555,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.0067567567567568,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekj5ngkf4",
      "_sm": {
       "g": "",
@@ -5569,15 +5569,15 @@
       "k": "umxj3ekj5ngkf4",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 79,
-     "x": 314,
-     "y": 272
+     "width": 85,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -5617,8 +5617,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.0067567567567568,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekjqzk7re",
      "_sm": {
       "g": "",
@@ -5631,15 +5631,15 @@
       "k": "umxj3ekjqzk7re",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 85,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -5774,8 +5774,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 168,
+     "x": 613,
      "y": 67
     },
     "description": "",
@@ -5948,7 +5948,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekg8egiy",
       "n": 1,
@@ -5958,15 +5958,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 85,
+     "x": 390,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Infrastructure en votre possession.)",
     "effets": [],
@@ -6006,7 +6006,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekgt5ihp",
       "n": 1,
@@ -6016,15 +6016,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 85,
+     "x": 413,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Infrastructure en votre possession.)",
     "effets": [],
@@ -6109,8 +6109,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ej5rplxgp",
      "_sm": {
       "g": "",
@@ -6123,15 +6123,15 @@
       "k": "umxj3ej5rplxgp",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -6171,8 +6171,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ej6cpvbuf",
      "_sm": {
       "g": "",
@@ -6185,15 +6185,15 @@
       "k": "umxj3ej6cpvbuf",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -6249,8 +6249,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -6428,8 +6428,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ej6xzneun",
      "_sm": {
       "g": "",
@@ -6442,15 +6442,15 @@
       "k": "umxj3ej6xzneun",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -6490,8 +6490,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ej7ig6vo2",
      "_sm": {
       "g": "",
@@ -6504,15 +6504,15 @@
       "k": "umxj3ej7ig6vo2",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -6647,8 +6647,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -6821,7 +6821,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ej40l30e",
       "n": 1,
@@ -6831,15 +6831,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Jovien en votre possession.)",
     "effets": [],
@@ -6879,7 +6879,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ej4lp2j3",
       "n": 1,
@@ -6889,15 +6889,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Jovien en votre possession.)",
     "effets": [],
@@ -6982,8 +6982,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eko0fhmex",
      "_sm": {
       "g": "",
@@ -6996,15 +6996,15 @@
       "k": "umxj3eko0fhmex",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -7044,8 +7044,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekol1n0p2",
      "_sm": {
       "g": "",
@@ -7058,15 +7058,15 @@
       "k": "umxj3ekol1n0p2",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -7122,8 +7122,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -7301,8 +7301,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekp62s4ae",
      "_sm": {
       "g": "",
@@ -7315,15 +7315,15 @@
       "k": "umxj3ekp62s4ae",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -7363,8 +7363,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekprtq50r",
      "_sm": {
       "g": "",
@@ -7377,15 +7377,15 @@
       "k": "umxj3ekprtq50r",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -7520,8 +7520,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -7694,7 +7694,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekm9fc1p",
       "n": 1,
@@ -7704,15 +7704,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Mars en votre possession.)",
     "effets": [],
@@ -7752,7 +7752,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekmuqw5r",
       "n": 1,
@@ -7762,15 +7762,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Mars en votre possession.)",
     "effets": [],
@@ -7855,8 +7855,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3el02742ar",
      "_sm": {
       "g": "",
@@ -7869,15 +7869,15 @@
       "k": "umxj3el02742ar",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -7917,8 +7917,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3el0nbdkmh",
      "_sm": {
       "g": "",
@@ -7931,15 +7931,15 @@
       "k": "umxj3el0nbdkmh",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -7995,8 +7995,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -8174,8 +8174,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3el18j2x9r",
      "_sm": {
       "g": "",
@@ -8188,15 +8188,15 @@
       "k": "umxj3el18j2x9r",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -8236,8 +8236,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3el1t9i9mm",
      "_sm": {
       "g": "",
@@ -8250,15 +8250,15 @@
       "k": "umxj3el1t9i9mm",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -8393,8 +8393,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -8567,7 +8567,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekybu9vw",
       "n": 1,
@@ -8577,15 +8577,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Mercure en votre possession.)",
     "effets": [],
@@ -8625,7 +8625,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekywww8r",
       "n": 1,
@@ -8635,15 +8635,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Mercure en votre possession.)",
     "effets": [],
@@ -8728,8 +8728,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejht7rmx7",
      "_sm": {
       "g": "",
@@ -8742,15 +8742,15 @@
       "k": "umxj3ejht7rmx7",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 272
+     "width": 84,
+     "x": 269,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -8790,8 +8790,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejie9sl7f",
      "_sm": {
       "g": "",
@@ -8804,15 +8804,15 @@
       "k": "umxj3ejie9sl7f",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -8868,8 +8868,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -9047,8 +9047,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejiz0oqf1",
      "_sm": {
       "g": "",
@@ -9061,15 +9061,15 @@
       "k": "umxj3ejiz0oqf1",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -9109,8 +9109,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejjka091y",
      "_sm": {
       "g": "",
@@ -9123,15 +9123,15 @@
       "k": "umxj3ejjka091y",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -9266,8 +9266,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -9430,7 +9430,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejg2syth",
       "n": 1,
@@ -9440,15 +9440,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Microbe en votre possession.)",
     "effets": [],
@@ -9488,7 +9488,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejgne0od",
       "n": 1,
@@ -9498,15 +9498,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Microbe en votre possession.)",
     "effets": [],
@@ -9591,8 +9591,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eku162kl9",
      "_sm": {
       "g": "",
@@ -9605,15 +9605,15 @@
       "k": "umxj3eku162kl9",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -9653,8 +9653,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekumdx0z5",
      "_sm": {
       "g": "",
@@ -9667,15 +9667,15 @@
       "k": "umxj3ekumdx0z5",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -9731,8 +9731,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -9910,8 +9910,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekv7a6zol",
      "_sm": {
       "g": "",
@@ -9924,15 +9924,15 @@
       "k": "umxj3ekv7a6zol",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -9972,8 +9972,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ekvshmw9i",
      "_sm": {
       "g": "",
@@ -9986,15 +9986,15 @@
       "k": "umxj3ekvshmw9i",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -10129,8 +10129,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -10303,7 +10303,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eksaz8fo",
       "n": 1,
@@ -10313,15 +10313,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Lune en votre possession.)",
     "effets": [],
@@ -10361,7 +10361,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eksvssew",
       "n": 1,
@@ -10371,15 +10371,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Lune en votre possession.)",
     "effets": [],
@@ -10464,8 +10464,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eli58h3lc",
      "_sm": {
       "g": "",
@@ -10478,15 +10478,15 @@
       "k": "umxj3eli58h3lc",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -10526,8 +10526,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eliqx5e4x",
      "_sm": {
       "g": "",
@@ -10540,15 +10540,15 @@
       "k": "umxj3eliqx5e4x",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -10604,8 +10604,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -10783,8 +10783,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eljby74ix",
      "_sm": {
       "g": "",
@@ -10797,15 +10797,15 @@
       "k": "umxj3eljby74ix",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -10845,8 +10845,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eljwkkha1",
      "_sm": {
       "g": "",
@@ -10859,15 +10859,15 @@
       "k": "umxj3eljwkkha1",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -11002,8 +11002,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -11176,7 +11176,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3elgef257",
       "n": 1,
@@ -11186,15 +11186,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge différent que vous avez en jeu.)",
     "effets": [],
@@ -11234,7 +11234,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3elgzxp1p",
       "n": 1,
@@ -11244,15 +11244,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge différent que vous avez en jeu.)",
     "effets": [],
@@ -11337,8 +11337,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3elc4jwezi",
      "_sm": {
       "g": "",
@@ -11351,15 +11351,15 @@
       "k": "umxj3elc4jwezi",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -11399,8 +11399,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3elcplq7la",
      "_sm": {
       "g": "",
@@ -11413,15 +11413,15 @@
       "k": "umxj3elcplq7la",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -11477,8 +11477,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -11656,8 +11656,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3elda8chp5",
      "_sm": {
       "g": "",
@@ -11670,15 +11670,15 @@
       "k": "umxj3elda8chp5",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -11718,8 +11718,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eldvdo9g8",
      "_sm": {
       "g": "",
@@ -11732,15 +11732,15 @@
       "k": "umxj3eldvdo9g8",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -11875,8 +11875,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -12049,7 +12049,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eladld5q",
       "n": 1,
@@ -12059,15 +12059,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Planète en votre possession.)",
     "effets": [],
@@ -12107,7 +12107,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3elayp859",
       "n": 1,
@@ -12117,15 +12117,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Planète en votre possession.)",
     "effets": [],
@@ -12210,8 +12210,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejbsg3swa",
      "_sm": {
       "g": "",
@@ -12224,15 +12224,15 @@
       "k": "umxj3ejbsg3swa",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -12272,8 +12272,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejcd4kld3",
      "_sm": {
       "g": "",
@@ -12286,15 +12286,15 @@
       "k": "umxj3ejcd4kld3",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -12350,8 +12350,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -12529,8 +12529,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejcyrobhs",
      "_sm": {
       "g": "",
@@ -12543,15 +12543,15 @@
       "k": "umxj3ejcyrobhs",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -12591,8 +12591,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejdjldgme",
      "_sm": {
       "g": "",
@@ -12605,15 +12605,15 @@
       "k": "umxj3ejdjldgme",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -12748,8 +12748,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -12922,7 +12922,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eja13iwu",
       "n": 1,
@@ -12932,15 +12932,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Plante en votre possession.)",
     "effets": [],
@@ -12980,7 +12980,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejam6wb0",
       "n": 1,
@@ -12990,15 +12990,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Plante en votre possession.)",
     "effets": [],
@@ -13083,8 +13083,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3einojtgin",
      "_sm": {
       "g": "",
@@ -13097,15 +13097,15 @@
       "k": "umxj3einojtgin",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 271
+     "width": 84,
+     "x": 269,
+     "y": 268
     },
     "description": "",
     "effets": [
@@ -13145,8 +13145,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eio96hy6h",
      "_sm": {
       "g": "",
@@ -13159,15 +13159,15 @@
       "k": "umxj3eio96hy6h",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -13223,8 +13223,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -13402,8 +13402,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eioujswsd",
      "_sm": {
       "g": "",
@@ -13416,15 +13416,15 @@
       "k": "umxj3eioujswsd",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 270
+     "width": 84,
+     "x": 311,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -13464,8 +13464,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eipf9bmcr",
      "_sm": {
       "g": "",
@@ -13478,15 +13478,15 @@
       "k": "umxj3eipf9bmcr",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -13621,8 +13621,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -13795,7 +13795,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eilxxa82",
       "n": 1,
@@ -13805,15 +13805,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Énergie en votre possession.)",
     "effets": [],
@@ -13853,7 +13853,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eimiw0r2",
       "n": 1,
@@ -13863,15 +13863,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Énergie en votre possession.)",
     "effets": [],
@@ -13956,8 +13956,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3el63nbs5s",
      "_sm": {
       "g": "",
@@ -13970,15 +13970,15 @@
       "k": "umxj3el63nbs5s",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -14018,8 +14018,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3el6od77vt",
      "_sm": {
       "g": "",
@@ -14032,15 +14032,15 @@
       "k": "umxj3el6od77vt",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -14096,8 +14096,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -14275,8 +14275,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3el79h2tt9",
      "_sm": {
       "g": "",
@@ -14289,15 +14289,15 @@
       "k": "umxj3el79h2tt9",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -14337,8 +14337,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3el7u9697y",
      "_sm": {
       "g": "",
@@ -14351,15 +14351,15 @@
       "k": "umxj3el7u9697y",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -14494,8 +14494,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -14668,7 +14668,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3el4cejem",
       "n": 1,
@@ -14678,15 +14678,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Radioactif en votre possession.)",
     "effets": [],
@@ -14726,7 +14726,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3el4x0g3w",
       "n": 1,
@@ -14736,15 +14736,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Radioactif en votre possession.)",
     "effets": [],
@@ -14829,8 +14829,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eihnlh0w6",
      "_sm": {
       "g": "",
@@ -14843,15 +14843,15 @@
       "k": "umxj3eihnlh0w6",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 272
+     "width": 84,
+     "x": 269,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -14891,8 +14891,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eii839m1e",
      "_sm": {
       "g": "",
@@ -14905,15 +14905,15 @@
       "k": "umxj3eii839m1e",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -14969,8 +14969,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -15148,8 +15148,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eiit51pmm",
      "_sm": {
       "g": "",
@@ -15162,15 +15162,15 @@
       "k": "umxj3eiit51pmm",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -15210,8 +15210,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eijey7bbg",
      "_sm": {
       "g": "",
@@ -15224,15 +15224,15 @@
       "k": "umxj3eijey7bbg",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -15367,8 +15367,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -15531,7 +15531,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eifwn417",
       "n": 1,
@@ -15541,15 +15541,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Science en votre possession.)",
     "effets": [],
@@ -15589,7 +15589,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eighv0g3",
       "n": 1,
@@ -15599,15 +15599,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Science en votre possession.)",
     "effets": [],
@@ -15692,8 +15692,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eibmvggnh",
      "_sm": {
       "g": "",
@@ -15706,15 +15706,15 @@
       "k": "umxj3eibmvggnh",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -15754,8 +15754,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eic7zt1nn",
      "_sm": {
       "g": "",
@@ -15768,15 +15768,15 @@
       "k": "umxj3eic7zt1nn",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -15832,8 +15832,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -16011,8 +16011,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eicsupr0y",
      "_sm": {
       "g": "",
@@ -16025,15 +16025,15 @@
       "k": "umxj3eicsupr0y",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -16073,8 +16073,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3eiddhzkx0",
      "_sm": {
       "g": "",
@@ -16087,15 +16087,15 @@
       "k": "umxj3eiddhzkx0",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -16230,8 +16230,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -16404,7 +16404,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ei9vg3oc",
       "n": 1,
@@ -16414,15 +16414,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Espace en votre possession.)",
     "effets": [],
@@ -16462,7 +16462,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3eiag49iv",
       "n": 1,
@@ -16472,15 +16472,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Espace en votre possession.)",
     "effets": [],
@@ -16565,8 +16565,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ejzwpk8kl",
      "_sm": {
       "g": "",
@@ -16579,15 +16579,15 @@
       "k": "umxj3ejzwpk8kl",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -16627,8 +16627,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ek0hb1fqr",
      "_sm": {
       "g": "",
@@ -16641,15 +16641,15 @@
       "k": "umxj3ek0hb1fqr",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -16705,8 +16705,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -16884,8 +16884,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ek1249p2y",
      "_sm": {
       "g": "",
@@ -16898,15 +16898,15 @@
       "k": "umxj3ek1249p2y",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -16946,8 +16946,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ek1nibysq",
      "_sm": {
       "g": "",
@@ -16960,15 +16960,15 @@
       "k": "umxj3ek1nibysq",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -17103,8 +17103,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -17277,7 +17277,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejy5t08d",
       "n": 1,
@@ -17287,15 +17287,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Vénus en votre possession.)",
     "effets": [],
@@ -17335,7 +17335,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejyqfl40",
       "n": 1,
@@ -17345,15 +17345,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Vénus en votre possession.)",
     "effets": [],
@@ -17438,8 +17438,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ek5xlqwnv",
      "_sm": {
       "g": "",
@@ -17452,15 +17452,15 @@
       "k": "umxj3ek5xlqwnv",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 272,
-     "y": 273
+     "width": 84,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -17500,8 +17500,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ek6ip4dp4",
      "_sm": {
       "g": "",
@@ -17514,15 +17514,15 @@
       "k": "umxj3ek6ip4dp4",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 475,
-     "y": 257
+     "width": 84,
+     "x": 476,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -17578,8 +17578,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -17757,8 +17757,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ek73hnx5t",
      "_sm": {
       "g": "",
@@ -17771,15 +17771,15 @@
       "k": "umxj3ek73hnx5t",
       "s": "L"
      },
-     "height": 78,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 314,
-     "y": 272
+     "width": 84,
+     "x": 311,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -17819,8 +17819,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 78,
-     "_defW": 78,
+     "_defH": 84,
+     "_defW": 84,
      "_rowA": "umxj3ek7o7jqk6",
      "_sm": {
       "g": "",
@@ -17833,15 +17833,15 @@
       "k": "umxj3ek7o7jqk6",
       "s": "R"
      },
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 434,
-     "y": 257
+     "width": 84,
+     "x": 435,
+     "y": 285
     },
     "description": "",
     "effets": [],
@@ -17976,8 +17976,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 172,
-     "x": 611,
+     "width": 167,
+     "x": 614,
      "y": 67
     },
     "description": "",
@@ -18150,7 +18150,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ek464848",
       "n": 1,
@@ -18160,15 +18160,15 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 397,
-     "y": 718
+     "width": 84,
+     "x": 391,
+     "y": 712
     },
     "description": "(Augmentez votre production pour chaque badge Joker en votre possession.)",
     "effets": [],
@@ -18208,7 +18208,7 @@
      "_auto": false,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 15,
+     "_ry": 9,
      "_sm": {
       "g": "pbmxj3ek4r8rm4",
       "n": 1,
@@ -18218,15 +18218,15 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 72,
+     "height": 84,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 420,
-     "y": 718
+     "width": 84,
+     "x": 414,
+     "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Joker en votre possession.)",
     "effets": [],

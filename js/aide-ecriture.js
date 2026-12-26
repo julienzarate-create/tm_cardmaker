@@ -726,7 +726,7 @@ function propList(k, list, locks, fmt) {
   if (!list.length) return '';
   return list.map(function (x, i) {
     var on = !!locks && locks.indexOf(x.t) >= 0;
-    return '<div class="as-prop">' + (locks ? '<button class="lk' + (on ? ' on' : '') + '" data-lk="' + k + i + '" title="' + (on ? 'Gardée pour la prochaine série' : 'Garder (cadenas)') + '">' + (on ? '🔒' : '🔓') + '</button>' : '') + '<span class="t" data-ap="' + k + i + '" title="Cliquer pour mettre sur la carte">' + fmt(x) + '</span>' +
+    return '<div class="as-prop">' + (locks ? '<button class="lk' + (on ? ' on' : '') + '" data-lk="' + k + i + '" title="' + (on ? 'Gardée pour la prochaine série' : 'Garder (cadenas)') + '">' + (on ? '🔒' : '🔓') + '</button>' : '') + '<span class="t" data-ap="' + k + i + '" title="Cliquer pour mettre sur la carte">' + fmt(x) + '</span>' + TMPouces.html({ k: k, c: x.t }) +
       '<button class="as-btn alt as-var" data-var="' + k + i + '"' + (busy[k] ? ' disabled' : '') + ' title="10 variantes autour de celle-ci (autres angles, pas des synonymes)' + (window.TMCost ? ', environ ' + esc(TMCost.format(TMCost.moyenne(k === 't' ? 'titres' : 'ambiance'))) : '') + '">🎯</button></div>';
   }).join('') + '<div class="as-muted">Clic sur une proposition = elle va sur la carte.' + (locks ? ' 🔒 = gardée quand tu redemandes.' : '') + ' 🎯 = 10 variantes autour d’elle.</div>';
 }
@@ -961,6 +961,7 @@ function ask(kind, ct, extra, around, one) {
   } else if (kind === 'i' || kind === 'is') {
     b += extra;
   }
+  if (kind === 't' || kind === 'f') { var pouces = TMPouces.consigne([kind]); if (pouces) b += '\n' + pouces; }   // point 535
   return b;
 }
 function callClaude(kind, text) {
@@ -1067,6 +1068,7 @@ function askConsigne(k, ct, txt, lv, nb, rates) {
   if (k === 'f' && lv) b += '\nLongueur : chaque texte fait ' + longueurRegle(lv) + '. Le site mesure chaque texte et écarte ceux qui ne tiennent pas : compte les caractères.';
   if (k === 't' && lv && lv.max === 1) b += '\nChaque titre tient sur une ligne à la taille normale : 22 caractères au plus, espaces compris.';
   if (rates.length) b += '\nEssais précédents écartés, mauvaise longueur : ' + rates.map(function (x) { return '« ' + x + ' » (' + (k === 'f' ? flavorLines(x) + ' ligne' + (flavorLines(x) > 1 ? 's' : '') + ', ' : '') + x.length + ' caractères)'; }).join(' ; ') + '.';
+  var pouces = TMPouces.consigne([k]); if (pouces) b += '\n' + pouces;
   b += '\nDéjà proposés (refusés par l’auteur) : n’en reprends aucun, sauf si la consigne demande de repartir de l’un d’eux : ' + dejaVus(k).concat(rates).join(k === 't' ? ' ; ' : ' | ');
   if (k === 't' && ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
   if (k === 'f' && ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
@@ -1319,6 +1321,8 @@ function styleOf(v) {
 }
 function styleName(v) { return styleOf(v)[0]; }
 function styleText(v) { return styleOf(v)[1]; }
+// Point 538 : nom du style d'une image, '' s'il n'est pas connu (image importée, style jamais nommé).
+function nomDuStyle(it) { return it.nomStyle || (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : it.style != null ? styleName(it.style) : ''); }
 // Plusieurs styles cochés pour UNE image : la consigne les mélange.
 function stylesText(list) {
   list = (list || []).filter(function (x) { return x != null; });
@@ -1511,7 +1515,7 @@ function imagesHtml() {
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
-        (it.url && it.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') + '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
+        (it.url && it.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') + (it.url ? TMPouces.html(TMPouces.image(it.fr, styleName(it.style))) : '') + '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
         (it.url && it.q === 'low' ? '<div class="as-affiner">' + (it.finit ? '<button class="as-btn as-compact" disabled>' + SPIN + 'Version finie en cours…</button>' : (it.finErr ? '<div class="as-warn">' + esc(it.finErr) + '</div>' : '') + TMAtelier.affinerHtml('data-aff-i="' + i + '" data-aff', 'as-btn as-compact', false)) + '</div>' : '') +
         (it.url ? '<br><button class="as-btn alt as-refine as-compact" data-refine="' + i + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace tout de suite l’illustration de la carte, quelle qu’elle soit, avec son sujet centré et sa luminosité réglée (Ctrl+Z pour annuler).</div>' + revoirHtml('i') + consigneHtml('i');
@@ -1943,14 +1947,18 @@ function ideesStyles(ct, nb, idees, styles, garder, consigne) {
     (nb > 1 ? 'Les ' + nb + ' dessins doivent être VRAIMENT différents : ' + nb + ' idées différentes (autre sujet, autre moment, autre point de vue), pas quatre fois le même sujet habillé autrement, et ' + nb + ' styles pertinents pour la carte. ' : '') +
     'On doit comprendre le sujet au premier coup d’œil, sur une carte tenue en main. ' + iconicRule(nb);
   if (consigne) txt += 'CONSIGNE DE L’AUTEUR, prioritaire sur tout le reste (sujet, style, cadrage) : « ' + consigne + ' ». Elle répond aux illustrations affichées en ce moment : ' +
-    IMG.items.filter(function (x) { return x.prompt; }).map(function (x, i) { return (i + 1) + ') « ' + x.fr + ' » (' + styleName(x.style) + ') : ' + x.prompt; }).join(' ') + ' Chacun des dessins la respecte vraiment. ' + consignesAvant('i', consigne) +
+    IMG.items.filter(function (x) { return x.prompt; }).map(function (x, i) { return (i + 1) + ') « ' + x.fr + ' » (' + TMPouces.stylePourIA(styleName(x.style)) + ') : ' + x.prompt; }).join(' ') + ' Chacun des dessins la respecte vraiment. ' + consignesAvant('i', consigne) +
     'Si elle demande de garder ou de modifier une de ces illustrations, repars de sa scène ou de son style malgré les listes ci-dessous. ';
   if (dejI.length && !garder) txt += 'Ces idées ont DÉJÀ été proposées pour cette carte : n’en reprends AUCUNE, ni la même scène ni le même sujet principal, trouve des angles neufs : ' + dejI.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ';
-  if (dejS.length) txt += 'Styles déjà utilisés pour cette carte, à ne pas reprendre : ' + dejS.join(', ') + '. ';
-  txt += '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image, sans parler du style. ' + STYLE_LIBRE;
+  if (dejS.length) txt += 'Styles déjà utilisés pour cette carte, à ne pas reprendre (sauf pouce vert) : ' + dejS.map(TMPouces.stylePourIA).join(', ') + '. ';
+  var pouces = TMPouces.consigne(['i']); if (pouces) txt += '\n' + pouces;   // point 535
+  txt += '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image, sans parler du style. ';
+  // Point 536 : trois styles tirés au sort pour chaque image, l'IA prend le meilleur des trois. Avec une consigne, elle reste libre.
+  var styles = consigne ? null : TMPouces.tirage(nb);
+  txt += styles ? '\n' + styles.consigne('style', 'dessin') : STYLE_LIBRE;
   return callClaude('is', ask('is', ct, txt)).then(function (o) {
     var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) {
-      return { fr: String(x.fr || ''), prompt: String(x.prompt), style: x.styleConsigne ? { nom: String(x.style || 'Style libre'), consigne: String(x.styleConsigne) } : 'charte' };
+      return { fr: String(x.fr || ''), prompt: String(x.prompt), style: styles && x.style ? styles.lire(x.style, x.styleConsigne) : x.styleConsigne ? { nom: String(x.style || 'Style libre'), consigne: String(x.styleConsigne) } : 'charte' };
     });
     if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
     return l.slice(0, nb);
@@ -2037,7 +2045,7 @@ function useImage(it, opts) {
     var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'entiere');
     if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
     // Point 179 : l'idée et la description de l'image restent attachées à elle, pour les prochains titres et textes.
-    if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }
+    if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; var ns = nomDuStyle(it); if (ns) aLayers[ok]._artStyle = ns; }   // _artStyle : point 538, champ facultatif du RAW
     if (aLayers[ok] && it.q === 'low') aLayers[ok]._brouillon = true;   // point 491 : champ facultatif du RAW, seulement pour un brouillon
     // Point 142 : cadrage fait dans l'Atelier (déplacer, zoomer, dézoomer) appliqué tel quel sur la carte.
     if (aLayers[ok] && it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)) cadApply(aLayers[ok], it.cad);
@@ -2049,14 +2057,16 @@ function useImage(it, opts) {
     // Point 159 : chaque image posée garde un identifiant, pour que « Peaufiner » la retrouve sur la carte.
     if (!it.id) it.id = idSuite('i');
     if (aLayers[ok]) aLayers[ok]._atlId = it.id;
-    var pose = aLayers[ok];
+    var pose = aLayers[ok], lumAuto = false;
     if (opts && opts.proposition && pose && window.TMFinitions) {
       if (it.sujet) { pose._sujet = it.sujet; TMFinitions.cadrer(pose, true); }
-      if (!pose._lum) TMFinitions.luminosite(pose);
+      // Synthèse du journal (solution 3, 26 décembre) : lumière de départ calculée sur l'image elle-même (« Réglage auto »), plus de valeur
+      // poussée au maximum. « Zéro » l'annule.
+      if (!pose._lum) { TMFinitions.reglageAuto(pose); lumAuto = true; }
     }
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
-    if (opts && opts.proposition && pose && !it.sujet && !it.cad) centrerApres(it, pose);
+    if (opts && opts.proposition && pose && !it.sujet && !it.cad) centrerApres(it, pose, lumAuto);
     wst('Illustration mise sur la carte (style ' + (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : styleName(it.style)) + ').');
   };
   im.onerror = function () { wst('Image illisible.', true); };
@@ -2065,16 +2075,17 @@ function useImage(it, opts) {
 
 // E6 : une fois l'image posée, Claude repère son sujet et le site le met au milieu de la fenêtre (sauf si, pendant ce temps,
 // l'image a été déplacée à la main, remplacée, ou si on a changé de carte).
-function centrerApres(it, l) {
+function centrerApres(it, l, lumAuto) {
   if (!window.TMFinitions || /^(corporation|prelude)/.test(E.templateName() || '')) return;
-  var av = [l.x, l.y, l.width, l.height].join();
+  var av = [l.x, l.y, l.width, l.height].join(), lum0 = JSON.stringify(l._lum || 0);
   TMFinitions.localiser(it.url).then(function (s) {
     if (!s) return;
     it.sujet = s;
     var id = Object.keys(aLayers).filter(function (k) { return aLayers[k] === l || (l._atlId && aLayers[k] && aLayers[k]._atlId === l._atlId); })[0], q = id && aLayers[id];
     if (!q || [q.x, q.y, q.width, q.height].join() !== av) return;
     q._sujet = s;
-    if (TMFinitions.cadrer(q, true)) { TMFinitions.luminosite(q); drawProject(); saveToHistory(); }
+    // La lumière n'est recalculée que si c'est encore celle du réglage automatique.
+    if (TMFinitions.cadrer(q, true)) { if (lumAuto && JSON.stringify(q._lum || 0) === lum0) TMFinitions.reglageAuto(q); drawProject(); saveToHistory(); }
   }).catch(function (e) { console.warn('[TM]', e); });
 }
 
@@ -2249,7 +2260,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {

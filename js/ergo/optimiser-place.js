@@ -7,7 +7,8 @@
 //  - zone du haut (cartes bleues) : la rangée d'icônes juste sous le titre, le texte juste sous les icônes ;
 //  - zone du bas : ambiance le plus bas possible (2 lignes au plus si elle tient), description et icônes juste au-dessus,
 //    dans la disposition qui prend le moins de hauteur (icônes au-dessus, à gauche, ou empilées à la verticale) ;
-//  - puis le haut et le bas de l'illustration sont poussés jusqu'aux textes : l'image est la plus grande possible ;
+//  - puis le haut et le bas de l'illustration sont poussés vers les textes, sans dépasser la hauteur utile pour la forme de l'image
+//    (point 541, `hauteurUtile`) : au-delà, elle serait trop agrandie et coupée sur les côtés ;
 //  - les cadres orange des textes sont serrés sur le texte (C5) : ils tiennent la mise en page, Julien affine à la main.
 // Rien ne dépasse du cadre de la carte, rien ne se superpose : les courbes ci-dessous sont mesurées sur les images des modèles.
 // Champ FACULTATIF `_place` sur le calque de fond : la carte a été optimisée (« Harmoniser » défait alors cette mise en page) ;
@@ -381,6 +382,23 @@
   }
   // Point 243 : icônes répétées écrites en chiffre (« 2 [microbe] »), quand l'illustration devient trop petite.
   var IMAGE_PETITE = 270, AIR = 26;
+  // Point 541 (26 décembre) : hauteur de fenêtre UTILE d'après la forme de l'image. Sur les cartes validées de Julien, la fenêtre finit
+  // autour de 460 px ; plus haute, une image en largeur est trop agrandie et coupée sur les côtés. Paysage : 420 à 480 ; carrée : 490 ;
+  // portrait : 560. Sans illustration : comme un paysage (les images générées le sont).
+  // Au-dessus de cette hauteur, un pixel de plus ne compte presque plus : le texte sous les icônes passe alors avant le texte à côté.
+  var GAIN_TROP = 0.15, BONUS_DESSOUS = 70, DESSOUS_MIN = 400, PLUS_COTE = 40;
+  E.formeImage = function (l) {
+    l = l === undefined ? E.artLayer && E.artLayer() : l;
+    var w = l && (Number(l.swidth) || Number(l.width)), h = l && (Number(l.sheight) || Number(l.height));
+    if (!(w > 0) || !(h > 0)) return { forme: "aucune", ratio: 1.5 };
+    var a = w / h; return { forme: a >= 1.25 ? "paysage" : a > 0.85 ? "carre" : "portrait", ratio: a };
+  };
+  function hauteurUtile() {
+    var q = E.formeImage(), a = ART[E.templateName()];
+    if (q.forme === "carre") return 490;
+    if (q.forme === "portrait") return 560;
+    return Math.round(Math.max(420, Math.min(480, (a[2] - a[0]) / q.ratio * 1.06)));
+  }
   function enChiffres() {
     var fait = [];
     bodyIconIds().forEach(function (id) {
@@ -405,16 +423,21 @@
     var gx = SIDE_L; edgeRects(8).forEach(function (e) { gx = Math.max(gx, e.x + e.w); });
     var data0 = d ? String(d.data) : "", data1 = d ? aPlatSauf(d) : "", cands = [], alignJ = d && d._align && !d._alignPlace ? d._align : null;
     if (!rgs.length && !d) return null;
+    var bleue = !!BLUE_TOP[E.templateName()], utile = hauteurUtile();   // carte bleue : le haut de l'image n'est pas encore connu ici
     // Où finit une rangée d'icônes : avant la pastille PV si elle est à cette hauteur.
     function droite(y0, y1) { var c = cordeVP(y0, y1, 6), x = SIDE_R; if (c !== null) x = Math.min(x, c); rectsVP().forEach(function (q) { if (q.y < y1 && q.y + q.h > y0) x = Math.min(x, q.x - 8); }); return x; }
     function rectsIcones() { var o = []; rgs.forEach(function (g) { avecAst(g).forEach(function (id) { o.push(rectOf(L(id))); }); }); return o; }
-    function noter(nom, malus) {
+    function noter(nom, malus, sousIcones) {
       var rs = rectsIcones().concat(d ? lignes(d) : []), b = 1e9;
       rs.forEach(function (q) { b = Math.min(b, jeuBas(q)); });
       var hors = rs.some(function (q) { return q.x < SIDE_L - 6 || q.x + q.w > SIDE_R + 6 || q.x + q.w > droite(q.y, q.y + q.h) + 7; });
       if (hors) return false;
-      var n = d ? lignes(d).length : 0;
-      cands.push({ nom: nom, b: b, note: b - (malus || 0) - Math.max(0, n - 2) * 8 - Math.max(0, n - 3) * 15, ph: photo(), d: d ? { data: d.data, x: d.x, y: d.y, width: d.width, height: d.height, lineSpace: d.lineSpace, justify: d.justify, _frame: d._frame, _flow: d._flow, _align: d._align } : null });
+      var n = d ? lignes(d).length : 0, gain = b;
+      if (!bleue) {
+        var h = fenetreH(b, null), trop = Math.max(0, h - utile);
+        gain = b - trop * (1 - GAIN_TROP) + (sousIcones && h >= DESSOUS_MIN ? BONUS_DESSOUS : 0);
+      }
+      cands.push({ nom: nom, b: b, note: gain - (malus || 0) - Math.max(0, n - 2) * 8 - Math.max(0, n - 3) * 15, ph: photo(), d: d ? { data: d.data, x: d.x, y: d.y, width: d.width, height: d.height, lineSpace: d.lineSpace, justify: d.justify, _frame: d._frame, _flow: d._flow, _align: d._align } : null });
       return true;
     }
     // Texte au-dessous des icônes (ou seul), sur toute la largeur libre.
@@ -442,7 +465,7 @@
         while (y1 > 300 && droite(y1 - hBas, y1) - gx < lMax) y1 -= 4;
         poserRangees(gs, gx, droite(y1 - hBas, y1), y1, false);
       }
-      noter(nom, malus);
+      noter(nom, malus, true);
     }
     // Icônes à gauche, texte à droite.
     function acote(nom, prep, malus) {
@@ -545,7 +568,10 @@
       var aere = false, plafond = b > bMax; b = Math.min(b, bMax, plancher - 30 - (E.grisBas(290, 540) - d0.b));
       if (t === null) t = 0;
       // Icônes à gauche du texte : un peu d'air au-dessus et au-dessous du bloc (toutes les cartes de Julien), si l'image reste assez grande.
-      if (bas && bas.cote && fenetreH(b, t) - AIR >= IMAGE_PETITE + 60) { b -= AIR; aere = true; }
+      if (bas && bas.cote && fenetreH(b - d0.b, t) - AIR >= IMAGE_PETITE + 60) { b -= AIR; aere = true; }
+      // Point 541 : pas plus haute que la hauteur utile pour cette forme d'image ; la place gagnée aère le bloc du bas.
+      var enTrop = fenetreH(b - d0.b, t) - hauteurUtile() - (bas && bas.cote ? PLUS_COTE : 0);
+      if (enTrop > 0) { b -= Math.round(enTrop); aere = true; }
       // Fenêtre de l'illustration trop petite : on le dit, sans jamais réduire les textes ni les icônes (C0).
       f._imgH = { tpl: tpl, b: 0, t: 0 }; E.imgGeoSync();
       var lim = E.imgBornes(tpl);
@@ -577,7 +603,7 @@
     if (!muet) {
       drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory();
       toast(res.court ? "Place optimisée, mais il manque de la place : textes et icônes gardés à leur taille native, réduis-les à la main si besoin."
-        : "Place optimisée : textes et icônes à leur taille native, illustration la plus grande possible.");
+        : "Place optimisée : textes et icônes à leur taille native, illustration à la bonne taille pour la forme de ton image.");
     }
     return res;
   };
@@ -599,7 +625,7 @@
     var h = $("harmo-disp"); if (!h) { setTimeout(brancher, 300); return; }
     if ($("harmo-place")) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "harmo-place"; b.textContent = "Optimiser la place";
-    b.title = "Range la carte comme un infographiste : textes et icônes à leur taille native, serrés contre le titre et le bas de la carte, puis l’illustration la plus grande possible en haut et en bas. Un seul « Annuler » revient en arrière.";
+    b.title = "Range la carte comme un infographiste : textes et icônes à leur taille native, serrés contre le titre et le bas de la carte, puis l’illustration à la bonne hauteur pour la forme de ton image. Un seul « Annuler » revient en arrière.";
     b.onclick = function (e) { e.stopPropagation(); E.optimiserPlace(); };
     h.parentNode.insertBefore(b, h.nextSibling);
   }

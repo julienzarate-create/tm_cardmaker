@@ -31,7 +31,7 @@
     var W = F.W, V = F.V, sx = s[0] * iw, sy = s[1] * ih, sw = Math.max(1, (s[2] - s[0]) * iw), sh = Math.max(1, (s[3] - s[1]) * ih);
     var cx = sx + sw / 2, cy = sy + sh / 2, vx = V.x + V.w / 2, vy = V.y + V.h / 2;
     var k0 = Math.max(W.w / iw, W.h / ih), kSujet = Math.min(PART * V.w / sw, PART * V.h / sh);
-    var k = Math.max(k0, Math.min(k0 * ZOOM_MAX, kSujet));
+    var k = Math.max(k0 * zoomForme(iw / ih), Math.min(k0 * ZOOM_MAX, kSujet));
     if (s.length === 6) {
       var fx = s[4] * iw, fy = s[5] * ih, mx = sw / 2 - PART_MAX * V.w / k / 2, my = sh / 2 - PART_MAX * V.h / k / 2;
       if (mx > 0) cx = Math.max(cx - mx, Math.min(cx + mx, fx));
@@ -48,10 +48,13 @@
   function bouge(l, champ) { var p = l[champ || '_sujetPos']; return !(Array.isArray(p) && Math.abs(p[0] - l.x) < 1.5 && Math.abs(p[1] - l.y) < 1.5 && Math.abs(p[2] - l.width) < 1.5 && Math.abs(p[3] - l.height) < 1.5); }
   // force : même si l'image a été déplacée à la main (nouvelle image posée). Rend true si l'image est centrée.
   // Image sans sujet repéré, jamais déplacée à la main : la plus petite taille qui remplit la fenêtre (on voit le plus d'image possible), centrée.
+  // Point 541 : une image presque carrée part un peu plus grande (sur ses cartes validées, Julien l'agrandit de 5 à 10 %) ; les autres
+  // formes partent à la plus petite taille qui remplit la fenêtre.
+  function zoomForme(a) { return a > 0.85 && a < 1.25 ? 1.06 : 1; }
   function centrer(l) {
     if (!l || valide(l._sujet) || bouge(l, '_cadreAuto') || !(l.width > 0) || !(l.height > 0)) return false;
     var F = fenetre(); if (!F) return false;
-    var W = F.W, V = F.V, k = Math.max(W.w / l.width, W.h / l.height), w = Math.ceil(l.width * k), h = Math.ceil(l.height * k);
+    var W = F.W, V = F.V, k = Math.max(W.w / l.width, W.h / l.height) * zoomForme(l.width / l.height), w = Math.ceil(l.width * k), h = Math.ceil(l.height * k);
     l.x = Math.round(W.x + (W.w - w) / 2); l.y = Math.round(Math.min(W.y, Math.max(W.y + W.h - h, V.y + V.h / 2 - h / 2))); l.width = w; l.height = h;
     l._cadreAuto = [l.x, l.y, w, h]; return true;
   }
@@ -68,8 +71,8 @@
 
   // ---------- Claude repère le sujet ----------
   var CONSIGNE = 'Tu regardes une illustration de carte de jeu de société. Donne le rectangle qui contient le SUJET PRINCIPAL ENTIER (ce que l’œil regarde en premier : personnage, animal, objet, bâtiment, vaisseau, planète…), avec ce qu’il tient ou touche s’il fait partie de l’action. ' +
-    'Le décor (ciel, sol, paysage, foule au loin, lueurs) n’en fait pas partie. S’il y a un petit groupe qui forme le sujet, prends le groupe entier. Donne aussi le POINT D’INTÉRÊT (fx, fy) : ce que l’œil regarde en premier DANS ce sujet (le visage ou les yeux d’un être vivant, la partie qui agit d’une machine), sinon le centre du sujet. Un rectangle juste au plus serré : ni vide au-dessus, ni ombre, ni reflet, ni traînée. Coordonnées de 0 à 1000 : x de gauche à droite, y de haut en bas.';
-  var SCHEMA = { type: 'object', additionalProperties: false, required: ['sujet', 'x0', 'y0', 'x1', 'y1', 'fx', 'fy'], properties: { sujet: { type: 'string' }, x0: { type: 'number' }, y0: { type: 'number' }, x1: { type: 'number' }, y1: { type: 'number' }, fx: { type: 'number' }, fy: { type: 'number' } } };
+    'Le décor (ciel, sol, paysage, foule au loin, lueurs) n’en fait pas partie. S’il y a un petit groupe qui forme le sujet, prends le groupe entier. Donne aussi le POINT D’INTÉRÊT (fx, fy) : ce que l’œil regarde en premier DANS ce sujet (le visage ou les yeux d’un être vivant, la partie qui agit d’une machine), sinon le centre du sujet. Un rectangle juste au plus serré : ni vide au-dessus, ni ombre, ni reflet, ni traînée. "style" : le nom du style graphique de l’image, en français, 2 à 5 mots, même approximatif (« Peinture à l’huile », « Photo réaliste », « BD franco-belge »), sans nom d’artiste, de studio ni de marque. Coordonnées de 0 à 1000 : x de gauche à droite, y de haut en bas.';
+  var SCHEMA = { type: 'object', additionalProperties: false, required: ['sujet', 'x0', 'y0', 'x1', 'y1', 'fx', 'fy', 'style'], properties: { sujet: { type: 'string' }, x0: { type: 'number' }, y0: { type: 'number' }, x1: { type: 'number' }, y1: { type: 'number' }, fx: { type: 'number' }, fy: { type: 'number' }, style: { type: 'string' } } };
   function sh() { return window.TMImport && TMImport.shared; }
   function cleClaude() { var s = sh(); return s ? lsGet(s.lsKey) : null; }
   function chargerImage(src) {
@@ -81,6 +84,10 @@
     var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
     return c.toDataURL('image/jpeg', q || 0.85);
   }
+  // Point 538 : la même demande donne aussi le nom du style ; stylesVus le garde pour la session (nommer()), sans autre appel.
+  var stylesVus = {};
+  function cleImage(src) { return src.length + ':' + src.slice(-60); }
+  function nommer(src) { var k = cleImage(src); return k in stylesVus ? Promise.resolve(stylesVus[k]) : localiser(src).then(function () { return stylesVus[k] || (stylesVus[k] = ''); }); }
   // src : image (adresse data:) ; rend une promesse de [x0, y0, x1, y1] (0 à 1), ou null si Claude n'est pas joignable.
   function localiser(src, signal) {
     var s = sh(), key = cleClaude(); if (!s || !key) return Promise.resolve(null);
@@ -93,6 +100,7 @@
       if (!r.res.ok) throw new Error(s.apiErrorMessage(r.res, r.data));
       s.addStats(TMCost.appel('cadrage', model, r.data.usage));
       var j = s.extractJson((r.data.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join(''));
+      var ns = String(j.style || '').trim(); if (ns) stylesVus[cleImage(src)] = ns.charAt(0).toUpperCase() + ns.slice(1, 60);
       var b = [j.x0, j.y0, j.x1, j.y1].map(function (v) { return Math.max(0, Math.min(1, Number(v) / 1000)); });
       if (!valide(b)) return null;
       var f = [Number(j.fx) / 1000, Number(j.fy) / 1000];
@@ -168,5 +176,5 @@
     if (r.l || r.c || v) { l._lum = { l: r.l, c: r.c }; if (v) l._lum.v = v; } else delete l._lum;
     return r;
   }
-  window.TMFinitions = { reglageAuto: reglageAuto, localiser: localiser, cadrer: cadrer, luminosite: luminosite, alertes: alertes, fenetre: fenetre, rectCentre: rectCentre, reduite: reduite, chargerImage: chargerImage };
+  window.TMFinitions = { reglageAuto: reglageAuto, localiser: localiser, nommer: nommer, cadrer: cadrer, luminosite: luminosite, alertes: alertes, fenetre: fenetre, rectCentre: rectCentre, reduite: reduite, chargerImage: chargerImage };
 })();

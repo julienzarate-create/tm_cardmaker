@@ -687,10 +687,12 @@ E.arrangeProd = arrangeProd;
 // Audit F3 (15 décembre) : dans une boîte de production, chaque icône garde son rapport de taille avec une ressource,
 // comme hors de la boîte (carte × 1,33, température × 1,54, NT × 1,34…) au lieu d'être forcée à la hauteur de la ligne.
 // Les boîtes des cartes enregistrées avant ce changement (box._prodAncien, mis à l'ouverture) gardent l'ancien rangement.
-function prodHF(l, base) {
+function prodHF(l, base, dansReq) {
   var c = cat(l);
   if (c === "tiles") return PROD_TILE_IN;
   if (src(l) === "generation") return 0.8;
+  // Point 543 : badge rond un peu plus grand que la ressource carrée à côté de lui, même derrière un « / » (avant : 92 % d'une ressource).
+  if (c === "tags" && !l._inReq && !l._vpOne && !dansReq) return ROND_F;
   // Seules les icônes plus hautes qu'une ressource changent (carte, NT, paramètres globaux) ; M€, acier, plantes… gardent la hauteur de ligne.
   if (!(c === "globalparameters" || (c === "resources" && (src(l) === "card" || src(l) === "TR")))) return base;
   var o = typeof officialSize === "function" ? officialSize(l) : null;
@@ -734,7 +736,7 @@ function arrangeProd(box) {
       function tail(a, per, tg) {
         if (!per.length && tg.length && prodSign(tg[0])) a.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
         a.push({ k: "slash", w: H * SLASH_AR });
-        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; a.push(item(l, box._prodAncien ? (src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? PROD_TILE_IN : 0.92) : prodHF(l, 0.92))); });
+        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; a.push(item(l, box._prodAncien ? (src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? PROD_TILE_IN : 0.92) : prodHF(l, 0.92, inReq))); });
       }
       var fixedAll = pg.fixed.concat(ors).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
       var lineGroups = pg.groups.filter(function (g) { return g.ln !== null; }), leg = pg.groups.filter(function (g) { return g.ln === null; })[0];
@@ -746,13 +748,13 @@ function arrangeProd(box) {
         var a = []; a._row = rowKey; a._ln = k;
         var g = lineGroups.filter(function (q) { return q.ln === k; })[0];
         var its = g ? g.per : fixedAll.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; });
-        its.forEach(function (l) { put(a, l, cat(l) === "tiles" ? PROD_TILE_IN : box._prodAncien ? 1 : prodHF(l, 1)); });
+        its.forEach(function (l) { put(a, l, cat(l) === "tiles" ? PROD_TILE_IN : box._prodAncien ? 1 : prodHF(l, 1, inReq)); });
         if (g) { a._pl = true; tail(a, g.per, g.tg); }
         out.push(a);
       });
       if (leg) {
         var b2 = []; b2._row = rowKey; b2._per = true;
-        leg.per.forEach(function (l) { put(b2, l, box._prodAncien ? 1 : prodHF(l, 1)); });
+        leg.per.forEach(function (l) { put(b2, l, box._prodAncien ? 1 : prodHF(l, 1, inReq)); });
         tail(b2, leg.per, leg.tg);
         out.push(b2);
       }

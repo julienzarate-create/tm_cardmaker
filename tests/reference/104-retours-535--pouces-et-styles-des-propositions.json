@@ -1,0 +1,44 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "autreCarte": [
+   3,
+   0,
+   ""
+  ],
+  "avant": {
+   "duCatalogue": true,
+   "lignes": [
+    "Titre : - -",
+    "Texte d’ambiance : - -",
+    "Image : - -"
+   ],
+   "styleDit": true,
+   "surLaCarte": true,
+   "zoneDroite": true
+  },
+  "carteIntacte": true,
+  "change": "Texte d’ambiance : - mis",
+  "deuxieme": {
+   "ambianceRefusee": true,
+   "dejaVus": false,
+   "imageRefusee": true,
+   "styleRefuseAbsent": true,
+   "styles": 3,
+   "titreAime": true
+  },
+  "poses": [
+   "Titre : mis -",
+   "Texte d’ambiance : - mis",
+   "Image : - mis"
+  ],
+  "premiereDemande": {
+   "famillesDifferentes": 12,
+   "lots": 4,
+   "nomsCaches": true,
+   "pouces": false,
+   "styles": 12
+  },
+  "retire": "Texte d’ambiance : - -"
+ }
+}

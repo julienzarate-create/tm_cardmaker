@@ -691,6 +691,9 @@ function orderGradients() {
 function fitImageToArt(l, win) {
   var img = userImageList[l.iNum]; if (!img || !win) return;
   var iw = img.width || l.swidth, ih = img.height || l.sheight;
+  // Point 541 : une image cadrée par le site le reste quand le modèle change (sinon elle passait pour « déplacée à la main » et
+  // « Optimiser la place » ne la recadrait plus).
+  var suit = ["_cadreAuto", "_sujetPos"].filter(function (c) { var p = l[c]; return Array.isArray(p) && [l.x, l.y, l.width, l.height].every(function (v, i) { return Math.abs(v - p[i]) < 1.5; }); });
   // Session 7, point 219 : 3 px de débord de chaque côté (cachés par le cadre), comme l'image générée.
   // Point 129 (14 décembre) : l'image reste ENTIÈRE (rien n'est rogné) ; elle couvre la fenêtre, centrée, et le cadre
   // cache ce qui dépasse : la déplacer ou la zoomer fait voir le reste.
@@ -698,6 +701,7 @@ function fitImageToArt(l, win) {
   var dw = Math.round(iw * r2), dh = Math.round(ih * r2);
   l.x = Math.round(win[0] - B + (ww - dw) / 2); l.y = Math.round(win[1] - B + (wh - dh) / 2); l.width = dw; l.height = dh;
   l.sx = 0; l.sy = 0; l.swidth = iw; l.sheight = ih; l._art = true;
+  suit.forEach(function (c) { l[c] = [l.x, l.y, l.width, l.height]; });
 }
 E.afterAddImage = function (id) {
   var l = L(id); if (!l) return;
