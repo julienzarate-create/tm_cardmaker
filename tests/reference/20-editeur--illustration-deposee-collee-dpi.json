@@ -46,6 +46,12 @@
     {
      "calque": {
       "_art": true,
+      "_cadreAuto": [
+       76,
+       163,
+       675,
+       506
+      ],
       "alpha": 100,
       "filename": "illustration déposée",
       "height": 506,

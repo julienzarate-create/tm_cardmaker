@@ -129,7 +129,11 @@ function installRecorder() {
     var k = ev.key, mod = ev.ctrlKey || ev.metaKey;
     if (mod && /^[zyvcdsa]$/i.test(k) && !(inField && /^[vca]$/i.test(k))) { action('touche', 'Ctrl+' + k.toUpperCase()); return; }
     if (inField) return;
-    if (k === 'Delete' || k === 'Backspace' || k === 'Escape' || /^Arrow/.test(k)) action('touche', (ev.shiftKey ? 'Maj+' : '') + (ev.altKey ? 'Alt+' : '') + k);
+    if (k === 'Delete' || k === 'Backspace' || k === 'Escape' || /^Arrow/.test(k)) {
+      // Point 529 : une flèche seule dit quel calque elle déplace.
+      var g = typeof groupSelection !== 'undefined' && groupSelection && groupSelection.length > 1 ? groupSelection.length + ' calques' : typeof selectedLayerId !== 'undefined' && selectedLayerId ? layerName(selectedLayerId) : '';
+      action('touche', (ev.shiftKey ? 'Maj+' : '') + (ev.altKey ? 'Alt+' : '') + k + (g && !/Escape/.test(k) ? ' sur « ' + g + ' »' : ''));
+    }
   }, true);
   document.addEventListener('change', function (ev) {
     if (busy || !actionsOn()) return;

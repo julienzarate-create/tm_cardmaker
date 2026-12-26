@@ -591,6 +591,9 @@ function autoSaveImmediately() {
 // absent = valeurs d'office. Pas de nouvelle version.
 // Point 502 (26 décembre 2026) : champ facultatif `polices` dans la tête : [{ cle, nom, octets }], la police du titre quand ce n'est pas
 // l'officielle (js/polices-titre.js) ; absent = police officielle. Pas de nouvelle version.
+// Point 527 (26 décembre 2026) : champ facultatif base._nomCarte (nom d'une carte sans titre écrit, pour la bande et les fichiers). Pas de
+// nouvelle version. Et _cadreAuto sur le calque d'illustration : [x, y, largeur, hauteur] posés par le site (js/finitions-image.js) ; absent =
+// image jamais recadrée toute seule.
 var FORMAT_RAW = 6;
 // Point 155 : image exportée en 600 DPI.
 // Point 157 (habillage 10) : gabarit Make Playing Cards, format poker (63 × 88 mm, fond perdu de 1/8" tout autour) :

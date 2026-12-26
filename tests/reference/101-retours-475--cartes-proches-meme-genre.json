@@ -18,6 +18,7 @@
    "effet | C | Recyclon | 38",
    "effet | C | Cinématiques Interplanétaires | 30",
    "effet | C | Utopia Invest | 40",
+   "effet | C | Mining Guild | 30",
    "effet | C | Nirgal Enterprises | 30",
    "effet | C | Factorum | 37"
   ],
@@ -34,12 +35,12 @@
    "prix | A | Supercondensateurs | 4",
    "prix | P | Gouverneur de la Lune | 4",
    "prix | P | Gouverneur de Vénus | 4",
-   "effet | P | Cartel | 8",
    "effet | P | Location de Flotteurs | 3",
    "effet | P | Combinaison Anti-Radiation | 6",
-   "effet | P | Chambre du Parlement | 8",
-   "effet | P | Satellites | 10",
-   "effet | P | Nutrition en microgravité | 11"
+   "effet | P | Nutrition en microgravité | 11",
+   "effet | P | Zeppelins | 13",
+   "effet | P | Sponsors | 6",
+   "effet | P | Lourde Imposition | 3"
   ],
   "productionMC4": [
    "prix | P | Avions de Ligne | 11",
@@ -49,8 +50,8 @@
    "effet | P | Hôtels spatiaux | 12",
    "effet | P | Achat d'une Société | 10",
    "effet | P | Soutien de la Planète-Soeur | 7",
-   "effet | P | Casinos | 5",
-   "effet | P | Noctis Ville | 18"
+   "effet | P | Usine Alimentaire | 12",
+   "effet | P | Casinos | 5"
   ]
  }
 }

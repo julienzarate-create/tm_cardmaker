@@ -72,7 +72,7 @@
     else if (a === 'fermer') ouvert = null;
     else if (a === 'poser') {
       var i = Number(b.getAttribute('data-i')), x = R().liste(ouvert)[i]; if (!x) return;
-      if (R().poser(ouvert, i)) choisi[ouvert] = x;
+      if (R().poser(ouvert, i)) { choisi[ouvert] = x; ouvert = null; }   // la liste se ferme après un choix ; son bouton la rouvre
     } else if (a === 'modif') ouvert = ouvert === 'm' ? null : 'm';
     else if (a === 'modif-go') modifier();
     else if (a === 'modif-mode') M.zero = b.getAttribute('data-v') === '1';
@@ -253,7 +253,7 @@
   // laisse pas toujours de place à droite de la carte.
   function affinerBloc() {
     var l = art(), h = '', es = lesEssais();
-    if (M.affine && M.enCours === carteId()) h = '<div class="zr-alv"><span class="as-spin"></span>Version finie en cours (20 à 90 secondes)…</div>';
+    if (M.affine && M.enCours === carteId()) h = '<div class="zr-alv"><span class="as-spin"></span>Version finie en cours (20 secondes)…</div>';
     else if (l && l._brouillon) {
       h = '<div class="zr-alv"><span class="tm-brouillon">Brouillon</span> Elle te plaît ?</div>' + '<div class="zr-aff-b">' + TMAtelier.affinerHtml('data-zr="affiner" data-q', 'as-btn', !!M.enCours) + '</div>' + (affErr ? '<div class="zr-err">' + esc(affErr) + '</div>' : '');
     } else if (l) {
@@ -267,7 +267,7 @@
     p.querySelectorAll('[data-zr="modif-mode"]').forEach(function (b) { var z1 = b.getAttribute('data-v') === '1'; b.classList.toggle('on', z1 === zero); b.disabled = !z1 && !l; });
     var t = el('zr-modif-txt'), ph = zero ? 'Décris l’image que tu veux' : 'Dis ce que tu veux changer : « ajoute un rover au loin »'; if (t.placeholder !== ph) t.placeholder = ph;
     var g = q('[data-zr="modif-go"]'); g.disabled = !!M.enCours; g.classList.toggle('tm-paye', !M.enCours);
-    ecrire(g, M.enCours ? '<span class="as-spin"></span>Image en cours (20 à 60 secondes)…' : (zero ? 'Dessiner la nouvelle image' : 'Modifier l’image') + A.coutImg(1, false, !zero && !l._brouillon && l._artPrompt ? 'medium' : 'low'));
+    ecrire(g, M.enCours ? '<span class="as-spin"></span>Image en cours (20 secondes)…' : (zero ? 'Dessiner la nouvelle image' : 'Modifier l’image') + A.coutImg(1, false, !zero && !l._brouillon && l._artPrompt ? 'medium' : 'low'));
     ecrire(el('zr-modif-etat'), M.err ? '<div class="zr-err">' + esc(M.err) + '</div>' : '');
     ecrire(el('zr-modif-sty'), M.style ? esc(A.styleName(M.style)) : zero ? 'libre' : 'celui de l’image');
     var es = lesEssais();

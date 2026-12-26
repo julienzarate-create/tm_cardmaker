@@ -1,0 +1,35 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "gisement": [
+   "prix | Freyja Biodomes | 14",
+   "prix | Lava Tube Settlement | 15",
+   "effet | Commercial District | 16 | contient une bonne partie de ton effet et plus",
+   "effet | Strip Mine | 25 | contient une bonne partie de ton effet et plus",
+   "effet | Fuel Factory | 6",
+   "effet | Casinos | 5",
+   "effet | Mining Expedition | 12",
+   "effet | Cupola City | 16 | contient une bonne partie de ton effet et plus",
+   "effet | Corporate Stronghold | 11 | contient une bonne partie de ton effet et plus"
+  ],
+  "hub": [
+   "effet | Io Mining Industries | 41 | contient une bonne partie de ton effet et plus",
+   "effet | Callisto Penal Mines | 24",
+   "effet | Mining Quota | 5",
+   "effet | Ganymede Colony | 20",
+   "effet | Building Industries | 6",
+   "effet | Water Import From Europa | 25"
+  ],
+  "kickstarter": [
+   "effet | Cartel | 8 | contient ton effet et plus",
+   "effet | Miranda Resort | 12 | contient ton effet et plus",
+   "effet | Luna Metropolis | 21 | contient ton effet et plus",
+   "effet | Medical Lab | 13 | contient une bonne partie de ton effet et plus",
+   "effet | Satellites | 10 | contient une bonne partie de ton effet et plus",
+   "effet | Toll Station | 12 | contient une bonne partie de ton effet et plus",
+   "effet | Parliament Hall | 8",
+   "effet | Galilean Waystation | 15 | contient une bonne partie de ton effet et plus",
+   "effet | Sulphur Exports | 21 | contient une bonne partie de ton effet et plus"
+  ]
+ }
+}

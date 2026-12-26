@@ -1,0 +1,638 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": {
+   "calques": [
+    {
+     "calque": {
+      "_nomCarte": "Port de fusées",
+      "_t28": 1,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_art": true,
+      "_cadreAuto": [
+       76,
+       191,
+       675,
+       450
+      ],
+      "alpha": 100,
+      "filename": "illustration",
+      "height": 450,
+      "iNum": 1,
+      "params": "allimages clipimages",
+      "sheight": 200,
+      "swidth": 300,
+      "sx": 0,
+      "sy": 0,
+      "type": "embedded",
+      "width": 675,
+      "x": 76,
+      "y": 191
+     },
+     "id": "dragdropdiv1",
+     "nom": "embed1"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv2",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv4",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Gagnez 1 acier.)",
+      "_autoText": "(Gagnez 1 acier.)",
+      "_evit": -12,
+      "_evitBord": -4,
+      "color": "#000000",
+      "data": "(Gagnez 1 acier.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 564,
+      "x": 182,
+      "y": 725
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 82,
+      "_ay": 679,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_resSrc": "steel",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 78,
+      "element": "resources/steel",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 82,
+      "y": 679
+     },
+     "id": "dragdropdiv9",
+     "nom": "Acier"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 2,
+     "big": 0,
+     "cost": 0,
+     "count": 0,
+     "delta": 10,
+     "ecart": -11,
+     "exact": -1,
+     "gain": 2,
+     "gained": 2,
+     "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 2 M€",
+       "id": "dragdropdiv9",
+       "key": "steel",
+       "label": "1 acier",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2,
+       "unknown": false,
+       "v": 2,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -11,
+     "paid": 13,
+     "price": 13,
+     "redBig": 0,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 2,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv4",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "steel",
+        "label": "1 acier",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "(Gagnez 1 acier.)",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "",
+    "titleId": null
+   }
+  },
+  "numero": {
+   "caseDuNumero": "",
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_PortDeFusees"
+  },
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "_nomCarte": "Port de fusées",
+      "_t28": 1,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_art": true,
+      "_cadreAuto": [
+       76,
+       191,
+       675,
+       450
+      ],
+      "alpha": 100,
+      "filename": "illustration",
+      "height": 450,
+      "iNum": 0,
+      "params": "allimages clipimages",
+      "sheight": 200,
+      "swidth": 300,
+      "sx": 0,
+      "sy": 0,
+      "type": "embedded",
+      "width": 675,
+      "x": 76,
+      "y": 191
+     },
+     "id": "dragdropdiv1",
+     "nom": "embed0"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv2",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv4",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Gagnez 1 acier.)",
+      "_autoText": "(Gagnez 1 acier.)",
+      "_evit": -12,
+      "_evitBord": -4,
+      "color": "#000000",
+      "data": "(Gagnez 1 acier.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 564,
+      "x": 182,
+      "y": 725
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 82,
+      "_ay": 679,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_resSrc": "steel",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 78,
+      "element": "resources/steel",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 82,
+      "y": 679
+     },
+     "id": "dragdropdiv9",
+     "nom": "Acier"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 2,
+     "big": 0,
+     "cost": 0,
+     "count": 0,
+     "delta": 10,
+     "ecart": -11,
+     "exact": -1,
+     "gain": 2,
+     "gained": 2,
+     "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 2 M€",
+       "id": "dragdropdiv9",
+       "key": "steel",
+       "label": "1 acier",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2,
+       "unknown": false,
+       "v": 2,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -11,
+     "paid": 13,
+     "price": 13,
+     "redBig": 0,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 2,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv4",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "steel",
+        "label": "1 acier",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "(Gagnez 1 acier.)",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "",
+    "titleId": null
+   }
+  }
+ }
+}

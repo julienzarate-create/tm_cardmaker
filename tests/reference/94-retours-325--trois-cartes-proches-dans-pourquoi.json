@@ -6,7 +6,7 @@
    "sansCarte": [
     "Sans prérequis, comme la tienne | Améliorateurs de Virus 9 M€ | Effet : Lorsque vous jouez un badge Plante, Microbe ou Animal, y compris celui-ci, gagnez 1 plante ou ajoutez 1 ressource A CETTE CARTE",
     "À ton prix (11 M€) | Bactéries Dénitrifiantes 11 M€ | Ajoutez 3 microbes sur cette carte. Action : Ajoutez 1 microbe sur cette carte ou retirez 3 microbes de cette carte pour augmenter votre NT de 1.",
-    "Autre carte à un prix voisin | Zone Écologique 12 M€ | Nécessite que vous ayez une tuile Forêt. Placez la tuile Réserve écologique adjacente à une tuile Forêt. Effet : Lorsque vous jouez un badge Animal ou Plante, y compris ces deux-là, ajoutez 1 animal sur cette carte. 1 PV par groupe de 2 animaux sur cette carte."
+    "Autre carte à un prix voisin | Régolithophages 13 M€ | Action : Ajoutez 1 microbe sur cette carte ou retirez 2 microbes de cette carte pour augmenter l'oxygène de 1 cran."
    ],
    "une": [
     "Carte officielle la plus proche | Améliorateurs de Virus 9 M€ | e | d | 9 + 1 : 10 M€"
@@ -22,7 +22,7 @@
     "2 plantes en plus : +3 M€",
     "Bilan de la carte 1",
     "À ton prix (13 M€)",
-    "Moisissures Extrêmes 13 M€",
+    "Régolithophages 13 M€",
     "effet de la carte 2",
     "va sur n’importe quelle carte : +1 M€",
     "2 plantes en plus : +3 M€",
@@ -40,10 +40,10 @@
    "Sans prérequis elle non plus, mêmes effets à peu près :",
    "1. « Améliorateurs de Virus » (en anglais « Viral Enhancers »), 9 M€, extension Base, sans prérequis, éléments : eng_effect, tag_microbe, tag_science. Texte : Effet : When you play a plant, microbe, or an animal tag, including this, gain 1 plant or add 1 resource to THAT CARD.",
    "Prix actuel de ma carte (13 M€) :",
-   "2. « Moisissures Extrêmes » (en anglais « Extreme-Cold Fungus »), 13 M€, extension Base, prérequis : temperature -10 max, éléments : req_max, tag_microbe. Texte : La température doit être de -10°C ou moins. Action : Gagnez 1 plante ou ajoutez 2 microbes à une AUTRE carte.",
+   "2. « Régolithophages » (en anglais « Regolith Eaters »), 13 M€, extension Base, sans prérequis, éléments : eng_action, oxygen, res_here, res_microbe, tag_microbe, tag_science. Texte : Action : Ajoutez 1 microbe sur cette carte ou retirez 2 microbes de cette carte pour augmenter l'oxygène de 1 cran.",
    "Prix voisins (tu n’en gardes qu’UNE : celle dont le coût est le plus proche du prix que TU proposes, ou de mon prix si tu le gardes) :",
    "3. « Zone Écologique » (en anglais « Ecological Zone »), 12 M€, extension Base, prérequis : greeneries 1, éléments : eng_effect, req_other_min, res_animal, res_here, special_tile, tag_animal, tag_plant, vp_per_resource. Texte : Nécessite que vous ayez une tuile Forêt. Placez la tuile Réserve écologique adjacente à une tuile Forêt. Effet : Lorsque vous jouez un badge Animal ou Plante, y compris ces deux-là, ajoutez 1 animal sur cette carte. 1 PV par groupe de 2 animaux sur cette carte.",
-   "4. « Régolithophages » (en anglais « Regolith Eaters »), 13 M€, extension Base, sans prérequis, éléments : eng_action, oxygen, res_here, res_microbe, tag_microbe, tag_science. Texte : Action : Ajoutez 1 microbe sur cette carte ou retirez 2 microbes de cette carte pour augmenter l'oxygène de 1 cran.",
+   "4. « Moisissures Extrêmes » (en anglais « Extreme-Cold Fungus »), 13 M€, extension Base, prérequis : temperature -10 max, éléments : req_max, tag_microbe. Texte : La température doit être de -10°C ou moins. Action : Gagnez 1 plante ou ajoutez 2 microbes à une AUTRE carte.",
    "5. « Contrat des Terres Arables » (en anglais « Topsoil Contract »), 8 M€, extension Promo, sans prérequis, éléments : eng_effect, plants, tag_earth, tag_microbe. Texte : Effet : When you gain a microbe to ANY CARD, also gain 1 M€. Obtenez 3 plantes.",
    "6. « Réserve du Chasma d'Eos » (en anglais « Eos Chasma National Park »), 16 M€, extension Base, prérequis : temperature -12, éléments : plants, prod_megacredits, req_temperature_min, tag_building, tag_plant, vp. Texte : La température doit être de -12°C ou plus. Ajoutez 1 animal à N'IMPORTE QUELLE CARTE ANIMAL. Gagnez 3 plantes. Augmentez votre production de M€ de 2.",
    "7. « Agents de décomposition » (en anglais « Decomposers »), 5 M€, extension Base, prérequis : oxygen 3, éléments : eng_effect, req_oxygen_min, res_microbe, tag_microbe, vp_per_resource. Texte : Effet : When you play an animal, plant, or microbe tag, including this, add a microbe to this card. Nécessite au moins 3% d'oxygène. 1 PV par groupe de 3 microbes sur cette carte.",
@@ -52,7 +52,7 @@
   ],
   "lien": [
    "https://ssimeonoff.github.io/cards-list#074",
-   "https://ssimeonoff.github.io/cards-list#134",
+   "https://ssimeonoff.github.io/cards-list#033",
    "https://ssimeonoff.github.io/cards-list#X30"
   ],
   "memesCartesAuxDeux": true,
@@ -67,7 +67,7 @@
     "2 plantes en plus : +3 M€",
     "Bilan de la carte 1",
     "À ton prix (13 M€)",
-    "Moisissures Extrêmes 13 M€",
+    "Régolithophages 13 M€",
     "effet de la carte 2",
     "va sur n’importe quelle carte : +1 M€",
     "2 plantes en plus : +3 M€",
@@ -89,7 +89,7 @@
     "2 plantes en plus : +3 M€",
     "Bilan de la carte 1",
     "À ton prix (13 M€)",
-    "Moisissures Extrêmes 13 M€",
+    "Régolithophages 13 M€",
     "effet de la carte 2",
     "va sur n’importe quelle carte : +1 M€",
     "2 plantes en plus : +3 M€",

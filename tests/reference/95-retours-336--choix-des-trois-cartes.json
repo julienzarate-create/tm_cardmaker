@@ -81,27 +81,27 @@
    "liste": [
     "Robots pollinisateurs 9 M€ [oxygen 4]",
     "Herbe 11 M€ [temperature -16]",
-    "Insectes 9 M€ [oxygen 6]",
     "Buissons 10 M€ [temperature -10]",
+    "Arbres 13 M€ [temperature -4]",
     "Bruyère 6 M€ [temperature -14]",
-    "Agriculture dans la Toundra 16 M€ [temperature -6]",
+    "Agriculture 16 M€ [temperature 4]",
     "Archéobactéries 6 M€ [temperature -18 max]",
     "Recherche Écologique 21 M€"
    ],
    "moinsCher": [
     "prerequis : Robots pollinisateurs 9 M€ [oxygen 4]",
     "prix : Herbe 11 M€ [temperature -16]",
-    "propose : Insectes 9 M€ [oxygen 6]"
+    "propose : Buissons 10 M€ [temperature -10]"
    ],
    "plusCher": [
     "prerequis : Robots pollinisateurs 9 M€ [oxygen 4]",
     "prix : Herbe 11 M€ [temperature -16]",
-    "propose : Agriculture dans la Toundra 16 M€ [temperature -6]"
+    "propose : Agriculture 16 M€ [temperature 4]"
    ],
    "prixGarde": [
     "prerequis : Robots pollinisateurs 9 M€ [oxygen 4]",
     "prix : Herbe 11 M€ [temperature -16]",
-    "autre : Buissons 10 M€ [temperature -10]"
+    "autre : Arbres 13 M€ [temperature -4]"
    ],
    "requis": {
     "amount": 5,
@@ -196,7 +196,7 @@
     "Grand Convoi 36 M€",
     "(16) Psyché 31 M€",
     "Terraformation de Ganymède 33 M€",
-    "Soletta 35 M€"
+    "Astéroïde Géant 27 M€"
    ],
    "moinsCher": [
     "sans_prerequis : Énergie des Vents Solaires 11 M€",

@@ -759,7 +759,7 @@
   // Toile agrandie ×fr par l'IA (elle travaille en ×2, ×3 ou ×4, puis l'image est ramenée pile à la taille voulue).
   function agrandirToile(c, fr, scale, dire) {
     return libsUp(scale).then(function (up) {
-      var txt = 'L’IA agrandit l’image ×' + scale + ' dans ton navigateur (de quelques secondes à 1 ou 2 minutes)… ';
+      var txt = 'L’IA agrandit l’image ×' + scale + ' dans ton navigateur (quelques secondes)… ';
       dire(txt + '0 %');
       return up.upscale(c, { output: 'base64', patchSize: 64, padding: 6, awaitNextFrame: true, progress: function (p) { dire(txt + Math.round(p * 100) + ' %'); } })
         .then(function (b64) { try { up.dispose(); } catch (e) { console.warn("[TM]", e); } return charger(/^data:/.test(b64) ? b64 : 'data:image/png;base64,' + b64); });
@@ -807,7 +807,7 @@
     if (zero) {
       var sty = o.style || { nom: 'Style libre', consigne: 'the art style that best serves this scene' };
       var pr = (txt ? 'Card illustration. Scene (the description may be written in French): ' + txt : sansStyle(base || {})) + '. Art style: ' + a.styleText(sty) + '. ' + regles();
-      p = serie(1, 'OpenAI dessine la nouvelle image (20 à 60 secondes)…', function () { return a.drawOne(a.keyOai(), pr); }, function () { return { fr: txt || (base && base.fr) || '', prompt: pr, style: sty }; });
+      p = serie(1, 'OpenAI dessine la nouvelle image (20 secondes)…', function () { return a.drawOne(a.keyOai(), pr); }, function () { return { fr: txt || (base && base.fr) || '', prompt: pr, style: sty }; });
     } else {
       // Même moteur que « Modifier cette image » : une seule image ; les styles cochés de l'Atelier sont remis aussitôt.
       var g = { styles: ST.s.styles, nb: ST.nb };
@@ -844,7 +844,7 @@
   function affiner(q) {
     var base = ST.cur; q = q === 'high' ? 'high' : 'medium';
     if (!cle() || !base || ST.busy || logo()) return Promise.resolve(false);
-    return serie(1, 'OpenAI dessine la version finie du brouillon (20 à 90 secondes)…', function () { return finir(base, q); }, function () { return ficheFinie(base); }, null, q);
+    return serie(1, 'OpenAI dessine la version finie du brouillon (20 secondes)…', function () { return finir(base, q); }, function () { return ficheFinie(base); }, null, q);
   }
   // Le brouillon posé sur la carte, sans ouvrir la fenêtre. Rend { avant, apres } ; l'erreur porte un message clair.
   function affinerCarte(q) {
@@ -1202,7 +1202,7 @@
   function dessinerLots(key, m, groupes) {
     var a = A(), k = groupes.length, liste = Array.isArray(m) ? m : null;
     ST.attente = k;
-    occupe(true, k === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + k + ' images (20 à 60 secondes)…');
+    occupe(true, k === 1 ? 'OpenAI dessine l’image (20 secondes)…' : 'OpenAI dessine les ' + k + ' images (20 secondes)…');
     rendreHist();
     // Point 142.4 : image de référence de style : OpenAI part de cette image, mais n'en garde que le style.
     var refTxt = ' Use the attached image ONLY as a style reference (colour palette, brushwork, rendering, mood): do not copy its subject, characters, objects or composition; draw a completely new scene.';
@@ -1240,7 +1240,7 @@
       if (sty.length) { ST.busy = false; return dessinerLots(key, [mi], [sty]); }
       // Style inconnu (image importée ou ancienne image) : l'image elle-même sert de référence de style.
       var p = mi.prompt + '. ' + regles() + ' Use the attached image ONLY as a style reference (colour palette, brushwork, rendering, mood, line work): keep exactly the same art style, but do not copy its subject, characters, objects or composition; draw a completely different scene.';
-      return serie(1, 'OpenAI dessine une image complètement différente dans le style de l’image affichée (20 à 60 secondes)…',
+      return serie(1, 'OpenAI dessine une image complètement différente dans le style de l’image affichée (20 secondes)…',
         function () { return blobDe(base.url).then(function (b) { return editer(key, base, p, { image: b }); }); },
         function () { return { fr: mi.fr + ' (variante d’idée)', prompt: p, style: base.style, styles: base.styles, importe: base.importe, styleLib: base.importe ? 'Style de l’image importée' : base.styleLib }; });
     }, function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
@@ -1264,7 +1264,7 @@
     var key = cle(); if (!key || ST.busy) return Promise.resolve(false);
     var jobs = lotsModif(), st0 = styleDe(base), q = qualiteDe(base);
     var fini = function (ok) { if (ok !== false) { ST.discu.push(txt); ST.modif = ''; rendreCentre(); } return ok; };
-    return serie(jobs.length, jobs.length > 1 ? 'OpenAI modifie l’image dans ' + jobs.length + ' versions (20 à 60 secondes)…' : 'OpenAI modifie l’image (20 à 60 secondes)…',
+    return serie(jobs.length, jobs.length > 1 ? 'OpenAI modifie l’image dans ' + jobs.length + ' versions (20 secondes)…' : 'OpenAI modifie l’image (20 secondes)…',
       function (i) {
         var sty = jobs[i], stx = sty ? a.stylesText(sty) : st0;
         var pr = 'Edit this card illustration following this request (it may be written in French): ' + txt + '. ' +
@@ -1315,7 +1315,7 @@
         ? 'Recreate this card illustration as a high-definition picture with rich, sharp, crisp detail. Keep the same composition, framing, subjects, positions, colour palette and art style, but you may freely reinterpret small details and textures so that it looks like a true high-resolution artwork. Remove any blur, noise or pixelation. Fill any transparent border seamlessly. No text, no frame.'
         : 'Redraw this exact card illustration as a crisp high-definition version: keep exactly the same composition, framing, subjects and their positions, colours, lighting and art style; do not add or remove any element. Only recreate fine, clean, sharp detail and remove blur, noise and pixelation. Fill any transparent border seamlessly. No text, no frame.';
       return canBlob(c).then(function (b) {
-        return serie(1, 'OpenAI redessine la partie visible en haute définition (fidélité ' + (forte ? 'forte' : 'subtile') + ', 20 à 60 secondes)…',
+        return serie(1, 'OpenAI redessine la partie visible en haute définition (fidélité ' + (forte ? 'forte' : 'subtile') + ', 20 secondes)…',
           function () { return editer(key, base, pr, { image: b, q: FINIE }); },
           function () { return { fr: (base.fr || '') + ' (redessinée en HD, fidélité ' + (forte ? 'forte' : 'subtile') + ')', prompt: base.prompt, style: base.style, styles: base.styles, cad: { z: 1, dx: 0, dy: 0 }, av: { src: base.id } }; },
           function () { ST.cmp = true; ST.split = 50; }, FINIE);
@@ -1334,7 +1334,7 @@
       var sid = styleAuHasard(stylesDe(base)), stx = a.styleText(sid);
       var pr = 'Redraw this exact card illustration in a completely different art style: ' + stx + '. Keep the same subject, elements, composition, layout and framing; change only the rendering style. ' + regles();
       var redo = sansStyle(base) + '. Art style: ' + stx + '. ' + regles();
-      return serie(1, 'OpenAI redessine l’image dans le style « ' + a.styleName(sid) + ' » (20 à 60 secondes)…',
+      return serie(1, 'OpenAI redessine l’image dans le style « ' + a.styleName(sid) + ' » (20 secondes)…',
         function () { return editer(key, base, pr).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); }); },
         function () { return { fr: (base.fr || '') + ' (style ' + a.styleName(sid) + ')', prompt: redo, style: sid, styles: [sid] }; });
     }
@@ -1426,7 +1426,7 @@
       pr += ' ' + regles();
       return Promise.all([canBlob(ci), canBlob(cm)]).then(function (b) {
         var lib = act === 'enlever' ? 'élément enlevé' : act === 'garder' ? 'zone gardée, reste changé' : 'zone changée';
-        return serie(n, n === 1 ? 'OpenAI retouche la zone (20 à 60 secondes)…' : 'OpenAI fait ' + n + ' versions de la zone (20 à 60 secondes)…',
+        return serie(n, n === 1 ? 'OpenAI retouche la zone (20 secondes)…' : 'OpenAI fait ' + n + ' versions de la zone (20 secondes)…',
           function () { return editer(key, base, pr, { image: b[0], mask: b[1], q: qualiteDe(base) }); },
           function () { return { fr: (base.fr || '') + ' (' + lib + (txt ? ' : ' + txt : '') + ')', prompt: base.prompt, style: base.style, styles: base.styles }; },
           function () { ST.zone = null; if (txt) { ST.discu.push(txt); ST.modif = ''; } }, qualiteDe(base));
@@ -1441,7 +1441,7 @@
     var en = [], st = styleDe(base), forte = ST.vari === 'forte';
     var redo = sansStyle(base) + '. A strongly different interpretation of the same idea: new composition, new viewpoint, different arrangement of the elements.' + (en.length ? ' Changes: ' + en.join('; ') + '.' : '') + (st ? ' Art style: ' + st + '.' : '') + ' ' + regles();
     var sub = 'Create a subtle variation of this card illustration: same subject, composition, palette and art style; only small details change (textures, minor elements, nuances of light).' + (en.length ? ' Also: ' + en.join('; ') + '.' : '') + ' ' + regles();
-    return serie(n, 'OpenAI fait ' + (n > 1 ? n + ' variations' : 'la variation') + ' (20 à 60 secondes)…',
+    return serie(n, 'OpenAI fait ' + (n > 1 ? n + ' variations' : 'la variation') + ' (20 secondes)…',
       function () { return forte ? a.drawOne(key, redo) : editer(key, base, sub).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); }); },
       function () { return { fr: (base.fr || '') + ' (variation ' + (forte ? 'forte' : 'subtile') + ')', prompt: forte ? redo : base.prompt, style: base.style, styles: base.styles }; });
   }
@@ -1464,7 +1464,7 @@
       var pr = 'Outpainting: extend this card illustration into the transparent empty areas. Keep the existing picture exactly as it is; continue its scenery, lighting, perspective and art style seamlessly so that the result looks like one single picture. No text, no frame, no border.';
       return canBlob(c).then(function (b) {
         ST.remplit = true; rendreCentre();
-        return serie(1, 'OpenAI prolonge l’image dans les zones vides (20 à 60 secondes)…',
+        return serie(1, 'OpenAI prolonge l’image dans les zones vides (20 secondes)…',
           function () { return editer(key, base, pr, { image: b, mask: b, q: qualiteFin(base) }); },
           function () { return { fr: (base.fr || '') + ' (prolongée)', prompt: base.prompt, style: base.style, styles: base.styles, cad: { z: 1, dx: 0, dy: 0 } }; }, null, qualiteFin(base));
       });
@@ -1543,7 +1543,7 @@
     occupe(true, 'Recherche de motifs tirés du nom…');
     var auto = picks.some(function (p) { return !p.symbol; });
     return (auto && a.logoConcepts ? a.logoConcepts(ST.name, n, ct, want, avoid) : Promise.resolve([])).then(function (cs) {
-      status(n === 1 ? 'OpenAI dessine le logo (20 à 60 secondes)…' : 'OpenAI dessine ' + n + ' logos d’univers différents (20 à 60 secondes)…');
+      status(n === 1 ? 'OpenAI dessine le logo (20 secondes)…' : 'OpenAI dessine ' + n + ' logos d’univers différents (20 secondes)…');
       var calls = picks.map(function (p, i) {
         var cc = cs[i] || {}, pr = a.logoPrompt(ST.name, ST.withName, ct, p, '', { want: want, avoid: avoid, motif: cc.motif, lien: cc.lien, rang: i });
         var lib = (cc.lien ? cc.lien + ' · ' : '') + a.logoLib(p);
@@ -1572,7 +1572,7 @@
     var cEdit = 'Edit this corporation logo like a professional graphic designer would after client feedback. Keep the same concept and overall style, and apply these requests (they may be written in French): ' + en.join('; ') + '. ' + keepTxt + 'Transparent background, only the logo itself.';
     var cRedo = (base.prompt || '') + ' Client feedback to apply (may be in French): ' + en.join('; ') + '. ' + keepTxt;
     ST.chat.push({ toi: true, txt: libs.join(', ') });
-    occupe(true, n === 1 ? 'Le graphiste retravaille le logo (20 à 60 secondes)…' : 'Le graphiste fait 4 versions retravaillées (20 à 60 secondes)…');
+    occupe(true, n === 1 ? 'Le graphiste retravaille le logo (20 secondes)…' : 'Le graphiste fait 4 versions retravaillées (20 secondes)…');
     var calls = []; for (var i = 0; i < n; i++) calls.push(editer(key, base, cEdit).catch(function (e) {
       if (e && (e.status === 401 || e.status === 429)) throw e;
       return a.drawOne(key, cRedo, '1024x1024', { transparent: true });

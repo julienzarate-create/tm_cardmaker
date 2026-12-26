@@ -9,7 +9,7 @@
       "_ergoVP": false,
       "_hmode": 1,
       "_imgH": {
-       "b": 93,
+       "b": 64,
        "t": 158,
        "tpl": "blue_normal"
       },
@@ -122,7 +122,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 891
+      "y": 862
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -135,15 +135,15 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "Gagnez 2 plantes.|28|4|Pagella|normal|normal|477|0",
+       "key": "Gagnez 2 plantes.|28|4|Pagella|normal|normal|349|0",
        "lines": [
         {
          "by": 942,
-         "cx": 378,
+         "cx": 506,
          "t": "Gagnez 2 plantes."
         }
        ],
-       "x0": 269,
+       "x0": 397,
        "y0": 942
       },
       "_frame": {
@@ -165,8 +165,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 477,
-      "x": 269,
+      "width": 349,
+      "x": 397,
       "y": 942
      },
      "id": "dragdropdiv6",
@@ -473,7 +473,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": false,
-      "_ax": 84,
+      "_ax": 212,
       "_ay": 892,
       "_defH": 78,
       "_defW": 78,
@@ -495,7 +495,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 165,
-      "x": 84,
+      "x": 212,
       "y": 892
      },
      "id": "dragdropdiv18",

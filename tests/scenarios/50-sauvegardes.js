@@ -285,6 +285,14 @@ const CONSTRUIRE = {
       drawProject(); saveToHistory(); autoSaveImmediately(); if (!/^police-/.test(aLayers[TMErgo.roles().title].font)) throw new Error('police absente du témoin');
     }, fs.readFileSync(path.join(__dirname, '..', '..', 'fonts', 'RobotoCondensed-Bold.woff2')).toString('base64'));
   }
+  // Point 527 et synthèse du journal : nom donné à une carte sans titre écrit, illustration cadrée par le site.
+  ,'nom-de-carte-et-cadrage': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal'); hideStart(); T.clic('resources/steel'); T.deselectionner(); TMErgo.removeLayer(TMErgo.roles().title);
+      const c = document.createElement('canvas'); c.width = 300; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#35507f'; x.fillRect(0, 0, 300, 200); x.fillStyle = '#ffd257'; x.fillRect(110, 60, 80, 80);
+      TMErgo.useArtCanvas(c, 'illustration'); aLayers.dragdropdiv0._nomCarte = 'Port de fusées'; T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
+  }
 };
 const NOMS = Object.keys(CONSTRUIRE);
 const fichierDe = n => path.join(DOSSIER, 'projet-' + n + '.png');

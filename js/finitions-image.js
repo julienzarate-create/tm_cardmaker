@@ -7,7 +7,8 @@
 // Champs facultatifs du calque d'illustration : _sujet = [x0, y0, x1, y1] (place du sujet, de 0 à 1, dans l'image entière), suivi
 // ou non du point que l'œil regarde en premier [.., fx, fy] (visage, détail qui dit l'effet ; point 226), et
 // _sujetPos = [x, y, largeur, hauteur] posés par le dernier centrage : si tu déplaces l'image à la main, elle n'est plus
-// touchée. Ancien fichier = pas de champ = rien ne change.
+// touchée. _cadreAuto = [x, y, largeur, hauteur] (synthèse du journal du 26 décembre) : même chose pour une image sans sujet repéré.
+// Ancien fichier = pas de champ = rien ne change.
 // ============================================================
 (function () {
   'use strict';
@@ -21,9 +22,11 @@
     return { W: { x: a[0] - 3, y: a[1] - 3, w: a[2] - a[0] + 6, h: a[3] - a[1] + 6 }, V: { x: a[0], y: a[1] + h, w: a[2] - a[0], h: Math.max(40, a[3] - a[1] - h - b) } };
   }
   // Rectangle de l'image (coordonnées de la carte) qui met le sujet au centre ; l'image couvre toujours toute la fenêtre.
-  // Point 226 : le sujet passe vraiment au milieu, en hauteur surtout. L'image grandit autant qu'il le faut (1,8 fois au plus) tant
+  // Point 226 : le sujet passe vraiment au milieu, en hauteur surtout. L'image grandit autant qu'il le faut (ZOOM_CENTRE au plus) tant
   // que le sujet entier reste visible ; un sujet plus haut que la fenêtre est calé sur le point que l'œil regarde en premier.
-  var ZOOM_MAX = 1.6, ZOOM_CENTRE = 1.8, PART = 0.8, PART_MAX = 0.94;
+  // Synthèse du journal (26 décembre) : sur ses cartes validées, Julien ramène l'image à 1,00 à 1,15 fois la taille minimale, centrée en
+  // largeur : le sujet ne fait plus grossir l'image au-delà (avant : 1,6 et 1,8).
+  var ZOOM_MAX = 1.1, ZOOM_CENTRE = 1.15, PART = 0.8, PART_MAX = 0.94;
   function rectCentre(iw, ih, s, F) {
     var W = F.W, V = F.V, sx = s[0] * iw, sy = s[1] * ih, sw = Math.max(1, (s[2] - s[0]) * iw), sh = Math.max(1, (s[3] - s[1]) * ih);
     var cx = sx + sw / 2, cy = sy + sh / 2, vx = V.x + V.w / 2, vy = V.y + V.h / 2;
@@ -42,9 +45,18 @@
     return { x: Math.floor(x), y: Math.floor(y), w: Math.ceil(w) + 1, h: Math.ceil(h) + 1 };
   }
   function valide(s) { return Array.isArray(s) && (s.length === 4 || s.length === 6) && s.every(num) && s[2] - s[0] > 0.02 && s[3] - s[1] > 0.02; }
-  function bouge(l) { var p = l._sujetPos; return !(Array.isArray(p) && Math.abs(p[0] - l.x) < 1.5 && Math.abs(p[1] - l.y) < 1.5 && Math.abs(p[2] - l.width) < 1.5 && Math.abs(p[3] - l.height) < 1.5); }
+  function bouge(l, champ) { var p = l[champ || '_sujetPos']; return !(Array.isArray(p) && Math.abs(p[0] - l.x) < 1.5 && Math.abs(p[1] - l.y) < 1.5 && Math.abs(p[2] - l.width) < 1.5 && Math.abs(p[3] - l.height) < 1.5); }
   // force : même si l'image a été déplacée à la main (nouvelle image posée). Rend true si l'image est centrée.
+  // Image sans sujet repéré, jamais déplacée à la main : la plus petite taille qui remplit la fenêtre (on voit le plus d'image possible), centrée.
+  function centrer(l) {
+    if (!l || valide(l._sujet) || bouge(l, '_cadreAuto') || !(l.width > 0) || !(l.height > 0)) return false;
+    var F = fenetre(); if (!F) return false;
+    var W = F.W, V = F.V, k = Math.max(W.w / l.width, W.h / l.height), w = Math.ceil(l.width * k), h = Math.ceil(l.height * k);
+    l.x = Math.round(W.x + (W.w - w) / 2); l.y = Math.round(Math.min(W.y, Math.max(W.y + W.h - h, V.y + V.h / 2 - h / 2))); l.width = w; l.height = h;
+    l._cadreAuto = [l.x, l.y, w, h]; return true;
+  }
   function cadrer(l, force) {
+    if (centrer(l)) return true;
     if (!l || !valide(l._sujet) || !(l.swidth > 0) || !(l.sheight > 0)) return false;
     if (!force && bouge(l)) return false;
     var F = fenetre(); if (!F) return false;

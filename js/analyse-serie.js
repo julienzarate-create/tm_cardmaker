@@ -242,6 +242,7 @@
     return dansBacASable(couches, function () {
       var E = window.TMErgo, TB = window.TMBalance, out = { titre: '' };
       try { var ro = roles(); if (ro.title && aLayers[ro.title]) out.titre = String(aLayers[ro.title].data || '').trim(); } catch (e) { console.warn("[TM]", e); }
+      if (!out.titre) couches.forEach(function (l) { if (l.type === 'base' && l._nomCarte) out.titre = String(l._nomCarte); });   // point 527
       // Même préparation que l'onglet ⚖️ Équilibrage : éléments « adversaire » (0 au barème) mis de côté.
       var inp = E.balanceInput(), r = JSON.parse(JSON.stringify(inp.r));
       r.items = (r.items || []).filter(function (it) { return it.key !== 'zero'; });

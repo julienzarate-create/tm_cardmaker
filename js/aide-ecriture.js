@@ -330,7 +330,7 @@ function simsHtml(r) {
   h += '<div class="as-sims">' + list.map(function (o, i) {
     var cc = o.c, price = cc.k === 'R' ? 'Prélude' : cc.c == null ? '?' : cc.k === 'C' ? cc.c + ' M€ de départ' : cc.c + ' M€';
     var t = i && list[i - 1].groupe === o.groupe ? '' : '<div class="as-sims-t">' + (o.groupe === 'prix' ? 'Même prix et effet le plus proche' : list[0].groupe === 'prix' ? 'Effet très proche, autre prix' : 'Effet très proche') + '</div>';
-    return t + '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + '</span></div>';
+    return t + '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + (o.plus ? ' · ' + o.plus : '') + '</span></div>';
   }).join('') + '</div>';
   return h + '<div class="as-muted">Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).</div>';
 }
@@ -1726,7 +1726,7 @@ function createLogos() {
   LOGO.busy = true; LOGO.items = picks.map(function (p) { return { url: null, err: '', p: p }; });
   renderWritingKeep(); wst('Recherche de motifs tirés du nom…');
   logoConcepts(nm, 2, ct, want, avoid).then(function (cs) {
-    wst('OpenAI dessine 2 logos (20 à 60 secondes)…');
+    wst('OpenAI dessine 2 logos (20 secondes)…');
     return Promise.all(LOGO.items.map(function (it, i) {
       var cc = cs[i] || {};
       it.prompt = logoPrompt(nm, LOGO.withName, ct, it.p, '', { want: want, avoid: avoid, motif: cc.motif, lien: cc.lien, rang: i }); it.fr = (cc.lien ? cc.lien + ' · ' : '') + logoLib(it.p); it.lien = cc.lien || '';
@@ -1823,7 +1823,7 @@ function affinerProposition(it, q) {
   if (!it || !it.url || it.finit) return Promise.resolve(false);
   if (!lsGet(LS_OAI)) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
   var liste = IMG.items, cid = carteId() || '';
-  it.finit = true; it.finErr = ''; renderWritingKeep(); wst('OpenAI dessine la version finie du brouillon (20 à 90 secondes)…');
+  it.finit = true; it.finErr = ''; renderWritingKeep(); wst('OpenAI dessine la version finie du brouillon (20 secondes)…');
   return TMAtelier.finir(it, q).then(function (url) {
     var n = { url: url, fr: it.fr, prompt: it.prompt, style: it.style, styles: it.styles, sujet: it.sujet, q: q };
     galAdd(n); liste.splice(liste.indexOf(it) + 1, 0, n);
@@ -1886,7 +1886,7 @@ function images(newIdeas, n, autoUse, consigne) {
     IMG.vus.styles = IMG.vus.styles.concat(IMG.styles.map(styleName).filter(function (x) { return IMG.vus.styles.indexOf(x) < 0; }));
     ids.forEach(function (x) { if (x && x.fr && IMG.vus.idees.indexOf(x.fr) < 0) IMG.vus.idees.push(x.fr); });   // point 164 : idées d'images gardées avec la carte
     items.forEach(function (it, i) { var x = ids[i] || ids[0]; it.fr = x.fr; it.prompt = x.prompt; it.style = x.style; });
-    renderWritingKeep(); wst(n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
+    renderWritingKeep(); wst(n === 1 ? 'OpenAI dessine l’image (20 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 secondes)…');
     return Promise.all(items.map(function (it, i) {
       var idea = ids[i] || ids[0];
       var prompt = idea.prompt + '. Art style: ' + styleText(it.style) + '. ' + artRules();

@@ -191,7 +191,7 @@
         try { t = E().cardTexts(); } catch (e) { console.warn(e); }
         var rec = ancienne || { id: id, cree: maintenant() };
         rec.modifie = maintenant(); rec.json = json; rec.h = h; rec.images = images;
-        rec.titre = t.title || ''; rec.modele = t.template || ''; rec.serie = num.serie || ''; rec.num = typeof num.num === 'number' ? num.num : null;
+        rec.titre = t.title || (window.TMNum && TMNum.nomDonne()) || ''; rec.modele = t.template || ''; rec.serie = num.serie || ''; rec.num = typeof num.num === 'number' ? num.num : null;
         // Point 83 (habillage 6) : la carte est rattachée à la FICHE de sa série (identifiant), plus seulement à sa lettre :
         // une ancienne carte de même lettre (fiche supprimée puis recréée) ne se mélange plus à la bande d'une nouvelle série.
         var sc = serieCourante();
@@ -357,7 +357,7 @@
     return enregistrer(true).then(function () { return dernierNumero(num0.serie || '', sc0 && sc0.id); }).then(function (m) { dernier = m; }).then(function () {
       var num = window.TMNum ? TMNum.etat() : {}, tete = cal[0] || {};
       var garde = cal.filter(function (l, i) { return i === 0 || !estImage(l); });
-      garde.forEach(function (l) { delete l._horsCompte; });   // point 465 : choix fait pour la carte d'origine
+      garde.forEach(function (l) { delete l._horsCompte; delete l._nomCarte; });   // point 465 : choix fait pour la carte d'origine
       resetProject(false);
       if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
       loadFrom(garde, false);

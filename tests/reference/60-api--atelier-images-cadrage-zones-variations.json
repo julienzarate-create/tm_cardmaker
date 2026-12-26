@@ -23,6 +23,12 @@
       "_artPrompt": "A giant greenhouse. A strongly different interpretation of the same idea: new composition, new viewpoint, different arrangement of the elements. Art style: open-world 3D game with soft painterly cel shading, watercolor-like pastel textures, wide grassy vistas, gentle light. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it). Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Put the whole main subject, complete and uncut, exactly in the middle of that 1.83:1 area: it fills about 60 to 70% of the height of that area, with plain background scenery all around it. Nothing important may be placed outside that area.",
       "_atlId": "a6",
       "_brouillon": true,
+      "_cadreAuto": [
+       76,
+       191,
+       675,
+       450
+      ],
       "alpha": 100,
       "filename": "illustration générée",
       "height": 495,

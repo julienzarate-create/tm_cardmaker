@@ -1,0 +1,85 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "capture": [
+   true,
+   false
+  ],
+  "cle": false,
+  "consignes": [
+   "plus drôle [clé masquée]"
+  ],
+  "cout": {
+   "detail": {
+    "titres": 0.02
+   },
+   "total": 0.02
+  },
+  "ensuite": "rien de nouveau",
+  "etapes": [
+   [
+    "Optimiser la place",
+    1
+   ],
+   [
+    "Optimiser la place",
+    1
+   ]
+  ],
+  "fleche": [
+   "ArrowDown sur « Cité »"
+  ],
+  "historique": [
+   1,
+   "PREMIÈRE",
+   false,
+   true
+  ],
+  "lieux": [
+   "onglet Équilibrage"
+  ],
+  "premier": {
+   "captures": 12,
+   "fichiers": [
+    "RESUME.txt",
+    "cartes/Premiere/1-origine.jpg",
+    "cartes/Premiere/2-apres-optimisation.jpg",
+    "cartes/Premiere/3-validee.jpg",
+    "cartes/Premiere/captureN.jpg",
+    "cartes/Premiere/differences.txt",
+    "cartes/Premiere/etape1-apres.jpg",
+    "cartes/Premiere/etape1-avant.jpg",
+    "cartes/Premiere/etape2-apres.jpg",
+    "cartes/Premiere/etape2-avant.jpg",
+    "journal.json"
+   ],
+   "tete": "JOURNAL D’APPRENTISSAGE"
+  },
+  "refuse": true,
+  "second": {
+   "captures": 0,
+   "fichiers": [
+    "RESUME.txt",
+    "cartes/Seconde/1-origine.jpg",
+    "cartes/Seconde/differences.txt",
+    "historique.json",
+    "journal.json"
+   ],
+   "tete": "Ce fichier contient 1 carte nouvelle depuis le dernier export. Les nombres ci-dessous comptent aussi 1 carte déjà exportée (historique.json)."
+  },
+  "suivis": [
+   [
+    "claude",
+    "cout",
+    "12"
+   ]
+  ],
+  "textes": [
+   [
+    "texte d’ambiance",
+    "Écriture (onglet Équilibrage)",
+    "Une phrase neuve"
+   ]
+  ]
+ }
+}

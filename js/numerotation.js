@@ -56,9 +56,20 @@
       return m.charAt(0).toUpperCase() + m.slice(1);
     }).join('').slice(0, 80);
   }
-  function titre() {
+  function titreEcrit() {
     try { if (window.TMErgo && TMErgo.cardTexts) return TMErgo.cardTexts().title || ''; } catch (e) { console.warn("[TM]", e); }
     return '';
+  }
+  // Point 527 : nom donné à une carte dont le titre est une image (logo) : champ facultatif _nomCarte du fond de carte.
+  // Le titre écrit sur la carte passe toujours avant.
+  function fond() { return typeof aLayers === 'object' && aLayers ? aLayers.dragdropdiv0 : null; }
+  function nomDonne() { var b = fond(); return b && typeof b._nomCarte === 'string' ? b._nomCarte : ''; }
+  function titre() { return titreEcrit() || nomDonne(); }
+  function changeNom(v) {
+    var b = fond(), n = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!b || n === nomDonne()) return;
+    if (n) b._nomCarte = n; else delete b._nomCarte;
+    saveToHistory(); majChamps();
   }
   // Audit D2 (15 décembre) : un seul dossier, deux préfixes. CARTE_B07_Titre.png = l'image à imprimer,
   // RAW_B07_Titre.png = le projet modifiable. Triés par nom, les deux groupes se séparent tout seuls.
@@ -141,6 +152,11 @@
     if (s && document.activeElement !== s) s.value = carte.serie;
     if (n && document.activeElement !== n) n.value = carte.num === null ? '' : String(carte.num);
     if (n) n.readOnly = verrou;
+    var nc = $('num-nom'), te = nc ? titreEcrit() : '';
+    if (nc && document.activeElement !== nc) {
+      nc.value = te || nomDonne(); nc.readOnly = !!te;
+      nc.title = te ? 'C’est le titre écrit sur la carte. Ce champ se remplit à la main quand la carte n’a pas de titre écrit (logo à la place du titre).' : 'La carte n’a pas de titre écrit : ce nom sert dans la bande de la série et dans le nom des fichiers. Il n’est pas écrit sur la carte.';
+    }
     if (v) { v.textContent = verrou ? '🔒' : '🔓'; v.title = verrou ? 'Numéro verrouillé (proposé tout seul). Clic : le modifier à la main.' : 'Numéro modifiable. Clic : le verrouiller.'; }
     if (a) a.textContent = carte.num === null ? 'Pas de numéro sur la carte (série vide).' : 'Case sur la carte : ' + caseTexte();
     // Audit D9 : le nom exact du fichier juste à côté de chaque bouton d'export.
@@ -205,6 +221,7 @@
     d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B → case « B07 ») ou un mot (case « 001 »)">' +
       '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" inputmode="numeric" maxlength="4" readonly autocomplete="off"><button type="button" id="num-verrou">🔒</button></div>' +
       '<div class="num-apercu" id="num-apercu"></div>' +
+      '<div class="num-ligne-nom"><label for="num-nom">Nom de la carte (bande et fichiers)</label><input id="num-nom" type="text" maxlength="80" placeholder="Titre en image ? Écris le nom ici" autocomplete="off" spellcheck="false"></div>' +
       // Point 134 (habillage 9) : « Valider la carte » est ici, au-dessus des exports (plus dans la bande du haut).
       '<div class="num-boutons"><button type="button" class="btn btn-g num-valider" id="btn-valider-carte" title="Marquer la carte comme finie (aussi fait tout seul à l’export) : un V vert apparaît sur sa vignette">Valider la carte</button>' +
       // Point 143 : « Export image » et « Export RAW » côte à côte, même taille (ils s'empilent si la colonne est étroite).
@@ -218,6 +235,9 @@
     s.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') s.blur(); });
     n.addEventListener('change', function () { changeNumero(n.value); });
     n.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') n.blur(); });
+    var nc = $('num-nom');
+    nc.addEventListener('change', function () { changeNom(nc.value); });
+    nc.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') nc.blur(); });
     $('num-verrou').onclick = function () { verrou = !verrou; majChamps(); if (!verrou) n.focus(); };
     $('btn-export-raw').onclick = function (e) { e.preventDefault(); verifierAvant('raw').then(function (ok) { if (ok) clickSaveProject(); }); };
     $('btn-export-image').onclick = function (e) { e.preventDefault(); verifierAvant('image').then(function (ok) { if (ok) saveProjectCont(false); }); };
@@ -416,7 +436,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMNum = { nouvelleCarte: nouvelleCarte, reserve: reserve, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
+  window.TMNum = { titre: titre, nomDonne: nomDonne, nouvelleCarte: nouvelleCarte, reserve: reserve, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
     nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie, fixerProchain: fixerProchain, auMoins: auMoins,
     etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
     disque: { possible: possible, lire: dossierGarde, garder: garderDossier, permission: permission, ecrire: ecrire },

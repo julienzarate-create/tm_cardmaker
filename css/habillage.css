@@ -314,6 +314,10 @@ body .sb-item:hover { background: #ffffff10; color: var(--gold); }
 body #num-bloc { border-bottom: 1px solid #00000088; padding: 8px 4px 6px; }
 body #num-bloc .num-ligne { font-size: 12px; }
 body #num-bloc input { background-image: var(--tm-well); border: 0; }
+/* Point 527 : nom d'une carte sans titre écrit */
+body #num-bloc .num-ligne-nom { font-size: 12px; margin: 6px 0; }
+body #num-bloc .num-ligne-nom input { display: block; width: 100%; box-sizing: border-box; margin-top: 3px; }
+body #num-bloc .num-ligne-nom input[readonly] { opacity: .65; }
 body #num-bloc .num-apercu, body #num-bloc .num-nom { color: var(--muted); }
 /* Point 497 : Export image, Export RAW et Enregistrer les deux : le même bouton gris */
 body #num-bloc .num-export { margin: 4px 0 6px; }

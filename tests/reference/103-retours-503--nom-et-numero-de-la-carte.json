@@ -1,0 +1,47 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avecTitre": {
+   "bande": [
+    "B01 PREMIÈRE",
+    "B02 DEUXIÈME"
+   ],
+   "champ": "DEUXIÈME",
+   "fichiers": [
+    "CARTE_B02_Deuxieme",
+    "RAW_B02_Deuxieme"
+   ],
+   "fige": true
+  },
+  "dansLeRaw": [
+   "Port de fusées",
+   [
+    "Port de fusées"
+   ]
+  ],
+  "nomme": {
+   "bande": [
+    "B01 PREMIÈRE",
+    "B02 PORT DE FUSÉES"
+   ],
+   "champ": "Port de fusées",
+   "fichiers": [
+    "CARTE_B02_PortDeFusees",
+    "RAW_B02_PortDeFusees"
+   ],
+   "fige": false
+  },
+  "sansTitre": {
+   "bande": [
+    "B01 PREMIÈRE",
+    "B02 DEUXIÈME"
+   ],
+   "champ": "",
+   "fichiers": [
+    "CARTE_B02_SansTitre",
+    "RAW_B02_SansTitre"
+   ],
+   "fige": false
+  }
+ }
+}

@@ -380,7 +380,7 @@
     return out;
   }
   // Point 243 : icônes répétées écrites en chiffre (« 2 [microbe] »), quand l'illustration devient trop petite.
-  var IMAGE_PETITE = 270;
+  var IMAGE_PETITE = 270, AIR = 26;
   function enChiffres() {
     var fait = [];
     bodyIconIds().forEach(function (id) {
@@ -412,9 +412,10 @@
       var rs = rectsIcones().concat(d ? lignes(d) : []), b = 1e9;
       rs.forEach(function (q) { b = Math.min(b, jeuBas(q)); });
       var hors = rs.some(function (q) { return q.x < SIDE_L - 6 || q.x + q.w > SIDE_R + 6 || q.x + q.w > droite(q.y, q.y + q.h) + 7; });
-      if (hors) return;
+      if (hors) return false;
       var n = d ? lignes(d).length : 0;
-      cands.push({ nom: nom, b: b, note: b - (malus || 0) - Math.max(0, n - 3) * 15, ph: photo(), d: d ? { data: d.data, x: d.x, y: d.y, width: d.width, height: d.height, lineSpace: d.lineSpace, justify: d.justify, _frame: d._frame, _flow: d._flow, _align: d._align } : null });
+      cands.push({ nom: nom, b: b, note: b - (malus || 0) - Math.max(0, n - 2) * 8 - Math.max(0, n - 3) * 15, ph: photo(), d: d ? { data: d.data, x: d.x, y: d.y, width: d.width, height: d.height, lineSpace: d.lineSpace, justify: d.justify, _frame: d._frame, _flow: d._flow, _align: d._align } : null });
+      return true;
     }
     // Texte au-dessous des icônes (ou seul), sur toute la largeur libre.
     function dessous(nom, prep, malus) {
@@ -451,17 +452,24 @@
       d.data = data1; if (alignJ) d._align = alignJ; else { d._align = "left"; d._alignPlace = true; }
       var x = Math.round(rc.x + rc.w + 20), w = SIDE_R - x, h = hauteurTexte(d, x, w, plancher, 420); if (!h) return;
       var tb = E.textBounds(d); if (tb.w < 150) return;
+      var bas1 = plancher;
       // Le bloc le moins haut se centre sur l'autre, sans jamais faire remonter l'image.
       var jI = 1e9, jT = 1e9; rectsIcones().forEach(function (q) { jI = Math.min(jI, jeuBas(q)); }); lignes(d).forEach(function (q) { jT = Math.min(jT, jeuBas(q)); });
       if (tb.h < rc.h) {
         var dy = Math.round(Math.min((rc.h - tb.h) / 2, Math.max(0, jT - jI)));
-        if (dy > 2) { h = hauteurTexte(d, x, w, plancher - dy, 420) || h; }
+        if (dy > 2) { bas1 = plancher - dy; h = hauteurTexte(d, x, w, bas1, 420) || h; }
       } else {
         var dy2 = Math.round(Math.min((tb.h - rc.h) / 2, Math.max(0, jI - jT)));
         if (dy2 > 2) gs.forEach(function (g) { bouger(g, 0, -dy2); }); followAsterisks();
       }
-      noter(nom, malus);
+      // Synthèse du journal (26 décembre) : l'ensemble icônes + texte est centré dans la largeur libre, le texte reste près des icônes.
+      var vide = 1e9; lignes(d).concat(rectsIcones()).forEach(function (q) { vide = Math.min(vide, droite(q.y, q.y + q.h) - q.x - q.w); });
+      var dx = Math.floor(vide / 2);
+      if (dx > 3) { gs.forEach(function (g) { bouger(g, dx, 0); }); followAsterisks(); hauteurTexte(d, x + dx, w - dx, bas1, 420); }
+      if (noter(nom, malus + (melange ? 25 : 0))) cands[cands.length - 1].cote = true;
     }
+    // Boîte de production ET plusieurs autres icônes : une rangée d'icônes au-dessus du texte se lit mieux (le texte à côté serait étroit).
+    var libres = rgs.reduce(function (t, g) { return t.concat(g); }, []).filter(function (id) { var l = L(id); return l && !lien(l); }), melange = libres.length >= 3 && libres.some(function (id) { return L(id).type === "production"; });
     function vertical1(gs) {   // chaque icône répétée à la verticale
       var fait = false; gs.forEach(function (g) { g.forEach(function (id) { if (empiler(id)) fait = true; }); });
       return fait ? colonne(gs) : null;
@@ -477,7 +485,7 @@
     var c = cands[variante] || cands[0];
     remettrePhoto(c.ph);
     if (d) { delete d._flow; Object.keys(c.d).forEach(function (k) { if (c.d[k] === undefined) delete d[k]; else d[k] = c.d[k]; }); if (!d._align) delete d._alignPlace; }
-    return { b: c.b, nom: c.nom, d: d, rgs: rgs, n: cands.length, cands: cands.map(function (q) { return q.nom + " : " + Math.round(q.note); }) };
+    return { b: c.b, nom: c.nom, cote: !!c.cote, d: d, rgs: rgs, n: cands.length, cands: cands.map(function (q) { return q.nom + " : " + Math.round(q.note); }) };
   }
 
   // ---------- Tout ensemble ----------
@@ -534,8 +542,10 @@
       var bMax = 260, v = vpCircleObs(4), d0 = E.imgDecal();
       if (v) bMax = Math.min(bMax, v.cy - v.r - v.m - (E.grisBas(v.cx - v.r * 0.7, v.cx + v.r * 0.7) - d0.b));
       var b = bas ? Math.floor(bas.b + d0.b) : Math.round(plancher - 40 - bodyTop() + d0.b);
-      var plafond = b > bMax; b = Math.min(b, bMax, plancher - 30 - (E.grisBas(290, 540) - d0.b));
+      var aere = false, plafond = b > bMax; b = Math.min(b, bMax, plancher - 30 - (E.grisBas(290, 540) - d0.b));
       if (t === null) t = 0;
+      // Icônes à gauche du texte : un peu d'air au-dessus et au-dessous du bloc (toutes les cartes de Julien), si l'image reste assez grande.
+      if (bas && bas.cote && fenetreH(b, t) - AIR >= IMAGE_PETITE + 60) { b -= AIR; aere = true; }
       // Fenêtre de l'illustration trop petite : on le dit, sans jamais réduire les textes ni les icônes (C0).
       f._imgH = { tpl: tpl, b: 0, t: 0 }; E.imgGeoSync();
       var lim = E.imgBornes(tpl);
@@ -546,7 +556,7 @@
       if (!f._imgH.b && !f._imgH.t) delete f._imgH;
       E.imgGeoSync();
       // Bloc du bas recentré dans la zone grise quand la pastille PV (ou la limite du modèle) empêche l'image de descendre plus.
-      if (bas && plafond) {
+      if (bas && (plafond || aere)) {
         var jeu = 1e9, tout = []; bas.rgs.forEach(function (g) { tout = tout.concat(avecAst(g)); });
         tout.forEach(function (id) { jeu = Math.min(jeu, jeuBas(rectOf(L(id)))); }); if (bas.d) lignes(bas.d).forEach(function (q) { jeu = Math.min(jeu, jeuBas(q)); });
         var up = Math.floor(jeu / 2);
