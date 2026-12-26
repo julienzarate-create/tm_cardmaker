@@ -39,7 +39,7 @@ module.exports = [
   { nom: 'zone-rapide-et-avis', image: true, noeud: async page => {
     const s = JSON.parse(JSON.stringify(SYNTHESE)), out = {};
     s.resume = [{ changement: 'baisser le coût de 13 à 11', quoi: 'cout', valeur: '11', pourquoi: 'Elle rapporte moins que les Mangeurs de régolithe.' }]; s.cartes = [{ cite: 'Mangeurs de régolithe', anglais: 'Regolith Eaters' }];
-    await page.setViewportSize({ width: 1886, height: 870 }); await poserIA(page, { synthese: s }); await serie(page); await ajouter(page); await demanderAvis(page);
+    await page.setViewportSize({ width: 1886, height: 870 }); await poserIA(page, { synthese: s }); await serie(page); await ajouter(page); await demanderAvis(page); await page.click('#pli-gauche'); await page.click('#pli-calques'); await page.waitForTimeout(500);
     out.illustrations = await illustrations(page);
     const zone = () => page.evaluate(() => { const z = document.getElementById('zone-rapide'), r = z.getBoundingClientRect(), c = document.getElementById('cmcanvas').getBoundingClientRect(); return { aDroiteDeLaCarte: r.left >= c.right - 2, boutons: [...z.querySelectorAll('button')].filter(b => b.offsetParent && b.style.visibility !== 'hidden').map(b => b.textContent.replace(/≈.*/, '').trim()).filter(Boolean) }; });
     out.zone = await zone();

@@ -228,8 +228,11 @@ function buildSchema(opts) {
   var item = P.body.items.properties.items.items;
   item.required = item.required.concat(['box', 'productionBox']); item.properties.box = nullable(boxSchema()); item.properties.productionBox = { type: 'integer' };   // point 526
   P.cardBox = boxSchema();
-  // Points 85 et 86 (habillage 6) : plus de champs « unknowns » ni « extensions » (icônes inconnues et d'extension non lues).
-  s.required = s.required.concat(['cardBox']);
+  // Points 547 et 567 : icônes sans équivalent dans le site, gardées à part (« Icônes à ajouter au site ») ; jamais posées sur la carte.
+  // Points 85 et 86 (habillage 6) : toujours pas de champ « extensions » (icônes d'extension non lues).
+  P.unknowns = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['what', 'zone', 'closest', 'box'],
+    properties: { what: { type: 'string' }, zone: { type: 'string', enum: UNKNOWN_ZONES.filter(function (z) { return z !== 'extension'; }) }, closest: { type: 'string' }, box: boxSchema() } } };
+  s.required = s.required.concat(['cardBox', 'unknowns']);
   return s;
 }
 var IMPORT_INTRO = 'You read ONE Terraforming Mars card from an image (a photo or a digital card, official or fan-made) and return an INVENTORY of everything on it as JSON matching the schema. A web app then rebuilds the same card with its own elements and puts each element where it is on the original card, so the result must be as FAITHFUL as possible to the original: same type, same cost, same tags, same requirement, same icons in the same order and rows, same texts. Positions go only in the box fields; never describe sizes, fonts or colours.';
@@ -245,7 +248,8 @@ var IMPORT_POSITIONS = [
   '- description.box: the whole block of rules text (null if there is none).',
   '- description.align: how the printed lines of the rules text are aligned: left (every line starts at the same x, e.g. text to the right of an icon or a production box), right, or center (lines centered on the same axis).',
   'EXPANSION ICONS: the small expansion / set icons printed along the LEFT EDGE of the card, a little below the middle (on preludes and corporations in the bottom-left corner), e.g. the Venus, Colonies, Turmoil or Prelude symbols, or the logo of a fan-made set: IGNORE them completely. They are NEVER tags (tags are only in the top-right corner) and never body icons; do not list them anywhere.',
-  'ICONS WITHOUT ID: an icon, symbol or tile that has NO matching id in the closed list below is left out: never force it onto a wrong id (not in body, tags or requirement); just mention it in ignored. If an icon clearly matches a listed id, use the id. The small empty YELLOW banner just right of the cost (top left) on cards without requirement is part of the frame: never list it.'
+  'ICONS WITHOUT ID: an icon, symbol or tile that has NO matching id in the closed list below is left out: never force it onto a wrong id (not in body, tags or requirement); list it in unknowns instead. If an icon clearly matches a listed id, use the id. The small empty YELLOW banner just right of the cost (top left) on cards without requirement is part of the frame: never list it.',
+  '- unknowns: every icon, symbol or tile of the card that has NO matching id, one entry each ([] if there is none, the usual case: check the closed list twice before adding one). what = what it looks like, in French, precise enough to redraw it (shape, colours, symbol: « badge noir avec une étoile jaune »); zone = where it is; closest = the id of the closed list that looks the most like it, "" if none; box = the tight rectangle around it ({0, 0, 0, 0} if you cannot locate it). NEVER list here: expansion icons, the empty yellow banner, the illustration, the frame, texts, numbers, arrows, slashes, production boxes, red frames, or a listed icon drawn in another style.'
 ];
 function buildSystemPrompt(opts) {
   var lines = basePromptLines();
@@ -550,12 +554,18 @@ function sanitize(f, opts) {
       return n && n.right - n.left >= 80 && n.bottom - n.top >= 60 ? n : null;
     })(f.artBox),
     cardBox: normBox(f.cardBox) || { left: 0, top: 0, right: 1000, bottom: 1000 },
-    ignored: [], unknowns: [], extensions: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
+    ignored: [], unknowns: [], nonReconnus: [], extensions: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
   };
   // Points 85, 86 et 101 (habillage 6) : à l'import d'une IMAGE, les icônes d'extension (bas gauche), le petit bandeau jaune
   // « sans prérequis » et les icônes non reconnues ne sont plus lus ni signalés : écartés en silence (plus de liste d'icônes
   // inconnues ni de proposition de les ajouter). Une icône d'extension n'est donc jamais comptée comme badge. Les réponses
   // qui en contiennent encore (anciennes consignes) sont ignorées ici. Un fichier RAW, lui, garde TOUT (calques exacts).
+  // Points 547 et 567 : « en silence » voulait aussi dire « jamais gardées », et « Icônes à ajouter au site » restait toujours vide. Une
+  // icône non reconnue n'est toujours pas posée sur la carte, mais elle est notée ici (nonReconnus), puis découpée par noterNonReconnus().
+  function inconnue(quoi, zone, box, proche) {
+    if (!imp || zone === 'extension' || /bandeau jaune|yellow banner|ic[oô]nes? d.extension/i.test(quoi)) return;
+    out.nonReconnus.push({ what: quoi, zone: UNKNOWN_ZONES.indexOf(zone) >= 0 ? zone : 'other', box: normBox(box), closest: BODY_ICONS.indexOf(proche) >= 0 ? proche : '' });
+  }
   (Array.isArray(f.extensions) ? f.extensions : []).forEach(function (x) {
     if (x && typeof x === 'object') out.ignored.push({ what: String(x.what || x.icon || 'icône d’extension'), why: 'icône d’extension : non lue (point 85)' });
   });
@@ -567,13 +577,14 @@ function sanitize(f, opts) {
   (Array.isArray(f.unknowns) ? f.unknowns : []).forEach(function (u) {
     if (u && typeof u === 'object') out.ignored.push({ what: String(u.what || 'icône inconnue'), why: 'icône non reconnue : écartée (point 86)' });
   });
+  (Array.isArray(f.unknowns) ? f.unknowns : []).concat(Array.isArray(f.nonReconnus) ? f.nonReconnus : []).forEach(function (u) { if (u && typeof u === 'object') inconnue(String(u.what || 'icône inconnue'), u.zone, u.box, u.closest); });
   (Array.isArray(f.tags) ? f.tags : []).forEach(function (t) {
-    if (TAGS.indexOf(t) >= 0) out.tags.push(t); else out.ignored.push({ what: 'badge ' + t, why: 'absent du catalogue du site' });
+    if (TAGS.indexOf(t) >= 0) out.tags.push(t); else { out.ignored.push({ what: 'badge ' + t, why: 'absent du catalogue du site' }); inconnue('badge ' + t, 'tags'); }
   });
   if (f.requirement && typeof f.requirement === 'object') {
     var r = f.requirement, icons = [];
     (Array.isArray(r.icons) ? r.icons : []).forEach(function (i) {
-      if (ICONS.indexOf(i) >= 0) icons.push(i); else out.ignored.push({ what: 'icône de prérequis ' + i, why: 'absente du catalogue du site' });
+      if (ICONS.indexOf(i) >= 0) icons.push(i); else { out.ignored.push({ what: 'icône de prérequis ' + i, why: 'absente du catalogue du site' }); inconnue('icône ' + i, 'requirement'); }
     });
     out.requirement = { mode: r.mode === 'max' ? 'max' : 'min', valueText: frFix(String(r.valueText || '')), icons: icons, source: String(r.source || '') };
   }
@@ -597,6 +608,7 @@ function sanitize(f, opts) {
       if (type === 'icon' && BODY_ICONS.indexOf(it.icon) < 0) {
         // Point 86 : icône hors catalogue glissée dans une rangée : écartée en silence.
         out.ignored.push({ what: 'icône ' + (it.icon || '?'), why: 'absente du catalogue du site' });
+        inconnue('icône ' + (it.icon || '?'), row.zone === 'effect' ? 'effect' : 'body', box);
         return;
       }
       if (type === 'symbol' && SYMBOLS.indexOf(value.toUpperCase() === 'OR' ? 'OR' : value) < 0) { out.ignored.push({ what: 'symbole ' + value, why: 'non géré' }); return; }
@@ -1005,6 +1017,23 @@ function appliquerDecisions(sauf) {
   if (n) { drawProject(); saveToHistory(); refreshPanel(); }
   return n;
 }
+// Points 547 et 567 : icônes non reconnues → « Icônes à ajouter au site » (js/icones-inconnues.js). Rien sur la carte, aucune question : le
+// morceau de l'image d'origine (l'image entière si sa place n'est pas connue), et l'image de la carte pour vérifier.
+function noterNonReconnus(f) {
+  var l = f.nonReconnus || [], I = window.TMIconesInconnues; if (!l.length || !I || !st.sendCanvas || window.TM_COULISSES) return Promise.resolve(0);
+  var carte = smallJpeg(st.sendCanvas, 900, 0.8), entiere = null, id = (window.TMCartes && TMCartes.courante()) || st.importId;
+  return l.reduce(function (p, u, k) {
+    return p.then(function (n) {
+      var cr = cropBox(u.box, 0.08), cv = cr ? cr.canvas : null;
+      if (!cv && !entiere) entiere = scaledCanvas(st.sendCanvas, 400);
+      return I.ajouter({ id: id + '-' + (k + 1), n: k + 1, quoi: u.what, zone: ZONE_FR[u.zone] || '', proche: u.closest, carte: f.title.fr || f.title.source || '', date: Date.now(),
+        img: cv ? smallPng(cv, 400) : entiere.toDataURL('image/png'), emp: cv ? empreinteImage(cv) : '', imageCarte: carte }, distanceEmp).then(function (neuve) { return n + (neuve ? 1 : 0); });
+    });
+  }, Promise.resolve(0)).then(function (n) {
+    if (n && window.TMErgo) TMErgo.toast((n > 1 ? n + ' icônes non reconnues gardées' : '1 icône non reconnue gardée') + ' dans « Icônes à ajouter au site ».');
+    return n;
+  });
+}
 // Icônes inconnues : le morceau découpé est posé à sa place, au-dessus de tout, et ciblé (cadre rouge clignotant).
 function placeUnknowns(f) {
   var size = cardSize(templateKey(f)), out = [], kExt = 0;
@@ -1131,6 +1160,7 @@ function finishCreate(f) {
   harmoniserApresImport();   // point 194 (habillage 15)
   st.report = report;
   try { document.dispatchEvent(new CustomEvent('tm-importee', { detail: resumeLu(f) })); } catch (err) { console.warn('[TM]', err); }   // point 526 : écarts notés dans le journal d'apprentissage
+  noterNonReconnus(f).catch(function (e) { console.warn('[TM] icônes non reconnues :', e); });
   closeImport();
   refreshPanel(true);
   startMarks();

@@ -3,7 +3,7 @@
  "resultat": {
   "allerRetour": "identique",
   "numero": {
-   "caseDuNumero": "H05",
+   "caseDuNumero": "05",
    "modeleVerrouille": true,
    "nomDeFichier": "CARTE_H05_GenerateurAtmospherique",
    "prixCible": 14

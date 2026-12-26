@@ -140,7 +140,9 @@ function astsOf(t) { if (!t || !t._uid) return []; return ids().map(L).filter(fu
 function astRule(t) { var a = astsOf(t)[0]; return a && a._ast.rule ? a._ast : null; }
 // Largeur occupée par l'astérisque d'une icône (pour que la rangée lui garde sa place).
 // Audit des textes 16 : l'astérisque d'une tuile collée se loge dans le coin vide de l'hexagone voisin (aucune place réservée).
-function astW(t) { var a = astsOf(t)[0]; if (a && a._ast && a._ast.m === "adj" && cat(t) === "tiles") return 0; return a && cat(t) !== "VPs" ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
+// Point 577 : image en triangle : l'astérisque tient dans son propre rectangle (coin vide en haut à droite), aucune place à réserver.
+function enTriangle(t) { return !!(t && t.type === "block" && (bl(t) || {}).triangle); }
+function astW(t) { var a = astsOf(t)[0]; if (enTriangle(t)) return 0; if (a && a._ast && a._ast.m === "adj" && cat(t) === "tiles") return 0; return a && cat(t) !== "VPs" ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
 function isIcon(l) { return !!(l && !isAst(l) && (l.type === "production" || canSmart(l))); }
 function nearestIcon(x, y, exceptId) {
   var best = null;
@@ -204,6 +206,7 @@ function followAsterisks() {
     var pad = AST_PAD * a.width;
     // Pastille PV : le signe se met juste après le chiffre, dans le rond (« 1* », Search for Life, session 2 point 20).
     if (cat(t) === "VPs") { a.x = Math.round(r.x + r.w * 0.62 - pad); a.y = Math.round(r.y + r.h * 0.28 - pad); return; }
+    if (enTriangle(t)) { a.x = Math.round(r.x + r.w - a.width + pad); a.y = Math.round(r.y - pad); return; }
     a.x = Math.round(r.x + r.w + AST_GAP - pad); a.y = Math.round(r.y - AST_UP - pad);
   });
 }

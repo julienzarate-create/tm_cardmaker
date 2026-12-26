@@ -17,7 +17,7 @@ async function ecrire(page, id, lignes) {
 async function carte(page) { await serie(page); await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, FICHES.mimetiques); await page.waitForTimeout(700); }
 // Tout ce qui ne doit pas bouger d'une proposition à l'autre : ni le titre, ni l'ambiance (et sa ligne), ni l'illustration.
 const place = page => page.evaluate(() => { const r = TMErgo.roles(); return T.ids().filter(k => ![r.title, r.flavor, r.line].includes(k) && !/File$|embedded/.test(aLayers[k].type)).map(k => { const l = aLayers[k]; return JSON.stringify([k, l.x, l.y, l.width, l.height, l.data, l._frame, l._flow, l._imgH]); }).join('\n'); });
-const collee = page => page.evaluate(() => { const z = document.getElementById('zone-rapide').getBoundingClientRect(), c = document.getElementById('cmcanvas').getBoundingClientRect(); return !z.width ? 'absente (pas la place)' : Math.abs(z.left - c.right - 14) <= 2 && z.top >= c.top - 2; });
+const collee = page => page.evaluate(() => { const z = document.getElementById('zone-rapide').getBoundingClientRect(), c = document.getElementById('cmcanvas').getBoundingClientRect(); return !z.width ? 'absente (pas la place)' : Math.abs(z.left - c.right - 14 - TMZone.placePouces()) <= 2 && z.top >= c.top - 2; });
 
 module.exports = [
   // 261 et 263 : la zone de texte libre a ses 4 poignées ; les retours tapés restent, seuls les retours automatiques se recalculent.
@@ -59,7 +59,7 @@ module.exports = [
   { nom: 'zone-collee-a-la-carte', noeud: async page => {
     await page.setViewportSize({ width: 1886, height: 900 }); await page.evaluate(() => localStorage.setItem('tm_zoom_auto', '1')); await poserIA(page); const out = {}; await carte(page);
     out.carteSeule = await collee(page); await page.click('[data-a="optimiser"]'); await pretes(page, 2); out.avantApres = await collee(page);
-    await page.click('[data-o="montrer"]'); await page.waitForTimeout(60); out.originaleMasquee = await collee(page);
+    await page.click('[data-o="vue"]'); await page.waitForTimeout(60); out.originaleMasquee = await collee(page);
     await page.click('[data-o="vue"]'); await page.waitForTimeout(60); out.retour = await collee(page);
     await page.setViewportSize({ width: 1700, height: 800 }); await page.waitForTimeout(60); out.fenetreReduite = await collee(page);
     await page.click('#pli-calques'); await page.waitForTimeout(400); out.calquesPlies = await collee(page);
@@ -94,7 +94,7 @@ module.exports = [
     await page.setViewportSize({ width: 1886, height: 870 }); await poserIA(page); const out = {}, edits = [];
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 1536; c.height = 1024; const x = c.getContext('2d'); x.fillStyle = '#7f3535'; x.fillRect(0, 0, 1536, 1024); return c.toDataURL('image/png').split(',')[1]; });
     await page.route(/images\/edits/, async r => { const e = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }; if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 200, headers: e }); edits.push(r.request().postDataBuffer().toString('utf8').match(/name="prompt"\r\n\r\n([\s\S]*?)\. Keep/)[1]); return r.fulfill({ status: 200, contentType: 'application/json', headers: e, body: JSON.stringify({ data: [{ b64_json: png }] }) }); });
-    await carte(page); await page.click('[data-a="optimiser"]'); await pretes(page, 2); const p0 = await place(page);
+    await carte(page); await page.click('[data-a="optimiser"]'); await pretes(page, 2); await page.click('#pli-gauche'); await page.click('#pli-calques'); await page.waitForTimeout(500); const p0 = await place(page);
     const lire = () => page.evaluate(() => { const l = TMErgo.artLayer(); return { image: l._artIdea, cadrage: [l.x, l.y, l.width, l.height].map(v => Math.round(v / 4)), essais: [...document.querySelectorAll('.zr-essai')].map(b => b.classList.contains('on') ? 'posée' : '-'), proposition: TMOptim.etat().associations[TMOptim.etat().pos].image.fr, fenetreAtelier: !document.getElementById('atl-overlay').classList.contains('hidden') }; });
     await page.click('[data-zr="modif"]'); await page.click('[data-zr="modif-go"]'); out.vide = await page.textContent('#zr-modif-etat'); out.styles = await page.evaluate(() => document.querySelectorAll('.zr-vg').length > 100);
     await page.fill('#zr-modif-txt', 'ajoute un rover au loin'); await page.press('#zr-modif-txt', 'Enter'); await page.waitForFunction(() => document.querySelectorAll('.zr-essai').length === 2, null, { timeout: 9000 }); await page.waitForTimeout(500); out.corrigee = await lire();

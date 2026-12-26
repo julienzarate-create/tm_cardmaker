@@ -559,15 +559,15 @@
    "equilibrage": {
     "calcul": {
      "big": 0.05,
-     "cost": 24,
+     "cost": 20,
      "count": 0,
-     "ecart": 6,
+     "ecart": 2,
      "gain": 14,
-     "gain1": 3.5,
+     "gain1": 2.5,
      "gainNeeded": 2.026315789473684,
-     "gainUses": 14,
-     "gained": 28,
-     "headline": "Avec 4 utilisations : valeur 27 M€ · prix réel 21 M€ · écart +6 M€. Rentable au bout de 3 utilisations.",
+     "gainUses": 10,
+     "gained": 24,
+     "headline": "Avec 4 utilisations : valeur 23 M€ · prix réel 21 M€ · écart +2 M€. Rentable au bout de 4 utilisations.",
      "lines": [
       {
        "adj": null,
@@ -610,12 +610,12 @@
      ],
      "loss": 0,
      "mode": "engine",
-     "net": 5.599999999999998,
-     "netMinus": -1.0500000000000007,
-     "netPlus": 12.25,
+     "net": 1.7999999999999972,
+     "netMinus": -2.9499999999999993,
+     "netPlus": 6.549999999999997,
      "paid": 21,
      "price": 21,
-     "redBig": 1.4000000000000001,
+     "redBig": 1.2000000000000002,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -634,17 +634,17 @@
      "usesDef": 4,
      "usesRange": false,
      "usesTest": false,
-     "value": 26.599999999999998,
-     "valueRaw": 28,
-     "variance": true,
+     "value": 22.799999999999997,
+     "valueRaw": 24,
+     "variance": false,
      "verdict": [
-      "bad",
-      "Trop forte"
+      "warn",
+      "Un peu forte"
      ],
      "vp": 5,
      "vpDef": 5,
      "vpUnit": 5,
-     "x": 3
+     "x": 4
     },
     "entree": {
      "notes": [
@@ -658,7 +658,7 @@
       "costId": "dragdropdiv2",
       "engine": {
        "confident": true,
-       "gain": 3.5,
+       "gain": 2.5,
        "gains": [
         "floater",
         "free_trade"

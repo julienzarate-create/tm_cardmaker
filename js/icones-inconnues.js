@@ -1,11 +1,11 @@
-// Points 275 et 276 (16 décembre, Julien) : icônes inconnues vues à l'import d'une carte.
-//  - 275 : dans l'encadré rouge du calque (« ❓ Icône inconnue » / « 🆕 Icône à ajouter au site »), bouton
-//    « 💾 Télécharger l'icône » : le morceau découpé de la carte d'origine, en PNG, nommé d'après ce que Claude a vu ;
-//  - 276 : chaque icône inconnue détectée est gardée toute seule dans la mémoire du navigateur (IndexedDB
-//    « tm_icones_inconnues », comme « Mes cartes » : elle survit à F5 et à la fermeture du site, pas au nettoyage des
-//    données du site). Écran « 🆕 Icônes à ajouter au site » (accueil, et lien dans l'encadré rouge) : cases à cocher,
-//    « Télécharger la sélection » (un seul ZIP, avec un fichier texte qui décrit chaque icône), « Supprimer la sélection ».
-//    Une icône remplacée par un élément du site (clic dans la barre de gauche) n'était pas inconnue : elle quitte la liste.
+// « Icônes à ajouter au site » : icônes que l'import d'une carte n'a pas reconnues (points 275, 276, 547 et 567).
+//  - Une icône non reconnue est notée toute seule à chaque import (js/import.js, noterNonReconnus) : le morceau découpé de la carte
+//    d'origine, l'image de la carte, ce que Claude a vu et l'élément du site qui lui ressemble le plus (indice de faux positif). Rien
+//    n'est posé sur la carte, aucune question n'est posée. La même icône vue deux fois n'est gardée qu'une fois.
+//  - Mémoire du navigateur (IndexedDB « tm_icones_inconnues », comme « Mes cartes ») : elle survit à F5 et à la fermeture du site.
+//  - Fenêtre : tout est coché d'avance, un clic télécharge UN ZIP (icônes, cartes et ICONES_DESCRIPTION.txt) à déposer dans le fil.
+//    Elle s'ouvre depuis l'accueil, et depuis le bandeau au-dessus de la carte quand il y a des icônes à envoyer.
+//  - Anciennes cartes avec une icône encadrée en rouge : son morceau se télécharge aussi seul (telechargerUne).
 // Rien n'est envoyé sur internet. Aucune clé d'élément ni de sauvegarde n'est touchée (fichiers RAW inchangés).
 // Fichier fermé : n'expose que TMIconesInconnues.
 (function () {
@@ -33,8 +33,18 @@
     });
   }
   function liste() { return tx('readonly', function (s, o) { var q = s.getAll(); q.onsuccess = function () { o.v = (q.result || []).sort(function (a, b) { return b.date - a.date || (a.n || 0) - (b.n || 0); }); }; }); }
-  function ajouter(e) { if (!e || !e.id || !e.img) return Promise.resolve(); return tx('readwrite', function (s) { s.put(e); }).catch(function () {}); }
-  function retirer(id) { return tx('readwrite', function (s) { s.delete(id); }).catch(function () {}); }
+  // distance(a, b) : écart entre deux empreintes d'image ; donnée, elle évite de garder deux fois la même icône. Rend vrai si l'icône est neuve.
+  function ajouter(e, distance) {
+    if (!e || !e.id || !e.img) return Promise.resolve(false);
+    return (distance ? liste() : Promise.resolve([])).then(function (l) {
+      var deja = l.some(function (x) { return (x.carte && x.carte === e.carte && x.quoi === e.quoi) || (e.emp && x.emp && distance(e.emp, x.emp) <= 4); });
+      return deja ? false : tx('readwrite', function (s) { s.put(e); }).then(compter).then(function () { return true; });
+    }).catch(function (x) { console.warn('[TM]', x); return false; });
+  }
+  function retirer(id) { return tx('readwrite', function (s) { s.delete(id); }).then(compter).catch(function () {}); }
+  // Nombre d'icônes gardées, pour le bouton du bandeau (js/series.js).
+  var _nombre = 0;
+  function compter() { return tx('readonly', function (s, o) { var q = s.count(); q.onsuccess = function () { o.v = q.result || 0; }; }).then(function (n) { if (n === _nombre) return; _nombre = n; if (window.TMSeries) TMSeries.majBande(); }); }
 
   // ---------- Noms de fichiers ----------
   function slug(t) {
@@ -52,8 +62,10 @@
   }
   function description(e) {
     return 'Claude a vu : ' + (e.quoi || 'icône inconnue') + (e.zone ? ' (' + e.zone + ')' : '') + (e.carte ? ' — carte « ' + e.carte + ' »' : '') +
-      (e.date ? ' — importée le ' + new Date(e.date).toLocaleString('fr-FR') : '');
+      (e.date ? ' — importée le ' + new Date(e.date).toLocaleString('fr-FR') : '') + (e.proche ? ' — ressemble à : ' + nomProche(e.proche) + ' (' + e.proche + '), peut-être la même icône' : '');
   }
+  function nomProche(cle) { var i = window.blockList ? blockList.map(function (b) { return b.putUnder + '/' + b.src; }).indexOf(cle) : -1; return i >= 0 ? blockList[i].fr || blockList[i].text || cle : cle; }
+  function nomCarte(e) { return 'CARTE_' + slug(e.carte || 'sans titre') + '.jpg'; }
   // Point 275 : une seule icône (canvas découpé à l'import), téléchargée en PNG.
   function telechargerUne(canvas, info) {
     // Point 74 (habillage 5) : une image <img> (carte rouverte) n'a pas toBlob : elle est recopiée sur une toile.
@@ -83,23 +95,23 @@
   function ouvrir() {
     bati(); $('ii-overlay').classList.remove('hidden');
     $('ii-body').innerHTML = '<div class="ii-muted">Lecture…</div>';
-    liste().then(function (l) { ST.list = l || []; var c = {}; ST.list.forEach(function (e) { if (ST.coche[e.id]) c[e.id] = true; }); ST.coche = c; rendre(); },
+    liste().then(function (l) { ST.list = l || []; ST.coche = {}; ST.list.forEach(function (e) { ST.coche[e.id] = true; }); rendre(); },   // tout coché : un clic suffit
       function (e) { $('ii-body').innerHTML = '<div class="ic-err">Mémoire du navigateur indisponible : ' + esc((e && e.message) || e) + '</div>'; });
   }
   function choisies() { return ST.list.filter(function (e) { return ST.coche[e.id]; }); }
   function rendre() {
     var B = $('ii-body'); if (!B) return;
-    var n = choisies().length, h = '<p class="ii-muted">Toutes les icônes que l’import n’a pas reconnues sont gardées ici, dans ce navigateur. Coche celles à envoyer, télécharge-les en un seul ZIP et dépose-le dans le fil : elles seront ajoutées au site. Supprime celles que tu ne veux pas garder.</p>';
+    var n = choisies().length, h = '<p class="ii-muted">Les icônes que l’import n’a pas reconnues sont gardées ici, dans ce navigateur. Télécharge-les en un seul ZIP et dépose-le dans le fil : elles seront ajoutées au site. « Ressemble à » : le site a peut-être déjà cette icône (fausse alerte).</p>';
     if (!ST.list.length) { B.innerHTML = h + '<p>Aucune icône inconnue pour l’instant : elles arrivent ici toutes seules quand tu importes une carte.</p>'; return; }
     h += '<div class="ii-bar"><button class="btn btn-g" type="button" id="ii-all">' + (n === ST.list.length ? 'Tout décocher' : 'Tout cocher') + '</button>' +
-      '<button class="btn btn-p" type="button" id="ii-zip"' + (n ? '' : ' disabled') + '>💾 Télécharger la sélection (' + n + ')</button>' +
-      '<button class="btn btn-g" type="button" id="ii-del"' + (n ? '' : ' disabled') + '>🗑️ Supprimer la sélection (' + n + ')</button>' +
+      '<button class="btn btn-p" type="button" id="ii-zip"' + (n ? '' : ' disabled') + '>' + (n === ST.list.length ? 'Tout télécharger' : 'Télécharger la sélection') + ' (' + n + ')</button>' +
+      '<button class="btn btn-g" type="button" id="ii-del"' + (n ? '' : ' disabled') + '>Supprimer la sélection (' + n + ')</button>' +
       '<span class="ii-muted">' + ST.list.length + ' icône' + (ST.list.length > 1 ? 's' : '') + ' gardée' + (ST.list.length > 1 ? 's' : '') + '</span></div>';
     h += '<div class="ii-list">' + ST.list.map(function (e) {
       var on = !!ST.coche[e.id];
       return '<label class="ii-row' + (on ? ' on' : '') + '"><input type="checkbox" data-ii="' + esc(e.id) + '"' + (on ? ' checked' : '') + '><img src="' + esc(e.img) + '" alt="">' +
         '<span class="ii-t"><b>' + esc(e.quoi || 'Icône inconnue') + '</b>' + (e.ok ? ' · <span style="color:#7fd17f">confirmée inconnue</span>' : '') + '<br>' +
-        '<span class="ii-muted">' + esc((e.zone ? e.zone + ' · ' : '') + (e.carte ? 'carte « ' + e.carte + ' » · ' : '') + (e.date ? new Date(e.date).toLocaleString('fr-FR') : '')) + '</span></span></label>';
+        '<span class="ii-muted">' + esc((e.zone ? e.zone + ' · ' : '') + (e.carte ? 'carte « ' + e.carte + ' » · ' : '') + (e.date ? new Date(e.date).toLocaleString('fr-FR') : '')) + '</span>' + (e.proche ? '<br>Ressemble à : ' + esc(nomProche(e.proche)) : '') + '</span></label>';
     }).join('') + '</div>';
     B.innerHTML = h;
     B.querySelectorAll('[data-ii]').forEach(function (c) { c.onchange = function () { ST.coche[c.getAttribute('data-ii')] = c.checked; rendre(); }; });
@@ -111,6 +123,9 @@
     var l = choisies(); if (!l.length) return;
     if (!window.TMCartes || !TMCartes.zip) { toast('Export ZIP indisponible.'); return; }
     var f = l.map(function (e, k) { return { nom: nomPng(e, k), octets: octetsDe(e.img) }; });
+    // Une image par carte d'origine, pour voir l'icône à sa place.
+    var cartes = {}; l.forEach(function (e) { if (e.imageCarte) cartes[nomCarte(e)] = e.imageCarte; });
+    Object.keys(cartes).forEach(function (n) { f.push({ nom: n, octets: octetsDe(cartes[n]) }); });
     var txt = l.map(function (e, k) { return nomPng(e, k) + ' : ' + description(e); }).join('\r\n') + '\r\n';
     f.push({ nom: 'ICONES_DESCRIPTION.txt', octets: new TextEncoder().encode(txt) });
     telecharger(TMCartes.zip(f), 'ICONES_INCONNUES.zip');
@@ -129,5 +144,7 @@
 
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.ii-open'); if (b) { e.preventDefault(); ouvrir(); } });
 
-  window.TMIconesInconnues = { ajouter: ajouter, retirer: retirer, confirmer: confirmer, liste: liste, ouvrir: ouvrir, telechargerUne: telechargerUne, nomPng: nomPng };
+  setTimeout(function () { compter().catch(function () { /* mémoire indisponible : déjà signalé */ }); }, 1500);
+
+  window.TMIconesInconnues = { nombre: function () { return _nombre; }, ajouter: ajouter, retirer: retirer, confirmer: confirmer, liste: liste, ouvrir: ouvrir, telechargerUne: telechargerUne, nomPng: nomPng };
 })();

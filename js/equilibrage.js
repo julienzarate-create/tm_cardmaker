@@ -17,7 +17,7 @@ var B_DEFAULT = {
   ocean: [14, 'tuile Océan'], greenery: [19, 'tuile Forêt'], city: [16, 'tuile Cité'], space_city: [3, 'Cité dans l’espace'],
   special_tile: [4, 'tuile spéciale'], vp: [5, 'PV'],
   animal: [5, 'animal ajouté sur une autre carte'], microbe: [2, 'microbe ajouté sur une autre carte'], floater: [3.5, 'flotteur ajouté sur une autre carte'],
-  colony: [13, 'colonie'], trade_fleet: [5, 'flotte marchande'], free_trade: [7, 'commerce gratuit'], delegate: [4, 'délégué'],
+  colony: [13, 'colonie'], trade_fleet: [3, 'flotte marchande'], free_trade: [5, 'commerce gratuit'], delegate: [4, 'délégué'],
   vp_per_jovian: [15, '1 PV par badge Jovien'],
   // Session 4, points 133-134 : effets permanents mesurés sur des cartes officielles SANS prérequis (prix + 3 − reste de la carte).
   // Point 138 : acier et titane à la même valeur, celle qui colle le mieux à Alliages Avancés, Rego Plastics, Alliages de Mercure et PhoboLog.
@@ -819,6 +819,31 @@ function features(r) {
 }
 var KIND_CODE = { automated: 'P', event: 'E', active: 'A', prelude: 'R', corporation: 'C' };
 // Session 4, point 136 : on ne compare qu'avec les extensions officielles en boîte (pas Underworld, Pathfinders, la Lune, Ares).
+// Point 539 : l'Ère des Corporations est une extension comme les autres. Chacune se coche ou se décoche dans Paramètres (« Cartes officielles
+// de référence ») : tout est coché au départ. Réglage du navigateur `tm_reference_sans` : noms des extensions décochées.
+var LS_SANS = 'tm_reference_sans', ERE = 'Ère des Corporations';
+function boiteDe(c) { return c.e ? ERE : c.m; }
+function referencesSans() { try { var l = JSON.parse(localStorage.getItem(LS_SANS) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+function cartesDeReference() { var sans = referencesSans(); return (window.TM_OFFICIAL_CARDS || []).filter(function (c) { return OFFICIAL_SETS[c.m] && sans.indexOf(boiteDe(c)) < 0; }); }
+function reglerReferences() {
+  var h = document.getElementById('stab-params'); if (!h || document.getElementById('reference-section')) return;
+  var d = document.createElement('div'); d.className = 'smod-section'; d.id = 'reference-section';
+  d.innerHTML = '<div class="smod-section-title">Cartes officielles de référence</div><div class="smod-label">Extensions prises en compte pour l’équilibrage, les avis et les « Cartes officielles proches ». L’analyse de série a ses propres cases.</div>' +
+    ['Base', ERE].concat(Object.keys(OFFICIAL_SETS).filter(function (k) { return k !== 'Base'; })).map(function (k) { return '<label class="smod-label opt-regl"><input type="checkbox" data-ref-boite="' + k + '"> ' + (k === 'Base' ? 'Jeu de base' : k) + '</label>'; }).join('');
+  h.appendChild(d);
+  var cases = Array.prototype.slice.call(d.querySelectorAll('input'));
+  cases.forEach(function (c) {
+    c.checked = referencesSans().indexOf(c.getAttribute('data-ref-boite')) < 0;
+    c.onchange = function () {
+      // Au moins une extension : sans aucune carte officielle, il n'y a plus rien à comparer.
+      if (!cases.some(function (x) { return x.checked; })) { c.checked = true; if (window.TMErgo) TMErgo.toast('Garde au moins une extension.'); return; }
+      var sans = cases.filter(function (x) { return !x.checked; }).map(function (x) { return x.getAttribute('data-ref-boite'); });
+      if (sans.length) localStorage.setItem(LS_SANS, JSON.stringify(sans)); else localStorage.removeItem(LS_SANS);
+      notify();   // la colonne « Cartes officielles proches » se refait
+    };
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reglerReferences); else reglerReferences();
 var OFFICIAL_SETS = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
 // Flux de création de séries (G1) : l'effet permanent compte vraiment. On lit dans les deux textes QUAND l'effet se déclenche
 // (« Lorsque vous jouez une carte avec un badge Plante, Animal ou Microbe… ») et ce qu'il RAPPORTE (« ajoutez 1 microbe à
@@ -850,7 +875,7 @@ function texteEffet() { try { var ct = window.TMErgo && TMErgo.cardTexts ? TMErg
 // texte : effets de la carte (facultatif).
 function similar(r, nMax, texte) {
   var eff = lireEffet(texte);
-  var db = (window.TM_OFFICIAL_CARDS || []).filter(function (c) { return OFFICIAL_SETS[c.m]; });
+  var db = cartesDeReference();
   var f = features(r), fk = Object.keys(f), code = KIND_CODE[r.kind];
   if (!fk.length) return [];
   var group = (code === 'R' || code === 'C') ? [code] : ['P', 'E', 'A'];

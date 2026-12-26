@@ -40,7 +40,7 @@ module.exports = [
   // 340 : fenêtre basse : le panneau des avis défile jusqu'à sa dernière ligne et ne recouvre aucun bouton.
   { nom: 'avis-defilables-petite-fenetre', noeud: async page => {
     const out = {}, long = { ok: false, puces: ['Le prix est trop bas pour ce que fait la carte', 'Le badge ne sert à rien ici', 'La carte se joue trop tôt'], solution: 'Monte le prix de 3 M€ et retire un badge. '.repeat(4), details: 'x', appliquer: [] };
-    await poserIA(page, { synthese: { style: 'classique', verdict: 'À revoir. '.repeat(6), equilibrage: long, jouer: long, composition: long, coherence: Object.assign({ controles: [] }, long) } }); await serie(page); await choisir(page, ['a.jpg']); await pretes(page, 2); await demanderAvis(page);
+    await poserIA(page, { synthese: { style: 'classique', verdict: 'À revoir. '.repeat(6), equilibrage: long, jouer: long, composition: long, coherence: Object.assign({ controles: [] }, long) } }); await serie(page); await choisir(page, ['a.jpg']); await pretes(page, 2); await demanderAvis(page); await page.click('#pli-gauche'); await page.click('#pli-calques'); await page.waitForTimeout(500);
     for (const [l, h] of [[1600, 1000], [1400, 700], [1280, 580]]) {
       await page.setViewportSize({ width: l, height: h }); await page.waitForTimeout(700);
       out[l + ' x ' + h] = await page.evaluate(() => {

@@ -12,9 +12,7 @@
     false
    ],
    "ecran": [
-    "opt-vue",
-    "tm-gauche-pliee",
-    "tm-calques-plies"
+    "opt-vue"
    ],
    "illustration": {
     "centree": true,

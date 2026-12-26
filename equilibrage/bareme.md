@@ -17,8 +17,8 @@ Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : 
 | Cité dans l'espace | 3 | |
 | Tuile spéciale | 4 | |
 | Colonie | 13 | projet standard 17 moins 4 |
-| Flotte marchande | 5 | |
-| Commencez gratuitement (colonies) | 7 | |
+| Flotte marchande | 3 | |
+| Commercez gratuitement (colonies) | 5 | |
 | Délégué | 4 | médiane des cartes officielles qui donnent des délégués |
 | Production M€ | 5 | |
 | Production acier | 8 | |
@@ -60,7 +60,7 @@ Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : 
 | Colonie +1 (par cran) | 2,75 | Early Colonization |
 | Tuile « ? » (n'importe laquelle) | 4 | comme une tuile spéciale |
 | Tuile retirée | 0 | |
-| Flotte marchande | 5 | |
+| Flotte marchande | 3 | |
 | Objectif | 8 | |
 | Récompense | 20 | |
 | Échange de carte | 1 | |

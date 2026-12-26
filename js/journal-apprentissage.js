@@ -17,7 +17,6 @@
   var MAX_CARTES = 200, MAX_GESTES = 800, MAX_ETAPES = 8, LARGEUR = 450, PAUSE = 60000, BRIEFING = 10, MAX_CAPTURES = 12, CAPTURE = 40000, LS = 'tm_apprentissage';
   var fiches = {}, tampon = {}, sale = {}, dernierGeste = null, _file = Promise.resolve();
   function el(id) { return document.getElementById(id); }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ms() { return Math.round(performance.timeOrigin + performance.now()); }   // horloge propre au module (Date.now est figé dans les essais)
   function courante() { return window.TMCartes ? TMCartes.courante() : null; }
   function n(v) { return Number(v) || 0; }
@@ -181,7 +180,7 @@
     d.calques.forEach(function (c) {
       if (c.genre === 'production') o.boites++;
       if (c.cle === 'misc/arrow') o.fleches++;
-      if (!c.cle || c.prerequis || c.pv || /^(templates|requisites|VPs|expansions?|parties)$/.test(c.genre) || (c.genre === 'tags' && c.y < 200) || (c.genre === 'misc' && c.cle !== 'misc/megacredit')) return;
+      if (!c.cle || c.prerequis || c.pv || /^(templates|requisites|VPs|expansions?|icons_extensions|parties)$/.test(c.genre) || (c.genre === 'tags' && c.y < 200) || (c.genre === 'misc' && c.cle !== 'misc/megacredit')) return;
       var q = Number(c.quantite) || 1; o.icones[c.cle] = (o.icones[c.cle] || 0) + q; if (c.moins) o.moins[c.cle] = (o.moins[c.cle] || 0) + q;
     });
     return o;
@@ -196,6 +195,12 @@
       else if ((lu.moins[k] || 0) !== (ici.moins[k] || 0)) out.push('icône ' + nomIcone(k) + ' : signe « − » différent de l’original');
     });
     return out;
+  }
+  // Point 540 : le logo d'extension est posé par la série, pas lu sur l'original : jamais un écart. Les cartes du journal notées avant
+  // cette correction gardent leurs fausses lignes (« icône Violet 2 : 0 sur l’original… ») : elles sont écartées à l'affichage.
+  function sansLogos(l) {
+    var noms = Catalogue.table('text', ['icons_extensions']), debuts = Object.keys(noms).map(function (k) { return 'icône ' + noms[k] + ' : 0 sur l’original'; });
+    return (l || []).filter(function (x) { return !debuts.some(function (d) { return x.indexOf(d) === 0; }); });
   }
   // Carte importée → carte rangée par le site : boîtes réunies ou séparées, icônes en plus ou en moins, signes.
   function ecartsRangement(f) {
@@ -477,7 +482,7 @@
     if (Object.keys(ecrits).length) { t.push('', 'QUI A ÉCRIT LES TEXTES'); classer(ecrits).slice(0, 20).forEach(function (x) { t.push('- ' + x.nom + ' : ' + x.n + ' fois'); }); }
     var sugg = { oui: 0, non: 0 }; faites.forEach(function (f) { Object.keys(f.avis || {}).forEach(function (k) { (f.avis[k].suggestions || []).forEach(function (x) { sugg[x.appliquee ? 'oui' : 'non']++; }); }); });
     if (sugg.oui + sugg.non) t.push('', 'SUGGESTIONS DES AVIS', '- suivies : ' + sugg.oui + ' ; ignorées : ' + sugg.non);
-    var imp = []; l.forEach(function (f) { (f.ecartsImport || []).concat(f.ecartsRangement || []).forEach(function (x) { imp.push('- ' + nomCarte(f) + ' : ' + x); }); });
+    var imp = []; l.forEach(function (f) { sansLogos(f.ecartsImport).concat(f.ecartsRangement || []).forEach(function (x) { imp.push('- ' + nomCarte(f) + ' : ' + x); }); });
     if (imp.length) t.push('', 'ÉCARTS ENTRE L’ORIGINAL, L’IMPORT ET LE RANGEMENT'); t = t.concat(imp.slice(0, 60));
     if (window.TMRegles) { var suivi = []; faites.forEach(function (f) { (f.regles || []).forEach(function (x) { suivi.push('- ' + nomCarte(f) + ' : ' + x.phrase); }); }); if (suivi.length) t.push('', 'CE QUE TU AS FAIT DES RÈGLES APPLIQUÉES'); t = t.concat(suivi); }
     t.push('', 'MESSAGES ET ALERTES'); classer(al).slice(0, 20).forEach(function (x) { t.push('- ' + x.nom + ' : ' + x.n + ' fois'); });
@@ -494,7 +499,7 @@
     if (f.fin) { t.push('DIFFÉRENCES ENTRE ' + (f.compareeA === 'optimisee' ? 'LA CARTE RANGÉE PAR LE SITE (' + f.etats.optimisee.par + ')' : 'LA CARTE D’ORIGINE') + ' ET LA CARTE VALIDÉE'); (f.differences.length ? f.differences.map(function (d) { return d.phrase; }) : ['aucune']).forEach(function (x) { t.push('- ' + x); }); }
     if (f.attente || f.cout) t.push('', 'Attente de l’IA : ' + duree(f.attente || 0) + (f.cout ? ' ; coût de l’IA : ' + TMCost.format(f.cout.total) : ''));
     function bloc(titre, l) { if (l && l.length) { t.push('', titre); l.forEach(function (x) { t.push('- ' + x); }); } }
-    bloc('ÉCARTS ENTRE L’ORIGINAL ET LA CARTE IMPORTÉE', f.ecartsImport); bloc('ÉCARTS ENTRE LA CARTE IMPORTÉE ET LA CARTE RANGÉE', f.ecartsRangement);
+    bloc('ÉCARTS ENTRE L’ORIGINAL ET LA CARTE IMPORTÉE', sansLogos(f.ecartsImport)); bloc('ÉCARTS ENTRE LA CARTE IMPORTÉE ET LA CARTE RANGÉE', f.ecartsRangement);
     bloc('QUI A ÉCRIT LES TEXTES', (f.textes || []).map(function (x) { return x.quoi + ', ' + x.par + ' : « ' + x.texte + ' »'; }));
     bloc('TES CONSIGNES', (f.consignes || []).map(function (x) { return (x.ou && x.ou !== 'carte' ? x.ou + ', ' : '') + x.champ + ' : « ' + x.texte + ' »'; }));
     Object.keys(f.avis || {}).forEach(function (k) { bloc('SUGGESTIONS DE ' + (k === 'gpt' ? 'CHATGPT' : 'CLAUDE'), (f.avis[k].suggestions || []).map(function (x) { return x.quoi + ' = ' + x.valeur + (x.appliquee ? ' : suivie' : ' : ignorée'); })); });
@@ -506,7 +511,7 @@
   function nouvelle(f) { return !f.exporte || n(f.fin) > f.exporte || (f.captures || []).concat(f.etapes).some(function (x) { return x.t > f.exporte; }); }
   // Toutes les cartes déjà exportées, sans image : de quoi garder des moyennes justes.
   function historique(l) {
-    return { cartes: l.length, liste: l.map(function (f) { return { code: f.code, titre: f.titre, serie: f.serie, debut: f.debut, fin: f.fin || null, exporte: f.exporte, travail: f.actif, attente: f.attente || 0, cout: f.cout || null, temps: f.temps, lieux: f.lieux, corrections: (f.differences || []).map(function (d) { return d.phrase; }), textes: f.textes, consignes: f.consignes, ecartsImport: f.ecartsImport, ecartsRangement: f.ecartsRangement, gestes: comptes(f) }; }) };
+    return { cartes: l.length, liste: l.map(function (f) { return { code: f.code, titre: f.titre, serie: f.serie, debut: f.debut, fin: f.fin || null, exporte: f.exporte, travail: f.actif, attente: f.attente || 0, cout: f.cout || null, temps: f.temps, lieux: f.lieux, corrections: (f.differences || []).map(function (d) { return d.phrase; }), textes: f.textes, consignes: f.consignes, ecartsImport: f.ecartsImport && sansLogos(f.ecartsImport), ecartsRangement: f.ecartsRangement, gestes: comptes(f) }; }) };
   }
   // Fichier bien reçu : les cartes exportées et validées perdent leurs images et le détail de leurs gestes ; leurs nombres restent.
   function nettoyer(ids, quand) {
@@ -564,30 +569,13 @@
       e.textContent = 'Cette carte : ' + duree(f.actif) + (l.length ? ' · moyenne : ' + duree(moyenne(l.map(function (x) { return x.actif; }))) + ' sur ' + pl(l.length, 'carte') : '');
     }).catch(rate);
   }
-  // Carte rangée par le site à gauche, carte actuelle à droite, chaque différence entourée et numérotée.
-  function apercu() {
-    var id = courante(), d = donnees(calquesIci()), img = photo(), b = aLayers.dragdropdiv0; if (!id) return Promise.resolve();
-    return modifier(id, function () {}).then(function () { return fiche(id); }).then(function (f) {
-      var k = f.etats.optimisee ? 'optimisee' : 'origine'; if (!f.etats[k]) { TMErgo.toast('Rien à comparer pour l’instant : modifie d’abord la carte.'); return; }
-      return bdd('images', 'readonly', function (o) { return o.get(id + '|' + k); }).then(function (av) {
-        if (!av) { TMErgo.toast('L’image d’avant est partie avec le dernier export du journal.'); return; }
-        var l = ecarts(f.etats[k].donnees, d), o = document.createElement('div'); o.className = 'overlay appr-apercu';
-        o.innerHTML = '<div class="modal"><h3>Avant / après</h3><div class="appr-duo"><figure><img alt="" src="' + (av || '') + '"><figcaption>' + (k === 'optimisee' ? 'Rangée par le site (' + esc(f.etats[k].par) + ')' : 'Carte d’origine') + '</figcaption></figure><figure><div class="appr-vue"><img alt="" src="' + img + '">' +
-          l.map(function (x, i) { if (!x.zone) return ''; var z = x.zone; return '<i style="left:' + z.x / b.width * 100 + '%;top:' + z.y / b.height * 100 + '%;width:' + z.w / b.width * 100 + '%;height:' + z.h / b.height * 100 + '%"><b>' + (i + 1) + '</b></i>'; }).join('') + '</div><figcaption>Maintenant</figcaption></figure></div>' +
-          (l.length ? '<ol>' + l.map(function (x) { return '<li>' + esc(x.phrase) + '</li>'; }).join('') + '</ol>' : '<p>Aucune différence.</p>') + '<button type="button" id="appr-apercu-close" style="display:none"></button></div>';
-        document.body.appendChild(o); el('appr-apercu-close').onclick = function () { o.remove(); };
-      });
-    });
-  }
-
   function init() {
     var h = el('sauve-bloc'); if (!h) return;
     var d = document.createElement('div'); d.id = 'appr-bloc';
     d.innerHTML = '<div class="sauve-titre">Journal d’apprentissage</div><button type="button" class="btn" id="btn-journal-appr" title="Un fichier ZIP : les nouvelles cartes depuis le dernier export (gestes, images, différences) et un historique léger des autres. À envoyer dans le fil. Tout s’enregistre tout seul, rien n’est envoyé par le site">Exporter le journal d’apprentissage</button><div class="appr-info" id="appr-info"></div>' +
-      '<button type="button" class="btn" id="btn-avant-apres" title="La carte rangée par le site à côté de la carte actuelle, avec chaque différence entourée">Voir avant / après</button><div class="appr-info" id="appr-chrono"></div>';
+      '<div class="appr-info" id="appr-chrono"></div>';
     h.parentNode.insertBefore(d, h.nextSibling);
     el('btn-journal-appr').onclick = function () { exporter(); };
-    el('btn-avant-apres').onclick = apercu;
     // « Optimiser la place » et « Harmoniser » : seulement quand ils sont demandés (pas quand le site s'en sert lui-même).
     suivre('Optimiser la place', TMErgo, 'optimiserPlace', true, function (a) { return !!a[0]; });
     suivre('Harmoniser', TMErgo, 'harmonize', true, function () { return !!TMErgo._silentHarmo; });
@@ -605,5 +593,5 @@
   }
   suivreIA();
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
-  window.TMApprentissage = { geste: geste, ecarts: ecarts, donnees: donnees, calquesIci: calquesIci, decrire: decrire, exporter: exporter, fabriquer: fabriquer, nettoyer: nettoyer, capturer: capturer, ecartsLecture: ecartsLecture, resume: resume, apercu: apercu, toutes: function () { return ecrire().then(toutes); }, fiche: fiche, modifier: modifier, ecrire: ecrire, maj: maj, compteur: compteur };
+  window.TMApprentissage = { geste: geste, ecarts: ecarts, donnees: donnees, calquesIci: calquesIci, decrire: decrire, exporter: exporter, fabriquer: fabriquer, nettoyer: nettoyer, capturer: capturer, ecartsLecture: ecartsLecture, resume: resume, toutes: function () { return ecrire().then(toutes); }, fiche: fiche, modifier: modifier, ecrire: ecrire, maj: maj, compteur: compteur };
 })();

@@ -50,7 +50,6 @@ module.exports = [
     await page.evaluate(() => { openSettings(); document.querySelectorAll('#settings-modal input[type=password]').forEach(i => { let p = i; while (p && p !== document.body) { if (p.style.display === 'none') p.style.display = ''; p = p.parentElement; } }); });
     const cles = await page.$$('#settings-modal input[type=password]'); out.clesTapees = 0; for (const c of cles) if (await c.isVisible()) { out.clesTapees++; await c.click(); await page.keyboard.type('sk-SECRET-123'); await page.keyboard.press('Tab'); }
     await page.evaluate(() => { document.querySelectorAll('#settings-modal input[type=password]').forEach(i => { i.value = ''; }); closeSettings(); });
-    out.apercu = await page.evaluate(async () => { await TMApprentissage.apercu(); const o = document.querySelector('.appr-apercu'), r = [o.querySelectorAll('.appr-vue i').length, [...o.querySelectorAll('li')].map(x => x.textContent)]; document.getElementById('appr-apercu-close').click(); return r; });
     await page.keyboard.press('Alt+v'); await attendreFiche(page);
     Object.assign(out, await page.evaluate(async lire => {
       const t = new Function('f', 'return (' + lire + ')(f)'), z = await TMApprentissage.fabriquer(), j = JSON.parse(t(z.fichiers[1])), c = j.cartes.filter(x => x.fin)[0], tout = z.fichiers.filter(f => /txt|json/.test(f.nom)).map(t).join('\n');

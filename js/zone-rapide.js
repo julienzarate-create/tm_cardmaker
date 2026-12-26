@@ -331,9 +331,9 @@
     ecrire(q('[data-zr="modif"]'), M.enCours ? '<span class="as-spin"></span>Image en cours…' : 'Modifier l’illustration');
     q('[data-zr="modif"]').disabled = M.affine;
     var af = q('.zr-affiner'), po = el('opt-panneau'), ha = po && !po.classList.contains('cache') ? '' : affinerBloc(); ecrire(af, ha); af.classList.toggle('cache', !ha);
-    // Points 535 et 538 : style de l'illustration posée et son pouce (déjà dans le panneau « Optimisation de la carte » quand il est ouvert).
+    // Point 538 : style de l'illustration posée (déjà dans le panneau « Optimisation de la carte » quand il est ouvert).
     var zs = q('.zr-style'), gen = l && (l._artIdea || l._artStyle), os = window.TMOptim && TMOptim.etat(), vuLa = po && !po.classList.contains('cache') && os && os.actif && !os.validee && os.pos >= 0;
-    ecrire(zs, gen && !vuLa ? '<span>' + (nomStyle(l) ? 'Style graphique : <b>' + esc(nomStyle(l)) + '</b>' : 'Cette illustration') + '</span>' + TMPouces.html(TMPouces.image(l._artIdea, nomStyle(l))) : ''); zs.classList.toggle('cache', !gen || !!vuLa);
+var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphique : <b>' + esc(sty) + '</b></span>' : ''); zs.classList.toggle('cache', !sty);
     q('[data-zr="origine"]').classList.toggle('cache', !(window.TMOrigine && TMOrigine.lire() && !TMOrigine.posee()));
     var i = el('zr-idee'), v = R().idee(); if (document.activeElement !== i && i.value !== v) i.value = v;
   }
@@ -451,9 +451,35 @@
     var reste = H - bas - 8 - ho, ha = Math.min(plein, Math.max(AVIS_MIN, reste), Math.max(60, H - bas - 8 - 60));   // 60 px au moins pour les outils
     limite(av, ha); limite(outils, H - bas - 8 - ha);
   }
+  // Point 565 : pouces du titre, de l'image et du texte d'ambiance, à droite de la carte, chacun à la hauteur de ce qu'il juge : une
+  // bande étroite entre la carte et cette zone, visible même quand la zone n'a pas la place de s'afficher.
+  var LARGEUR_P = 34, placePouces = 0;   // largeur prise en ce moment (0 sans pouce)
+  function aJuger() {
+    var o = window.TMOptim && TMOptim.pouces(), l = art(); if (o) return o;
+    var tx = E.cardTexts ? E.cardTexts() : {};
+    // Hors optimisation : un titre ou un texte choisi dans les propositions du site, une image dessinée par le site.
+    function pose(k, t) { var c = String(t || '').trim().toLocaleUpperCase('fr-FR'), x = c && R().liste(k).filter(function (y) { return String(y.t || '').trim().toLocaleUpperCase('fr-FR') === c; })[0]; return x ? { k: k, c: x.t } : null; }
+    return { t: pose('t', tx.title), f: pose('f', tx.flavor), i: l && (l._artIdea || l._artStyle) ? TMPouces.image(l._artIdea, nomStyle(l)) : null };
+  }
+  function pouces(ok) {
+    var p = el('pouces-carte'), q = ok ? aJuger() : {}, h = ['t', 'i', 'f'].map(function (k) { return q[k] ? '<div data-p="' + k + '">' + TMPouces.html(q[k]) + '</div>' : ''; }).join(''), w = h ? LARGEUR_P : 0;
+    if (!p) { if (!h) return; p = document.createElement('div'); p.id = 'pouces-carte'; document.body.appendChild(p); }
+    ecrire(p, h);
+    if (w !== placePouces) { placePouces = w; if (window.TMZoomAuto) TMZoomAuto.plusTard(); }
+    if (!h) return;
+    var cv = el('cmcanvas').getBoundingClientRect(), a = el('canvas-area').getBoundingClientRect(), d = el('layer-panel').getBoundingClientRect(), k = cv.height / el('cmcanvas').height;
+    p.style.left = Math.round(Math.min(cv.right + 6, (d.left || window.innerWidth) - LARGEUR_P)) + 'px';
+    var ro = roles(), f = null; try { f = TMFinitions.fenetre(); } catch (e) { f = null; }
+    function milieu(l, sinon) { var r = l && rectOf(l); return cv.top + (r ? r.y + r.h / 2 : sinon) * k; }
+    var y = { t: milieu(ro.title && L(ro.title), 120), i: cv.top + (f ? f.V.y + f.V.h / 2 : 500) * k, f: milieu(ro.flavor && L(ro.flavor), el('cmcanvas').height - 120) }, bas = 0;
+    Array.prototype.forEach.call(p.children, function (e) {
+      var haut = Math.max(bas, Math.min(y[e.getAttribute('data-p')] - e.offsetHeight / 2, cv.bottom - e.offsetHeight)); bas = haut + e.offsetHeight + 8;
+      e.style.top = Math.round(haut) + 'px'; e.style.visibility = haut < Math.max(0, a.top) ? 'hidden' : '';
+    });
+  }
   function placer() {
     var cv = el('cmcanvas').getBoundingClientRect(), a = el('canvas-area').getBoundingClientRect(), d = el('layer-panel').getBoundingClientRect();
-    var x0 = cv.right + MARGE, x1 = d.left - 14, y0 = Math.max(4, a.top, cv.top), y1 = Math.min(window.innerHeight, a.bottom > y0 + 100 ? a.bottom : window.innerHeight) - 6, w = x1 - x0;
+    var x0 = cv.right + MARGE + placePouces, x1 = d.left - 14, y0 = Math.max(4, a.top, cv.top), y1 = Math.min(window.innerHeight, a.bottom > y0 + 100 ? a.bottom : window.innerHeight) - 6, w = x1 - x0;
     if (!(cv.width > 20) || w < LARGEUR_MIN || y1 - y0 < 260) return false;
     w = Math.min(w, 640); z.style.left = Math.round(x0) + 'px'; z.style.top = Math.round(y0) + 'px'; z.style.width = Math.round(w) + 'px'; z.style.height = Math.round(y1 - y0) + 'px';
     var k = cv.height / el('cmcanvas').height, H = y1 - y0, deux = w >= DEUX_COL, wg = deux ? Math.min(236, Math.round(w * 0.47)) : Math.min(w, 260);
@@ -485,8 +511,9 @@
   function maj() {
     if (!z) return;
     var v = visible(); if (v) z.classList.remove('cache');
+    try { pouces(v); } catch (e) { console.warn('[TM] pouces :', e); }
     if (v) try { boutons(); avis(); v = placer(); if (v) { reglages(); propositions(); } } catch (e) { console.warn('[TM] zone rapide :', e); v = false; }
-    z.classList.toggle('cache', !v);
+    z.classList.toggle('cache', !v); document.body.classList.toggle('zr-sans-place', !v && visible());
     if (!v && el('zr-alertes')) { el('zr-alertes').remove(); sigs.al = ''; }
   }
   var prevu = 0;
@@ -512,5 +539,5 @@
     setInterval(suivre, 500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.TMZone = { PLACE: LARGEUR_MIN - 8, suivreCarte: suivreCarte, maj: maj, affinerBloc: affinerBloc, clic: function (ev) { clic(ev); }, ouvrir: function (k) { ouvert = k; maj(); } };
+  window.TMZone = { PLACE: LARGEUR_MIN - 8, placePouces: function () { return placePouces; }, suivreCarte: suivreCarte, maj: maj, affinerBloc: affinerBloc, clic: function (ev) { clic(ev); }, ouvrir: function (k) { ouvert = k; maj(); } };
 })();

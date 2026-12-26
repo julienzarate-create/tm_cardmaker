@@ -25,7 +25,8 @@
    "titre": "BACTÉRIES MIMÉTIQUES"
   },
   "panneau": [
-   "Quitter l’écran avant / après",
+   "Masquer la carte initiale",
+   "Les boutons de droite (titres, illustration, avis) n’ont pas la place de s’afficher : masque la carte initiale ou replie une colonne.",
    "◀",
    "Proposition 1/4",
    "▶",
@@ -36,7 +37,6 @@
    "Variante de celle-ci",
    "Autre proposition",
    "Revenir à l’original",
-   "Masquer la carte d’origine",
    "Voir la critique de l’original"
   ],
   "placeApresTout": true,

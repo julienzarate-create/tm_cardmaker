@@ -3,6 +3,46 @@
  "resultat": {
   "champs": [
    [
+    "",
+    "checkbox",
+    "on"
+   ],
+   [
+    "",
+    "checkbox",
+    "on"
+   ],
+   [
+    "",
+    "checkbox",
+    "on"
+   ],
+   [
+    "",
+    "checkbox",
+    "on"
+   ],
+   [
+    "",
+    "checkbox",
+    "on"
+   ],
+   [
+    "",
+    "checkbox",
+    "on"
+   ],
+   [
+    "",
+    "checkbox",
+    "on"
+   ],
+   [
+    "",
+    "checkbox",
+    "on"
+   ],
+   [
     "cb-titre-auto",
     "checkbox",
     "on"
@@ -75,6 +115,7 @@
    "Paramètres",
    "Aide",
    "Conditions",
+   "Cartes officielles de référenceExtensions prises en compte pour l’équilibrage, les avis et les « Cartes officielles proches ». L’analyse de série a ses propres cases. Jeu de base Ère des Corporations Prélude Prélude 2 Vénus Colonies Turmoil Promo",
    "Affichage",
    "Mode expert : affiche les réglages précis d’un calque (épaisseur des contours rouge et jaune, préréglages, interligne, police).",
    "Mode expert",

@@ -4009,8 +4009,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_rowA": "umxj3er6be35o5",
      "_sm": {
@@ -4024,13 +4024,13 @@
       "k": "umxj3er6be35o5",
       "s": "L"
      },
-     "height": 71,
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
-     "x": 240,
-     "y": 291
+     "width": 184,
+     "x": 219,
+     "y": 281
     },
     "description": "",
     "effets": [
@@ -4072,8 +4072,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_rowA": "umxj3er6ww6mst",
      "_sm": {
@@ -4087,13 +4087,13 @@
       "k": "umxj3er6ww6mst",
       "s": "R"
      },
-     "height": 71,
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
-     "x": 447,
-     "y": 275
+     "width": 184,
+     "x": 426,
+     "y": 265
     },
     "description": "",
     "effets": [
@@ -4135,10 +4135,10 @@
      "_auto": true,
      "_ax": 88,
      "_ay": 733,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
-     "_defH": 71,
-     "_defW": 143,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
+     "_defH": 93,
+     "_defW": 185,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
@@ -4147,15 +4147,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 186,
+     "_sw": 230,
      "_tileSrc": "colony_plus1",
-     "height": 71,
+     "height": 93,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 186,
+     "width": 230,
      "x": 88,
      "y": 733
     },
@@ -4194,26 +4194,26 @@
      "_ar": 2,
      "_auto": true,
      "_ax": 180,
-     "_ay": 683,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
-     "_defH": 71,
-     "_defW": 143,
+     "_ay": 679,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
+     "_defH": 93,
+     "_defW": 185,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 142,
+     "_sw": 186,
      "_tileSrc": "colony_plus1",
-     "height": 71,
+     "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
+     "width": 186,
      "x": 180,
-     "y": 683
+     "y": 679
     },
     "description": "(Gagnez 1 acier. Progressez TOUTES les tuiles Colonie de 1.)",
     "effets": [],
@@ -4252,27 +4252,27 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": true,
-     "_ax": 360,
-     "_ay": 704,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
-     "_defH": 71,
-     "_defW": 143,
+     "_ax": 338,
+     "_ay": 693,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
+     "_defH": 93,
+     "_defW": 185,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 142,
+     "_sw": 186,
      "_tileSrc": "colony_plus1",
-     "height": 71,
+     "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
-     "x": 360,
-     "y": 704
+     "width": 186,
+     "x": 338,
+     "y": 693
     },
     "description": "(Placez une tuile Cité. Progressez TOUTES les tuiles Colonie de 1. Gagnez 1 plante.)",
     "effets": [],
@@ -4318,23 +4318,23 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
-     "_defH": 71,
-     "_defW": 143,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
+     "_defH": 93,
+     "_defW": 185,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 142,
+     "_sw": 186,
      "_tileSrc": "colony_plus1",
-     "height": 71,
+     "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
+     "width": 186,
      "x": 82,
      "y": 679
     },
@@ -4370,8 +4370,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_rowA": "umxj3er7hl4gk0",
      "_sm": {
@@ -4385,13 +4385,13 @@
       "k": "umxj3er7hl4gk0",
       "s": "L"
      },
-     "height": 71,
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
-     "x": 282,
-     "y": 257
+     "width": 184,
+     "x": 261,
+     "y": 281
     },
     "description": "",
     "effets": [
@@ -4431,8 +4431,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_rowA": "umxj3er8283ae5",
      "_sm": {
@@ -4446,13 +4446,13 @@
       "k": "umxj3er8283ae5",
       "s": "R"
      },
-     "height": 71,
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
-     "x": 406,
-     "y": 275
+     "width": 184,
+     "x": 385,
+     "y": 265
     },
     "description": "",
     "effets": [
@@ -4492,26 +4492,26 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": true,
-     "_ax": 193,
+     "_ax": 124,
      "_ay": 679,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
-     "_defH": 71,
-     "_defW": 143,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
+     "_defH": 93,
+     "_defW": 185,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 443,
+     "_sw": 580,
      "_tileSrc": "colony_plus1",
-     "height": 71,
+     "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 443,
-     "x": 193,
+     "width": 580,
+     "x": 124,
      "y": 679
     },
     "description": "(Progressez TOUTES les tuiles Colonie de 3.)",
@@ -4546,10 +4546,10 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
-     "_defH": 71,
-     "_defW": 143,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
+     "_defH": 93,
+     "_defW": 185,
      "_hidePresetMenu": true,
      "_hz": "body",
      "_hzo": 10,
@@ -4559,13 +4559,13 @@
       "row": "pos"
      },
      "_tileSrc": "colony_plus1",
-     "height": 71,
+     "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
-     "x": 492,
-     "y": 557
+     "width": 186,
+     "x": 470,
+     "y": 546
     },
     "description": "Progressez TOUTES les tuiles Colonie de 1.",
     "effets": [],
@@ -4601,10 +4601,10 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
-     "_defH": 71,
-     "_defW": 143,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
+     "_defH": 93,
+     "_defW": 185,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
@@ -4613,13 +4613,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 186,
+     "_sw": 230,
      "_tileSrc": "colony_plus1",
-     "height": 71,
+     "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 186,
+     "width": 230,
      "x": 82,
      "y": 679
     },
@@ -4657,8 +4657,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_inVP": true,
      "_sm": {
@@ -4714,8 +4714,8 @@
      "_appliedPreset": "Prérequis",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_inReq": true,
      "_sm": {
@@ -4758,8 +4758,8 @@
      "_appliedPreset": "Prérequis",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_inReq": true,
      "_sm": {
@@ -4802,8 +4802,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
@@ -4861,8 +4861,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
      "_auto": false,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
@@ -4922,10 +4922,10 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_bodyHeight": 84,
-     "_bodyWidth": 168,
-     "_defH": 71,
-     "_defW": 143,
+     "_bodyHeight": 109,
+     "_bodyWidth": 218,
+     "_defH": 93,
+     "_defW": 185,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
@@ -4933,13 +4933,13 @@
       "row": "pos",
       "x": "X"
      },
-     "_sw": 177,
+     "_sw": 232,
      "_tileSrc": "colony_plus1",
-     "height": 71,
+     "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 177,
+     "width": 232,
      "x": 82,
      "y": 679
     },
@@ -10858,8 +10858,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_rowA": "umxj3ercjz5c52",
      "_sm": {
@@ -10873,13 +10873,13 @@
       "k": "umxj3ercjz5c52",
       "s": "L"
      },
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
-     "x": 272,
-     "y": 288
+     "width": 100,
+     "x": 261,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -10891,7 +10891,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -3,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -10921,8 +10921,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_rowA": "umxj3erd4cdr5d",
      "_sm": {
@@ -10936,17 +10936,17 @@
       "k": "umxj3erd4cdr5d",
       "s": "R"
      },
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
-     "x": 479,
-     "y": 272
+     "width": 100,
+     "x": 468,
+     "y": 262
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour gagner 1 flotte de commerce.)"
+     "(Action : Dépensez 1 M€ pour gagner 1 flotte marchande.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10954,7 +10954,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 2,
       "keys": [
        "trade_fleet"
       ],
@@ -10970,7 +10970,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -10984,10 +10984,10 @@
      "_auto": true,
      "_ax": 88,
      "_ay": 733,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
-     "_defH": 78,
-     "_defW": 79,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
+     "_defH": 99,
+     "_defW": 100,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
@@ -10996,19 +10996,19 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 123,
+     "_sw": 144,
      "_tileSrc": "merchant_fleet",
-     "height": 78,
+     "height": 99,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 123,
+     "width": 144,
      "x": 88,
      "y": 733
     },
-    "description": "(Gagnez 1 flotte de commerce.)",
+    "description": "(Gagnez 1 flotte marchande.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11044,27 +11044,27 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
-     "_defH": 78,
-     "_defW": 79,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
+     "_defH": 99,
+     "_defW": 100,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 79,
+     "_sw": 100,
      "_tileSrc": "merchant_fleet",
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
+     "width": 100,
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et 1 flotte de commerce.)",
+    "description": "(Gagnez 1 acier et 1 flotte marchande.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11089,7 +11089,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -11102,28 +11102,28 @@
      "_ar": 1.0147058823529411,
      "_auto": true,
      "_ax": 214,
-     "_ay": 701,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
-     "_defH": 78,
-     "_defW": 79,
+     "_ay": 690,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
+     "_defH": 99,
+     "_defW": 100,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 79,
+     "_sw": 100,
      "_tileSrc": "merchant_fleet",
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
+     "width": 100,
      "x": 214,
-     "y": 701
+     "y": 690
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 flotte de commerce et 1 plante.)",
+    "description": "(Placez une tuile Cité. Gagnez 1 flotte marchande et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11153,7 +11153,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 22.20625,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -11167,27 +11167,27 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
-     "_defH": 78,
-     "_defW": 79,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
+     "_defH": 99,
+     "_defW": 100,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 79,
+     "_sw": 100,
      "_tileSrc": "merchant_fleet",
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
+     "width": 100,
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez 1 flotte de commerce.)",
+    "description": "(Gagnez 1 flotte marchande.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11207,7 +11207,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -11219,8 +11219,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_rowA": "umxj3erdp4ince",
      "_sm": {
@@ -11234,13 +11234,13 @@
       "k": "umxj3erdp4ince",
       "s": "L"
      },
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
-     "x": 314,
-     "y": 254
+     "width": 100,
+     "x": 303,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -11280,8 +11280,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_rowA": "umxj3ereapg8fg",
      "_sm": {
@@ -11295,17 +11295,17 @@
       "k": "umxj3ereapg8fg",
       "s": "R"
      },
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
-     "x": 438,
-     "y": 272
+     "width": 100,
+     "x": 427,
+     "y": 262
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 flotte de commerce.)"
+     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 flotte marchande.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11313,7 +11313,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 5,
+      "gain": 3,
       "keys": [
        "trade_fleet"
       ],
@@ -11329,7 +11329,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 14,
@@ -11343,27 +11343,27 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
-     "_defH": 78,
-     "_defW": 79,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
+     "_defH": 99,
+     "_defW": 100,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 256,
+     "_sw": 325,
      "_tileSrc": "merchant_fleet",
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 256,
+     "width": 325,
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez 3 flottes de commerce.)",
+    "description": "(Gagnez 3 flottes marchandes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11383,7 +11383,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 14.25,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -11395,10 +11395,10 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
-     "_defH": 78,
-     "_defW": 79,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
+     "_defH": 99,
+     "_defW": 100,
      "_hidePresetMenu": true,
      "_hz": "body",
      "_hzo": 10,
@@ -11408,15 +11408,15 @@
       "row": "pos"
      },
      "_tileSrc": "merchant_fleet",
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
-     "x": 524,
-     "y": 553
+     "width": 100,
+     "x": 513,
+     "y": 543
     },
-    "description": "Gagnez 1 flotte de commerce.",
+    "description": "Gagnez 1 flotte marchande.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11436,7 +11436,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 9,
@@ -11450,10 +11450,10 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
-     "_defH": 78,
-     "_defW": 79,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
+     "_defH": 99,
+     "_defW": 100,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
@@ -11462,17 +11462,17 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 123,
+     "_sw": 144,
      "_tileSrc": "merchant_fleet",
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 123,
+     "width": 144,
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez 1 flotte de commerce.)",
+    "description": "(Gagnez 1 flotte marchande.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11506,8 +11506,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_inVP": true,
      "_sm": {
@@ -11563,8 +11563,8 @@
      "_appliedPreset": "Prérequis",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_inReq": true,
      "_sm": {
@@ -11607,8 +11607,8 @@
      "_appliedPreset": "Prérequis",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_inReq": true,
      "_sm": {
@@ -11651,8 +11651,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
@@ -11710,8 +11710,8 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
      "_auto": false,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
@@ -11771,10 +11771,10 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_bodyHeight": 92,
-     "_bodyWidth": 93,
-     "_defH": 78,
-     "_defW": 79,
+     "_bodyHeight": 117,
+     "_bodyWidth": 118,
+     "_defH": 99,
+     "_defW": 100,
      "_hidePresetMenu": true,
      "_sm": {
       "g": "",
@@ -11782,17 +11782,17 @@
       "row": "pos",
       "x": "X"
      },
-     "_sw": 118,
+     "_sw": 149,
      "_tileSrc": "merchant_fleet",
-     "height": 78,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 118,
+     "width": 149,
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez X flottes de commerce.)",
+    "description": "(Gagnez X flottes marchandes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11812,7 +11812,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 14.25,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -54988,7 +54988,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -5,
+      "gain": -3,
       "keys": [
        "card"
       ],
@@ -55053,7 +55053,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 6,
+      "gain": 4,
       "keys": [
        "free_trade"
       ],
@@ -55069,7 +55069,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 22.799999999999997,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 14,
@@ -55190,7 +55190,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 9,
+     "valeur": 7,
      "zeros": []
     },
     "nbCalques": 12,
@@ -55256,7 +55256,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 24.10625,
+     "valeur": 22.20625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -55312,7 +55312,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -55422,7 +55422,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 7,
+      "gain": 5,
       "keys": [
        "free_trade"
       ],
@@ -55438,7 +55438,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 26.599999999999998,
+     "valeur": 19,
      "zeros": []
     },
     "nbCalques": 14,
@@ -55494,7 +55494,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.95,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 11,
@@ -55549,7 +55549,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 9,
@@ -55939,7 +55939,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.95,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 11,

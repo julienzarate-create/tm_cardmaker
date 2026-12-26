@@ -1,0 +1,48 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "alerte": [
+   "⚠ Attention, ceci va supprimer TOUTES les cartes de cette série du site (2 cartes).",
+   "Assure-toi d’avoir fait une sauvegarde avant.",
+   "Faire une sauvegarde maintenant",
+   "Supprimer sans sauvegarde",
+   "Annuler"
+  ],
+  "apres": {
+   "cartes": [
+    "TROIS"
+   ],
+   "nombres": 2
+  },
+  "nombres": [
+   "Bio : 2 cartes",
+   "Eau : 1 carte",
+   "Vide : 0 carte"
+  ],
+  "refus": [
+   "Aucune sauvegarde à jour de cette série. Supprimer quand même « Eau » et sa carte ? On ne pourra pas revenir en arrière.",
+   [
+    "TROIS"
+   ]
+  ],
+  "sansSauvegarde": [
+   [],
+   ""
+  ],
+  "sauvee": {
+   "alerte": [
+    "⚠ Attention, ceci va supprimer TOUTES les cartes de cette série du site (2 cartes).",
+    "✓ Sauvegarde faite dans « Sauvegarde » : tu peux supprimer la série.",
+    "Supprimer la série",
+    "Annuler"
+   ],
+   "dossiersDemandes": 1,
+   "fichiers": [
+    "CARTE_B01_Un.png",
+    "CARTE_B02_Deux.png",
+    "RAW_B01_Un.png",
+    "RAW_B02_Deux.png"
+   ]
+  }
+ }
+}

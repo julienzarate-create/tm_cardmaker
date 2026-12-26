@@ -2,8 +2,8 @@
  "erreursJs": [],
  "resultat": {
   "apresEnregistrement": [
-   "B01",
-   "B02",
+   "01",
+   "02",
    "CARTE_B02_SansTitre"
   ],
   "camel": [
@@ -90,19 +90,19 @@
     null
    ]
   ],
-  "nouvelleCarteSansEnregistrer": "B01",
+  "nouvelleCarteSansEnregistrer": "01",
   "numeroALaMain": [
-   "B07",
+   "07",
    "CARTE_B07_FourmiliereGeante"
   ],
-  "reEnregistrerNeSautePas": "B03",
-  "retourSerieB": "B04",
+  "reEnregistrerNeSautePas": "03",
+  "retourSerieB": "04",
   "sansSerie": [
    "",
    "CARTE_SansTitre"
   ],
   "serieB": [
-   "B01",
+   "01",
    "CARTE_B01_VapeurDeSousCroute"
   ],
   "serieMot": [

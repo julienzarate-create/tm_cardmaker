@@ -20,7 +20,7 @@
   function nomCarte() {
     var t = '', c = '';
     try { t = (window.TMErgo && TMErgo.cardTexts ? TMErgo.cardTexts().title : '') || ''; } catch (e) { t = ''; }
-    try { c = window.TMNum && TMNum.caseTexte ? TMNum.caseTexte() : ''; } catch (e) { c = ''; }
+    try { c = window.TMNum ? TMNum.codePour(TMNum.etat().serie, TMNum.etat().num) : ''; } catch (e) { c = ''; }
     t = String(t).replace(/\s+/g, ' ').trim();
     return (c ? c + ' · ' : '') + (t || 'carte sans titre');
   }

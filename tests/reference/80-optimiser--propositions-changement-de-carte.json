@@ -20,13 +20,12 @@
   },
   "avisCoteACote": true,
   "boutons": [
-   "Quitter l’écran avant / après",
+   "Masquer la carte initiale",
    "◀",
    "▶",
    "Variante de celle-ci",
    "Autre proposition",
    "Revenir à l’original",
-   "Masquer la carte d’origine",
    "Voir la critique de l’original"
   ],
   "cocheOuvreLaSuivante": "CAMÉLÉONS MOLÉCULAIRES",
@@ -42,9 +41,7 @@
     true
    ],
    "ecran": [
-    "opt-vue",
-    "tm-gauche-pliee",
-    "tm-calques-plies"
+    "opt-vue"
    ],
    "illustration": {
     "centree": true,
@@ -78,9 +75,7 @@
     true
    ],
    "ecran": [
-    "opt-vue",
-    "tm-gauche-pliee",
-    "tm-calques-plies"
+    "opt-vue"
    ],
    "illustration": {
     "centree": true,
