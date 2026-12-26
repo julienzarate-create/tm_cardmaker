@@ -272,5 +272,16 @@
       .then(function (ok) { if (ok && !occupe()) return lancerZip(cartes, 'SERIE_' + code, false, true); });
   }
 
-  window.TMExportSerie = { serie: serie, enZip: enZip, ouvrirCoulisses: ouvrirCoulisses, alerte: alerte, enCours: function () { return !!enCours; } };
+  // Point 564 : « Faire une sauvegarde maintenant » (avant de supprimer une série). UN seul dossier, demandé une fois : image et RAW de
+  // chaque carte y sont écrits, sans rien remplacer. Sans accès aux dossiers : un seul ZIP. Rend { complet, annule, dossier }, ou null.
+  function sauvegarder(code, cartes) {
+    if (occupe() || !cartes.length) return Promise.resolve(null);
+    function bilan(dossier) { return function (res) { return res ? { complet: !res.annule && res.ok === cartes.length, annule: res.annule, dossier: dossier } : null; }; }
+    if (!TMNum.disque.possible()) return lancerZip(cartes, 'SAUVEGARDE_SERIE_' + code, false, false).then(bilan('SAUVEGARDE_SERIE_' + code + '.zip'));
+    return window.showDirectoryPicker({ id: 'tm-serie-sauvegarde', mode: 'readwrite' }).then(function (d) {
+      return noms(d).then(function (dedans) { return occupe() ? null : lancerDossiers(cartes, { images: d, raw: d }, dedans, false).then(bilan(d.name)); });
+    }, function (x) { if (x && x.name !== 'AbortError') TMDialogue.alerte('Dossier impossible à utiliser : ' + (x.message || x)); return null; });
+  }
+
+  window.TMExportSerie = { serie: serie, sauvegarder: sauvegarder, enZip: enZip, ouvrirCoulisses: ouvrirCoulisses, alerte: alerte, enCours: function () { return !!enCours; } };
 })();

@@ -1,0 +1,58 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": [
+   118,
+   118,
+   118
+  ],
+  "avant": [
+   118,
+   82,
+   118
+  ],
+  "cube": [
+   30,
+   true,
+   true
+  ],
+  "encore": true,
+  "resources/plant": {
+   "dedans": false,
+   "taille": [
+    78,
+    78
+   ]
+  },
+  "resteIntact": true,
+  "surPlace": true,
+  "tiles/colony": {
+   "dedans": true,
+   "taille": [
+    117,
+    102
+   ]
+  },
+  "tiles/colony_plus1": {
+   "dedans": false,
+   "taille": [
+    186,
+    93
+   ]
+  },
+  "tiles/merchant_fleet": {
+   "dedans": true,
+   "taille": [
+    100,
+    99
+   ]
+  },
+  "tiles/trade": {
+   "dedans": true,
+   "taille": [
+    118,
+    102
+   ]
+  }
+ }
+}

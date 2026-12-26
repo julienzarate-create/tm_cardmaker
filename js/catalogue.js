@@ -30,6 +30,8 @@
 //   seul            1 = élément sans quantité (pas de ◀ n ▶), mais lu par la description (pastille « Projets standards »)
 //   adj             tuile spéciale : bonus d’adjacence fixe posé sous la tuile avec « Fond jaune » (point 197).
 //                   "plant", "heat*2" (2 icônes), "megacredit:2" (M€ chiffré), "plant+microbe" (et), "steel/titanium" (ou)
+//   triangle        1 = image pointue en haut : son coin haut droit est vide, l'astérisque s'y pose, DANS le rectangle de l'image (point 577).
+//                   À mettre sur toute future image de cette forme
 //   coin            1 = ressource qui peut porter un badge en coin (Jovien, Vénus), bouton ◉ de sa barre (session 4, point 117)
 //   vis             [x, y, l, h] partie visible de l'image (en pixels de l'image) quand elle n'est pas centrée ou a des
 //                   marges : seule cette partie est dessinée, centrée, comme une ressource standard (point 311, Chasseur).
@@ -137,14 +139,14 @@ var CATALOGUE = [
 
   // ---------- TUILES ----------
   {putUnder:"tiles", src:"city", fr:"Cité", ia:"tuile Cité", mot:"Cité", bareme:"city", otherbg:"tiles_otherbg"},
-  {putUnder:"tiles", src:"colony", fr:"Colonie", ia:"colonie", bareme:"colony", otherbg:"tiles_colony_otherbg", folder:"colonies"},
+  {putUnder:"tiles", src:"colony", fr:"Colonie", triangle:1, ia:"colonie", bareme:"colony", otherbg:"tiles_colony_otherbg", folder:"colonies"},
   {putUnder:"tiles", src:"empty", fr:"Vide", ia:"case vide", otherbg:"tiles_otherbg"},
   {putUnder:"tiles", src:"greenery_no_O2", fr:"Forêt sans O₂", ia:"tuile Forêt (sans O2)", mot:"Forêt", bareme:"greenery", otherbg:"tiles_otherbg"},
   {putUnder:"tiles", src:"greenery", fr:"Forêt", ia:"tuile Forêt", mot:"Forêt", bareme:"greenery", otherbg:"tiles_otherbg"},
   {putUnder:"tiles", src:"ocean", fr:"Océan", ia:"tuile Océan", mot:"Océan", bareme:"ocean", otherbg:"tiles_otherbg"},
   {putUnder:"tiles", src:"off-world_city", fr:"Cité hors-monde", ia:"cité hors Mars", mot:"Cité", bareme:"space_city", otherbg:"tiles_otherbg", noMenu:true},
   {putUnder:"tiles", src:"special", fr:"Spéciale", ia:"tuile spéciale (hexagone brun vide)", bareme:"special_tile", otherbg:"tiles_otherbg", folderOwner:"special_tiles"},
-  {putUnder:"tiles", src:"trade", fr:"Commerce", ia:"commerce (vaisseau de commerce : commercer avec une colonie)", bareme:"free_trade", otherbg:"tiles_colony_otherbg", folder:"colonies"},
+  {putUnder:"tiles", src:"trade", fr:"Commerce", triangle:1, ia:"commerce (vaisseau de commerce : commercer avec une colonie)", bareme:"free_trade", otherbg:"tiles_colony_otherbg", folder:"colonies"},
   {putUnder:"tiles", src:"other_player_background", text:"tiles_otherbg", hidden:true},
   {putUnder:"tiles", src:"colony_trade_bg", text:"tiles_colony_otherbg", hidden:true},
   // Point 209 (16 décembre) : tuiles spéciales rangées par type puis par couleur (ordre des boutons du sous-dossier).
@@ -202,8 +204,8 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"sp_floater_office", adj:"floater", fr:"Bureau du projet de flotteurs", ia:"tuile spéciale brune : deux dirigeables (Bureau du projet de flotteurs)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_great_dam", adj:"power*2", fr:"Grand barrage", ia:"tuile spéciale brune : vagues contre un barrage (Grand barrage)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"colony_tile", fr:"Tuile colonie", ia:"tuile colonie du plateau Colonies (capsule bleu foncé arrondie avec une planète), différente du marqueur colonie triangulaire", bareme:"colony", folder:"colonies", defW:168, defH:84},
-  {putUnder:"tiles", src:"colony_plus1", fr:"Colonie +1", bareme:"colony_track", ia:"tuile colonie (capsule bleu foncé) avec un carré blanc « +1 » au centre : faire progresser toutes les tuiles colonie", folder:"colonies", defW:168, defH:84},
-  {putUnder:"tiles", src:"merchant_fleet", fr:"Flotte marchande", bareme:"trade_fleet", ia:"flèche blanche épaisse vers le haut au contour noir (flotte de commerce supplémentaire, extension Colonies)", folder:"colonies", defW:93, defH:92},
+  {putUnder:"tiles", src:"colony_plus1", fr:"Colonie +1", bareme:"colony_track", ia:"tuile colonie (capsule bleu foncé) avec un carré blanc « +1 » au centre : faire progresser toutes les tuiles colonie", folder:"colonies", defW:218, defH:109},
+  {putUnder:"tiles", src:"merchant_fleet", fr:"Flotte marchande", triangle:1, bareme:"trade_fleet", ia:"flèche blanche épaisse vers le haut au contour noir (flotte marchande supplémentaire, extension Colonies)", folder:"colonies", defW:118, defH:117},
   {putUnder:"tiles", src:"city_or_special", fr:"Cité ou spéciale", ia:"tuile Cité OU spéciale (hexagone coupé en deux : gris à gauche, brun à droite)", bareme:"special_tile", otherbg:"tiles_otherbg"},
   {putUnder:"tiles", src:"any_tile", fr:"Tuile ?", bareme:"any_tile", ia:"tuile blanche avec un point d’interrogation « ? » (une de vos tuiles, n’importe laquelle)", otherbg:"tiles_otherbg"},
 

@@ -44,6 +44,7 @@ body .opt-regl { display: flex; align-items: flex-start; gap: 6px; margin-top: 8
 body #optim-avance { flex: 1; min-width: 0; }
 
 /* Colonnes repliables. */
+body:not(.tm-gauche-pliee) #mini-barre { display: none; }
 body .pli-colonne { border: 0; border-radius: 0 6px 6px 0; background: var(--tm-metal, #2a2f38); color: #E9E4DA; box-shadow: 0 0 0 1px #000; cursor: pointer; font-size: 11px; line-height: 1; padding: 0; }
 body .pli-colonne:hover { background: #e07b2a; color: #1a0d00; }
 body #pli-gauche { position: fixed; z-index: 60; left: var(--sidebar); top: 50%; width: 15px; height: 46px; transform: translateY(-50%); margin-left: 4px; }
@@ -51,12 +52,17 @@ body #layer-panel #pli-calques { float: left; width: 18px; height: 22px; border-
 @media (min-width: 901px) {
   body.tm-gauche-pliee { --sidebar: 0px; }
   body.tm-gauche-pliee #mySidebar, body.tm-gauche-pliee #sidebar-resize-handle { display: none; }
-  body.tm-gauche-pliee #main-content { padding-left: 24px; }
+  body.tm-gauche-pliee #main-content { padding-left: 52px; }
+  /* 574 : Accueil, Annuler et Refaire quand la colonne de gauche est repliée. */
+  body.tm-gauche-pliee #mini-barre { position: fixed; z-index: 60; left: 5px; top: 8px; width: 40px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  body #mini-barre button { width: 38px; height: 32px; padding: 0; margin: 0; font-size: 18px; line-height: 1; border-radius: 6px; }
+  body #mini-barre button:first-child { height: 38px; background: transparent; border: 0; box-shadow: none; cursor: pointer; }
+  body #mini-barre img { display: block; margin: 1px; border-radius: 7px; }
   body.tm-calques-plies #canvas-area > #layer-panel { width: 26px !important; min-width: 26px !important; max-width: 26px !important; flex: 0 0 26px; padding: 4px 3px; overflow: hidden; }
   body.tm-calques-plies #canvas-area > #layer-panel > :not(#pli-calques) { display: none !important; }
   body.tm-calques-plies #canvas-area > #resize-far-right { visibility: hidden; pointer-events: none; }
 }
-@media (max-width: 900px) { body .pli-colonne { display: none; } body #opt-original { width: 100%; } }
+@media (max-width: 900px) { body .pli-colonne, body #mini-barre { display: none; } body #opt-original { width: 100%; } }
 
 /* Mémoire du navigateur. */
 body .mem-jauge { height: 8px; border-radius: 4px; background: #0006; box-shadow: inset 0 0 0 1px #ffffff1a; overflow: hidden; margin: 2px 0 6px; }
@@ -69,7 +75,7 @@ body #memoire-alerte button, body #backup-alerte button { flex: 0 0 auto; border
 #backup-nom { color: #ffd257; }
 body #memoire-alerte button:hover, body #backup-alerte button:hover { background: #000000aa; }
 
-/* Écran avant / après : la barre au-dessus de la carte n'a que la moitié de la place, le curseur de zoom s'efface (« Auto » reste). */
+/* Carte initiale affichée : la barre au-dessus de la carte n'a que la moitié de la place, le curseur de zoom s'efface (« Auto » reste). */
 body.opt-vue .zoom-sidebar-bar label, body.opt-vue #zoom-slider, body.opt-vue #zoom-label { display: none !important; }
 
 /* Point 247 : « Valider la carte », sous la carte optimisée. */
@@ -153,9 +159,12 @@ body .tm-pouce { display: inline-flex; align-items: center; justify-content: cen
 body .tm-pouce.rouge svg { transform: rotate(180deg); }
 body .tm-pouce.vert:hover { color: #7fd68a; background: #2f7d3a55; } body .tm-pouce.rouge:hover { color: #ff9a8f; background: #a3322855; }
 body .tm-pouce.vert.on { color: #fff; background: #2f8f3f; } body .tm-pouce.rouge.on { color: #fff; background: #b83a2e; }
-body #opt-panneau .opt-avis-l { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
-body #opt-panneau .opt-avis { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-body #opt-panneau .opt-avis small { display: block; color: #C9C2B5; font: 500 12.5px/1.3 Barlow, sans-serif; }
+body #opt-panneau .opt-avis { margin: 6px 0; color: #C9C2B5; font: 500 12.5px/1.3 Barlow, sans-serif; }
+/* 565 : pouces à droite de la carte, à la hauteur du titre, de l'image et du texte d'ambiance. */
+body #pouces-carte { position: fixed; z-index: 24; width: 28px; top: 0; }
+body #pouces-carte > div { position: fixed; } body #pouces-carte .tm-pouces { flex-direction: column; }
+body #pouces-carte .tm-pouce { background: #2a2f38; box-shadow: 0 0 0 1px #0009; }
+body #pouces-carte .tm-pouce.vert.on { background: #2f8f3f; } body #pouces-carte .tm-pouce.rouge.on { background: #b83a2e; }
 body #zone-rapide .zr-style { display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 500 12.5px/1.25 Barlow, sans-serif; color: #C9C2B5; } body #zone-rapide .zr-style.cache { display: none; }
 body #zone-rapide .zr-ligne { display: flex; align-items: center; gap: 5px; flex: 0 1 auto; } body #zone-rapide .zr-ligne .zr-prop { flex: 1 1 auto; min-width: 0; }
 body #zone-rapide .zr-ligne .tm-pouce { width: 24px; height: 22px; }
@@ -205,3 +214,7 @@ body #num-bloc #btn-valider-carte { background: #b9dfbd; color: #12351a; box-sha
 body #num-bloc #btn-valider-carte:hover { background: #a6d3ab; }
 body #num-bloc #btn-valider-carte.on { background: #1f6b2c; color: #fff; box-shadow: inset 0 0 0 1px #8fe39a88; }
 body #num-bloc #btn-valider-carte.on:hover { background: #26793a; }
+/* Points 553 et 575 : avec la carte initiale et toutes les colonnes ouvertes, la barre « Harmoniser » se resserre au lieu d'être coupée. */
+body.opt-vue #harmo-bar { gap: 4px 3px; }
+body.opt-vue #harmo-bar button { padding-left: 6px; padding-right: 6px; }
+body .opt-place { display: none; } body.opt-vue.zr-sans-place .opt-place { display: block; margin: 4px 0 6px; font: 500 12px/1.35 Barlow, sans-serif; color: #ffb27a; }

@@ -119,7 +119,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `dossier-backup.js` | point 317 : à chaque passage en « Carte validée » (événement `tm-carte-validee`), copie datée de l'image et du RAW dans le dossier choisi (Paramètres › Enregistrement), jamais par-dessus un fichier. Copies en attente gardées dans `tm_backup_attente`, bandeau si le dossier ou l'autorisation manque (`TMBackup`) |
 | `sauvegarde-page.js` | point 499 : bloc « Sauvegarde de la page » de l'onglet « Fichier » : bouton, heure du dernier enregistrement, avertissement à la fermeture |
 | `polices-titre.js` | point 502 : polices du titre (`TMPolices`) : SpaceX et celles ajoutées par Julien (IndexedDB `tm_polices_titre`), accents dessinés quand la police n'en a pas, place dans le RAW |
-| `journal-apprentissage.js` | point 500 : journal d'apprentissage automatique (`TMApprentissage`) : trois états par carte, différences en français, gestes, temps, fichier ZIP, aperçu avant / après |
+| `journal-apprentissage.js` | point 500 : journal d'apprentissage automatique (`TMApprentissage`) : trois états par carte, différences en français, gestes, temps, fichier ZIP |
 | `regles-apprises.js` | point 501 : règles apprises en local (`TMRegles`) : recherche d'une cause mesurable, proposition, application, suivi et recalage |
 | `touches-cartes.js` | point 501 : touches Alt + P, H, V, N, S |
 | `cartes-proches.js` | cartes officielles proches et cartes citées par les avis : noms approchés, liste, liens (`TMProches`) |
@@ -451,3 +451,17 @@ choisit parmi les trois et reçoit la description du style, jamais son nom. Pas 
 **542** : clé d'une combinaison = lettres des extensions, puis `b` (sans le jeu de base) et `e` (sans l'Ère des Corporations). `tm_serie_extensions` garde ces deux
 minuscules seulement quand la case est DÉCOCHÉE : un ancien réglage garde les deux cases cochées.
 **543** : `ROND_F` (1,08) : badges ronds du corps et des boîtes de production ; jamais la zone des badges ni celle du prérequis.
+
+Points 539 à 577 (26 décembre 2026), `FORMAT_RAW` inchangé, aucun champ nouveau dans les RAW.
+**539** : `e:1` dans `equilibrage/cartes_officielles.js` = carte de l'Ère des Corporations (sa boîte reste « Base »). `tm_reference_sans` = boîtes décochées
+dans Paramètres, « Cartes officielles de référence » ; `cartesDeReference()` sert à la comparaison, jamais à reconnaître une carte par son nom.
+**540** : un logo d'extension n'est jamais un écart d'import (`iconesDe`, et `sansLogos` pour les anciennes fiches).
+**547, 567** : `unknowns` de l'import a `closest` (clé du catalogue qui ressemble). `noterNonReconnus` les garde sans rien demander ; bouton de la bande `.ii-open`.
+**553, 573, 575** : `tm_vue_initiale` ('0' = masquée) ; « Voir la carte initiale » ne touche plus aux colonnes repliables.
+**561** : `TMNum.caseTexte()` = numéro seul ; `codePour` = lettre et numéro (fichiers, bande).
+**562, 564** : une carte compte dans la série de son identifiant, sinon de sa lettre (`parSerie`). Supprimer une série efface ses cartes.
+`tm_series_sauvees` = date de modification de chaque carte lors de la sauvegarde : une carte changée depuis rend la sauvegarde périmée.
+**565** : `#pouces-carte` (`TMZone.placePouces`) à droite de la carte ; `copier-zoom-comparer.js` lui réserve sa largeur.
+**568** : `recette()` de `icone-proposee.js` redemande une fois si l'IA répond « il manque un élément ».
+**569** : `harmoniserSelection` : avec des icônes sélectionnées, « Harmoniser » ne change que leur taille. Sans icône sélectionnée : toute la carte.
+**574** : `#mini-barre` : bande visible quand la colonne de gauche est repliée. **577** : `triangle:1` au catalogue = astérisque dans le rectangle de l'image.

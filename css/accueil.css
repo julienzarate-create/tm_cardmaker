@@ -245,6 +245,11 @@ body .sb-gen-etat { display: inline-flex; align-items: center; gap: 6px; color: 
 body .lot-ligne-l { display: flex; align-items: stretch; gap: 6px; margin-bottom: 6px; }
 body .lot-ligne-l > .lot-ligne { flex: 1; margin: 0; }
 body .lot-ligne-l > .lot-suppr { flex: 0 0 auto; }
+/* 562 et 564 : nombre de cartes de chaque série ; alerte avant de supprimer une série et toutes ses cartes. */
+body .lot-ligne .lot-nb { float: right; }
+body .lot-alerte { margin: 0 0 12px; padding: 12px 14px; border-radius: 6px; background: #c2500a; color: #fff; box-shadow: inset 0 0 0 2px #ffb26b; }
+body .lot-alerte b { font-size: 16px; line-height: 1.35; } body .modal .lot-alerte p, body .lot-alerte p { margin: 6px 0 10px; font-size: 14px; color: #fff; }
+body .lot-alerte-b { display: flex; flex-wrap: wrap; gap: 8px; }
 /* 87 : « Appliquer à toutes les cartes de la série » sous les icônes d'extension. */
 body #ext-serie-ligne { padding: 4px 0 6px; }
 body #ext-serie-ligne .sb-item { font-weight: 700; color: #ffd23c; }

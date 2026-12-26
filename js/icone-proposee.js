@@ -16,6 +16,7 @@
 // (croix rouge…). Le site assemble l'aperçu avec ses vrais éléments, puis « Poser sur la carte » ajoute ces éléments comme
 // des calques ordinaires (un groupe que l'on peut déplacer ou modifier). Si aucun élément ne convient : pas d'icône, et
 // ChatGPT dit quel élément manque au site (jamais de dessin généré en dernier recours).
+// Point 568 : combinaisons d'éléments (superposition) cherchées deux fois avant de dire qu'il manque un élément au site.
 // Fichier fermé : n'expose que TMIcone. Aucune nouvelle clé d'élément.
 (function () {
   'use strict';
@@ -78,8 +79,9 @@
   function elementsSite() {
     var bl = window.blockList || [], out = [];
     bl.forEach(function (b) {
-      if (!b || !RUBRIQUES[b.putUnder] || b.hidden || b.noMenu) return;
-      var nom = b.fr || b.text || b.src; if (b.putUnder === 'tags') nom = 'badge ' + nom;
+      var cube = b && b.putUnder === 'custom_assets' && /^cube_/.test(b.src);   // point 568 : un cube posé sur une tuile
+      if (!b || !(RUBRIQUES[b.putUnder] || cube) || b.hidden || b.noMenu) return;
+      var nom = b.fr || b.text || b.src; if (b.putUnder === 'tags') nom = 'badge ' + nom; if (b.src === 'cube_argent') nom += ', le cube blanc';
       out.push({ cle: b.putUnder + '/' + b.src, nom: nom });
     });
     return out;
@@ -99,7 +101,9 @@
       '"nombre" = combien de fois l’élément (1 à 5 ; pour le M€, le montant écrit dessus) ; "taille" = taille relative (1 = une ressource standard, 0,6 = petit, 1,3 = grand) ;',
       '"dessus" = true si l’élément se pose PAR-DESSUS le précédent, centré sur lui (ex. misc/red_cross sur une ressource = « retirée », « interdite », « ne peut pas » ; misc/shield devant une ressource = « protégée »).',
       'Règles de lecture du jeu : misc/arrow = action (on paie à gauche, on gagne à droite) ; misc/colon = effet déclenché ; misc/bar = « par » (/) ; un cadre rouge = adversaire.',
-      'Fais simple et lisible en petit, dans le style des cartes officielles. Si AUCUNE composition avec ces éléments ne rend le sens : "possible" = false, "elements" = [] et',
+      'COMBINE avant de renoncer (point 568). Presque tout effet du jeu se dit avec des éléments existants. Essaie, dans cet ordre : 1) l’élément seul ; 2) deux ou trois éléments côte à côte, avec flèche, « / » ou deux-points ; 3) un petit élément PAR-DESSUS un grand (cube, croix, bouclier, badge, M€, chiffre) ; 4) l’idée voisine la plus proche que les joueurs comprendraient.',
+      'EXEMPLES de superposition : « n’importe quelle colonie », « une de vos colonies » = tiles/colony puis custom_assets/cube_argent (cube blanc, taille 0,45) "dessus" ; « une tuile qui vous appartient » = la tuile puis custom_assets/cube_argent "dessus" ; « n’importe quelle tuile » = tiles/any_tile ; « ne peut pas être retiré », « protégé » = la ressource puis misc/shield (taille 0,6) "dessus" ; « interdit », « sans » = l’élément puis misc/red_cross "dessus" ; « volez 3 M€ » = misc/megacredit (nombre 3) précédé ou suivi de misc/arrow ; « une fois par génération » = l’élément précédé de misc/arrow ; « pour chaque X » = le gain, misc/bar, puis X.',
+      'Fais simple et lisible en petit, dans le style des cartes officielles. Une composition imparfaite mais compréhensible vaut mieux que rien. Seulement si AUCUNE composition avec ces éléments ne rend le sens, même de loin : "possible" = false, "elements" = [] et',
       '"manque" = l’élément qu’il faudrait ajouter au site, en quelques mots en français. Sinon "manque" = "".',
       'ÉLÉMENTS DU SITE : ' + elementsSite().map(function (e) { return e.cle + ' (' + e.nom + ')'; }).join(', ')].join('\n');
   }
@@ -112,6 +116,14 @@
     return { elements: els, manque: String(o.manque || '') };
   }
   function appelGPT(sys, user, nom, sch) { return TMAvisGPT.appelerJson(sys, user, sch, nom, 'icones'); }
+  // Point 568 : « il manque un élément » n'est cru qu'à la deuxième fois : ChatGPT est relancé une fois avec sa propre réponse.
+  function recette(sys, user, nom, sch) {
+    return appelGPT(sys, user, nom, sch).then(function (o) {
+      if (nettoyerRecette(o).elements.length) return o;
+      return appelGPT(sys, user + '\n\nTu as d’abord répondu qu’aucun élément ne convient' + (o && o.manque ? ' (il manquerait « ' + o.manque + ' »)' : '') + '. Cherche encore : décompose cet élément manquant en deux ou trois éléments de la liste, dont un PAR-DESSUS l’autre ("dessus" = true, "taille" réduite), ou prends l’idée la plus proche. Ne renvoie "possible" = false que si c’est vraiment impossible.', nom, sch)
+        .then(function (o2) { return nettoyerRecette(o2).elements.length ? o2 : o; }, function () { return o; });
+    });
+  }
   function prix() { return TMCost.indice('icones', 1, null, 'gpt'); }
   function cleOai(it, qui) {
     var a = IMG(), key = a && a.keyOai();
@@ -124,7 +136,7 @@
     if (!cleOai(it)) { majZones(i); return; }
     it.busy = true; it.err = null; it.posee = false; majZones(i);
     var user = 'Carte :\n' + (carteSig() || '(carte en cours)') + '\n\nPhrase à illustrer : ' + (it.ic.texte || '') + '\nIdée d’icône : ' + (it.ic.icone || '') + (it.ic.dessin ? ' (' + it.ic.dessin + ')' : '');
-    appelGPT(consigneRecette(), user, 'recette_icone', schemaRecette())
+    recette(consigneRecette(), user, 'recette_icone', schemaRecette())
       .then(function (o) { it.recette = nettoyerRecette(o); sauver(it.k.split('|')[0]); }, function (e) { it.err = 'Composition impossible : ' + ((e && e.message) || String(e)) + '.'; })
       .then(function () { it.busy = false; majZones(i); });
   }
@@ -174,7 +186,18 @@
     var E2 = window.TMErgo;
     if (!(window.aLayers && aLayers.dragdropdiv0) || !E2 || !E2.addForBalance) { it.err = 'Aucune carte en cours.'; majZones(i); return; }
     var avant = Object.keys(aLayers), ok = 0;
-    r.elements.forEach(function (e) { if (E2.addForBalance(e.cle, e.dessus ? 1 : e.nombre)) ok++; });
+    // Un élément « dessus » (cube sur une tuile, croix rouge…) est posé au centre du précédent, à sa taille, comme dans l'aperçu.
+    var porteur = null, poses = [];
+    r.elements.forEach(function (e) {
+      var la = Object.keys(aLayers); if (!E2.addForBalance(e.cle, e.dessus ? 1 : e.nombre)) return;
+      ok++; var id = Object.keys(aLayers).filter(function (k) { return la.indexOf(k) < 0 && aLayers[k].type === 'block'; })[0]; if (!id) return;
+      if (e.dessus && porteur) poses.push({ id: id, sur: porteur, taille: e.taille }); else porteur = id;
+    });
+    poses.forEach(function (p) {
+      var l = aLayers[p.id], b = aLayers[p.sur]; if (!l || !b) return;
+      var h = Math.min(b.height, Math.round(92 * p.taille)), w = Math.round(h * l.width / l.height);
+      l.height = l._gH = h; l.width = l._gW = w; l._auto = false; l._man = true; l.x = Math.round(b.x + (b.width - w) / 2); l.y = Math.round(b.y + (b.height - h) / 2);
+    });
     var nouveaux = Object.keys(aLayers).filter(function (id) { return avant.indexOf(id) < 0; });
     if (!ok) { it.err = 'Impossible de poser ces éléments.'; majZones(i); return; }
     try { if (typeof groupSelection !== 'undefined') { groupSelection.length = 0; nouveaux.forEach(function (id) { groupSelection.push(id); }); } } catch (e) { console.warn("[TM]", e); }
@@ -252,7 +275,7 @@
     if (!cleOai(null, qui)) { majForce(qui); return; }
     var txt = carteSig(); if (!txt) { FERR[qui] = 'Aucune carte en cours.'; majForce(qui); return; }
     FBUSY[qui] = true; FERR[qui] = ''; majForce(qui);
-    appelGPT(consigneForce(), 'Voici la carte :\n\n' + txt, 'icone_forcee', forceSchema())
+    recette(consigneForce(), 'Voici la carte :\n\n' + txt, 'icone_forcee', forceSchema())
       .then(function (o) {
         var ic = nettoyer({ verdict: 'à améliorer', texte: o.texte, icone: o.icone || o.dessin, dessin: o.dessin || o.icone, proposition: o.proposition });
         if (!ic.icone.trim()) throw new Error('ChatGPT n’a pas proposé d’icône, réessaie.');

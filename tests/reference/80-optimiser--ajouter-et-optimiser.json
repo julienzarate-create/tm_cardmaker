@@ -31,9 +31,7 @@
     true
    ],
    "ecran": [
-    "opt-vue",
-    "tm-gauche-pliee",
-    "tm-calques-plies"
+    "opt-vue"
    ],
    "illustration": {
     "centree": false,
@@ -55,13 +53,11 @@
   "originalMasque": true,
   "panneau": [
    "Optimisation de la carte",
-   "Quitter l’écran avant / après",
+   "Masquer la carte initiale",
+   "Les boutons de droite (titres, illustration, avis) n’ont pas la place de s’afficher : masque la carte initiale ou replie une colonne.",
    "◀",
    "Proposition 1/4",
    "▶",
-   "Titre",
-   "Texte d’ambiance",
-   "Image",
    "Style graphique : Gravure ancienne",
    "Chaque badge joué devient un costume.",
    "Brouillon Elle te plaît ?",
@@ -75,7 +71,6 @@
    "Autre proposition",
    "≈ 0,006 €",
    "Revenir à l’original",
-   "Masquer la carte d’origine",
    "Voir la critique de l’original"
   ],
   "premiere": {
@@ -89,9 +84,7 @@
     true
    ],
    "ecran": [
-    "opt-vue",
-    "tm-gauche-pliee",
-    "tm-calques-plies"
+    "opt-vue"
    ],
    "illustration": {
     "centree": true,
@@ -131,9 +124,7 @@
     true
    ],
    "ecran": [
-    "opt-vue",
-    "tm-gauche-pliee",
-    "tm-calques-plies"
+    "opt-vue"
    ],
    "illustration": {
     "centree": true,

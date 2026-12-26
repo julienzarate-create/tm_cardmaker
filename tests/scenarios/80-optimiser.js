@@ -120,7 +120,7 @@ module.exports = [
     out.uneSeuleAnnulation = (await historique(page)) - h0;
     await page.click('[data-o="original"]'); await page.waitForTimeout(700); out.original = await lire(page);
     await page.click('[data-o="suiv"]'); await page.waitForTimeout(900);
-    await page.click('[data-o="montrer"]'); await page.waitForTimeout(150); out.originalMasque = await page.evaluate(() => getComputedStyle(document.getElementById('opt-original')).display === 'none');
+    await page.click('[data-o="vue"]'); await page.waitForTimeout(150); out.originalMasque = await page.evaluate(() => getComputedStyle(document.getElementById('opt-original')).display === 'none');
     await page.click('#opt-valider'); await page.waitForTimeout(1200);
     const fin = await lire(page); out.validee = { titre: fin.titre, validee: fin.validee, ecran: fin.ecran };
     out.fini = await page.evaluate(() => ({ aVerifier: !!document.querySelector('.lb-verif'), carteOriginaleMasquee: getComputedStyle(document.getElementById('opt-original')).display === 'none' }));

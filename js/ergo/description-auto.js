@@ -258,7 +258,7 @@ function clauseBase0(l, nOverride) {
   if (c === "parties") { var dp = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dp + " dans " + partiNom(s), inf: "placer " + dp + " dans " + partiNom(s) }; }
   // Colonies (points 119 et 121).
   if (s === "colony_plus1") return { imp: "Progressez TOUTES les tuiles Colonie de " + n, inf: "progresser TOUTES les tuiles Colonie de " + n };
-  if (s === "merchant_fleet") { var fm = n > 1 ? n + " flottes de commerce" : "1 flotte de commerce"; return { imp: "Gagnez " + fm, inf: "gagner " + fm }; }
+  if (s === "merchant_fleet") { var fm = n > 1 ? n + " flottes marchandes" : "1 flotte marchande"; return { imp: "Gagnez " + fm, inf: "gagner " + fm }; }
   // Cathédrale (St. Joseph of Cupertino Mission), point 62.
   if (s === "cathedral" && !neg) { var ct = n > 1 ? n + " Cathédrales dans des Cités" : "une Cathédrale dans une Cité"; return { imp: "Construisez " + ct, inf: "construire " + ct }; }
   if (c === "resources" || s === "megacredit") {

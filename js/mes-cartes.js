@@ -368,7 +368,7 @@
       } catch (e) { console.warn(e); }
       if (window.TMNum && typeof num.num === 'number') { TMNum.depuisSauvegarde({ serie: tete.serie || num.serie, num: Math.max(dernier, num.num) + 1 }); if (TMNum.reserve) TMNum.reserve(); }
       drawProject(); if (typeof saveToHistory === 'function') saveToHistory();
-      toast('Carte suivante prête' + (window.TMNum && TMNum.caseTexte() ? ' (' + TMNum.caseTexte() + ')' : '') + ' : même mise en page, titre, ambiance et illustration à refaire.');
+      toast('Carte suivante prête' + (window.TMNum && TMNum.caseTexte() ? ' (' + TMNum.codePour(TMNum.etat().serie, TMNum.etat().num) + ')' : '') + ' : même mise en page, titre, ambiance et illustration à refaire.');
     });
   }
 
@@ -491,7 +491,7 @@
         h += series.length ? '<div class="mc-series">' + series.sort(function (a, b) { return a.cree - b.cree; }).map(function (s) {
           var n = cartes.filter(function (c) { var x = serieDeCarte(c, series); return x && x.id === s.id; }).length;
           return '<div class="mc-serie" data-serie="' + esc(s.id) + '"><b>' + esc(s.nom || s.code) + '</b> <span class="mc-code">' + esc(s.code) + '</span><span class="mc-date">' + n + ' carte' + (n > 1 ? 's' : '') + '</span></div>';
-        }).join('') + '</div>' : '<p class="mc-vide">Une série regroupe les cartes d’une extension : même code (la lettre de la case « B07 »), même icône d’extension, même style d’illustration. Les cartes de test restent dans l’Historique.</p>';
+        }).join('') + '</div>' : '<p class="mc-vide">Une série regroupe les cartes d’une extension : même code (la lettre des noms de fichiers, comme B07), même icône d’extension, même style d’illustration. Les cartes de test restent dans l’Historique.</p>';
       }
       $('mc-corps').innerHTML = h;
       brancher(cartes, series);
@@ -518,7 +518,7 @@
   }
   function ficheHtml(s) {
     return '<div class="mc-fiche"><label>Nom<input type="text" id="mc-f-nom" value="' + esc(s.nom || '') + '"></label>' +
-      '<label title="Une lettre (case « B07 ») ou un mot (case « 001 ») : c’est la « Série » de la rubrique Fichier">Code<input type="text" id="mc-f-code" maxlength="20" value="' + esc(s.code || '') + '"></label>' +
+      '<label title="Une lettre (cartes B01, B02…) ou un mot : c’est la « Série » de la rubrique Fichier">Code<input type="text" id="mc-f-code" maxlength="20" value="' + esc(s.code || '') + '"></label>' +
       '<div class="mc-f-icones"><span>Icônes d’extension (clic pour choisir)</span>' + grilleIcones(iconesDe(s), 'mc-f-ic') + '</div>' +
       '<button type="button" class="btn btn-g" id="mc-f-suppr" title="Supprime la fiche ; les cartes reviennent dans l’Historique">Supprimer la fiche</button></div>';
   }
@@ -556,7 +556,7 @@
   function cartesDeSerie(cartes, series, s) { return cartes.filter(function (c) { var x = serieDeCarte(c, series); return x && x.id === s.id; }).sort(function (a, b) { return (a.num || 0) - (b.num || 0); }); }
   function nouvelleSerie() {
     var cur = window.TMNum ? TMNum.etat().serie : '';
-    TMDialogue.demander('Code de la série : une lettre (cases « B01 », « B02 »…) ou un mot (cases « 001 »…). La carte en cours en fait partie si sa série est ce code.', cur || '', 'Nouvelle série').then(function (v) {
+    TMDialogue.demander('Code de la série : une lettre (cartes B01, B02…) ou un mot. La carte en cours en fait partie si sa série est ce code.', cur || '', 'Nouvelle série').then(function (v) {
       var c = window.TMNum ? TMNum.nettoieSerie(v) : String(v || '').trim();
       if (!c) return;
       var s = { id: 's' + maintenant().toString(36), code: c, nom: c.length === 1 ? 'Série ' + c.toUpperCase() : c, icone: '', style: '', cree: maintenant() };
@@ -582,15 +582,20 @@
       (avecCourante ? '\n\nCette carte est ouverte dans l’éditeur : elle sera retirée et l’éditeur repartira d’une carte vide.' : '');
     TMDialogue.confirmer(txt, { oui: 'Supprimer' }).then(function (ok) {
       if (!ok) return;
-      return _enCours.then(function () {
-        if (avecCourante) oublierCourante();
-        return Promise.all(ids.map(function (id) { return effacer('cartes', id); }));
-      }).then(function () {
-        ids.forEach(function (id) { delete V.choix[id]; });
-        if (avecCourante) carteVide();
-        return nettoyerImages();
-      }).then(function () { notifier(); rendre(); });
+      return effacerCartes(ids).then(function () { ids.forEach(function (id) { delete V.choix[id]; }); rendre(); });
     });
+  }
+  // Efface ces cartes d'un coup (« Mes cartes », ou toute une série : point 564). Rend vrai si la carte ouverte en faisait partie :
+  // l'éditeur repart alors d'une carte vide.
+  function effacerCartes(ids) {
+    var avecCourante = ids.indexOf(courant) >= 0;
+    return _enCours.then(function () {
+      if (avecCourante) oublierCourante();
+      return Promise.all(ids.map(function (id) { return effacer('cartes', id); }));
+    }).then(function () {
+      if (avecCourante) carteVide();
+      return nettoyerImages();
+    }).then(function () { notifier(); return avecCourante; });
   }
   // Point 154 (habillage 9) : grand aperçu d'une carte (bouton « œil »), fermé par la croix, Échap ou un clic à côté.
   function apercu(rec) {
@@ -776,7 +781,7 @@
     // La prochaine carte construite (nouvelle()) reprend cette fiche au lieu d'en créer une.
     preparer: function (id) { ouverture = id; _perdues = 0; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
     ecrireSerie: function (s) { return ecrire('series', s).then(chargerSeries); }, effacerSerie: function (id) { return effacer('series', id).then(chargerSeries); },
-    serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, nettoyerImages: nettoyerImages, renumeroter: renumeroter, dernierNumero: dernierNumero,
+    serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, effacerCartes: effacerCartes, nettoyerImages: nettoyerImages, renumeroter: renumeroter, dernierNumero: dernierNumero,
     ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee, signer: signer, devalider: devalider, modifierFond: modifierFond,
     pastillesHtml: pastillesHtml, NOMS_P: NOMS_P };
 })();

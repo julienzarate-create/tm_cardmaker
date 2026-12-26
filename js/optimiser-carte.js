@@ -5,7 +5,8 @@
 //  - Enchaînement : place (textes et icônes natifs), puis (les avis d'équilibrage ne partent plus tout seuls, point 490 : ils se demandent)
 //    ASSOCIATIONS titre + ambiance + illustration. ChatGPT, dans la peau d'un auteur, regarde l'IMAGE ENTIÈRE de la carte
 //    d'origine (jamais le résultat de l'import) ; Claude classe les propositions ; OpenAI dessine ; Claude repère le sujet.
-//  - Écran avant / après : carte d'origine (simple image) à gauche, carte optimisée à droite, colonnes repliées.
+//  - « Voir la carte initiale » (points 553, 573, 575) : carte d'origine (simple image) à gauche de la carte. Un seul bouton ; choix gardé
+//    pour toutes les cartes ; aucune colonne n'est repliée.
 //  - Flèches ◀ ▶ : seuls le titre, l'ambiance et l'illustration changent (point 271) ; la mise en page n'est faite qu'au départ.
 //  - Commentaire par proposition (point 272), « Autre proposition » et « Variante de celle-ci » : ChatGPT reçoit tout ce qui a
 //    été proposé et tous les commentaires ; la nouvelle proposition s'ajoute à la suite.
@@ -437,7 +438,7 @@
   function installer(s) {
       if (s._installe) return Promise.resolve();
       var opt = s.options;
-      delete s.aInstaller; s._installe = true; s.erreur = null; vue(true);
+      delete s.aInstaller; s._installe = true; s.erreur = null; rendre();
       if (window.TMLogos) TMLogos.poser();   // point 236 : logos d'extension des nouvelles cartes
       var utile = opt.titre || opt.ambiance || opt.illustration, pas = utile && !(A() && A().keyOai());
       if (utile) s.actif = !pas;
@@ -536,20 +537,19 @@
   }
   // Appelé par js/series.js quand une carte reçoit sa coche verte.
   function validee(id) {
-    fiche(id).then(function (s) { if (!s || s.validee) return; s.validee = true; if (!s._occupe) garder(purger(s)); if (id === courante()) vue(false); rendre(); });
+    fiche(id).then(function (s) { if (!s || s.validee) return; s.validee = true; if (!s._occupe) garder(purger(s)); rendre(); });
   }
 
-  // ---------- Écran avant / après ----------
-  var _vue = false, _montrer = true;
-  function vue(on) {
-    if (on === _vue) return; _vue = on;
-    document.body.classList.toggle('opt-vue', on);
-    if (window.TMColonnes) TMColonnes.degager(on);
-    rendre(); if (window.TMZoomAuto) TMZoomAuto.plusTard();
-  }
+  // ---------- La carte initiale, à gauche de la carte (points 553, 573, 575) ----------
+  // Un seul réglage, gardé dans le navigateur et valable pour toutes les cartes : le site ne le change jamais lui-même. Les colonnes de
+  // gauche et de droite restent comme elles sont.
+  var LS_VUE = 'tm_vue_initiale', _vue = false;   // _vue : la carte initiale est affichée en ce moment
+  function voulue() { return lsGet(LS_VUE) !== '0'; }
+  function vue(on) { lsSet(LS_VUE, on ? null : '0'); rendre(); }
   function rendreOriginal(s) {
-    var o = el('opt-original'), st = el('canvas-stage'), voir = _vue && _montrer && !!s;
-    if (!o) { o = document.createElement('div'); o.id = 'opt-original'; o.className = 'cache'; o.innerHTML = '<div class="opt-leg">Carte d’origine</div><img alt="Carte d’origine">'; if (st) st.parentNode.insertBefore(o, st); }
+    var o = el('opt-original'), st = el('canvas-stage'), voir = voulue() && !!(s && s.original && s.original.carte);
+    if (voir !== _vue) { _vue = voir; document.body.classList.toggle('opt-vue', voir); if (window.TMZoomAuto) TMZoomAuto.plusTard(); }
+    if (!o) { o = document.createElement('div'); o.id = 'opt-original'; o.className = 'cache'; o.innerHTML = '<div class="opt-leg">Carte initiale</div><img alt="Carte initiale">'; if (st) st.parentNode.insertBefore(o, st); }
     var change = o.classList.contains('cache') === voir;
     o.classList.toggle('cache', !voir);
     if (voir) { var im = o.querySelector('img'); if (im.getAttribute('src') !== s.original.carte) im.src = s.original.carte; ajuster(); }
@@ -567,7 +567,7 @@
   var _valide = true;   // coche verte de la carte affichée (js/series.js)
   function valideVue(ok) { if (ok === _valide) return; _valide = ok; rendreValider(memoire[courante()] || null); }
   function rendreValider(s) {
-    var b = el('opt-valider'), st = el('canvas-stage'), voir = !!s && (s.validee ? !_valide : _vue);   // point 333 : aussi sous une carte dévalidée
+    var b = el('opt-valider'), st = el('canvas-stage'), voir = !!s && (!s.validee || !_valide);   // point 333 : aussi sous une carte dévalidée
     if (!b) {
       if (!st) return;
       b = document.createElement('button'); b.type = 'button'; b.id = 'opt-valider'; b.className = 'cache'; b.textContent = 'Valider la carte';
@@ -599,8 +599,7 @@
       }
       else if (a === 'critique') { s._critique = !s._critique; rendre(); }
       else if (a === 'original') aller(s, -1);
-      else if (a === 'montrer') { _montrer = !_montrer; if (!_vue) { _montrer = true; vue(true); } rendre(); }
-      else if (a === 'vue') { s.vueFermee = _vue; vue(!_vue); garder(s); }
+      else if (a === 'vue') vue(!voulue());
     });
     return p;
   }
@@ -634,14 +633,13 @@
   TMCost.CALCULS.proposition = function () { return TMCost.CALCULS.image() + TMCost.moyenne('cadrage') + TMCost.moyenne('associations') / 2; };
   function prixProposition() { return TMCost.indice('associations', 1, ['proposition']); }
   function note(v) { v = Number(v); return isFinite(v) ? Math.round(v) + '/10' : '?'; }
-  // Point 535 : un pouce pour le titre, un pour l'ambiance, un pour l'image de la proposition affichée. Point 538 : son style graphique.
-  function avisProposition(s, a) {
-    function ligne(nom, x, detail) { return '<div class="opt-avis"><span><b>' + nom + '</b>' + (detail ? ' <small>' + esc(detail) + '</small>' : '') + '</span>' + TMPouces.html(x) + '</div>'; }
-    var o = s.options, h = '';
-    if (o.titre && a.titre) h += ligne('Titre', { k: 't', c: a.titre });
-    if (o.ambiance && a.ambiance) h += ligne('Texte d’ambiance', { k: 'f', c: a.ambiance });
-    if (o.illustration) h += ligne('Image', TMPouces.image(a.image.fr, a.image.style.nom), 'Style graphique : ' + a.image.style.nom);
-    return h ? '<div class="opt-avis-l">' + h + '</div>' : '';
+  // Point 538 : style graphique de la proposition affichée. Point 565 : les pouces sont à côté de la carte (js/zone-rapide.js).
+  function styleProposition(s, a) { return s.options.illustration && a.image.style.nom ? '<div class="opt-avis">Style graphique : <b>' + esc(a.image.style.nom) + '</b></div>' : ''; }
+  // Ce qui reçoit un pouce sur la carte affichée : { t, f, i }, ou null sans proposition de l'optimisation.
+  function pouces() {
+    var s = memoire[courante()], a = s && s.actif && s.associations[s.pos]; if (!a) return null;
+    var o = s.options;
+    return { t: o.titre && a.titre ? { k: 't', c: a.titre } : null, f: o.ambiance && a.ambiance ? { k: 'f', c: a.ambiance } : null, i: o.illustration ? TMPouces.image(a.image.fr, a.image.style.nom) : null };
   }
   // Les idées déjà écrites mais pas encore dessinées ne connaissent pas ce pouce : elles sont retirées, la prochaine en tient compte.
   document.addEventListener('tm-pouce', function () {
@@ -657,7 +655,7 @@
     if (!s) return;
     var a = s.associations[s.pos]; _avecConsigne = !!(a && String(a.commentaire || '').trim());
     var suiv = prete(s, s.pos + 1), neuve = !suiv && suivDemande(s), h = '';
-    h += '<div class="opt-tete"><b>Optimisation de la carte</b><button type="button" class="as-btn alt as-compact" data-o="vue">' + (_vue ? 'Quitter l’écran avant / après' : 'Écran avant / après') + '</button></div>';
+    h += '<div class="opt-tete"><b>Optimisation de la carte</b><button type="button" class="as-btn alt as-compact" data-o="vue">' + (voulue() ? 'Masquer la carte initiale' : 'Voir la carte initiale') + '</button></div><p class="opt-place">Les boutons de droite (titres, illustration, avis) n’ont pas la place de s’afficher : masque la carte initiale ou replie une colonne.</p>';
     if (s.actif && !s.validee) {
       h += '<div class="opt-nav"><button type="button" class="as-btn alt" data-o="prec" title="' + (s.pos > 0 ? 'Proposition précédente' : 'Carte d’origine') + '"' + (s.pos < 0 || s._applique ? ' disabled' : '') + '>◀</button>' +
         '<span class="opt-pos">' + (s.pos < 0 ? (s.surOriginal ? 'Contenu d’origine' : 'En attente de la 1<sup>re</sup> proposition') : 'Proposition <b>' + (s.pos + 1) + '/' + Math.max(nbPretes(s), avance() === 4 ? AUTO_MAX : 0) + '</b>') + '</span>' +
@@ -665,7 +663,7 @@
         (neuve ? '<div class="opt-neuve">▶ demande une nouvelle proposition' + prixProposition() + '</div>' : '');
     }
     h += etatTexte(s);
-    if (a && s.actif) h += avisProposition(s, a);
+    if (a && s.actif) h += styleProposition(s, a);
     // Point 273 : titre, ambiance et dessin se voient déjà sur la carte : le panneau dit seulement « pourquoi ça colle ».
     if (a && (a.pourquoi || a.reel || a.image.conservee)) {
       h += '<div class="opt-asso">' + (a.pourquoi ? '<p>' + esc(a.pourquoi) + '</p>' : '') + (a.reel ? '<div class="opt-reel"><b>Ancrée dans la réalité</b> : ' + esc(a.reel) + '</div>' : '') +
@@ -680,8 +678,7 @@
         '<button type="button" class="as-btn" data-o="autre"' + (dispo ? '' : ' disabled') + ' title="Une proposition très différente, qui tient compte de tous tes commentaires. Elle s’ajoute à la suite">Autre proposition' + prixProposition() + '</button>';
     }
     if (s.pos >= 0) b += '<button type="button" class="as-btn alt" data-o="original" title="Remet le titre, l’ambiance et l’illustration de la carte d’origine (la mise en page ne bouge pas)">Revenir à l’original</button>';
-    b += '<button type="button" class="as-btn alt" data-o="montrer">' + (_vue && _montrer ? 'Masquer la carte d’origine' : 'Afficher la carte d’origine') + '</button>';
-    b = '<div class="opt-actions">' + b + '</div>';
+    if (b) b = '<div class="opt-actions">' + b + '</div>';
     if (s.lecture && !s.validee) {
       b += '<button type="button" class="opt-lien" data-o="critique" aria-expanded="' + !!s._critique + '">' + (s._critique ? 'Masquer la critique de l’original' : 'Voir la critique de l’original') + '</button>';
       if (s._critique) b += '<div class="as-muted">Carte d’origine : titre ' + note(s.lecture.noteTitre) + ', ambiance ' + note(s.lecture.noteAmbiance) + '. ' + esc(s.lecture.avis) + (sansPiste ? '<br>Pas de piste ancrée dans la réalité : ' + esc(s.ancrage.explication) : '') + '</div>';
@@ -697,12 +694,11 @@
     _vu = id;
     fiche(id).then(function (s) {
       if (id !== courante()) return;
-      vue(!!(s && s.actif && !s.validee && !s.vueFermee));   // l'écran avant / après revient avec une carte en cours d'optimisation
       rendre();
       if (s && s.aInstaller && !s.validee) return installer(s);
       if (!s) return C().lire(id).then(function (r) { if (r && r.aOptimiser && !r.valide && id === courante()) return demarrer(); });   // ouverte avant d'être préparée
       if (!s.actif || s.validee) return;
-      if (s.pos < 0 && !s.surOriginal && prete(s, 0)) aller(s, 0); else if (_vue || (s.pos < 0 && !s.surOriginal)) avancer(s);
+      if (s.pos < 0 && !s.surOriginal && prete(s, 0)) aller(s, 0); else avancer(s);
     });
   }
 
@@ -758,7 +754,7 @@
     host.appendChild(d);
     el('optim-sures').checked = lsGet('tm_sures_dabord') === '1'; el('optim-sures').onchange = function () { lsSet('tm_sures_dabord', this.checked ? '1' : null); };
     el('optim-avance').value = String(avance());
-    el('optim-avance').onchange = function () { lsSet(LS_AVANCE, this.value); var s = memoire[courante()]; if (s && s.actif && _vue) avancer(s); if (window.TMSeries) TMSeries.majBande(); };
+    el('optim-avance').onchange = function () { lsSet(LS_AVANCE, this.value); var s = memoire[courante()]; if (s && s.actif && !s.validee) avancer(s); if (window.TMSeries) TMSeries.majBande(); };
     el('optim-fond').checked = fond();
     el('optim-fond').onchange = function () { lsSet(LS_FOND, this.checked ? '1' : null); };
     el('optim-suivante').checked = cocheSuivante();
@@ -768,6 +764,6 @@
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMOptim = { valideVue: valideVue, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
+  window.TMOptim = { valideVue: valideVue, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, pouces: pouces, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
     cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
 })();

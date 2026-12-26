@@ -186,6 +186,7 @@ function updateUndoButtons() {
   var rt = document.getElementById("btn-redo-top");
   var canUndo = undoIndex > 0;
   var canRedo = undoIndex < undoHistory.length - 1;
+  ["mini-undo", "mini-redo"].forEach(function (id, i) { var m = document.getElementById(id); if (m) m.disabled = !(i ? canRedo : canUndo); });   // point 574
   if (u)  u.disabled  = !canUndo;
   if (r)  r.disabled  = !canRedo;
   if (ut) ut.disabled = !canUndo;

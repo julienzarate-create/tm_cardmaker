@@ -1,0 +1,14 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ecarts": [],
+  "export": [
+   true,
+   true
+  ],
+  "logos": 2,
+  "vraiEcart": [
+   "icône Plante : 2 sur l’original, 1 sur la carte importée"
+  ]
+ }
+}

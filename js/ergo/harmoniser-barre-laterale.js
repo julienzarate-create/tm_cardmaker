@@ -175,10 +175,59 @@ E.autoTemplate = function (upOnly) {
   if (aLayers.dragdropdiv0) delete aLayers.dragdropdiv0._tplManual;
   return true;
 };
+// Point 569 : « Harmoniser » avec une sélection : SEULEMENT la taille des icônes choisies, rien d'autre sur la carte ne bouge.
+// Taille commune : celle de l'icône choisie qui est la plus proche de sa taille officielle (une seule icône : sa taille officielle).
+// Chaque icône grandit ou rétrécit sur place ; une icône posée sur une autre icône choisie (cube sur une tuile) suit sa tuile.
+function choisies() {
+  return harmoTargets().map(L).filter(function (l) {
+    if (l.locked || isAst(l) || l._inVP || l._inReq || (l._sm && l._sm.g)) return false;
+    if (l.type === "production") return true;
+    if (l.type !== "block" || !officialSize(l) || /^(VPs|requisites|templates|icons_extensions)$/.test(cat(l))) return false;
+    return cat(l) !== "tags" || !vertical() || E.nativePct(l) !== null;   // badges du coin de la carte : taille fixe
+  });
+}
+function echelleDe(l) { return l.type === "production" ? (Number(l._H) || BODY_H) / BODY_H : l.height / (vertK(l) * officialSize(l).h); }
+function harmoniserSelection() {
+  var ls = choisies(); if (!ls.length) return 0;
+  function dessus(l) {   // la plus petite autre icône choisie qui porte celle-ci
+    var c = rectOf(l), cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+    return ls.filter(function (o) { var r = rectOf(o); return o !== l && o.type === "block" && r.w * r.h > c.w * c.h * 1.5 && cx > r.x && cx < r.x + r.w && cy > r.y && cy < r.y + r.h; })
+      .sort(function (a, b) { return a.width * a.height - b.width * b.height; })[0] || null;
+  }
+  var porte = ls.map(dessus), bases = ls.filter(function (l, i) { return !porte[i]; });
+  var but = bases.length === 1 ? 1 : bases.map(echelleDe).sort(function (a, b) { return Math.abs(Math.log(a)) - Math.abs(Math.log(b)); })[0];
+  if (Math.abs(but - 1) < 0.03) but = 1;
+  var avant = ls.map(function (l) { return { x: l.x + l.width / 2, y: l.y + l.height / 2, w: l.width, h: l.height, k: but / echelleDe(l) }; }), n = 0;
+  ls.forEach(function (l, i) {
+    var a = avant[i], b = porte[i] ? avant[ls.indexOf(porte[i])] : null, k = b ? b.k : a.k;
+    if (Math.abs(k - 1) < 0.005) return;
+    n++;
+    if (l.type === "production") { l._uf = but; l._H = Math.round(BODY_H * but); arrangeProd(l); }
+    else {
+      var f = l._defH ? l.height / (l._defH * vertK(l)) : 1;   // échelle de la rangée (préludes et corporations)
+      l.height = b ? Math.max(4, Math.round(a.h * k)) : vertUnit(l, Math.round(officialSize(l).h * but));
+      l.width = l._sm ? smartWidth(l) : Math.max(4, Math.round(b ? a.w * k : officialSize(l).w * but));
+      if (vertical()) { l._gW = l.width; l._gH = l.height; l._man = true; } else { l._defW = Math.round(l.width / f); l._defH = Math.round(l.height / vertK(l) / f); }   // gardée telle quelle jusqu'à « Harmoniser » toute la carte
+    }
+    l._auto = false;
+    var cx = b ? b.x + (a.x - b.x) * k : a.x, cy = b ? b.y + (a.y - b.y) * k : a.y;
+    l.x = Math.round(cx - l.width / 2); l.y = Math.round(cy - l.height / 2);
+    if (l.type === "production") arrangeProd(l);
+  });
+  if (!n && ls.length === 1) return 0;   // une seule icône, déjà à sa taille (souvent : tout juste posée) : toute la carte
+  followAsterisks();
+  return { n: n, sur: ls.length, pct: Math.round(but * 100) };
+}
 E.harmonize = function (delta) {
+  var fait = !delta && !E._silentHarmo && harmoniserSelection();   // 0 : rien de choisi, ou seulement un texte ou l'illustration : toute la carte
+  if (fait) {
+    drawProject(); if (fait.n) saveToHistory();
+    toast(fait.n ? (fait.sur > 1 ? "Même taille pour les " + fait.sur + " éléments choisis" : "Élément choisi remis à sa taille officielle") + " (" + fait.pct + " %). Le reste de la carte n’a pas bougé." : "Taille déjà bonne : rien n’a changé. Clique dans le vide pour harmoniser toute la carte.");
+    return;
+  }
   try { fitAllGradients(); } catch (e) { console.warn("[TM]", e); }   // point 95 : le dégradé perso suit le format de la carte
   if (!vertical()) { if (hzFam()) { if (delta) E.hzHarmonize(); else E.hzHarmonizeClick(); } else toast("L’harmonisation automatique marche sur les cartes verticales et horizontales du site."); return; }
-  var sel = harmoTargets(), whole = !sel.length, r = roles();
+  var sel = delta || E._silentHarmo ? harmoTargets() : [], whole = !sel.length, r = roles();
   // « Optimiser la place » (js/ergo/optimiser-place.js) : Harmoniser toute la carte défait d'abord ses réglages (cadres, hauteurs).
   var defaite = whole && !delta && E.placeEffacer ? E.placeEffacer() : false;
   // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
@@ -399,7 +448,7 @@ function buildHarmoBar() {
   //         (base._tplVerrou, toujours lu et écrit dans le RAW).
   var disp = document.createElement("span"); disp.className = "harmo-disp"; disp.id = "harmo-disp"; bar.appendChild(disp);
   disp.appendChild(b("◀", "Disposition précédente (variante de mise en page)", function () { E.harmoVersion(-1); })); disp.lastChild.id = "harmo-prev";
-  var hg = b("Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27. Les flèches ◀ ▶ changent de disposition.", function () { E.harmonize(0); }); hg.id = "harmo-go";
+  var hg = b("Harmoniser", "Rien de sélectionné : remet les icônes à leur taille officielle et range toute la carte (description en 27). Avec une sélection : donne seulement la même taille aux icônes choisies, le reste ne bouge pas. Les flèches ◀ ▶ changent de disposition.", function () { E.harmonize(0); }); hg.id = "harmo-go";
   disp.appendChild(hg);
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; disp.appendChild(lab);
   disp.appendChild(b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); })); disp.lastChild.id = "harmo-next";

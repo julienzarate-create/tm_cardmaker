@@ -100,7 +100,7 @@
   // Points 444 et 445 : à quoi la série est comparée. Lettres : les mêmes que dans equilibrage/reference-serie.js. Comme la tolérance, chaque réglage
   // est aussi gardé dans S, au cas où le navigateur refuse de l'enregistrer.
   // 482 : une ligne par case.
-  var BULLE_EXT = { V: 'Coche si ta série utilise des badges Vénus ou des cartes qui montent Vénus.', C: 'Coche si ta série utilise des colonies, des flottes commerciales ou des flotteurs.', T: 'Coche si ta série utilise des délégués ou des partis.',
+  var BULLE_EXT = { V: 'Coche si ta série utilise des badges Vénus ou des cartes qui montent Vénus.', C: 'Coche si ta série utilise des colonies, des flottes marchandes ou des flotteurs.', T: 'Coche si ta série utilise des délégués ou des partis.',
     D: 'Coche si ta série se joue avec les cartes de la boîte Prélude 2.', P: 'Coche si ta série se joue avec les cartes Promo.' };
   // 542 : Jeu de base et Ère des Corporations, cochées d'office ; on garde seulement leur lettre DÉCOCHÉE (b, e) : les anciens réglages restent bons.
   var SOCLE = [['b', 'Jeu de base', 'Les 137 cartes du jeu de base. Décoche si ta série n’a pas à leur ressembler.'], ['e', 'Ère des Corporations', 'Les 71 cartes de l’Ère des Corporations. Décoche si ta série n’a pas à leur ressembler.']];

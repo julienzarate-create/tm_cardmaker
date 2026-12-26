@@ -1,7 +1,7 @@
 // Point 156 (14 décembre) : série et numéro de la carte, nom des fichiers exportés, dossiers d'arrivée automatiques.
 //  - Deux champs « Série » et « Numéro » dans la rubrique Fichier de la barre de gauche, gardés avec la carte
 //    (dans la sauvegarde automatique et dans le fichier RAW, en tête : { _jz:1, v, serie, num }).
-//  - La petite case en haut à droite de la zone de texte grise affiche le numéro : série d'UNE lettre → « B07 »,
+//  - La petite case en haut à droite de la zone de texte grise affiche le numéro : le numéro seul : série d'UNE lettre → « 07 »,
 //    série en MOT (ou vide) → « 001 ». Gris foncé #353535, police Prototype.
 //  - Nom des fichiers (audit D2) : CARTE_ (image) ou RAW_ (projet) + série et numéro + _ + titre en CamelCase sans accents
 //    (CARTE_B07_VapeurDeSousCroute, RAW_B07_VapeurDeSousCroute). Anciens noms (CardB07_…) toujours lus.
@@ -41,10 +41,10 @@
     while (n.length < w) n = '0' + n;
     return n;
   }
-  // Texte de la petite case : « B07 » ou « 001 ».
+  // Texte de la petite case : le numéro seul, « 07 » ou « 001 » (point 561 : plus de lettre ; les noms de fichiers la gardent).
   function caseTexte() {
     if (carte.num === null) return '';
-    return (lettre(carte.serie) ? carte.serie.toUpperCase() : '') + numTexte(carte.serie, carte.num);
+    return numTexte(carte.serie, carte.num);
   }
 
   // Titre → « VapeurDeSousCroute » (sans accents, espaces ni caractères interdits).
@@ -218,7 +218,7 @@
   function construire() {
     var sf = $('sf'); if (!sf || $('num-bloc')) return;
     var d = document.createElement('div'); d.id = 'num-bloc';
-    d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B → case « B07 ») ou un mot (case « 001 »)">' +
+    d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B : numéro à 2 chiffres, « 07 ») ou un mot (3 chiffres, « 001 »). La case de la carte affiche le numéro seul ; la série reste dans le nom des fichiers">' +
       '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" inputmode="numeric" maxlength="4" readonly autocomplete="off"><button type="button" id="num-verrou">🔒</button></div>' +
       '<div class="num-apercu" id="num-apercu"></div>' +
       '<div class="num-ligne-nom"><label for="num-nom">Nom de la carte (bande et fichiers)</label><input id="num-nom" type="text" maxlength="80" placeholder="Titre en image ? Écris le nom ici" autocomplete="off" spellcheck="false"></div>' +

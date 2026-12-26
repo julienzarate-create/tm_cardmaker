@@ -1,0 +1,14 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "demandes": 2,
+  "insiste": true,
+  "pose": {
+   "centre": [
+    true,
+    true
+   ],
+   "hauteur": 41
+  }
+ }
+}

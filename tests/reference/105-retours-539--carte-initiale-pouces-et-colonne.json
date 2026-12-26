@@ -1,0 +1,58 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "accueil": true,
+  "annuler": [
+   true,
+   true,
+   false
+  ],
+  "bandeLibre": true,
+  "dansLePanneau": 0,
+  "depart": {
+   "bouton": "Masquer la carte initiale",
+   "calques": true,
+   "gauche": true,
+   "initiale": true,
+   "miniBarre": false
+  },
+  "masquee": {
+   "bouton": "Voir la carte initiale",
+   "calques": true,
+   "gauche": true,
+   "initiale": false,
+   "miniBarre": false
+  },
+  "pliee": {
+   "bouton": "Masquer la carte initiale",
+   "calques": true,
+   "gauche": false,
+   "initiale": true,
+   "miniBarre": true
+  },
+  "pouces": [
+   "t : à droite de la carte, en haut",
+   "i : à droite de la carte, au milieu",
+   "f : à droite de la carte, en bas"
+  ],
+  "poucesSansInitiale": [
+   "t : à droite de la carte, en haut",
+   "i : à droite de la carte, au milieu",
+   "f : à droite de la carte, en bas"
+  ],
+  "remise": {
+   "bouton": "Masquer la carte initiale",
+   "calques": true,
+   "gauche": true,
+   "initiale": true,
+   "miniBarre": false
+  },
+  "validee": {
+   "bouton": "Voir la carte initiale",
+   "calques": true,
+   "gauche": true,
+   "initiale": false,
+   "miniBarre": false
+  }
+ }
+}

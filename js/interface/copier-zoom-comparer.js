@@ -100,6 +100,7 @@ var TMZoomAuto = (function () {
     });
     var sc = getComputedStyle(st), ac = getComputedStyle(area);
     var larg = ar.width - (parseFloat(ac.paddingLeft) || 0) - (parseFloat(ac.paddingRight) || 0) - autres - (parseFloat(sc.paddingLeft) || 0) - (parseFloat(sc.paddingRight) || 0) - 14;
+    if (window.TMZone) larg -= TMZone.placePouces();   // point 565 : pouces à droite de la carte
     // Point 264 : la zone rapide (js/zone-rapide.js) garde sa largeur minimale à droite de la carte (voir calculer).
     var zone = window.TMZone ? larg - TMZone.PLACE : larg;
     if (deux) { larg = (larg - 14) / 2; zone = (zone - 14) / 2; }

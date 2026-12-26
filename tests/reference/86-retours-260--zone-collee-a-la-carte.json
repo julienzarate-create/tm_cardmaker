@@ -1,12 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "avantApres": true,
+  "avantApres": "absente (pas la place)",
   "boutonAvantApres": false,
-  "calquesPlies": true,
+  "calquesPlies": "absente (pas la place)",
   "carteSeule": true,
   "fenetreReduite": "absente (pas la place)",
   "originaleMasquee": true,
-  "retour": true
+  "retour": "absente (pas la place)"
  }
 }

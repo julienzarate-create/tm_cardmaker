@@ -1,0 +1,49 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "boutons": [
+   "Tout décocher",
+   "Tout télécharger (3)",
+   "Supprimer la sélection (3)"
+  ],
+  "deuxiemeImport": 3,
+  "gardees": [
+   [
+    1,
+    "badge noir avec une étoile jaune",
+    "badges en haut à droite",
+    "tags/event",
+    "Comète",
+    true,
+    true
+   ],
+   [
+    2,
+    "symbole sans place",
+    "zone de description",
+    "",
+    "Comète",
+    true,
+    true
+   ],
+   [
+    3,
+    "icône resources/inexistante",
+    "zone de description",
+    "",
+    "Comète",
+    true,
+    true
+   ]
+  ],
+  "ligne": "Ressemble à : Événement",
+  "rienSurLaCarte": 0,
+  "zip": [
+   "01_ICONE_icone-resources-inexistante.png",
+   "02_ICONE_symbole-sans-place.png",
+   "03_ICONE_badge-noir-avec-une-etoile-jaune.png",
+   "CARTE_Comete.jpg",
+   "ICONES_DESCRIPTION.txt"
+  ]
+ }
+}
