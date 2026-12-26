@@ -51,11 +51,11 @@ function tokens(items) {
     }
     if (it.type === 'symbol') {
       if (it.value === '-' || it.value === '+') { sign = it.value; return; }
-      out.push({ k: 'sym', v: it.value, prod: !!it.production }); num = null; sign = ''; return;
+      out.push({ k: 'sym', v: it.value, prod: !!it.production, boite: it.boite || 0 }); num = null; sign = ''; return;
     }
     if (it.type !== 'icon' || !it.icon) return;
     if (it.icon === 'misc/red_cross') return;
-    var t = { k: 'icon', key: it.icon, n: 1, x: '', sign: sign, obg: !!it.otherPlayer, marker: it.marker || '', prod: !!it.production, yob: !!it.yellowOutline };
+    var t = { k: 'icon', key: it.icon, n: 1, x: '', sign: sign, obg: !!it.otherPlayer, marker: it.marker || '', prod: !!it.production, boite: it.boite || 0, yob: !!it.yellowOutline };
     // Point 197 : bonus d'adjacence (ressource ou M€ entourés de jaune) collé à une tuile spéciale entourée de jaune.
     var pt = out[out.length - 1], ptN = pt && pt.k === 'icon' ? Catalogue.numero(pt.key) : -1;
     if (t.yob && !t.prod && ptN >= 0 && pt.yob && (blockList[ptN].folder === 'special_tiles' || blockList[ptN].folderOwner === 'special_tiles') && /^(resources|misc\/megacredit)/.test(it.icon)) {
@@ -67,17 +67,20 @@ function tokens(items) {
     else if (/x/i.test(v2)) t.x = 'X';
     if (num === 'X') t.x = 'X'; else if (num) t.n = num;
     var p = out[out.length - 1];
-    if (num === null && !v2 && p && p.k === 'icon' && p.key === t.key && p.prod === t.prod && p.obg === t.obg && p.marker === t.marker && p.sign === t.sign && !p.x && !p.explicit) p.n++;
+    if (num === null && !v2 && p && p.k === 'icon' && p.key === t.key && p.prod === t.prod && p.boite === t.boite && p.obg === t.obg && p.marker === t.marker && p.sign === t.sign && !p.x && !p.explicit) p.n++;
     else { if (num !== null || v2) t.explicit = true; out.push(t); }
     num = null; sign = '';
   });
   return out;
 }
 // Ligne du corps de carte.
-function buildBodyRow(items, report) {
-  var box = null, lastProd = null, lastIcon = null;
+// perdu(clé) (facultatif) : la carte dit « Diminuez votre production de … » pour cette ressource (point 526).
+function buildBodyRow(items, report, perdu) {
+  var box = null, lastProd = null, lastIcon = null, boite = 0;
   tokens(items).forEach(function (t) {
     if (t.prod) {
+      if (t.boite && boite && t.boite !== boite) { box = null; lastProd = null; }   // deux boîtes côte à côte
+      boite = t.boite || boite;
       if (!exists(box)) {
         deselectAll(); E().zone = null; addProduction(); box = prodId(); lastProd = box;
       }
@@ -90,12 +93,15 @@ function buildBodyRow(items, report) {
       if (!id) { report.push('Icône ' + t.key + ' non créée'); return; }
       var l = aLayers[id];
       if (l._sm && l._sm.g && t.sign === '-') { l._sm.row = 'neg'; l._sm.psg = '-'; }
+      // Point 526 : une icône posée après une perte la suivait dans la ligne « − » (« −1 énergie, +3 M€ » devenait « −3 M€ »).
+      else if (_import && perdu && l._sm && l._sm.g && l._sm.row === 'neg' && (t.sign === '+' || !perdu(t.key))) { l._sm.row = 'pos'; if (t.sign === '+') l._sm.psg = '+'; else delete l._sm.psg; }
+      else if (_import && l._sm && l._sm.g && t.sign === '+') l._sm.psg = '+';   // « + » imprimé : gardé
       decorate(id, t);
       var bx = boxOf(aLayers[id] || {}); if (bx) arrangeProd(bx);
       lastProd = exists(id) ? id : lastProd;
       return;
     }
-    box = null; lastProd = null;
+    box = null; lastProd = null; boite = 0;
     if (t.k === 'sym') {
       if (t.v === 'OR') add('misc/or', lastIcon);
       else if (t.v === '*') add('misc/asterisc', lastIcon);
@@ -288,9 +294,12 @@ function construire(f, opts) {
   var tagList = (f.tags || []).slice(0, 3); if (imp) tagList.reverse();
   tagList.forEach(function (tg) { if (!add('tags/' + tg, null, vertical() ? { k: 'tags' } : null)) report.push('Badge ' + tg + ' non créé'); });
   if ((f.tags || []).length > 3) report.push('Plus de 3 badges : les suivants sont ignorés');
+  var MOTS = { megacredit: 'm€|m\\$|megacr', steel: 'acier', titanium: 'titane', plant: 'plante', power: '[ée]nergie', heat: 'chaleur' };
+  var pertes = (String(f.description && f.description.fr || '').toLowerCase().match(/(?:diminu|r[ée]dui|baiss|perd)(?:(?!augment)[^.])*/g) || []).join(' ');
+  function perdu(cle) { var m = MOTS[String(cle).split('/')[1]]; return !m || new RegExp(m).test(pertes); }
   function bodyRow(row) {
     var s = ddcount;
-    dansLaRangee(function () { buildBodyRow(row.items || [], report); });
+    dansLaRangee(function () { buildBodyRow(row.items || [], report, perdu); });
     if (opts.onRow) opts.onRow(row, s, ddcount);
   }
   if (vertical()) {

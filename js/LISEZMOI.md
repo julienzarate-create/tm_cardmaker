@@ -425,3 +425,15 @@ briefing. États : `origine` (premier enregistrement), `optimisee` (événement 
 concernées vont dans le même sens et si les autres cartes ne bougent presque pas (`chercher`). Elle ne s'applique jamais à une carte validée. Trois
 corrections sur les cinq dernières cartes : recalée sur la médiane ; trois annulations : arrêtée. `tm_sures_dabord` = « Cartes sûres d'abord ».
 **502** : `TMErgo.titreVue` centre une police ajoutée sur ses capitales. Une police retirée de la liste reste dans le navigateur pour les cartes qui s'en servent.
+
+Points 503 à 531 (26 décembre 2026), `FORMAT_RAW` inchangé. Champs **facultatifs** nouveaux : `_nomCarte` sur le fond de carte (point 527, nom d'une
+carte dont le titre est une image) ; `_cadreAuto` sur une illustration (`[x, y, largeur, hauteur]` posés par le site, absent = jamais recadrée).
+**503** : `SITE.SpaceX.cachee` : plus proposée, mais la clé et le fichier restent pour toujours. **505** : durées annoncées fixes.
+**521 à 523** : `js/cartes-proches.js` : acier et titane se valent à moitié ; gain par badge = clé `b:gain:badge`, lu dans `r.parBadge` (non énumérable) ;
+même badge et mêmes PV par badge = jamais écartée ; `o.plus` = la carte officielle contient l'effet de la carte et en fait plus.
+**526** : à l'import seulement, `productionBox` numérote les boîtes de production ; `unirBoites` réunit les deux lignes d'une même boîte. Une icône posée après
+une perte n'est plus comptée comme une perte, sauf si le texte le dit (« Diminuez votre production de… »). Événement `tm-importee` = ce qui a été lu.
+**529, 530** : fiche du journal : `attente`, `cout`, `lieux`, `textes`, `consignes`, `avisSuivis`, `ecartsImport`, `ecartsRangement`, `captures` (12 au plus,
+images `carte|captureN`). L'interface n'est pas photographiée : le navigateur demanderait une permission à chaque fois.
+**531** : `fabriquer()` ne prend que les cartes nouvelles, plus `historique.json` ; `nettoyer()` n'efface les images qu'après la réponse « Oui, il y est ».
+**Synthèse du journal** : icônes et texte côte à côte centrés avec un peu d'air (`AIR`) ; sujet d'une illustration : zoom de 1,1 à 1,15 au plus.

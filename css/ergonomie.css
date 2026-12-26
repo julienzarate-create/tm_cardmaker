@@ -97,7 +97,9 @@ body .lb-ok:hover { filter: brightness(1.2); }
 
 /* Point 153 : légende = nom seul, lisible en entier sur 2 lignes */
 body .lb-nom { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2; min-height: 2.4em; overflow-wrap: anywhere; }
-body #lot-bande.reserve { height: 128px; }
+body #lot-bande.reserve { height: 142px; }
+/* Point 528 : numéro de la carte sur toutes les vignettes */
+body .lb-num { font: 700 12px/12px Barlow, sans-serif; color: var(--gold, #e8b43c); }
 
 /* Points 140 et 154 : Mes cartes (cases plus grandes, 4-5 par rangée, bouton œil, grand aperçu) */
 body .mc-modal { width: min(1860px, 97vw); }

@@ -1,0 +1,15 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "corrections": [
+   "- titre déplacé vers le bas : 1 carte sur 2, 10 px en moyenne",
+   "- modèle : changé : 1 carte sur 2",
+   "- (déplacements non comptés sur 1 carte : le modèle a changé)"
+  ],
+  "ecarts": [
+   "boîtes de production : 1 sur l’original, 2 sur la carte importée",
+   "icône Énergie : signe « − » différent de l’original",
+   "icône M€ : 3 sur l’original, 2 sur la carte importée"
+  ]
+ }
+}

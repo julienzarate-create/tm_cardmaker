@@ -241,6 +241,14 @@ E.balanceInput = function () {
   } else if (runIts.length) r.items = r.items.concat(runIts[0]);
   // Gains « par … » : le premier devient la mise à l'échelle du barème, les autres sont comptés avec leur estimation.
   if (r.vpPer) scal.unshift({ items: [{ key: "vp", qty: 1, label: "PV" }], per: r.vpPer.per, label: r.vpPer.label, unit: r.vpPer.perUnit, unitName: r.vpPer.unitName, count: r.vpPer.count, why: r.vpPer.why });
+  // Points 521 et 522 : ce que la carte gagne PAR BADGE ({ key, qty, tag }), pour trouver les cartes officielles proches. Hors des photos de
+  // la carte (non énumérable) : aucun avis ne se périme.
+  var parBadge = [];
+  scal.forEach(function (sc) {
+    var tg = (sc.per || []).filter(function (l) { return cat(l) === "tags"; })[0]; if (!tg) return;
+    sc.items.forEach(function (it) { if (it.key === "other") return; parBadge.push({ key: it.key, qty: (it.key === "vp" && sc.unit !== undefined ? sc.unit / B_VAL("vp") : it.qty / Math.max(1, nOf(tg))), tag: src(tg) === "multitag" ? "wild" : src(tg) }); });
+  });
+  Object.defineProperty(r, "parBadge", { value: parBadge, enumerable: false });
   scal.forEach(function (sc, i) {
     var pu = sc.unit !== undefined ? sc.unit : itemsValue(sc.items), cnt = sc.count !== undefined ? sc.count : perCountDefault(sc.per, sc.instant);
     // Point 298 : « (N MAX) » sur l'élément compté : le nombre conseillé ne dépasse pas N.

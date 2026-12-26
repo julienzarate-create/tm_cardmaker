@@ -23,6 +23,12 @@
       "_artPrompt": "A scene number 2",
       "_atlId": "i1",
       "_brouillon": true,
+      "_cadreAuto": [
+       76,
+       163,
+       675,
+       506
+      ],
       "_lum": {
        "c": 0,
        "l": 40

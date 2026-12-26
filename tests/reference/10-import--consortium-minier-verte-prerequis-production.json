@@ -21,19 +21,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/green_normal",
+      "element": "templates/green_xl_text",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Carte Verte",
-      "params": "allimages allpreset",
+      "name": "Cadre : Verte Très grand texte",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Carte Verte"
+     "id": "dragdropdiv18",
+     "nom": "Cadre : Verte Très grand texte"
     },
     {
      "calque": {
@@ -147,7 +146,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 612
+      "y": 495
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -160,28 +159,23 @@
        "key": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 816,
+         "by": 794,
          "cx": 414,
          "t": "Vous devez avoir une production de titane."
         },
         {
-         "by": 848,
-         "cx": 341,
-         "t": "Diminuez la production de titane de"
+         "by": 826,
+         "cx": 414,
+         "t": "Diminuez la production de titane de n’importe quel"
         },
         {
-         "by": 880,
-         "cx": 323,
-         "t": "n’importe quel joueur de 1 et"
-        },
-        {
-         "by": 912,
-         "cx": 315,
-         "t": "augmentez la vôtre de 1."
+         "by": 858,
+         "cx": 333,
+         "t": "joueur de 1 et augmentez la vôtre de 1."
         }
        ],
        "x0": 414,
-       "y0": 816
+       "y0": 794
       },
       "color": "#000000",
       "data": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
@@ -198,7 +192,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 816
+      "y": 794
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -291,50 +285,67 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 102,
+      "_ah": 197,
       "_auto": true,
-      "_aw": 243,
-      "_ax": 293,
-      "_ay": 679,
+      "_aw": 153,
+      "_ax": 338,
+      "_ay": 562,
       "_deco": [
        {
-        "cy": 51,
+        "cy": 50.91999999999996,
         "k": "sgn",
         "s": "-",
+        "w": 31.200000000000003,
+        "x": 15.600000000000023
+       },
+       {
+        "cy": 146.07999999999993,
+        "k": "sgn",
+        "s": "+",
         "w": 31.200000000000003,
         "x": 15.600000000000023
        }
       ],
       "_geo": [
        {
-        "cy": 51,
+        "cy": 50.91999999999996,
         "h": 78,
         "items": [
-         "dragdropdiv14",
-         "dragdropdiv15"
+         "dragdropdiv14"
         ],
         "ln": 0,
         "per": false,
         "pl": false,
         "row": "neg"
+       },
+       {
+        "cy": 146.07999999999993,
+        "h": 78,
+        "items": [
+         "dragdropdiv15"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "pos"
        }
       ],
       "_manual": false,
-      "_nLines": 1,
+      "_nLines": 2,
       "_nNeg": 1,
       "_ord": 0,
       "_pm": {},
-      "_px": 293,
-      "_py": 679,
+      "_px": 338,
+      "_py": 562,
       "_sid": "pbmxj3ei3g931e",
-      "_splitRel": null,
+      "_splitRel": 98,
       "_uf": 1,
-      "height": 102,
+      "height": 197,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 243,
-      "x": 293,
-      "y": 679
+      "width": 153,
+      "x": 338,
+      "y": 562
      },
      "id": "dragdropdiv13",
      "nom": "Production"
@@ -365,8 +376,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 352,
-      "y": 691
+      "x": 397,
+      "y": 574
      },
      "id": "dragdropdiv14",
      "nom": "Titane"
@@ -379,15 +390,16 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "titanium",
-      "_rx": 150,
-      "_ry": 12,
+      "_rx": 59,
+      "_ry": 107,
       "_sm": {
        "g": "pbmxj3ei3g931e",
+       "ln": 0,
        "n": 1,
        "neg": false,
        "o": 1797000000056006,
-       "psg": "-",
-       "row": "neg"
+       "psg": "+",
+       "row": "pos"
       },
       "element": "resources/titanium",
       "height": 78,
@@ -397,8 +409,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 443,
-      "y": 691
+      "x": 397,
+      "y": 669
      },
      "id": "dragdropdiv15",
      "nom": "Titane"
@@ -443,16 +455,16 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": -1.4000000000000004,
-     "big": 0,
-     "cost": 0,
+     "adjusted": 13.870000000000001,
+     "big": 0.05,
+     "cost": 11,
      "count": 0,
-     "delta": 13,
-     "ecart": -17,
-     "exact": -4.4,
-     "gain": 7,
-     "gained": 8.6,
-     "headline": "Valeur -1 M€ · prix réel 16 M€ (13 imprimés + 3 d’achat) · écart -17 M€.",
+     "delta": 2,
+     "ecart": -2,
+     "exact": 10.870000000000001,
+     "gain": 17,
+     "gained": 13.87,
+     "headline": "Valeur 14 M€ · prix réel 16 M€ (13 imprimés + 3 d’achat) · écart -2 M€.",
      "lines": [
       {
        "adj": null,
@@ -472,18 +484,18 @@
       },
       {
        "adj": null,
-       "detail": "-1 × 10 M€",
+       "detail": "1 × 10 M€",
        "id": "dragdropdiv15",
        "key": "prod_titanium",
-       "label": "baisse de production de titane de 1",
+       "label": "production de titane de 1",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": -1,
+       "qty": 1,
        "uncounted": false,
        "unit": 10,
        "unknown": false,
-       "v": -10,
+       "v": 10,
        "vp": false
       },
       {
@@ -493,24 +505,24 @@
        "v": 2
       }
      ],
-     "loss": 10,
+     "loss": 0,
      "mode": "project",
-     "net": -17.4,
-     "paid": 26,
+     "net": -2.130000000000001,
+     "paid": 16,
      "price": 16,
-     "redBig": 0,
-     "redReq": -1.6,
+     "redBig": 0.7300000000000001,
+     "redReq": 2.4000000000000004,
      "req": {
       "detail": "réduction fixe",
       "rate": 0.2
      },
      "reqCost": {
-      "big": 0,
-      "cost": 0,
-      "eur": -1.6,
+      "big": 0.7300000000000001,
+      "cost": 11,
+      "eur": 2.4000000000000004,
       "rate": 0.2,
-      "value0": -3,
-      "value1": -1.4,
+      "value0": 17,
+      "value1": 14.6,
       "vp": 5
      },
      "reqLabel": "autre prérequis minimum (fixe)",
@@ -518,10 +530,10 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": -1.4000000000000004,
+     "value": 13.870000000000001,
      "verdict": [
-      "bad",
-      "Trop chère"
+      "warn",
+      "Un peu chère"
      ],
      "vp": 5,
      "vpDef": 5,
@@ -549,8 +561,8 @@
        {
         "id": "dragdropdiv15",
         "key": "prod_titanium",
-        "label": "baisse de production de titane de 1",
-        "qty": -1
+        "label": "production de titane de 1",
+        "qty": 1
        }
       ],
       "kind": "automated",
@@ -571,7 +583,7 @@
      "production de titane d’un adversaire (0, barème)"
     ]
    },
-   "modele": "green_normal",
+   "modele": "green_xl_text",
    "textes": {
     "cost": "13",
     "description": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
@@ -582,7 +594,7 @@
     "tags": [
      "Jovien"
     ],
-    "template": "green_normal",
+    "template": "green_xl_text",
     "title": "CONSORTIUM MINIER",
     "titleId": "dragdropdiv4"
    }

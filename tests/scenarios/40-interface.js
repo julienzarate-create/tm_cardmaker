@@ -7,6 +7,7 @@ function aides() {
   T.lignes = function (el) { if (typeof el === 'string') el = document.querySelector(el); return el ? el.innerText.replace(/\n{2,}/g, '\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) { return /Mo utilisés sur/.test(x) ? '(mémoire du navigateur)' : x; }) : null; };
   // Barre de gauche : chaque bouton dans l'ordre, avec sa rubrique, son nom, son info-bulle, et s'il est caché.
   T.barre = function () {
+    TMErgo.updateSidebarForTemplate();   // sinon « Support badge » est lu avant ou après sa mise à jour, selon la vitesse de la page
     const out = [];
     document.querySelectorAll('.sb-sec-btn, .sb-icon, .sb-item, .sb-ready, .sb-folder-title, .sb-sub-btn, [id^="sbfolder-"], .tag-mode-btn, .click-mode-btn').forEach(function (e) {
       const p = e.closest('[id^="sbfolder-"]') && e.closest('[id^="sbfolder-"]') !== e ? e.closest('[id^="sbfolder-"]') : (e.closest('.sb-icon-grid') || e.closest('.sb-content') || e.parentNode);

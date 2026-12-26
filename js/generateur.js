@@ -181,7 +181,7 @@ function generate() {
   lsSet(sh.lsKey, key);
   var model = TMNiveaux.modele('claude', 'generateur');
   st.busy = true; $('gen-go').disabled = true; $('gen-cancel').style.display = '';
-  status('Claude invente la carte… (environ 20 à 60 secondes)', false, true);
+  status('Claude invente la carte… (environ 20 secondes)', false, true);
   st.abort = new AbortController();
   var signal = st.abort.signal;
   callClaude(key, model, signal).then(function (r) {

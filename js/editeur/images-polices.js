@@ -113,6 +113,7 @@ function userImageLoaded() {
               if (typeof newLayers[0]._consigne === "string" && newLayers[0]._consigne) base._consigne = newLayers[0]._consigne; else delete base._consigne;   // effet attendu (carte préparée par l'analyse)
               if (Array.isArray(newLayers[0]._horsCompte) && newLayers[0]._horsCompte.length) base._horsCompte = newLayers[0]._horsCompte; else delete base._horsCompte;   // point 465
               if (newLayers[0]._equil && typeof newLayers[0]._equil === "object") base._equil = newLayers[0]._equil; else delete base._equil;   // point 477
+              if (typeof newLayers[0]._nomCarte === "string" && newLayers[0]._nomCarte) base._nomCarte = newLayers[0]._nomCarte.slice(0, 80); else delete base._nomCarte;   // point 527
               newLayers.shift(); jj = 0; if (!newLayers.length) break;
             }
             if ((newLayers[jj].type === "userFile") || (newLayers[jj].type === "embedded")) {

@@ -5,11 +5,12 @@
 //    d'une police ajoutée vient de son contenu : le même fichier a la même clé sur tous les ordinateurs.
 //  - Le fichier de la police part DANS le RAW de la carte (tête, champ facultatif `polices`) : la carte s'ouvre partout, à vie.
 //  - Retirer une police la cache de la liste ; les cartes qui s'en servent la gardent.
+//  - Point 503 : SpaceX n'est plus proposée (SITE.cachee) ; sa clé et son fichier restent, pour les cartes et les RAW qui s'en servent.
 //  - Beaucoup de polices gratuites n'ont pas les lettres accentuées : la case existe mais elle est vide (« ÉNERGIE » devient « NERGIE »). C'est le
 //    cas de SpaceX. La lettre est alors écrite sans accent et l'accent est dessiné par-dessus (accents()).
 (function () {
   'use strict';
-  var OFFICIELLE = 'Prototype', SITE = { SpaceX: { nom: 'SpaceX', fichier: 'fonts/SpaceX.ttf' } }, TAILLE_MAX = 3 * 1048576;
+  var OFFICIELLE = 'Prototype', SITE = { SpaceX: { nom: 'SpaceX', fichier: 'fonts/SpaceX.ttf', cachee: true } }, TAILLE_MAX = 3 * 1048576;
   var POLICES = {};   // clé → { nom, octets, retiree, sans: { 'É': 1… } }
   function el(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -98,7 +99,7 @@
     drawProject(); saveToHistory();
     return true;
   }
-  function cles(toutes) { return [OFFICIELLE].concat(Object.keys(POLICES).filter(function (k) { return toutes || !POLICES[k].retiree; })); }
+  function cles(toutes) { return [OFFICIELLE].concat(Object.keys(POLICES).filter(function (k) { return !(SITE[k] && SITE[k].cachee) && (toutes || !POLICES[k].retiree); })); }
   function nom(cle) { return cle === OFFICIELLE ? 'Officielle (Prototype)' : POLICES[cle] ? POLICES[cle].nom : 'Police absente'; }
   // Liste déroulante du titre (zone rapide et calque Titre) ; dernière ligne = ajouter une police.
   function options(cle) {

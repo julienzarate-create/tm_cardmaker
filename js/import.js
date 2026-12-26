@@ -226,7 +226,7 @@ function buildSchema(opts) {
   P.description = { type: 'object', additionalProperties: false, required: ['source', 'fr', 'box', 'align'],
     properties: { source: { type: 'string' }, fr: { type: 'string' }, box: nullable(boxSchema()), align: { type: 'string', enum: ['left', 'center', 'right'] } } };
   var item = P.body.items.properties.items.items;
-  item.required = item.required.concat(['box']); item.properties.box = nullable(boxSchema());
+  item.required = item.required.concat(['box', 'productionBox']); item.properties.box = nullable(boxSchema()); item.properties.productionBox = { type: 'integer' };   // point 526
   P.cardBox = boxSchema();
   // Points 85 et 86 (habillage 6) : plus de champs « unknowns » ni « extensions » (icônes inconnues et d'extension non lues).
   s.required = s.required.concat(['cardBox']);
@@ -241,6 +241,7 @@ var IMPORT_POSITIONS = [
   'POSITIONS (box fields): a rectangle {left, top, right, bottom} in thousandths of the IMAGE width and height (0 = left/top edge of the image, 1000 = right/bottom edge), tight around what it describes.',
   '- cardBox: the rectangle of the card in the image. When the image is a digital card file (the whole image is the card, even with a white margin around the coloured frame), use {0, 0, 1000, 1000}. On a photo, the edge of the card.',
   '- body items: box = the drawn item itself (the icon, the number, the symbol). null only if you really cannot locate it.',
+  '- body items: productionBox = the number of the brown production box the item is drawn in: 1 for the first box of the card, 2 for the second one, and so on; 0 when the item is not in a brown box. Look at the brown background, not at the rows: ONE box often holds TWO visual rows (losses with a minus on the first row, gains on the second): then both rows are two body entries with the SAME productionBox number. Use a new number only for a brown rectangle that is really separate from the previous one.',
   '- description.box: the whole block of rules text (null if there is none).',
   '- description.align: how the printed lines of the rules text are aligned: left (every line starts at the same x, e.g. text to the right of an icon or a production box), right, or center (lines centered on the same axis).',
   'EXPANSION ICONS: the small expansion / set icons printed along the LEFT EDGE of the card, a little below the middle (on preludes and corporations in the bottom-left corner), e.g. the Venus, Colonies, Turmoil or Prelude symbols, or the logo of a fan-made set: IGNORE them completely. They are NEVER tags (tags are only in the top-right corner) and never body icons; do not list them anywhere.',
@@ -455,7 +456,7 @@ function analyze() {
   lsSet(LS_KEY, key);
   var model = TMNiveaux.modele('claude', 'import');
   var b64 = st.sendCanvas.toDataURL('image/jpeg', 0.9).split(',')[1];
-  showStep('busy'); status('Claude lit la carte… (environ 20 à 60 secondes)');
+  showStep('busy'); status('Claude lit la carte… (environ 20 secondes)');
   st.abort = new AbortController();
   var signal = st.abort.signal;
   callClaude(key, model, b64, signal).then(function (r) {
@@ -603,11 +604,13 @@ function sanitize(f, opts) {
       var o = { type: type, icon: type === 'icon' ? it.icon : '', value: type === 'symbol' && value.toUpperCase() === 'OR' ? 'OR' : value,
         otherPlayer: it.otherPlayer === true, marker: TAGS.indexOf(it.marker) >= 0 ? it.marker : '', production: it.production === true, yellowOutline: it.yellowOutline === true };
       if (box) o.box = box;
+      if (o.production && it.productionBox > 0) o.boite = Math.round(it.productionBox);   // point 526
       items.push(o);
     });
     items = barresPropres(items);
     if (items.length) out.body.push({ zone: row.zone === 'effect' ? 'effect' : 'body', items: items });
   });
+  if (opts && opts.import) out.body = unirBoites(out.body);
   // Points 276 et 278 : sur une carte bleue, la rangée qui porte les deux-points d'un effet est TOUJOURS celle du haut, même
   // si la lecture l'a rangée dans le bas de la carte (ses badges partaient alors dans les cases du haut).
   if (out.cardType === 'blue' && !out.body.some(function (r) { return r.zone === 'effect'; }))
@@ -731,6 +734,11 @@ function addImageLayer(canvas, name, geo, top) {
 // Point 12 (13 décembre) : fit = 'contain' montre l'image ENTIÈRE dans la fenêtre (images générées : Julien cadre
 // ensuite lui-même, une petite bande vide est possible) ; par défaut, l'image remplit la fenêtre (imports).
 function placeArt(canvas, tplKey, name, fit) {
+  var id = poserArt(canvas, tplKey, name, fit), l = id && aLayers[id];
+  if (l && fit !== 'contain' && !/^(corporation|prelude)/.test(tplKey)) l._cadreAuto = [l.x, l.y, l.width, l.height];   // cadrée par le site : recentrée quand la fenêtre change
+  return id;
+}
+function poserArt(canvas, tplKey, name, fit) {
   var win = ART_WINDOW[tplKey]; if (!win || !canvas) return false;
   // Lot B, point 62 : sur une corporation, l'image devient le fond de toute la carte, à 10 % d'opacité.
   if (/^corporation/.test(tplKey) && window.TMErgo && TMErgo.hzFitBg) {
@@ -757,6 +765,59 @@ function placeArt(canvas, tplKey, name, fit) {
   var sw = ww / r, sh = wh / r;
   return addImageLayer(canvas, name || 'illustration importée', { x: wx, y: wy, w: ww, h: wh,
     sx: Math.round((canvas.width - sw) / 2), sy: Math.round((canvas.height - sh) / 2), sw: Math.round(sw), sh: Math.round(sh) }, false);
+}
+
+// Point 526 (26 décembre 2026) : UNE boîte de production dessinée sur deux lignes (pertes en haut, gains en bas) est lue comme deux rangées :
+// les lignes d'une même boîte sont réunies dans la première rangée, et la construction ne fait qu'une boîte. Même numéro (productionBox) =
+// même boîte, numéros différents = deux boîtes ; sans numéro, deux lignes qui se touchent l'une sous l'autre sont la même boîte.
+function groupesDeBoite(row) {
+  var out = [], g = null;
+  row.items.forEach(function (it, i) {
+    if (it.production) {
+      if (!g || (it.boite && g.boite && it.boite !== g.boite)) out.push(g = { boite: 0, de: i, a: i, rect: null });
+      g.boite = g.boite || it.boite || 0; g.a = i; if (it.box) g.rect = union(g.rect, { x0: it.box.left, y0: it.box.top, x1: it.box.right, y1: it.box.bottom });
+    } else if (it.type === 'symbol' && (it.value === '-' || it.value === '+') && row.items[i + 1] && row.items[i + 1].production) {   // le signe écrit devant l'icône est dans la boîte
+      if (g && row.items[i - 1] && row.items[i - 1].production) g.a = i; else out.push(g = { boite: 0, de: i, a: i, rect: null });
+    } else g = null;
+  });
+  return out;
+}
+function memeBoite(haut, bas) {
+  if (haut.boite && bas.boite) return haut.boite === bas.boite;
+  var h = haut.rect, b = bas.rect; if (!h || !b) return false;
+  var commun = Math.min(h.x1, b.x1) - Math.max(h.x0, b.x0), etroit = Math.min(h.x1 - h.x0, b.x1 - b.x0), haute = Math.min(h.y1 - h.y0, b.y1 - b.y0);
+  return commun >= 0.5 * etroit && b.y0 > h.y0 && b.y0 - h.y1 < 0.35 * haute;
+}
+function unirBoites(rangees) {
+  var out = [];
+  rangees.forEach(function (row) {
+    var prec = out[out.length - 1];
+    if (row.zone === 'body' && prec && prec.zone === 'body') {
+      var bas = groupesDeBoite(row), fini = false;
+      // Un « OU » entre les deux lignes : deux choix, donc deux boîtes, sauf si la lecture dit que c'est la même.
+      bas.slice().reverse().forEach(function (b) {
+        groupesDeBoite(prec).forEach(function (h) {
+          if (fini === b || !memeBoite(h, b)) return;
+          var pris = row.items.splice(b.de, b.a - b.de + 1); fini = b;
+          pris.forEach(function (it) { it.production = true; if (h.boite) it.boite = h.boite; });
+          prec.items = prec.items.slice(0, h.a + 1).concat(pris, prec.items.slice(h.a + 1));
+        });
+      });
+    }
+    if (row.items.length) out.push(row);
+  });
+  return out;
+}
+
+// Ce que la lecture a vu (boîtes, icônes et quantités, signes « − », flèches) : le journal d'apprentissage le compare à la carte importée.
+function resumeLu(f) {
+  var o = { boites: 0, fleches: 0, icones: {}, moins: {} };
+  (f.body || []).forEach(function (row) {
+    o.boites += groupesDeBoite(row).filter(function (g) { return row.items.slice(g.de, g.a + 1).some(function (it) { return it.type === 'icon'; }); }).length;
+    if (row.zone === 'body') o.fleches += row.items.filter(function (it) { return it.type === 'symbol' && it.value === 'arrow'; }).length;
+    TMGenBuild.tokens(row.items).forEach(function (t) { if (t.k !== 'icon') return; o.icones[t.key] = (o.icones[t.key] || 0) + t.n; if (t.sign === '-') o.moins[t.key] = (o.moins[t.key] || 0) + t.n; });
+  });
+  return o;
 }
 
 // ---------- Construction : comme des clics, puis chaque rangée à sa place d'origine ----------
@@ -1069,6 +1130,7 @@ function finishCreate(f) {
   try { appliquerDecisions(); } catch (err) { console.warn('[TM]', err); }   // point 60
   harmoniserApresImport();   // point 194 (habillage 15)
   st.report = report;
+  try { document.dispatchEvent(new CustomEvent('tm-importee', { detail: resumeLu(f) })); } catch (err) { console.warn('[TM]', err); }   // point 526 : écarts notés dans le journal d'apprentissage
   closeImport();
   refreshPanel(true);
   startMarks();

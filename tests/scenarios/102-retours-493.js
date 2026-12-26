@@ -33,7 +33,7 @@ module.exports = [
   // 502 : police du titre, gardée dans le RAW et retrouvée sur un navigateur qui ne la connaît pas.
   { nom: 'police-du-titre', image: true, noeud: async page => {
     const out = {}; await page.evaluate(CARTE, 'Été à Noël');
-    await page.evaluate(async () => { const l = aLayers[TMErgo.roles().title], v = [...new DOMParser().parseFromString('<select>' + TMPolices.options(l.font) + '</select>', 'text/html').querySelectorAll('option')]; window.__opt = v.map(o => o.textContent); TMPolices.choix(v.filter(o => /SpaceX/.test(o.textContent))[0].value, l); await TMPolices.pretes(); await document.fonts.ready; T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately(); });
+    await page.evaluate(async () => { const l = aLayers[TMErgo.roles().title], v = [...new DOMParser().parseFromString('<select>' + TMPolices.options(l.font) + '</select>', 'text/html').querySelectorAll('option')]; window.__opt = v.map(o => o.textContent); TMPolices.choix('SpaceX', l); await TMPolices.pretes(); await document.fonts.ready; T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately(); });
     out.options = await page.evaluate(() => window.__opt); await page.waitForTimeout(400); out.police = await page.evaluate(() => { drawProject(); return aLayers[TMErgo.roles().title].font; });
     // Une police à soi, ajoutée depuis l'ordinateur (dans le RAW : voir 50-sauvegardes, « police-du-titre »).
     out.ajout = await page.evaluate(async b => {

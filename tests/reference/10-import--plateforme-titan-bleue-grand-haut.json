@@ -10,7 +10,7 @@
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": 41,
+       "b": 38,
        "t": 140,
        "tpl": "blue_normal"
       },
@@ -122,7 +122,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 839
+      "y": 836
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -135,25 +135,25 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|28|4|Pagella|normal|normal|524|0",
+       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|28|4|Pagella|normal|normal|501|0",
        "lines": [
         {
          "by": 891,
-         "cx": 359,
+         "cx": 382,
          "t": "Ajoutez 2 flotteurs sur"
         },
         {
          "by": 923,
-         "cx": 359,
+         "cx": 382,
          "t": "N’IMPORTE QUELLE"
         },
         {
          "by": 955,
-         "cx": 344,
+         "cx": 367,
          "t": "CARTE JOVIENNE."
         }
        ],
-       "x0": 222,
+       "x0": 245,
        "y0": 891
       },
       "_frame": {
@@ -175,8 +175,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 524,
-      "x": 222,
+      "width": 501,
+      "x": 245,
       "y": 891
      },
      "id": "dragdropdiv6",
@@ -486,7 +486,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": false,
-      "_ax": 108,
+      "_ax": 131,
       "_ay": 834,
       "_defH": 78,
       "_defW": 78,
@@ -512,7 +512,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 94,
-      "x": 108,
+      "x": 131,
       "y": 834
      },
      "id": "dragdropdiv19",

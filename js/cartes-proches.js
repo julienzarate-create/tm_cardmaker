@@ -9,6 +9,9 @@
 // - TMProches.liste(r) : la liste « Cartes officielles proches » (points 475 et 476), du même genre que la carte (projet, Prélude ou
 //   corporation). Carte projet : a) les 3 cartes au MÊME PRIX dont l'effet est le plus proche, b) les cartes à l'effet très proche à un
 //   autre prix. Une carte citée par un avis n'est gardée que si elle entre dans a ou b. TMProches.noter(r) : ressemblance de chaque carte.
+//   Points 521 à 523 (26 décembre) : acier et titane sont de la même famille (moitié des points) ; un badge identique et « 1 PV par badge X »
+//   comptent ; même badge et mêmes PV par badge = jamais écartée ; « production par badge » = clé « b:prod_…:badge » ; une carte qui
+//   contient mon effet et en fait plus est proche elle aussi (o.plus : « contient ton effet et plus », ou « une bonne partie » sous 85 %).
 // - TMProches.trois() : les cartes comparées à la carte affichée (points 325 et 339), les mêmes pour les deux avis : { cartes, cout } ;
 //   cartes[0] = prérequis semblable et mêmes effets ; cartes[1] = même genre d'effets à son prix actuel ; les suivantes = une carte par
 //   prix voisin : l'avis (puis le site) prend celle du prix qu'il propose. Toujours trois cartes différentes.
@@ -99,6 +102,8 @@
   var POSES = { ocean: 'oc[eé]ans?', greenery: 'for[eê]ts?|greenery', city: 'cit[eé]s?|city|cities', colony: 'colon(?:ies?|y)' }, PISTES = { temperature: 'temp[eé]rature', oxygen: 'oxyg[eè]ne?', venus: 'v[eé]nus', tr: 'nt|tr' };
   var SUR_CARTE = { res_microbe: 'microbes?', res_animal: 'anim(?:al|als|aux)', res_floater: 'flotteurs?|floaters?', res_science: 'ressources? science|science resources?' };
   var CHIFFRES = { un: 1, une: 1, a: 1, an: 1, one: 1, two: 2, deux: 2, three: 3, trois: 3, four: 4 }, Q = '(\\d+|une?|an?|one|two|three|four|deux|trois)';
+  var BADGES = [['joviens?|jovian', 'jovian'], ['terre|earth', 'earth'], ['espace|space', 'space'], ['science', 'science'], ['construction|building', 'building'], ['[eé]nergie|power|energy', 'power'], ['plantes?|plant', 'plant'], ['microbes?', 'microbe'], ['animal|animaux', 'animal'], ['v[eé]nus', 'venus'], ['cit[eé]s?|city', 'city'], ['[eé]v[eé]nements?|event', 'event']];
+  function badge(t) { return t === 'energy' ? 'power' : t; }
   function chiffre(x) { return CHIFFRES[x] || Number(x) || 1; }
   function chaque(t, motif, f) { var re = new RegExp(motif, 'g'), m; while ((m = re.exec(t))) { f(m); if (!m[0]) re.lastIndex++; } }
   function lireTexte(texte, out, devant) {
@@ -107,6 +112,16 @@
     // « Retirez 2 microbes de cette carte pour augmenter l'oxygène » : un prix payé avec ses propres ressources, pas une attaque.
     t = t.replace(/(?:retirez|remove) [^.]*?(?:cette carte|this card|here|d'ici) (?:pour|to) /g, ' ');
     t = t.replace(/(?:diminuez|decrease) (?:n'importe quelle|any)[^.]*/g, ' ').replace(/(?:retirez|remove|volez|steal)[^.]*/g, ' ');   // subi par un adversaire
+    // Point 522 : « … de 1 pour chaque badge Terre », « 1 PV par badge Jovien » : gain par badge, « b:gain:badge » (par groupe de 2 : la moitié).
+    if (!devant) {
+      var PAR = "[^.]{0,20}? (?:pour chaque|par|for each|per|for every) (?:groupes? de )?(?:(\\d+) )?(?:badges? )?(" + BADGES.map(function (b) { return b[0]; }).join('|') + ')(?: tags?)?(?![a-zé])';
+      var parBadge = function (motif, f) { t = t.replace(new RegExp(motif + PAR, 'g'), function (tout) { if (!/badge|tag/.test(tout)) return tout; var g = [].slice.call(arguments, 1, -2), nb = g[g.length - 2], b = BADGES.filter(function (x) { return new RegExp('^(?:' + x[0] + ')$').test(g[g.length - 1]); })[0]; f(g, function (k, n) { plus('b:' + k + ':' + b[1], n / (Number(nb) || 1)); }); return ' '; }); };
+      var chacune = function (texte, f) { Object.keys(RES).forEach(function (r) { if (new RegExp('(?:^|[^a-zé])(?:' + RES[r] + ')(?![a-zé])').test(texte)) f(r); }); };
+      parBadge("productions? (?:de |d')([^.]*?) de (\\d+)", function (g, ok) { chacune(g[0], function (r) { ok('prod_' + r, Number(g[1])); }); });
+      parBadge('increase your ([^.]*?) productions? ' + Q + ' steps?', function (g, ok) { chacune(g[0], function (r) { ok('prod_' + r, chiffre(g[1])); }); });
+      parBadge(Q + ' (?:pv|vp)', function (g, ok) { ok('vp', chiffre(g[0])); });
+      parBadge(Q + ' ?(' + Object.keys(RES).map(function (r) { return RES[r]; }).join('|') + ')', function (g, ok) { chacune(g[1], function (r) { ok(r, chiffre(g[0])); }); });
+    }
     // Dépense d'une action : « Dépensez 2 énergies pour… » ; seul le gain compte ici.
     t = t.replace(/(?:d[eé]pensez|payez|spend|pay) [^.]*?(?:pour|to|→) /g, ' ');
     function signe(i) { var p = t.slice(0, i), h = Math.max(p.lastIndexOf('augment'), p.lastIndexOf('increase'), p.lastIndexOf('raise')), b = Math.max(p.lastIndexOf('diminu'), p.lastIndexOf('decrease'), p.lastIndexOf('reduce')); return b > h ? -1 : 1; }
@@ -130,13 +145,15 @@
     c.x.forEach(function (x) {
       if (SANS_EFFET.test(x) || x === 'discount') { if (x === 'discount') p['a:discount'] = null; return; }
       var k = x.replace(/_neg$/, ''), n = fixe[k];
-      if (n) p[k] = /_neg$/.test(x) ? -Math.abs(n) : n; else if (p['a:' + k] === undefined) p[k] = null;
+      if (n) p[k] = /_neg$/.test(x) ? -Math.abs(n) : n; else if (Object.keys(fixe).some(function (f) { return f.indexOf('b:' + k + ':') === 0; })) return; else if (p['a:' + k] === undefined) p[k] = null;
     });
+    Object.keys(fixe).forEach(function (k) { if (k.indexOf('b:') === 0) p[k] = fixe[k]; });
     return (c._profil = p);
   }
   function monProfil(r, effets) {
     var p = {};
     (r.items || []).forEach(function (it) { var k = /^card/.test(it.key) ? 'card' : it.key === 'space_city' ? 'city' : it.key, q = Number(it.qty) || 0; if (q && !/^(?:vp|zero|other)$/.test(k)) p[k] = (p[k] || 0) + q; });
+    (r.parBadge || []).forEach(function (x) { var k = 'b:' + (/^card/.test(x.key) ? 'card' : x.key) + ':' + badge(x.tag); if (x.qty) p[k] = (p[k] || 0) + x.qty; });
     effets.forEach(function (t) { lireTexte(String(t).replace(/^(?:Action|Effet) ?: ?/, ''), p, 'a:'); });
     if (r.engine) (r.engine.gains || r.engine.keys || []).forEach(function (k) { k = 'a:' + (/^card/.test(k) ? 'card' : k); if (p[k] === undefined) p[k] = null; });
     if (r.engine && r.engine.kind === 'discount' && p['a:discount'] === undefined) p['a:discount'] = null;
@@ -144,41 +161,64 @@
     return p;
   }
   // Ressemblance de 0 à 1 : la part de valeur (M€ du barème) que les deux cartes ont en commun. Production de 4 M€ et de 1 M€ : 1/4.
-  function valeur(k) { var B = TMBalance.bareme().B, n = k.replace(/^a:/, ''), v = B[n] ? Math.abs(B[n][0]) : /^res_/.test(n) ? 2 : 3; return Math.max(0.5, v) * (n === k ? 1 : 4); }
+  function valeur(k) {
+    if (k.indexOf('b:') === 0) return 3 * valeur(k.split(':')[1]);   // par badge : trois badges en moyenne
+    var B = TMBalance.bareme().B, n = k.replace(/^a:/, ''), v = B[n] ? Math.abs(B[n][0]) : /^res_/.test(n) ? 2 : 3; return Math.max(0.5, v) * (n === k ? 1 : 4);
+  }
   var PARAMS = ['a:temperature', 'a:oxygen', 'a:venus', 'a:ocean', 'a:tr'];
   function commun(a, b) {
-    var tout = 0, ens = 0, vus = {}, cle = '', part = 0;
+    var tout = 0, mien = 0, ens = 0, vus = {}, cle = '', part = 0;
     Object.keys(a).concat(Object.keys(b)).forEach(function (k) {
       if (vus[k]) return; vus[k] = 1;
       var v = valeur(k), x = a[k], y = b[k], ia = k in a, ib = k in b, qx = Math.abs(x || 1), qy = Math.abs(y || 1);
+      if (ia) mien += v * qx;
       if (ia && ib) { var connu = x != null && y != null; if (!connu) { qx = qy = Math.max(qx, qy); } tout += v * Math.max(qx, qy); if (!connu || x > 0 === y > 0) { var m = v * Math.min(qx, qy) * (connu ? 1 : 0.7); ens += m; if (m > part) { part = m; cle = k; } } }
       else tout += v * (ia ? qx : qy);
+    });
+    // Point 521 : acier et titane, une même famille « production de métal » : la moitié des points sur ce qui n'est pas déjà commun.
+    function metal(x, y) { var q = Math.min(Math.max(0, (x.prod_steel || 0) - Math.max(0, y.prod_steel || 0)) * valeur('prod_steel'), Math.max(0, (y.prod_titanium || 0) - Math.max(0, x.prod_titanium || 0)) * valeur('prod_titanium')); if (!(q > 0)) return; ens += q / 2; tout -= q / 2; if (!cle) cle = 'metal'; }
+    metal(a, b); metal(b, a);
+    // Point 522 : par badge des deux côtés mais un autre badge = la moitié ; par badge chez l'une, quantité fixe chez l'autre = un quart.
+    [[a, b], [b, a]].forEach(function (z, i) {
+      Object.keys(z[0]).forEach(function (k) {
+        if (k.indexOf('b:') || k in z[1]) return;
+        var g = k.split(':')[1], j = i ? null : Object.keys(z[1]).filter(function (x) { return x.indexOf('b:' + g + ':') === 0 && !(x in z[0]); })[0], m = 0;
+        if (j) { m = 0.5 * valeur(k) * Math.min(Math.abs(z[0][k] || 1), Math.abs(z[1][j] || 1)); tout -= m; } else if (g in z[1] && z[1][g] > 0) m = 0.25 * valeur(g);
+        ens += m; if (m > part) { part = m; cle = k; }
+      });
     });
     // Le même gain, une fois par action chez l'une et une seule fois chez l'autre : un air de famille seulement.
     Object.keys(a).forEach(function (k) { var j = k.indexOf('a:') === 0 ? k.slice(2) : 'a:' + k; if (!(k in b) && j in b && !(j in a)) ens += 0.25 * Math.min(valeur(k), valeur(j)); });
     // Une action qui fait monter un AUTRE paramètre global (microbes → oxygène, microbes → température) : même mécanique.
     var reste = function (x, y) { return PARAMS.filter(function (k) { return k in x && !(k in y); }); }, pa = reste(a, b), pb = reste(b, a);
     if (pa.length && pb.length) { var g = Math.min(valeur(pa[0]), valeur(pb[0])); ens += 0.4 * g; tout -= 0.5 * g; }
-    return { e: tout ? Math.min(1, ens / tout) : 0, cle: cle };   // cle : ce que les deux cartes ont surtout en commun
+    // cle : ce que les deux cartes ont surtout en commun ; couvert : part de MA carte (a) que l'on retrouve dans l'autre (point 523).
+    return { e: tout ? Math.min(1, ens / tout) : 0, cle: cle, couvert: mien ? Math.min(1, ens / mien) : 0 };
   }
   function noter(r) {
     var effets = []; try { effets = window.TMErgo && TMErgo.cardTexts ? TMErgo.cardTexts().effects : []; } catch (e) { console.warn('[TM]', e); }
     var mien = monProfil(r, effets), tags = (r.tags || []).map(function (t) { return 'tag_' + t; });
     // similar() : même genre de carte, boîtes officielles, et l'effet permanent (quand il se déclenche, ce qu'il rapporte).
-    var brut = TMBalance.similar(r, 999, TMBalance.texteEffet());
+    // Les gains par badge comptent parmi les éléments de la carte (point 522).
+    var rb = Object.assign({}, r, { items: (r.items || []).concat((r.parBadge || []).map(function (x) { return { key: x.key, qty: x.qty }; })) });
+    var brut = TMBalance.similar(rb, 999, TMBalance.texteEffet());
     return brut.map(function (o) {
       var t = o.c.x.filter(function (x) { return /^tag_/.test(x); }), n = t.filter(function (x) { return tags.indexOf(x) >= 0; }).length, u = t.length + tags.length - n;
-      var k = commun(mien, profilOfficiel(o.c)); return { c: o.c, e: Math.min(1, k.e + (o.eff || 0)), cle: k.cle, s: 0, t: u ? n / u : 0 };
-    }).map(function (o) { o.s = o.e + 0.08 * o.t; return o; }).sort(function (a, b) { return b.s - a.s; });
+      var p = profilOfficiel(o.c), k = commun(mien, p), badges = k.e ? BONUS_BADGE * n : 0;   // un badge identique est un point commun, pas une raison suffisante
+      // Même badge et mêmes PV par badge : jamais écartée (Hub de Ganymède → IO Mining Industries).
+      var garde = Object.keys(mien).some(function (x) { return x.indexOf('b:vp:') === 0 && p[x] === mien[x] && tags.concat('tag_wild').indexOf('tag_' + x.slice(5)) >= 0 && t.indexOf('tag_' + x.slice(5)) >= 0; });
+      var e = Math.min(1, k.e + badges + (o.eff || 0)), plus = k.couvert >= 0.5 && k.couvert > k.e + 0.15;
+      return { c: o.c, e: Math.max(e, plus ? k.couvert : 0), cle: k.cle, s: e + (plus ? (k.couvert - k.e) / 3 : 0) + 0.08 * (u ? n / u : 0), garde: garde, plus: !plus ? '' : k.couvert >= 0.85 ? 'contient ton effet et plus' : 'contient une bonne partie de ton effet et plus' };
+    }).sort(function (a, b) { return b.s - a.s; });
   }
-  var EFFET_MIN = 0.12, EFFET_PROCHE = 0.25;   // a) même prix : au moins un vrai point commun ; b) autre prix : effet vraiment proche
+  var BONUS_BADGE = 0.03, EFFET_MIN = 0.12, EFFET_PROCHE = 0.25;   // a) même prix : au moins un vrai point commun ; b) autre prix : effet vraiment proche
   function choisir(r) {
     var l = noter(r), projet = r.kind !== 'prelude' && r.kind !== 'corporation', a = [], b;
     if (projet && r.cost != null) {
       var au = function (d) { return l.filter(function (o) { return o.e >= EFFET_MIN && o.c.c != null && Math.abs(o.c.c - r.cost) === d; }); };
       a = au(0).slice(0, N_PRIX_EGAL); if (a.length < 2) a = a.concat(au(1)).slice(0, 2);
     }
-    b = l.filter(function (o) { return a.indexOf(o) < 0 && o.e >= (projet ? EFFET_PROCHE : EFFET_MIN); });
+    b = l.filter(function (o) { return a.indexOf(o) < 0 && (o.garde || o.e >= (projet ? EFFET_PROCHE : EFFET_MIN)); });
     // Assez de choix proches : l'écart de prix départage (1 M€ d'écart = 1 point sur 100).
     if (projet && r.cost != null) b.sort(function (x, y) { return y.s - 0.01 * Math.abs(y.c.c - r.cost) - x.s + 0.01 * Math.abs(x.c.c - r.cost); });
     return { a: a, b: tourATour(b) };
@@ -191,7 +231,7 @@
   }
   function liste(r) {
     var ch = choisir(r), n = N_PROCHES - ch.a.length;
-    var l = ch.a.map(function (o) { return { c: o.c, par: [], groupe: 'prix' }; }).concat(ch.b.slice(0, n).map(function (o) { return { c: o.c, par: [], groupe: 'effet' }; }));
+    var l = ch.a.map(function (o) { return { c: o.c, par: [], groupe: 'prix', plus: o.plus }; }).concat(ch.b.filter(function (o, i) { return i < n || o.garde; }).map(function (o) { return { c: o.c, par: [], groupe: 'effet', plus: o.plus }; }));
     [['claude', 'Claude'], ['gpt', 'ChatGPT']].forEach(function (x) {
       citees(synthese(x[0])).forEach(function (o) {
         var e = l.filter(function (y) { return y.c === o.c; })[0];

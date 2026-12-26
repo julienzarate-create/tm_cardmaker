@@ -127,23 +127,23 @@
        "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 870,
+         "by": 861,
          "cx": 414,
          "t": "Diminuez votre production d’énergie de 4 et"
         },
         {
-         "by": 902,
+         "by": 893,
          "cx": 414,
          "t": "augmentez votre production de plantes de 2."
         },
         {
-         "by": 934,
+         "by": 925,
          "cx": 414,
          "t": "Augmentez votre NT de 3."
         }
        ],
        "x0": 414,
-       "y0": 870
+       "y0": 861
       },
       "_frame": {
        "dy": 0,
@@ -166,7 +166,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 870
+      "y": 861
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -233,49 +233,66 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 102,
+      "_ah": 197,
       "_auto": true,
-      "_aw": 371,
-      "_ax": 229,
+      "_aw": 240,
+      "_ax": 91,
       "_ay": 629,
       "_deco": [
        {
-        "cy": 51,
+        "cy": 50.91999999999996,
         "k": "sgn",
         "s": "-",
+        "w": 31.200000000000003,
+        "x": 15.599999999999994
+       },
+       {
+        "cy": 146.07999999999993,
+        "k": "sgn",
+        "s": "+",
         "w": 31.200000000000003,
         "x": 15.599999999999994
        }
       ],
       "_geo": [
        {
-        "cy": 51,
+        "cy": 50.91999999999996,
         "h": 78,
         "items": [
-         "dragdropdiv11",
-         "dragdropdiv12"
+         "dragdropdiv11"
         ],
         "ln": 0,
         "per": false,
         "pl": false,
         "row": "neg"
+       },
+       {
+        "cy": 146.07999999999993,
+        "h": 78,
+        "items": [
+         "dragdropdiv12"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "pos"
        }
       ],
       "_manual": false,
-      "_nLines": 1,
+      "_nLines": 2,
       "_nNeg": 1,
       "_ord": 0,
       "_pm": {},
-      "_px": 229,
+      "_px": 91,
       "_py": 629,
       "_sid": "pbmxj3ei32931e",
-      "_splitRel": null,
+      "_splitRel": 98,
       "_uf": 1,
-      "height": 102,
+      "height": 197,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 371,
-      "x": 229,
+      "width": 240,
+      "x": 91,
       "y": 629
      },
      "id": "dragdropdiv10",
@@ -307,7 +324,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 119,
-      "x": 288,
+      "x": 150,
       "y": 641
      },
      "id": "dragdropdiv11",
@@ -321,15 +338,16 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 191,
-      "_ry": 12,
+      "_rx": 59,
+      "_ry": 107,
       "_sm": {
        "g": "pbmxj3ei32931e",
+       "ln": 0,
        "n": 2,
        "neg": false,
        "o": 1797000000042004,
-       "psg": "-",
-       "row": "neg"
+       "psg": "+",
+       "row": "pos"
       },
       "element": "resources/plant",
       "height": 78,
@@ -339,8 +357,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 165,
-      "x": 420,
-      "y": 641
+      "x": 150,
+      "y": 736
      },
      "id": "dragdropdiv12",
      "nom": "Plante"
@@ -350,8 +368,8 @@
       "_appliedPreset": "TR",
       "_ar": 1.351010101010101,
       "_auto": true,
-      "_ax": 221,
-      "_ay": 745,
+      "_ax": 351,
+      "_ay": 683,
       "_defH": 90,
       "_defW": 122,
       "_hidePresetMenu": true,
@@ -372,8 +390,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 386,
-      "x": 221,
-      "y": 745
+      "x": 351,
+      "y": 683
      },
      "id": "dragdropdiv14",
      "nom": "NT"
@@ -381,16 +399,16 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": -17,
-     "big": 0,
-     "cost": 0,
+     "adjusted": 21.849999999999998,
+     "big": 0.05,
+     "cost": 19,
      "count": 0,
-     "delta": 20,
-     "ecart": -40,
-     "exact": -20,
-     "gain": 31,
-     "gained": 31,
-     "headline": "Valeur -17 M€ · prix réel 23 M€ (20 imprimés + 3 d’achat) · écart -40 M€.",
+     "delta": 1,
+     "ecart": -1,
+     "exact": 18.849999999999998,
+     "gain": 51,
+     "gained": 49.85,
+     "headline": "Valeur 22 M€ · prix réel 23 M€ (20 imprimés + 3 d’achat) · écart -1 M€.",
      "lines": [
       {
        "adj": null,
@@ -410,18 +428,18 @@
       },
       {
        "adj": null,
-       "detail": "-2 × 10 M€",
+       "detail": "2 × 10 M€",
        "id": "dragdropdiv12",
        "key": "prod_plants",
-       "label": "baisse de production de plantes de 2",
+       "label": "production de plantes de 2",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": -2,
+       "qty": 2,
        "uncounted": false,
        "unit": 10,
        "unknown": false,
-       "v": -20,
+       "v": 20,
        "vp": false
       },
       {
@@ -447,12 +465,12 @@
        "v": 1
       }
      ],
-     "loss": 48,
+     "loss": 28,
      "mode": "project",
-     "net": -40,
-     "paid": 71,
+     "net": -1.1499999999999986,
+     "paid": 51,
      "price": 23,
-     "redBig": 0,
+     "redBig": 1.1500000000000001,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -463,10 +481,10 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": -17,
+     "value": 21.849999999999998,
      "verdict": [
-      "bad",
-      "Trop chère"
+      "ok",
+      "Équilibrée"
      ],
      "vp": 0,
      "vpDef": 5,
@@ -488,8 +506,8 @@
        {
         "id": "dragdropdiv12",
         "key": "prod_plants",
-        "label": "baisse de production de plantes de 2",
-        "qty": -2
+        "label": "production de plantes de 2",
+        "qty": 2
        },
        {
         "id": "dragdropdiv14",

@@ -1,0 +1,85 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "deuxVraies": {
+   "boites": 2,
+   "elements": [
+    "prod_energy -1",
+    "oxygen 1",
+    "prod_megacredits 3"
+   ],
+   "signes": [
+    [
+     "power",
+     "neg",
+     "-"
+    ],
+    [
+     "megacredit",
+     "pos",
+     "+"
+    ]
+   ]
+  },
+  "eloignees": {
+   "boites": 2,
+   "elements": [
+    "prod_energy -1",
+    "oxygen 1",
+    "prod_megacredits 3"
+   ],
+   "signes": [
+    [
+     "power",
+     "neg",
+     "-"
+    ],
+    [
+     "megacredit",
+     "pos",
+     "+"
+    ]
+   ]
+  },
+  "memeNumero": {
+   "boites": 1,
+   "elements": [
+    "prod_energy -1",
+    "prod_megacredits 3",
+    "oxygen 1"
+   ],
+   "signes": [
+    [
+     "power",
+     "neg",
+     "-"
+    ],
+    [
+     "megacredit",
+     "pos",
+     "+"
+    ]
+   ]
+  },
+  "sansNumero": {
+   "boites": 1,
+   "elements": [
+    "prod_energy -1",
+    "prod_megacredits 3",
+    "oxygen 1"
+   ],
+   "signes": [
+    [
+     "power",
+     "neg",
+     "-"
+    ],
+    [
+     "megacredit",
+     "pos",
+     "+"
+    ]
+   ]
+  }
+ }
+}
