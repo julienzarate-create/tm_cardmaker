@@ -321,7 +321,8 @@ function onListClick(ev) {
 function init() {
   var opts = '<option value="">Libre</option><option value="none">Aucun</option>' + Object.keys(TAG_FR).map(function (t) { return '<option value="' + t + '">' + TAG_FR[t] + '</option>'; }).join('');
   document.querySelectorAll('.gen-tag').forEach(function (s) { s.innerHTML = opts; });
-  document.querySelectorAll('.gen-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); openGen(); }); });
+  // Point 548 : ouvert depuis « Créer une carte » > « Hors série » : la carte générée est hors série (« Dans quelle série ? » reste réglable).
+  document.querySelectorAll('.gen-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); var g = $('gen-serie'); if (g) g.dataset.choisi = ''; openGen(); }); });
   $('gen-go').onclick = generate;
   $('gen-cancel').onclick = function () { if (st.abort) st.abort.abort(); };
   $('gen-close').onclick = closeGen;

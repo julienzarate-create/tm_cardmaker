@@ -121,7 +121,8 @@
     var serie = opts.serie || null, code = serie ? serie.code : '';
     // Une seule image, hors série, qui n'est pas au format d'une carte : la fenêtre d'import (recadrage des 4 coins).
     // Point 321 : « Ajouter une carte et l'optimiser » avec plusieurs images : l'ordre du choix est gardé.
-    var liste = opts.optimiser ? fichiers.slice() : trier(fichiers);
+    // Point 560 : série créée à partir de cartes existantes : ordre et numéros repris des noms de fichiers (opts.numeros).
+    var liste = opts.optimiser && !opts.numeros ? fichiers.slice() : trier(fichiers);
     lot = { serie: serie, code: code, optimiser: !!opts.optimiser, horsSerie: opts.horsSerie || '', items: liste.map(function (f) { return { f: f, nom: f.name, num: null, etat: 'attente' }; }), i: 0, stop: false, cout: 0, premier: true, fini: false, ids: [], erreurs: [] };
     panneau();
     majPanneau('Préparation des fichiers…');
@@ -148,7 +149,7 @@
       else lot.items.forEach(function (it) {
         var n = numeroDe(it.nom, code && code.length === 1 ? code : '');
         if (n === null && code) n = prec + 1;
-        if (opts.optimiser) n = null;   // hors série, sans numéro : la bande garde l'ordre du choix
+        if (opts.optimiser && !opts.numeros) n = null;   // hors série, sans numéro : la bande garde l'ordre du choix
         it.num = n; if (typeof n === 'number') prec = n;
         if (code && typeof n === 'number' && existants[n] && it.etat !== 'erreur') { it.etat = 'deja'; it.id = existants[n]; }
       });
@@ -189,9 +190,14 @@
   }
   // Point 168 (habillage 11) : « Importer une carte » du menu principal. Quand une série est ouverte, une petite fenêtre
   // demande d'abord si la carte va dans cette série (au bout, numéro suivant) ou hors série ; sans série : rien ne change.
-  function importerDepuisMenu(fichiers) {
+  // Point 551 : code = série choisie sur l'écran « Choisir un type de carte » ('' = hors série) : plus de question ; absent = question.
+  function importerDepuisMenu(fichiers, code) {
     fichiers = (fichiers || []).slice();
     if (!fichiers.length) return Promise.resolve();
+    if (typeof code === 'string') {
+      if (!code) { var en = C() && C().serieCourante ? C().serieCourante() : null; if (window.TMNum) TMNum.choisirSerie(''); return importerFichiers(fichiers, en ? { horsSerie: en.code } : {}); }
+      return C().series().then(function (l) { var x = C().ficheDeCode(l, code); return importerFichiers(fichiers, x ? { serie: x, aLaSuite: true } : {}); });
+    }
     var s = C() && C().serieCourante ? C().serieCourante() : null;
     if (!s) return importerFichiers(fichiers, {});
     var n = fichiers.length, nom = s.nom || s.code;
@@ -1105,7 +1111,7 @@
       };
     });
     var fich = $('lot-fichiers'), cible = null;
-    if (fich) fich.onchange = function () { var l = Array.prototype.slice.call(fich.files || []); fich.value = ''; if (l.length && cible) { o.classList.add('hidden'); importerFichiers(l, { serie: cible }); } };
+    if (fich) fich.onchange = function () { var l = Array.prototype.slice.call(fich.files || []); fich.value = ''; if (l.length && cible) { o.classList.add('hidden'); TMOptim.importer(l, cible); } };   // point 560 : ajoutées ET optimisées
     // Point 90 : nom unique (bloquant), même lettre qu'une autre série = avertissement (non bloquant).
     function valider(s) {
       if (!s.nom || !s.code) { TMDialogue.alerte('Donne au moins le nom de la série.'); return null; }

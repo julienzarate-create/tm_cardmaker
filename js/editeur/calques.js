@@ -186,7 +186,7 @@ function cancelOverlay()     { closeOverlay("overlay"); }
 // SIDEBAR
 // ============================================================
 // Points 49 et 50 (habillage 4) : l'accueil a deux vues, le menu et « Choisir un type de carte » (vue = "types").
-// « Revenir à la carte en cours » est toujours là, grisé quand aucune carte n'est ouverte.
+// « Reprendre là où j’en étais » est toujours là, grisé quand aucune carte n'est ouverte.
 function showStart(vue) {
   var back = document.getElementById("start-back");
   if (back) back.disabled = !(typeof aLayers !== "undefined" && Object.keys(aLayers).length > 1);

@@ -249,6 +249,8 @@ function renderBalance(inp) {
       else if (k === 'x') E.balX = Math.max(0, (E.balX || 0) + d);
       else if (k === 'vpv') bal.adj.vp = Math.max(0, Math.min(20, (bal.adj.vp != null ? bal.adj.vp : bal.calc.vpUnit) + d));
       else if (k === 'vpv-reset') delete bal.adj.vp;
+      else if (k === 'req') bal.adj.req = Math.max(0, Math.min(99, (bal.adj.req != null ? bal.adj.req : Math.round(bal.calc.redReq || 0)) - d));   // point 583 : ▶ monte vers 0
+      else if (k === 'req-reset') delete bal.adj.req;
       else if (k === 'eff') bal.adj.eff = Math.max(0, Math.min(40, (bal.adj.eff != null ? bal.adj.eff : bal.calc.effUses || 0) + d));   // point 92
       else if (k === 'eff-reset') delete bal.adj.eff;
       else if (k === 'astv') { var au = b.getAttribute('data-mk'), al2 = (bal.calc.lines || []).filter(function (x) { return x.ast && x.ast.uid === au; })[0]; if (al2) E.setAstValue(au, al2.ast.v + d); }
@@ -257,7 +259,7 @@ function renderBalance(inp) {
       else if (k === 'unite-reset') TB().expertSet(b.getAttribute('data-mk'), null);
       else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
       // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…). Point 477 : le réglage est gardé dans la carte.
-      if (/^(uses|count|adj|x|vpv|eff)(-reset)?$/.test(k)) { garderEquil(); autoCost(); drawProject(); saveToHistory(); }
+      if (/^(uses|count|adj|x|vpv|eff|req)(-reset)?$/.test(k)) { garderEquil(); autoCost(); drawProject(); saveToHistory(); }
       else if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
       lastSig = ''; tick();
     };
@@ -294,8 +296,8 @@ function expertOn() { return !!(TB() && TB().expertActif && TB().expertActif());
 function expertHtml() {
   if (!TB() || !TB().expertActif) return '';
   var on = expertOn(), n = Object.keys(TB().expertStore()).length;
-  return '<div class="as-expert-row"><button type="button" class="as-btn alt tm-expert' + (on ? ' on' : '') + '" id="as-expert" title="Activé : la valeur de chaque élément et de chaque badge se règle à la main sous sa ligne (gardée dans ce navigateur). Désactivé : barème officiel.">Mode expert' + (on ? ' : activé' : '') + '</button>' +
-    (on ? '<span class="as-muted">Règle la valeur sous chaque ligne' + (n ? ' · ' + n + ' valeur' + (n > 1 ? 's' : '') + ' à toi' : '') + '. Désactive pour revenir au barème.</span>' : '<span class="as-muted">Pour régler à la main la valeur de chaque élément.</span>') + '</div>';
+  return '<div class="as-expert-row"><button type="button" class="as-btn alt tm-expert' + (on ? ' on' : '') + '" id="as-expert" title="Activé : la valeur de chaque élément et de chaque badge se règle à la main sur sa ligne (gardée dans ce navigateur). Désactivé : barème officiel.">Mode expert' + (on ? ' : activé' : '') + '</button>' +
+    (on ? '<span class="as-muted">Règle la valeur sur chaque ligne' + (n ? ' · ' + n + ' valeur' + (n > 1 ? 's' : '') + ' à toi' : '') + '. Désactive pour revenir au barème.</span>' : '<span class="as-muted">Pour régler à la main la valeur de chaque élément.</span>') + '</div>';
 }
 function ajoutsHtml() {
   // Point 247 (16 décembre) : plus de section « Ajouts manuels » en double. Chaque ajout est sur sa ligne dans « Ce que

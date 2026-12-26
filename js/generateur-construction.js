@@ -220,12 +220,23 @@ function anchors() {
   return ids().map(L).filter(function (l) { return l && l.type === 'block' && cat(l) === 'misc' && (src(l) === 'arrow' || src(l) === 'colon' || src(l) === 'equals') && l.y >= bt[0] - 30 && l.y <= bt[1] + 30; })
     .sort(function (a, b) { return a.y - b.y; });
 }
-function buildReq(req, report) {
+// Point 578 : « Nécessite 3 badges Jovien » : le nombre ÉCRIT sur la carte (chiffre ou lettres), quand un seul badge est demandé.
+var NOMBRES_ECRITS = { deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, two: 2, three: 3, four: 4, five: 5, seven: 7 };
+function badgesEcrits(req, f) {
+  var cles = (req.icons || []).filter(function (k, i, a) { return a.indexOf(k) === i; });
+  if (cles.length !== 1 || cles[0].indexOf('tags/') !== 0) return 0;
+  var d = f && f.description, t = String((d && (d.fr || d.source)) || (typeof d === 'string' ? d : '')) + ' . ' + String(req.source || '');
+  var m = /(?:n[ée]cessite|requires?|demande)\s+(?:au moins\s+|que vous ayez\s+(?:au moins\s+)?|d[’']avoir\s+(?:au moins\s+)?)?(\d+|[a-z]+)\s+(?:badges?|[a-z]+\s+tags?)/i.exec(t);
+  return m ? Number(m[1]) || NOMBRES_ECRITS[m[1].toLowerCase()] || 0 : 0;
+}
+function buildReq(req, report, f) {
   if (!req || !req.icons || !req.icons.length) return;
   add(req.mode === 'max' ? 'requisites/max_big' : 'requisites/min_medium', null);
-  var val = parseInt(String(req.valueText || '').replace(/[^\d-]/g, ''), 10), placed = {};
+  var val = parseInt(String(req.valueText || '').replace(/[^\d-]/g, ''), 10), placed = {}, ecrit = badgesEcrits(req, f);
+  if (ecrit > 1) val = ecrit;
   req.icons.slice(0, 3).forEach(function (key) {
-    if (placed[key]) { setN(placed[key], (aLayers[placed[key]]._sm.n || 1) + 1); return; }
+    // Le nombre lu est déjà posé : une icône de plus ne l'augmente pas.
+    if (placed[key]) { if (key.indexOf('tags/') === 0 && val > 1) return; setN(placed[key], (aLayers[placed[key]]._sm.n || 1) + 1); return; }
     var id = add(key, null, { k: 'req' });
     if (!id) { report.push('Prérequis ' + key + ' non créé'); return; }
     placed[key] = id;
@@ -303,7 +314,7 @@ function construire(f, opts) {
     if (opts.onRow) opts.onRow(row, s, ddcount);
   }
   if (vertical()) {
-    buildReq(f.requirement, report);
+    buildReq(f.requirement, report, f);
     var top = (f.body || []).filter(function (row) { return row.zone === 'effect'; }), an = anchors();
     // Ordre des rangées : les actions d'abord, comme les modèles « Action + effet ».
     if (top.length >= 2 && rowKind(top[0]) === 'e' && rowKind(top[1]) === 'a') top = [top[1], top[0]];

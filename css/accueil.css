@@ -21,18 +21,20 @@ body .ac-menu .start-sub { margin: 10px 0 22px; }
 body .ac-menu .start-actions { display: flex; flex-direction: column; align-items: center; gap: 22px; margin: 0; max-width: 1180px; }
 body .ac-famille { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 body .ac-famille + .ac-famille { padding-top: 0; }
-body .ac-f-creer { gap: 16px; align-items: center; }
+body .ac-f-creer { gap: 12px; align-items: center; flex-direction: column; }
 body .ac-f-creer #start-creer { font-size: 24px; padding: 15px 40px; }
-body #start-back { display: inline-flex; margin: 0; }
+body #start-back { display: inline-flex; margin: 0; width: 422px; max-width: 100%; min-height: 46px; justify-content: center; text-align: center; }
 /* Point 75 (habillage 5) : grille régulière, centrée, de boutons gris de même largeur sous « Créer une carte ». */
 body .ac-grille { display: grid; grid-template-columns: repeat(2, 206px); gap: 10px; justify-content: center; }
 body .ac-grille .sbtn { width: 100%; margin: 0; justify-content: center; text-align: center; min-height: 46px; }
+body .ac-grille .sbtn:last-child:nth-child(odd) { grid-column: 1 / -1; }
 /* Point 309 : écran large : le menu dans une colonne à gauche (logo tout en haut à gauche), les planètes à droite, jamais dessous. */
 @media (min-width: 1000px) {
   body #start-screen > .ac-menu { margin: 0 auto 0 0; width: 422px; min-height: calc(100vh - 48px); align-items: flex-start; }
   body .ac-menu .start-grand-logo { width: min(232px, 34vh); }
   body .ac-menu .start-sub { margin: 6px 0 0; text-align: left; }
-  body .ac-menu .start-actions { margin: auto 0; padding: 14px 0; align-items: stretch; gap: 18px; width: 100%; }
+  /* Point 549 : le bloc de boutons (422 px) au milieu, entre le bord gauche de l'écran et le bord gauche de Mars (63 % − 35vmin). Le logo ne bouge pas. */
+  body .ac-menu .start-actions { margin: auto 0 auto max(0px, calc(31.5vw - 17.5vmin - 241px)); padding: 14px 0; align-items: stretch; gap: 12px; width: 422px; }
   body .ac-f-creer #start-creer { width: 422px; justify-content: center; text-align: center; }
 }
 @media (max-width: 999px) {
@@ -58,6 +60,8 @@ body .ac-types-tete { display: flex; align-items: center; gap: 14px; width: 100%
 body .ac-types-tete .tpl-label { flex: 1; margin: 0; max-width: none; border-radius: 6px; text-align: center; }
 body .ac-serie-choix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 0 0 1.2vh; max-width: 1180px; }
 body .ac-serie-choix:empty { display: none; }
+body .ac-autres { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 1.2vh; }
+body .ac-autres .sbtn { margin: 0; padding: 7px 16px; font-size: 14px; }
 body .ac-serie-q { font-weight: 700; color: #E9E4DA; margin-right: 4px; }
 body .ac-serie-btn { border: 0; border-radius: 14px; padding: 5px 14px; font: 600 13px Barlow, sans-serif; color: #F3F1EC; background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); cursor: pointer; }
 body .ac-serie-btn small { opacity: .7; font-weight: 400; margin-left: 4px; }

@@ -726,15 +726,16 @@
     document.body.appendChild(fi); fi.click();
   }
   // f : un fichier, ou plusieurs (point 321). Plusieurs : la première carte s'ouvre et s'optimise dès qu'elle est lue (suivre()).
-  function importer(f) {
-    var s = TMSeries.serieVue(), l = [].concat(f);
+  // Point 560 : cible = série créée à partir de cartes existantes (« Créer / éditer une série ») : mêmes gestes, numéros repris des fichiers.
+  function importer(f, cible) {
+    var s = cible || TMSeries.serieVue(), l = [].concat(f);
     if (l.length > 1) return Promise.all([C().series(), C().enregistrer(true)]).then(function (r) {
       // Aucune carte affichée : la série choisie est celle de la prochaine carte.
       if (!s && Object.keys(aLayers).length < 2 && window.TMNum) s = C().ficheDeCode(r[0], TMNum.etat().compteurs.serie || '') || null;
-      var o = { sansQuestion: true, optimiser: { parCarte: parCarte(), fond: fond() } }; if (s) { o.serie = s; o.aLaSuite = true; }
+      var o = { sansQuestion: true, optimiser: { parCarte: parCarte(), fond: fond() } }; if (s) { o.serie = s; if (cible) o.numeros = true; else o.aLaSuite = true; }
       return TMSeries.importerFichiers(l, o);
     });
-    return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers(l, s ? { serie: s, aLaSuite: true, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
+    return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers(l, s ? { serie: s, aLaSuite: !cible, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
       var lot = TMSeries.lot(), it = lot && lot.items && lot.items[0];
       if (!it || !it.id || it.etat === 'erreur') return;
       return (courante() === it.id ? Promise.resolve() : TMSeries.construire(it.id)).then(function () { return demarrer(); });

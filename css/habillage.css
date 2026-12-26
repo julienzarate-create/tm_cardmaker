@@ -78,7 +78,7 @@ body .tm-titre-jeu { font-family: Prototype, sans-serif; font-weight: 400; color
 /* Bouton ordinaire « ressource titane » */
 body .sbtn, body .sbtn-ghost, body .undo-btn, body .home-btn, body .btn, body .btn-g, body .smod-btn, body .as-btn, body .as-btn.alt,
 body #harmo-bar button, body .calques-mode, body .tag-mode-btn, body .btn-bascule, body .atl-btn, body .atl-btn.alt, body .atl-mini,
-body .sb-ready, body #settings-btn, body .modal .fen-x, body .smod-close, body .eqp-step button, body .as-mic, body .eqp-ajout .eqp-aj button,
+body .sb-ready, body #settings-btn, body .modal .fen-x, body .smod-close, body .eqp-pas button, body .as-mic, body .eqp-ajout .eqp-aj button,
 body .eq-hist-item, body .btn-mot, body .inside button, body .mc-suppr, body #num-bloc #num-verrou, body .eq-stale button, body .sr-mini {
   border: 0; border-radius: 5px; color: #F3F1EC; font-family: Barlow, sans-serif; font-weight: 600;
   background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); text-shadow: 0 1px 1px #000; letter-spacing: 0; text-transform: none;
@@ -86,7 +86,7 @@ body .eq-hist-item, body .btn-mot, body .inside button, body .mc-suppr, body #nu
 body .sbtn:hover, body .sbtn-ghost:hover, body .undo-btn:hover:not(:disabled), body .home-btn:hover, body .btn:hover, body .btn-g:hover,
 body .smod-btn:hover, body .as-btn:hover, body .as-btn.alt:hover, body #harmo-bar button:hover, body .calques-mode:hover, body .tag-mode-btn:hover,
 body .btn-bascule:hover, body .atl-btn:hover, body .atl-btn.alt:hover, body .atl-mini:hover, body .sb-ready:hover, body #settings-btn:hover,
-body .modal .fen-x:hover, body .smod-close:hover, body .eqp-step button:hover, body .as-mic:hover, body .eqp-ajout .eqp-aj button:hover,
+body .modal .fen-x:hover, body .smod-close:hover, body .eqp-pas button:hover, body .as-mic:hover, body .eqp-ajout .eqp-aj button:hover,
 body .eq-hist-item:hover, body .btn-mot:hover, body .inside button:hover, body #num-bloc #num-verrou:hover, body .eq-stale button:hover, body .sr-mini:hover {
   background: var(--tm-btn-bg-hover); color: #fff; border: 0; filter: none;
 }
@@ -194,7 +194,7 @@ body .atl-fam { font-size: 15px; border-bottom-color: #00000088; }
 /* ============================================================
    CREUX SOMBRES : tuiles, champs, lignes
    ============================================================ */
-body .sb-icon, body .tpl-card, body .divRec, body .mc-carte, body .mc-serie, body .mc-fiche, body .eq-prop, body .eq-sim, body .eqp-step,
+body .sb-icon, body .tpl-card, body .divRec, body .mc-carte, body .mc-serie, body .mc-fiche, body .eq-prop, body .eq-sim,
 body .atl-step, body .atl-band, body .gen-from, body .imp-src, body .eq-v-none, body .eqp-v.none, body .as-img, body .ii-row, body .sr-chip,
 body #loadprogress, body .gen-card, body .eqp-fiche, body .atl-vg, body #imp-drop, body .atl-empty, body .sr-vide, body .sr-imgs,
 body #eq-overlay details, body #imp-overlay details, body #gen-overlay details {
@@ -392,15 +392,12 @@ body .as-price > b::before { content: ""; width: 30px; height: 30px; flex: none;
 body .as-price .as-btn { padding: 2px 9px; }
 body .as-auto { color: var(--muted); }
 /* Valeurs chiffrées : police du jeu (les couleurs vert / rouge restent celles du statut) */
-body .eqp-top b, body .eqp-row .n, body .eqp-tot > :last-child, body .eqp-final > :last-child, body .eqp-step b, body .as-big b, body .eq-tab td.n {
+body .eqp-top b, body .eqp-row .n, body .eqp-tot > :last-child, body .as-big b, body .eq-tab td.n {
   font-family: Prototype, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .01em;
 }
-body .eqp-top b, body .eqp-step b, body .as-big b, body .eq-tab td.n { color: var(--gold); }
+body .eqp-top b, body .as-big b, body .eq-tab td.n { color: var(--gold); }
 body .eqp-row { border-bottom: 1px solid #00000066; box-shadow: 0 1px 0 #ffffff0d; padding: 4px 1px; }
 body .eqp-tot { border-top: 2px solid #00000088; }
-body .eqp-final { background: #F6CF1E12; border: 0; box-shadow: inset 0 0 0 1px #F6CF1E55; }
-body .eqp-step { box-shadow: inset 0 1px 3px #000; }
-body .eqp-step button { padding: 0 7px; line-height: 20px; }
 body .eqp-row.eqp-ajout { background: #F6CF1E14; border-left-color: var(--gold); }
 body .as-ajout-form input { background-image: var(--tm-well); border: 0; }
 body .as-sim a, body .mc-fil a, body .tos-text a, body .eqp-fiche a { color: var(--gold); }

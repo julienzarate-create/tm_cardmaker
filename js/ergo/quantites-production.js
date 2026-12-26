@@ -315,6 +315,7 @@ function smParts0(l, h) {
     return { w: iw, parts: parts };
   }
   if (neg || pos) { var sr1 = signRef(l, h); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: sr1 * SIGN_F }); x += sr1 * (SIGN_F + SIGN_GAP); }
+  if (l._inReq && cat(l) === "tags") gap = h * 0.085;   // point 578 : badges répétés du prérequis presque collés, comme sur les cartes officielles
   if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
   var n = smCount(l);
   // Session 8, point 253 : NT comparé aux autres joueurs, dans l'encadré de prérequis :
