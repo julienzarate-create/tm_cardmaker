@@ -90,6 +90,7 @@
   // Appelée par la sauvegarde automatique (autoSave) : enregistrement une seconde après la dernière modification.
   function planifier() {
     if (suspendu) return;
+    if (courant && aBouge()) _touchees[courant] = 1;
     if (minuterie) clearTimeout(minuterie);
     minuterie = setTimeout(function () { minuterie = null; enregistrer(); }, 1000);
   }
@@ -179,6 +180,21 @@
     if (!existe && !force && _seuilVierge && typeof undoHistory !== 'undefined' && undoHistory.length <= _seuilVierge) return null;
     return { json: json, cal: cal, h: h };
   }
+  // Point 586 : le moindre changement visible fait par l'utilisateur (à la main, par l'IA ou sur toute la série) retire la coche verte. Ce que le
+  // site remet à jour tout seul en ouvrant une ancienne carte (aucune étape dans Annuler / Refaire) ne compte pas : la coche est gardée.
+  var _touchees = {}, _depart = null;   // cartes modifiées depuis leur validation : { identifiant : 1 } ; étape d'Annuler à l'ouverture ou à la validation
+  function aBouge() { return typeof undoHistory !== 'undefined' && undoHistory.length > 1 && undoHistory[undoIndex] !== _depart; }
+  function vuDe(json, images) {
+    var cal = JSON.parse(json), fond = cal.filter(function (l) { return l && l.type === 'base'; })[0] || {};
+    cal.forEach(function (l) { if (estImage(l)) l.type = 'embedded'; });   // une image glissée devient « embedded » à la réouverture : c'est la même
+    return TMComparaison.signature(cal, images) + JSON.stringify([fond._imgH || 0]);   // hauteur de l'illustration : visible aussi
+  }
+  function coche(rec, json, images) {
+    if (!rec.valide) return;
+    var touchee = _touchees[rec.id] || (rec.id === courant && aBouge());
+    try { if (vuDe(rec.json, rec.images) === vuDe(json, images)) return; } catch (e) { console.warn('[TM]', e); return; }
+    if (touchee) { delete rec.valide; delete rec.valideSig; } else rec.valideSig = TMComparaison.signature(JSON.parse(json), images);
+  }
   function enregistrerMaintenant(force) {
     var e = aEcrire(force); if (!e) return Promise.resolve();
     var json = e.json, cal = e.cal, h = e.h;
@@ -190,6 +206,7 @@
         var num = window.TMNum ? TMNum.etat() : {}, t = {};
         try { t = E().cardTexts(); } catch (e) { console.warn(e); }
         var rec = ancienne || { id: id, cree: maintenant() };
+        coche(rec, json, images);
         rec.modifie = maintenant(); rec.json = json; rec.h = h; rec.images = images;
         rec.titre = t.title || (window.TMNum && TMNum.nomDonne()) || ''; rec.modele = t.template || ''; rec.serie = num.serie || ''; rec.num = typeof num.num === 'number' ? num.num : null;
         // Point 83 (habillage 6) : la carte est rattachée à la FICHE de sa série (identifiant), plus seulement à sa lettre :
@@ -213,7 +230,7 @@
         if (!r) return;
         if (genre === 'raw') r.expRaw = h; else r.expImage = h;
         r.p = r.p || {}; if (genre === 'raw') r.p.raw = true; else r.p.image = true;
-        // Point 47 (habillage 4) : une carte exportée passe en « validée » toute seule (le V reste si on la modifie ensuite).
+        // Point 47 (habillage 4) : une carte exportée passe en « validée » toute seule (le V s'en va dès qu'on la modifie ensuite, point 586).
         if (!r.valide) neuve = r;
         signer(r);
         return ecrire('cartes', r);
@@ -236,6 +253,7 @@
   // Point 327 : coche verte = « regardée et bonne telle qu'elle est » : ce qu'elle montre est noté avec elle.
   function signer(r) {
     r.valide = true;
+    delete _touchees[r.id]; if (r.id === courant && typeof undoHistory !== 'undefined') _depart = undoHistory[undoIndex];
     try { r.valideSig = TMComparaison.signature(JSON.parse(r.json), r.images); } catch (e) { delete r.valideSig; }
   }
   // Carte signalée par le bilan de la série : la coche verte s'en va, rien d'autre ne change. Après les enregistrements en attente.
@@ -302,6 +320,7 @@
       return imagesDe(rec).then(function (images) {
         var cal = JSON.parse(rec.json);
         if (!opts.garderCourante) enregistrer();
+        if (id !== courant) delete _touchees[id];
         ouverture = id;
         if (typeof hideStart === 'function') hideStart();
         resetProject(false);
@@ -309,7 +328,7 @@
         poser(cal, images);
         dernier = rec.h || null; _quand = rec.modifie || 0;
         if (window.TMSeries && !opts.fidele) TMSeries.convertirInconnues();   // point 44 bis
-        if (typeof saveToHistory === 'function') saveToHistory();
+        if (typeof saveToHistory === 'function') { saveToHistory(); _depart = undoHistory[undoIndex]; }
       });
     });
   }
@@ -331,6 +350,7 @@
         resetProject(false);
         poser(JSON.parse(JSON.stringify(calques)), images);
         if (back && etaitActif) back.disabled = false;
+        _depart = undoHistory[undoIndex];
         dernier = null; enregistrer(true);
       });
     }).catch(function (e) { console.warn('Reprise des images impossible', e); }).then(finie);

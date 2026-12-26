@@ -190,7 +190,7 @@
      "_appliedPreset": "TR",
      "_ar": 1.351010101010101,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 90,
      "_defW": 122,
@@ -209,7 +209,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 122,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Augmentez votre NT de 1.)",
@@ -249,7 +249,7 @@
      "_appliedPreset": "TR",
      "_ar": 1.351010101010101,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 367,
      "_ay": 695,
      "_defH": 90,
      "_defW": 122,
@@ -268,7 +268,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 122,
-     "x": 207,
+     "x": 367,
      "y": 695
     },
     "description": "(Placez une tuile Cité. Augmentez votre NT de 1. Gagnez 1 plante.)",
@@ -1148,7 +1148,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -1167,7 +1167,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource activiste sur cette carte.)",
@@ -1725,7 +1725,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources activistes.)",
+    "description": "(Nécessite que vous possédiez 2 ressources activistes sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1736,7 +1736,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources activistes",
+      "label": "Nécessite que vous possédiez 2 ressources activistes sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -2102,7 +2102,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -2121,7 +2121,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource agenda sur cette carte.)",
@@ -2679,7 +2679,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources agendas.)",
+    "description": "(Nécessite que vous possédiez 2 ressources agendas sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2690,7 +2690,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources agendas",
+      "label": "Nécessite que vous possédiez 2 ressources agendas sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -3052,7 +3052,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -3071,7 +3071,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 animal sur cette carte.)",
@@ -3111,7 +3111,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -3130,7 +3130,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Ajoutez 1 animal sur cette carte. Gagnez 1 plante.)",
@@ -3623,7 +3623,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 animaux.)",
+    "description": "(Nécessite que vous possédiez 2 animaux sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3634,7 +3634,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 animaux",
+      "label": "Nécessite que vous possédiez 2 animaux sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -3996,7 +3996,7 @@
      "_appliedPreset": null,
      "_ar": 1.0222222222222221,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -4015,7 +4015,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 80,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 astéroïde sur cette carte.)",
@@ -4567,7 +4567,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 astéroïdes.)",
+    "description": "(Nécessite que vous possédiez 2 astéroïdes sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4578,7 +4578,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 astéroïdes",
+      "label": "Nécessite que vous possédiez 2 astéroïdes sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -4944,7 +4944,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -4963,7 +4963,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 ressource bâtiment.)",
@@ -5003,7 +5003,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -5022,7 +5022,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 ressource bâtiment et 1 plante.)",
@@ -5908,7 +5908,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -5927,7 +5927,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource de camp sur cette carte.)",
@@ -6485,7 +6485,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources de camp.)",
+    "description": "(Nécessite que vous possédiez 2 ressources de camp sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6496,7 +6496,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources de camp",
+      "label": "Nécessite que vous possédiez 2 ressources de camp sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -6860,7 +6860,7 @@
      "_appliedPreset": "Card",
      "_ar": 0.698744769874477,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 104,
      "_defW": 75,
@@ -6879,7 +6879,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 73,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Piochez 1 carte.)",
@@ -6919,7 +6919,7 @@
      "_appliedPreset": "Card",
      "_ar": 0.698744769874477,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 247,
      "_ay": 688,
      "_defH": 104,
      "_defW": 75,
@@ -6938,7 +6938,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 73,
-     "x": 207,
+     "x": 247,
      "y": 688
     },
     "description": "(Placez une tuile Cité. Piochez 1 carte. Gagnez 1 plante.)",
@@ -7814,7 +7814,7 @@
      "_appliedPreset": null,
      "_ar": 1.3645833333333333,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 106,
@@ -7833,7 +7833,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 106,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Piochez 1 carte Corporation.)",
@@ -8768,7 +8768,7 @@
      "_appliedPreset": null,
      "_ar": 1.375,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 107,
@@ -8787,7 +8787,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 107,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Piochez 1 carte Prélude.)",
@@ -8827,7 +8827,7 @@
      "_appliedPreset": null,
      "_ar": 1.375,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 374,
      "_ay": 701,
      "_defH": 78,
      "_defW": 107,
@@ -8846,7 +8846,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 107,
-     "x": 207,
+     "x": 374,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Piochez 1 carte Prélude. Gagnez 1 plante.)",
@@ -9722,7 +9722,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -9741,7 +9741,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Construisez une Cathédrale dans une Cité.)",
@@ -10680,7 +10680,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -10699,7 +10699,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource clone sur cette carte.)",
@@ -11257,7 +11257,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources clones.)",
+    "description": "(Nécessite que vous possédiez 2 ressources clones sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11268,7 +11268,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources clones",
+      "label": "Nécessite que vous possédiez 2 ressources clones sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -11630,7 +11630,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -11649,7 +11649,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource donnée sur cette carte.)",
@@ -12201,7 +12201,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources données.)",
+    "description": "(Nécessite que vous possédiez 2 ressources données sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12212,7 +12212,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources données",
+      "label": "Nécessite que vous possédiez 2 ressources données sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -12578,7 +12578,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -12597,7 +12597,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource Diplomatie sur cette carte.)",
@@ -13155,7 +13155,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources Diplomatie.)",
+    "description": "(Nécessite que vous possédiez 2 ressources Diplomatie sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13166,7 +13166,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources Diplomatie",
+      "label": "Nécessite que vous possédiez 2 ressources Diplomatie sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -13532,7 +13532,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -13551,7 +13551,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource directeur sur cette carte.)",
@@ -14109,7 +14109,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources directeurs.)",
+    "description": "(Nécessite que vous possédiez 2 ressources directeurs sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14120,7 +14120,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources directeurs",
+      "label": "Nécessite que vous possédiez 2 ressources directeurs sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -14482,7 +14482,7 @@
      "_appliedPreset": null,
      "_ar": 0.9969788519637462,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -14501,7 +14501,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource maladie sur cette carte.)",
@@ -15053,7 +15053,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources maladies.)",
+    "description": "(Nécessite que vous possédiez 2 ressources maladies sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15064,7 +15064,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources maladies",
+      "label": "Nécessite que vous possédiez 2 ressources maladies sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -15430,7 +15430,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -15449,7 +15449,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 type de ressource différente.)",
@@ -15489,7 +15489,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -15508,7 +15508,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 type de ressource différente et 1 plante.)",
@@ -16390,7 +16390,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -16409,7 +16409,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource chasseur sur cette carte.)",
@@ -16961,7 +16961,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources chasseurs.)",
+    "description": "(Nécessite que vous possédiez 2 ressources chasseurs sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16972,7 +16972,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources chasseurs",
+      "label": "Nécessite que vous possédiez 2 ressources chasseurs sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -17334,7 +17334,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -17353,7 +17353,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 flotteur sur cette carte.)",
@@ -17393,7 +17393,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -17412,7 +17412,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Ajoutez 1 flotteur sur cette carte. Gagnez 1 plante.)",
@@ -17905,7 +17905,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 flotteurs.)",
+    "description": "(Nécessite que vous possédiez 2 flotteurs sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17916,7 +17916,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 flotteurs",
+      "label": "Nécessite que vous possédiez 2 flotteurs sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -18278,7 +18278,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -18297,7 +18297,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource graphène sur cette carte.)",
@@ -18849,7 +18849,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources graphènes.)",
+    "description": "(Nécessite que vous possédiez 2 ressources graphènes sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18860,7 +18860,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources graphènes",
+      "label": "Nécessite que vous possédiez 2 ressources graphènes sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -19226,7 +19226,7 @@
      "_appliedPreset": null,
      "_ar": 1.1695906432748537,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 92,
@@ -19245,7 +19245,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 91,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 ressource handicap.)",
@@ -19285,7 +19285,7 @@
      "_appliedPreset": null,
      "_ar": 1.1695906432748537,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 382,
      "_ay": 701,
      "_defH": 78,
      "_defW": 92,
@@ -19304,7 +19304,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 91,
-     "x": 207,
+     "x": 382,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 ressource handicap et 1 plante.)",
@@ -20186,7 +20186,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -20205,7 +20205,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 chaleur.)",
@@ -20245,7 +20245,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 247,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -20264,7 +20264,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 247,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 chaleur et 1 plante.)",
@@ -21140,7 +21140,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -21159,7 +21159,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource hydroélectrique sur cette carte.)",
@@ -21711,7 +21711,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources hydroélectriques.)",
+    "description": "(Nécessite que vous possédiez 2 ressources hydroélectriques sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21722,7 +21722,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources hydroélectriques",
+      "label": "Nécessite que vous possédiez 2 ressources hydroélectriques sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -22088,7 +22088,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -22107,7 +22107,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource journalisme sur cette carte.)",
@@ -22665,7 +22665,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources journalismes.)",
+    "description": "(Nécessite que vous possédiez 2 ressources journalismes sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22676,7 +22676,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources journalismes",
+      "label": "Nécessite que vous possédiez 2 ressources journalismes sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -23038,7 +23038,7 @@
      "_appliedPreset": null,
      "_ar": 0.9939577039274925,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -23057,7 +23057,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 microbe sur cette carte.)",
@@ -23097,7 +23097,7 @@
      "_appliedPreset": null,
      "_ar": 0.9939577039274925,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -23116,7 +23116,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Ajoutez 1 microbe sur cette carte. Gagnez 1 plante.)",
@@ -23609,7 +23609,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 microbes.)",
+    "description": "(Nécessite que vous possédiez 2 microbes sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23620,7 +23620,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 microbes",
+      "label": "Nécessite que vous possédiez 2 microbes sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -23986,7 +23986,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -24005,7 +24005,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 ressource « 1 ».)",
@@ -24045,7 +24045,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -24064,7 +24064,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 ressource « 1 » et 1 plante.)",
@@ -24946,7 +24946,7 @@
      "_appliedPreset": null,
      "_ar": 0.9878048780487805,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -24965,7 +24965,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource minerai sur cette carte.)",
@@ -25517,7 +25517,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources minerais.)",
+    "description": "(Nécessite que vous possédiez 2 ressources minerais sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25528,7 +25528,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources minerais",
+      "label": "Nécessite que vous possédiez 2 ressources minerais sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -25890,7 +25890,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -25909,7 +25909,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 plante.)",
@@ -25949,7 +25949,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 247,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -25968,7 +25968,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 247,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 2 plantes.)",
@@ -26848,7 +26848,7 @@
      "_appliedPreset": null,
      "_ar": 1.4705882352941178,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 115,
@@ -26867,7 +26867,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 115,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 ressource politique.)",
@@ -26907,7 +26907,7 @@
      "_appliedPreset": null,
      "_ar": 1.4705882352941178,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 370,
      "_ay": 701,
      "_defH": 78,
      "_defW": 115,
@@ -26926,7 +26926,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 115,
-     "x": 207,
+     "x": 370,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 ressource politique et 1 plante.)",
@@ -27806,7 +27806,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -27825,7 +27825,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 énergie.)",
@@ -27865,7 +27865,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 247,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -27884,7 +27884,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 247,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 énergie et 1 plante.)",
@@ -28758,7 +28758,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -28777,7 +28777,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 énergie ou chaleur.)",
@@ -28817,7 +28817,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -28836,7 +28836,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 énergie ou chaleur et 1 plante.)",
@@ -29712,7 +29712,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -29731,7 +29731,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource radiation sur cette carte.)",
@@ -30283,7 +30283,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources radiations.)",
+    "description": "(Nécessite que vous possédiez 2 ressources radiations sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30294,7 +30294,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources radiations",
+      "label": "Nécessite que vous possédiez 2 ressources radiations sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -30660,7 +30660,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -30679,7 +30679,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource de Sauvegarde sur cette carte.)",
@@ -31237,7 +31237,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources de Sauvegarde.)",
+    "description": "(Nécessite que vous possédiez 2 ressources de Sauvegarde sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -31248,7 +31248,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources de Sauvegarde",
+      "label": "Nécessite que vous possédiez 2 ressources de Sauvegarde sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -31610,7 +31610,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -31629,7 +31629,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource Science sur cette carte.)",
@@ -32181,7 +32181,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources Science.)",
+    "description": "(Nécessite que vous possédiez 2 ressources Science sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32192,7 +32192,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources Science",
+      "label": "Nécessite que vous possédiez 2 ressources Science sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -32558,7 +32558,7 @@
      "_appliedPreset": null,
      "_ar": 1.0153374233128833,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -32577,7 +32577,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 79,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource graine sur cette carte.)",
@@ -33135,7 +33135,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources graines.)",
+    "description": "(Nécessite que vous possédiez 2 ressources graines sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33146,7 +33146,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources graines",
+      "label": "Nécessite que vous possédiez 2 ressources graines sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -33512,7 +33512,7 @@
      "_appliedPreset": null,
      "_ar": 1.006079027355623,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -33531,7 +33531,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource robot spécialisé sur cette carte.)",
@@ -34089,7 +34089,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources robots spécialisés.)",
+    "description": "(Nécessite que vous possédiez 2 ressources robots spécialisés sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34100,7 +34100,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources robots spécialisés",
+      "label": "Nécessite que vous possédiez 2 ressources robots spécialisés sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -34521,7 +34521,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 247,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -34540,7 +34540,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 247,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 acier et 1 plante.)",
@@ -35420,7 +35420,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 444,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -35439,7 +35439,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 444,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource chaîne d’approvisionnement sur cette carte.)",
@@ -35997,7 +35997,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources chaîne d’approvisionnement.)",
+    "description": "(Nécessite que vous possédiez 2 ressources chaîne d’approvisionnement sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -36008,7 +36008,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources chaîne d’approvisionnement",
+      "label": "Nécessite que vous possédiez 2 ressources chaîne d’approvisionnement sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -36370,7 +36370,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -36389,7 +36389,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 titane.)",
@@ -36429,7 +36429,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 247,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -36448,7 +36448,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 247,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 titane et 1 plante.)",
@@ -37328,7 +37328,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -37347,7 +37347,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource outil sur cette carte.)",
@@ -37905,7 +37905,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources outils.)",
+    "description": "(Nécessite que vous possédiez 2 ressources outils sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37916,7 +37916,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources outils",
+      "label": "Nécessite que vous possédiez 2 ressources outils sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -38282,7 +38282,7 @@
      "_appliedPreset": null,
      "_ar": 1.006079027355623,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -38301,7 +38301,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource habitat vénusien sur cette carte.)",
@@ -38859,7 +38859,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources habitats vénusiens.)",
+    "description": "(Nécessite que vous possédiez 2 ressources habitats vénusiens sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38870,7 +38870,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources habitats vénusiens",
+      "label": "Nécessite que vous possédiez 2 ressources habitats vénusiens sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -39236,7 +39236,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -39255,7 +39255,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Ajoutez 1 ressource article sur cette carte.)",
@@ -39813,7 +39813,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 ressources articles.)",
+    "description": "(Nécessite que vous possédiez 2 ressources articles sur vos cartes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39824,7 +39824,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 ressources articles",
+      "label": "Nécessite que vous possédiez 2 ressources articles sur vos cartes",
       "tag": null
      },
      "valeur": 0,
@@ -40186,7 +40186,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -40205,7 +40205,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 ressource de votre choix.)",
@@ -40245,7 +40245,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -40264,7 +40264,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 ressource de votre choix et 1 plante.)",
@@ -41140,7 +41140,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -41159,7 +41159,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 96,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "description": "(Gagnez 1 acier et 1 ressource standard.)",
@@ -41199,7 +41199,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 380,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -41218,7 +41218,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 96,
-     "x": 207,
+     "x": 380,
      "y": 701
     },
     "description": "(Placez une tuile Cité. Gagnez 1 ressource standard et 1 plante.)",

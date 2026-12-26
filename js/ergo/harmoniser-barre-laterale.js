@@ -457,7 +457,7 @@ function buildHarmoBar() {
   // restent le zoom et « ◀ Harmoniser ▶ ».
   var outils = document.createElement("span"); outils.id = "carte-outils"; bar.appendChild(outils);
   // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
-  var ec = b("", "Écrire les textes : crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); });
+  var ec = b("", "Écrire les textes : écrit la description et les textes d’action et d’effet d’après les icônes. Un texte sélectionné : seulement celui-là", function () { E.writeAllTexts(); });
   ec.id = "harmo-write"; ec.className = "harmo-ico"; ec.innerHTML = ICO_ECRIRE; ec.setAttribute("aria-label", "Écrire les textes"); outils.appendChild(ec);
   // Point 76 (14 décembre) : les boutons − / + (doublon du zoom) sont retirés ; le curseur « Zoom » est dans cette barre.
   var mg = b("", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn"; mg.classList.add("harmo-ico"); outils.appendChild(mg);

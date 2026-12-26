@@ -136,8 +136,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 477,
-      "x": 269,
+      "width": 437,
+      "x": 309,
       "y": 767
      },
      "id": "dragdropdiv6",
@@ -300,7 +300,7 @@
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
       "_auto": true,
-      "_ax": 211,
+      "_ax": 251,
       "_ay": 732,
       "_defH": 120,
       "_defW": 36,
@@ -320,7 +320,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 36,
-      "x": 211,
+      "x": 251,
       "y": 732
      },
      "id": "dragdropdiv13",

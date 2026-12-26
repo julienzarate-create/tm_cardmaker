@@ -135,42 +135,42 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|25|0|Pagella|normal|normal|664|0",
+       "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|24|0|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 762,
-         "cx": 566,
-         "t": "(Augmentez la température de 1."
+         "by": 761,
+         "cx": 575,
+         "t": "(Augmentez la température de"
         },
         {
-         "by": 787,
-         "cx": 570,
-         "t": "Placez une tuile Océan. Retirez"
+         "by": 785,
+         "cx": 580,
+         "t": "1. Placez une tuile Océan."
         },
         {
-         "by": 812,
-         "cx": 570,
-         "t": "jusqu’à 3 plantes à n’importe"
+         "by": 809,
+         "cx": 580,
+         "t": "Retirez jusqu’à 3 plantes à"
         },
         {
-         "by": 837,
-         "cx": 513,
-         "t": "quel joueur.)"
+         "by": 833,
+         "cx": 580,
+         "t": "n’importe quel joueur.)"
         }
        ],
        "x0": 414,
-       "y0": 762
+       "y0": 761
       },
       "_frame": {
-       "dy": -0.25,
+       "dy": 0,
        "h": 129.15999999999997,
-       "ty": -19
+       "ty": -18
       },
       "_overflow": false,
       "color": "#000000",
       "data": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
       "font": "Pagella",
-      "height": 25,
+      "height": 24,
       "justify": "center",
       "lineSpace": 0,
       "locked": false,
@@ -182,7 +182,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 762
+      "y": 761
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -274,7 +274,7 @@
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
       "_auto": true,
-      "_ax": 227,
+      "_ax": 207,
       "_ay": 744,
       "_defH": 132,
       "_defW": 40,
@@ -294,7 +294,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 35,
-      "x": 227,
+      "x": 207,
       "y": 744
      },
      "id": "dragdropdiv11",
@@ -305,7 +305,7 @@
       "_appliedPreset": "Corps de carte",
       "_ar": 0.865424430641822,
       "_auto": true,
-      "_ax": 282,
+      "_ax": 302,
       "_ay": 743,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -329,7 +329,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 104,
-      "x": 282,
+      "x": 302,
       "y": 743
      },
      "id": "dragdropdiv12",

@@ -248,11 +248,8 @@
     },
     {
      "calque": {
-      "_appliedPreset": null,
       "_ar": 1,
       "_auto": false,
-      "_ax": 82,
-      "_ay": 679,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -263,7 +260,6 @@
        "o": 1797000000007001,
        "row": "pos"
       },
-      "_srcId": "dragdropdiv9",
       "_sw": 78,
       "element": "resources/steel",
       "height": 78,

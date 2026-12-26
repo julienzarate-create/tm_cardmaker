@@ -266,7 +266,7 @@
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
       "_auto": true,
-      "_ax": 104,
+      "_ax": 87,
       "_ay": 679,
       "_defH": 104,
       "_defW": 75,
@@ -288,7 +288,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 195,
-      "x": 104,
+      "x": 87,
       "y": 679
      },
      "id": "dragdropdiv13",
@@ -332,7 +332,7 @@
       "_ah": 102,
       "_auto": true,
       "_aw": 220,
-      "_ax": 504,
+      "_ax": 521,
       "_ay": 680,
       "_deco": [
        {
@@ -360,7 +360,7 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_pm": {},
-      "_px": 504,
+      "_px": 521,
       "_py": 680,
       "_sid": "pbmxj3ei4fdius",
       "_splitRel": null,
@@ -368,7 +368,7 @@
       "params": "allimages allpreset",
       "type": "production",
       "width": 220,
-      "x": 504,
+      "x": 521,
       "y": 680
      },
      "id": "dragdropdiv15",
@@ -401,7 +401,7 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 520,
+      "x": 537,
       "y": 692
      },
      "id": "dragdropdiv16",
@@ -436,7 +436,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 57,
-      "x": 651,
+      "x": 668,
       "y": 691
      },
      "id": "dragdropdiv18",

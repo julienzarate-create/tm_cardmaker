@@ -532,8 +532,8 @@
   }
   // Valider = coche verte : ce qui n'est pas commencé est annulé, les colonnes reviennent.
   function valider() {
-    var s = memoire[courante()]; if (!s) return;
-    C().lire(s.id).then(function (r) { if (r && !r.valide) return TMSeries.basculerValide(s.id); });
+    var id = courante(); if (!id) return;
+    C().lire(id).then(function (r) { if (r) return TMSeries.basculerValide(r.id); });
   }
   // Appelé par js/series.js quand une carte reçoit sa coche verte.
   function validee(id) {
@@ -564,17 +564,26 @@
   }
 
   // Point 247 : « Valider la carte » juste sous la carte optimisée (à la place de l'ancien bouton de la colonne de droite).
-  var _valide = true;   // coche verte de la carte affichée (js/series.js)
-  function valideVue(ok) { if (ok === _valide) return; _valide = ok; rendreValider(memoire[courante()] || null); }
+  // Point 590 : il reste là une fois la carte validée (« Carte validée ✓ ») ; un nouveau clic la dévalide.
+  var _valide = null, _boutonDe = null;   // coche verte de la carte affichée (js/series.js) ; carte qui a eu ce bouton
+  function estValidee() { return _valide === true; }
+  function valideVue(ok) {
+    if (ok === _valide) return; _valide = ok; rendreValider(memoire[courante()] || null);
+    // Point 589 : une carte validée n'a plus besoin des avis ; dévalidée, ils se rouvrent comme d'habitude.
+    if (ok) ['eq-overlay', 'gpt-overlay'].forEach(function (i) { var o = el(i); if (o && o.classList.contains('tm-cote') && !o.classList.contains('hidden')) o.classList.add('hidden'); });
+    if (window.TMZone && TMZone.maj) TMZone.maj();
+  }
   function rendreValider(s) {
-    var b = el('opt-valider'), st = el('canvas-stage'), voir = !!s && (!s.validee || !_valide);   // point 333 : aussi sous une carte dévalidée
+    var b = el('opt-valider'), st = el('canvas-stage'), id = courante(), voir = !!id && (!!s || estValidee() || _boutonDe === id);   // point 333 : aussi sous une carte dévalidée
     if (!b) {
       if (!st) return;
-      b = document.createElement('button'); b.type = 'button'; b.id = 'opt-valider'; b.className = 'cache'; b.textContent = 'Valider la carte';
-      b.title = 'Coche verte : la carte est terminée. Les propositions pas encore commencées sont annulées.';
+      b = document.createElement('button'); b.type = 'button'; b.id = 'opt-valider'; b.className = 'cache';
       b.onclick = function (ev) { ev.stopPropagation(); valider(); }; b.addEventListener('mousedown', function (ev) { ev.stopPropagation(); });
       st.appendChild(b);
     }
+    if (voir) _boutonDe = id;
+    var ok = estValidee(); b.classList.toggle('on', ok); b.setAttribute('aria-pressed', ok); b.textContent = ok ? 'Carte validée ✓' : 'Valider la carte';
+    b.title = ok ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Coche verte : la carte est terminée. Les propositions pas encore commencées sont annulées.';
     if (b.classList.contains('cache') === !voir) return;
     b.classList.toggle('cache', !voir); if (window.TMZoomAuto) TMZoomAuto.plusTard();
   }
@@ -765,6 +774,6 @@
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMOptim = { valideVue: valideVue, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, pouces: pouces, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
+  window.TMOptim = { valideVue: valideVue, estValidee: estValidee, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, pouces: pouces, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
     cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
 })();

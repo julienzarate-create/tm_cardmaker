@@ -66,14 +66,23 @@
   // le haut des lettres juste sous la case. Mesuré sur les cartes de Julien. La police ne change pas.
   E.placerTitre = function () {
     var r = roles(), t = r.title ? L(r.title) : null; if (!t || t._autoOff || Math.abs(Number(t.x) - 413) >= 30) return false;
-    var v = E.titreVue(t); setFont(v);
-    var w = _mctx.measureText(capsText(v, String(v.data)).trim()).width, h = Number(v.height) || 46;
-    var capH = _mctx.measureText("H").actualBoundingBoxAscent || h * 0.72, yc = TITRE_YC_DEFAUT;
-    if (Number(v.x) - w / 2 < TITRE_BANDE.coutX + 3) yc = Math.min(TITRE_BANDE.y1 - 8 - capH / 2, TITRE_BANDE.coutY + 3 + capH / 2);
     // Le centre calculé par titreVue tient compte des accents : on vise le centre des CAPITALES.
-    var m = _mctx.measureText(capsText(v, String(v.data)).trim()), asc = m.actualBoundingBoxAscent || capH, desc = Math.max(0, m.actualBoundingBoxDescent || 0);
-    var yV = yc + capH / 2;   // ligne de base voulue
-    t.y = Math.round(yV - (asc - desc) / 2 - TITRE_YC_DEFAUT + TITRE_Y_DEFAUT);
+    // Point 596 : un titre qui toucherait la case du coût ou un badge descend un peu dans le bandeau, tant que sa police y gagne vraiment.
+    function poser(yc) {
+      for (var i = 0; i < 2; i++) {   // la taille dépend de la hauteur, et la hauteur de la taille
+        var v = E.titreVue(t); setFont(v); var h = Number(v.height) || 46, capH = _mctx.measureText("H").actualBoundingBoxAscent || h * 0.72, m = _mctx.measureText(capsText(v, String(v.data)).trim());
+        var asc = m.actualBoundingBoxAscent || capH, desc = Math.max(0, m.actualBoundingBoxDescent || 0);
+        t.y = Math.round(yc + capH / 2 - (asc - desc) / 2 - TITRE_YC_DEFAUT + TITRE_Y_DEFAUT);
+      }
+      return { h: Number(E.titreVue(t).height), capH: capH };
+    }
+    var best = null;
+    for (var dy = 0; dy <= 10; dy++) {
+      var p = poser(TITRE_YC_DEFAUT + dy); if (dy && TITRE_YC_DEFAUT + dy + p.capH / 2 > TITRE_BANDE.y1 - 9.5) break;
+      var note = p.h - dy * 0.05 - Math.max(0, dy - 3) * 0.6;   // jusqu'à 3 px plus bas : rien ne se voit
+      if (!best || note > best.note + 0.01) best = { note: note, y: t.y };
+    }
+    t.y = best.y;
     return true;
   };
 
@@ -366,8 +375,17 @@
   }
   function uneLigne(rgs) {   // toutes les rangées bout à bout
     var tous = [], x = 0;
-    rgs.forEach(function (g) { var r = rectDe(avecAst(g)); bouger(g, x - r.x, -(r.y + r.h / 2) + 500); x += r.w + 20; tous = tous.concat(g); });
+    var large = rgs.reduce(function (t, g) { return t + rectDe(avecAst(g)).w + ECART; }, -ECART) <= SIDE_R - SIDE_L - 20;
+    if (!large) rgs.forEach(resserrer);
+    rgs.forEach(function (g, i) { var r = rectDe(avecAst(g)); if (i && large) _plus[g[0]] = ECART - 20; bouger(g, x - r.x, -(r.y + r.h / 2) + 500); x += r.w + (large ? ECART : 20); tous = tous.concat(g); });
     return [tous];
+  }
+  // Point 592 : l'espace ajouté entre les icônes (E._ecartAvant, js/ergo/corps-pv-prerequis.js) se retire quand la largeur manque : icônes à côté du
+  // texte, ou rangée qui devrait remonter au-dessus du rond des PV. _plus : ce qu'il y a encore à retirer pour la disposition en cours d'essai.
+  var ECART = 60, _plus = {};
+  function resserrer(g) {
+    var c = 0; g.forEach(function (id, i) { if (i) c += _plus[id] || 0; delete _plus[id]; if (c) bouger([id], -c, 0); });
+    if (c) followAsterisks();
   }
   function colonne(rgs) {   // une icône (ou un groupe relié par « / », « OU ») par ligne
     var out = [], g = null;
@@ -417,7 +435,7 @@
     relayoutAuto(); followAsterisks();
   }
   function placerBas(plancher, variante) {
-    var r = roles(), d = r.description ? L(r.description) : null, rgs = rangees(), ph = photo();
+    var r = roles(), d = r.description ? L(r.description) : null, rgs = rangees(), ph = photo(), ecarts = Object.assign({}, E._ecartAvant);
     if (d && !String(d.data || "").trim()) d = null;
     if (d) d.role = "description";
     var gx = SIDE_L; edgeRects(8).forEach(function (e) { gx = Math.max(gx, e.x + e.w); });
@@ -442,7 +460,7 @@
     }
     // Texte au-dessous des icônes (ou seul), sur toute la largeur libre.
     function dessous(nom, prep, malus) {
-      remettrePhoto(ph); var gs = prep ? prep(rgs) : rgs, y1 = plancher;
+      remettrePhoto(ph); _plus = Object.assign({}, ecarts); var gs = prep ? prep(rgs) : rgs, y1 = plancher;
       if (d) {
         d.data = data1; if (alignJ) d._align = alignJ; else delete d._align;
         // Largeurs essayées : pleine, puis plus étroites (texte équilibré, il remonte moins sous la courbe).
@@ -461,7 +479,8 @@
       }
       if (gs.length) {
         // Une rangée plus large que la place à côté du rond des PV se pose au-dessus de lui.
-        var lMax = 0, hBas = 0; gs.forEach(function (g) { var q = rectDe(avecAst(g)); lMax = Math.max(lMax, q.w); hBas = q.h; });
+        var lMax = 0, hBas = 0; function mesurer() { lMax = 0; gs.forEach(function (g) { var q = rectDe(avecAst(g)); lMax = Math.max(lMax, q.w); hBas = q.h; }); }
+        mesurer(); if (droite(y1 - hBas, y1) - gx < lMax) { gs.forEach(resserrer); mesurer(); }
         while (y1 > 300 && droite(y1 - hBas, y1) - gx < lMax) y1 -= 4;
         poserRangees(gs, gx, droite(y1 - hBas, y1), y1, false);
       }
@@ -470,7 +489,8 @@
     // Icônes à gauche, texte à droite.
     function acote(nom, prep, malus) {
       if (!d || !rgs.length) return;
-      remettrePhoto(ph); var gs = prep ? prep(rgs) : rgs; if (!gs) return;
+      remettrePhoto(ph); _plus = Object.assign({}, ecarts); var gs = prep ? prep(rgs) : rgs; if (!gs) return;
+      gs.forEach(resserrer);
       var rc = poserRangees(gs, gx + 2, SIDE_R, plancher, true); if (rc.w > 400) return;
       d.data = data1; if (alignJ) d._align = alignJ; else { d._align = "left"; d._alignPlace = true; }
       var x = Math.round(rc.x + rc.w + 20), w = SIDE_R - x, h = hauteurTexte(d, x, w, plancher, 420); if (!h) return;

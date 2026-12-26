@@ -176,6 +176,8 @@ function cardSub(l, n) {
   if (sm.cost) out += " ayant un coût de base de " + sm.cost + " M€ ou " + (sm.costLe ? "moins" : "plus");
   return out;
 }
+// Point 594 : « une carte Jovienne », « des cartes Joviennes » : le seul nom de badge qui s'accorde avec « carte ».
+function tagCarte(s, plusieurs) { return s === "jovian" ? (plusieurs ? "Joviennes" : "Jovienne") : tagName(s); }
 function tagName(s) { return s === "multitag" ? "différent" : TAG_FR[s] || cap(String(s).replace(/_/g, " ")); }
 var DECLENCHEUR = false;   // vrai pendant l'écriture d'un déclencheur d'effet (« Lorsque vous jouez une carte active (bleue) »)
 var SHORT = false;   // vrai pendant la fabrication de la version courte de la description (précisions facultatives retirées)
@@ -267,8 +269,8 @@ function clauseBase0(l, nOverride) {
     // Session 7, point 240 : NT barré (Préservationnisme).
     if (s === "TR" && l.barre) return { imp: "Si vous n’avez pas augmenté votre NT", inf: "si vous n’avez pas augmenté votre NT" };
     if (s === "TR") return neg ? { imp: "Diminuez votre NT de " + n, inf: "diminuer votre NT de " + n } : { imp: "Augmentez votre NT de " + n, inf: "augmenter votre NT de " + n };
-    // Badge en coin d'une ressource de carte (session 4, point 117) : « sur une carte Jovien ».
-    var coin = l._sm && l._sm.sub && (CARD_RES[s] || s === "wild" || s === "diverse") ? "une carte " + tagName(l._sm.sub) : "";
+    // Badge en coin d'une ressource de carte (session 4, point 117) : « sur une carte Jovienne ».
+    var coin = l._sm && l._sm.sub && (CARD_RES[s] || s === "wild" || s === "diverse") ? "une carte " + tagCarte(l._sm.sub) : "";
     if (coin && (s === "wild" || s === "diverse")) q = n + (n > 1 ? " ressources" : " ressource");
     // Carte défaussée (point 124) : « Défaussez une carte ».
     if (neg && s === "card" && !other) { var dc = n > 1 ? n + " cartes" : "une carte"; return { imp: "Défaussez " + dc, inf: "défausser " + dc }; }
@@ -517,7 +519,7 @@ function reqSentence() {
     if (s === "diverse") { var dv = n + (n > 1 ? " types de ressources différentes" : " type de ressource"); extra.push(isMax ? "Nécessite " + dv + " ou moins" : "Nécessite que vous possédiez " + dv); return; }
     // Ressources possédées (point 104) : « Nécessite que vous possédiez 4 plantes ».
     if (isMax) extra.push("Nécessite " + qty(n, s) + " ou moins");
-    else own.push(qty(n, s));
+    else own.push(qty(n, s) + (CARD_RES[s] ? " sur vos cartes" : ""));   // Julien l'ajoutait à la main à chaque fois
   });
   var out = [];
   if (need.length) out.push(isMax ? "Nécessite d’avoir au plus " + joinFr(need) : "Nécessite " + joinFr(need));
@@ -1006,7 +1008,7 @@ function rowText0(rw) {
   if (egal) { res = low(egal); trig = trig.replace(/, y compris (celui-ci|ces [a-z0-9]+-là)/, ""); }
   // Point 498 : décote. Tournure officielle (Bureau sur Terre, Catapulte terrestre) : « Le coût des cartes Terre que vous jouez est réduit de 3 M€ ».
   else if (only && isMcL(only) && only._sm && only._sm.neg && !perR.length && (tg.length ? tg.length === left.length && !tg.some(function (l) { return l.obg || astRule(l); }) : !left.length)) {
-    return "Effet : " + (ntBar ? "Si vous n’avez pas augmenté votre NT, le" : "Le") + " coût des cartes " + (tg.length ? joinFr(tg.map(function (l) { return tagName(src(l)); }), "ou") + " " : "") + "que vous jouez est réduit de " + qtyL(only, nOf(only));
+    return "Effet : " + (ntBar ? "Si vous n’avez pas augmenté votre NT, le" : "Le") + " coût des cartes " + (tg.length ? joinFr(tg.map(function (l) { return tagCarte(src(l), true); }), "ou") + " " : "") + "que vous jouez est réduit de " + qtyL(only, nOf(only));
   }
   else if (only && isMcL(only) && only._sm && only._sm.neg) { res = "vous payez " + qtyL(only, nOf(only)) + " de moins"; trig = trig.replace(/, y compris (celui-ci|ces [a-z0-9]+-là)/, ""); if (!trig) trig = "Lorsque vous jouez une carte"; }
   else if (first && isMcL(first) && first._sm && first._sm.neg && realR.length > 1) {

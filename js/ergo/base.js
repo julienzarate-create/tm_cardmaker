@@ -193,6 +193,7 @@ function guessRole(layer) {
   return null;
 }
 // Point 146 : calque du titre (bandeau du nom) sur tous les modèles : projet (x 413), Prélude et corporation (x 563).
+E.guessRole = guessRole;
 E.isTitle = function (l) {
   if (!l || l.type !== "text") return false;
   if (l.role) return l.role === "title";
@@ -232,6 +233,42 @@ E.titreDefaut = function (l) {
   } catch (e) { console.warn("[TM]", e); }
   return l && Math.abs(Number(l.x) - 563) < 30 && !/^prelude/.test(E.templateName() || "") ? 48 : 50;
 };
+// Point 596 : le titre ne touche JAMAIS le contour noir de la case du coût ni celui d'un badge du haut : au moins 1 px de vide partout. Chaque lettre
+// (accents compris) est comparée à leur vraie forme ; seul un titre qui les touche perd quelques points de taille.
+// CASE_COUT : bas et côté droit de la case, coin coupé compris (mesurés sur les modèles, contour noir compris).
+var CASE_COUT = [[78, 181], [162, 181], [170, 172], [170, 164]], TITRE_VIDE = 1.6, _lettres = {};   // 1 px plus le lissage des bords
+function lettresTitre(l, txt, nat) {   // boîtes des lettres pour une police de 1 px, origine : début de la ligne de base
+  var k = [l.font, l.style, l.weight, nat, txt, document.fonts ? document.fonts.size : 0].join("|"); if (_lettres[k]) return _lettres[k];
+  if (Object.keys(_lettres).length > 40) _lettres = {};
+  var out = [], av = "";
+  Array.from(txt).forEach(function (c) {
+    av += c; if (!c.trim()) return;
+    var m = _mctx.measureText(c), x = _mctx.measureText(av).width - m.width;
+    out.push({ x0: (x - m.actualBoundingBoxLeft) / nat, x1: (x + m.actualBoundingBoxRight) / nat, h: m.actualBoundingBoxAscent / nat, b: m.actualBoundingBoxDescent / nat });
+  });
+  return (_lettres[k] = out);
+}
+function badgesHaut(yc) {
+  return ids().map(L).filter(function (b) { return b && b.type === "block" && cat(b) === "tags" && !b._inReq && Number(b.y) + Number(b.height) / 2 < yc && Number(b.y) + Number(b.height) > yc - 90; })
+    .map(function (b) { return { x: Number(b.x) + Number(b.width) / 2, y: Number(b.y) + Number(b.height) / 2, r: Math.max(Number(b.width), Number(b.height)) / 2 + (b.obg ? Number(b.obgSize) || 6 : 0) }; });
+}
+// Plus grande taille (au plus s) où rien ne touche. Aucune ne convient (titre posé à la main sur un badge) : s, inchangée.
+function tailleLibre(s, l, txt, nat, kW, kA, kD, cx, yc, cout) {
+  var G = lettresTitre(l, txt, nat), T = badgesHaut(yc); if (!cout && !T.length) return s;
+  function touche(t) {
+    var x0 = cx - kW * t / 2, base = yc + (kA - kD) * t / 2;
+    return G.some(function (g) {
+      var a = x0 + g.x0 * t, b = x0 + g.x1 * t, h = base - g.h * t, bas = base + g.b * t;
+      if (T.some(function (c) { var dx = Math.max(a - c.x, 0, c.x - b), dy = Math.max(h - c.y, 0, c.y - bas); return dx * dx + dy * dy < (c.r + TITRE_VIDE) * (c.r + TITRE_VIDE); })) return true;
+      if (!cout || a >= CASE_COUT[2][0] + TITRE_VIDE || h >= CASE_COUT[0][1] + TITRE_VIDE) return false;
+      // Coin coupé : distance du coin haut gauche de la lettre à la diagonale.
+      var p = CASE_COUT[1], q = CASE_COUT[2], nx = p[1] - q[1], ny = q[0] - p[0];
+      return ((a - p[0]) * nx + (h - p[1]) * ny) / Math.sqrt(nx * nx + ny * ny) < TITRE_VIDE;
+    });
+  }
+  for (var t = s; t >= TITRE_MIN; t -= 0.5) if (!touche(t)) return t;
+  return s;
+}
 E.titreVue = function (l) {
   if (!l || l.type !== "text" || !E.isTitle(l)) return l;
   var auto = E.titreAutoDe(l);
@@ -263,10 +300,11 @@ E.titreVue = function (l) {
     // Point 224 : l'ajustement propre au titre (_ajustCadre) ne regarde que le cadre bleu du bandeau (largeur, hauteur) ;
     // la case « Taille automatique du titre » (réglage général) évite en plus la case du coût, comme avant.
     s = !auto ? nat : E.titreAuto() ? Math.min(nat, sLarg, sHaut, Math.max(sGauche, sDessous)) : Math.min(nat, sLarg, sHaut);
+    if (auto) s = tailleLibre(s, l, txt, nat, kW, kA, kD, cx, yc, true);
   } else {
     var half = Math.abs(cx - 563) < 30 && /^prelude/.test(E.templateName() || "") ? Math.min(cx - TITRE_PRELUDE.x0, TITRE_PRELUDE.x1 - cx) - 8 : (Number(l.width) || 800) / 2;
     yc = Number(l.y) - (kA - kD) * nat / 2;
-    s = auto ? Math.min(nat, 2 * half / kW) : nat;
+    s = auto ? tailleLibre(Math.min(nat, 2 * half / kW), l, txt, nat, kW, kA, kD, cx, yc, false) : nat;
   }
   if (s < TITRE_MIN && auto) {
     s = TITRE_MIN;

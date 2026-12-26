@@ -1,0 +1,51 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "consigne": true,
+  "hauteurReglee": [
+   true,
+   true
+  ],
+  "modeles": [
+   [
+    "green_normal",
+    "1632x896",
+    true,
+    0,
+    true
+   ],
+   [
+    "blue_normal",
+    "1600x944",
+    true,
+    0,
+    true
+   ],
+   [
+    "red_normal",
+    "1552x960",
+    true,
+    0,
+    true
+   ],
+   [
+    "corporation_normal",
+    "1536x1040",
+    true,
+    0,
+    true
+   ],
+   [
+    "prelude_normal",
+    "2160x720",
+    true,
+    0,
+    true
+   ]
+  ],
+  "refusee": [
+   "1632x896",
+   "1536x1024"
+  ]
+ }
+}

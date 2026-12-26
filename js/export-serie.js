@@ -56,7 +56,7 @@
   }
   function avancer(n, total, texte) {
     var p = panneau();
-    if (!p.querySelector('.es-barre')) p.innerHTML = '<b></b><div class="es-carte"></div><div class="es-barre" role="progressbar" aria-valuemin="0"><i></i></div><button type="button" class="btn btn-g" data-es="annuler">Annuler</button>';
+    if (!p.querySelector('.es-barre')) p.innerHTML = '<b></b><div class="es-carte"></div><div class="tm-chrono"></div><div class="es-barre" role="progressbar" aria-valuemin="0"><i></i></div><button type="button" class="btn btn-g" data-es="annuler">Annuler</button>';
     p.className = ''; p.querySelector('b').textContent = n ? 'Carte ' + n + ' sur ' + total : 'Préparation…'; p.querySelector('.es-carte').textContent = texte || '';
     var b = p.querySelector('.es-barre'); b.setAttribute('aria-valuemax', total); b.setAttribute('aria-valuenow', Math.max(0, n - 1)); b.firstChild.style.width = Math.round(100 * Math.max(0, n - 1) / total) + '%';
   }
@@ -118,6 +118,7 @@
   // Une erreur marquée « fatale » (dossier supprimé, autorisation retirée) arrête tout ; les autres passent à la carte suivante.
   function dessiner(cartes, traiter) {
     var moi = enCours = { annule: false, arreter: null }, cadre = null, prete = false, res = { ok: 0, sures: 0, erreurs: [], vues: [], annule: false };
+    var chrono = TMChrono.creer(function () { return document.querySelector('#export-serie .tm-chrono'); });   // point 587
     var arret = new Promise(function (ok) { moi.arreter = function () { moi.annule = true; ok('arret'); }; });
     function fermer() { if (cadre) cadre.remove(); cadre = null; prete = false; }   // même si elle se charge encore (annulation)
     function coulisses() { return prete ? Promise.resolve(cadre) : ouvrirCoulisses(function (f) { cadre = f; }).then(function (f) { prete = !moi.annule; return f; }); }
@@ -125,6 +126,7 @@
       if (i >= cartes.length || moi.annule) return Promise.resolve();
       var c = cartes[i];
       avancer(prete || i ? i + 1 : 0, cartes.length, nomDe(c));
+      chrono.carte('', cartes.slice(i + 1).map(function () { return ''; }));
       return coulisses().catch(function (e) { e.fatale = true; throw e; }).then(function (f) {
         if (moi.annule) return;
         avancer(i + 1, cartes.length, nomDe(c));
@@ -142,7 +144,7 @@
       }).then(function () { if (!moi.annule) res.vues.push(c.id); return moi.fin ? null : une(i + 1); });
     }
     // « Annuler » n'attend pas la fin du dessin ; l'écriture d'un fichier commencé se termine (jamais de fichier à moitié écrit).
-    return Promise.race([une(0), arret]).then(function (r) { return r === 'arret' && moi.ecriture ? moi.ecriture.catch(function () {}) : null; }).then(function () { fermer(); res.annule = moi.annule; enCours = null; return res; });
+    return Promise.race([une(0), arret]).then(function (r) { return r === 'arret' && moi.ecriture ? moi.ecriture.catch(function () {}) : null; }).then(function () { chrono.fin(); fermer(); res.annule = moi.annule; enCours = null; return res; });
   }
   function occupe() { if (!enCours) return false; TMErgo.toast('Un export est déjà en cours.'); return true; }
 

@@ -122,16 +122,18 @@ var TMAvisDemande = (function () {
     return '<button type="button" class="' + classe + '" ' + attributs + ' title="Les avis partent ensemble et s’affichent dès qu’ils sont prêts. Tu peux continuer à modifier la carte.">' +
       (l.length > 1 ? 'Avis de Claude et de ChatGPT' : 'Avis de ' + NOMS[l[0]]) + TMCost.indice('equilibrage', 1, ['avis', l]) + '</button>';
   }
+  function validee() { return !!(window.TMOptim && TMOptim.estValidee()); }
   function lancer() {
     var l = aFaire(), sans = !IAS.some(cle); if (sans) l = l.slice(0, 1);   // sans aucune clé : un seul message
-    l.forEach(function (q) { ATTENDUS[q] = true; if (q === 'gpt') TMAvisGPT.lancer(); else TMBalance.startBackground(); });
+    l.forEach(function (q) { ATTENDUS[q] = validee() ? 'quand même' : true; if (q === 'gpt') TMAvisGPT.lancer(); else TMBalance.startBackground(); });
     if (sans) ATTENDUS = {};
   }
   document.addEventListener('tm-balance-state', function () {
     IAS.forEach(function (q) {
       if (!ATTENDUS[q]) return;
       var e = etat(q); if (e.busy) return;
-      delete ATTENDUS[q];
+      var demande = ATTENDUS[q]; delete ATTENDUS[q];
+      if (validee() && demande === true) return;   // point 589 : carte validée entre-temps, l'avis reste rangé
       if (e.has && !e.error && !e.vu && !document.querySelector('.overlay:not(.hidden):not(.tm-cote), #settings-overlay:not(.hidden)')) { if (q === 'gpt') TMAvisGPT.montrer(); else TMBalance.show(); }
     });
   });

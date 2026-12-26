@@ -394,7 +394,7 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
   function avis() {
     var c = etat('claude'), g = etat('gpt'), bons = [['claude', c], ['gpt', g]].every(function (x) { var l = x[1].has && !x[1].stale && !x[1].busy ? resume(x[0]) : null; return l && !l.length; });
     var al = TMErgo.alertePrerequis ? TMErgo.alertePrerequis() : ''; al = al ? '<div class="zr-err zr-prereq">' + esc(al) + '</div>' : '';   // point 460
-    ecrire(el('zr-avis'), al + (bons ? '<div class="zr-ligne">' + verdict('claude', 'Validé par Claude et ChatGPT', 'zr-ok', 'Ouvrir l’avis complet de Claude') + verdict('gpt', 'Voir l’avis de ChatGPT', 'zr-vieux') + '</div>' : TMAvisDemande.bouton('data-zr="avis"', 'as-btn tm-paye') + ligneAvis('claude') + ligneAvis('gpt')));
+    ecrire(el('zr-avis'), al + (validee() ? '' : bons ? '<div class="zr-ligne">' + verdict('claude', 'Validé par Claude et ChatGPT', 'zr-ok', 'Ouvrir l’avis complet de Claude') + verdict('gpt', 'Voir l’avis de ChatGPT', 'zr-vieux') + '</div>' : TMAvisDemande.bouton('data-zr="avis"', 'as-btn tm-paye') + ligneAvis('claude') + ligneAvis('gpt')));
     ['claude', 'gpt'].forEach(function (k) { TMProches.lier(q('.zr-ligne[data-ia="' + k + '"]'), synthese(k)); });   // point 254
   }
 
@@ -453,6 +453,7 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
   // Point 565 : pouces du titre, de l'image et du texte d'ambiance, à droite de la carte, chacun à la hauteur de ce qu'il juge : une
   // bande étroite entre la carte et cette zone, visible même quand la zone n'a pas la place de s'afficher.
   var LARGEUR_P = 34, placePouces = 0;   // largeur prise en ce moment (0 sans pouce)
+  function validee() { return !!(window.TMOptim && TMOptim.estValidee()); }   // points 586 et 589 : ni pouces ni avis à côté d'une carte validée
   function aJuger() {
     var o = window.TMOptim && TMOptim.pouces(), l = art(); if (o) return o;
     var tx = E.cardTexts ? E.cardTexts() : {};
@@ -461,7 +462,7 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
     return { t: pose('t', tx.title), f: pose('f', tx.flavor), i: l && (l._artIdea || l._artStyle) ? TMPouces.image(l._artIdea, nomStyle(l)) : null };
   }
   function pouces(ok) {
-    var p = el('pouces-carte'), q = ok ? aJuger() : {}, h = ['t', 'i', 'f'].map(function (k) { return q[k] ? '<div data-p="' + k + '">' + TMPouces.html(q[k]) + '</div>' : ''; }).join(''), w = h ? LARGEUR_P : 0;
+    var p = el('pouces-carte'), q = ok && !validee() ? aJuger() : {}, h = ['t', 'i', 'f'].map(function (k) { return q[k] ? '<div data-p="' + k + '">' + TMPouces.html(q[k]) + '</div>' : ''; }).join(''), w = h ? LARGEUR_P : 0;
     if (!p) { if (!h) return; p = document.createElement('div'); p.id = 'pouces-carte'; document.body.appendChild(p); }
     ecrire(p, h);
     if (w !== placePouces) { placePouces = w; if (window.TMZoomAuto) TMZoomAuto.plusTard(); }

@@ -887,11 +887,25 @@
   // 455 : trop de paramètres globaux compte comme le reste ; le danger est dit dans les risques (« Partie trop courte »).
   function perteDe(m) { return poidsDe(m) * (1 - scoreDe(m)); }
   function gravite(m) { return m.verdict === 'ok' || m.ignoree ? 0 : Math.min(4, Math.abs(m.ecart) / m.tol.vert); }
-  // sens : −1 (surtout des manques) à +1 (surtout des excès).
+  // Point 597 : les couleurs des cartes et les badges sont la base d'une série. Trois parts : couleurs, badges, tout le reste.
+  // Chaque badge compte selon sa place (la plus grande des deux parts : la série ou l'officiel) ; le badge Événement, c'est la couleur rouge : une seule fois.
+  var PARTS = [['couleurs', 'Couleurs', 0.4, 0.5], ['badges', 'Badges', 0.3, 2], ['reste', 'Reste', 0.3, 10]];   // [clé, nom, poids dans la moyenne, note maximale quand la part est à zéro]
+  function partDe(m) { return /^k:/.test(m.id) ? 'couleurs' : /^b:/.test(m.id) ? (m.id === 'b:event' ? '' : 'badges') : 'reste'; }
+  // sens : −1 (surtout des manques) à +1 (surtout des excès). parts : { couleurs, badges, reste } sur 10 (absente si tout y est ignoré).
   function note(M) {
-    var p = 0, perte = 0, sens = 0; M.forEach(function (m) { var x = perteDe(m); p += poidsDe(m); perte += x; sens += m.ecart > 0 ? x : -x; });
-    var n = p ? Math.max(0, 10 * (1 - perte / p)) : 10; n = Math.round(n * 10) / 10;
-    return { note: n, sens: perte ? sens / perte : 0, verdict: n >= 7.5 ? 'ok' : n >= 5 ? 'warn' : 'bad' };
+    var q = {}, perte = 0, sens = 0, parts = {}, moy = 0, pt = 0, plafond = 10;
+    M.forEach(function (m) {
+      var k = partDe(m), w = poidsDe(m), x = perteDe(m); perte += x; sens += m.ecart > 0 ? x : -x; if (!k || !w) return;
+      if (k === 'badges') w = Math.max(m.serie, m.ref);
+      var o = q[k] = q[k] || { p: 0, s: 0 }; o.p += w; o.s += w * scoreDe(m);
+    });
+    PARTS.forEach(function (P) {
+      var o = q[P[0]]; if (!o || !o.p) return;
+      var s = o.s / o.p; parts[P[0]] = Math.round(s * 100) / 10; moy += P[2] * s; pt += P[2];
+      plafond = Math.min(plafond, P[3] + (10 - P[3]) * s);   // une base ratée n'est pas rattrapée par le reste
+    });
+    var n = pt ? Math.max(0, Math.min(plafond, 10 * moy / pt)) : 10; n = Math.round(n * 10) / 10;
+    return { note: n, sens: perte ? sens / perte : 0, parts: parts, verdict: n >= 7.5 ? 'ok' : n >= 5 ? 'warn' : 'bad' };
   }
   function problemes(M, n) {
     var vus = {}, l = M.filter(function (m) { return poidsDe(m) && m.verdict !== 'ok'; });
