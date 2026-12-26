@@ -1,0 +1,48 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "misc/megacredit": [
+   [
+    78,
+    78,
+    "corps"
+   ]
+  ],
+  "resources/plant": [
+   [
+    165,
+    78,
+    "corps"
+   ]
+  ],
+  "tags/earth": [
+   [
+    110,
+    110,
+    "badges"
+   ],
+   [
+    84,
+    84,
+    "corps"
+   ],
+   [
+    84,
+    84,
+    "corps"
+   ]
+  ],
+  "tags/science": [
+   [
+    123,
+    58,
+    "prérequis"
+   ],
+   [
+    110,
+    110,
+    "badges"
+   ]
+  ]
+ }
+}

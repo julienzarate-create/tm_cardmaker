@@ -101,6 +101,8 @@
     if (!l) return null;
     if (it.fr) l._artIdea = it.fr;
     if (it.prompt) l._artPrompt = it.prompt;
+    if (it.style && it.style.nom && !it.conservee) l._artStyle = it.style.nom;   // point 538 : nom du style, champ facultatif du RAW
+    else if (it.nomStyle) l._artStyle = it.nomStyle;
     if (it.sujet) { l._sujet = it.sujet; TMFinitions.cadrer(l, true); }
     if (it.lum) l._lum = it.lum;
     if (it.agr) l._agr = { f: it.agr };
@@ -197,7 +199,7 @@
     REGLE_ARTICLE,
     'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (90 caractères au plus en général : deux lignes sur la carte), qui a une voix, liée au titre et au dessin, sans point final.',
     'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
-    'Pour le dessin, tu es aussi directeur artistique : une idée claire, un seul sujet principal, lisible d’un coup d’œil sur une carte tenue en main ; le style que tu veux, sans aucune liste, choisi pour CETTE carte. Le dessin ne montre jamais un personnage, une créature, un logo ou un vaisseau protégés, et sa description ne cite aucune œuvre, marque, studio ni artiste : même si le titre fait une référence, le dessin invente son propre sujet. Pas de texte ni d’icône de jeu dans le dessin.'
+    'Pour le dessin, tu es aussi directeur artistique : une idée claire, un seul sujet principal, lisible d’un coup d’œil sur une carte tenue en main ; un style graphique choisi pour CETTE carte. Le dessin ne montre jamais un personnage, une créature, un logo ou un vaisseau protégés, et sa description ne cite aucune œuvre, marque, studio ni artiste : même si le titre fait une référence, le dessin invente son propre sujet. Pas de texte ni d’icône de jeu dans le dessin.'
   ].join('\n');
   function ch() { return { type: 'string' }; }
   function objet(p) { return { type: 'object', additionalProperties: false, required: Object.keys(p), properties: p }; }
@@ -213,7 +215,8 @@
   function consigneDe(d) { return d && d.type === 'variante' ? String(d.de.commentaire || '').trim() : ''; }
   function lignesDe(d) { return R() ? R().lignesVoulues(consigneDe(d)) : null; }
   function R() { return window.TMAssist && TMAssist.rapide; }
-  function demande(s, serie, d) {
+  // Point 536 : styles imposés (tirés au sort) sauf pour une variante, qui garde ou corrige le sien.
+  function demande(s, serie, d, styles) {
     var o = s.options, l = [], vus = s.associations, une = !!d;
     l.push('Voici la carte d’origine, en entier. Lis-la (ne te fie à rien d’autre), puis propose exactement ' + (une ? '1 association COMPLÈTE titre + ambiance + dessin.' : '4 associations COMPLÈTES titre + ambiance + dessin, très différentes les unes des autres, la meilleure en premier.'));
     l.push('Prends TOUTE la carte en compte : coût, prérequis, badges, points de victoire, effets, chaque icône. Le titre, l’ambiance et le dessin vont avec l’ensemble de la carte.');
@@ -229,20 +232,24 @@
     if (o.ambiance) l.push('Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true).');
     else l.push('Ambiance : l’auteur garde son texte d’origine. Recopie-le dans chaque association ("ambianceGardee" = true).');
     if (o.illustration) l.push('Dessin : TOUJOURS nouveau, jamais celui de la carte d’origine. "idee" = l’idée en 6 à 12 mots en français. "description" = la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans parler du style. "style" = nom du style en français (2 à 5 mots). "styleConsigne" = consigne de style EN ANGLAIS (15 à 35 mots : technique, matière, trait, lumière, palette).');
-    else l.push('Dessin : l’auteur garde l’illustration de sa carte ; décris-la telle quelle dans "image" et tiens-en compte.');
+    if (o.illustration && styles) l.push(styles.consigne('style', 'dessin'));
+    if (!o.illustration) l.push('Dessin : l’auteur garde l’illustration de sa carte ; décris-la telle quelle dans "image" et tiens-en compte.');
     l.push('"synthese" = UNE seule ligne simple adressée au créateur (20 mots au plus) : pourquoi ça colle à la carte.');
     if (serie.length) l.push('Titres déjà pris par les autres cartes de la série : ' + serie.join(' ; ') + '.');
     if (vus.length) {
       l.push('Déjà proposé pour cette carte :\n' + vus.map(function (a, i) {
-        return (i + 1) + '. « ' + a.titre + ' » | ' + (a.ambiance || 'sans ambiance') + ' | dessin : ' + a.image.fr + ' (' + a.image.style.nom + ')' + (String(a.commentaire || '').trim() ? ' | COMMENTAIRE DU CRÉATEUR : « ' + String(a.commentaire).trim() + ' »' : ''); }).join('\n'));
+        return (i + 1) + '. « ' + a.titre + ' » | ' + (a.ambiance || 'sans ambiance') + ' | dessin : ' + a.image.fr + ' (' + TMPouces.stylePourIA(a.image.style.nom) + ')' + (String(a.commentaire || '').trim() ? ' | COMMENTAIRE DU CRÉATEUR : « ' + String(a.commentaire).trim() + ' »' : ''); }).join('\n'));
       if (vus.some(function (a) { return String(a.commentaire || '').trim(); })) l.push('Tiens compte de TOUS ces commentaires : ce qu’il a aimé, garde-le comme direction ; le défaut précis qu’il signale, corrige-le, sans en faire une règle générale.');
     }
+    // Point 535 : pouces verts et rouges de cette carte (titre, ambiance, image, séparément).
+    var pouces = TMPouces.consigne(['titre', 'ambiance', 'illustration'].filter(function (k) { return o[k]; }).map(function (k) { return { titre: 't', ambiance: 'f', illustration: 'i' }[k]; }), s.id);
+    if (pouces) l.push(pouces);
     var cons = consigneDe(d), lv = lignesDe(d);
     l.push('"dessinGarde" : ' + (cons && s.options.illustration ? 'true si la consigne du créateur ne parle que du titre ou du texte d’ambiance : le dessin de la proposition ' + (vus.indexOf(d.de) + 1) + ' est alors gardé tel quel (recopie-le dans "image"). false si le dessin doit changer.' : 'toujours false.'));
     if (cons) l.push('CONSIGNE DU CRÉATEUR, prioritaire sur tout le reste, même sur les règles de longueur et de ton : « ' + cons + ' ». Elle répond à la proposition ' + (vus.indexOf(d.de) + 1) + ' (« ' + d.de.titre + ' »). Ta réponse est une VARIANTE de la proposition ' + (vus.indexOf(d.de) + 1) + ' : la même, corrigée exactement comme il le demande : ce dont la consigne ne parle pas reste tel quel (même titre, même ambiance si elle n’est pas visée).' +
       (lv && s.options.ambiance ? ' Le texte d’ambiance fait ' + R().longueurRegle(lv) + '. Le site le mesure.' + (d.rates && d.rates.length ? ' Essais écartés, mauvaise longueur : ' + d.rates.map(function (t) { return '« ' + t + ' » (' + R().lignes(t) + ' l., ' + t.length + ' caractères)'; }).join(' ; ') + '.' : '') : ''));
     else if (une && d.type === 'variante') l.push('Ta réponse est une VARIANTE de la proposition ' + (vus.indexOf(d.de) + 1) + ' (« ' + d.de.titre + ' ») : garde son idée et son esprit, garde tel quel ce que le créateur aime (même le titre, si c’est le reste qui le gêne), et change seulement ce qui corrige le défaut signalé' + (String(d.de.commentaire || '').trim() ? '.' : ' ; sans commentaire, cherche une autre façon, meilleure, de dire la même idée.'));
-    else if (vus.length) l.push('Trouve complètement autre chose que ce qui a déjà été proposé : autre angle, autre titre, autre idée de dessin, autre style.');
+    else if (vus.length) l.push('Trouve complètement autre chose que ce qui a déjà été proposé : autre angle, autre titre, autre idée de dessin, autre style' + (pouces ? ', en restant dans l’esprit de ce qui a un pouce vert.' : '.'));
     return l.join('\n');
   }
   // La carte d'origine, à la taille juste suffisante pour être lue (point 490).
@@ -267,8 +274,8 @@
   }
   function chercher0(s, d, encore) {
     return Promise.all([titresSerie(s.id), photoReduite(s, 1100)]).then(function (x) {
-      var serie = x[0];
-      return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie, d) }, { type: 'image_url', image_url: { url: x[1] } }], SCHEMA, 'associations', 'associations').then(function (r) {
+      var serie = x[0], styles = s.options.illustration && !(d && d.type === 'variante') ? TMPouces.tirage(d ? 1 : 4, s.id) : null;
+      return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie, d, styles) }, { type: 'image_url', image_url: { url: x[1] } }], SCHEMA, 'associations', 'associations').then(function (r) {
         if (r.origine && !(d && s.lecture)) s.lecture = r.origine;
         var pris = {}, off = officiels(); serie.forEach(function (t) { pris[normal(t)] = 1; }); s.associations.forEach(function (a) { if (!a.titreGarde && !(d && d.de === a)) pris[normal(a.titre)] = 1; });
         if (r.ancrage && !d) s.ancrage = r.ancrage;
@@ -281,7 +288,7 @@
           return o;
         }
         var l = (r.associations || []).filter(function (a) { return a && a.image; }).map(function (a) {
-          return asso(a, { fr: String(a.image.idee || ''), prompt: String(a.image.description || ''), style: { nom: String(a.image.style || 'Style libre'), consigne: String(a.image.styleConsigne || '') } });
+          return asso(a, { fr: String(a.image.idee || ''), prompt: String(a.image.description || ''), style: styles ? styles.lire(a.image.style, a.image.styleConsigne) : { nom: String(a.image.style || 'Style libre'), consigne: String(a.image.styleConsigne || '') } });
         }).filter(function (a) { var n = normal(a.titre); if (a.titreGarde) return true; if (!n || pris[n] || off[n]) return false; pris[n] = 1; return true; });
         // Point 256 : l'illustration d'origine est bonne : la garder (résolution améliorée) est la PREMIÈRE proposition.
         var o0 = r.origine && r.origine.dessin, garde = null;
@@ -384,7 +391,7 @@
     if (i < 0) p = { titre: o.titre, ambiance: o.ambiance, image: o.illustration && s.options.illustration ? { url: o.illustration.url, nom: o.illustration.nom, fr: o.illustration.idee, prompt: o.illustration.prompt, sujet: o.illustration.sujet, lum: o.illustration.lum, q: o.illustration.brouillon ? 'low' : undefined } : null };
     else {
       if (!prete(s, i)) return Promise.resolve();
-      var a = s.associations[i], im = a.image; p = { image: im.url ? { url: im.url, fr: im.conservee ? '' : im.fr, prompt: im.prompt, sujet: im.sujet, nom: im.conservee ? 'illustration de la carte d’origine' : '', agr: im.agr, conservee: im.conservee, q: im.q } : null };
+      var a = s.associations[i], im = a.image; p = { image: im.url ? { url: im.url, fr: im.conservee ? '' : im.fr, prompt: im.prompt, style: im.style, sujet: im.sujet, nom: im.conservee ? 'illustration de la carte d’origine' : '', agr: im.agr, conservee: im.conservee, q: im.q } : null };
       if (s.options.titre) p.titre = a.titre;
       if (s.options.ambiance) p.ambiance = a.ambiance;
     }
@@ -407,6 +414,7 @@
     var s = memoire[courante()], a = s && !s.validee && s.associations[s.pos]; if (!a || !it || !it.url) return;
     TMFinitions.chargerImage(it.url).then(function (im) {
       a.image.url = enJpeg(im, 0.93); a.image.fr = it.fr || a.image.fr; a.image.prompt = it.prompt || a.image.prompt; a.image.retouchee = true; a.image.q = it.q;
+      if (it.style != null) a.image.style = { nom: A().styleName(it.style), consigne: A().styleText(it.style) };   // point 538 : le nom affiché suit l'image
       delete a.image.conservee; delete a.image.agr; if (it.sujet) a.image.sujet = it.sujet; else if (!it.cad) delete a.image.sujet;
       garder(s); rendre();
     }).catch(function (e) { console.warn('[TM]', e); });
@@ -600,7 +608,7 @@
   // dessinée, sert d'abord à « Autre proposition » tant qu'aucun commentaire n'a été écrit.
   function demander(s, type) {
     var k = 0; while (prete(s, k)) k++;
-    var libre = type === 'autre' && s.associations[k] && !s.associations.some(function (a) { return String(a.commentaire || '').trim(); });
+    var libre = type === 'autre' && s.associations[k] && !TMPouces.liste(s.id).length && !s.associations.some(function (a) { return String(a.commentaire || '').trim(); });
     if (libre) { s.attendue = k + 1; s._depuis = s.pos; } else s._demande = { type: type, de: s.associations[s.pos], pos: s.pos };
   }
   var _commT = null, _avecConsigne = false;
@@ -626,6 +634,21 @@
   TMCost.CALCULS.proposition = function () { return TMCost.CALCULS.image() + TMCost.moyenne('cadrage') + TMCost.moyenne('associations') / 2; };
   function prixProposition() { return TMCost.indice('associations', 1, ['proposition']); }
   function note(v) { v = Number(v); return isFinite(v) ? Math.round(v) + '/10' : '?'; }
+  // Point 535 : un pouce pour le titre, un pour l'ambiance, un pour l'image de la proposition affichée. Point 538 : son style graphique.
+  function avisProposition(s, a) {
+    function ligne(nom, x, detail) { return '<div class="opt-avis"><span><b>' + nom + '</b>' + (detail ? ' <small>' + esc(detail) + '</small>' : '') + '</span>' + TMPouces.html(x) + '</div>'; }
+    var o = s.options, h = '';
+    if (o.titre && a.titre) h += ligne('Titre', { k: 't', c: a.titre });
+    if (o.ambiance && a.ambiance) h += ligne('Texte d’ambiance', { k: 'f', c: a.ambiance });
+    if (o.illustration) h += ligne('Image', TMPouces.image(a.image.fr, a.image.style.nom), 'Style graphique : ' + a.image.style.nom);
+    return h ? '<div class="opt-avis-l">' + h + '</div>' : '';
+  }
+  // Les idées déjà écrites mais pas encore dessinées ne connaissent pas ce pouce : elles sont retirées, la prochaine en tient compte.
+  document.addEventListener('tm-pouce', function () {
+    var s = memoire[courante()]; if (!s || s.validee || !s.actif) return;
+    var n = s.associations.length; s.associations = s.associations.filter(function (a) { return a.etat !== 'idee' || !!a.image.conservee; });
+    if (s.associations.length !== n) garder(s);
+  });
   function rendre() {
     var p = panneau(), id = courante(), s = memoire[id] || null;
     if (!p) return;
@@ -642,6 +665,7 @@
         (neuve ? '<div class="opt-neuve">▶ demande une nouvelle proposition' + prixProposition() + '</div>' : '');
     }
     h += etatTexte(s);
+    if (a && s.actif) h += avisProposition(s, a);
     // Point 273 : titre, ambiance et dessin se voient déjà sur la carte : le panneau dit seulement « pourquoi ça colle ».
     if (a && (a.pourquoi || a.reel || a.image.conservee)) {
       h += '<div class="opt-asso">' + (a.pourquoi ? '<p>' + esc(a.pourquoi) + '</p>' : '') + (a.reel ? '<div class="opt-reel"><b>Ancrée dans la réalité</b> : ' + esc(a.reel) + '</div>' : '') +

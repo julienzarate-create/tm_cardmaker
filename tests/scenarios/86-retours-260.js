@@ -40,7 +40,8 @@ module.exports = [
   // 262 : flèches de hauteur de l'image visibles sans rien sélectionner ; le bouton les cache ; une hauteur réglée verrouille le modèle.
   { nom: 'fleches-hauteur-image', noeud: async page => {
     const out = {}; const vues = () => page.evaluate(() => [...document.querySelectorAll('.imgh-poignee')].filter(e => e.offsetParent).length);
-    out.accueil = await vues(); await page.evaluate(async () => { await T.demarrer('green_normal'); T.deselectionner(); }); out.verte = await vues();
+    out.accueil = await vues(); await page.evaluate(async () => { await T.demarrer('green_normal'); T.deselectionner(); }); await page.waitForTimeout(200); out.verte = await vues();   // la page se met en place en deux images
+   
     out.verrouAvant = await page.evaluate(() => TMErgo.modeleVerrouille());
     const b = await page.locator('.imgh-poignee[data-imgh="b"]').boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.mouse.move(b.x + b.width / 2, b.y + 40); await page.mouse.up();
     out.apres = await page.evaluate(() => ({ hauteur: TMErgo.imgDecal().b > 10, verrou: TMErgo.modeleVerrouille() }));

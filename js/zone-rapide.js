@@ -34,7 +34,7 @@
         ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="zr-mic" title="Dicter ton idée : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div></div>' +
       '<div class="zr-bloc" data-z="avis"><div class="zr-avis" id="zr-avis"></div></div>' +
       '<div class="zr-bloc" data-z="image"><button type="button" class="as-btn" data-zr="i"></button>' +
-        '<div class="zr-affiner cache"></div>' +
+        '<div class="zr-affiner cache"></div><div class="zr-style cache"></div>' +
         '<button type="button" class="as-btn alt" data-zr="modif" title="Dis ce que tu veux changer sur l’image de la carte, ou choisis un autre style, sans quitter cet écran"></button>' +
         '<div class="zr-duo"><button type="button" class="as-btn alt" data-zr="atelier" title="Grande fenêtre : retouches précises, styles, historique">Atelier d’images</button></div>' +
         '<button type="button" class="as-btn alt" data-zr="remplir"></button>' +
@@ -76,7 +76,7 @@
     } else if (a === 'modif') ouvert = ouvert === 'm' ? null : 'm';
     else if (a === 'modif-go') modifier();
     else if (a === 'modif-mode') M.zero = b.getAttribute('data-v') === '1';
-    else if (a === 'modif-style') { var y = b.getAttribute('data-v'); M.style = M.style === y ? null : y; }
+    else if (a === 'modif-style') { choisirStyle(b.getAttribute('data-v')); }
     else if (a === 'affiner') affiner(b.getAttribute('data-q'));
     else if (a === 'modif-essai' || a === 'brouillon') { var x2 = lesEssais()[Number(b.getAttribute('data-i'))]; if (x2) poserEssai(x2); }
     else if (a === 'atelier') TMAtelier.open(null);
@@ -195,9 +195,11 @@
   }
 
   // ---------- Modifier l'illustration (260) ----------
-  // M : ce qui est tapé ou choisi. essais : par carte, les 4 dernières images essayées (celle d'avant comprise), le temps de la
+  // M : ce qui est tapé ou choisi. essais : par carte, les 8 dernières images essayées (celle d'avant comprise), le temps de la
   // session ; un clic remet l'image avec son cadrage et sa lumière.
-  var M = { style: null, zero: false, enCours: null, affine: false, err: '' }, essais = {};
+  // Point 537 : jusqu'à STYLES_MAX styles choisis ensemble, une image par style.
+  var STYLES_MAX = 4, ESSAIS_MAX = 8;
+  var M = { styles: [], zero: false, enCours: null, affine: false, err: '' }, essais = {};
   function carteId() { return (window.TMCartes && TMCartes.courante()) || 'sans-fiche'; }
   function lesEssais() { return essais[carteId()] || []; }
   function modifHtml() {
@@ -206,17 +208,39 @@
       '<div class="zr-duo"><button type="button" class="as-btn alt as-compact" data-zr="modif-mode" data-v="0" title="L’image de la carte est gardée, seul ce que tu demandes change">Corriger l’image</button>' +
       '<button type="button" class="as-btn alt as-compact" data-zr="modif-mode" data-v="1" title="Nouvelle image, dessinée seulement d’après ta description">Repartir de zéro</button></div>' +
       '<button type="button" class="as-btn" data-zr="modif-go"></button><div id="zr-modif-etat"></div>' +
-      '<div class="zr-essais" id="zr-essais"></div><div class="zr-alv">Style (facultatif) : <b id="zr-modif-sty"></b></div><div class="zr-styles" id="zr-styles"></div></div>';
+      '<div class="zr-essais" id="zr-essais"></div><div class="zr-alv">Styles (facultatif, plusieurs possibles) : <b id="zr-modif-sty"></b></div><div class="zr-styles" id="zr-styles"></div></div>';
   }
   function brancherModif() {
     var t = el('zr-modif-txt'), m = el('zr-modif-mic');
     t.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); modifier(); } });
     if (window.SpeechRecognition || window.webkitSpeechRecognition) m.onclick = function () { TMAssist.dicter(m, function (x) { t.value = (t.value ? t.value + ' ' : '') + x; }); }; else m.remove();
   }
+  function choisirStyle(id) {
+    var i = M.styles.indexOf(id);
+    if (i >= 0) M.styles.splice(i, 1); else if (M.styles.length < STYLES_MAX) M.styles.push(id); else E.toast(STYLES_MAX + ' styles au plus à la fois : retire d’abord un style choisi.');
+  }
+  // Point 538 : nom du style de l'illustration posée. Inconnu (image importée) : Claude le donne une fois, à l'ouverture de « Modifier
+  // l'illustration » ; il est gardé avec l'image (champ facultatif _artStyle).
+  var nomme = {};
+  function nomStyle(l) { return (l && l._artStyle) || ''; }
+  // Une image déposée est gardée en canvas, sans adresse : une copie réduite en tient lieu.
+  function adresse(l) {
+    var im = l && typeof userImageList !== 'undefined' ? userImageList[l.iNum] : null; if (!im) return '';
+    if (im.src) return im.src;
+    if (!im._petite) { try { im._petite = TMFinitions.reduite(im, 512); } catch (e) { console.warn('[TM] image à nommer :', e); return ''; } }
+    return im._petite;
+  }
+  function chercherNom(l) {
+    var k = l && !l._artStyle ? adresse(l) : '';
+    if (!k || nomme[k] || !lsGet(TMImport.shared.lsKey)) return;
+    nomme[k] = 'encours';
+    TMFinitions.nommer(k).then(function (n) { nomme[k] = 'fait'; if (n && !l._artStyle) l._artStyle = n; }, function () { nomme[k] = 'fait'; }).then(function () { sigs = {}; maj(); });
+  }
+  function enRecherche(l) { return !!l && !l._artStyle && nomme[adresse(l)] === 'encours'; }
   function retenir(it) {
     var id = carteId(), l = essais[id] || (essais[id] = []);
     if (it && !l.some(function (x) { return x.url === it.url; })) l.push(it);
-    while (l.length > 4) l.shift();
+    while (l.length > ESSAIS_MAX) l.shift();
   }
   function poserEssai(it) {
     lesEssais().forEach(TMAtelier.noterCadrage);
@@ -226,12 +250,13 @@
   function modifier() {
     var t = el('zr-modif-txt'), txt = t.value.trim(), id = carteId();
     if (M.enCours) return;
-    M.err = !txt && !M.style ? 'Dis d’abord ce que tu veux changer, ou choisis un style.' : '';
+    M.err = !txt && !M.styles.length ? 'Dis d’abord ce que tu veux changer, ou choisis un style.' : '';
     if (M.err) { sigs = {}; maj(); return; }
     M.enCours = id;
-    TMAtelier.retoucherCarte({ texte: txt, style: M.style, zero: M.zero }).then(function (r) {
-      if (carteId() !== id) { essais[id] = (essais[id] || []).concat(r.avant || [], r.apres).filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(-4); E.toast('L’image modifiée est prête : elle t’attend dans « Modifier l’illustration » de l’autre carte.'); return; }
-      retenir(r.avant); retenir(r.apres); poserEssai(r.apres);
+    TMAtelier.retoucherCarte({ texte: txt, styles: M.styles.slice(), zero: M.zero }).then(function (r) {
+      if (carteId() !== id) { essais[id] = (essais[id] || []).concat(r.avant || [], r.toutes).filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(-ESSAIS_MAX); E.toast('L’image modifiée est prête : elle t’attend dans « Modifier l’illustration » de l’autre carte.'); return; }
+      retenir(r.avant); r.toutes.forEach(retenir); poserEssai(r.apres); M.err = r.manque;
+      if (r.toutes.length > 1) E.toast(r.toutes.length + ' images prêtes, une par style : la première est sur la carte, clique sur les autres pour les comparer.');
       if (t.value.trim() === txt) t.value = '';
     }).catch(function (e) { M.err = (e && e.message) || String(e); }).then(function () { M.enCours = null; sigs = {}; maj(); });
     maj();
@@ -244,7 +269,7 @@
     M.enCours = id; M.affine = true; affErr = '';
     TMAtelier.affinerCarte(qualite).then(function (r) {
       r.apres.de = r.avant.url;
-      if (carteId() !== id) { essais[id] = (essais[id] || []).concat(r.avant, r.apres).filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(-4); E.toast('La version finie est prête : elle t’attend dans « Modifier l’illustration » de l’autre carte.'); return; }
+      if (carteId() !== id) { essais[id] = (essais[id] || []).concat(r.avant, r.apres).filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(-ESSAIS_MAX); E.toast('La version finie est prête : elle t’attend dans « Modifier l’illustration » de l’autre carte.'); return; }
       retenir(r.avant); retenir(r.apres); poserEssai(r.apres);
     }).catch(function (e) { affErr = (e && e.message) || String(e); }).then(function () { M.enCours = null; M.affine = false; sigs = {}; maj(); document.dispatchEvent(new CustomEvent('tm-affiner')); });
     maj(); document.dispatchEvent(new CustomEvent('tm-affiner'));
@@ -267,14 +292,15 @@
     p.querySelectorAll('[data-zr="modif-mode"]').forEach(function (b) { var z1 = b.getAttribute('data-v') === '1'; b.classList.toggle('on', z1 === zero); b.disabled = !z1 && !l; });
     var t = el('zr-modif-txt'), ph = zero ? 'Décris l’image que tu veux' : 'Dis ce que tu veux changer : « ajoute un rover au loin »'; if (t.placeholder !== ph) t.placeholder = ph;
     var g = q('[data-zr="modif-go"]'); g.disabled = !!M.enCours; g.classList.toggle('tm-paye', !M.enCours);
-    ecrire(g, M.enCours ? '<span class="as-spin"></span>Image en cours (20 secondes)…' : (zero ? 'Dessiner la nouvelle image' : 'Modifier l’image') + A.coutImg(1, false, !zero && !l._brouillon && l._artPrompt ? 'medium' : 'low'));
+    var ns = M.styles.length || 1; chercherNom(l);
+    ecrire(g, M.enCours ? '<span class="as-spin"></span>Image en cours (20 secondes)…' : (ns > 1 ? (zero ? 'Dessiner ' + ns + ' images, une par style' : 'Modifier l’image dans ' + ns + ' styles') : zero ? 'Dessiner la nouvelle image' : 'Modifier l’image') + A.coutImg(ns, false, !zero && !l._brouillon && l._artPrompt ? 'medium' : 'low'));
     ecrire(el('zr-modif-etat'), M.err ? '<div class="zr-err">' + esc(M.err) + '</div>' : '');
-    ecrire(el('zr-modif-sty'), M.style ? esc(A.styleName(M.style)) : zero ? 'libre' : 'celui de l’image');
+    ecrire(el('zr-modif-sty'), M.styles.length ? M.styles.map(function (x) { return esc(A.styleName(x)); }).join(', ') : zero ? 'libre' : 'celui de l’image' + (nomStyle(l) ? ' (' + esc(nomStyle(l)) + ')' : enRecherche(l) ? ' (Claude cherche son nom…)' : ''));
     var es = lesEssais();
-    ecrire(el('zr-essais'), es.length > 1 ? '<div class="zr-alv">Dernières images essayées : un clic la remet sur la carte</div><div class="zr-essais-l">' + es.map(function (x, i) { return '<button type="button" class="zr-essai' + (l && l._atlId === x.id ? ' on' : '') + '" data-zr="modif-essai" data-i="' + i + '" title="' + esc(x.fr || '') + '"><img src="' + x.url + '" alt=""></button>'; }).join('') + '</div>' : '');
+    ecrire(el('zr-essais'), es.length > 1 ? '<div class="zr-alv">Dernières images essayées : un clic la remet sur la carte</div><div class="zr-essais-l">' + es.map(function (x, i) { return '<button type="button" class="zr-essai' + (l && l._atlId === x.id ? ' on' : '') + '" data-zr="modif-essai" data-i="' + i + '" title="' + esc(x.fr || '') + '"><img src="' + x.url + '" alt=""><span>' + esc(A.nomDuStyle(x) || 'Image d’avant') + '</span></button>'; }).join('') + '</div>' : '');
     var s = el('zr-styles');
     if (!s._h) { ecrire(s, A.stylesParFamille().map(function (f) { return '<div class="zr-fam">' + esc(f.nom) + '</div><div class="zr-vgs">' + f.styles.map(function (st) { return '<button type="button" class="zr-vg" data-zr="modif-style" data-v="' + st[2] + '" title="' + esc(st[0]) + '">' + A.vignetteHtml(st) + '<span>' + esc(st[0]) + '</span></button>'; }).join('') + '</div>'; }).join('')); }
-    s.querySelectorAll('.zr-vg').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === M.style); });
+    s.querySelectorAll('.zr-vg').forEach(function (b) { var on = M.styles.indexOf(b.getAttribute('data-v')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   }
   function regler(k, v) {
     var l = art(); if (!l) return;
@@ -305,6 +331,9 @@
     ecrire(q('[data-zr="modif"]'), M.enCours ? '<span class="as-spin"></span>Image en cours…' : 'Modifier l’illustration');
     q('[data-zr="modif"]').disabled = M.affine;
     var af = q('.zr-affiner'), po = el('opt-panneau'), ha = po && !po.classList.contains('cache') ? '' : affinerBloc(); ecrire(af, ha); af.classList.toggle('cache', !ha);
+    // Points 535 et 538 : style de l'illustration posée et son pouce (déjà dans le panneau « Optimisation de la carte » quand il est ouvert).
+    var zs = q('.zr-style'), gen = l && (l._artIdea || l._artStyle), os = window.TMOptim && TMOptim.etat(), vuLa = po && !po.classList.contains('cache') && os && os.actif && !os.validee && os.pos >= 0;
+    ecrire(zs, gen && !vuLa ? '<span>' + (nomStyle(l) ? 'Style graphique : <b>' + esc(nomStyle(l)) + '</b>' : 'Cette illustration') + '</span>' + TMPouces.html(TMPouces.image(l._artIdea, nomStyle(l))) : ''); zs.classList.toggle('cache', !gen || !!vuLa);
     q('[data-zr="origine"]').classList.toggle('cache', !(window.TMOrigine && TMOrigine.lire() && !TMOrigine.posee()));
     var i = el('zr-idee'), v = R().idee(); if (document.activeElement !== i && i.value !== v) i.value = v;
   }
@@ -380,10 +409,11 @@
       (occ ? '<span class="as-spin"></span>' : '<button type="button" class="as-btn tm-paye" data-zr="encore">' + titreBouton(k, l.length) + R().cout(k) + '</button>') +
       '<button type="button" class="as-btn alt" data-zr="fermer" title="Fermer la liste (les propositions restent)">✕</button></div>';
     if (k === 'i') h += '<div class="zr-imgs">' + l.slice(0, 4).map(function (x, i) {
-      return '<button type="button" class="zr-img' + (choisi.i === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '"' + (x.url ? '' : ' disabled') + ' title="' + esc(x.fr || '') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' + (x.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') : '<div class="zr-att">' + (x.err ? esc(x.err) : '<span class="as-spin big"></span>') + '</div>') + '<span class="lg">' + esc(x.fr || R().styleName(x.style)) + '</span></button>';
+      var ns = R().styleName(x.style);
+      return '<div class="zr-case"><button type="button" class="zr-img' + (choisi.i === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '"' + (x.url ? '' : ' disabled') + ' title="' + esc(x.fr || '') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' + (x.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') : '<div class="zr-att">' + (x.err ? esc(x.err) : '<span class="as-spin big"></span>') + '</div>') + '<span class="lg">' + esc(x.fr || ns) + '</span>' + (x.url ? '<span class="lg sty">' + esc(ns) + '</span>' : '') + '</button>' + (x.url ? TMPouces.html(TMPouces.image(x.fr, ns)) : '') + '</div>';
     }).join('') + '</div>';
     else h += '<div class="zr-liste">' + l.map(function (x, i) {
-      return '<button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + '</button>';
+      return '<div class="zr-ligne"><button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + '</button>' + TMPouces.html({ k: k, c: x.t }) + '</div>';
     }).join('') + '</div>';
     if (m.m && (occ || m.err || !l.length)) h += '<div class="' + (m.err ? 'zr-err' : 'zr-alv') + '">' + esc(m.m) + '</div>';
     // Point 297 : consigne sous les propositions ; le texte tapé et le curseur survivent quand la liste est redessinée.

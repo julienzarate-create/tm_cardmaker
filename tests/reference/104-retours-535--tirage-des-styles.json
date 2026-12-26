@@ -1,0 +1,13 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "aime": true,
+  "doublons": 0,
+  "libre": {
+   "consigne": "cut paper",
+   "nom": "Papier découpé"
+  },
+  "refuse": true,
+  "sortis": true
+ }
+}

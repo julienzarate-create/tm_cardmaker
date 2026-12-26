@@ -1,0 +1,33 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bouton": [
+   "Modifier l’image",
+   "Modifier l’image dans 2 styles"
+  ],
+  "dansLeRaw": 1,
+  "demandes": 2,
+  "deuxieme": [
+   2,
+   true
+  ],
+  "garde": "Peinture à l’huile",
+  "images": [
+   "Peinture à l’huile",
+   true,
+   true,
+   1,
+   true,
+   true
+  ],
+  "maximum": 4,
+  "nomme": "celui de l’image (Peinture à l’huile)",
+  "pouce": [
+   [
+    "i",
+    1,
+    true
+   ]
+  ]
+ }
+}

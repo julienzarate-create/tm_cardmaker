@@ -7,7 +7,8 @@
 //   - cartes-officielles.csv (hors dépôt) : le texte des cartes, où sont lus production, gains, crans, attaques… ;
 //   - equilibrage/cartes_officielles.js : éléments repérés de chaque carte.
 // Une référence = Base + Ère des corporations + Prélude + 4 promos d'origine (219 cartes), plus des extensions. Les 32 combinaisons possibles de
-// Vénus, Colonies, Turmoil, Prélude 2 et Promo sont toutes calculées : elles donnent les fourchettes (points 435 et 444).
+// Vénus, Colonies, Turmoil, Prélude 2 et Promo sont toutes calculées : elles donnent les fourchettes (points 435 et 444). Point 542 : les mêmes 32
+// sans le jeu de base (« b » à la fin de la clé), sans l'Ère des corporations (« e »), et sans les deux (« be ») : 128 en tout.
 'use strict';
 const fs = require('fs'), path = require('path');
 const csvPath = process.argv[2];
@@ -165,9 +166,9 @@ const PROD6 = ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'], 
 const CARTES = rows.map((r) => ({ r, c: features(r) }));
 // Cartes d'une combinaison d'extensions (lettres de EXT). Sans Vénus (431) : une carte des autres boîtes dont Vénus est le seul badge est laissée de
 // côté ; si elle a un autre badge, elle reste, sans son badge Vénus ni ses crans de Vénus.
-function cartesDe(lettres, sansEre) {
+function cartesDe(lettres, sansEre, sansBase) {
   const ext = BASE.concat(lettres.map((l) => EXT[l])), venus = lettres.indexOf('V') >= 0;
-  let l = CARTES.filter((x) => (ext.indexOf(x.r.extension) >= 0 || x.r.origine) && !(sansEre && x.r.extension === 'Ère des corporations')).map((x) => x.c);
+  let l = CARTES.filter((x) => (ext.indexOf(x.r.extension) >= 0 || x.r.origine) && !(sansEre && x.r.extension === 'Ère des corporations') && !(sansBase && x.r.extension === 'Jeu de base')).map((x) => x.c);
   if (!venus) l = l.filter((c) => c.tags.indexOf('venus') < 0 || c.tags.some((t) => t !== 'venus' && t !== 'event'))
     .map((c) => (c.tags.indexOf('venus') < 0 && !c.j.venus ? c : Object.assign({}, c, { tags: c.tags.filter((t) => t !== 'venus'), j: Object.assign({}, c.j, { venus: 0 }), crans: c.crans - c.j.venus })));
   return l;
@@ -229,22 +230,24 @@ if (process.env.DETAIL) CARTES.forEach(({ r, c }) => { const j = c.j; console.lo
 // Une seule référence (mode strict) : les quatre du menu, avec les chiffres « boîtes » de toutes les extensions.
 const out = {}, toutesBoites = boites(cartesDe(LETTRES, true));
 [['bp', []], ['bv', ['V']], ['bc', ['C']], ['tous', ['V', 'C']]].forEach((q) => { out[q[0]] = calculer(cartesDe(q[1])); out[q[0]].boites = toutesBoites; });
-// Les 32 combinaisons, rangées serrées : cles = chemin de chaque nombre, valeurs[lettres] = les nombres dans le même ordre (null = sans objet).
+// Toutes les combinaisons, rangées serrées : cles = chemin de chaque nombre, valeurs[lettres] = les nombres dans le même ordre (null = sans objet).
 const combos = { cles: [], valeurs: {} };
 function aplatir(o, chemin, fn) { Object.keys(o).forEach((k) => { const c = chemin ? chemin + '/' + k : k; if (o[k] && typeof o[k] === 'object') aplatir(o[k], c, fn); else fn(c, o[k]); }); }
-for (let m = 0; m < 1 << LETTRES.length; m++) {
-  const l = LETTRES.filter((x, i) => m & (1 << i)), o = calculer(cartesDe(l)), v = []; o.boites = boites(cartesDe(l, true));
-  aplatir(o, '', (c, x) => { if (!m) combos.cles.push(c); else if (combos.cles[v.length] !== c) throw new Error('ordre des nombres : ' + c); v.push(x); });
-  combos.valeurs[l.join('')] = v;
-}
+const MIN_BOITES = 40;   // coût et production par badge : trop peu de cartes sans le jeu de base, il est alors compté quand même
+['', 'b', 'e', 'be'].forEach((sans) => { for (let m = 0; m < 1 << LETTRES.length; m++) {
+  const l = LETTRES.filter((x, i) => m & (1 << i)), sb = sans.indexOf('b') >= 0, o = calculer(cartesDe(l, sans.indexOf('e') >= 0, sb)), v = [], B = cartesDe(l, true, sb);
+  o.boites = boites(B.length < MIN_BOITES ? cartesDe(l, true) : B);
+  aplatir(o, '', (c, x) => { if (!combos.valeurs['']) combos.cles.push(c); else if (combos.cles[v.length] !== c) throw new Error('ordre des nombres : ' + c); v.push(x); });
+  combos.valeurs[l.join('') + sans] = v;
+} });
 const js = '// FICHIER FABRIQUÉ par tests/outils/reference-serie.js (ne pas modifier à la main) : référence officielle de « Analyser la série ».\n' +
-  '// Cartes projet seulement (vertes, bleues, rouges). Toujours comptés : Base, Ère des corporations, Prélude et les 4 promos d’origine (219 cartes).\n' +
+  '// Cartes projet seulement (vertes, bleues, rouges). Comptés d’office : Base, Ère des corporations, Prélude et les 4 promos d’origine (219 cartes).\n' +
   '// TM_REFERENCE_SERIE : une seule référence (bp ; bv = + Vénus ; bc = + Colonies ; tous = + Vénus et Colonies). Pourcentages en %. badges = nombre de\n' +
   '// cartes par badge ; crans = crans de paramètres globaux posés en jouant la carte, params = par carte ; retire = ce qui est retiré aux autres ;\n' +
   '// production, gains, pose, tuiles… en % des cartes ; pvMoyen = PV fixes par carte ; pvTotal = avec l’estimation des PV « par quelque chose » ;\n' +
   '// pioches = ce qui fait piocher ; boites = coût moyen par badge, prérequis Science et production nette par carte sur ' + toutesBoites.n + ' cartes (sans Ère des corporations).\n' +
   '// TM_REFERENCE_COMBOS (points 435 et 444) : les mêmes nombres pour chaque combinaison de V (Vénus), C (Colonies), T (Turmoil), D (Prélude 2) et\n' +
-  '// P (Promo). cles = chemin de chaque nombre, valeurs = les nombres dans le même ordre ; null = aucune carte de ce genre.\n' +
+  '// P (Promo) ; « b » à la fin = sans le jeu de base, « e » = sans l’Ère des corporations (point 542). cles = chemin de chaque nombre, valeurs = les nombres dans le même ordre ; null = aucune carte de ce genre.\n' +
   'window.TM_REFERENCE_SERIE = ' + JSON.stringify(out, null, 1).replace(/\n\s*/g, ' ') + ';\n' +
   'window.TM_REFERENCE_COMBOS = { "cles": ' + JSON.stringify(combos.cles) + ',\n "valeurs": {\n' + Object.keys(combos.valeurs).map((k) => '  "' + k + '": ' + JSON.stringify(combos.valeurs[k])).join(',\n') + '\n } };\n';
 fs.writeFileSync(path.join(__dirname, '../../equilibrage/reference-serie.js'), js);

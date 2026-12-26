@@ -123,6 +123,10 @@ E.useArtCanvas = function (c, name) {
   var id = TMImport.placeArt(c, E.templateName(), name || ART_DROP_NAME, "entiere");
   if (!id) { toast("Ce modèle de carte n’a pas de zone de dessin connue."); return null; }
   if (L(id)) L(id)._art = true;
+  // Point 541 : cadrage automatique (taille d'après la forme de l'image, centrée) tant que l'image n'est pas déplacée à la main.
+  if (L(id) && vertical() && E.cadrerSujet) { var im = L(id); im._cadreAuto = [im.x, im.y, im.width, im.height]; E.cadrerSujet(im); }
+  // Journal du 26 décembre (solution 3) : lumière de départ calculée sur l'image (« Réglage auto ») ; « Zéro » l'annule.
+  if (L(id) && !L(id)._lum && window.TMFinitions) TMFinitions.reglageAuto(L(id));
   orderGradients();
   drawProject(); saveToHistory();
   var d = artDpi(L(id)), n = d !== null ? dpiNiveau(d) : null;

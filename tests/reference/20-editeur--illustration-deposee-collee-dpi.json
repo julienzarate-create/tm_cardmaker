@@ -4,7 +4,7 @@
   "colle": [
    "illustration déposée",
    76,
-   163,
+   150,
    675,
    506,
    0,
@@ -17,7 +17,7 @@
   "depose": [
    "illustration déposée",
    76,
-   191,
+   178,
    675,
    450,
    0,
@@ -48,10 +48,14 @@
       "_art": true,
       "_cadreAuto": [
        76,
-       163,
+       150,
        675,
        506
       ],
+      "_lum": {
+       "c": 20,
+       "l": 15
+      },
       "alpha": 100,
       "filename": "illustration déposée",
       "height": 506,
@@ -64,7 +68,7 @@
       "type": "userFile",
       "width": 675,
       "x": 76,
-      "y": 163
+      "y": 150
      },
      "id": "dragdropdiv10",
      "nom": "Local:illustration déposée"

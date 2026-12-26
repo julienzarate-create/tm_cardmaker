@@ -59,10 +59,10 @@
 // Points 427 à 448 (25 décembre) :
 //   - la base officielle vient du tableur validé par Julien (tests/outils/cartes-officielles-tableur.tsv), plus de son ancien tableau de badges ;
 //   - « Fourchette : oui » (d'office) : chaque statistique officielle est une fourchette, du plus bas au plus haut chiffre des combinaisons des
-//     extensions cochées (Vénus, Colonies, Turmoil, Prélude 2, Promo). Jauge : bande claire entre deux traits blancs, vert de chaque côté ;
+//     extensions cochées (Vénus, Colonies, Turmoil, Prélude 2, Promo ; 542 : Jeu de base et Ère des Corporations, cochées d'office). Jauge : bande claire entre deux traits blancs, vert de chaque côté ;
 //   - « Fourchette : non » : une seule référence, choisie dans l'ancien menu, un seul trait blanc ;
 //   - sous le curseur : paliers et phrase vivante ; « limite : 1,5 carte » sur les lignes que le curseur ne resserre plus ; deux aides.
-//   Réglages du navigateur en plus : tm_serie_fourchette (1 ou 0), tm_serie_extensions (lettres cochées, « - » = aucune), tm_serie_reference.
+//   Réglages du navigateur en plus : tm_serie_fourchette (1 ou 0), tm_serie_extensions (lettres cochées, « - » = aucune ; b, e = Jeu de base, Ère décochée), tm_serie_reference.
 // Points 450 à 474 (25 décembre) : ils remplacent ce qui est dit plus haut là où ils diffèrent.
 //   - ▼ à côté du Mode expert abaisse la fenêtre (le filtre de la bande reste), petit onglet ▲ en bas de l'écran pour la remonter ; plus de « PV par carte » ;
 //   - Vue simplifiée : une ligne « dont » hors du vert reste visible même si sa ligne mère est dans le vert (la mère est alors grisée au-dessus) ;
@@ -102,11 +102,17 @@
   // 482 : une ligne par case.
   var BULLE_EXT = { V: 'Coche si ta série utilise des badges Vénus ou des cartes qui montent Vénus.', C: 'Coche si ta série utilise des colonies, des flottes commerciales ou des flotteurs.', T: 'Coche si ta série utilise des délégués ou des partis.',
     D: 'Coche si ta série se joue avec les cartes de la boîte Prélude 2.', P: 'Coche si ta série se joue avec les cartes Promo.' };
+  // 542 : Jeu de base et Ère des Corporations, cochées d'office ; on garde seulement leur lettre DÉCOCHÉE (b, e) : les anciens réglages restent bons.
+  var SOCLE = [['b', 'Jeu de base', 'Les 137 cartes du jeu de base. Décoche si ta série n’a pas à leur ressembler.'], ['e', 'Ère des Corporations', 'Les 71 cartes de l’Ère des Corporations. Décoche si ta série n’a pas à leur ressembler.']];
   var EXTENSIONS = [['V', 'Vénus'], ['C', 'Colonies'], ['T', 'Turmoil'], ['D', 'Prélude 2'], ['P', 'Promo']], LS_FOURCH = 'tm_serie_fourchette', LS_EXT = 'tm_serie_extensions', LS_REF = 'tm_serie_reference';
   function fourchetteOn() { return S.fourchette !== null ? S.fourchette : lsGet(LS_FOURCH) !== '0'; }
   function setFourchette(v) { S.fourchette = !!v; lsSet(LS_FOURCH, v ? '1' : '0'); }
-  function lettres() { var v = S.ext !== null ? S.ext : lsGet(LS_EXT); return EXTENSIONS.map(function (e) { return e[0]; }).filter(function (l) { return !v || v.indexOf(l) >= 0; }).join(''); }
-  function cocherExtension(l, oui) { var v = EXTENSIONS.map(function (e) { return e[0]; }).filter(function (x) { return x === l ? oui : lettres().indexOf(x) >= 0; }).join('') || '-'; S.ext = v; lsSet(LS_EXT, v); }
+  function lettres() { var v = S.ext !== null ? S.ext : lsGet(LS_EXT); return EXTENSIONS.map(function (e) { return e[0]; }).filter(function (l) { return !v || !/[A-Z-]/.test(v) || v.indexOf(l) >= 0; }).join('') + sansSocle(); }
+  function sansSocle() { var v = S.ext !== null ? S.ext : lsGet(LS_EXT); return SOCLE.map(function (e) { return e[0]; }).filter(function (l) { return !!v && v.indexOf(l) >= 0; }).join(''); }
+  function cocherExtension(l, oui) {
+    var sans = SOCLE.map(function (e) { return e[0]; }).filter(function (x) { return x === l ? !oui : sansSocle().indexOf(x) >= 0; }).join('');
+    var v = (EXTENSIONS.map(function (e) { return e[0]; }).filter(function (x) { return x === l ? oui : lettres().indexOf(x) >= 0; }).join('') || '-') + sans; S.ext = v; lsSet(LS_EXT, v);
+  }
   function refUnique() { var k = S.ref || lsGet(LS_REF); return REFS[k] ? k : 'bp'; }
   function setRefUnique(k) { S.ref = k; lsSet(LS_REF, k); }
   function cleRef() { return fourchetteOn() ? 'f:' + lettres() : refUnique(); }
@@ -610,7 +616,7 @@
     e.querySelector('.sr-aide-v').innerHTML = '<b class="' + VCL[m.verdict] + 'txt">' + (m.verdict === 'ok' ? 'OK' : esc(K().action(m) || (m.ecart > 0 ? 'Trop' : 'Pas assez'))) + '</b><small>vert de ' + fr1(m.vertMin) + ' à ' + fr1(m.vertMax) + ' %' + (m.limite ? ', limite : ' + limiteTxt(m) : '') + '</small>';
   }
   function htmlAideTol() {
-    var f = fourchetteOn() && lettres();
+    var f = fourchetteOn() && /[A-Z]/.test(lettres());
     return '<div class="sr-aide"><p>La tolérance est l’écart que tu acceptes avec les cartes officielles' + (f ? ', de chaque côté de la fourchette officielle' : '') + '. <b class="sr-oktxt">Vert</b> : écart de <b class="sr-aide-t"></b> au plus (et jamais moins d’une carte et demie). <b class="sr-warntxt">Orange</b> : jusqu’à 2,5 fois plus. <b class="sr-badtxt">Rouge</b> : au-delà. Bouge le curseur et regarde la zone verte.</p>' +
       '<p>Quel réglage choisir ? <b>1 à 3 %, clone officiel</b> : presque chaque carte compte. <b>5 %, fidèle</b> : très proche du jeu. <b>' + K().TOL + ' %, conseillé</b>. <b>15 à 20 %, libre</b> : au-dessus de 15 %, ta série peut se jouer très différemment du jeu officiel.</p>' +
       exemples(EXEMPLES).map(ligneAide).join('') + '<p class="sr-muted">' + (f ? 'Bande claire entre deux traits blancs = fourchette officielle, ou un seul trait blanc si elle est très étroite' : 'Trait blanc = valeur officielle') + ', pastille = ta série. « Limite : 1,5 carte » : le curseur ne resserre plus cette ligne, il y a trop peu de cartes de ce genre.</p></div>';
@@ -623,10 +629,10 @@
   }
   function htmlAideFourch() {
     var f = fourchetteOn(), l = exemples(EXEMPLES_F), noms = EXTENSIONS.filter(function (e) { return lettres().indexOf(e[0]) >= 0; }).map(function (e) { return e[1]; });
-    return '<div class="sr-aide sr-aide-f"><p>La fourchette est ce que le jeu officiel s’autorise lui-même. Ses chiffres changent selon les extensions : le site calcule chaque statistique pour toutes les combinaisons possibles des extensions cochées, puis garde le plus bas et le plus haut chiffre. Base, Ère des corporations et Prélude sont toujours comptés.</p>' +
+    return '<div class="sr-aide sr-aide-f"><p>La fourchette est ce que le jeu officiel s’autorise lui-même. Ses chiffres changent selon les extensions : le site calcule chaque statistique pour toutes les combinaisons possibles des extensions cochées, puis garde le plus bas et le plus haut chiffre. Jeu de base et Ère des Corporations sont cochés d’office : décochés, leurs cartes ne comptent plus du tout. Prélude est toujours compté.</p>' +
       (f && noms.length ? '<p>Les <b>deux traits blancs</b> sont ce plus bas et ce plus haut. Entre les deux, tout va bien : rien à corriger. Le <b class="sr-oktxt">vert</b> continue de chaque côté, selon ta tolérance.' + (l.length > 1 ? ' Exemple avec tes cases : ' + l.map(function (m) { return esc(nomSeul(m)) + ' ' + (m.min === m.max ? '' : 'de ') + entre(m, fr1) + ' %'; }).join(', ') + '.' : '') + '</p>' + l.map(ligneAide).join('')
         : '<p><b>En ce moment, ta série est comparée à une seule référence</b> : un seul trait blanc.' + (f ? ' Coche une ou plusieurs extensions pour retrouver une fourchette.' : ' Remets « Fourchette : oui » pour retrouver les deux traits.') + '</p>') +
-      '<p>' + exempleVenus() + '</p><p>Coche seulement les extensions que ta série utilise.</p><p>Pour être plus strict : mets « Fourchette : non » et choisis une seule référence. Si tu décoches toutes les extensions, ta série est comparée à Base + Prélude seulement.</p></div>';
+      '<p>' + exempleVenus() + '</p><p>Coche seulement les extensions que ta série utilise.</p><p>Pour être plus strict : mets « Fourchette : non » et choisis une seule référence. Si tu décoches toutes les extensions, il ne reste qu’une seule valeur, sans fourchette.</p></div>';
   }
   function majAide(refaire) {
     [['sr-aide-b', S.aide], ['sr-aide-fb', S.aideF]].forEach(function (x) { var b = $(x[0]); if (b) { b.classList.toggle('on', !!x[1]); b.setAttribute('aria-pressed', !!x[1]); } });
@@ -846,7 +852,7 @@
   function htmlBase(o) {
     var h = [], f = fourchetteOn(), l = lettres(), k = refUnique();
     h.push('<div class="sr-top sr-base"><button type="button" class="as-btn alt' + (f ? ' on' : '') + '" id="sr-fourch" aria-pressed="' + f + '" title="' + (f ? 'Passer au mode strict : une seule référence, un seul trait blanc' : 'Comparer à une fourchette : ce que le jeu officiel autorise selon les extensions') + '">Fourchette : ' + (f ? 'oui' : 'non') + '</button>' +
-      (f ? '<span>Extensions utilisées par ma série :</span>' + EXTENSIONS.map(function (e) { return '<label title="' + BULLE_EXT[e[0]] + '"><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) >= 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + '<span class="sr-muted">Base, Ère des corporations et Prélude toujours comptés.' + (l ? '' : ' Aucune extension cochée : valeur unique, très strict.') + '</span>'
+      (f ? '<span>Extensions utilisées par ma série :</span>' + SOCLE.map(function (e) { return '<label title="' + e[2] + '"><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) < 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + EXTENSIONS.map(function (e) { return '<label title="' + BULLE_EXT[e[0]] + '"><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) >= 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + '<span class="sr-muted">Prélude toujours compté.' + (/[A-Z]/.test(l) ? '' : ' Aucune extension cochée : valeur unique, très strict.') + (REF() && REF().n < 40 ? ' <b class="sr-warntxt">Il ne reste que ' + REF().n + ' cartes officielles : la comparaison ne veut plus dire grand-chose.</b>' : '') + '</span>'
         : '<label>Référence : <select id="sr-ref">' + Object.keys(REFS).map(function (x) { return '<option value="' + x + '"' + (k === x ? ' selected' : '') + '>' + REFS[x] + '</option>'; }).join('') + '</select></label>') +
       (o.R && o.N >= minCartes() ? '<button type="button" class="as-btn alt" id="sr-aide-fb" aria-pressed="false">? Comprendre la fourchette</button>' : '') + '</div>');
     if (!S.dock) h.push('<p class="sr-muted">Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.</p>');

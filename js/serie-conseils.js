@@ -81,11 +81,14 @@
     return (_combos[lettres] = o);
   }
   // Référence = la combinaison de tout ce qui est coché ; combos = toutes les combinaisons possibles, de rien de coché à tout coché.
+  // « b » et « e » à la fin des lettres (542) : sans le jeu de base, sans l'Ère des corporations ; ils valent pour toutes les combinaisons. Une
+  // combinaison de moins de 40 cartes ne dit rien du jeu officiel : elle n'élargit pas la fourchette.
   function fourchette(lettres) {
     if (_fourch[lettres]) return _fourch[lettres];
-    var R = combinaison(lettres), n = {}, l = String(lettres).split(''); if (!R) return null;
+    var R = combinaison(lettres), n = {}, sans = String(lettres).replace(/[A-Z]/g, ''), l = String(lettres).replace(/[a-z]/g, '').split(''); if (!R) return null;
     for (var k in R) n[k] = R[k];
-    n.combos = []; for (var m = 0; m < 1 << l.length; m++) n.combos.push(combinaison(l.filter(function (x, i) { return m & (1 << i); }).join('')));
+    n.combos = []; for (var m = 0; m < 1 << l.length; m++) n.combos.push(combinaison(l.filter(function (x, i) { return m & (1 << i); }).join('') + sans));
+    n.combos = n.combos.filter(function (c) { return c === R || c.n >= 40; });
     return (_fourch[lettres] = n);
   }
   // { statistique: [min, max] } sur toutes les combinaisons ; celles où la statistique n'a pas de sens (aucune carte de ce genre) sont sautées.
