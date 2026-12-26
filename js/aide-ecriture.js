@@ -232,7 +232,7 @@ function renderBalance(inp) {
     (inp.notes || []).forEach(function (n) { h += '<div class="as-muted">ℹ️ ' + esc(n) + '</div>'; });
   }
   if (nothing) h += ajoutsHtml();
-  if (!nothing) h += simsHtml(r);
+  if (!nothing) h += (window.TMSeriesExcel ? TMSeriesExcel.alertes('effet') : '') + simsHtml(r);
   h += expertHtml();
   var box = $('as-bal');
   box.innerHTML = h;
@@ -331,7 +331,7 @@ function simsHtml(r) {
   if (!list.length) return h + '<div class="as-muted">Aucune carte officielle proche pour l’instant.</div>';
   h += '<div class="as-sims">' + list.map(function (o, i) {
     var cc = o.c, price = cc.k === 'R' ? 'Prélude' : cc.c == null ? '?' : cc.k === 'C' ? cc.c + ' M€ de départ' : cc.c + ' M€';
-    var t = i && list[i - 1].groupe === o.groupe ? '' : '<div class="as-sims-t">' + (o.groupe === 'prix' ? 'Même prix et effet le plus proche' : list[0].groupe === 'prix' ? 'Effet très proche, autre prix' : 'Effet très proche') + '</div>';
+    var t = i && list[i - 1].groupe === o.groupe ? '' : '<div class="as-sims-t">' + (o.groupe === 'fan' ? 'Tes cartes (fichiers Excel)' : o.groupe === 'prix' ? 'Même prix et effet le plus proche' : list[0].groupe === 'prix' ? 'Effet très proche, autre prix' : 'Effet très proche') + '</div>';
     return t + '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + (o.plus ? ' · ' + o.plus : '') + '</span></div>';
   }).join('') + '</div>';
   return h + '<div class="as-muted">Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).</div>';
@@ -654,6 +654,7 @@ function renderWriting() {
     '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '1 nom' : '1 titre')) + (busy.t1 ? '' : cout('titres', 1, ['unSeul', 'titres'])) + '</button></div>';
   // Point 145 : la liste des titres seule (ni explication ni angle).
   h += revoirHtml('t') + propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.f ? '<span class="as-flav as-flav-t">' + esc(x.f) + '</span>' : ''); }) + consigneHtml('t');
+  if (window.TMSeriesExcel) h += TMSeriesExcel.alertes('titre');   // point 533 : titre déjà pris dans un fichier Excel branché
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';

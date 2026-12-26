@@ -866,10 +866,12 @@
     }
     var d = document.createElement('div'); d.id = 'ligne-export-serie'; d.style.display = 'none';
     d.innerHTML = '<button type="button" class="btn btn-g" id="btn-export-serie" title="Toutes les cartes de la série en cours, d’un coup : les images (600 DPI) dans un dossier, les RAW dans un autre. Tu peux continuer à travailler pendant ce temps">Enregistrer toutes les cartes de la série</button>' +
+      '<button type="button" class="btn btn-g" id="btn-serie-excel" title="Un tableau Excel avec une ligne par carte : numéro, titre, coût, badges, prérequis, textes, production, PV, ambiance. À donner à une IA, ou à recharger dans « Analyser une série »">Exporter l’Excel</button>' +
       '<button type="button" class="btn btn-g" id="btn-serie-renum" title="Renumérote 1, 2, 3… dans l’ordre de la bande (après confirmation)">Renuméroter la série</button>' +
       '<div class="sb-trou" id="serie-trous" style="display:none"></div>';
     var bl = $('num-bloc'); bl.appendChild(d);
     $('btn-export-serie').onclick = function () { enregistrerToute(); };
+    $('btn-serie-excel').onclick = function () { var c = window.TMNum ? TMNum.etat().serie : ''; if (c) Promise.resolve(C().enregistrer(true)).then(function () { return TMSeriesExcel.exporter(c); }); };
     $('btn-serie-renum').onclick = function () { renumeroter(); };
     return true;
   }
