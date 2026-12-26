@@ -13,6 +13,7 @@
 //     cliquant sur un badge ou une ligne en écart, tri par coût, nombre de badges, écart d'équilibrage ; recharger une carte
 //     modifiée (même série et numéro, ou même nom de fichier) la remplace ;
 //   - environ dix solutions réellement différentes, chiffrées, classées par effort (points 174 et 176) ;
+//   - points 533 et 552 : séries du site à cocher, fichiers Excel branchés comme extensions de comparaison (js/series-excel.js) ;
 // La carte en cours n'est jamais modifiée : chaque RAW est lu dans une liste de calques à part, le temps du calcul.
 // Points 178 à 183 (15 décembre, après la PR 54) :
 //   - IMAGES de cartes en plus des RAW (mélange possible) : lues par js/reconnaissance-image.js (TMReco), 100 % local, sans IA ;
@@ -91,7 +92,8 @@
 
   function K() { return window.TMSerieConseils; }   // les calculs : js/serie-conseils.js
   // filtres : statistiques ou solutions choisies (345) ; coches : solutions cochées (347) ; modifs : version lue de chaque carte.
-  var S = { ref: '', fourchette: null, ext: null, cartes: [], filtres: [], coches: {}, modifs: {}, ouverts: {}, reduit: false, tri: 'nom', msg: '', aide: false, aideF: false, idee: null, tol: 0 };
+  // series, choix : séries du site et coches (552) ; cherche : mots cherchés ; dbl : doublons affichés (533).
+  var S = { ref: '', fourchette: null, ext: null, series: null, choix: {}, cherche: '', dbl: '', cartes: [], filtres: [], coches: {}, modifs: {}, ouverts: {}, reduit: false, tri: 'nom', msg: '', aide: false, aideF: false, idee: null, tol: 0 };
   // Points 99 à 107 (habillage 6) : minimum de cartes, version simple par défaut (« Version expert » retenue), lignes cliquables.
   var MIN_CARTES = 20, LS_EXPERT = 'tm_serie_expert';
   function minCartes() { return window.TM_TEST_MIN_SERIE || MIN_CARTES; }   // les essais automatiques baissent le seuil
@@ -115,9 +117,13 @@
   }
   function refUnique() { var k = S.ref || lsGet(LS_REF); return REFS[k] ? k : 'bp'; }
   function setRefUnique(k) { S.ref = k; lsSet(LS_REF, k); }
-  function cleRef() { return fourchetteOn() ? 'f:' + lettres() : refUnique(); }
-  function REF() { return (fourchetteOn() ? K().fourchette(lettres()) : (window.TM_REFERENCE_SERIE || {})[refUnique()]) || null; }
-  function avecVenus() { return fourchetteOn() ? lettres().indexOf('V') >= 0 : /^(bv|tous)$/.test(refUnique()); }
+  // Points 533 et 552 : les fichiers Excel cochés (js/series-excel.js) s'ajoutent à la référence officielle.
+  function XL() { return window.TMSeriesExcel; }
+  function branchees() { return XL() ? XL().branchees() : []; }
+  function cleExcel() { var l = branchees(); return l.length ? '+' + XL().version() + ':' + l.map(function (x) { return x.id; }).join(',') : ''; }
+  function cleRef() { return (fourchetteOn() ? 'f:' + lettres() : refUnique()) + cleExcel(); }
+  function REF() { return K().brancher((fourchetteOn() ? K().fourchette(lettres()) : (window.TM_REFERENCE_SERIE || {})[refUnique()]) || null, branchees(), cleRef()); }
+  function avecVenus() { return branchees().some(function (x) { return x.cartes.some(function (c) { return c.tags.indexOf('venus') >= 0 || c.params && c.params.venus > 0; }); }) || (fourchetteOn() ? lettres().indexOf('V') >= 0 : /^(bv|tous)$/.test(refUnique())); }
 
   // ---------- Lecture d'un fichier RAW (même lecture que « 📂 Charger un projet ») ----------
   function lireRaw(fichier) {
@@ -286,6 +292,20 @@
       return out;
     });
   }
+  // Point 533 : une carte lue en entier, pour l'Excel, la recherche et les doublons : { ev, effets, description, ambiance, prerequis, pv, x }.
+  // x : ce que fait la carte, écrit comme dans la base officielle (TMBalance.features).
+  function fiche(couches) {
+    var cv = convertir(couches), ev = evaluerSur(cv.couches);
+    return dansBacASable(cv.couches, function () {
+      var t = TMErgo.cardTexts(), r = TMErgo.balanceInput().r, q = r.requirement || {}, libre = reqTextLayer(), o = { ev: ev, effets: t.effects, description: aPlat(t.description), ambiance: aPlat(t.flavor), prerequis: '', pv: '', x: [] };
+      try { o.x = Object.keys(TMBalance.features(r)); } catch (e) { console.warn('[TM]', e); }
+      if (q.kind && q.kind !== 'none') o.prerequis = q.label || '';
+      if (!o.prerequis && libre) o.prerequis = aPlat(libre.data);
+      try { if (vpLayer() && vpIcons()[0]) o.pv = aPlat(vpSentence()); } catch (e) { console.warn('[TM]', e); }
+      return o;
+    });
+  }
+  function aPlat(t) { return String(t || '').replace(/\s+/g, ' ').trim().replace(/^\(([^()]*)\)$/, '$1'); }
   // 465 : statistiques dont Julien a sorti cette carte : { id: 1 }.
   function horsCompte(couches) { var b = couches.filter(function (l) { return l && l.type === 'base'; })[0], h = {}; if (b && Array.isArray(b._horsCompte)) b._horsCompte.forEach(function (id) { h[id] = 1; }); return h; }
   function evaluerSur(couches) {
@@ -842,25 +862,29 @@
   function htmlTete(o) {
     var ex = expert(), h = [], assez = o.R && o.N >= minCartes();
     h.push('<div class="sr-top">' + (S.dock ? '<span>Série <b>' + esc(S.dock.code) + '</b>, ' + pl(o.N, 'carte') + '</span>' : '') +
-      (S.dock ? '' : '<button class="btn btn-p" type="button" id="sr-add">📂 Ajouter des fichiers (RAW ou images)</button>' + (S.cartes.length ? '<button class="btn btn-g" type="button" id="sr-vider">🗑 Tout retirer</button>' : '')) +
-      '<input type="file" id="sr-files" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple style="display:none">' +
+      '<button class="btn ' + (S.dock ? 'btn-g' : 'btn-p') + '" type="button" id="sr-add" title="Un fichier fait par « Exporter l’Excel » (onglet Fichier). Il devient une extension à cocher : ta série lui est comparée, et ses cartes servent à repérer les doublons">Ajouter le fichier Excel</button>' + (!S.dock && S.cartes.length ? '<button class="btn btn-g" type="button" id="sr-vider">🗑 Tout retirer</button>' : '') +
+      '<input type="file" id="sr-files" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple style="display:none">' +
       (assez ? '<div class="sr-curseur"><label title="Écart accepté avec les cartes officielles. À gauche : très sévère, plus de cartes à corriger. À droite : large.">Tolérance <input type="range" id="sr-tol" min="' + TOL_MIN + '" max="' + TOL_MAX + '" step="1" value="' + tolPct() + '"><b id="sr-tol-v">' + tolPct() + ' %</b></label><div class="sr-paliers" aria-hidden="true">' + PALIERS.map(function (p) { return '<span style="left:' + p[2] + '%">' + p[1] + '</span>'; }).join('') + '</div></div><button type="button" class="as-btn alt' + (S.aide ? ' on' : '') + '" id="sr-aide-b" aria-pressed="' + S.aide + '">? Comprendre la tolérance</button>' : '') +
       (assez ? '<button type="button" class="as-btn alt tm-expert' + (ex ? ' on' : '') + '" id="sr-expert" aria-pressed="' + ex + '" title="' + (ex ? 'Revenir à l’essentiel' : 'Tous les détails : chiffres, « dont », PV, production, coût par badge, actions, tuiles, listes') + '">' + (ex ? 'Mode expert : activé' : 'Mode expert : désactivé') + '</button>' : '') + (S.dock ? '<button type="button" class="as-btn alt" id="sr-baisser" title="Abaisser l’analyse pour travailler sur tes cartes" aria-label="Abaisser l’analyse">▼</button>' : '') + (assez ? '<button type="button" class="sr-reprise" id="sr-reprise" title="Effacer les solutions refusées, les « ignorer », les coches et le filtre">Recommencer l’analyse</button>' : '') + '</div>' + (assez ? '<p id="sr-phrase"></p>' : ''));
     return h.join('');
   }
   // 444 et 445 : à quoi la série est comparée (ne colle pas en haut, pour laisser la place aux statistiques).
   function htmlBase(o) {
-    var h = [], f = fourchetteOn(), l = lettres(), k = refUnique();
+    var h = [], f = fourchetteOn(), l = lettres(), k = refUnique(), xl = XL() ? XL().fichiers() : [];
+    // 552 : quelles séries du site analyser (pas depuis la bande : la série y est déjà choisie).
+    if (!S.dock) h.push('<div class="sr-top sr-base" id="sr-series"><span>Séries à analyser :</span>' + (S.series && S.series.length ? S.series.map(function (x) { return '<label><input type="checkbox" data-sr-serie="' + esc(x.code) + '"' + (S.choix[x.code] ? ' checked' : '') + '> ' + esc(x.nom && x.nom !== x.code ? x.nom + ' (' + x.code + ')' : x.code) + ' <span class="sr-muted">' + pl(x.n, 'carte') + '</span></label>'; }).join('') : '<span class="sr-muted">' + (S.series ? 'aucune série sur le site pour l’instant.' : 'lecture…') + '</span>') + '</div>');
     h.push('<div class="sr-top sr-base"><button type="button" class="as-btn alt' + (f ? ' on' : '') + '" id="sr-fourch" aria-pressed="' + f + '" title="' + (f ? 'Passer au mode strict : une seule référence, un seul trait blanc' : 'Comparer à une fourchette : ce que le jeu officiel autorise selon les extensions') + '">Fourchette : ' + (f ? 'oui' : 'non') + '</button>' +
       (f ? '<span>Extensions utilisées par ma série :</span>' + SOCLE.map(function (e) { return '<label title="' + e[2] + '"><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) < 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + EXTENSIONS.map(function (e) { return '<label title="' + BULLE_EXT[e[0]] + '"><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) >= 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + '<span class="sr-muted">Prélude toujours compté.' + (/[A-Z]/.test(l) ? '' : ' Aucune extension cochée : valeur unique, très strict.') + (REF() && REF().n < 40 ? ' <b class="sr-warntxt">Il ne reste que ' + REF().n + ' cartes officielles : la comparaison ne veut plus dire grand-chose.</b>' : '') + '</span>'
         : '<label>Référence : <select id="sr-ref">' + Object.keys(REFS).map(function (x) { return '<option value="' + x + '"' + (k === x ? ' selected' : '') + '>' + REFS[x] + '</option>'; }).join('') + '</select></label>') +
+      (xl.length ? '<span class="sr-xl"><span>Fichiers Excel :</span>' + xl.map(function (x) { return '<label title="Coché : tes séries sont aussi comparées à ces cartes, et le site prévient si une carte les refait"><input type="checkbox" data-sr-xl="' + esc(x.id) + '"' + (x.coche ? ' checked' : '') + '> ' + esc(x.nom) + ' <span class="sr-muted">' + pl(x.n, 'carte') + '</span></label><button type="button" class="sr-xl-x" data-sr-xlx="' + esc(x.id) + '" title="Retirer ce fichier du site (le fichier sur ton ordinateur ne change pas)" aria-label="Retirer ' + esc(x.nom) + '">✕</button>'; }).join('') + '</span>' : '') +
       (o.R && o.N >= minCartes() ? '<button type="button" class="as-btn alt" id="sr-aide-fb" aria-pressed="false">? Comprendre la fourchette</button>' : '') + '</div>');
-    if (!S.dock) h.push('<p class="sr-muted">Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser des fichiers dans cette fenêtre ; une carte rechargée remplace l’ancienne. La carte en cours n’est pas touchée.</p>');
+    if (!S.dock) h.push('<p class="sr-muted">Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée.</p>');
+    h.push('<div class="sr-top sr-cherche"><label>Chercher une carte <input type="search" id="sr-cherche" value="' + esc(S.cherche) + '" placeholder="un mot du titre, de l’effet, un badge…" autocomplete="off" spellcheck="false"></label><span class="sr-muted">dans toutes tes séries du site et les fichiers Excel cochés</span></div><div id="sr-trouves"></div>');
     if (S.msg) h.push('<p class="sr-msg">' + esc(S.msg) + '</p>');
     return h.join('');
   }
   function htmlSuite(o) {
-    if (!S.cartes.length) return '<div class="sr-vide">Charge les fichiers de ta série (ou de toutes tes cartes), RAW ou images : « 📂 Ajouter des fichiers (RAW ou images) ».</div>';
+    if (!S.cartes.length) return '<div class="sr-vide">Coche une ou plusieurs séries en haut (« Séries à analyser »).</div>';
     if (!o.R) return '<p class="sr-badtxt">Référence officielle absente (fichier equilibrage/reference-serie.js).</p>';
     var autres = [o.preludes.length ? pl(o.preludes.length, 'prélude') : '', o.corpos.length ? pl(o.corpos.length, 'corporation') : '', o.illisibles.length ? pl(o.illisibles.length, 'fichier') + ' illisible' + (o.illisibles.length > 1 ? 's' : '') : ''].filter(Boolean).join(', ');
     var h = [bandeau(o.N), S.dock && !autres ? '' : '<p class="sr-muted">' + pl(o.N, 'carte') + ' projet dans les statistiques' + (autres ? ' ; à part : ' + autres : '') + '.</p>', htmlImages()];
@@ -871,7 +895,7 @@
     S.M = tous; stats0 = o; tous.forEach(function (m) { filtreDe(m.id, nomFiltre(m), dedans(m)); });
     var tout = S.tout = solutions(o), L = S.solus = gardees(tout), jauges = htmlJauges(o, M, tout, ex), sol = htmlSolutions(o, L, tout), resume = htmlResume(o, M, L, tous, ex);
     S.filtres = S.filtres.filter(function (k) { return FILTRES[k]; });   // solution terminée : son filtre s'en va
-    h.push(resume, htmlConcernees(o), jauges, sol, ex ? htmlListes(o) : '');
+    h.push(resume, '<div id="sr-doublons"></div>', htmlConcernees(o), jauges, sol, ex ? htmlListes(o) : '');
     return h.join('');
   }
   function rendre(garderTete) {
@@ -883,11 +907,56 @@
     var suite = htmlSuite(o); if (S.filtres.length !== av && o.R && o.N >= minCartes()) suite = htmlSuite(o);
     if (garderTete !== true) { $('sr-tete').innerHTML = htmlTete(o); $('sr-base').innerHTML = htmlBase(o); brancherTete(); }
     $('sr-suite').innerHTML = suite; majAide(garderTete !== true);
-    brancher();
+    brancher(); majDoublons(); if (garderTete !== true && S.cherche) chercher();
     if (m) m.scrollTop = y;
     majRetour(); S.derniers = S.vals;
   }
   var _tolT = null;
+  // Point 533 : doublons de la série, contre les fichiers Excel cochés et entre ses propres cartes. Lus à part : l'analyse s'affiche sans attendre.
+  var _dblT = 0;
+  function majDoublons() {
+    var z = $('sr-doublons'), ids = S.cartes.filter(function (c) { return c.idCarte; }).map(function (c) { return c.idCarte; }), n = ++_dblT; if (!z || !ids.length || !XL()) return;
+    if (S.dbl) z.innerHTML = S.dbl;
+    XL().doublonsDeSerie(ids).then(function (l) {
+      if (n !== _dblT || !(z = $('sr-doublons'))) return;
+      S.dbl = !l.length ? '' : '<div class="sr-bloc"><div class="sr-h">Doublons à vérifier : ' + pl(l.length, 'carte') + '</div>' + l.map(function (x) { return '<div class="sr-carte"><b><a href="#" data-sr-ouvrir="' + esc(x.c.id) + '" title="Ouvrir cette carte dans l’éditeur">' + esc(x.c.titre) + '</a></b> <span class="sr-muted">' + esc(x.c.num) + '</span>' + x.l.slice(0, 3).map(XL().htmlDoublon).join('') + '</div>'; }).join('') + '</div>';
+      z.innerHTML = S.dbl; ouvrables(z);
+    }).catch(function (e) { console.warn('[TM]', e); });
+  }
+  function ouvrables(z) { z.querySelectorAll('[data-sr-ouvrir]').forEach(function (el) { el.onclick = function (ev) { ev.preventDefault(); ouvrirCarteSerie(el.getAttribute('data-sr-ouvrir')); }; }); }
+  // Recherche par mots, dans toutes les séries.
+  var _chT = null, _chN = 0, MAX_TROUVES = 60;
+  function chercher() {
+    var z = $('sr-trouves'), n = ++_chN; if (!z || !XL()) return;
+    if (!S.cherche.trim()) { z.innerHTML = ''; return; }
+    if (!z.innerHTML) z.innerHTML = '<p class="sr-muted">Recherche…</p>';
+    XL().chercher(S.cherche).then(function (l) {
+      if (n !== _chN || !(z = $('sr-trouves'))) return;
+      z.innerHTML = '<div class="sr-bloc"><div class="sr-h">' + (l.length ? l.length + (l.length > 1 ? ' cartes trouvées' : ' carte trouvée') + (l.length > MAX_TROUVES ? ', les ' + MAX_TROUVES + ' premières' : '') : 'Aucune carte trouvée') + '</div><div class="sr-liste">' + l.slice(0, MAX_TROUVES).map(function (x) {
+        var c = x.c, t = [c.effets, c.description].filter(Boolean).join(' ').replace(/\s+/g, ' ');
+        return '<div class="sr-carte"><b>' + (x.site ? '<a href="#" data-sr-ouvrir="' + esc(c.id) + '" title="Ouvrir cette carte dans l’éditeur">' + esc(c.titre || 'carte sans titre') + '</a>' : XL().lien(x.o, c.titre)) + '</b> <span class="sr-muted">' + esc([c.num, x.site ? '' : x.o.f.nom].filter(Boolean).join(', ')) + '</span> · ' + (c.cout !== null && c.cout !== undefined ? esc(c.cout) + ' M€' : 'sans coût') + ' · ' + esc(c.badges || 'sans badge') + (t ? '<div class="sr-muted">' + esc(t.length > 180 ? t.slice(0, 180) + '…' : t) + '</div>' : '') + '</div>';
+      }).join('') + '</div></div>';
+      ouvrables(z);
+    }).catch(function (e) { console.warn('[TM]', e); });
+  }
+  // 552 : séries du site (code, nom, nombre de cartes) et cartes des séries cochées.
+  function lireSeries() {
+    if (!window.TMCartes || !window.TMSeries) return Promise.resolve();
+    return TMCartes.series().then(function (l) { return Promise.all(l.map(function (x) { return TMSeries.cartesDeLaSerie(x.code).then(function (c) { return { code: x.code, nom: x.nom || '', cree: x.cree || 0, ids: c.filter(function (y) { return !y.attente; }).map(function (y) { return y.id; }) }; }); })); })
+      .then(function (l) { S.series = l.map(function (x) { x.n = x.ids.length; return x; }).filter(function (x) { return x.n; }).sort(function (a, b) { return a.cree - b.cree; }); });
+  }
+  function choisirSerie(code, oui) {
+    S.choix[code] = !!oui; S.filtres = []; S.coches = {}; S.avant = null; S.dbl = '';
+    var n = S.tour = (S.tour || 0) + 1, veut = {}, deja = {};
+    (S.series || []).forEach(function (x) { if (S.choix[x.code]) x.ids.forEach(function (i) { veut[i] = 1; }); });
+    S.cartes = S.cartes.filter(function (c) { return !c.idCarte || veut[c.idCarte]; }); S.cartes.forEach(function (c) { deja[c.idCarte] = 1; });
+    var ids = Object.keys(veut).filter(function (i) { return !deja[i]; });
+    if (!ids.length) { S.msg = ''; rendre(); return Promise.resolve(); }
+    S.msg = 'Lecture de ' + pl(ids.length, 'carte') + '…'; rendre();
+    return lireCartesSerie(ids).then(function (l) { return n === S.tour && !S.dock ? charger(l, true) : null; }).then(function () { if (n !== S.tour) return; S.msg = ''; rendre(); });
+  }
+  function ajouterExcel(f) { return XL().ajouter(f).then(function (n) { if (n && TMErgo.toast) TMErgo.toast(n > 1 ? n + ' fichiers Excel ajoutés.' : 'Fichier Excel ajouté : il est coché.'); }); }
+  document.addEventListener('tm-excel', function () { S.avant = null; S.dbl = ''; if (ouverte()) rendre(); });
   function brancherTete() {
     function change() { S.avant = null; rendre(); }
     if ($('sr-ref')) $('sr-ref').onchange = function () { setRefUnique(this.value); change(); };
@@ -895,8 +964,12 @@
     document.querySelectorAll('#sr-base [data-sr-ext]').forEach(function (e) { e.onchange = function () { cocherExtension(e.getAttribute('data-sr-ext'), e.checked); change(); }; });
     if ($('sr-aide-fb')) $('sr-aide-fb').onclick = function () { S.aideF = !S.aideF; majAide(); };
     if ($('sr-add')) $('sr-add').onclick = function () { $('sr-files').click(); };
-    $('sr-files').onchange = function () { var f = this.files; charger(f).then(function () { $('sr-files') && ($('sr-files').value = ''); }); };
-    if ($('sr-vider')) $('sr-vider').onclick = function () { S.cartes = []; S.filtres = []; S.coches = {}; S.msg = ''; rendre(); };
+    $('sr-files').onchange = function () { ajouterExcel(this.files).then(function () { $('sr-files') && ($('sr-files').value = ''); }); };
+    document.querySelectorAll('#sr-series [data-sr-serie]').forEach(function (e) { e.onchange = function () { choisirSerie(e.getAttribute('data-sr-serie'), e.checked); }; });
+    document.querySelectorAll('#sr-base [data-sr-xl]').forEach(function (e) { e.onchange = function () { XL().cocher(e.getAttribute('data-sr-xl'), e.checked); }; });
+    document.querySelectorAll('#sr-base [data-sr-xlx]').forEach(function (e) { e.onclick = function () { XL().retirer(e.getAttribute('data-sr-xlx')); }; });
+    if ($('sr-cherche')) { $('sr-cherche').oninput = function () { S.cherche = this.value; clearTimeout(_chT); _chT = setTimeout(chercher, 180); }; $('sr-cherche').onkeydown = function (e) { e.stopPropagation(); }; }
+    if ($('sr-vider')) $('sr-vider').onclick = function () { S.choix = {}; S.dbl = ''; S.cartes = []; S.filtres = []; S.coches = {}; S.msg = ''; rendre(); };
     if ($('sr-expert')) $('sr-expert').onclick = function () { setExpert(!expert()); rendre(); };
     if ($('sr-baisser')) $('sr-baisser').onclick = abaisser;
     if ($('sr-reprise')) $('sr-reprise').onclick = recommencer;
@@ -1088,7 +1161,7 @@
   function ouvrirDansBande(code, ids) {
     bati(); reduire(false);
     if (!S.dock || codeSerie() !== String(code).toUpperCase()) S.filtres = [];   // même série : le filtre en cours reste (368)
-    S.ferme = false; S.dock = { code: code, ids: ids.slice() }; S.cartes = []; S.coches = {}; S.modifs = {}; S.msg = ''; S.avant = null;
+    S.ferme = false; S.dock = { code: code, ids: ids.slice() }; S.cartes = []; S.coches = {}; S.modifs = {}; S.msg = ''; S.avant = null; S.dbl = '';
     var o = $('serie-overlay'); o.classList.add('sr-dock'); o.classList.remove('hidden'); placerDock();
     return lireCartesSerie(ids).then(function (l) { l.forEach(function (x) { S.modifs[x.id] = x.modifie; }); return charger(l, true); });
   }
@@ -1216,11 +1289,17 @@
     var m = o.querySelector('.modal');
     m.addEventListener('dragover', function (ev) { if (ev.dataTransfer && Array.prototype.indexOf.call(ev.dataTransfer.types || [], 'Files') >= 0) { ev.preventDefault(); m.classList.add('sr-drop'); } });
     m.addEventListener('dragleave', function () { m.classList.remove('sr-drop'); });
-    m.addEventListener('drop', function (ev) { if (!ev.dataTransfer || !ev.dataTransfer.files || !ev.dataTransfer.files.length) return; ev.preventDefault(); ev.stopPropagation(); m.classList.remove('sr-drop'); charger(ev.dataTransfer.files); });
+    m.addEventListener('drop', function (ev) { if (!ev.dataTransfer || !ev.dataTransfer.files || !ev.dataTransfer.files.length) return; ev.preventDefault(); ev.stopPropagation(); m.classList.remove('sr-drop');
+      // Un Excel devient une extension à cocher ; un RAW ou une image glissés ici restent lus comme avant.
+      var l = Array.prototype.slice.call(ev.dataTransfer.files), xl = l.filter(function (f) { return /\.xlsx$/i.test(f.name); }), au = l.filter(function (f) { return xl.indexOf(f) < 0; });
+      if (xl.length) ajouterExcel(xl); if (au.length) charger(au); });
   }
-  function ouvrir() { bati(); if (S.dock) { fermerDock(true); S.cartes = []; S.coches = {}; } $('serie-overlay').classList.remove('hidden'); rendre(); }
+  function ouvrir() {
+    bati(); if (S.dock) { fermerDock(true); S.cartes = []; S.coches = {}; S.choix = {}; S.dbl = ''; } $('serie-overlay').classList.remove('hidden'); rendre();
+    return lireSeries().then(function () { if (ouverte() && !S.dock) rendre(); }).catch(function (e) { console.warn('[TM]', e); });
+  }
   document.addEventListener('click', function (ev) { var t = ev.target && ev.target.closest ? ev.target.closest('.serie-open') : null; if (t) ouvrir(); });
 
 
-  window.TMSerie = { ouvrir: ouvrir, ouvrirDansBande: ouvrirDansBande, fermerDock: fermerDock, dessinerPrixCible: dessinerPrixCible, preparer: preparer, charger: charger, chargerCalques: function (l) { return charger(l); }, stats: stats, solutions: solutions, planifier: planifier, evaluerIds: evaluerIds, evaluerCarte: evaluerCarte, aggrave: aggrave, MIN_CARTES: MIN_CARTES, expert: expert, setExpert: setExpert, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { setRefUnique(k); setFourchette(false); if (ouverte()) rendre(); } }, choisirFourchette: function (l) { S.ext = l || '-'; lsSet(LS_EXT, S.ext); setFourchette(true); if (ouverte()) rendre(); } };
+  window.TMSerie = { fiche: fiche, ouvrir: ouvrir, ouvrirDansBande: ouvrirDansBande, fermerDock: fermerDock, dessinerPrixCible: dessinerPrixCible, preparer: preparer, charger: charger, chargerCalques: function (l) { return charger(l); }, stats: stats, solutions: solutions, planifier: planifier, evaluerIds: evaluerIds, evaluerCarte: evaluerCarte, aggrave: aggrave, MIN_CARTES: MIN_CARTES, expert: expert, setExpert: setExpert, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { setRefUnique(k); setFourchette(false); if (ouverte()) rendre(); } }, choisirFourchette: function (l) { S.ext = l || '-'; lsSet(LS_EXT, S.ext); setFourchette(true); if (ouverte()) rendre(); } };
 })();

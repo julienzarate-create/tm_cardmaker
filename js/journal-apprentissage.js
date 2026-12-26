@@ -289,11 +289,13 @@
   // Toutes les suggestions d'un avis, avec ce que Julien en a fait.
   function suggestions(id, source, r) {
     var o = [], vus = {}, faits = (fiches[id] && fiches[id].avisSuivis || []).filter(function (x) { return x.source === source; });
+    function lireUne(x) { if (vus[x.quoi + x.valeur]) return; vus[x.quoi + x.valeur] = 1; o.push({ quoi: x.quoi, valeur: x.valeur, appliquee: faits.some(function (y) { return y.quoi === x.quoi && String(y.valeur) === String(x.valeur); }) }); }
     (function lire(x) {
       if (!x || typeof x !== 'object') return;
-      if (x.quoi && x.valeur !== undefined && !vus[x.quoi + x.valeur]) { vus[x.quoi + x.valeur] = 1; o.push({ quoi: x.quoi, valeur: x.valeur, appliquee: faits.some(function (y) { return y.quoi === x.quoi && String(y.valeur) === String(x.valeur); }) }); }
+      if (x.quoi && x.valeur !== undefined) lireUne(x);
       Object.keys(x).forEach(function (k) { lire(x[k]); });
     })(r.synthese);
+    var p = r.synthese && r.synthese.proposition; if (p) ['titre', 'ambiance'].forEach(function (k) { if (p[k]) lireUne({ quoi: k, valeur: p[k] }); });   // point 581
     return o;
   }
 

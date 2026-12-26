@@ -17185,7 +17185,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1.5,
+      "gain": 0,
       "keys": [
        "card"
       ],
@@ -17248,7 +17248,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2.5,
+      "gain": 1,
       "keys": [
        "floater"
       ],
@@ -17264,7 +17264,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 9.5,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17381,7 +17381,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5.5,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 11,
@@ -17445,7 +17445,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20.78125,
+     "valeur": 19.35625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -17499,7 +17499,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 3.5,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 10,
@@ -17605,7 +17605,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3.5,
+      "gain": 2,
       "keys": [
        "floater"
       ],
@@ -17621,7 +17621,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 13.299999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17675,7 +17675,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10.5,
+     "valeur": 6,
      "zeros": []
     },
     "nbCalques": 10,
@@ -17728,7 +17728,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 3.5,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 8,
@@ -17784,7 +17784,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": -3.5,
+     "valeur": -2,
      "zeros": []
     },
     "nbCalques": 10,
@@ -17972,7 +17972,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 3.5,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 11,
@@ -18027,7 +18027,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": -3.5,
+     "valeur": -2,
      "zeros": []
     },
     "nbCalques": 11,
@@ -18082,7 +18082,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10.5,
+     "valeur": 6,
      "zeros": []
     },
     "nbCalques": 10,

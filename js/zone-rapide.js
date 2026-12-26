@@ -85,7 +85,7 @@
     else if (a === 'alertes') { alerteOn = !alerteOn; sigs.al = ''; }
     else if (a === 'auto') reglageAuto();   // point 307
     else if (a === 'zero') { var l = art(); if (l) { delete l._lum; drawProject(); saveToHistory(); } }
-    else if (a === 'avis') { if (k === 'gpt') TMAvisGPT.lancer(); else TMBalance.startBackground(); }
+    else if (a === 'avis') TMAvisDemande.lancer();
     else if (a === 'voir') { if (k === 'gpt') TMAvisGPT.revoir(); else TMBalance.revoir(); }
     else if (a === 'pourquoi') pourquoi[k] = !pourquoi[k];
     else if (a.indexOf('tx-') === 0) reglerTexte(a.slice(3));
@@ -368,7 +368,6 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
   function etat(k) { return k === 'gpt' ? (window.TMAvisGPT ? TMAvisGPT.etat() : {}) : TMBalance.bgState(); }
   function resume(k) { var r = k === 'gpt' ? TMAvisGPT.avis() : TMBalance.avis(); return r && window.TMSynthese ? TMSynthese.resume(r.synthese) : null; }
   function synthese(k) { return ((k === 'gpt' ? TMAvisGPT.avis() : TMBalance.avis()) || {}).synthese; }
-  function prixAvis(k) { return TMCost.indice(k === 'gpt' ? 'avis_chatgpt' : 'equilibrage'); }
   function verdict(k, txt, cl, titre) { return '<button type="button" class="zr-verdict ' + cl + '" data-zr="voir" data-k="' + k + '" title="' + (titre || 'Ouvrir l’avis complet') + '">' + txt + '</button>'; }
   function ligneAvis(k) {
     var e = etat(k), l = e.has ? resume(k) : null, h = '';
@@ -376,7 +375,7 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
     else {
       if (e.error) h += '<div class="zr-err">' + esc(e.error) + '</div>';
       if (e.has && e.stale) h += verdict(k, 'Revoir le dernier avis de ' + IA[k], 'zr-vieux', 'La carte a changé depuis cet avis (coût, icônes, effet, points, badges ou prérequis)');
-      if (!e.has || e.stale) h += '<button type="button" class="as-btn tm-paye" data-zr="avis" data-k="' + k + '">Avis ' + IA[k] + prixAvis(k) + '</button>';
+      if (!e.has || e.stale) { if (!h) return ''; }   // le bouton qui demande les deux avis est au-dessus (point 558)
       else if (!l) h += verdict(k, 'Avis de ' + IA[k], '');
       else if (!l.length) h += verdict(k, 'Validé par ' + IA[k], 'zr-ok');
       else {
@@ -395,7 +394,7 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
   function avis() {
     var c = etat('claude'), g = etat('gpt'), bons = [['claude', c], ['gpt', g]].every(function (x) { var l = x[1].has && !x[1].stale && !x[1].busy ? resume(x[0]) : null; return l && !l.length; });
     var al = TMErgo.alertePrerequis ? TMErgo.alertePrerequis() : ''; al = al ? '<div class="zr-err zr-prereq">' + esc(al) + '</div>' : '';   // point 460
-    ecrire(el('zr-avis'), al + (bons ? '<div class="zr-ligne">' + verdict('claude', 'Validé par Claude et ChatGPT', 'zr-ok', 'Ouvrir l’avis complet de Claude') + verdict('gpt', 'Voir l’avis de ChatGPT', 'zr-vieux') + '</div>' : ligneAvis('claude') + ligneAvis('gpt')));
+    ecrire(el('zr-avis'), al + (bons ? '<div class="zr-ligne">' + verdict('claude', 'Validé par Claude et ChatGPT', 'zr-ok', 'Ouvrir l’avis complet de Claude') + verdict('gpt', 'Voir l’avis de ChatGPT', 'zr-vieux') + '</div>' : TMAvisDemande.bouton('data-zr="avis"', 'as-btn tm-paye') + ligneAvis('claude') + ligneAvis('gpt')));
     ['claude', 'gpt'].forEach(function (k) { TMProches.lier(q('.zr-ligne[data-ia="' + k + '"]'), synthese(k)); });   // point 254
   }
 
@@ -413,7 +412,7 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
       return '<div class="zr-case"><button type="button" class="zr-img' + (choisi.i === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '"' + (x.url ? '' : ' disabled') + ' title="' + esc(x.fr || '') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' + (x.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') : '<div class="zr-att">' + (x.err ? esc(x.err) : '<span class="as-spin big"></span>') + '</div>') + '<span class="lg">' + esc(x.fr || ns) + '</span>' + (x.url ? '<span class="lg sty">' + esc(ns) + '</span>' : '') + '</button>' + (x.url ? TMPouces.html(TMPouces.image(x.fr, ns)) : '') + '</div>';
     }).join('') + '</div>';
     else h += '<div class="zr-liste">' + l.map(function (x, i) {
-      return '<div class="zr-ligne"><button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + '</button>' + TMPouces.html({ k: k, c: x.t }) + '</div>';
+      return '<div class="zr-ligne"><button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + (k === 't' && x.f ? '<span class="zr-amb">' + esc(x.f) + '</span>' : '') + '</button>' + TMPouces.html({ k: k, c: x.t }) + '</div>';
     }).join('') + '</div>';
     if (m.m && (occ || m.err || !l.length)) h += '<div class="' + (m.err ? 'zr-err' : 'zr-alv') + '">' + esc(m.m) + '</div>';
     // Point 297 : consigne sous les propositions ; le texte tapé et le curseur survivent quand la liste est redessinée.

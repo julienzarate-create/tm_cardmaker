@@ -8,7 +8,7 @@
      "_ergoVP": false,
      "_hmode": 1,
      "_imgH": {
-      "b": 107,
+      "b": 84,
       "t": 198,
       "tpl": "blue_normal"
      },
@@ -120,7 +120,7 @@
      "weight": "normal",
      "width": 150,
      "x": 413,
-     "y": 905
+     "y": 882
     },
     "id": "dragdropdiv5",
     "nom": "Fan made"
@@ -172,7 +172,7 @@
      "weight": "normal",
      "width": 517,
      "x": 229,
-     "y": 957
+     "y": 946
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -502,7 +502,7 @@
      "_auto": false,
      "_aw": 109,
      "_ax": 100,
-     "_ay": 900,
+     "_ay": 889,
      "_deco": [],
      "_geo": [
       {
@@ -523,7 +523,7 @@
      "_ord": 0,
      "_pm": {},
      "_px": 100,
-     "_py": 900,
+     "_py": 889,
      "_sid": "pbmxj3ei41ks5m",
      "_splitRel": null,
      "_uf": 1,
@@ -532,7 +532,7 @@
      "type": "production",
      "width": 109,
      "x": 100,
-     "y": 900
+     "y": 889
     },
     "id": "dragdropdiv21",
     "nom": "Production"
@@ -564,7 +564,7 @@
      "type": "block",
      "width": 78,
      "x": 116,
-     "y": 912
+     "y": 901
     },
     "id": "dragdropdiv22",
     "nom": "Plante"

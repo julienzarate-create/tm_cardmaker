@@ -3,15 +3,13 @@
  "resultat": {
   "apres": {
    "boutons": [
-    "✓ Appliqué : coût 15 M€",
-    "✓ Appliqué : titre « Forge solaire »"
+    "✓ Sur la carte"
    ],
-   "cout": 1,
+   "cout": 0,
    "titre": "FORGE SOLAIRE"
   },
   "boutons": [
-   "Appliquer : coût 15 M€",
-   "Appliquer : titre « Forge solaire »"
+   "Appliquer le titre"
   ],
   "copieTexteLibre": true,
   "titre": {

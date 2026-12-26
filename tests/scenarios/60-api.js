@@ -214,15 +214,8 @@ module.exports = [
     return { nbRequetes: requetes.length, serieChoisie, message, textes, clarteOnglet, numero: await page.evaluate(() => TMNum.etat().carte), mesCartes: fiches };
   } },
   { nom: 'clarte-du-texte-section-de-l-avis', noeud: async (page) => {
-    // Points 214 et 298 : section de l'avis (champ clarity) : formulations de la phrase douteuse seulement, « Mettre sur la carte ».
-    // Point 301 : chaque formulation cite une carte officielle et sa phrase ; le site retrouve la vraie phrase.
-    const F = (texte, change, carte, modele) => ({ texte, change, carte, modele });
-    const CL = { verdict: 'à revoir', remarques: '', phrases: [{ phrase: 'Placez 2 tuiles Cité côte à côte mais seules', probleme: '« Seules » ne dit pas de quelles tuiles.', formulations: [
-      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ.', 'Dit que seules les Cités comptent.', 'Poste de recherche', '« Placez une tuile Cité adjacente à aucune autre tuile. »'),
-      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, à deux crans des mégalopoles.', 'Plus vague.', 'Carte qui n’existe pas', 'Phrase inventée'),
-      F('Placez 2 tuiles Cité côte à côte mais seules.', 'Rien.', 'Capitale', 'x'),
-      F('Placez 2 tuiles Cité ADJACENTES ENTRE ELLES.', 'La plus courte.', 'Zone Urbanisée', 'Placez deux villes près d’autres villes')] }] };
-    const ANCIEN = { verdict: 'à revoir', remarques: '', phrases: [{ phrase: 'Placez 2 tuiles Cité', probleme: '', formulations: [{ texte: 'Placez 2 tuiles Cité ici.', change: '', source: 'neutre', carte: '' }] }] };
+    // Points 555 et 556 : dans l'avis, UNE réécriture complète (effets et description), changements surlignés ; rien à proposer si le texte est clair.
+    const CL = { verdict: 'à revoir', remarques: '« Seules » ne dit pas de quelles tuiles.', effets: [], description: 'Gagnez 3 M€. Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. Piochez une carte.' };
     const requetes = await fausseApi(page, [claude(Object.assign({}, BILAN, { clarity: CL }))]);
     await page.evaluate(async () => {
       await T.demarrer('red_normal'); T.clic('tiles/city'); TMErgo.applyTitle('Duopolis');
@@ -234,18 +227,15 @@ module.exports = [
     await attendreFin(page, '#eq-result');
     if (process.env.VOIR) await (await page.$('#eq-result [data-cl-sec]')).screenshot({ path: '/tmp/clarte.png' });
     const Z = '#eq-result [data-cl-sec="claude"]', desc = () => page.evaluate(() => aLayers[TMErgo.roles().description].data), out = { section: await texte(page, Z) };
-    await page.click(Z + ' [data-cla="phrase"][data-f="0"]'); out.premiere = await desc(); out.boutons = await page.evaluate(z => [...document.querySelectorAll(z + ' [data-cla="phrase"]')].map(b => b.textContent + (b.disabled ? ' (éteint)' : '')), Z);
-    // La plus courte est le début de la première : c'est bien toute la première qui est remplacée.
-    await page.click(Z + ' [data-cla="phrase"][data-f="2"]'); out.derniere = await desc();
-    // Point 492 : le lexique ne part plus avec l’avis, seulement avec « Vérifier la clarté du texte » (101-retours-475).
-    const envoi = JSON.stringify(requetes[0]); out.lexiqueEnvoye = { titre: /LEXIQUE OFFICIEL/.test(envoi), modele: /ADJACENTE À AUCUNE AUTRE TUILE \[Poste de Recherche\]/.test(envoi) };
+    out.surligne = await page.evaluate(z => [...document.querySelectorAll(z + ' ins, ' + z + ' del')].map(e => e.tagName + ' ' + e.textContent), Z);
+    await page.click(Z + ' [data-cla="poser"]'); await page.waitForTimeout(300); out.posee = await desc(); out.boutons = await page.evaluate(z => [...document.querySelectorAll(z + ' [data-cla]')].map(b => b.textContent + (b.disabled ? ' (éteint)' : '')), Z);
+    const envoi = JSON.stringify(requetes[0]); out.lexiqueEnvoye = /LEXIQUE OFFICIEL/.test(envoi);
     out.lexique = await page.evaluate(() => TMClarte.lexique().split('\n').slice(1, 13));
-    // Texte conforme : des formulations quand même (301) ; avis sans aucune formulation : bouton pour en demander. Avis gardé d'avant : son texte complet reste posable, sans les questions tranchées.
+    // Texte clair : rien à lire. Avis gardés d'avant (298 à 512, et plus ancien) : toujours lisibles.
     const lire = cl => page.evaluate(cl => TMClarte.section(cl, 'claude').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), cl);
-    out.conforme = await lire({ verdict: 'clair', remarques: '', phrases: CL.phrases });
-    out.conformeSansFormulation = await lire({ verdict: 'clair', remarques: '', phrases: [] }); out.avisDu298 = await lire(ANCIEN);
+    out.clair = await lire({ verdict: 'clair', remarques: '', effets: [], description: '' });
+    out.avisDu298 = await lire({ verdict: 'à revoir', remarques: '', phrases: [{ phrase: 'Placez 2 tuiles Cité', probleme: '', formulations: [{ texte: 'Placez 2 tuiles Cité ici.', change: '', source: 'neutre', carte: '' }] }] });
     out.ancienAvis = await lire({ verdict: 'à revoir', remarques: 'Ancien.', description: 'Diminuez l’oxygène de 1.', effets: [], choix: [{ question: 'Jouable au maximum ?', reponse: 'Oui.' }] });
-    out.officiellesSignaleesATort = await page.evaluate(() => TM_TEXTES_OFFICIELS.map(c => c[1]).flat().filter(t => TMClarte.horsLexique(t, '').length));
     out.schema = await page.evaluate(() => Object.keys(TMClarte.schemaAvis().properties));
     return out;
   } },
@@ -476,9 +466,9 @@ module.exports = [
     await fausseApi(page, [claude(BILAN)]);
     await page.evaluate(async () => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Carte A'); T.deselectionner(); drawProject(); saveToHistory(); TMAssist.setTab('bal'); });
     await page.waitForTimeout(900);
-    await page.click('#as-deep'); await page.waitForSelector('#as-deep-see', { timeout: 8000 });
+    await page.click('#as-avis'); await page.waitForSelector('#as-deep-see', { timeout: 8000 });
     await page.evaluate(() => document.getElementById('eq-overlay').classList.add('hidden'));
-    const boutonsDe = () => page.evaluate(() => { TMAssist.tick(); return Array.from(document.querySelectorAll('#as-bal .as-avis-duo button')).map(b => b.id); });
+    const boutonsDe = () => page.evaluate(() => { TMAssist.tick(); return Array.from(document.querySelectorAll('#as-bal #as-avis, #as-bal [id^="as-deep-"], #as-bal [id^="as-gpt-"]')).map(b => b.id); });
     const surA = await boutonsDe();
     const a = await page.evaluate(async () => { await TMCartes.enregistrer(true); return TMCartes.courante(); });
     await page.evaluate(async () => { await T.demarrer('red_normal'); TMErgo.applyTitle('Carte B'); T.deselectionner(); drawProject(); saveToHistory(); TMAssist.setTab('bal'); });
@@ -506,13 +496,10 @@ module.exports = [
     const requetes = await fausseApi(page, [claude(BILAN), { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(avis) } }], usage: { prompt_tokens: 3000, completion_tokens: 600 } } }, { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(recette) } }], usage: { prompt_tokens: 2000, completion_tokens: 100 } } }]);
     await page.evaluate(async () => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); await T.demarrer('green_normal'); T.clic('resources/plant'); TMAssist.setTab('bal'); });
     await page.waitForTimeout(900);
-    await page.click('#as-deep'); await page.waitForFunction(() => document.getElementById('as-deep-see') && /Voir l’avis Claude|Revoir/.test(document.getElementById('as-deep-see').textContent), null, { timeout: 8000 });
+    // Point 558 : un seul bouton pour les deux avis ; chaque fenêtre s'ouvre toute seule dès que son avis est prêt.
+    await page.click('#as-avis'); await visible(page, '#gpt-overlay .modal'); await visible(page, '#eq-overlay .modal'); await page.waitForTimeout(300);
+    const pret = await page.evaluate(() => [...document.querySelectorAll('#as-bal [id^="as-deep-"], #as-bal [id^="as-gpt-"]')].map(b => b.id + ' : ' + b.textContent));
     await page.evaluate(() => document.getElementById('eq-overlay').classList.add('hidden'));
-    await page.waitForTimeout(900);
-    // Point 243 : l'avis ChatGPT arrive en arrière-plan, sans s'ouvrir ; « Voir l'avis ChatGPT » l'ouvre.
-    await page.click('#as-gpt'); await page.waitForSelector('#as-gpt-see', { timeout: 8000 });
-    const pret = await texte(page, '#as-gpt-see');
-    await page.click('#as-gpt-see'); await visible(page, '#gpt-overlay .modal'); await page.waitForTimeout(200);
     const fenetre = await texte(page, '#gpt-body');
     await page.click('#gpt-body [data-ic-go]'); await page.waitForSelector('#gpt-body [data-ic-pose]', { timeout: 8000 });
     const apresDessin = await texte(page, '#gpt-body .ic-sec');

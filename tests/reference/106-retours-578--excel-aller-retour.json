@@ -1,0 +1,148 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "coutChange": [
+   "building"
+  ],
+  "exacte": [
+   [
+    "automated",
+    12,
+    [
+     "building"
+    ],
+    [
+     "production"
+    ]
+   ],
+   [
+    "event",
+    18,
+    [
+     "space",
+     "event"
+    ],
+    [
+     "parametres",
+     "ressources"
+    ]
+   ],
+   [
+    "active",
+    18,
+    [
+     "plant"
+    ],
+    [
+     "parametres",
+     "ressources",
+     "moteur"
+    ]
+   ]
+  ],
+  "feuilles": [
+   [
+    "Série L",
+    [
+     "Numéro",
+     "Titre",
+     "Type",
+     "Coût (M€)",
+     "Badges",
+     "Prérequis",
+     "Effet / Action",
+     "Description",
+     "Production",
+     "PV",
+     "Texte d’ambiance"
+    ],
+    [
+     [
+      "L01",
+      "MINE DE FER & <ACIER>",
+      "Verte",
+      "12",
+      "Construction",
+      "",
+      "",
+      "Augmentez votre production d’acier de 1.",
+      "Acier +1",
+      "",
+      ""
+     ],
+     [
+      "L02",
+      "PLUIE DE COMÈTES",
+      "Rouge",
+      "18",
+      "Espace",
+      "",
+      "",
+      "Placez une tuile Océan. Gagnez 1 plante.",
+      "",
+      "",
+      ""
+     ],
+     [
+      "L03",
+      "LAC PROFOND",
+      "Bleue",
+      "18",
+      "Plante",
+      "",
+      "",
+      "Placez une tuile Océan. Gagnez 1 plante.",
+      "",
+      "",
+      ""
+     ]
+    ]
+   ],
+   2,
+   "Lisez-moi"
+  ],
+  "nom": "SERIE_L.xlsx",
+  "textes": [
+   [
+    "automated",
+    12,
+    [
+     "building"
+    ],
+    [
+     "production"
+    ]
+   ],
+   [
+    "event",
+    18,
+    [
+     "space",
+     "event"
+    ],
+    [
+     "ressources",
+     "parametres"
+    ]
+   ],
+   [
+    "active",
+    18,
+    [
+     "plant"
+    ],
+    [
+     "ressources",
+     "parametres"
+    ]
+   ]
+  ],
+  "unSeulFichier": [
+   [
+    "Ludo",
+    true,
+    3
+   ]
+  ]
+ }
+}

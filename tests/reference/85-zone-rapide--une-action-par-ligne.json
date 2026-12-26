@@ -9,7 +9,7 @@
       "_ergoVP": false,
       "_hmode": 1,
       "_imgH": {
-       "b": 64,
+       "b": 41,
        "t": 158,
        "tpl": "blue_normal"
       },
@@ -122,7 +122,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 862
+      "y": 839
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -167,7 +167,7 @@
       "weight": "normal",
       "width": 349,
       "x": 397,
-      "y": 942
+      "y": 931
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -474,7 +474,7 @@
       "_ar": 1,
       "_auto": false,
       "_ax": 212,
-      "_ay": 892,
+      "_ay": 881,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -496,7 +496,7 @@
       "type": "block",
       "width": 165,
       "x": 212,
-      "y": 892
+      "y": 881
      },
      "id": "dragdropdiv18",
      "nom": "Plante"

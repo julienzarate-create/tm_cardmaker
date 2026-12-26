@@ -381,7 +381,7 @@
     return out;
   }
   // Point 243 : icônes répétées écrites en chiffre (« 2 [microbe] »), quand l'illustration devient trop petite.
-  var IMAGE_PETITE = 270, AIR = 26;
+  var IMAGE_PETITE = 270, AIR = 26, VIDE_IMAGE = 23;
   // Point 541 (26 décembre) : hauteur de fenêtre UTILE d'après la forme de l'image. Sur les cartes validées de Julien, la fenêtre finit
   // autour de 460 px ; plus haute, une image en largeur est trop agrandie et coupée sur les côtés. Paysage : 420 à 480 ; carrée : 490 ;
   // portrait : 560. Sans illustration : comme un paysage (les images générées le sont).
@@ -572,6 +572,10 @@
       // Point 541 : pas plus haute que la hauteur utile pour cette forme d'image ; la place gagnée aère le bloc du bas.
       var enTrop = fenetreH(b - d0.b, t) - hauteurUtile() - (bas && bas.cote ? PLUS_COTE : 0);
       if (enTrop > 0) { b -= Math.round(enTrop); aere = true; }
+      // Journal du 26 décembre (47 cartes validées) : quand le bas de l'image touchait presque les icônes ou le texte, Julien remontait
+      // toujours la poignée orange, de 23 px en moyenne ; quand il restait déjà ce vide, il n'y touchait pas. On le laisse donc d'office.
+      var manque = bas ? Math.min(Math.round(b - (bas.b + d0.b) + VIDE_IMAGE), Math.round(fenetreH(b - d0.b, t) - IMAGE_PETITE)) : 0;
+      if (manque > 0) { b -= manque; aere = true; }
       // Fenêtre de l'illustration trop petite : on le dit, sans jamais réduire les textes ni les icônes (C0).
       f._imgH = { tpl: tpl, b: 0, t: 0 }; E.imgGeoSync();
       var lim = E.imgBornes(tpl);

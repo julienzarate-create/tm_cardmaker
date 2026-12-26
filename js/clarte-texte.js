@@ -18,12 +18,15 @@
 // comme l'auteur du jeu et, pour chaque phrase douteuse SEULEMENT, propose 2 à 4 formulations dans le style des cartes
 // officielles (de la plus claire à la plus courte), avec ce que chacune change et d'où elle vient (carte officielle ou
 // tournure neutre). « Mettre sur la carte » ne remplace que cette phrase. (Texte bon : voir le point 301.) Le lexique
-// (equilibrage/textes_officiels.js, cartes_officielles.js) part avec la demande : lexique(). Le site vérifie les cartes
-// citées et signale les mots absents des cartes officielles. Un avis gardé d'avant ce point reste lisible et posable.
+// (equilibrage/textes_officiels.js, cartes_officielles.js) part avec la demande : lexique().
 // Point 301 (24 décembre 2026, remplace « texte bon : rien n'est proposé » du 298) : TOUJOURS 2 ou 3 formulations, même si le texte
 // est conforme, chacune avec la carte officielle qui sert de modèle et sa phrase exacte. Le site retrouve cette phrase dans sa propre
 // liste (modeleDe) : phrase connue = affichée telle qu'imprimée ; carte connue mais phrase différente = la vraie phrase la plus
 // proche ; sinon c'est dit. Avis sans formulation (gardé d'avant, ou réponse incomplète) : bouton « Proposer 2 ou 3 formulations ».
+// Points 555 et 556 (26 décembre 2026, remplacent les propositions phrase par phrase des 298 et 301) : la relecture porte sur le texte ENTIER
+// (prérequis compris) et fait partie de chaque avis, sans bouton. Texte clair : c'est dit, rien de plus. Sinon UNE réécriture complète
+// (effets + description), les changements en couleur (vert = nouveau, barré = retiré), « Remplacer le texte de la carte » et « Copier ce texte ».
+// Un avis gardé d'avant (formulations par phrase) devient lui aussi une réécriture complète : reecriture().
 var TMClarte = (function () {
   'use strict';
   var MOTEURS = { claude: { overlay: 'eq-overlay', nom: 'Claude' }, gpt: { overlay: 'gpt-overlay', nom: 'ChatGPT' } };
@@ -286,42 +289,33 @@ var TMClarte = (function () {
   var VERDICTS_A = ['clair', 'à revoir'];
   function schemaAvis() {
     var t = { type: 'string' };
-    function objet(p) { return { type: 'object', additionalProperties: false, required: Object.keys(p), properties: p }; }
-    return objet({ verdict: { type: 'string', enum: VERDICTS_A }, remarques: t,
-      phrases: { type: 'array', items: objet({ phrase: t, probleme: t,
-        formulations: { type: 'array', items: objet({ texte: t, change: t, carte: t, modele: t }) } }) } });
+    return { type: 'object', additionalProperties: false, required: ['verdict', 'remarques', 'effets', 'description'],
+      properties: { verdict: { type: 'string', enum: VERDICTS_A }, remarques: t, effets: { type: 'array', items: t }, description: t } };
   }
   function consigneAvis() {
     return [
-      'CLARTÉ DU TEXTE ("clarity") : relis chaque phrase écrite sur la carte (prérequis, effets, actions, description) comme si tu étais l’auteur de Terraforming Mars. Ton seul travail : la formulation. Tu ne juges pas l’effet et tu ne le changes pas.',
-      'Une phrase est douteuse si elle peut se lire de deux façons, si elle contredit les icônes, si elle est plus longue que nécessaire ou si elle ne parle pas comme les cartes officielles. Les règles que le livret tranche déjà ne rendent pas une phrase douteuse.',
-      '"verdict" = « à revoir » si au moins une phrase est douteuse, sinon « clair ». "remarques" = une ligne courte qui dit pourquoi le texte est conforme, ou "" s’il est à revoir.',
-      '"phrases" n’est JAMAIS vide dès que la carte porte une phrase : toutes les phrases douteuses ou, si tout est conforme, la phrase la plus propre à cette carte (son effet principal), pour donner le choix au créateur. Pour chacune :',
-      '- "phrase" : la phrase recopiée mot pour mot depuis la carte, sans parenthèses autour, pour que le site la retrouve ;',
-      '- "probleme" : pourquoi elle est douteuse, une ligne ; "" si elle est conforme ;',
-      '- "formulations" : TOUJOURS 2 ou 3 phrases de remplacement prêtes à imprimer, différentes entre elles et différentes de la phrase actuelle, même quand celle-ci est déjà conforme, rangées de la plus claire à la plus courte. "texte" = la phrase seule ; "change" = une ligne sur ce qu’elle change par rapport à la phrase actuelle ;',
-      '- "carte" : pour CHAQUE formulation, le nom français de la carte officielle qui sert de modèle ; "modele" : la phrase de cette carte, recopiée mot pour mot (celles du LEXIQUE OFFICIEL joint d’abord). Si aucune carte ne fait la même chose, prends celle dont la tournure est la plus proche. N’attribue jamais à une carte une phrase qu’elle ne porte pas : le site vérifie.',
+      'CLARTÉ DU TEXTE ("clarity") : relis le texte ENTIER de la carte d’un seul tenant (prérequis, cadres EFFET / ACTION, description) comme si tu étais l’auteur de Terraforming Mars. Ton seul travail : la formulation. Tu ne juges pas l’effet et tu ne le changes pas.',
+      'Le texte est « à revoir » si un joueur peut le lire de deux façons, s’il contredit les icônes, s’il est nettement plus long que nécessaire ou s’il ne parle pas comme les cartes officielles. Ce que le livret de règles tranche déjà ne le rend pas douteux. Dans tous les autres cas il est « clair » : ne cherche pas la petite bête.',
+      'Texte clair : "verdict" = « clair », "remarques" = "", "effets" = [], "description" = "".',
+      'Texte à revoir : "remarques" = pourquoi, une ligne simple ; puis UNE SEULE réécriture COMPLÈTE, la meilleure, prête à imprimer : "effets" = tous les textes des cadres EFFET / ACTION, dans l’ordre de la carte, chacun commençant par « Effet : » ou « Action : » ([] s’il n’y a pas de cadre) ; "description" = toute la description, prérequis compris, sans parenthèses autour. Recopie mot pour mot ce qui était déjà bon : le site montre en couleur ce qui change.',
+      'Reprends d’abord les tournures du LEXIQUE OFFICIEL joint.',
       'Modèles souvent utiles : Lac Artificiel (« SUR UNE ZONE NON RÉSERVÉE POUR UN OCÉAN »), Noctis Ville (« SUR LA ZONE RÉSERVÉE, en ignorant toute restriction de placement »), Poste de Recherche (« ADJACENTE À AUCUNE AUTRE TUILE »), Zone Urbanisée (« ADJACENTE À AU MOINS DEUX AUTRES TUILES CITÉ »), Droits Miniers (« sur une zone offrant un bonus d’acier ou de titane »).',
       'N’invente aucune tournure hors du lexique officiel : assemble des morceaux de phrases officielles, même quand aucune carte ne fait la même chose. Les précisions de placement s’écrivent en CAPITALES, comme sur les cartes.',
-      'Si une phrase cache un choix de règle que la carte ne permet pas de deviner, ne pose pas de question et ne tranche pas en silence : donne une formulation par lecture et dis laquelle dans "change".',
+      'Si une phrase cache un choix de règle que la carte ne permet pas de deviner, prends la lecture la plus probable et dis laquelle dans "remarques".',
       'Exemples validés par le créateur : « Placez une tuile Cité sur une zone offrant un bonus d’acier, même adjacente à une Cité. » ; « Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. » (calquée sur Poste de Recherche).',
       REGLES
     ].join('\n');
   }
   function liste(x) { return Array.isArray(x) ? x : []; }
   function sansParentheses(t) { return String(t || '').trim().replace(/^\(([\s\S]*)\)$/, '$1').trim(); }
-  function sansGuillemets(t) { return String(t || '').trim().replace(/^[«"“]\s*([\s\S]*?)\s*[»"”]\.?$/, '$1').trim(); }
   function nettoyerAvis(x) {
     if (!x || typeof x !== 'object') return null;
     var v = VERDICTS_A.indexOf(x.verdict) >= 0 ? x.verdict : '';
     if (!v) return null;
+    // Avis gardés avant le point 555 : une phrase douteuse et ses formulations.
     var phrases = liste(x.phrases).filter(function (p) { return p && sansParentheses(p.phrase); }).map(function (p) {
-      var ph = sansParentheses(p.phrase), vus = [cle(ph)];
-      return { phrase: ph, probleme: String(p.probleme || ''), formulations: liste(p.formulations).map(function (f) {
-        return { texte: sansParentheses(f && f.texte), change: String((f && f.change) || ''), source: f && (f.source === 'officielle' || (f.modele !== undefined && f.carte)) ? 'officielle' : 'neutre', carte: String((f && f.carte) || ''), modele: sansGuillemets(f && f.modele) };
-      }).filter(function (f) { var k = cle(f.texte); if (!k || vus.indexOf(k) >= 0) return false; vus.push(k); return true; }).slice(0, liste(p.formulations).some(function (f) { return f && f.modele; }) ? 3 : 4) };   // 4 : avis gardés du point 298
+      return { phrase: sansParentheses(p.phrase), probleme: String(p.probleme || ''), formulations: liste(p.formulations).map(function (f) { return { texte: sansParentheses(f && f.texte) }; }).filter(function (f) { return f.texte; }) };
     }).filter(function (p) { return p.formulations.length; });
-    // description et effets : texte complet des avis gardés avant le point 298.
     return { verdict: v, remarques: String(x.remarques || ''), phrases: phrases, description: sansParentheses(x.description),
       effets: liste(x.effets).map(String).filter(function (t) { return t.trim(); }) };
   }
@@ -334,44 +328,21 @@ var TMClarte = (function () {
   var LEX = null;
   function base() {
     if (LEX) return LEX;
-    var ph = [], freq = {}, voc = {}, cartes = {};
+    var ph = [], freq = {}, connues = {};
     function ajoute(carte, texte, sure) {
       var r = {}; mots(texte).forEach(function (m) { r[racine(m)] = 1; });
-      var l = Object.keys(r); l.forEach(function (m) { freq[m] = (freq[m] || 0) + 1; voc[m] = 1; });
+      var l = Object.keys(r); l.forEach(function (m) { freq[m] = (freq[m] || 0) + 1; });
       ph.push({ carte: carte, texte: texte, sure: sure, mots: l });
     }
-    (window.TM_TEXTES_OFFICIELS || []).forEach(function (c) { cartes[nu(c[0])] = c[0]; c[1].forEach(function (t) { ajoute(c[0], t, true); }); });
+    (window.TM_TEXTES_OFFICIELS || []).forEach(function (c) { connues[nu(c[0])] = 1; c[1].forEach(function (t) { ajoute(c[0], t, true); }); });
     // Extensions en boîte : traductions relevées ailleurs, gardées seulement quand elles sont vraiment en français.
     (window.TM_OFFICIAL_CARDS || []).forEach(function (c) {
       if (!c.f) return;
-      var connue = cartes[nu(c.f)]; cartes[nu(c.f)] = c.f;
+      var connue = connues[nu(c.f)]; connues[nu(c.f)] = 1;
       if (connue || !/^(Promo|Base|Prélude|Prélude 2|Turmoil|Vénus|Colonies)$/.test(c.m) || /\b(the|your|you|this|when|gain|requires|with|each|any)\b/i.test(c.d) || /\bcrans?\b/i.test(c.d)) return;
       String(c.d || '').split(/\.\s+/).forEach(function (t) { if (t.trim().length > 8) ajoute(c.f, t.trim().replace(/\.$/, ''), false); });
     });
-    mots(REGLES.split('\n').filter(function (l) { return !/^- Jamais/.test(l); }).join(' ')).forEach(function (m) { voc[racine(m)] = 1; });
-    // Petits mots de liaison, sans quoi une phrase simple serait signalée à tort.
-    mots('elle elles entre aucune aucun autre autres meme memes sauf hors dont puis ensuite avant apres pendant sans sous dans avec par pour chaque tous toutes tout toute vous votre vos ses son leur leurs est sont etre peut peuvent doit doivent pas une des les aux qui que cette cet ces celle celui deja encore seulement moins plus').forEach(function (m) { voc[racine(m)] = 1; });
-    return LEX = { ph: ph, freq: freq, voc: voc, cartes: cartes };
-  }
-  function carteOfficielle(nom) { return base().cartes[nu(nom).replace(/[«»"]/g, '').trim()] || ''; }
-  // Point 301 : phrase de la carte citée, telle que le site la connaît. { phrase, etat } : « exacte » (retrouvée), « proche » (la
-  // carte dit autre chose : sa phrase la plus proche), « inconnue » (carte sans texte dans la liste : phrase donnée par l'IA).
-  function modeleDe(nom, dite, texte) {
-    var l = base().ph.filter(function (p) { return p.carte === nom; }), k = nu(cle(dite)).replace(/[^a-z0-9]+/g, ' ').trim();
-    if (!l.length) return { phrase: dite, etat: 'inconnue' };
-    var ex = k.length > 7 ? l.filter(function (p) { var q = nu(p.texte).replace(/[^a-z0-9]+/g, ' ').trim(); return q === k || (' ' + q + ' ').indexOf(' ' + k + ' ') >= 0 || (' ' + k + ' ').indexOf(' ' + q + ' ') >= 0; })[0] : null;
-    if (ex) return { phrase: ex.texte, etat: 'exacte' };
-    var veut = {}; mots(dite + ' ' + texte).forEach(function (m) { veut[racine(m)] = 1; });
-    var mieux = l.map(function (p) { return { p: p, s: p.mots.filter(function (m) { return veut[m]; }).length / Math.sqrt(p.mots.length + 1) }; }).sort(function (x, y) { return y.s - x.s; })[0];
-    return { phrase: mieux.p.texte, etat: 'proche' };
-  }
-  // Mots d'une formulation que ni les cartes officielles ni la carte elle-même n'emploient (3 au plus).
-  function horsLexique(texte, origine) {
-    var v = base().voc, o = {}, dit = {}; mots(origine).forEach(function (m) { o[racine(m)] = 1; });
-    return (String(texte).match(/[A-Za-zÀ-ÖØ-öø-ÿœŒ]{3,}/g) || []).filter(function (m) {
-      var k = racine(nu(m)); if (dit[k]) return false; dit[k] = 1;
-      return /^(crans?|niveaux?|verdures?|indicateurs?|symboles?)$/i.test(m) || (!v[k] && !o[k]);
-    }).slice(0, 3);
+    return LEX = { ph: ph, freq: freq };
   }
   function calquesTexte() {
     var ro = (E() && E().roles && E().roles()) || {};
@@ -393,141 +364,86 @@ var TMClarte = (function () {
     return out.length ? 'LEXIQUE OFFICIEL, pour "clarity" seulement : phrases de cartes officielles françaises proches de cette carte, avec leur nom entre crochets. Reprends leurs tournures (les règles d’écriture ci-dessus passent avant si une vieille phrase les contredit) :\n' + out.join('\n') : '';
   }
 
-  // ---------- Point 298 : remplacer une seule phrase sur la carte ----------
+  // ---------- La section « Clarté du texte » d'un avis (points 555 et 556) ----------
+  function texteActuel() {
+    var z = zonesTexte(), d = z.desc && aLayers[z.desc];
+    return { effets: z.effets.map(function (id) { return String(aLayers[id].data || ''); }), description: d ? sansParentheses(d.data) : '' };
+  }
   function motif(t) {
     var m = String(t).trim().replace(/[\s.]+$/, '').split(/\s+/).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’`]/g, "['’`]"); });
     return m.length && m[0] ? new RegExp(m.join('\\s+').replace(/\\s\+([:;!?%])/g, '\\s*$1'), 'i') : null;
   }
-  // La phrase d'origine ou l'une de ses formulations, là où elle est écrite (la plus longue l'emporte). n = -1 : l'origine.
-  function trouver(p) {
-    var mieux = null;
-    if (!carteEnCours()) return null;
-    [p.phrase].concat(p.formulations.map(function (f) { return f.texte; })).forEach(function (t, i) {
-      var re = motif(t); if (!re) return;
-      calquesTexte().forEach(function (id) {
-        var d = String(aLayers[id].data), m = re.exec(d);
-        if (m && (!mieux || m[0].length > mieux.long)) mieux = { id: id, debut: m.index, long: m[0].length, n: i - 1 };
-      });
-    });
-    return mieux;
+  // Le texte complet que l'avis propose ; null : il n'en propose pas d'utilisable.
+  function reecriture(c, ici) {
+    if (c.effets.length || c.description) return { effets: c.effets, description: c.description };
+    if (!ici || !c.phrases.length) return null;
+    var fait = false, t = { effets: ici.effets.slice(), description: ici.description };
+    function mettre(texte, p) {
+      var re = motif(p.phrase), m = re && re.exec(texte); if (!m) return texte;
+      fait = true;
+      var avant = texte.slice(0, m.index), apres = texte.slice(m.index + m[0].length), n = p.formulations[0].texte, tete = /^(?:Effet|Action)\s*:\s*/i.exec(n);
+      if (/^\s*[.,;]/.test(apres)) n = n.replace(/[\s.]+$/, '');
+      if (tete && /(?:Effet|Action)\s*:\s*$/i.test(avant)) n = n.slice(tete[0].length);
+      return avant + n + apres;
+    }
+    c.phrases.forEach(function (p) { t.effets = t.effets.map(function (e) { return mettre(e, p); }); t.description = mettre(t.description, p); });
+    return fait ? t : null;
   }
-  function remplacerPhrase(p, texte) {
-    var o = trouver(p), e = E(); if (!o || !e) return false;
-    var l = aLayers[o.id], d = String(l.data), avant = d.slice(0, o.debut), apres = d.slice(o.debut + o.long), t = String(texte).trim();
-    if (/^\s*[.,;]/.test(apres)) t = t.replace(/[\s.]+$/, '');
-    var tete = /^(Effet|Action|Prérequis)\s*:\s*/i.exec(t);
-    if (tete && new RegExp(tete[1] + '\\s*:\\s*$', 'i').test(avant)) t = t.slice(tete[0].length);
-    poserTexte(l, avant + t + apres);
-    if (o.id === (e.roles() || {}).description) try { e.autoDescription(o.id, true); } catch (er) { console.warn('[TM]', er); }
-    try { if (e.layoutFlavor) e.layoutFlavor(); } catch (er) { console.warn('[TM]', er); }
-    drawProject(); saveToHistory();
-    return true;
+  function plat(t) { return String(t || '').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim().replace(/\.$/, ''); }
+  function pareil(a, b) { return plat(a.effets.join(' ')) === plat(b.effets.join(' ')) && plat(a.description) === plat(b.description); }
+  // Les mots nouveaux en vert, les mots retirés barrés (plus longue suite de mots commune).
+  function changements(avant, apres) {
+    var a = String(avant).split(/\s+/).filter(Boolean), b = String(apres).split(/\s+/).filter(Boolean), n = a.length, m = b.length, L = [], i, j;
+    for (i = n; i >= 0; i--) { L[i] = []; for (j = m; j >= 0; j--) L[i][j] = i === n || j === m ? 0 : plat(a[i]) === plat(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); }
+    var out = [], g = null; i = j = 0;
+    function mot(genre, x) { if (g && g.k === genre) g.l.push(x); else out.push(g = { k: genre, l: [x] }); }
+    while (i < n || j < m) {
+      if (i < n && j < m && plat(a[i]) === plat(b[j])) { mot('', b[j]); i++; j++; }
+      else if (i < n && (j === m || L[i + 1][j] >= L[i][j + 1])) mot('del', a[i++]);
+      else mot('ins', b[j++]);
+    }
+    return out.map(function (x) { var t = esc(x.l.join(' ')); return x.k ? '<' + x.k + '>' + t + '</' + x.k + '>' : t; }).join(' ');
   }
-  // Relecture demandée à part (ancien avis sans cette section) : gardée par carte (texte de la carte) et par IA.
-  var AV = { claude: null, gpt: null }, AVBUSY = { claude: false, gpt: false }, AVERR = { claude: '', gpt: '' };
-  function avisCourant(cl, qui) {
-    var c = nettoyerAvis(cl), a = AV[qui];
-    return a && a.sig === sig() && !aProposer(a.cl) && (!c || aProposer(c)) ? a.cl : c;
+  // actif : l'avis porte sur la carte affichée (sinon le texte est seulement montré et copiable).
+  function etatSection(cl, actif) {
+    var c = nettoyerAvis(cl); if (!c) return null;
+    var ici = actif && carteEnCours() ? texteActuel() : null, t = c.verdict === 'clair' ? null : reecriture(c, ici);
+    return { c: c, ici: ici, t: t, clair: c.verdict === 'clair' || !!(t && ici && pareil(t, ici)) };
   }
-  function aProposer(c) { return !c.phrases.length && !c.description && !c.effets.length; }
-  function boutonVerifier(qui, texte) {
-    return (AVBUSY[qui] ? '<p class="cl-attente"><span class="as-spin"></span> ' + MOTEURS[qui].nom + ' relit le texte de la carte…</p>'
-      : '<div class="mact" style="justify-content:flex-start"><button class="btn btn-g" type="button" data-cla="verifier"' + (carteEnCours() ? '' : ' disabled') + '>' + texte + prix(qui) + '</button></div>') +
-      (AVERR[qui] ? '<div class="eq-status err">' + esc(AVERR[qui]) + '</div>' : '');
-  }
-  function sectionAvis(cl, qui) {
-    qui = MOTEURS[qui] ? qui : 'claude';
-    var c = avisCourant(cl, qui);
-    if (!c) return '<div class="eq-sec cl-sec ad-ligne" data-cl-sec="' + qui + '">' + TMAvisDemande.ligne('✍️ Clarté du texte', AVBUSY[qui] ? TMAvisDemande.attente(qui, 'relit le texte de la carte…')
-      : '<button class="btn btn-g" type="button" data-cla="verifier"' + (carteEnCours() ? '' : ' disabled') + '>Vérifier la clarté du texte' + prix(qui) + '</button>', AVERR[qui]) + '</div>';   // point 492 : à la demande
-    var h = '<div class="eq-sec cl-sec" data-cl-sec="' + qui + '"><div class="eq-lab">✍️ Clarté du texte';
-    var bon = c.verdict === 'clair' || aProposer(c);
-    h += ' <span class="eq-style ' + (bon ? 'good' : 'low') + '">' + (bon ? 'Texte clair' : 'À revoir') + '</span></div>';
-    if (bon) h += '<p>' + esc(c.remarques || 'Le texte est clair, court et écrit comme sur les cartes officielles.') + '</p>';
-    if (aProposer(c)) return h + (calquesTexte().length ? boutonVerifier(qui, 'Proposer 2 ou 3 formulations') : '') + '</div>';
-    if (bon && !c.phrases.length) return h + '</div>';
-    if (bon) h += '<p class="eq-muted">Autres formulations possibles, si tu préfères :</p>';
-    else if (c.remarques) h += '<p>' + esc(c.remarques) + '</p>';
-    if (c.phrases.length) return h + c.phrases.map(phraseHtml).join('') + '<span class="cl-ok" aria-live="polite"></span></div>';
-    h += '<div class="cl-texte"><div class="eq-lab">Texte proposé</div>' + c.effets.map(function (x) { return '<p class="cl-eff">' + esc(x) + '</p>'; }).join('') +
-      (c.description ? '<p class="cl-desc">(' + esc(c.description) + ')</p>' : '') + '</div>';
-    h += '<div class="mact" style="justify-content:flex-start"><button class="btn btn-g" type="button" data-cla="copier">Copier</button>' +
-      '<button class="btn btn-p" type="button" data-cla="poser"' + (carteEnCours() ? '' : ' disabled') + '>Mettre sur la carte</button><span class="cl-ok" aria-live="polite"></span></div>';
+  function sectionAvis(cl, qui, actif) {
+    var e = etatSection(cl, actif); if (!e) return '';   // avis gardé d'avant le point 214 : rien à montrer
+    var h = '<div class="eq-sec cl-sec" data-cl-sec="' + qui + '"><div class="eq-lab">✍️ Clarté du texte <span class="eq-style ' + (e.clair ? 'good' : 'low') + '">' + (e.clair ? 'Texte clair' : 'À revoir') + '</span></div>';
+    if (e.clair) return h + '</div>';
+    if (!e.t && !e.c.remarques) return '';   // avis gardé d'avant le point 555 : plus rien à en montrer
+    if (e.c.remarques) h += '<p>' + esc(e.c.remarques) + '</p>';
+    if (!e.t) return h + '</div>';
+    function un(avant, apres) { return e.ici ? changements(avant || '', apres) : esc(apres); }
+    h += '<div class="cl-texte">' + e.t.effets.map(function (x, i) { return '<p class="cl-eff">' + un(e.ici && e.ici.effets[i], x) + '</p>'; }).join('') +
+      (e.t.description ? '<p class="cl-desc">' + un(e.ici && e.ici.description, e.t.description) + '</p>' : '') + '</div>' +
+      (e.ici ? '<p class="eq-muted cl-legende"><ins>En vert</ins> : ce qui est nouveau. <del>Barré</del> : ce qui disparaît.</p>' : '') +
+      '<div class="mact" style="justify-content:flex-start">' + (e.ici ? '<button class="btn btn-p" type="button" data-cla="poser" title="Le nouveau texte remplace tout le texte de la carte (Ctrl+Z pour annuler)">Remplacer le texte de la carte</button>' : '') +
+      '<button class="btn btn-g" type="button" data-cla="copier" title="Copie le nouveau texte complet, sans les mots barrés">Copier ce texte</button><span class="cl-ok" aria-live="polite"></span></div>';
     return h + '</div>';
   }
-  function sourceHtml(f, nom) {
-    if (!f.modele) return '<p class="cl-source">' + (nom ? 'Tournure officielle : ' + esc(nom) : f.carte ? 'Carte citée introuvable dans la liste officielle : ' + esc(f.carte) : 'Tournure neutre : pas de phrase officielle équivalente') + '</p>';
-    if (!nom) return '<p class="cl-source">Carte citée introuvable dans la liste officielle : ' + esc(f.carte || 'aucune') + '</p>';
-    var m = modeleDe(nom, f.modele, f.texte);
-    return '<p class="cl-source">Inspirée de <b>' + esc(nom) + '</b> : « ' + esc(m.phrase) + ' »' + (m.etat === 'inconnue' ? ' (phrase citée par l’IA, à vérifier sur la carte)' : '') + '</p>';
-  }
-  function phraseHtml(p, i) {
-    var ou = trouver(p), pose = ou ? ou.n : -2;
-    return '<div class="cl-phrase"><p class="cl-avant">« ' + esc(p.phrase) + ' »</p>' + (p.probleme ? '<p class="eq-muted">' + esc(p.probleme) + '</p>' : '') +
-      p.formulations.map(function (f, j) {
-        var nom = f.source === 'officielle' ? carteOfficielle(f.carte) : '', hors = horsLexique(f.texte, p.phrase), ici = pose === j;
-        return '<div class="cl-form' + (ici ? ' on' : '') + '"><p class="cl-desc">' + esc(f.texte) + '</p>' + (f.change ? '<p class="cl-change">' + esc(f.change) + '</p>' : '') +
-          sourceHtml(f, nom) +
-          (hors.length ? '<p class="cl-hors">À vérifier, hors du lexique des cartes : ' + hors.map(function (m) { return '« ' + esc(m) + ' »'; }).join(', ') + '</p>' : '') +
-          '<div class="cl-actions"><button class="btn btn-p" type="button" data-cla="phrase" data-p="' + i + '" data-f="' + j + '"' + (!ou || ici ? ' disabled' : '') + '>' + (ici ? '✓ Sur la carte' : 'Mettre sur la carte') + '</button>' +
-          '<button class="btn btn-g" type="button" data-cla="copier" data-p="' + i + '" data-f="' + j + '">Copier</button></div></div>';
-      }).join('') + (ou ? '' : '<p class="cl-hors">Cette phrase n’est plus sur la carte telle quelle : utilise « Copier ».</p>') + '</div>';
-  }
-  function majSection(qui, cl) {
-    document.querySelectorAll('[data-cl-sec="' + qui + '"]').forEach(function (z) {
-      var t = document.createElement('div'); t.innerHTML = sectionAvis(z._cl, qui); var n = t.firstChild;
-      if (n) { n._cl = z._cl; z.replaceWith(n); brancherSection(n.parentNode, qui, n._cl); }
-    });
-    void cl;
-  }
-  function verifierAvis(qui) {
-    if (AVBUSY[qui] || !carteEnCours()) return;
-    var st = ST[qui];
-    AVBUSY[qui] = true; AVERR[qui] = ''; st.abort = new AbortController(); majSection(qui);
-    var s0 = sig(), ss = TMAvisDemande.sigs();
-    demandeAvis(qui).then(function (r) {
-      var c = nettoyerAvis(r); if (!c) throw new Error('Réponse illisible, réessaie.');
-      AV[qui] = { sig: s0, cl: c };
-      TMAvisDemande.ranger(qui, 'clarity', function (res) { res.clarity = c; }, ss);
-    }).catch(function (e) { if (!(e && e.name === 'AbortError')) AVERR[qui] = (e && e.message) || 'Erreur inconnue.'; })
-      .then(function () { AVBUSY[qui] = false; st.abort = null; majSection(qui); });
-  }
-  function demandeAvis(m) {
-    return TMAvisDemande.appel(m, { nom: 'clarte_avis', genre: 'clarte', signal: ST[m].abort.signal,
-      schema: { type: 'object', additionalProperties: false, required: ['clarity'], properties: { clarity: schemaAvis() } },
-      consigne: 'Tu es rédacteur officiel des cartes Terraforming Mars en français. On te donne une carte (image et liste de ses calques).\n' + consigneAvis(),
-      question: lexique() + '\n\nRelis le texte de cette carte (champ "clarity").' }).then(function (o) { return o && o.clarity; });
-  }
-  // Branche les boutons des sections « Clarté du texte » d'une fenêtre d'avis. cl = champ « clarity » de l'avis affiché.
-  function brancherSection(box, qui, cl) {
-    if (!box) return;
-    box.querySelectorAll('[data-cl-sec]').forEach(function (z) {
-      var q = z.getAttribute('data-cl-sec'); if (qui && q !== qui) return;
-      if (cl !== undefined) z._cl = cl;
-      z.querySelectorAll('[data-cla]').forEach(function (b) {
-        b.onclick = function (ev) {
-          ev.preventDefault();
-          var k = b.getAttribute('data-cla'), c = avisCourant(z._cl, q), ok = z.querySelector('.cl-ok');
-          if (k === 'verifier') { verifierAvis(q); return; }
-          if (!c) return;
-          var t = { effets: c.effets, description: c.description }, p = c.phrases[+b.getAttribute('data-p')], f = p && p.formulations[+b.getAttribute('data-f')];
-          if (k === 'phrase') {
-            var gardee = AV[q] && AV[q].cl === c;
-            if (!f || !remplacerPhrase(p, f.texte)) { if (ok) ok.textContent = 'Phrase introuvable sur la carte : utilise « Copier ».'; return; }
-            if (gardee) AV[q].sig = sig();
-            majSection(q);
-          } else if (k === 'copier') {
-            var tx = f ? f.texte : texteComplet(t);
-            (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(tx) : Promise.reject()).then(function () { if (ok) ok.textContent = 'Copié.'; }, function () { if (ok) ok.textContent = 'Copie impossible : sélectionne le texte à la main.'; });
-          } else if (k === 'poser') {
-            if (carteEnCours() && poserTextes(t) && ok) ok.textContent = 'Texte mis sur la carte.';
-          }
-        };
-      });
+  // Branche les boutons de la section. cl = champ « clarity » de l'avis affiché.
+  function brancherSection(box, qui, cl, actif) {
+    var z = box && box.querySelector('[data-cl-sec="' + qui + '"]'); if (!z) return;
+    z.querySelectorAll('[data-cla]').forEach(function (b) {
+      b.onclick = function (ev) {
+        ev.preventDefault();
+        var e = etatSection(cl, actif), ok = z.querySelector('.cl-ok'); if (!e || !e.t) return;
+        if (b.getAttribute('data-cla') === 'copier') {
+          (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(texteComplet(e.t)) : Promise.reject()).then(function () { ok.textContent = 'Copié.'; }, function () { ok.textContent = 'Copie impossible : sélectionne le texte à la main.'; });
+        } else if (carteEnCours() && poserTextes(e.t)) {
+          E().toast('Texte remplacé sur la carte (Ctrl+Z pour annuler).');
+          // L'avis se redessine : son texte est maintenant celui de la carte.
+          document.dispatchEvent(new CustomEvent('tm-avis-applique', { detail: { source: qui, quoi: 'texte', valeur: texteComplet(e.t) } }));
+        }
+      };
     });
   }
 
   return { brancher: brancher, onglet: onglet, ouvrir: ouvrir, ouvrirAvec: ouvrirAvec, REGLES: REGLES,
-    schemaAvis: schemaAvis, consigneAvis: consigneAvis, nettoyerAvis: nettoyerAvis, lexique: lexique, horsLexique: horsLexique, section: sectionAvis, brancherSection: brancherSection, etat: function (m) { return ST[m || 'claude']; },
+    schemaAvis: schemaAvis, consigneAvis: consigneAvis, nettoyerAvis: nettoyerAvis, lexique: lexique, section: sectionAvis, brancherSection: brancherSection, etat: function (m) { return ST[m || 'claude']; },
     mettreSurCarte: mettreSurCarte, poserTextes: poserTextes, zonesTexte: zonesTexte, SCHEMA_Q: SCHEMA_Q, SCHEMA_T: SCHEMA_T };
 })();

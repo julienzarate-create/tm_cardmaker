@@ -47,7 +47,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 239,
+      "width": 237,
       "x": 180,
       "y": 92
      },
@@ -74,7 +74,7 @@
       "obgSize": 6,
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
-      "width": 123,
+      "width": 121,
       "x": 280,
       "y": 93
      },

@@ -197,7 +197,7 @@
     'Une carte réussie est ICONIQUE : en lisant seulement le titre, ou en voyant seulement le dessin, on devine ce que fait la carte, et on s’en souvient après la partie. Cherche LE titre, celui qui donne l’impression que la carte a toujours porté ce nom.',
     'Tu es totalement libre : référence à une œuvre, un personnage, un lieu, une ville, une expression détournée, un mot savant, un mot forgé, une image forte, de l’humour, tout est permis si cela colle à l’effet.',
     'Ton seul critère sévère : la SPÉCIFICITÉ. Relis chaque titre en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon titre : continue à chercher.',
-    REGLE_ARTICLE,
+    REGLE_ARTICLE, REGLE_COULEUR,
     'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (90 caractères au plus en général : deux lignes sur la carte), qui a une voix, liée au titre et au dessin, sans point final.',
     'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
     'Pour le dessin, tu es aussi directeur artistique : une idée claire, un seul sujet principal, lisible d’un coup d’œil sur une carte tenue en main ; un style graphique choisi pour CETTE carte. Le dessin ne montre jamais un personnage, une créature, un logo ou un vaisseau protégés, et sa description ne cite aucune œuvre, marque, studio ni artiste : même si le titre fait une référence, le dessin invente son propre sujet. Pas de texte ni d’icône de jeu dans le dessin.'
@@ -726,15 +726,16 @@
     document.body.appendChild(fi); fi.click();
   }
   // f : un fichier, ou plusieurs (point 321). Plusieurs : la première carte s'ouvre et s'optimise dès qu'elle est lue (suivre()).
-  function importer(f) {
-    var s = TMSeries.serieVue(), l = [].concat(f);
+  // Point 560 : cible = série créée à partir de cartes existantes (« Créer / éditer une série ») : mêmes gestes, numéros repris des fichiers.
+  function importer(f, cible) {
+    var s = cible || TMSeries.serieVue(), l = [].concat(f);
     if (l.length > 1) return Promise.all([C().series(), C().enregistrer(true)]).then(function (r) {
       // Aucune carte affichée : la série choisie est celle de la prochaine carte.
       if (!s && Object.keys(aLayers).length < 2 && window.TMNum) s = C().ficheDeCode(r[0], TMNum.etat().compteurs.serie || '') || null;
-      var o = { sansQuestion: true, optimiser: { parCarte: parCarte(), fond: fond() } }; if (s) { o.serie = s; o.aLaSuite = true; }
+      var o = { sansQuestion: true, optimiser: { parCarte: parCarte(), fond: fond() } }; if (s) { o.serie = s; if (cible) o.numeros = true; else o.aLaSuite = true; }
       return TMSeries.importerFichiers(l, o);
     });
-    return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers(l, s ? { serie: s, aLaSuite: true, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
+    return Promise.resolve(C().enregistrer(true)).then(function () { return TMSeries.importerFichiers(l, s ? { serie: s, aLaSuite: !cible, sansQuestion: true } : { sansQuestion: true }); }).then(function () {
       var lot = TMSeries.lot(), it = lot && lot.items && lot.items[0];
       if (!it || !it.id || it.etat === 'erreur') return;
       return (courante() === it.id ? Promise.resolve() : TMSeries.construire(it.id)).then(function () { return demarrer(); });

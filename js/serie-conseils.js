@@ -95,9 +95,40 @@
   function bornes(R, o) {
     var k = o && o.venus ? 'venus' : 'sans', B = R._bornes || (R._bornes = {}); if (B[k]) return B[k];
     var b = B[k] = {};
-    R.combos.forEach(function (c) { definitions(c, { venus: o && o.venus, toutes: true }).forEach(function (d) { if (d.nul) return; var x = b[d.id]; if (!x) b[d.id] = [d.ref, d.ref]; else { x[0] = Math.min(x[0], d.ref); x[1] = Math.max(x[1], d.ref); } }); });
+    var L = R.branchees ? melanges(R.branchees) : [[]], tout = L[L.length - 1];
+    R.combos.forEach(function (c) { L.forEach(function (P) {
+      if (tout.length && c.n + P.length < 40 && P !== tout) return;
+      definitions(c, { venus: o && o.venus, toutes: true }).forEach(function (d) { if (P.length) reunir(d, c, P); if (d.nul) return; var x = b[d.id]; if (!x) b[d.id] = [d.ref, d.ref]; else { x[0] = Math.min(x[0], d.ref); x[1] = Math.max(x[1], d.ref); } });
+    }); });
     return b;
   }
+  // ---------- Fichiers Excel branchés (points 533 et 552) ----------
+  // Une extension de plus dans la référence. X : [{ id, cartes: [évaluations] }] ; cle : change quand un fichier change. Les nombres officiels et ceux de ces
+  // cartes sont réunis, chacun pour le nombre de cartes qu'il représente (la médiane aussi : une approximation, jamais loin du compte exact).
+  function brancher(R, X, cle) {
+    if (!R || !X || !X.length) return R;
+    if (R._avec && R._avec.cle === cle) return R._avec.R;
+    var n = {}; for (var k in R) if (k !== '_bornes' && k !== '_avec') n[k] = R[k];
+    n.officiel = R; n.branchees = X; n.n = R.n + X.reduce(function (s, x) { return s + x.cartes.length; }, 0);
+    R._avec = { cle: cle, R: n }; return n;
+  }
+  // Combien de cartes officielles derrière une statistique (celles qui ne regardent qu'une partie des cartes en ont moins).
+  function poids(d, c) {
+    var g = d.id.split(':'), B = c.boites || {};
+    if (g[0] === 'cb') return B.coutBadge[g[1]].n || 0;
+    if (g[0] === 'rs') return g[1] === 'tous' ? B.n : B.reqScience.cartes;
+    if (g[0] === 'y') return B.n;
+    if (g[0] === 'hb') return c.badges[g[1]] || 0;
+    if (d.id === 'h:action') return c.n * c.action / 100;
+    return c.n;
+  }
+  function reunir(d, c, P) {
+    var B = d.compte ? P.filter(d.compte) : P, w = d.nul ? 0 : poids(d, c), v; if (d.refDe || !B.length) return d;
+    v = d.moyenne ? (d.med ? mediane(B.map(d.moyenne).sort(function (a, b) { return a - b; })) : moyenne(B.map(d.moyenne))) : B.reduce(function (s, x) { return s + d.val(x); }, 0) * 100 / B.length;
+    d.ref = (d.ref * w + v * B.length) / (w + B.length); d.nul = false; return d;
+  }
+  // Sans aucun fichier, avec chacun, avec tous : la fourchette couvre tous ces choix.
+  function melanges(X) { var tout = [].concat.apply([], X.map(function (x) { return x.cartes; })), l = [[]]; if (X.length > 1) X.forEach(function (x) { l.push(x.cartes); }); l.push(tout); return l; }
   function borner(v, min, max) { return Math.max(min, Math.min(max, v)); }
   // Place la série par rapport à la fourchette : bord le plus proche, écart, tolérance, verdict, zone verte. N : 0 pour une moyenne.
   function situer(m, tol, N) {
@@ -194,7 +225,8 @@
   // 465 : carte que Julien ne veut pas compter dans une statistique.
   function horsDe(c, id) { return !!(c.hors && c.hors[id]); }
   function mesures(P, R, o) {
-    var D = definitions(R, o), F = R.combos ? bornes(R, o) : null, qui = {}; D.forEach(function (d) { qui[d.id] = d; });
+    var D = definitions(R, o); if (R.branchees && !R.combos) { var tout = melanges(R.branchees).pop(); D.forEach(function (d) { reunir(d, R, tout); }); }
+    var F = R.combos ? bornes(R, o) : null, qui = {}; D.forEach(function (d) { qui[d.id] = d; });
     return D.filter(function (d) { return !(o && o.simple && d.avance); }).map(function (d) {
       var B = d.moyenne ? P.filter(function (c) { return d.compte(c) && !horsDe(c, d.id); }) : d.compte ? P.filter(d.compte) : P, N = B.length, s = 0, mere = !!d.mere && ignoree(qui[d.mere], o), fixe = d.refDe ? d.refDe(B) : d.ref, f = (!d.refDe && F && F[d.id]) || [fixe, fixe], serie, val = d.val && function (c) { return horsDe(c, d.id) ? 0 : d.val(c); }, V = null, m;
       if (d.moyenne) {
@@ -935,5 +967,5 @@
     return pl(n, 'carte') + ' ' + { vert: 'verte', bleu: 'bleue', rouge: 'rouge' }[s.couleur] + (n > 1 ? 's' : '') + (b.length ? ' ' + b.join(' + ') : s.couleur === 'rouge' ? '' : ' sans badge') + ', ' + TRANCHES[s.tranche][2] + ', ' + eff + (s.pv && s.genre !== 'pv' ? ' + ' + s.pvNom : '') + (s.reqNom ? ', prérequis : ' + (/^(V|\d)/.test(s.reqNom) ? s.reqNom : s.reqNom.charAt(0).toLowerCase() + s.reqNom.slice(1)) : '');
   }
 
-  window.TMSerieConseils = { choix: choixExces, diluer: diluer, combinaison: combinaison, TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, idees: idees, differente: differente, effetDe: effetDe, note: note, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };
+  window.TMSerieConseils = { brancher: brancher, choix: choixExces, diluer: diluer, combinaison: combinaison, TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, idees: idees, differente: differente, effetDe: effetDe, note: note, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };
 })();

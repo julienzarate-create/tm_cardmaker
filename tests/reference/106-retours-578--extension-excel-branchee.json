@@ -1,0 +1,63 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cases": [
+   "☑ Ludo (L) 3 cartes",
+   "☑ Extension Ludo 4 cartes"
+  ],
+  "consigne": [
+   "Séries déjà créées par l’auteur, à ne PAS refaire.",
+   "Titres pris : Sonde lointaine ; MINE DE FER & <ACIER> ; PLUIE DE COMÈTES ; LAC PROFOND",
+   "Effets pris (n’en propose ni un identique, ni un presque identique) :",
+   "- Action : Dépensez 2 énergies pour piocher 1 carte. Augmentez votre production de M€ de 2. Placez 1 tuile Océan.",
+   "- Augmentez votre production d’acier de 1."
+  ],
+  "decochee": {
+   "branchees": 0,
+   "consigne": "",
+   "genres": [
+    [],
+    []
+   ]
+  },
+  "doublons": [
+   "Doublons à vérifier : 2 cartes",
+   "PLUIE DE COMÈTES L02",
+   "Effet identique à L03 « LAC PROFOND » (Extension Ludo).",
+   "Effet identique à L03 « LAC PROFOND ».",
+   "LAC PROFOND L03",
+   "Effet identique à L02 « PLUIE DE COMÈTES » (Extension Ludo)."
+  ],
+  "fermee": true,
+  "genres": [
+   [
+    "titre"
+   ],
+   [
+    "effet"
+   ]
+  ],
+  "theorique": [
+   "15",
+   "Température −12 °C ou plus",
+   "SONDE LOINTAINE",
+   "Action : Dépensez 2 énergies pour piocher 1 carte.",
+   "Carte théorique, sans illustration",
+   "Augmentez votre production de M€ de 2. Placez 1 tuile Océan.",
+   "Production : M€ +2",
+   "Elle écoute encore",
+   "1 PV",
+   "Z01, Extension Ludo",
+   "Fermer"
+  ],
+  "trouves": [
+   "3 cartes trouvées",
+   "PLUIE DE COMÈTES L02 · 18 M€ · Espace",
+   "Placez une tuile Océan. Gagnez 1 plante.",
+   "LAC PROFOND L03 · 18 M€ · Plante",
+   "Placez une tuile Océan. Gagnez 1 plante.",
+   "Sonde lointaine Z01, Extension Ludo · 15 M€ · Science, Vénus",
+   "Action : Dépensez 2 énergies pour piocher 1 carte. Augmentez votre production de M€ de 2. Placez 1 tuile Océan."
+  ]
+ }
+}

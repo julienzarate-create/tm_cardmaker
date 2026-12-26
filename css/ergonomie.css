@@ -45,10 +45,9 @@ body .calques-mode.cm-inter:hover { background: var(--tm-well, #15181d); }
 body .calques-mode.cm-inter .cm-pos { padding: 3px 9px; border-radius: 4px; color: var(--muted, #9aa); font: 600 12px Barlow, sans-serif; text-transform: none; letter-spacing: 0; }
 body .calques-mode.cm-inter .cm-pos.on { background: var(--tm-on-bg, #8A2E92); color: #fff; box-shadow: 0 1px 2px #000a; }
 
-/* Point 135 (audit E3) : « Avis Claude » et « Avis ChatGPT » côte à côte ; « Clarté du texte » dessous, pleine largeur. */
-body .as-avis-duo { display: flex; gap: 6px; align-items: flex-start; }
+/* Points 135 et 558 : sous le bouton des avis, l'état de chacun, côte à côte. */
+body .as-avis-duo { display: flex; gap: 6px; align-items: flex-start; } body .as-avis-duo:not(:empty) { margin-top: 6px; }
 body .as-avis-duo > .as-avis-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-body .as-avis-duo .as-btn#as-deep, body .as-avis-duo .as-btn#as-gpt { width: 100% !important; max-width: none; margin: 0; }
 body .as-avis-duo .as-deep-row { width: 100%; }
 
 /* Point 146 (audit E15) : bouton payant sans clé API = grisé (un clic ouvre ⚙ Paramètres → Clés API). */
@@ -133,6 +132,14 @@ body .overlay.tm-cote #eq-preview, body .overlay.tm-cote #gpt-preview { display:
   body:has(#gpt-overlay.tm-cote:not(.hidden)) #eq-overlay.tm-cote { padding-right: calc(min(480px, 31vw) + 16px); }
 }
 @media (max-width: 900px) { body .overlay.tm-cote > .modal { width: 96vw; } }
+/* Point 579 : fenêtres d'avis déplacées ou agrandies à la souris (js/interface/fenetres-avis.js) ; le titre reste visible, c'est la poignée. */
+@media (min-width: 901px) {
+  body .overlay.tm-cote.fa-placee > .modal { position: absolute; left: var(--fa-x); top: var(--fa-y); width: var(--fa-w) !important; height: var(--fa-h); box-sizing: border-box; }
+  body .overlay.tm-cote.fa-devant { z-index: 1101 !important; }
+  body .overlay.tm-cote > .modal > h3 { position: sticky; top: -44px; z-index: 5; margin: -28px -34px 6px; padding: 28px 34px 6px; background: #4a515b; cursor: move; user-select: none; }
+}
+html[data-fa="ew"], html[data-fa="ew"] * { cursor: ew-resize !important; } html[data-fa="ns"], html[data-fa="ns"] * { cursor: ns-resize !important; }
+html[data-fa="nwse"], html[data-fa="nwse"] * { cursor: nwse-resize !important; } html[data-fa="nesw"], html[data-fa="nesw"] * { cursor: nesw-resize !important; }
 /* Point 198 (habillage 16) : petit bouton « Revoir le dernier avis » sous chaque avis (Claude, ChatGPT). */
 body .as-avis-duo .as-btn.as-revoir { width: 100% !important; max-width: none; margin: 5px 0 0; padding: 4px 8px; font-size: 12px; opacity: 0.9; }
 

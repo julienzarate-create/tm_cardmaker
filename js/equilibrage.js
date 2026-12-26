@@ -16,7 +16,7 @@ var B_DEFAULT = {
   temperature: [10, 'cran de température'], oxygen: [10, 'cran d’oxygène'], venus: [10, 'cran de Vénus'], tr: [10, 'NT'],
   ocean: [14, 'tuile Océan'], greenery: [19, 'tuile Forêt'], city: [16, 'tuile Cité'], space_city: [3, 'Cité dans l’espace'],
   special_tile: [4, 'tuile spéciale'], vp: [5, 'PV'],
-  animal: [5, 'animal ajouté sur une autre carte'], microbe: [2, 'microbe ajouté sur une autre carte'], floater: [3.5, 'flotteur ajouté sur une autre carte'],
+  animal: [5, 'animal ajouté sur une autre carte'], microbe: [2, 'microbe ajouté sur une autre carte'], floater: [2, 'flotteur ajouté sur une autre carte'],
   colony: [13, 'colonie'], trade_fleet: [3, 'flotte marchande'], free_trade: [5, 'commerce gratuit'], delegate: [4, 'délégué'],
   vp_per_jovian: [15, '1 PV par badge Jovien'],
   // Session 4, points 133-134 : effets permanents mesurés sur des cartes officielles SANS prérequis (prix + 3 − reste de la carte).
@@ -181,7 +181,7 @@ function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] 
 function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
-    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'proposals'],
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'clarity', 'proposals'],
     properties: {
       cardFound: { type: 'boolean' },
       name: { type: 'string' },
@@ -204,7 +204,8 @@ function buildSchema() {
       // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js). Les anciens champs (explanation,
       // expert, composition) ne sont plus demandés ; ils restent lisibles dans les anciennes analyses de l'historique.
       synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
-      // Point 492 : Iconographie et Clarté du texte ne sont plus demandées d'office (boutons : js/avis-demande.js).
+      // Point 492 : l'Iconographie n'est pas demandée d'office (bouton : js/avis-demande.js). Point 556 : la clarté du texte l'est de nouveau.
+      clarity: TMClarte.schemaAvis(),
       // Point 159 : chaque proposition porte une action que le site sait faire.
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why', 'newCost', 'action'],
         properties: { label: { type: 'string' }, why: { type: 'string' }, newCost: nullableNum(),
@@ -282,6 +283,8 @@ function buildSystemPrompt() {
     '- Les effets sur les adversaires (retirer des plantes, des ressources) comptent peu dans l’équilibrage mais peuvent compter à 2 joueurs.',
     '',
     window.TMSynthese ? TMSynthese.consigne() : '',
+    '',
+    TMClarte.consigneAvis(),
     '',
     '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. Très court : label = 4 à 10 mots, why = une ligne de 12 mots au plus. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
     '   "action" : ce que le site doit faire sur la carte quand l’utilisateur coche la proposition (il peut en appliquer plusieurs et les annuler). Préfère toujours une proposition que le site sait faire. type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), "add" (AJOUTER une icône ou un badge absent de la carte : newKey = sa clé, delta = combien, ex. un badge Construction = tags/building, delta 1), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
@@ -460,7 +463,7 @@ function analyze(src) {
     if (src.proches) TMProches.completer(res.synthese, src.proches);   // avant sanitize : le site sait quelle carte porte chaque numéro
     res = sanitize(res);
     if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
-    st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
+    st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
     st.fromCurrent = fromCurrent; st.sig = sig; st.sigOk = sig; st.preview = preview; st.when = Date.now(); st.error = null;
     st.vu = overlayOpen();   // point 246 : vu tout de suite seulement si la fenêtre est ouverte à l'arrivée de l'avis
     saveHistory(res, preview);
@@ -521,7 +524,7 @@ function renderHistory() {
     b.onclick = function () {
       var e = readHistory()[+b.getAttribute('data-hist')]; if (!e) return;
       var res = sanitize(e.r);
-      st.preview = e.img || null; st.fromCurrent = false; st.sig = null; st.sigOk = null; st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
+      st.preview = e.img || null; st.fromCurrent = false; st.sig = null; st.sigOk = null; st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
       renderResult(res, st.calc); showStep('result'); status('Analyse du ' + new Date(e.t).toLocaleString('fr-FR') + ' rouverte.');
     };
   });
@@ -535,7 +538,7 @@ function imageFromDrop(ev) {
 }
 function analyzeFile(f) {
   st.fromCurrent = false;
-  fileB64(f).then(function (b64) { st.preview = 'data:image/jpeg;base64,' + b64; analyze({ b64: b64, text: '' }); }, function (e) { status(e.message, true); });
+  fileB64(f).then(function (b64) { st.preview = 'data:image/jpeg;base64,' + b64; analyze({ b64: b64, text: TMClarte.lexique(true) }); }, function (e) { status(e.message, true); });
 }
 function hasFiles(ev) { var t = ev.dataTransfer && ev.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, 'Files') >= 0; }
 function makeDropTarget(el, onFile) {
@@ -662,6 +665,8 @@ function compute(r, usesOverride, countOverride, adjOverride) {
   }
   var val = gain - loss;
   var rq = reqReduction(r.requirement);
+  // Point 583 : mode expert : la réduction du prérequis de CETTE carte, réglée à la main en M€ (0 = le prérequis ne retire rien).
+  if (expertActif() && r.requirement.kind !== 'none' && adjOverride && finite(adjOverride.req) !== null) rq = { rate: 0, fixed: Math.max(0, adjOverride.req), detail: '', perso: true };
   var c = { lines: lines, unknown: unknown, uncounted: uncounted, value: val, gain: gain, loss: loss, vp: vpNet, req: rq, reqLabel: (REQ[r.requirement.kind] || REQ.none)[1],
     mode: 'project', count: count, scaling: sc, vpUnit: vpU, vpDef: B.vp[0] };
   var printed = r.cost;
@@ -872,10 +877,10 @@ function part(a, b) {
 }
 // Texte de l'effet et de la description de la carte affichée (pour comparer les déclencheurs).
 function texteEffet() { try { var ct = window.TMErgo && TMErgo.cardTexts ? TMErgo.cardTexts() : null; return ct ? ct.effects.join('. ') + '. ' + (ct.description || '') : ''; } catch (e) { return ''; } }
-// texte : effets de la carte (facultatif).
-function similar(r, nMax, texte) {
+// texte : effets de la carte (facultatif). db : autres cartes que les officielles, écrites de la même façon (point 533).
+function similar(r, nMax, texte, db) {
   var eff = lireEffet(texte);
-  var db = cartesDeReference();
+  db = db || cartesDeReference();
   var f = features(r), fk = Object.keys(f), code = KIND_CODE[r.kind];
   if (!fk.length) return [];
   var group = (code === 'R' || code === 'C') ? [code] : ['P', 'E', 'A'];
@@ -984,16 +989,22 @@ function displayLines(lines) {
   });
 }
 function cap1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
-function stepHtml(lab, kind, val, d, extra) {
-  return '<div class="eqp-step">' + lab + ' <button type="button" data-eqs="' + kind + '" data-d="-' + d + '" title="Moins">◀</button><b>' + esc(fr(val)) + '</b>' +
-    '<button type="button" data-eqs="' + kind + '" data-d="' + d + '" title="Plus">▶</button>' + (extra || '') + '</div>';
+// Point 584 : un nombre réglable, DANS la ligne de calcul : ◀ nombre ▶. En M€ (mc), le nombre est dans la pièce M€.
+// o : { d: pas, mk: élément visé, titre: bulle d'aide, retour: valeur du barème (bouton ↺ quand le nombre a changé), mc: 1 }
+function pas(kind, val, o) {
+  var mk = o.mk ? ' data-mk="' + esc(o.mk) + '"' : '', txt = fr(val).replace('-', '−');
+  return '<span class="eqp-pas" title="' + esc(o.titre || '') + '"><button type="button" data-eqs="' + kind + '"' + mk + ' data-d="-' + o.d + '" title="Moins">◀</button>' +
+    '<b class="' + (o.mc ? 'eqp-piece' + (txt.length > 3 ? ' long' : '') : 'eqp-nb') + '">' + esc(txt) + '</b><button type="button" data-eqs="' + kind + '"' + mk + ' data-d="' + o.d + '" title="Plus">▶</button>' +
+    (o.retour != null && Math.abs(val - o.retour) > 1e-9 ? '<button type="button" class="eqp-ret" data-eqs="' + kind + '-reset"' + mk + ' title="Revenir à ' + esc(fr(o.retour)) + '">↺</button>' : '') + '</span>';
 }
 // Point 5 (habillage) : dans les explications, « 3 × 2 M€ » : la petite pièce M€ du jeu suit le nombre.
 function detailMC(d) { return esc(d).replace(/(\d) M€/g, '$1<i class="tm-mc" title="M€">M€</i>'); }
-function lineHtml2(l, sign) {
+// Point 584 : UNE ligne : le nom, son calcul (calc : html déjà fait, sinon l.detail), puis le résultat.
+function lineHtml2(l, sign, calc) {
   var cls = l.uncounted ? ' unc' : '', vv = l.uncounted ? 'non compté' : sgn0(l.v);
-  return '<div class="eqp-row' + cls + '"><span class="l">' + (l.uncounted ? '⚠️ ' : l.unknown ? '≈ ' : l.manual || (l.ast && l.ast.mod) ? '✎ ' : '') + esc(l.label) + '</span><span class="n ' + (l.uncounted ? '' : sign) + '">' + vv + '</span></div>' +
-    (l.detail && !l.uncounted && !/^1 × [\d,.]+( M€)?$/.test(l.detail) ? '<div class="eqp-d">' + detailMC(l.detail) + '</div>' : '');
+  if (calc === undefined) calc = l.detail && !l.uncounted && !/^1 × [\d,.]+( M€)?$/.test(l.detail) ? detailMC(l.detail) : '';
+  return '<div class="eqp-row' + cls + '"><span class="l">' + (l.uncounted ? '⚠️ ' : l.unknown ? '≈ ' : l.manual || (l.ast && l.ast.mod) ? '✎ ' : '') + esc(l.label) + (calc ? ' <span class="eqp-calc">— ' + calc + '</span>' : '') +
+    '</span><span class="n ' + (l.uncounted ? '' : sign) + '">' + vv + '</span></div>';
 }
 // opt : { live: true (onglet en direct), ask: html du bouton Claude, gauge: html de la jauge, x: valeur de X }
 function panelHtml(r, c, opt) {
@@ -1007,16 +1018,13 @@ function panelHtml(r, c, opt) {
   if (opt.price) h.push(opt.price);
   if (opt.gauge) h.push(opt.gauge);
   // Point 152 : valeur, prix réel (ou valeur visée), écart.
+  // Point 584 : seulement le prix réel (le verdict et la jauge disent l'écart). Sans coût chiffré, la valeur calculée reste.
   var top = [];
-  if (c.mode === 'prelude' || c.mode === 'corporation') {
-    var val = c.mode === 'prelude' ? c.value : c.total;
-    top.push(['Valeur', eur(val)], ['Valeur visée', eur(c.target)], ['Écart', sgn0(c.ecart) + ' M€']);
-  } else if (r.cost != null && c.price !== undefined) {
-    top.push(['Valeur de la carte' + (c.mode === 'engine' ? ' (' + plural(c.uses, 'utilisation') + ')' : ''), eur(c.value)],
-      ['Prix réel <span class="eqp-note">(' + r.cost + ' imprimés + 3 d’achat)</span>', eur(c.price)], ['Écart', sgn0(c.ecart) + ' M€']);
-  } else if (c.mode === 'project' && c.adjusted !== undefined) top.push(['Valeur de la carte', eur(c.adjusted)]);
-  else if (costX && c.value != null) top.push(['Valeur de la carte' + (c.mode === 'engine' ? ' (' + plural(c.uses, 'utilisation') + ')' : ''), eur(c.value)]);
-  if (top.length) h.push('<div class="eqp-top">' + top.map(function (t, i) { return '<div' + (i === 2 ? ' class="eqp-ecart"' : '') + '><span>' + t[0] + '</span><b>' + t[1] + '</b></div>'; }).join('') + '</div>');
+  if (c.mode === 'prelude' || c.mode === 'corporation') top.push(['Valeur visée', eur(c.target)]);
+  else if (r.cost != null && c.price !== undefined) top.push(['Prix réel <span class="eqp-note">(' + r.cost + ' imprimé' + (r.cost > 1 ? 's' : '') + ' + 3 d’achat)</span>', eur(c.price)]);
+  else if (c.mode === 'project' && c.adjusted !== undefined) top.push(['Valeur calculée', eur(c.adjusted)]);
+  else if (costX && c.value != null) top.push(['Valeur calculée' + (c.mode === 'engine' ? ' (' + plural(c.uses, 'utilisation') + ')' : ''), eur(c.value)]);
+  if (top.length) h.push('<div class="eqp-top">' + top.map(function (t) { return '<div><span>' + t[0] + '</span><b>' + t[1] + '</b></div>'; }).join('') + '</div>');
   if (c.mode === 'engine' && c.x !== undefined) {
     h.push('<div class="eqp-note">Rentable au bout de <b>' + plural(c.x, 'utilisation') + '</b> (cible : ' + c.target[1] + (r.requirement && r.requirement.kind !== 'none' ? ', avec prérequis' : '') + ').</div>');
     // Point 169 : rappel seulement en dehors de la zone habituelle.
@@ -1024,7 +1032,7 @@ function panelHtml(r, c, opt) {
   }
   // Point 142 : bandeau des éléments non comptés.
   if (c.uncounted && c.uncounted.length) h.push('<div class="eqp-banner">⚠️ ' + plural(c.uncounted.length, 'élément') + ' non compté' + (c.uncounted.length > 1 ? 's' : '') + ' dans ce total : ' + esc(c.uncounted.join(', ')) +
-    (opt.live ? '. Règle « Ma valeur » sous la ligne, ou clique sur « Avis Claude ».' : '. Claude ne leur a pas donné de valeur.') + '</div>');
+    (opt.live ? '. Règle sa valeur avec ◀ et ▶ sur sa ligne, ou clique sur « Avis Claude ».' : '. Claude ne leur a pas donné de valeur.') + '</div>');
   if (c.rangeAlert) h.push('<div class="eqp-banner eqp-alert eqp-range">⚠️ ' + esc(c.rangeAlert) + '</div>');
   if (c.mode === 'corporation') h.push('<div class="eqp-note">Corporations officielles : ' + CORP_MIN + ' à ' + CORP_MAX + ' M€, médiane 68 ; effet moyen 12 M€. Équilibre parfait à ' + n0(c.target) + ' M€.</div>');
   if (c.mode === 'prelude' && c.range) h.push('<div class="eqp-note">Fourchette des Préludes officiels : ' + c.range[0] + ' à ' + c.range[1] + ' M€, équilibre parfait à ' + n0(c.target) + ' M€. Sur un Prélude, un PV vaut ' + fr(PRELUDE_VP) + ' M€ (NT ou cran : ' + fr(10 - B.vp[0] + PRELUDE_VP) + ' M€).</div>');
@@ -1032,46 +1040,36 @@ function panelHtml(r, c, opt) {
   if (ra) h.push('<div class="eqp-banner eqp-alert">⚠️ ' + esc(ra) + '</div>');
   if (opt.ask) h.push(opt.ask);
   var L = displayLines(c.lines), pos = L.filter(function (l) { return l.v > 0 || (l.v === 0 && !(l.qty < 0)); }), neg = L.filter(function (l) { return l.v < 0 || (l.v === 0 && l.qty < 0); });
-  var vpShown = false;
-  function under(l) {
-    var s = '';
-    // Point 6 (13 décembre) : sous la ligne des PV, la valeur d'un PV se règle (± 0,5) pour tester ; elle revient à 5 sur une autre carte.
-    if (!vpShown && (l.key === 'vp' || (l.scaling && l.vp)) && c.vpUnit !== undefined) {
-      vpShown = true;
-      s += stepHtml('Valeur d’un PV :', 'vpv', c.vpUnit, 0.5, ' M€' + (Math.abs(c.vpUnit - c.vpDef) > 1e-9 ? ' <button type="button" data-eqs="vpv-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(c.vpDef)) + '</button>' : '')) +
-        '<div class="eqp-d">Les cartes officielles donnent en général 4 à 5 M€ par PV (médiane 4,5 sur les cartes sans prérequis).</div>';
-    }
+  // Point 584 : le calcul de la ligne, avec ses nombres réglables ◀ ▶ dedans. undefined = rien à régler (détail habituel).
+  function calcul(l) {
+    var x = opt.x != null && /\(X = /.test(l.label) ? ' · X = ' + pas('x', opt.x, { d: 1, titre: 'Valeur supposée de X : règle-la selon la carte.' }) : '', q = l.qty, fois = function (n) { return esc(fr(n)) + ' × '; };
     if (l.scaling && r.scaling) {
       var rec = r.scaling.count, why = r.scaling.why || (opt.live ? '' : 'estimation de Claude');
-      s += stepHtml('Nombre de ' + esc(r.scaling.unit || 'unités') + ' :', 'count', c.count, 0.5,
-        ' <span class="eqp-why">Conseillé : ' + esc(fr(rec)) + (why ? ' (' + esc(why) + ')' : '') + (c.count !== rec ? ' <button type="button" data-eqs="count-reset">↺ conseillé</button>' : '') + '</span>');
-      if (c.breakEven !== undefined) s += '<div class="eqp-d">' + (c.breakEven === null ? 'Jamais rentable, même avec 40 ' + esc(r.scaling.unit) + '.' : 'Rentable à partir de ' + c.breakEven + ' ' + esc(r.scaling.unit) + '.') + '</div>';
+      return (l.vp && c.vpUnit !== undefined ? fois(r.scaling.perUnit / c.vpDef) + pasPV(c.vpUnit) : detailMC(fr(r.scaling.perUnit) + ' M€')) + ' × ' +
+        pas('count', c.count, { d: 0.5, retour: rec, titre: 'Conseillé : ' + fr(rec) + (why ? ' (' + why + ')' : '') }) + ' ' + esc(r.scaling.unit || 'unités') + x;
     }
-    if ((l.uncounted || l.manual) && opt.live && l.mk) {
-      var mv = l.manual ? l.v : 0;
-      s += stepHtml('Ma valeur :', 'man', mv, 1, ' M€' + (l.manual ? ' <button type="button" data-man-del="' + esc(l.mk) + '" title="Retirer ma valeur">✕</button> <span class="eqp-why">✎ valeur à toi, gardée pour les prochaines cartes</span>' : '')).replace(/data-eqs="man"/g, 'data-eqs="man" data-mk="' + esc(l.mk) + '"');
-    }
-    // Point 144 : valeur d'une tuile à astérisque, modifiable (départ = barème, ↺ pour y revenir, repère « modifiée »).
-    if (l.ast && opt.live) s += stepHtml('Valeur d’une tuile :', 'astv', l.ast.v, 1, ' M€' + (l.ast.mod ? ' <button type="button" data-eqs="astv-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(l.ast.def)) + '</button> <span class="eqp-why">✎ modifiée</span>'
-      : ' <span class="eqp-why">Barème : ' + esc(fr(l.ast.def)) + ' (tuile à astérisque : règle sa valeur selon sa contrainte)</span>')).replace(/data-eqs="astv(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(l.ast.uid) + '"'; });
-    if (opt.x != null && /\(X = /.test(l.label)) s += stepHtml('X =', 'x', opt.x, 1, ' <span class="eqp-why">Valeur supposée de X : règle-la selon la carte.</span>');
-    // Point 7 (habillage) : mode expert : la valeur d'une unité de l'élément (ou du badge) se règle sous sa ligne.
-    if (opt.live && opt.expert && !l.adj && !l.scaling && !l.ast && l.ajout === undefined) {
-      var ek = l.tag ? (l.rouge ? null : 'tag:' + l.tag) : l.key && l.key !== 'vp' && l.key !== 'other' && B[l.key] ? l.key : null;
+    // Point 6 (13 décembre) : la valeur d'un PV se règle (± 0,5) pour tester ; elle revient à 5 sur une autre carte.
+    if (l.key === 'vp' && c.vpUnit !== undefined) return fois(q) + pasPV(q ? l.v / q : c.vpUnit) + x;
+    if ((l.uncounted || l.manual) && opt.live && l.mk) return pas('man', l.manual ? l.v : 0, { d: 1, mc: 1, mk: l.mk, titre: 'Ma valeur : élément absent du barème, gardée pour les prochaines cartes' }) +
+      (l.manual ? '<button type="button" class="eqp-ret" data-man-del="' + esc(l.mk) + '" title="Retirer ma valeur">✕</button>' : '') + x;
+    // Point 144 : valeur d'une tuile à astérisque, modifiable (départ = barème).
+    if (l.ast && opt.live) return fois(q) + pas('astv', l.ast.v, { d: 1, mc: 1, mk: l.ast.uid, retour: l.ast.def, titre: 'Barème : ' + fr(l.ast.def) + ' M€ (tuile à astérisque : règle sa valeur selon sa contrainte)' }) + x;
+    // Session 7, point 231 : réductions de coût, valeur du titane / de l'acier, bonus des projets standards.
+    if (l.adj) return detailMC(fr(l.adj.count ? l.v / l.adj.count : (l.qty || 0) * ADJ[l.key][2]) + ' M€') + ' × ' + pas('adj', l.adj.count, { d: l.adj.def % 1 ? 0.5 : 1, mk: l.adj.k, retour: l.adj.def, titre: 'Barème : ' + fr(l.adj.def) }) + ' ' + esc(l.adj.unit) + x;
+    // Point 7 (habillage) : mode expert : la valeur d'une unité de l'élément (ou du badge) se règle.
+    if (opt.live && opt.expert && l.ajout === undefined) {
+      var ek = l.tag ? (l.rouge ? null : 'tag:' + l.tag) : l.key && l.key !== 'other' && B[l.key] ? l.key : null;
       if (ek) {
-        var def = l.tag ? (TAG_V[l.tag] || TAG_V.other)[0] : B[l.key][0], cur = l.tag ? tagValue(l.tag) : baremeUnite(l.key), mod = Math.abs(cur - def) > 1e-9;
-        s += stepHtml(l.tag ? 'Valeur du badge :' : 'Valeur d’une unité :', 'unite', cur, 0.5, ' M€' + (mod ? ' <button type="button" data-eqs="unite-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(def)) + '</button> <span class="eqp-why">✎ ta valeur</span>'
-          : ' <span class="eqp-why">Barème : ' + esc(fr(def)) + ' M€</span>')).replace(/data-eqs="unite(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(ek) + '"'; });
+        var def = l.tag ? (TAG_V[l.tag] || TAG_V.other)[0] : B[l.key][0], cur = l.tag ? tagValue(l.tag) : baremeUnite(l.key), n = l.tag ? Math.round(l.v / (cur || 1)) || 1 : q;
+        return (l.tag && n === 1 ? '' : fois(n)) + pas('unite', cur, { d: 0.5, mc: 1, mk: ek, retour: def, titre: 'Barème : ' + fr(def) + ' M€' }) + (!l.tag && q && Math.abs(q * cur - l.v) > 1e-6 ? ' ' + detailMC('(' + l.detail + ')') : '') + x;
       }
     }
-    // Session 7, point 231 : réductions de coût, valeur du titane / de l'acier, bonus des projets standards.
-    if (l.adj) s += stepHtml(esc(cap1(l.adj.unit)) + ' :', 'adj', l.adj.count, l.adj.def % 1 ? 0.5 : 1, (Math.abs(l.adj.count - l.adj.def) > 1e-9 ? ' <button type="button" data-eqs="adj-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(l.adj.def)) + '</button>' : '') +
-      ' <span class="eqp-why">Barème : ' + esc(fr(l.adj.def)) + '</span>').replace(/data-eqs="adj(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(l.adj.k) + '"'; });
-    return s;
+    return x ? (l.detail ? detailMC(l.detail) : '') + x : undefined;
   }
+  function pasPV(v) { return pas('vpv', v, { d: 0.5, mc: 1, retour: c.vpDef + v - c.vpUnit, titre: 'Valeur d’un PV. Les cartes officielles donnent en général 4 à 5 M€ par PV (médiane 4,5 sur les cartes sans prérequis).' }); }
   // Point 247 (16 décembre) : un ajout manuel se règle sur SA ligne (−, +, ✕), en surbrillance, avec sa valeur exacte.
   function ligne(l, sign) {
-    if (!(opt.live && l.ajout !== undefined)) return lineHtml2(l, sign) + under(l);
+    if (!(opt.live && l.ajout !== undefined)) return lineHtml2(l, sign, calcul(l));
     var v = num(l.v), i = l.ajout;
     return '<div class="eqp-row eqp-ajout"><span class="l">✎ ' + esc(l.label) + '</span><span class="eqp-aj">' +
       '<button type="button" data-aj-d="-1" data-aj="' + i + '" title="0,5 M€ de moins">−</button><b class="n ' + sign + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + fr(Math.abs(v)) + '</b>' +
@@ -1089,25 +1087,20 @@ function panelHtml(r, c, opt) {
     // Point 92 : deux lignes et deux curseurs : utilisations de l'action, déclenchements de l'effet.
     var evA = Math.max(0, r.engine.act) * c.actUses, evE = Math.max(0, r.engine.eff) * c.effUses;
     if (r.engine.act > 0) {
-      h.push(lineHtml2({ label: 'Action', v: evA, detail: fr(r.engine.act) + ' M€ × ' + plural(c.actUses, 'utilisation') }, 'p'));
-      h.push(stepHtml('Utilisations de l’action :', 'uses', c.actUses, 1, ' <span class="eqp-why">Conseillé : 8 (toute la partie)</span>'));
+      h.push(lineHtml2({ label: 'Action', v: evA }, 'p', detailMC(fr(r.engine.act) + ' M€') + ' × ' + pas('uses', c.actUses, { d: 1, titre: 'Utilisations de l’action. Conseillé : 8 (toute la partie)' }) + ' utilisation' + (c.actUses > 1 ? 's' : '')));
     }
     if (r.engine.eff > 0) {
-      h.push(lineHtml2({ label: 'Effet', v: evE, detail: fr(r.engine.eff) + ' M€ × ' + plural(c.effUses, 'déclenchement') }, 'p'));
-      h.push(stepHtml('Déclenchements de l’effet :', 'eff', c.effUses, 1, (c.effUses !== c.effUsesDef ? ' <button type="button" data-eqs="eff-reset" title="Revenir au nombre conseillé">↺ ' + c.effUsesDef + '</button>' : '') +
-        ' <span class="eqp-why">Conseillé : ' + c.effUsesDef + (r.engine.effTrig ? ' (badge ' + esc(r.engine.effTrig) + ' : fréquence dans les cartes officielles × 25 cartes jouées)' : ' (toute la partie)') + '</span>'));
+      h.push(lineHtml2({ label: 'Effet', v: evE }, 'p', detailMC(fr(r.engine.eff) + ' M€') + ' × ' + pas('eff', c.effUses, { d: 1, retour: c.effUsesDef, titre: 'Déclenchements de l’effet. Conseillé : ' + c.effUsesDef + (r.engine.effTrig ? ' (badge ' + r.engine.effTrig + ' : fréquence dans les cartes officielles × 25 cartes jouées)' : ' (toute la partie)') }) + ' déclenchement' + (c.effUses > 1 ? 's' : '')));
     }
     tg += evA + evE;
     h.push('<div class="eqp-tot eqp-sub"><span>Sous-total action et effet</span><span>' + n0(evA + evE) + '</span></div>');
   } else if (r.engine && (c.mode === 'engine' || c.mode === 'corporation' || c.mode === 'prelude') && r.engine.gain > 0) {
     var ev = c.mode === 'engine' ? c.gainUses : c.engineValue, nu = c.uses;
     var uw = r.engine.kind === 'effect' ? 'déclenchement' : 'utilisation';
-    h.push(lineHtml2({ label: /^(effet|action) :/i.test(r.engine.label || '') ? cap1(r.engine.label) : (r.engine.kind === 'effect' ? 'Effet : ' : r.engine.kind === 'action' ? 'Action : ' : '') + r.engine.label, v: ev, detail: fr(r.engine.gain) + ' M€ × ' + plural(nu, uw) + (c.mode === 'engine' && !c.usesTest ? ' (cible du barème)' : '') }, 'p'));
-    if (c.mode === 'engine') {
-      // Session 7, point 231 : le curseur change la valeur, l'écart, la jauge et le verdict ; « ↺ » revient à la cible du barème.
-      h.push(stepHtml(cap1(uw) + 's :', 'uses', c.uses, 1, (c.usesTest ? ' <button type="button" data-eqs="uses-reset" title="Revenir à la cible du barème">↺ ' + c.usesDef + '</button>' : '') +
-        ' <span class="eqp-why">' + (opt.live ? 'Cible du barème : ' + c.usesDef : 'Claude estime ' + plural(r.engine.uses, uw)) + '</span>'));
-    } else h.push(stepHtml('Utilisations :', 'uses', c.uses, 1, ' <span class="eqp-why">Conseillé : ' + (opt.live ? (c.mode === 'prelude' || c.mode === 'corporation' ? '8 (toute la partie)' : TARGET.uses[0] + ' (cible du barème)') : r.engine.uses + ' (estimation de Claude)') + '</span>'));
+    // Session 7, point 231 : le nombre d'utilisations change la valeur, la jauge et le verdict ; « ↺ » revient à la cible du barème.
+    var conseil = c.mode === 'engine' ? (opt.live ? 'Cible du barème : ' + c.usesDef : 'Claude estime ' + plural(r.engine.uses, uw)) : 'Conseillé : ' + (opt.live ? '8 (toute la partie)' : r.engine.uses + ' (estimation de Claude)');
+    h.push(lineHtml2({ label: /^(effet|action) :/i.test(r.engine.label || '') ? cap1(r.engine.label) : (r.engine.kind === 'effect' ? 'Effet : ' : r.engine.kind === 'action' ? 'Action : ' : '') + r.engine.label, v: ev }, 'p',
+      detailMC(fr(r.engine.gain) + ' M€') + ' × ' + pas('uses', nu, { d: 1, retour: c.mode === 'engine' ? c.usesDef : null, titre: conseil }) + ' ' + uw + (nu > 1 ? 's' : '')));
     tg += ev;
     if (c.mode === 'corporation') h.push('<div class="eqp-tot eqp-sub"><span>Sous-total ' + (r.engine.kind === 'effect' ? 'effet' : 'action') + '</span><span>' + n0(ev) + '</span></div>');
   }
@@ -1120,26 +1113,29 @@ function panelHtml(r, c, opt) {
     neg.forEach(function (l) { h.push(ligne(l, 'm')); tl += l.v; if (/\(X = /.test(l.label)) lineX = true; });
     h.push('<div class="eqp-tot"><span>Total</span><span>' + sgn0(tl) + '</span></div>');
   }
-  if (opt.x != null && !lineX) h.push(stepHtml('X =', 'x', opt.x, 1, ' <span class="eqp-why">Valeur supposée de X.</span>'));
+  if (opt.x != null && !lineX) h.push('<div class="eqp-row"><span class="l">X = ' + pas('x', opt.x, { d: 1, titre: 'Valeur supposée de X.' }) + '</span></div>');
   // Réductions (point 148 : % et M€).
   var reds = [];
-  if (c.redReq) reds.push(['Prérequis' + (r.requirement && r.requirement.label ? ' (' + r.requirement.label + ')' : ''), c.req.fixed ? null : c.req.rate, c.redReq, c.req.detail]);
+  // Point 583 : mode expert : la réduction du prérequis se règle aussi, dans la ligne (elle ne vaut que pour cette carte).
+  var reqReglable = !!(opt.live && opt.expert && r.requirement && r.requirement.kind !== 'none');
+  if (c.redReq || c.req.perso || reqReglable) reds.push(['Prérequis' + (r.requirement && r.requirement.label ? ' (' + r.requirement.label + ')' : ''), c.req.fixed || c.req.perso ? null : c.req.rate, c.redReq || 0, c.req.detail,
+    reqReglable ? pas('req', c.req.perso ? -c.req.fixed || 0 : -Math.round(c.redReq || 0), { d: 1, mc: 1, titre: 'Ce que le prérequis retire à la valeur de la carte (0 = rien)' }) + (c.req.perso ? '<button type="button" class="eqp-ret" data-eqs="req-reset" title="Revenir au barème">↺</button>' : '') : '']);
   // Point 204 (habillage 17) : plus de petite ligne grise « coût imprimé de 10 à 19 M€ » : le libellé de la ligne
   // (« Carte à 10-19 M€ ») dit déjà la tranche (avant : écrit deux fois). Le détail du prérequis reste (il dit autre chose).
   if (c.redBig >= 0.5) reds.push([bigTierName(c.big), c.big, c.redBig, null]);
   if (reds.length) {
     h.push('<div class="eqp-sec">Réductions</div>');
-    reds.forEach(function (x) { h.push('<div class="eqp-row"><span class="l">' + esc(x[0]) + '</span><span class="n m">' + (x[1] === null ? 'fixe → ' : Math.round(x[1] * 100) + ' % → ') + '−' + n0(x[2]) + '</span></div>' + (x[3] ? '<div class="eqp-d">' + esc(x[3]) + '</div>' : '')); });
+    reds.forEach(function (x) {
+      h.push('<div class="eqp-row"' + (x[3] ? ' title="' + esc(x[3]) + '"' : '') + '><span class="l">' + esc(x[0]) + ' <span class="eqp-calc">— ' + (x[4] || (x[1] === null ? 'montant fixe' : Math.round(x[1] * 100) + ' %')) + '</span></span><span class="n m">' + (Math.round(x[2]) ? '−' : '') + n0(x[2]) + '</span></div>');
+    });
     if (c.vp && c.redReq) h.push('<div class="eqp-d">Les PV ne subissent pas la décote du prérequis.</div>');
   }
+  if (c.breakEven !== undefined) h.push('<div class="eqp-note">' + (c.breakEven === null ? 'Jamais rentable, même avec 40 ' : 'Rentable à partir de ' + c.breakEven + ' ') + esc(r.scaling.unit) + '.</div>');
   if (c.usesWarn) h.push('<div class="eqp-note w">' + esc(c.usesWarn) + '</div>');
   if (c.variance) h.push('<div class="eqp-note w">⚠️ Grosse variance : avec ' + plural(Math.max(0, c.uses - 2), 'utilisation') + ', le bilan est de ' + sgn0(c.netMinus) +
     ' M€ ; avec ' + plural(c.uses + 2, 'utilisation') + ', il est de ' + sgn0(c.netPlus) + ' M€.</div>');
-  // Point 247 : formulaire d'ajout manuel juste avant le solde ; « Valeur de la carte » = solde final, dernière ligne.
+  // Point 247 : formulaire d'ajout manuel en dernier.
   if (opt.ajoutForm) h.push(opt.ajoutForm);
-  var fv = c.mode === 'prelude' ? c.value : c.mode === 'corporation' ? c.total : c.value !== undefined ? c.value : c.adjusted;
-  // Point 6 (habillage) : dans l'onglet en direct, la valeur est déjà en haut : plus de cadre « Valeur de la carte » en bas.
-  if (fv !== undefined && !(opt.live && top.length)) h.push('<div class="eqp-final"><span>Valeur de la carte</span><span>' + eur(fv) + '</span></div>');
   h.push('</div>');
   return h.join('');
 }
@@ -1169,17 +1165,11 @@ function siteSummary() {
     : 'valeur ' + n0(o.value) + ' M€ pour un prix réel de ' + n0(o.price) + ' M€ (coût imprimé + 3 d’achat)';
   return 'RÉSULTAT DU SITE (barème, déjà affiché au créateur) : ' + (v ? v + ', ' : '') + lab + ', écart ' + sgn0(o.ecart) + ' M€.';
 }
-function costOf0() { return st.cost0 !== undefined && st.cost0 !== null ? st.cost0 : (st.result ? st.result.cost : null); }
 // Point 159 (point 126) : que fait cette proposition sur la carte ? null = à faire à la main.
 function propAction(p, r) {
   var a = p.action || {}, E = TE();
   if (!st.fromCurrent || !hasCardInProgress() || !E) return null;
-  if (a.type === 'cost') {
-    var c0 = costOf0();
-    var nc = a.delta !== null && a.delta !== undefined && a.delta !== 0 && p.newCost === null ? (c0 || 0) + a.delta : p.newCost;
-    if (nc === null || nc === undefined || nc === c0 || !E.applyCost) return null;
-    return { lab: 'coût ' + Math.round(nc) + ' M€', run: function () { return E.applyCost(nc); } };
-  }
+  if (a.type === 'cost') return null;   // point 580 : le prix se change dans le panneau Équilibrage
   if (a.type === 'add' && a.newKey && E.addForBalance) {
     var q = Math.max(1, Math.round(a.delta || 1));
     return { lab: 'ajouter ' + (q > 1 ? q + ' × ' : '') + (E.elementName ? E.elementName(a.newKey) : a.newKey), run: function () { return E.addForBalance(a.newKey, q); } };
@@ -1281,7 +1271,7 @@ function renderResult(r, c, keepScroll) {
       var act = locked ? null : propAction(p, r), on = !!(st.on && st.on[i]);
       h.push('<div class="eq-prop' + (on ? ' on' : '') + '"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span><br>' +
         (act ? '<label class="eq-prop-tg"><input type="checkbox" data-eq-on="' + i + '"' + (on ? ' checked' : '') + '> ' + (on ? '✓ Appliquée : ' : 'Appliquer : ') + esc(act.lab) + '</label>'
-          : '<span class="eq-muted">' + (locked ? 'Carte modifiée depuis l’analyse : refais une analyse pour appliquer.' : p.action && p.action.type === 'none' ? 'Idée à faire à la main.' : st.fromCurrent ? 'À faire à la main (je ne trouve pas l’élément sur la carte).' : 'À faire à la main (l’analyse ne porte pas sur la carte en cours).') + '</span>') + '</div>');
+          : '<span class="eq-muted">' + (locked ? 'Carte modifiée depuis l’analyse : refais une analyse pour appliquer.' : p.action && p.action.type === 'cost' ? 'Le prix se change dans le panneau Équilibrage.' : p.action && p.action.type === 'none' ? 'Idée à faire à la main.' : st.fromCurrent ? 'À faire à la main (je ne trouve pas l’élément sur la carte).' : 'À faire à la main (l’analyse ne porte pas sur la carte en cours).') + '</span>') + '</div>');
     });
     var nAct = r.proposals.filter(function (p) { return !locked && propAction(p, r); }).length;
     if (nAct > 1 || nOn) h.push('<div class="eq-prop-all">' + (nAct > nOn ? '<button class="btn btn-g" type="button" id="eq-prop-all">✓ Tout appliquer</button> ' : '') +
@@ -1295,7 +1285,7 @@ function renderResult(r, c, keepScroll) {
   box.innerHTML = h.join('');
   if (window.TMProches) TMProches.lier(box.querySelector('.eq-claude'), r.synthese);   // point 254 : cartes nommées = liens
   if (window.TMIcone) TMIcone.brancher(box);
-  if (window.TMClarte) TMClarte.brancherSection(box, 'claude', r.clarity);
+  if (window.TMClarte) TMClarte.brancherSection(box, 'claude', r.clarity, actif);
   if (!keepScroll) showPreview(); else box.scrollTop = sc;
   // Réglages du calcul (image analysée seulement) : utilisations, badges comptés.
   box.querySelectorAll('[data-eqs]').forEach(function (b) {
@@ -1384,6 +1374,7 @@ function analyzeCurrentCard() {
   // Points 325 et 339 : les cartes officielles proches, avec leurs vraies données (les mêmes que pour l'« Avis ChatGPT »).
   var ch = window.TMProches ? TMProches.trois() : null;
   if (ch) { src.text = (src.text ? src.text + '\n\n' : '') + TMProches.consigneProches(ch); src.proches = ch; }
+  src.text += '\n\n' + TMClarte.lexique();
   // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
   try { src.b64 = currentCardB64(COTE_AVIS); } catch (e) { src.b64 = null; }
   try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }
@@ -1404,7 +1395,7 @@ function reprendreDernier() {
   if (st.result && (!st.fromCurrent || !autreCarte())) return;   // avis de cette carte, ou analyse d'une image : on n'y touche pas
   var d = TMAvisDernier.lire('claude'); if (!d) return;
   var res; try { res = sanitize(d.res); } catch (e) { return; }
-  st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {};
+  st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.uses = null; st.count = null; st.adj = {};
   try { st.calc = compute(res); } catch (e) { st.result = null; return; }
   st.fromCurrent = true; st.carte = TMAvisDernier.carteId(); st.sig = d.sig; st.sigOk = d.sig; st.preview = null; st.when = d.when; st.error = null; st.vu = true;
 }
@@ -1433,6 +1424,6 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMBalance = { COTE_AVIS: COTE_AVIS, open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
-  startBackground: startBackground, texteEffet: texteEffet, cancel: cancelAnalysis, bgState: bgState, avis: function () { return st.result && st.fromCurrent && !autreCarte() ? st.result : null; }, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
-  render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
+  startBackground: startBackground, texteEffet: texteEffet, cancel: cancelAnalysis, bgState: bgState, avis: function () { return st.result && st.fromCurrent && !autreCarte() ? st.result : null; }, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, features: features, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+  render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

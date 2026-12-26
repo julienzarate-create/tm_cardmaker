@@ -49,7 +49,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 226,
+      "width": 159,
       "x": 180,
       "y": 92
      },
@@ -64,7 +64,7 @@
       "_inReq": true,
       "_sm": {
        "g": "",
-       "n": 3,
+       "n": 2,
        "o": 1797000000021002,
        "row": "pos"
       },
@@ -76,7 +76,7 @@
       "obgSize": 6,
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
-      "width": 188,
+      "width": 121,
       "x": 202,
       "y": 93
      },
@@ -294,8 +294,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 192,
-      "x": 296,
+      "width": 125,
+      "x": 263,
       "y": 136
      },
      "id": "dragdropdiv12",
@@ -546,16 +546,16 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 23.53087591240876,
-     "big": 0.05,
-     "cost": 21,
+     "adjusted": 24.596605839416057,
+     "big": 0.1,
+     "cost": 22,
      "count": 0,
-     "delta": -7,
-     "ecart": 7,
-     "exact": 20.53087591240876,
+     "delta": -8,
+     "ecart": 8,
+     "exact": 21.596605839416057,
      "gain": 35.5,
-     "gained": 23.530875912408764,
-     "headline": "Valeur 24 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +7 M€.",
+     "gained": 24.596605839416057,
+     "headline": "Valeur 25 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +8 M€.",
      "lines": [
       {
        "adj": null,
@@ -668,22 +668,22 @@
      ],
      "loss": 0,
      "mode": "project",
-     "net": 6.530875912408764,
+     "net": 7.596605839416057,
      "paid": 17,
      "price": 17,
-     "redBig": 1.2384671532846718,
-     "redReq": 10.730656934306568,
+     "redBig": 2.732956204379562,
+     "redReq": 8.17043795620438,
      "req": {
-      "detail": "3 badges Science : environ 14 % des cartes ont ce badge (1 sur 7)",
-      "rate": 0.3518248175182481
+      "detail": "2 badges Science : environ 14 % des cartes ont ce badge (1 sur 7)",
+      "rate": 0.2678832116788321
      },
      "reqCost": {
-      "big": 1.2384671532846718,
-      "cost": 21,
-      "eur": 10.730656934306568,
-      "rate": 0.3518248175182481,
+      "big": 2.732956204379562,
+      "cost": 22,
+      "eur": 8.17043795620438,
+      "rate": 0.2678832116788321,
       "value0": 35.5,
-      "value1": 24.769343065693434,
+      "value1": 27.32956204379562,
       "vp": 5
      },
      "reqLabel": "badges minimum",
@@ -691,7 +691,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 23.53087591240876,
+     "value": 24.596605839416057,
      "verdict": [
       "bad",
       "Trop forte"
@@ -756,9 +756,9 @@
       ],
       "kind": "automated",
       "requirement": {
-       "amount": 3,
+       "amount": 2,
        "kind": "tag_min",
-       "label": "Nécessite 3 badges Science",
+       "label": "Nécessite 2 badges Science",
        "tag": "science"
       },
       "scaling": null,

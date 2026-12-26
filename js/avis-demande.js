@@ -1,11 +1,14 @@
 // ============================================================
-// AVIS À LA DEMANDE (point 492) — ce qu'un avis ne donne plus d'office, parce que rarement lu : Composition, Iconographie et
-// Clarté du texte. Chacun a son bouton avec son prix, dans la fenêtre d'avis, et part chez l'IA de cet avis (Claude ou ChatGPT).
+// AVIS : DEMANDER LES DEUX, ET CE QUI SE DEMANDE À PART
+// - TMAvisDemande.lancer() (point 558) : un seul bouton pour « Avis Claude » et « Avis ChatGPT ». Les deux partent ensemble ; chacun
+//   s'affiche dès qu'il est prêt, sauf si une autre carte ou une autre fenêtre est ouverte (« Voir l'avis » attend alors).
+//   Un avis déjà à jour n'est pas repayé ; sans l'une des deux clés, l'autre avis part seul. bouton() : le bouton et son prix.
+// - Iconographie : son bouton avec son prix, dans la fenêtre d'avis (point 492) ; part chez l'IA de cet avis.
+//   Composition est dans « Équilibrage » (557) et Clarté du texte dans l'avis (556).
 // - TMAvisDemande.appel(qui, d) : une demande sur la carte en cours (image + calques), réponse imposée par d.schema.
 //   d = { consigne, question, schema, nom, genre, signal, max } ; genre = rubrique des dépenses (TMCost).
 // - La réponse est rangée dans l'avis ouvert ET dans le dernier avis gardé (js/avis-dernier.js, RAW compris), seulement si la
 //   carte n'a pas changé depuis cet avis. Sinon elle reste affichée tant que la carte ne bouge plus.
-// - Composition : synthese.composition, marquée « demande: true » (les avis d'avant le point 492 l'avaient d'office).
 // ============================================================
 var TMAvisDemande = (function () {
   'use strict';
@@ -50,18 +53,9 @@ var TMAvisDemande = (function () {
   }
   function sigs() { return [window.TMErgo && TMErgo.jeuSig ? TMErgo.jeuSig() : sig(), sig()]; }
 
-  // ---------- Composition et Iconographie ----------
+  // ---------- Iconographie ----------
   function objet(cle, s) { var p = {}; p[cle] = s; return { type: 'object', additionalProperties: false, required: [cle], properties: p }; }
   var PARTIES = {
-    composition: { titre: '🎨 Composition', bouton: 'Avis sur la composition', attente: 'regarde la composition…', champ: 'synthese',
-      demande: function () {
-        return { nom: 'avis_composition', schema: objet('composition', TMSynthese.schemaSection()), consigne: 'Tu es un joueur expert de Terraforming Mars. On te donne une carte inventée par un fan (image et liste de ses calques).\n' + TMSynthese.consigneComposition(),
-          question: 'Donne ton avis sur la composition de cette carte (champ "composition").' };
-      },
-      lire: function (o) { return o && o.composition ? Object.assign({}, o.composition, { demande: true }) : null; },
-      poser: function (res, v) { if (res.synthese) res.synthese.composition = v; },
-      de: function (res) { var c = res.synthese && res.synthese.composition; return c && c.demande ? c : null; },
-      html: function (qui, v) { return TMSynthese.section('composition', v, '🎨 Composition', { appliquer: true, source: qui }); } },
     icones: { titre: '🔣 Iconographie', bouton: 'Chercher une phrase sans icône', attente: 'regarde les icônes…', champ: 'iconography',
       demande: function () {
         return { nom: 'avis_iconographie', schema: objet('iconography', TMIcone.schema()), consigne: 'Tu connais parfaitement l’iconographie de Terraforming Mars. On te donne une carte inventée par un fan (image et liste de ses calques).\n' + TMIcone.consigne(),
@@ -81,13 +75,13 @@ var TMAvisDemande = (function () {
   // Une ligne : le nom de la partie à gauche, le bouton et son prix à droite.
   function ligne(titre, bouton, erreur) { return '<div class="eq-lab">' + titre + '</div>' + bouton + (erreur ? '<div class="eq-status err">' + esc(erreur) + '</div>' : ''); }
   function attente(qui, texte) { return '<span class="cl-attente"><span class="as-spin"></span> ' + NOMS[qui] + ' ' + texte + '</span>'; }
-  function bouton(genre, qui) {
+  function boutonPartie(genre, qui) {
     var p = PARTIES[genre], k = qui + '|' + genre;
     return ligne(p.titre, BUSY[k] ? attente(qui, p.attente) : '<button class="btn btn-g" type="button" data-ad-go="' + genre + '" data-ad-qui="' + qui + '">' + p.bouton + TMCost.indice(genre, 1, null, qui) + '</button>', ERR[k]);
   }
   function section(genre, qui) {
     var v = reponse(genre, qui);
-    return '<div data-ad="' + qui + '|' + genre + '"' + (v ? '' : ' class="eq-sec ad-ligne"') + '>' + (v ? PARTIES[genre].html(qui, v) : bouton(genre, qui)) + '</div>';
+    return '<div data-ad="' + qui + '|' + genre + '"' + (v ? '' : ' class="eq-sec ad-ligne"') + '>' + (v ? PARTIES[genre].html(qui, v) : boutonPartie(genre, qui)) + '</div>';
   }
   function maj(genre, qui) {
     document.querySelectorAll('[data-ad="' + qui + '|' + genre + '"]').forEach(function (z) {
@@ -107,11 +101,39 @@ var TMAvisDemande = (function () {
     var b = ev.target.closest && ev.target.closest('[data-ad-go]'); if (!b) return;
     ev.preventDefault(); demander(b.getAttribute('data-ad-go'), b.getAttribute('data-ad-qui'));
   });
-  // Bas d'un avis : ce qu'il contient déjà (avis d'avant le point 492), sinon les boutons. actif = l'avis porte sur la carte en cours.
+  // Bas d'un avis : Iconographie (déjà là ou son bouton) et Clarté du texte. actif = l'avis porte sur la carte en cours.
   function bas(res, qui, actif) {
-    var ic = PARTIES.icones.de(res), ancien = res.synthese && res.synthese.composition && !res.synthese.composition.demande, cl = TMClarte.nettoyerAvis(res.clarity);
-    if (!actif) return (ic ? TMIcone.section(ic, qui) : '') + (cl ? TMClarte.section(res.clarity, qui) : '');
-    return (ancien || !res.synthese ? '' : section('composition', qui)) + section('icones', qui) + TMClarte.section(res.clarity, qui);
+    var ic = PARTIES.icones.de(res);
+    return (actif ? section('icones', qui) : ic ? TMIcone.section(ic, qui) : '') + TMClarte.section(res.clarity, qui, actif);
   }
-  return { appel: appel, ranger: ranger, sigs: sigs, bas: bas, ligne: ligne, attente: attente };
+
+  // ---------- Les deux avis d'un seul clic (point 558) ----------
+  var IAS = ['claude', 'gpt'], ATTENDUS = {};
+  function etat(qui) { return qui === 'gpt' ? TMAvisGPT.etat() : TMBalance.bgState(); }
+  function cle(qui) { return qui === 'gpt' ? !!TMAssist.img.keyOai() : !!TMImport.cle(); }
+  // Les avis à demander : ni en cours, ni déjà à jour, et dont la clé est là (aucune clé : les deux, pour dire laquelle manque).
+  function aFaire() {
+    var l = IAS.filter(function (q) { var e = etat(q); return !e.busy && !(e.has && !e.stale); }), c = l.filter(cle);
+    return c.length || IAS.some(cle) ? c : l;
+  }
+  TMCost.CALCULS.avis = function (l) { return l.reduce(function (n, q) { return n + TMCost.moyenne(q === 'gpt' ? 'avis_chatgpt' : 'equilibrage'); }, 0); };
+  function bouton(attributs, classe) {
+    var l = aFaire(); if (!l.length) return '';
+    return '<button type="button" class="' + classe + '" ' + attributs + ' title="Les avis partent ensemble et s’affichent dès qu’ils sont prêts. Tu peux continuer à modifier la carte.">' +
+      (l.length > 1 ? 'Avis de Claude et de ChatGPT' : 'Avis de ' + NOMS[l[0]]) + TMCost.indice('equilibrage', 1, ['avis', l]) + '</button>';
+  }
+  function lancer() {
+    var l = aFaire(), sans = !IAS.some(cle); if (sans) l = l.slice(0, 1);   // sans aucune clé : un seul message
+    l.forEach(function (q) { ATTENDUS[q] = true; if (q === 'gpt') TMAvisGPT.lancer(); else TMBalance.startBackground(); });
+    if (sans) ATTENDUS = {};
+  }
+  document.addEventListener('tm-balance-state', function () {
+    IAS.forEach(function (q) {
+      if (!ATTENDUS[q]) return;
+      var e = etat(q); if (e.busy) return;
+      delete ATTENDUS[q];
+      if (e.has && !e.error && !e.vu && !document.querySelector('.overlay:not(.hidden):not(.tm-cote), #settings-overlay:not(.hidden)')) { if (q === 'gpt') TMAvisGPT.montrer(); else TMBalance.show(); }
+    });
+  });
+  return { appel: appel, ranger: ranger, sigs: sigs, bas: bas, lancer: lancer, aFaire: aFaire, bouton: bouton };
 })();

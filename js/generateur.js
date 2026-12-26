@@ -75,7 +75,7 @@ function buildSystemPrompt() {
     '',
     'RÈGLES DE CRÉATION',
     '- La carte doit être originale : pas une copie d’une carte officielle, ni d’une carte déjà générée (liste fournie).',
-    '- Le titre explique les effets et colle à l’illustration (titre court en MAJUSCULES, en français). Texte d’ambiance court et assorti, sans point final.',
+    '- Le titre explique les effets et colle à l’illustration (titre court en MAJUSCULES, en français). ' + REGLE_COULEUR + ' Texte d’ambiance court et assorti, sans point final.',
     '- Les effets utilisent uniquement les icônes du site (liste de la PARTIE A) pour que la carte puisse être construite.',
     '- Comme il n’y a pas d’image : dans "fiche", language = "fr", title.source = title.fr = ton titre, title.coherent = true, title.short = ton titre, title.reason = "", title.shortFlavor = texte d’ambiance ;',
     '  description.source = description.fr et flavor.source = flavor.fr (en français) ; artBox = null ; ignored = [] ; uncertain = [] ; cardFound = true.',
@@ -122,6 +122,8 @@ function constraintsText(o) {
   if (!th) lines.push('- Piste d’inspiration tirée au hasard (libre de t’en écarter) : ' + SPARKS[Math.floor(Math.random() * SPARKS.length)]);
   var prev = (o.deja || []).concat(hist().slice(0, 25).map(function (c) { return c.fiche && c.fiche.title && c.fiche.title.fr; })).filter(Boolean).slice(0, 60);
   if (prev.length) lines.push('Cartes déjà générées, à ne pas refaire : ' + prev.join(' ; '));
+  var pris = window.TMSeriesExcel ? TMSeriesExcel.consigneEviter(tags) : ''; if (pris) lines.push(pris);   // point 533 : fichiers Excel branchés
+  if (o.refaite) lines.push('Ta proposition précédente refaisait une carte existante. ' + o.refaite + '. Invente une carte VRAIMENT différente : autre titre, autre effet.');
   lines.push('Graine de variété : ' + Math.floor(Math.random() * 1e6));
   return lines.join('\n');
 }
@@ -148,9 +150,13 @@ function genererFiche(o, signal) {
     var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var out;
     try { out = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + ').'); }
-    return { item: makeItem(out), cout: cost };
+    var item = makeItem(out), pris = dejaPris(item, o || {});
+    // Point 533 : la carte refait celle d'un fichier Excel branché : un second essai, jamais plus.
+    return pris ? genererFiche(Object.assign({}, o, { refaite: pris }), signal).then(function (x) { x.cout += cost; return x; }) : { item: item, cout: cost };
   });
 }
+
+function dejaPris(item, o) { return o.refaite || !window.TMSeriesExcel ? '' : TMSeriesExcel.doublonDe(item.fiche, item.clarte); }
 
 // ---------- Coût fixé par le barème ----------
 function settleCost(fiche, bal) {
@@ -184,7 +190,7 @@ function generate() {
   status('Claude invente la carte… (environ 20 secondes)', false, true);
   st.abort = new AbortController();
   var signal = st.abort.signal;
-  callClaude(key, model, signal).then(function (r) {
+  (function essayer(o, avant) { return callClaude(key, model, signal, o).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
     var cost = TMCost.appel('generateur', model, r.data.usage); sh.addStats(cost); renderStats();
     if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de générer cette carte.');
@@ -193,7 +199,9 @@ function generate() {
     try { out = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
     var gid = Date.now() + '-' + Math.floor(Math.random() * 1e4);
     var prompt = ($('gen-theme').value || '').trim();
-    var one = makeItem(out); one.group = gid; one.prompt = prompt;
+    var one = makeItem(out), pris = dejaPris(one, o || {}); one.group = gid; one.prompt = prompt;
+    if (pris) { status('Cette carte existe déjà dans tes fichiers Excel : Claude en invente une autre…', false, true); return essayer(Object.assign(lireChamps(), { refaite: pris }), cost); }
+    cost += avant;
     var items = [one];
     var h = hist(); h.unshift(one);
     while (h.length > MAX_HIST) { var i = -1; for (var j = h.length - 1; j >= 0; j--) if (!h[j].kept) { i = j; break; } if (i < 0) break; h.splice(i, 1); }
@@ -203,7 +211,7 @@ function generate() {
     status('Carte générée (' + sh.fmtUsd(cost) + ').' + (over ? ' ⚠️ Le coût calculé dépasse ton coût maximum.' : ''));
     // Point 53 (habillage 4) : la carte se construit tout de suite et entre dans Mes cartes (série choisie), repère « Générée ».
     construire(one, ($('gen-serie') || {}).value || '', over);
-  }).catch(function (e) {
+  }); })(null, 0).catch(function (e) {
     if (e && e.name === 'AbortError') { status('Génération annulée.'); return; }
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'Connexion impossible à l’API Anthropic (réseau ou blocage du navigateur).';
@@ -321,7 +329,8 @@ function onListClick(ev) {
 function init() {
   var opts = '<option value="">Libre</option><option value="none">Aucun</option>' + Object.keys(TAG_FR).map(function (t) { return '<option value="' + t + '">' + TAG_FR[t] + '</option>'; }).join('');
   document.querySelectorAll('.gen-tag').forEach(function (s) { s.innerHTML = opts; });
-  document.querySelectorAll('.gen-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); openGen(); }); });
+  // Point 548 : ouvert depuis « Créer une carte » > « Hors série » : la carte générée est hors série (« Dans quelle série ? » reste réglable).
+  document.querySelectorAll('.gen-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); var g = $('gen-serie'); if (g) g.dataset.choisi = ''; openGen(); }); });
   $('gen-go').onclick = generate;
   $('gen-cancel').onclick = function () { if (st.abort) st.abort.abort(); };
   $('gen-close').onclick = closeGen;

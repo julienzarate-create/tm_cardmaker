@@ -526,14 +526,15 @@ E.setAstValue = function (id, v) {
   if (v === null) delete l._eqVal; else l._eqVal = Math.max(-99, Math.min(99, Math.round(v * 2) / 2));
   saveToHistory(); return true;
 };
-E.applyTitle = function (txt) {
+// sansPhoto : pas d'étape d'annulation (le texte d'ambiance suit).
+E.applyTitle = function (txt, sansPhoto) {
   var ro = roles(); if (!ro.title) return false;
   var l = L(ro.title), up = String(txt || "").toLocaleUpperCase("fr-FR");
   if (!l._titleH) l._titleH = Number(l.height) === 50 ? 50 : l.width > 700 ? 48 : 46;   // point 275 : 50 sur les nouvelles cartes
   // Points 301 et 303 : le calque garde sa taille native ; un titre long est réduit au dessin (E.titreVue), sur une ligne.
   // Point 158 : sans « Taille automatique du titre », la taille choisie à la main est gardée.
   l.data = up; if (E.titreAuto && E.titreAuto()) l.height = l._titleH;
-  drawProject(); saveToHistory(); return true;
+  drawProject(); if (!sansPhoto) saveToHistory(); return true;
 };
 E.applyFlavor = function (txt) {
   var ro = roles(); if (!ro.flavor) return false;
@@ -544,6 +545,11 @@ E.applyFlavor = function (txt) {
   else { E._explicit++; try { E.layoutFlavor(); fixDescription(); } finally { E._explicit--; } }
   });
   drawProject(); saveToHistory(); return true;
+};
+// Point 582 : un titre et son texte d'ambiance, posés ensemble (un seul Ctrl+Z). Rend ce qui a été posé.
+E.applyDuo = function (titre, ambiance) {
+  var f = !!ambiance && !!roles().flavor, t = E.applyTitle(titre, f);
+  return { titre: t, ambiance: f && E.applyFlavor(ambiance) };
 };
 var DESC_PLACEHOLDERS = ["Description de carte (effet immédiat éventuel)."];
 var EFFECT_PLACEHOLDERS = ["Effet : lorsque… (texte de l’effet)", "Action : … (texte de l’action)", "Effet : … (texte de l’effet)", "Action : … OU … (texte de l’action)"];

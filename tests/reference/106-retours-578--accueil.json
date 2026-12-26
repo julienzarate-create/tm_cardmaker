@@ -1,0 +1,21 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "accueil": [
+   "Créer une carte",
+   "Reprendre là où j’en étais",
+   "Mes cartes",
+   "Créer / éditer une série",
+   "Analyser une série",
+   "Icônes à ajouter au site",
+   "Tutoriel"
+  ],
+  "centre": true,
+  "creer": [
+   "Importer une carte (RAW ou image)",
+   "Générer une carte aléatoire"
+  ],
+  "genererEnSerie": false,
+  "genererHorsSerie": true
+ }
+}

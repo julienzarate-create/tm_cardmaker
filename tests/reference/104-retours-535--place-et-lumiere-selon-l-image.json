@@ -2,7 +2,7 @@
  "erreursJs": [],
  "resultat": {
   "claire": {
-   "fenetre": 427,
+   "fenetre": 404,
    "image": [
     716,
     716
@@ -11,7 +11,7 @@
    "modele": "icônes au-dessus du texte"
   },
   "paysage": {
-   "fenetre": 427,
+   "fenetre": 404,
    "image": [
     675,
     450
@@ -23,7 +23,7 @@
    "modele": "icônes au-dessus du texte"
   },
   "portrait": {
-   "fenetre": 427,
+   "fenetre": 404,
    "image": [
     675,
     1013
@@ -35,7 +35,7 @@
    "modele": "icônes au-dessus du texte"
   },
   "sombre": {
-   "fenetre": 427,
+   "fenetre": 404,
    "image": [
     675,
     450

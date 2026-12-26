@@ -4,7 +4,7 @@
   "annulations": 1,
   "annule": true,
   "apres": {
-   "image": 292,
+   "image": 269,
    "textes": [
     66,
     50,
@@ -15,7 +15,7 @@
    ]
   },
   "avant": {
-   "image": 292,
+   "image": 269,
    "textes": [
     66,
     50,
@@ -34,7 +34,7 @@
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": -8,
+       "b": -31,
        "t": 49,
        "tpl": "blue_normal"
       },
@@ -147,7 +147,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 790
+      "y": 767
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -202,7 +202,7 @@
       "weight": "normal",
       "width": 477,
       "x": 269,
-      "y": 841
+      "y": 830
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -554,7 +554,7 @@
       "_ar": 1,
       "_auto": false,
       "_ax": 84,
-      "_ay": 853,
+      "_ay": 842,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -576,7 +576,7 @@
       "type": "block",
       "width": 165,
       "x": 84,
-      "y": 853
+      "y": 842
      },
      "id": "dragdropdiv22",
      "nom": "Plante"

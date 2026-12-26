@@ -426,15 +426,15 @@
   "equilibrage": {
    "calcul": {
     "big": 0.1,
-    "cost": 26,
+    "cost": 10,
     "count": 0,
-    "ecart": 5,
+    "ecart": -11,
     "gain": 2,
-    "gain1": 7.5,
+    "gain1": 3,
     "gainNeeded": 6.166666666666666,
-    "gainUses": 30,
-    "gained": 32,
-    "headline": "Avec 4 utilisations : valeur 29 M€ · prix réel 24 M€ · écart +5 M€. Rentable au bout de 4 utilisations.",
+    "gainUses": 12,
+    "gained": 14,
+    "headline": "Avec 4 utilisations : valeur 13 M€ · prix réel 24 M€ · écart -11 M€. Rentable au bout de 9 utilisations.",
     "lines": [
      {
       "detail": "",
@@ -445,12 +445,12 @@
     ],
     "loss": 0,
     "mode": "engine",
-    "net": 4.800000000000001,
-    "netMinus": -8.7,
-    "netPlus": 18.300000000000004,
+    "net": -11.4,
+    "netMinus": -16.8,
+    "netPlus": -6,
     "paid": 24,
     "price": 24,
-    "redBig": 3.2,
+    "redBig": 1.4000000000000001,
     "redReq": 0,
     "req": {
      "detail": "",
@@ -467,19 +467,20 @@
     "unknown": [],
     "uses": 4,
     "usesDef": 4,
-    "usesRange": false,
+    "usesRange": true,
     "usesTest": false,
-    "value": 28.8,
-    "valueRaw": 32,
-    "variance": true,
+    "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
+    "value": 12.6,
+    "valueRaw": 14,
+    "variance": false,
     "verdict": [
      "bad",
-     "Trop forte"
+     "Trop chère"
     ],
     "vp": 0,
     "vpDef": 5,
     "vpUnit": 5,
-    "x": 4
+    "x": 9
    },
    "entree": {
     "notes": [],
@@ -491,7 +492,7 @@
      "costId": "dragdropdiv2",
      "engine": {
       "confident": true,
-      "gain": 7.5,
+      "gain": 3,
       "keys": [
        "floater",
        "floater"

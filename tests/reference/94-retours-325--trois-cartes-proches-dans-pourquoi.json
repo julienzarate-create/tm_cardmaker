@@ -4,12 +4,12 @@
   "ancienAvis": {
    "autreCarte": "",
    "sansCarte": [
-    "Sans prérequis, comme la tienne | Améliorateurs de Virus 9 M€ | Effet : Lorsque vous jouez un badge Plante, Microbe ou Animal, y compris celui-ci, gagnez 1 plante ou ajoutez 1 ressource A CETTE CARTE",
-    "À ton prix (11 M€) | Bactéries Dénitrifiantes 11 M€ | Ajoutez 3 microbes sur cette carte. Action : Ajoutez 1 microbe sur cette carte ou retirez 3 microbes de cette carte pour augmenter votre NT de 1.",
-    "Autre carte à un prix voisin | Régolithophages 13 M€ | Action : Ajoutez 1 microbe sur cette carte ou retirez 2 microbes de cette carte pour augmenter l'oxygène de 1 cran."
+    "Sans prérequis, comme la tienne | Améliorateurs de Virus 9 M€",
+    "À ton prix (11 M€) | Bactéries Dénitrifiantes 11 M€",
+    "Autre carte à un prix voisin | Régolithophages 13 M€"
    ],
    "une": [
-    "Carte officielle la plus proche | Améliorateurs de Virus 9 M€ | e | d | 9 + 1 : 10 M€"
+    "Carte officielle la plus proche | Améliorateurs de Virus 9 M€"
    ]
   },
   "avisComplet": [
@@ -17,22 +17,13 @@
     "3 cartes officielles pour comparer",
     "Sans prérequis, comme la tienne",
     "Améliorateurs de Virus 9 M€",
-    "effet de la carte 1",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 1",
+    "Raison de la carte 1",
     "À ton prix (13 M€)",
     "Régolithophages 13 M€",
-    "effet de la carte 2",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 2",
+    "Raison de la carte 2",
     "Au prix proposé (11 M€)",
     "Contrat des Terres Arables 8 M€",
-    "effet de la carte 5",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 5"
+    "Raison de la carte 5"
    ]
   ],
   "donnees": [
@@ -62,44 +53,26 @@
     "3 cartes officielles pour comparer",
     "Sans prérequis, comme la tienne",
     "Améliorateurs de Virus 9 M€",
-    "effet de la carte 1",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 1",
+    "Raison de la carte 1",
     "À ton prix (13 M€)",
     "Régolithophages 13 M€",
-    "effet de la carte 2",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 2",
+    "Raison de la carte 2",
     "Au prix proposé (11 M€)",
     "Contrat des Terres Arables 8 M€",
-    "effet de la carte 5",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 5"
+    "Raison de la carte 5"
    ],
    [
     "Trop chère.",
     "3 cartes officielles pour comparer",
     "Sans prérequis, comme la tienne",
     "Améliorateurs de Virus 9 M€",
-    "effet de la carte 1",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 1",
+    "Raison de la carte 1",
     "À ton prix (13 M€)",
     "Régolithophages 13 M€",
-    "effet de la carte 2",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 2",
+    "Raison de la carte 2",
     "Au prix proposé (11 M€)",
     "Contrat des Terres Arables 8 M€",
-    "effet de la carte 5",
-    "va sur n’importe quelle carte : +1 M€",
-    "2 plantes en plus : +3 M€",
-    "Bilan de la carte 5"
+    "Raison de la carte 5"
    ]
   ]
  }
