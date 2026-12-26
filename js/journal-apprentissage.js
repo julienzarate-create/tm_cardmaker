@@ -120,13 +120,15 @@
   function memeSorte(a, b) { return a.genre === b.genre && (a.cle || '') === (b.cle || '') && !!a.prerequis === !!b.prerequis; }
   function court(t) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > 160 ? t.slice(0, 158) + '…' : t; }
   function zone(c) { return c.texte === undefined ? { x: c.x, y: c.y, w: c.l, h: c.h } : { x: c.x - c.l / 2, y: c.y - c.h, w: c.l, h: c.h * 1.3 * (1 + (c.texte.match(/\n/g) || []).length) }; }
+  // Espaces insécables, retours à la ligne : le même texte à l'œil n'est pas une réécriture (« 2 titanes » → « 2 titanes »).
+  function memeTexte(a, b) { return a.texte === b.texte || (a.texte !== undefined && b.texte !== undefined && String(a.texte).replace(/\s+/g, ' ').trim() === String(b.texte).replace(/\s+/g, ' ').trim()); }
   function ecarts(avant, apres) {
     var out = [], reste = apres.calques.slice(), paires = [];
     function dire(c, quoi, phrase, plus) { out.push(Object.assign({ genre: c.genre, nom: c.nom, quoi: quoi, zone: zone(c), phrase: phrase }, plus)); }
     var e = accord;
     function prendre(a, exact) {
       var m = -1, d0 = Infinity;
-      reste.forEach(function (b, i) { if (!memeSorte(a, b)) return; var d = Math.abs(a.x - b.x) + Math.abs(a.y - b.y); if (exact && (d >= 1 || a.texte !== b.texte)) return; if (d < d0) { d0 = d; m = i; } });
+      reste.forEach(function (b, i) { if (!memeSorte(a, b)) return; var d = Math.abs(a.x - b.x) + Math.abs(a.y - b.y); if (exact && (d >= 1 || !memeTexte(a, b))) return; if (d < d0) { d0 = d; m = i; } });
       return m < 0 ? null : reste.splice(m, 1)[0];
     }
     var seuls = avant.calques.filter(function (a) { var b = prendre(a, true); if (b) paires.push([a, b]); return !b; });
@@ -135,8 +137,8 @@
     if (avant.modele !== apres.modele) out.push({ genre: 'modele', nom: 'modèle', quoi: 'changé', phrase: 'modèle de carte changé : ' + avant.modele + ' → ' + apres.modele });
     paires.forEach(function (p) {
       var a = p[0], b = p[1], dx = b.x - a.x, dy = b.y - a.y, dh = b.h - a.h;
-      if (a.texte !== b.texte) dire(b, 'texte', b.nom + ' réécrit' + e(b) + ' : « ' + court(a.texte) + ' » → « ' + court(b.texte) + ' »', { de: a.texte, a: b.texte });
-      if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) dire(b, 'déplacé', b.nom + ' déplacé' + e(b) + ' de ' + sens(dx, dy), { dx: dx, dy: dy, memeTexte: a.texte === b.texte });
+      if (!memeTexte(a, b)) dire(b, 'texte', b.nom + ' réécrit' + e(b) + ' : « ' + court(a.texte) + ' » → « ' + court(b.texte) + ' »', { de: a.texte, a: b.texte });
+      if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) dire(b, 'déplacé', b.nom + ' déplacé' + e(b) + ' de ' + sens(dx, dy), { dx: dx, dy: dy, memeTexte: memeTexte(a, b) });
       if (Math.abs(dh) >= 1 || Math.abs(b.l - a.l) >= 1) dire(b, 'taille', b.nom + (a.texte !== undefined ? ' : ' + [Math.abs(dh) >= 1 ? 'taille ' + px(a.h) + ' → ' + px(b.h) : '', Math.abs(b.l - a.l) >= 1 ? 'largeur ' + px(a.l) + ' → ' + px(b.l) : ''].filter(Boolean).join(', ') : ' : ' + px(a.l) + ' × ' + px(a.h) + ' → ' + px(b.l) + ' × ' + px(b.h)), { dl: b.l - a.l, dh: dh });
       if ((a.police || '') !== (b.police || '')) dire(b, 'police', b.nom + ' : autre police');
       if (a.quantite !== b.quantite) dire(b, 'quantité', b.nom + ' : quantité ' + (a.quantite || 1) + ' → ' + (b.quantite || 1));
@@ -210,9 +212,11 @@
   }
 
   // ---------- Captures de la carte au fil du travail (point 530) ----------
+  function enFrappe() { var a = document.activeElement; return !!a && (a.isContentEditable || a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|search|number)$/.test(a.type))) && a.getClientRects().length > 0; }
   var _cap = { id: null, d: null, sig: '', t: 0 }, _appui = false, _annules = 0;
   function capturer(pourquoi) {
     var id = courante(); if (!id || _appui || TMSeries.ouvertureEnCours()) return false;
+    if (!pourquoi && enFrappe()) return false;   // un texte à moitié tapé (« sur vos . Placez… ») n'est pas un état de la carte
     var l = calquesIci(); if (!l.length) return false;
     var d = donnees(l), sig = JSON.stringify(d);
     if (_cap.id !== id) { _cap = { id: id, d: d, sig: sig, t: ms() }; return false; }   // carte qui vient de s'ouvrir : point de départ

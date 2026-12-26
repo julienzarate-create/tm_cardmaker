@@ -135,8 +135,8 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 439,
-     "x": 307,
+     "width": 399,
+     "x": 347,
      "y": 731
     },
     "id": "dragdropdiv6",
@@ -219,7 +219,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.865424430641822,
      "_auto": true,
-     "_ax": 180,
+     "_ax": 220,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -242,7 +242,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 180,
+     "x": 220,
      "y": 679
     },
     "id": "dragdropdiv10",

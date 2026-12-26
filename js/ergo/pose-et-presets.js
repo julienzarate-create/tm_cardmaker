@@ -732,19 +732,45 @@ E.addReadyText = function (kind) {
   if (id) focusContentField();
 };
 
+// Point 595 : après « Écrire les textes », un texte d'exemple qui ne décrit rien (« (Description de la carte : ajoute des icônes ici…) ») ne reste
+// pas sur la carte. Son calque reste, vide : dès qu'une icône est posée, il se remplit tout seul.
+function viderExemples() {
+  var ex = [].concat(knownTexts("description"), knownTexts("effect_action"), DESC_PLACEHOLDERS, EFFECT_PLACEHOLDERS, HZ_PANEL_PLACEHOLDER.EFFET, HZ_PANEL_PLACEHOLDER.ACTION, "(Vous commencez avec … M€.)", "(Effet immédiat du Prélude.)"), n = 0;
+  ids().map(L).forEach(function (l) {
+    if (!l || l.type !== "text" || ex.indexOf(String(l.data || "").trim()) < 0) return;
+    if (!l.role) l.role = guessRole(l) || undefined;
+    l.data = ""; l._autoText = ""; delete l._autoFull; delete l._autoShort; delete l._flow; n++;
+  });
+  return n;
+}
 // ---------- Session 7, point 234 : « Écrire les textes » ----------
 // Crée tous les textes automatiques qui manquent (description, texte de chaque action / effet) sans toucher aux autres.
 E.writeAllTexts = function () {
   if (!Object.keys(aLayers).length) return;
   ids().map(L).forEach(rattacher);   // point 331
+  // Point 593 : un ou plusieurs textes sélectionnés : eux seuls sont réécrits. Rien de sélectionné (ou des icônes) : tous les textes.
+  var choisis = harmoTargets().filter(function (id) { return L(id).type === "text"; });
+  if (choisis.length) {
+    var rs = roles(), ecrits = 0, idem = 0, main = 0;
+    choisis.forEach(function (id) {
+      var l = L(id), av = l.data; if (id !== rs.description && effectTexts().indexOf(l) < 0) { main++; return; }
+      if (!E.majTexte(id)) return;
+      if (l.data === av) idem++; else ecrits++;
+    });
+    if (ecrits) { drawProject(); saveToHistory(); }
+    toast(ecrits ? (ecrits > 1 ? "Les " + ecrits + " textes sélectionnés ont été réécrits" : "Seul le texte sélectionné a été réécrit") + " d’après les icônes (Ctrl+Z pour revenir)."
+      : idem ? "Le texte sélectionné correspond déjà aux icônes de la carte." : main ? "Ce texte ne s’écrit pas d’après les icônes : il n’a pas changé. Clique à côté de la carte pour écrire tous les autres."
+      : "Aucune icône de la carte ne donne de phrase pour ce texte : il n’a pas changé.");
+    return;
+  }
   var r = roles(), made = 0;
-  if (!r.description) {
+  if (!r.description && E.generateDescription()) {   // point 595 : pas de texte d'exemple quand il n'y a rien à décrire
     var d = addTextBox(t("default_description"));
     d.font = "Pagella"; d.style = "normal"; d.weight = "normal"; d.height = DESC_H; d.lineSpace = 4; d.color = "#000000"; d.role = "description";
     setName(idOf(d), ROLE_NAMES.description); made++;
   }
   // Lot B : Prélude et corporation : description et textes des cadres EFFET / ACTION.
-  if (!vertical() && hzFam()) { E._explicit++; try { hzRefresh(true); } finally { E._explicit--; } drawProject(); saveToHistory(); toast("Textes écrits dans leurs zones."); return; }
+  if (!vertical() && hzFam()) { E._explicit++; try { hzRefresh(true); } finally { E._explicit--; } viderExemples(); drawProject(); saveToHistory(); toast("Textes écrits dans leurs zones."); return; }
   var bt = BLUE_TOP[E.templateName()];
   if (bt) {
     var rows = topRows(), or = orText(), heads = [];
@@ -769,9 +795,10 @@ E.writeAllTexts = function () {
   // Audit E11 : une description restée au texte d'exemple compte comme vide : elle est écrite.
   var exemples = [].concat(knownTexts("description"), typeof DESC_PLACEHOLDERS !== "undefined" ? DESC_PLACEHOLDERS : []);
   r = roles();
-  if (!made && r.description && exemples.indexOf(String(L(r.description).data || "").trim()) >= 0) made++;
+  if (!made && r.description && E.generateDescription() && exemples.indexOf(String(L(r.description).data || "").trim()) >= 0) made++;
   var avant = textesAuto();
   E.refreshTexts(true);
+  viderExemples();
   var remplace = !made && textesAuto() !== avant;
   r = roles();
   if ((made || remplace) && r.description) E.autoDescription(r.description, true);

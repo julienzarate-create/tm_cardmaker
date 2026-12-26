@@ -1827,29 +1827,33 @@ function affinerProposition(it, q) {
 }
 // Point 112 (habillage 6) : les fonctions de cadrage acceptent un modèle de carte (tpl) pour dessiner l'illustration d'une
 // carte de série générée en arrière-plan, avant qu'elle ne soit ouverte (sinon : modèle de la carte à l'écran).
-function artSize(tpl) {
-  var t = tpl || E.templateName() || '', w = (window.TMImport && window.TMImport.artWindow || {})[t];
-  if (!w) return '1536x1024';
-  var r = (w[2] - w[0]) / (w[3] - w[1]);
-  return r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024';
+// Point 591 : l'image est demandée au VRAI ratio de la zone d'illustration de la carte en cours, lu au moment de la demande (la zone change avec le
+// modèle, la hauteur réglée et le texte). OpenAI accepte toute taille en multiples de 16, de 1:3 à 3:1 (doc de l'API, décembre 2026) ; même nombre
+// de pixels qu'une image 1536 × 1024, donc même prix. Rien n'est coupé en arrivant sur la carte.
+var PIXELS = 1536 * 1024;
+function tailleRatio(r) {
+  r = Math.max(1 / 3, Math.min(3, Number(r) || 1.5));
+  var best = null;
+  for (var h = 512; h <= 2304; h += 16) {
+    var w = Math.round(h * r / 16) * 16, n = w * h, q = w / h; if (n < PIXELS * 0.86 || n > PIXELS * 1.02 || q > 3 || q < 1 / 3) continue;
+    var e = Math.abs(q / r - 1); if (!best || e < best.e - 0.0005 || (e < best.e + 0.0005 && n > best.n)) best = { e: e, n: n, t: w + 'x' + h };
+  }
+  return best ? best.t : '1536x1024';
 }
-// Point 111 (14 décembre) : l'image remplit EXACTEMENT la zone blanche de la carte. OpenAI ne dessine qu'en 3 formats
-// (carré, paysage 3:2, portrait 2:3) : on demande le plus proche, la consigne de cadrage donne le ratio exact de la zone,
-// puis l'image est recadrée au centre à ce ratio en arrivant sur la carte (useImage, mode « cover »).
+// Ancien modèle d'image choisi à la main dans les Paramètres, qui refuse ces tailles : le format classique le plus proche.
+function tailleClassique(t) { var q = String(t).split('x'), r = q[0] / q[1]; return r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024'; }
+function tailleRefusee(status, d) { return status === 400 && /size|resolution|dimension/i.test(JSON.stringify((d && d.error) || '')); }
 function artRatio(tpl) {
-  var t = tpl || E.templateName() || '';
-  if (/^corporation/.test(t)) return 956 / 646;   // fond de la corporation (sous le cadre)
-  var w = (window.TMImport && window.TMImport.artWindow || {})[t];
-  return w ? (w[2] - w[0]) / (w[3] - w[1]) : 1.5;
+  var W = artFrameRect(tpl); return W && W.h > 0 ? W.w / W.h : 1.5;
 }
+function artSize(tpl) { return tailleRatio(artRatio(tpl)); }
 function artCompo(tpl) {
-  var r = artRatio(tpl), sz = artSize(tpl).split('x'), r0 = Number(sz[0]) / Number(sz[1]);
-  var cut = r > r0 ? 'the top and bottom' : r < r0 ? 'the left and right sides' : '';
-  var keep = r > r0 ? Math.round(100 * r0 / r) + '% of the height' : r < r0 ? Math.round(100 * r / r0) + '% of the width' : '';
-  return 'Framing: the final card illustration has an aspect ratio of exactly ' + r.toFixed(2) + ':1 ' + (r > 2.5 ? '(a very wide panoramic band) ' : '') +
-    (cut ? 'and is cut from the CENTER of this image: only the central ' + keep + ' is kept, ' + cut + ' are cropped away. ' : '. ') +
-    'Put the whole main subject, complete and uncut, exactly in the middle of that ' + r.toFixed(2) + ':1 area: it fills about 60 to 70% of the height of that area, ' +
-    'with plain background scenery all around it. Nothing important may be placed outside that area. ';
+  var r = artRatio(tpl), t = r.toFixed(2);
+  // Bandeau des Préludes : plus large que ce qu'OpenAI accepte (3:1) : le haut et le bas dépassent un peu de la carte.
+  if (r > 3.05) return 'Framing: this image goes into a very wide horizontal banner (' + t + ':1): the full width stays visible but only a central band of about ' + Math.round(300 / r) + '% of the height is kept. ' +
+    'Keep the whole main subject, complete and uncut, inside that central band; only plain background scenery above and below it. ';
+  return 'Framing: this image has the exact proportions of the illustration window of the card (' + t + ':1' + (r > 2.5 ? ', a wide panoramic band' : r < 0.9 ? ', taller than wide' : '') + '): it is shown whole, nothing is cropped. ' +
+    'Compose for these proportions: put the whole main subject, complete and uncut, in the middle, filling about 60 to 70% of the height, with plain background scenery all around it. ';
 }
 function artRules(tpl) { return (ART_RULES + ' ' + artCompo(tpl)).trim(); }
 function images(newIdeas, n, autoUse, consigne) {
@@ -1981,9 +1985,10 @@ function drawOne(key, prompt, size, opts) {
   });
 }
 function drawOne0(key, prompt, size, opts) {
+  size = size || artSize();
   var model = oaiModel(), tr = !!(opts && opts.transparent), q = (opts && opts.quality) || (tr ? QUALITE_LOGO : 'low');
   function go(withQ) {
-    var body = { model: model, prompt: prompt, n: 1, size: size || artSize() };
+    var body = { model: model, prompt: prompt, n: 1, size: size };
     if (withQ) body.quality = q;
     if (tr) { body.background = 'transparent'; body.output_format = 'png'; }
     return fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(body) })
@@ -1993,6 +1998,7 @@ function drawOne0(key, prompt, size, opts) {
     // Point 267 : pour les vignettes (strictQuality), jamais de nouvel essai sans qualité (le prix pourrait monter).
     if (!r.res.ok && r.res.status === 400 && /quality/i.test(JSON.stringify(r.d))) { if (opts && opts.strictQuality) { var qe = new Error('le modèle « ' + model + ' » refuse la qualité basse : vignettes arrêtées pour ne pas payer plus cher'); qe.stopSerie = true; throw qe; } q = null; return go(false); }
     if (!r.res.ok && r.res.status === 400 && tr && /background|output_format|transparen/i.test(JSON.stringify(r.d))) { tr = false; return go(true); }
+    if (!r.res.ok && tailleRefusee(r.res.status, r.d) && size !== tailleClassique(size)) { size = tailleClassique(size); return go(!!q); }
     return r;
   }).then(function (r) {
     if (!r.res.ok) {
@@ -2081,8 +2087,9 @@ function centrerApres(it, l, lumAuto) {
 // Point 142 : zone que l'illustration doit couvrir (coordonnées de la carte) : fenêtre du dessin (+3 px cachés par le
 // cadre) ou, sur une corporation, le fond sous le cadre. Le cadrage de l'Atelier se mesure par rapport à elle :
 // z = zoom (1 = l'image couvre juste la zone), dx / dy = décalage du centre de l'image en pixels de carte.
-function artFrameRect() {
-  var t = E.templateName() || '';
+function artFrameRect(tpl) {
+  if (E.imgGeoSync) E.imgGeoSync();
+  var t = tpl || E.templateName() || '';
   if (/^corporation/.test(t) && window.HZ_BG) { var R = window.HZ_BG; return { x: R.x0, y: R.y0, w: R.x1 - R.x0, h: R.y1 - R.y0 }; }
   var aw = (window.TMImport && window.TMImport.artWindow) || {}, w = aw[t] || (/^prelude/.test(t) ? aw.prelude : null);
   if (!w) return null;
@@ -2250,7 +2257,7 @@ function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHist
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
 var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
-  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
+  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, artRatio: artRatio, tailleRatio: tailleRatio, tailleClassique: tailleClassique, tailleRefusee: tailleRefusee, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
   try { if (!E || !E.balanceInput || !TB()) return null; lireEquil(); var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }

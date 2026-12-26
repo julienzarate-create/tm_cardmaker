@@ -17,13 +17,13 @@
    "bandeau": false,
    "devant": true,
    "fichier": "Carte validée ✓ rgb(31, 107, 44)",
-   "sousLaCarte": false
+   "sousLaCarte": true
   },
   "validee": {
    "bandeau": false,
    "devant": true,
    "fichier": "Carte validée ✓ rgb(31, 107, 44)",
-   "sousLaCarte": false
+   "sousLaCarte": true
   }
  }
 }

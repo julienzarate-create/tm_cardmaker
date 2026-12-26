@@ -483,12 +483,12 @@
        "lines": [
         {
          "by": 703,
-         "cx": 216,
+         "cx": 206,
          "t": "(Gagnez 1 acier, 1"
         },
         {
          "by": 735,
-         "cx": 216,
+         "cx": 206,
          "t": "chaleur et 1 titane."
         },
         {
@@ -570,7 +570,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 345,
+      "_ax": 325,
       "_ay": 679,
       "_defH": 78,
       "_defW": 78,
@@ -591,7 +591,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 59,
-      "x": 345,
+      "x": 325,
       "y": 679
      },
      "id": "dragdropdiv9",
@@ -747,7 +747,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 424,
+      "_ax": 444,
       "_ay": 679,
       "_defH": 78,
       "_defW": 78,
@@ -768,7 +768,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 59,
-      "x": 424,
+      "x": 444,
       "y": 679
      },
      "id": "dragdropdiv15",

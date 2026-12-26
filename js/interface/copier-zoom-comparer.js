@@ -1,66 +1,80 @@
 // ============================================================
 // COPIER / COLLER UN CALQUE (Ctrl+C / Ctrl+V)
 // ============================================================
-var _copiedLayer = null;
+// Point 588 : un ou plusieurs éléments (sélection de groupe). La copie se pose un peu plus bas et à droite de l'original, sélectionnée, et y
+// reste : elle ne suit plus les rangements automatiques, qui la remettaient sur l'original. Chaque nouveau collage se décale encore.
+var _copiedLayer = null;   // liste des calques copiés : [{ de: identifiant, nom, calque }]
+var COPIE_TEXTE = "Élément de carte copié (créateur de cartes Terraforming Mars)";   // écrit dans le presse-papiers : voir ergo/illustration.js
 
 function copySelectedLayer() {
-  if (!selectedLayerId || selectedLayerId === "dragdropdiv0") return;
-  var layer = aLayers[selectedLayerId];
-  if (!layer) return;
-  _copiedLayer = JSON.parse(JSON.stringify(layer));
-  // Mémoriser aussi l'iNum pour les blocs embedded/userFile (référence à userImageList)
-  _copiedLayer._srcId = selectedLayerId;
+  var liste = groupActive() ? groupSelection.slice() : selectedLayerId ? [selectedLayerId] : [];
+  var rang = Array.prototype.map.call(document.querySelectorAll("#layerlist .divRec"), function (d) { return d.id; });
+  liste = liste.filter(function (id) { return id !== "dragdropdiv0" && aLayers[id]; }).sort(function (x, y) { return rang.indexOf(x) - rang.indexOf(y); });
+  if (!liste.length) return false;
+  _copiedLayer = liste.map(function (id) {
+    var n = document.getElementById("layername" + id.replace("dragdropdiv", ""));
+    return { de: id, nom: n ? n.value : (aLayers[id].type || "calque"), calque: JSON.parse(JSON.stringify(aLayers[id])) };
+  });
+  return true;
+}
+
+// Ce qui attachait l'original à sa place, à sa rangée ou à son rôle (titre, coût, texte écrit tout seul…).
+var LIENS_COPIE = ["_auto", "_ax", "_ay", "_man", "_zone", "_zoneOut", "_rowA", "_rowF", "_top", "_ovPrev", "_hzRow", "_hzFree", "_inReq", "_inVP", "_autoText", "_autoFull", "_frame", "_flow", "_appliedPreset"];
+function detacherCopie(l, uids) {
+  if (l.type === "text") {
+    var role = window.TMErgo && TMErgo.guessRole ? TMErgo.guessRole(l) : l.role;
+    if (role) l.role = "libre";
+  }
+  LIENS_COPIE.forEach(function (k) { delete l[k]; });
+  l._auto = false; l.locked = false;
+  if (l.putUnder === "requisites" || /^requisites\//.test(l.cle || "") || (l.type === "block" && blockList[l.iNum] && blockList[l.iNum].putUnder === "requisites")) l._reqLibre = true;
+  if (l._ast && l._ast.t) { if (uids[l._ast.t]) l._ast.t = uids[l._ast.t]; else delete l._ast; }
+  if (l._uid) l._uid = uids[l._uid];
+  if (window.TMErgo && TMErgo.templateName && /^(prelude|corporation)/.test(TMErgo.templateName() || "")) l._hzPin = true;
 }
 
 function pasteLayer() {
-  if (!_copiedLayer) return;
-  var src = JSON.parse(JSON.stringify(_copiedLayer));
-  // Décalage de 20px pour éviter la superposition exacte
-  src.x = (src.x || 0) + 20;
-  src.y = (src.y || 0) + 20;
-  // Ne pas copier le verrou
-  src.locked = false;
+  if (!_copiedLayer || !_copiedLayer.length) return;
+  var uids = {}, neufs = [], cv = document.getElementById("cmcanvas"), layerlist = document.getElementById("layerlist");
+  _copiedLayer.forEach(function (c, i) { if (c.calque._uid) uids[c.calque._uid] = "u" + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 6); });
+  // Décalage de 20 px ; près d'un bord de la carte, de l'autre côté.
+  var dx = 20, dy = 20;
+  _copiedLayer.forEach(function (c) { if ((c.calque.x || 0) + 40 > cv.width) dx = -20; if ((c.calque.y || 0) + 40 > cv.height) dy = -20; });
+  _copiedLayer.forEach(function (c) { c.calque.x = (c.calque.x || 0) + dx; c.calque.y = (c.calque.y || 0) + dy; });
+  var apres = document.getElementById(_copiedLayer[_copiedLayer.length - 1].de);
+  _copiedLayer.forEach(function (c) {
+    var src = JSON.parse(JSON.stringify(c.calque)); detacherCopie(src, uids);
+    var toAdd = document.createElement("div");
+    toAdd.id = "dragdropdiv" + ddcount;
+    toAdd.classList.add("divRec");
+    toAdd.draggable = true;
 
-  var toAdd = document.createElement("div");
-  toAdd.id = "dragdropdiv" + ddcount;
-  toAdd.classList.add("divRec");
-  toAdd.draggable = true;
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.classList.add("groupcheck"); cb.classList.add("vis-hidden"); cb.checked = false;
+    toAdd.appendChild(cb);
 
-  var cb = document.createElement("input");
-  cb.type = "checkbox"; cb.classList.add("groupcheck"); cb.classList.add("vis-hidden"); cb.checked = false;
-  toAdd.appendChild(cb);
+    var childAdd = document.createElement("div");
+    childAdd.classList.add("inside");
+    childAdd.onclick = selectLayer;
+    childAdd.appendChild(createLayerThumb(src));
+    childAdd.appendChild(createTextbox(c.nom + " (copie)"));
+    childAdd.appendChild(createLockIcon(src));
+    childAdd.appendChild(deleteButton());
+    toAdd.appendChild(childAdd);
 
-  var childAdd = document.createElement("div");
-  childAdd.classList.add("inside");
-  childAdd.onclick = selectLayer;
-  childAdd.appendChild(createLayerThumb(src));
-
-  // Nom du calque (copie du nom original)
-  var origNameEl = document.getElementById("layername" + _copiedLayer._srcId.replace("dragdropdiv",""));
-  var origName = origNameEl ? origNameEl.value : (src.type || "calque");
-  childAdd.appendChild(createTextbox(origName + " (copie)"));
-  childAdd.appendChild(createLockIcon(src));
-  childAdd.appendChild(deleteButton());
-  toAdd.appendChild(childAdd);
-
-  aLayers[toAdd.id] = src;
-  ddcount++;
-
-  // Insérer juste après le calque sélectionné si possible
-  var selDiv = document.getElementById(_copiedLayer._srcId);
-  var layerlist = document.getElementById("layerlist");
-  if (selDiv && selDiv.nextSibling) {
-    layerlist.insertBefore(toAdd, selDiv.nextSibling);
-  } else {
-    layerlist.appendChild(toAdd);
-  }
+    aLayers[toAdd.id] = src;
+    ddcount++;
+    // Juste au-dessus de l'original dans les calques.
+    if (apres && apres.parentNode === layerlist) layerlist.insertBefore(toAdd, apres.nextSibling); else layerlist.appendChild(toAdd);
+    apres = toAdd; neufs.push(toAdd.id);
+  });
   sortable(layerlist, function() {});
 
-  // Sélectionner le nouveau calque
-  selectedLayerId = toAdd.id;
+  // La copie est sélectionnée : elle se déplace tout de suite.
+  selectedLayerId = neufs[neufs.length - 1];
+  var gm = document.getElementById("groupmode"); if (neufs.length > 1 && gm && gm.checked) groupSelection = neufs.slice();
   var allDivRec = document.getElementsByClassName("divRec");
-  for (var i = 0; i < allDivRec.length; i++) allDivRec[i].classList.remove("selected");
-  toAdd.classList.add("selected");
+  for (var i = 0; i < allDivRec.length; i++) allDivRec[i].classList.toggle("selected", neufs.indexOf(allDivRec[i].id) >= 0);
 
   drawProject();
   saveToHistory();

@@ -209,6 +209,14 @@ function champDeSaisie(el) {
   if (el.tagName !== "INPUT") return false;
   return /^(text|search|url|email|password|number|tel)$/.test(el.type || "text");
 }
+// Point 588 : le presse-papiers reçoit une marque quand un élément de la carte est copié. Sans elle, une image copiée plus tôt (capture
+// d'écran) y restait, et Ctrl+V remplaçait l'illustration au lieu de coller l'élément.
+document.addEventListener("copy", function (e) {
+  if (champDeSaisie(e.target) || champDeSaisie(document.activeElement) || document.querySelector(".overlay:not(.hidden):not(.tm-cote)")) return;
+  if (String(window.getSelection() || "").trim() || !_copiedLayer || !e.clipboardData) return;
+  if (!groupActive() && (!selectedLayerId || selectedLayerId === "dragdropdiv0")) return;
+  e.clipboardData.setData("text/plain", COPIE_TEXTE); e.preventDefault();
+});
 document.addEventListener("keydown", function(e) {
   var k = String(e.key || "").toLowerCase(), mod = e.ctrlKey || e.metaKey;
   if (mod && !e.altKey && (k === "z" || k === "y") && !champDeSaisie(e.target) && !document.querySelector(".overlay:not(.hidden):not(.tm-cote)")) {
@@ -216,19 +224,21 @@ document.addEventListener("keydown", function(e) {
     if (k === "y" || e.shiftKey) redo(); else undo();
     return;
   }
-  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+  // Point 588 : après un curseur, une case ou une liste (qui gardent le clavier), Ctrl+C et Ctrl+V parlent de la carte.
+  var copie = mod && !e.altKey && !e.shiftKey && (k === "c" || k === "v") && !champDeSaisie(e.target) && !document.querySelector(".overlay:not(.hidden):not(.tm-cote)");
+  if (!copie && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
   // Copier le calque sélectionné
   // Point 166 (habillage 10) : un texte sélectionné à la souris (ex. un titre proposé dans « Avis Claude ») se copie
   // normalement : avant, Ctrl+C copiait le calque et bloquait la copie du texte (le collage donnait du vide).
-  if (e.ctrlKey && k === "c") {
+  if (copie && k === "c") {
     var sel = window.getSelection ? String(window.getSelection() || "") : "";
     if (sel.trim()) return;
-    e.preventDefault(); copySelectedLayer();
+    copySelectedLayer();   // pas de preventDefault : l'événement « copy » marque le presse-papiers (juste en dessous)
   }
   // Coller le calque copié
   // Point 138 : pas de preventDefault, pour que le navigateur envoie l'événement « paste » (une image collée devient
   // l'illustration, voir ergo/illustration.js) ; sans événement « paste », le calque copié est collé quand même.
-  if (e.ctrlKey && e.key === "v" && window.TMErgo) {
+  if (copie && k === "v" && window.TMErgo) {
     clearTimeout(TMErgo._pasteTimer);
     TMErgo._pasteTimer = setTimeout(function () { TMErgo._pasteTimer = null; pasteLayer(); }, 120);
   }

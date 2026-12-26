@@ -1,0 +1,33 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bougeeDe3px": [
+   true,
+   false
+  ],
+  "deuxValidees": [
+   true,
+   true
+  ],
+  "reclic": [
+   true,
+   false
+  ],
+  "reenregistree": [
+   true,
+   true
+  ],
+  "revalidee": [
+   true,
+   true
+  ],
+  "touteLaSerie": [
+   false,
+   false
+  ],
+  "validees": [
+   true,
+   true
+  ]
+ }
+}

@@ -287,7 +287,7 @@
       "_ah": 197,
       "_auto": true,
       "_aw": 240,
-      "_ax": 232,
+      "_ax": 212,
       "_ay": 562,
       "_deco": [
        {
@@ -334,7 +334,7 @@
       "_nNeg": 1,
       "_ord": 0,
       "_pm": {},
-      "_px": 232,
+      "_px": 212,
       "_py": 562,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": 98,
@@ -343,7 +343,7 @@
       "params": "allimages allpreset",
       "type": "production",
       "width": 240,
-      "x": 232,
+      "x": 212,
       "y": 562
      },
      "id": "dragdropdiv14",
@@ -375,7 +375,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 165,
-      "x": 291,
+      "x": 271,
       "y": 574
      },
      "id": "dragdropdiv15",
@@ -407,7 +407,7 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 291,
+      "x": 271,
       "y": 669
      },
      "id": "dragdropdiv17",
@@ -418,7 +418,7 @@
       "_appliedPreset": "Corps de carte",
       "_ar": 0.8665254237288136,
       "_auto": true,
-      "_ax": 492,
+      "_ax": 512,
       "_ay": 600,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -442,7 +442,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 492,
+      "x": 512,
       "y": 600
      },
      "id": "dragdropdiv18",

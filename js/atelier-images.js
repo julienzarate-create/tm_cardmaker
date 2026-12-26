@@ -50,7 +50,7 @@
     ['symbole', 'Symbole plus grand', 'make the main symbol bigger', '']
   ];
   function neuf(mode) { return { mode: mode, cur: null, hist: [], pins: {}, neuves: {}, msgs: [], msg: -1, used: {}, own: '', s: { styles: ['charte'], mix: false, libre: false }, ret: {}, free: '', nb: 1, busy: false, remplit: false, vue: 'carte', sig: null, n: 0, chat: [], lp: null, name: '', withName: true,
-    zone: null, zAct: 'changer', zSel: false, vari: 'subtile', ref: null, refNom: '', cmp: false, split: 50, attente: 0, genFait: false, modif: '', discu: [], fid: 'subtile' }; }
+    zone: null, zAct: 'changer', zSel: false, vari: 'subtile', ref: null, refNom: '', croquis: null, cmp: false, split: 50, attente: 0, genFait: false, modif: '', discu: [], fid: 'subtile' }; }
   // Point 142 : actions possibles sur une zone sélectionnée, variations.
   var ZONE_ACT = [['changer', 'Changer cette zone'], ['enlever', 'Enlever l’élément'], ['garder', 'Garder la zone, changer le reste']];
   var VARI = [['subtile', 'Subtile'], ['forte', 'Forte']];
@@ -188,7 +188,7 @@
     ].join('\n');
     document.head.appendChild(css);
     poignees(o);
-    $('atl-close').onclick = function () { o.classList.add('hidden'); };
+    $('atl-close').onclick = function () { if (window.TMCroquis && TMCroquis.ouvert()) { TMCroquis.fermer(); return; } o.classList.add('hidden'); };
     $('atl-use').onclick = function () {
       if (!ST.cur) { status('Choisis ou génère d’abord ' + (logo() ? 'un logo' : 'une image') + '.', true); return; }
       if (logo()) { A().useLogo(ST.cur); status('Logo mis sur la carte (Ctrl+Z pour annuler).'); }
@@ -362,7 +362,9 @@
     h += '<div class="atl-step"><h4>1. Ce que tu veux voir</h4>' +
       '<div class="atl-mic"><textarea id="atl-own" class="as-grand" rows="4" placeholder="Écris ou dicte ce que tu veux voir, ex. « une serre géante sous un dôme, au coucher du soleil ». Pour modifier l’image affichée, utilise le champ sous l’image.">' + esc(ST.own) + '</textarea>' + micHtml('atl-own') + '</div>';
     ST.msgs.forEach(function (m, i) { h += '<button type="button" class="atl-chip atl-msg' + (ST.msg === i ? ' on' : '') + '" data-msg="' + i + '" title="Mettre cette idée dans le message">💡 ' + esc(m.fr) + '</button>'; });
-    h += '<button type="button" class="atl-mini tm-paye" id="atl-msgs"' + (b ? ' disabled' : '') + ' title="Claude propose 4 idées de scènes d’après la carte (titre, effets)">' + (ST.msgs.length ? 'Autres idées' : 'Idées d’après la carte') + ' ' + TMCost.indice('idees') + '</button></div>';
+    h += '<button type="button" class="atl-mini tm-paye" id="atl-msgs"' + (b ? ' disabled' : '') + ' title="Claude propose 4 idées de scènes d’après la carte (titre, effets)">' + (ST.msgs.length ? 'Autres idées' : 'Idées d’après la carte') + ' ' + TMCost.indice('idees') + '</button>' +
+      // Point 585 : dessiner soi-même le plan de l'image.
+      '<button type="button" class="atl-btn alt" id="atl-croquis"' + (b ? ' disabled' : '') + ' title="Dessine toi-même où tu veux chaque élément, et à quelle taille : l’IA en fait une vraie illustration">' + (ST.croquis ? 'Reprendre le croquis' : 'Faire un croquis') + '</button></div>';
     h += '<div class="atl-step"><h4>2. Générer</h4><div class="atl-row"><span>Images par style :</span>' + NB.map(function (n) { return '<button type="button" class="atl-chip' + (ST.nb === n ? ' on' : '') + '" data-nb="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
       '<button type="button" class="atl-btn gros tm-paye" id="atl-go"' + (b ? ' disabled' : '') + '></button><div class="atl-prev" id="atl-go-aide"></div></div>';
     // Point 264 : trois « Surprends-moi ».
@@ -393,6 +395,7 @@
     };
     var rd = $('atl-ref-del'); if (rd) rd.onclick = function () { ST.ref = null; ST.refNom = ''; rendreGauche(); };
     $('atl-msgs').onclick = function () { messages(); };
+    $('atl-croquis').onclick = function () { croquer(); };
     majGo();
   }
   // Styles utilisés pour « Générer » : ceux cochés, sinon la charte officielle (point 254 : jamais bloqué).
@@ -841,7 +844,7 @@
   function finir(it, q) {
     return charger(it.url).then(function (im) {
       var r = im.naturalWidth / im.naturalHeight, st = styleDe(it);
-      return editer(A().keyOai(), it, AFFINER + (st ? ' Art style: ' + st + '.' : ''), { q: q, taille: r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024' });
+      return editer(A().keyOai(), it, AFFINER + (st ? ' Art style: ' + st + '.' : ''), { q: q, taille: A().tailleRatio(r) });
     });
   }
   function ficheFinie(base) { return { fr: base.fr || '', prompt: base.prompt, style: base.style, styles: base.styles, nomStyle: base.nomStyle, sujet: base.sujet, cad: base.cad ? { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy } : undefined, lum: base.lum ? { l: base.lum.l || 0, c: base.lum.c || 0, v: base.lum.v || 0 } : undefined }; }
@@ -1231,6 +1234,56 @@
       return bad.length < k;
     });
   }
+  // ---------- « Faire un croquis » (point 585) ----------
+  // La surface de dessin est dans croquis.js. Page blanche : une image par style coché, comme « Générer ». Sur l'image affichée : l'image
+  // propre ET l'image annotée partent ensemble, et OpenAI rend la même image avec les éléments dessinés ; son style est gardé.
+  function croquer() {
+    if (ST.busy || logo()) return;
+    var a = A(), W = a.artFrameRect(), base = ST.cur;
+    TMCroquis.ouvrir({
+      parent: document.querySelector('#atl-overlay .atl-modal'), ratio: a.artRatio(), image: base ? base.url : null,
+      place: function (im) { return placeImage(im, base, W); },
+      etat: ST.croquis, message: ST.own,
+      infos: function (fond) {
+        var l = lots(ST.nb), n = fond === 'image' ? ST.nb : l.length;
+        return { style: fond === 'image' ? 'Le style de l’image affichée est gardé.' : 'Style : ' + (ST.s.mix && l[0].length > 1 ? 'mélange de ' : '') + stylesCoches().map(a.styleName).join(', ') + ' (colonne de droite de l’Atelier).',
+          bouton: (n > 1 ? 'Créer ' + n + ' illustrations' : 'Créer l’illustration') + ' ' + prix(n, fond === 'image' ? qualiteDe(base) : BROUILLON) };
+      },
+      garder: function (e, m) { ST.croquis = e.formes.length ? e : null; if (m !== ST.own) { ST.own = m; ST.msg = -1; } rendreGauche(); },
+      generer: function (e, m) { return dessinerCroquis(e, m, base); }
+    });
+  }
+  // Place de l'image dans la zone d'illustration (cadrage de l'Atelier), en fractions de la zone.
+  function placeImage(im, base, W) {
+    var F = W && A().cadRect(im.naturalWidth, im.naturalHeight, cad(base), W); if (!F) return { x: 0, y: 0, w: 1, h: 1 };
+    return { x: (F.x - W.x) / W.w, y: (F.y - W.y) / W.h, w: F.w / W.w, h: F.h / W.h };
+  }
+  var PLAN = 'The marks are a PLAN, not part of the picture: each outlined shape is a placeholder for one element, and its position and size are the position and size wanted for that element in the final image ' +
+    '(it fills its outline). Labels (often in French) say what each element is; stroke colours only tell the shapes apart. In the final image NO outline, stroke, label, letter or flat placeholder shape remains: every element is fully painted, ' +
+    'with natural perspective, light and shadows, and blends into the scene. Elements of the plan:\n';
+  // Les règles habituelles, sans celles qui décident du cadrage : ici c'est le croquis qui le fixe.
+  function reglesPlan() { return regles().replace(/Safe margins for cropping:[\s\S]*?zoomed freely\. /, '').replace(/ ?Framing: [\s\S]*$/, ''); }
+  function dessinerCroquis(e, m, base) {
+    var a = A(), key = cle(); if (!key || ST.busy) return Promise.resolve(false);
+    var T = tailleArt(), sur = e.fond === 'image' && base, scene = m ? ' The whole scene, in the words of the author: ' + m + '.' : '', liste = TMCroquis.plan(e), quoi = TMCroquis.noms(e).join(', ');
+    var fr = 'Croquis' + (quoi || m ? ' : ' + (quoi || m) : ''), priorite = ' The positions and sizes of the plan win over any other framing rule.';
+    return (sur ? charger(base.url) : Promise.resolve(null)).then(function (im) {
+      var r = im && placeImage(im, base, a.artFrameRect()), propre = im && canBlob(TMCroquis.image({ fond: 'image', formes: [] }, T.w, T.h, im, r));
+      return Promise.all([canBlob(TMCroquis.image(e, T.w, T.h, im, r)), propre]);
+    }).then(function (b) {
+      if (sur) {
+        var q = qualiteDe(base), st = styleDe(base);
+        var pr = 'Image 1 is the current card illustration. Image 2 is the same illustration with hand-drawn marks of the author on it. Redraw image 1 with the elements asked by the marks, added or changed at exactly those places and sizes. ' +
+          'Everything that is not marked stays the same: scene, composition, palette, light and art style' + (st ? ' (' + st + ')' : '') + '. ' + PLAN + liste + '\n' + scene + ' No text, no frame, no border.' + priorite;
+        return serie(ST.nb, 'OpenAI dessine ton croquis sur l’image (20 secondes)…', function () { return editer(key, base, pr, { images: [b[1], b[0]], q: q }); },
+          function () { return { fr: (base.fr && !/^Croquis/.test(base.fr) ? base.fr + ' + ' : '') + fr, prompt: (base.prompt ? sansStyle(base) : 'the same scene') + (quoi ? '. Also in the scene: ' + quoi : '') + (st ? '. Art style: ' + st : '') + '. ' + regles(), style: base.style, styles: base.styles }; }, null, q);
+      }
+      var l = lots(ST.nb);
+      return serie(l.length, l.length === 1 ? 'OpenAI transforme ton croquis en illustration (20 secondes)…' : 'OpenAI transforme ton croquis en ' + l.length + ' illustrations (20 secondes)…', function (i) {
+        return editer(key, { url: '' }, 'Turn this rough hand-drawn plan into a finished, richly painted card illustration. ' + PLAN + liste + '\n' + scene + ' Invent a full background scenery that suits them. Art style: ' + a.stylesText(l[i]) + '. ' + reglesPlan() + priorite, { image: b[0], q: BROUILLON });
+      }, function (u, i) { return { fr: fr + (l.length > 1 ? ' (' + l[i].map(a.styleName).join(' + ') + ')' : ''), prompt: consigne((quoi ? 'A scene with: ' + quoi : 'A scene') + (m ? '. ' + m : ''), l[i]), style: l[i][0], styles: l[i] }; });
+    }).catch(function (x) { occupe(false); status((x && x.message) || String(x), true); return false; });
+  }
   // Point 270 : « Variante de cette idée » : on garde le style graphique de l'image affichée, tout le reste change
   // (autre sujet, autre scène). Image importée (style inconnu) : elle sert de référence de style.
   function varianteIdee() {
@@ -1355,16 +1408,33 @@
     if (r.res.status !== 401 && r.res.status !== 429 && A().isSafetyMsg && A().isSafetyMsg(m)) { var se = new Error(A().SAFETY_FR); se.status = r.res.status; return se; }   // point 121
     return TMErreurApi.erreur('openai', r.res.status, r.d);
   }
+  // Point 591 : une image plus ancienne n'a pas les proportions de la zone d'illustration : c'est sa partie visible sur la carte qui part,
+  // au vrai format, pour qu'OpenAI ne l'étire pas et ne la recadre pas à sa façon.
+  function auFormat(it) {
+    var a = A(), W = a.artFrameRect(); if (!W) return blobDe(it.url);
+    return charger(it.url).then(function (im) {
+      var T = tailleArt(); if (Math.abs(im.naturalWidth / im.naturalHeight / (T.w / T.h) - 1) < 0.03) return blobDe(it.url);
+      var r = placeImage(im, it, W), plein = r.x < 0.01 && r.y < 0.01 && r.x + r.w > 0.99 && r.y + r.h > 0.99;
+      return canBlob(TMCroquis.image({ fond: 'image', formes: [] }, T.w, T.h, im, plein ? r : placeImage(im, {}, W)));
+    });
+  }
+  // opt.images : plusieurs images de départ, dans l'ordre (point 585).
   // opt.image / opt.mask (point 142) : image et masque préparés (zones transparentes du masque = à redessiner).
   function editer(key, it, consigneRet, opt) {
     var a = A(), lg = !!it.logo; opt = opt || {};
-    return (opt.image ? Promise.resolve(opt.image) : fetch(it.url).then(function (r) { return r.blob(); })).then(function (blob) {
+    return (opt.image || opt.images ? Promise.resolve(opt.image) : lg || opt.taille ? blobDe(it.url) : auFormat(it)).then(function (blob) {
+      function envoyer(taille) {
       var fd = new FormData();
-      fd.append('model', a.oaiModel()); fd.append('prompt', consigneRet); fd.append('image', blob, 'image.png');
+      fd.append('model', a.oaiModel()); fd.append('prompt', consigneRet);
+      if (opt.images) opt.images.forEach(function (x, i) { fd.append('image[]', x, 'image' + (i + 1) + '.png'); }); else fd.append('image', blob, 'image.png');
       if (opt.mask) fd.append('mask', opt.mask, 'masque.png');
-      fd.append('size', lg ? '1024x1024' : opt.taille || a.artSize()); fd.append('n', '1'); fd.append('quality', opt.q || (lg ? FINIE : BROUILLON));
+      fd.append('size', taille); fd.append('n', '1'); fd.append('quality', opt.q || (lg ? FINIE : BROUILLON));
       if (lg) { fd.append('background', 'transparent'); fd.append('output_format', 'png'); }
       return fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { authorization: 'Bearer ' + key }, body: fd }).then(lire);
+      }
+      var t0 = lg ? '1024x1024' : opt.taille || a.artSize();
+      // Point 591 : modèle d'image ancien qui refuse le vrai format de la carte : le format classique le plus proche.
+      return envoyer(t0).then(function (r) { return !r.res.ok && a.tailleRefusee(r.res.status, r.d) && t0 !== a.tailleClassique(t0) ? envoyer(a.tailleClassique(t0)) : r; });
     }).then(function (r) {
       if (!r.res.ok) throw erreurOai(r);
       var d0 = (r.d.data || [])[0] || {};
@@ -1413,10 +1483,11 @@
   // Point 142.3 : retouche d'une zone (masque : partie transparente = partie redessinée).
   function parZone(n) {
     var key = cle(), base = ST.cur, z = ST.zone; if (!key || !base || !z || ST.busy) return Promise.resolve(false);
-    var txt = (ST.modif || '').trim(), en = txt ? [txt] : [], act = ST.zAct, T = tailleArt();
+    var txt = (ST.modif || '').trim(), en = txt ? [txt] : [], act = ST.zAct;
     if (act === 'changer' && !txt) { status('Écris d’abord sous l’image comment changer la zone (ex. « un rover à la place »).', true); return Promise.resolve(false); }
     return charger(base.url).then(function (im) {
-      var kx = T.w / im.naturalWidth, ky = T.h / im.naturalHeight;
+      // Tout ce qui est hors de la zone reste identique : l'image garde ses propres proportions (celles de la carte, sauf image plus ancienne).
+      var t = A().tailleRatio(im.naturalWidth / im.naturalHeight), T = { w: Number(t.split('x')[0]), h: Number(t.split('x')[1]) }, kx = T.w / im.naturalWidth, ky = T.h / im.naturalHeight;
       var ci = document.createElement('canvas'); ci.width = T.w; ci.height = T.h; ci.getContext('2d').drawImage(im, 0, 0, T.w, T.h);
       var cm = document.createElement('canvas'); cm.width = T.w; cm.height = T.h; var m = cm.getContext('2d');
       var zx = z.x * kx, zy = z.y * ky, zw = z.w * kx, zh = z.h * ky;
@@ -1431,7 +1502,7 @@
       return Promise.all([canBlob(ci), canBlob(cm)]).then(function (b) {
         var lib = act === 'enlever' ? 'élément enlevé' : act === 'garder' ? 'zone gardée, reste changé' : 'zone changée';
         return serie(n, n === 1 ? 'OpenAI retouche la zone (20 secondes)…' : 'OpenAI fait ' + n + ' versions de la zone (20 secondes)…',
-          function () { return editer(key, base, pr, { image: b[0], mask: b[1], q: qualiteDe(base) }); },
+          function () { return editer(key, base, pr, { image: b[0], mask: b[1], q: qualiteDe(base), taille: t }); },
           function () { return { fr: (base.fr || '') + ' (' + lib + (txt ? ' : ' + txt : '') + ')', prompt: base.prompt, style: base.style, styles: base.styles }; },
           function () { ST.zone = null; if (txt) { ST.discu.push(txt); ST.modif = ''; } }, qualiteDe(base));
       });
@@ -1600,7 +1671,7 @@
 
   // Point 159 (habillage 10) : « Peaufiner » du calque d'une image de la carte.
   function ouvrirCouche(id) { open({ couche: id }); }
-  window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer,
+  window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer, croquer: croquer,
     remplir: remplir, remplirCarte: remplirCarte, retoucherCarte: retoucherCarte, affiner: affiner, affinerCarte: affinerCarte, affinerHtml: affinerHtml, finir: finir, noterCadrage: noterCadrage, agrandirEntiere: agrandirEntiere, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

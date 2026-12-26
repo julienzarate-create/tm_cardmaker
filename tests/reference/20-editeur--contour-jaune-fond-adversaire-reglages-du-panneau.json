@@ -135,8 +135,8 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 439,
-     "x": 307,
+     "width": 399,
+     "x": 347,
      "y": 731
     },
     "id": "dragdropdiv6",
@@ -223,7 +223,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 247,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -244,7 +244,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 247,
      "y": 701,
      "yob": true
     },

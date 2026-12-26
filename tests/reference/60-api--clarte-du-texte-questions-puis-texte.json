@@ -46,7 +46,7 @@
        "content": [
         {
          "source": {
-          "data": "(image 58240 car., sha256 988cd2702627c503)",
+          "data": "(image 57364 car., sha256 1f937d31ac4192e3)",
           "media_type": "image/jpeg",
           "type": "base64"
          },
@@ -141,7 +141,7 @@
        "content": [
         {
          "source": {
-          "data": "(image 58240 car., sha256 988cd2702627c503)",
+          "data": "(image 57364 car., sha256 1f937d31ac4192e3)",
           "media_type": "image/jpeg",
           "type": "base64"
          },

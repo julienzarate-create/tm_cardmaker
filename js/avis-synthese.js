@@ -169,6 +169,12 @@
 
   // ---------- Titre et texte d'ambiance proposés (points 166 et 581) ----------
   // Un clic modifie la carte tout de suite (visible en direct à côté de la fenêtre), Ctrl+Z annule, un petit message confirme.
+  var ignorees = {};
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('.sy-ign'); if (!b) return;
+    ev.preventDefault(); var k = b.parentNode.getAttribute('data-sy-prop'), on = !ignorees[k]; if (on) ignorees[k] = 1; else delete ignorees[k];
+    document.querySelectorAll('.sy-prop').forEach(function (p) { if (p.getAttribute('data-sy-prop') !== k) return; p.classList.toggle('plie', on); p.querySelector('.sy-ign').textContent = on ? 'Afficher' : 'Ignorer'; });
+  });
   function proposition(s, source) {
     var t = s.proposition ? s.proposition.titre : '', a = s.proposition ? s.proposition.ambiance : '';
     if (!s.proposition) SECTIONS.map(function (d) { return s[d[0]]; }).concat(s.composition || []).forEach(function (x) {   // ancien avis
@@ -180,7 +186,9 @@
       return '<button type="button" class="btn ' + (fort ? 'btn-p' : 'btn-g') + ' sy-app' + (fait ? ' on' : '') + '" data-sy-app="' + quoi + '" data-sy-val="' + esc(quoi === 'ambiance' ? a : t) + '"' + (quoi === 'duo' ? ' data-sy-amb="' + esc(a) + '"' : '') +
         ' data-sy-src="' + esc(source || '') + '"' + (fait ? ' disabled' : '') + ' title="Modifier la carte tout de suite (Ctrl+Z pour annuler)">' + (fait ? '✓ Sur la carte' : texte) + '</button>';
     }
-    return '<div class="sy-prop"><div class="sy-prop-l">' + (t && a ? 'Titre et texte d’ambiance proposés' : t ? 'Titre proposé' : 'Texte d’ambiance proposé') + '</div>' +
+    // « Ignorer » replie le bloc en une ligne, pour cette proposition (dans les deux fenêtres) ; « Afficher » la rouvre.
+    var k = t + '|' + a;
+    return '<div class="sy-prop' + (ignorees[k] ? ' plie' : '') + '" data-sy-prop="' + esc(k) + '"><button type="button" class="btn btn-g sy-ign" title="Replier cette proposition, ou la revoir">' + (ignorees[k] ? 'Afficher' : 'Ignorer') + '</button><div class="sy-prop-l">' + (t && a ? 'Titre et texte d’ambiance proposés' : t ? 'Titre proposé' : 'Texte d’ambiance proposé') + '</div>' +
       (t ? '<div class="sy-prop-t">' + esc(t.toLocaleUpperCase('fr-FR')) + '</div>' : '') + (a ? '<div class="sy-prop-a">' + esc(a) + '</div>' : '') +
       '<div class="sy-apps">' + (t && a ? b('duo', 'Appliquer les deux', mt && ma, true) : '') + (t && !(a && mt && ma) ? b('titre', a ? 'Titre seul' : 'Appliquer le titre', mt, !a) : '') +
       (a && !(t && mt && ma) ? b('ambiance', t ? 'Ambiance seule' : 'Appliquer le texte d’ambiance', ma, !t) : '') + '</div></div>';
@@ -222,6 +230,7 @@
     '.sy-apps { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; } .sy-app { font-size: 12px; padding: 3px 9px; white-space: normal; } .sy-app.on { opacity: .75; }' +
     '.sy-prop { margin: 10px 0 12px; padding: 12px 14px; border: 2px solid #e0a63a; border-radius: 10px; background: #e0a63a1f; text-align: center; }' +
     '.sy-prop-l { font-size: 12px; font-weight: 700; color: var(--gold, #f0c040); } .sy-prop-t { font-size: 21px; font-weight: 800; line-height: 1.2; margin: 5px 0 3px; color: #fff; }' +
+    '.sy-prop { position: relative; } .sy-ign { position: absolute; top: 6px; right: 6px; font-size: 12px; padding: 3px 9px; } .sy-prop > .sy-prop-l { padding: 0 76px; } .sy-prop.plie { padding: 9px 14px; } .sy-prop.plie > :not(.sy-ign):not(.sy-prop-l) { display: none; }' +
     '.sy-prop-a { font: italic 15px/1.35 Pagella, Georgia, serif; color: #fff; margin: 3px 0 6px; } .sy-prop .sy-apps { justify-content: center; margin-top: 8px; } .sy-prop .sy-app { font-size: 13px; padding: 6px 12px; }';
   document.head.appendChild(css);
 

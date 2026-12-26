@@ -217,10 +217,12 @@
     var it = null, k;
     for (k = 0; k < lot.items.length; k++) if (lot.items[k].etat === 'attente') { it = lot.items[k]; break; }
     if (!it) return finLot();
-    if (lot.stop) { voile(false); majPanneau('Lecture arrêtée. « Reprendre » continue à la carte ' + (k + 1) + '.', null, false, true); return Promise.resolve(); }
+    if (lot.stop) { if (lot.chrono) lot.chrono.pause(); voile(false); majPanneau('Lecture arrêtée. « Reprendre » continue à la carte ' + (k + 1) + '.', null, false, true); return Promise.resolve(); }
     var rang = k + 1, total = lot.items.length;
     it.etat = 'lecture'; majBande();
+    lot.chrono = lot.chrono || TMChrono.creer(function () { return $('la-chrono'); });   // point 587
     majPanneau('Carte ' + rang + ' sur ' + total + ' — ' + it.nom + (it.genre === 'image' ? ' (Claude lit la carte…)' : ''), (rang - 1) / total);
+    lot.chrono.carte(it.genre, lot.items.slice(k + 1).filter(function (x) { return x.etat === 'attente'; }).map(function (x) { return x.genre; }));
     var lecture;
     if (it.genre === 'image') {
       lot.abort = new AbortController();
@@ -238,13 +240,13 @@
       });
     }).catch(function (e) {
       lot.abort = null;
-      if (e && e.name === 'AbortError') { it.etat = 'attente'; voile(false); return; }
+      if (e && e.name === 'AbortError') { it.etat = 'attente'; if (lot.chrono) lot.chrono.pause(); voile(false); return; }
       it.etat = 'erreur'; it.err = (e && e.message) || String(e); lot.erreurs.push(it.nom + ' : ' + it.err);
       if (e && e.stopSerie) lot.stop = true;
     }).then(function () { majBande(); return suite(); });
   }
   function finLot() {
-    lot.fini = true; voile(false);
+    lot.fini = true; voile(false); if (lot.chrono) lot.chrono.fin();
     var lues = lot.items.filter(function (it) { return it.etat === 'lue'; }).length, err = lot.items.filter(function (it) { return it.etat === 'erreur'; }).length;
     majPanneau(lues + ' carte' + (lues > 1 ? 's' : '') + ' lue' + (lues > 1 ? 's' : '') + (lot.cout && window.TMCost ? ' (≈ ' + TMCost.format(lot.cout) + ')' : '') + (err ? ', ' + err + ' en erreur' : '') + '. Elles sont dans « Mes cartes »' + (lot.code ? ', série ' + lot.code : '') + '.', 1);
     // Point 171 (habillage 12) : plus de bulle « n cartes lues… » en bas à droite à la fin : elle se ferme toute seule,
@@ -379,7 +381,7 @@
     if (!p) {
       p = document.createElement('div'); p.id = 'lot-avance';
       p.innerHTML = '<div class="la-tete"><b id="la-titre">Lecture des cartes</b><button type="button" class="la-x" id="la-fermer" title="Fermer (la lecture continue)">✕</button></div>' +
-        '<div id="la-texte"></div><div class="la-barre"><i id="la-niveau"></i></div><div id="la-erreurs"></div>' +
+        '<div id="la-texte"></div><div class="tm-chrono" id="la-chrono"></div><div class="la-barre"><i id="la-niveau"></i></div><div id="la-erreurs"></div>' +
         '<div class="la-actions"><button type="button" class="btn btn-g" id="la-stop">Arrêter</button><button type="button" class="btn btn-p" id="la-reprendre" style="display:none">Reprendre</button></div>';
       document.body.appendChild(p);
       $('la-fermer').onclick = function () { p.classList.add('cache'); };

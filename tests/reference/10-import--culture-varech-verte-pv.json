@@ -296,7 +296,7 @@
       "_ah": 102,
       "_auto": true,
       "_aw": 375,
-      "_ax": 134,
+      "_ax": 114,
       "_ay": 679,
       "_deco": [],
       "_geo": [
@@ -318,7 +318,7 @@
       "_nNeg": 0,
       "_ord": 0,
       "_pm": {},
-      "_px": 134,
+      "_px": 114,
       "_py": 679,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
@@ -327,7 +327,7 @@
       "params": "allimages allpreset",
       "type": "production",
       "width": 375,
-      "x": 134,
+      "x": 114,
       "y": 679
      },
      "id": "dragdropdiv13",
@@ -358,7 +358,7 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 150,
+      "x": 130,
       "y": 691
      },
      "id": "dragdropdiv14",
@@ -390,7 +390,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 253,
-      "x": 240,
+      "x": 220,
       "y": 691
      },
      "id": "dragdropdiv15",
@@ -401,7 +401,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 529,
+      "_ax": 549,
       "_ay": 691,
       "_defH": 78,
       "_defW": 78,
@@ -423,7 +423,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 165,
-      "x": 529,
+      "x": 549,
       "y": 691
      },
      "id": "dragdropdiv16",

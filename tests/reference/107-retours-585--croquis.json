@@ -1,0 +1,88 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "annule": 5,
+  "bouton": "Reprendre le croquis",
+  "brouillon": [
+   "low",
+   "Croquis : voiture rouge, personnage vu de dos, plante"
+  ],
+  "carteIntacte": true,
+  "demande": {
+   "images": 1,
+   "prompt": "Turn this rough hand-drawn plan into a finished, richly painted card illustration. The marks are a PLAN, not part of the picture: each outlined shape is a placeholder for one element, and its position and size are the position and size wanted for that element in the final image (it fills its outline). Labels (often in French) say what each element is; stroke colours only tell the shapes apart. In the final image NO outline, stroke, label, letter or flat placeholder shape remains: every element is fully painted, with natural perspective, light and shadows, and blends into the scene. Elements of the plan:\r\n1. \"plante\": rectangle, centre at 84% from the left and 27% from the top, 8% of the image width and 15% of its height\r\n2. \"personnage vu de dos\": oval, centre at 68% from the left and 55% from the top, 15% of the image width and 50% of its height\r\n3. \"voiture rouge\": rectangle, centre at 28% from the left and 70% from the top, 35% of the image width and 30% of its height\r\n4. a straight edge or axis (horizon, ground, wall, direction…): straight line from 0% left / 45% top to 90% left / 45% top\r\n5. freehand strokes without a name: follow the silhouette, pose or direction they draw\r\n The whole scene, in the words of the author: désert martien au coucher du soleil. Invent a full background scenery that suits them.",
+   "qualite": "low",
+   "taille": "1632x896"
+  },
+  "deplacee": [
+   "rect",
+   "plante",
+   [
+    80,
+    20,
+    8,
+    15
+   ]
+  ],
+  "dessine": [
+   [
+    "rect",
+    "voiture rouge",
+    [
+     10,
+     55,
+     35,
+     30
+    ]
+   ],
+   [
+    "ovale",
+    "personnage vu de dos",
+    [
+     60,
+     30,
+     15,
+     50
+    ]
+   ],
+   [
+    "ligne",
+    "",
+    [
+     0,
+     45,
+     90,
+     0
+    ]
+   ],
+   [
+    "stylo",
+    "",
+    true
+   ],
+   [
+    "rect",
+    "plante",
+    [
+     85,
+     60,
+     8,
+     15
+    ]
+   ]
+  ],
+  "echap": [
+   false,
+   false,
+   5
+  ],
+  "enlevee": 4,
+  "memeFormat": true,
+  "sansReglesDeCadrage": true,
+  "surImage": {
+   "debut": "Image 1 is the current card illustration. Image 2 is the same illustration with hand-drawn marks of the author on it. Redraw image 1 with the elements asked by ",
+   "images": 2,
+   "taille": "1632x896"
+  }
+ }
+}

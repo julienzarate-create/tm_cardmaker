@@ -108,6 +108,20 @@ function relayoutAuto() {
     row.ids = row.ids.concat(u); row.w += g + w; row.h = Math.max(row.h, h);
     if (u.length === 1 && isTriTile(L(u[0]))) row.extra = Math.max(row.extra || 0, Math.round(h * 0.75));
   });
+  // Point 592 : 20 px, c'est le minimum. Entre deux icônes DIFFÉRENTES d'une rangée centrée, l'écart monte jusqu'à 60 px tant que la rangée tient
+  // en largeur (le réglage que Julien faisait à la main). Rien ne change autour d'un « / », d'une flèche, d'un « = », d'un « : », entre tuiles collées ou superposées
+  // et entre deux icônes identiques. E._ecartAvant : ce qui a été ajouté devant chaque icône (js/ergo/optimiser-place.js le retire s'il manque de place).
+  var LARGE = Math.round(60 * gF), centre = HMo.align !== "left" && HMo.align !== "right" && !HMo.single && !HMo.col; E._ecartAvant = {};
+  function serre(l) { return isBarL(l) || (l.type === "block" && cat(l) === "misc" && /^(arrow|colon|equals|plus_minus|steal)$/.test(src(l))); }
+  if (centre) rows.forEach(function (rw) {
+    var l = rw.ids.map(L), sp = span(rw.y, rw.h), lib = [];
+    for (var k = 1; k < l.length; k++) {
+      var g = gapBetween(l[k - 1], l[k]); if (g < GAP || g >= LARGE || serre(l[k - 1]) || serre(l[k]) || isTriTile(l[k]) || (sameKey(l[k]) && sameKey(l[k]) === sameKey(l[k - 1]))) continue;
+      lib.push([rw.ids[k], LARGE - g]);
+    }
+    var jeu = sp[1] - sp[0] - 10 - rw.w; if (!lib.length || jeu <= 0) return;
+    lib.forEach(function (x) { var p = Math.min(x[1], Math.floor(jeu / lib.length)); E._ecartAvant[x[0]] = p; rw.w += p; });
+  });
   rows.forEach(function (rw) {
     var sp = span(rw.y, rw.h), y = rw.y;
     var x = HMo.align === "left" ? sp[0] + 6 : HMo.align === "right" ? Math.round(sp[1] - rw.w - 6) : Math.round((sp[0] + sp[1]) / 2 - rw.w / 2);
@@ -116,7 +130,7 @@ function relayoutAuto() {
     var ex = edgeMinX(y, rw.h); if (x < ex) x = Math.round(ex);
     rw.ids.forEach(function (id, k) {
       var l = L(id), op = l.obg && l.type === "block" ? Number(l.obgSize) || 6 : 0;
-      if (k) x += gapBetween(L(rw.ids[k - 1]), l);
+      if (k) x += gapBetween(L(rw.ids[k - 1]), l) + (E._ecartAvant[id] || 0);
       l.x = x + op + preW(l); l.y = Math.round(y + (rw.h - l.height) / 2);
       // Audit des textes 16 : trio en triangle : la 3ᵉ tuile se pose sous la jonction des deux premières (hexagones accolés).
       var ta = k >= 2 ? L(rw.ids[k - 2]) : null, tb = k >= 1 ? L(rw.ids[k - 1]) : null;

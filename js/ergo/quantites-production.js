@@ -1548,7 +1548,7 @@ E.updateStepper = function () {
         // Session 4, point 117 : badge en coin d'une ressource de carte (Jovien ou Vénus).
         host = row;
         btn("Aucun", "Pas de badge en coin", function () { E.setSm(id, "sub", ""); }, !cur.length);
-        ["jovian", "venus"].forEach(function (t) { btn('<img src="tags/' + t + '.png" alt="">', "Badge " + TAG_FR[t] + " en coin : sur une carte " + TAG_FR[t], function () { E.setSm(id, "sub", on(t) ? "" : t); }, on(t), true); });
+        ["jovian", "venus"].forEach(function (t) { btn('<img src="tags/' + t + '.png" alt="">', "Badge " + TAG_FR[t] + " en coin : sur une carte " + tagCarte(t), function () { E.setSm(id, "sub", on(t) ? "" : t); }, on(t), true); });
       } else if (src(l) !== "card") {
         // Tuiles : seulement les symboles officiels (Espace sur une Cité, Lune sur une Cité ou une tuile vide), point 60.
         host = row;

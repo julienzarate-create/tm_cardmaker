@@ -160,7 +160,7 @@ E.artFromFile = artFromFile;
   });
   // Ctrl+V : une image dans le presse-papiers devient l'illustration ; sinon, le calque copié est collé comme avant.
   document.addEventListener("paste", function (e) {
-    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    if (champDeSaisie(e.target)) return;
     var items = (e.clipboardData && e.clipboardData.items) || [], f = null;
     for (var i = 0; i < items.length && !f; i++) if (items[i].kind === "file" && /^image\//.test(items[i].type)) f = items[i].getAsFile();
     if (E._pasteTimer) { clearTimeout(E._pasteTimer); E._pasteTimer = null; }

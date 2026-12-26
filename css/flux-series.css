@@ -81,6 +81,9 @@ body.opt-vue .zoom-sidebar-bar label, body.opt-vue #zoom-slider, body.opt-vue #z
 /* Point 247 : « Valider la carte », sous la carte optimisée. */
 body #opt-valider { display: block; margin: 8px auto 0; padding: 7px 26px; border: 0; border-radius: 6px; background: #2f7d3a; color: #fff; font: 700 14px/18px Barlow, sans-serif; cursor: pointer; box-shadow: 0 2px 8px #0008; }
 body #opt-valider:hover { background: #38964a; }
+/* Point 590 : carte validée, le bouton reste là, enfoncé ; un clic la remet en cours. */
+body #opt-valider.on { background: #173b1d; color: #9fe0aa; box-shadow: inset 0 0 0 2px #2f7d3a; }
+body #opt-valider.on:hover { background: #1f4d27; }
 body #opt-valider.cache { display: none; }
 
 /* Points 240 à 242, 249, 252, 255 : zone rapide, dans l'espace libre à droite de la carte (js/zone-rapide.js). */
@@ -218,3 +221,29 @@ body #num-bloc #btn-valider-carte.on:hover { background: #26793a; }
 body.opt-vue #harmo-bar { gap: 4px 3px; }
 body.opt-vue #harmo-bar button { padding-left: 6px; padding-right: 6px; }
 body .opt-place { display: none; } body.opt-vue.zr-sans-place .opt-place { display: block; margin: 4px 0 6px; font: 500 12px/1.35 Barlow, sans-serif; color: #ffb27a; }
+.tm-chrono { margin: 4px 0; font-variant-numeric: tabular-nums; font-size: 13px; color: #d9d2c3; } .tm-chrono:empty { display: none; }
+
+/* Point 585 : « Faire un croquis » dans l'Atelier d'images (croquis.js) */
+#atl-overlay .crq { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; padding: 12px 18px; box-sizing: border-box; background: var(--panel); border-radius: inherit; }
+.crq-haut { display: flex; align-items: center; gap: 14px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+.crq-haut h3 { margin: 0; } .crq-fonds { flex: 1; } .crq-haut .btn { margin: 0; } .crq-fonds .atl-chip:disabled { opacity: .45; cursor: default; }
+.crq-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: 84px minmax(0, 1fr) 270px; gap: 12px; }
+.crq-outils { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+.crq-outils button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px; border: 1px solid var(--border); border-radius: 6px; background: #0a1828; color: var(--text); font-size: 11px; cursor: pointer; }
+.crq-outils svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.crq-outils button:hover { border-color: var(--rust); } .crq-outils button.on { border-color: var(--gold); background: #3a2a0a; color: var(--gold); }
+.crq-centre { min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+.crq-barre { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 34px; margin-bottom: 8px; }
+.crq-barre .atl-mini { padding: 4px 9px; }
+.crq-coul, .crq-traits { display: inline-flex; gap: 5px; margin-right: 10px; }
+.crq-coul button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid #ffffff70; cursor: pointer; } .crq-coul button.on { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--gold); }
+.crq-traits button { width: 30px; height: 24px; padding: 0 5px; display: flex; align-items: center; border: 1px solid var(--border); border-radius: 4px; background: #0a1828; cursor: pointer; }
+.crq-traits button.on { border-color: var(--gold); background: #3a2a0a; } .crq-traits i { display: block; width: 100%; border-radius: 4px; background: var(--text); }
+.crq-surface { position: relative; line-height: 0; } .crq-surface canvas { display: block; border-radius: 4px; touch-action: none; box-shadow: 0 0 0 1px var(--border); }
+#crq-nom { position: absolute; height: 28px; box-sizing: border-box; padding: 0 10px; text-align: center; font: 600 13px Arial, sans-serif; line-height: 26px; color: #111; background: #fff; border: 2px solid var(--rust); border-radius: 5px; outline: 0; }
+.crq-droite { min-height: 0; overflow-y: auto; font-size: 12px; color: var(--text); }
+.crq-droite textarea { width: 100%; box-sizing: border-box; resize: vertical; background: #0a1828; border: 1px solid var(--border); border-radius: 4px; color: var(--text); font: 12px inherit; padding: 5px 7px; }
+.crq-el { display: flex; align-items: center; gap: 7px; padding: 2px 5px; border: 1px solid transparent; border-radius: 5px; } .crq-el.on { border-color: var(--rust); background: #E8651A1c; }
+.crq-el i { flex: 0 0 10px; height: 10px; border-radius: 50%; border: 1px solid #ffffff60; }
+.crq-el button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .crq-lib { flex: 1; min-width: 0; padding: 4px 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .crq-lib.vide { color: var(--muted); font-style: italic; }
+.crq-sup { color: var(--muted); padding: 4px; } .crq-sup:hover { color: var(--rust); }
