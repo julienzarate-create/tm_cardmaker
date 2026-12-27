@@ -575,6 +575,8 @@ function sanitize(f, opts) {
   (Array.isArray(f.extensions) ? f.extensions : []).forEach(function (x) {
     if (x && typeof x === 'object') out.ignored.push({ what: String(x.what || x.icon || 'icône d’extension'), why: 'icône d’extension : non lue (point 85)' });
   });
+  // Point 627 : à l'import, la description arrive déjà avec les tournures de Julien (« et Vénus de 2 », « une carte Vénus », « 1 PV par groupe »).
+  if (imp && window.TMErgo && TMErgo.tournures) { out.description.fr = TMErgo.tournures(out.description.fr); if (out.effectAction) out.effectAction.fr = TMErgo.tournures(out.effectAction.fr); }
   out.description.box = normBox(f.description && f.description.box);
   out.description.align = f.description && /^(left|center|right)$/.test(f.description.align) ? f.description.align : 'center';
   (Array.isArray(f.ignored) ? f.ignored : []).forEach(function (i) {

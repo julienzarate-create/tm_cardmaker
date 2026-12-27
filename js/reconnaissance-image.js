@@ -517,7 +517,7 @@
       var sm = {};
       if (e.n !== undefined && e.n !== null && e.n !== 'X') sm.n = Number(e.n) || 1;
       if (e.n === 'X') sm.x = 'X';
-      if (e.boite !== undefined && sids[e.boite]) { sm.g = sids[e.boite]; if (e.neg) sm.psg = '-'; }
+      if (e.boite !== undefined && sids[e.boite]) { sm.g = sids[e.boite]; if (e.neg) sm.psg = '-'; if (e.negIn) sm.negIn = true; }
       else if (e.neg) { sm.neg = true; if (e.negIn) sm.negIn = true; }
       if (Object.keys(sm).length) l._sm = sm;
       L.push(l);

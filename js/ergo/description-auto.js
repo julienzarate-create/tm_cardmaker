@@ -29,6 +29,14 @@ function partiNom(s) {
 }
 // Point 329 (24 décembre 2026) : « Augmentez l’oxygène de 1 » (avant : « le niveau d’oxygène ») : la tournure la plus fréquente des cartes.
 function gpNom(s) { return s === "oxygen" ? "l’oxygène" : s === "temperature" ? "la température" : "Vénus"; }
+// Point 627 (27 décembre 2026) : tournures que Julien réécrivait à la main sur chaque carte. Servent à « Écrire les textes » et au texte lu à
+// l'import. « UNE AUTRE CARTE VÉNUS » et « Diminuez … et augmentez Vénus » (deux verbes) ne changent pas.
+E.tournures = function (txt) {
+  return String(txt || "").split(/(\.\s+)/).map(function (p) {
+    return /^\W*Augmentez\s/.test(p) && !/diminuez/i.test(p) ? p.replace(/(\s)et\saugmentez\s(Vénus\sde\s)/g, "$1et $2") : p;
+  }).join("").replace(/(^|[^\wà-ÿ])(?:une|n[’']importe\s+quelle)\s+carte\s+vénus(?![\wà-ÿ])/gi, "$1une carte Vénus")
+    .replace(/Gagnez\s(\d+\sPV)\spour\schaque\sgroupe\sde\s/g, "$1 par groupe de ");
+};
 // Audit des textes 3 (20 décembre) : « par tranche de 3 générations jouées » (la valeur écrite sur la pastille Génération).
 function genTranche(list) {
   var k = 0; (list || []).forEach(function (l) { if (l && src(l) === "generation") k = Math.max(k, Number(genValue(l)) || 0); });
@@ -842,7 +850,7 @@ function actionCost(left) {
     if (cat(l) === "tiles") { var k0 = nOf(l); remove.push(k0 + " " + tileWord(s0, k0)); return; }
     if (CARD_RES[s0]) {
       var r = astRule(l);
-      remove.push(q + (r && r.m === "where" ? " de " + r.rule : l.obg ? " de n’importe quelle carte" : " de cette carte"));
+      remove.push(q + (r && r.m === "where" ? " de " + E.tournures(r.rule) : l.obg ? " de n’importe quelle carte" : " de cette carte"));
     } else spend.push(q + payNote(l));
   });
   var parts = [];
@@ -1153,7 +1161,7 @@ function bodyClauses(rows, skip0) {
       if (cn && src(l) === "TR" && cat(l) === "resources") { dire(l, "Diminuez votre NT de " + e.n + " pour " + withPer(nx, cn).inf); k++; continue; }
       if (cn) {
         var s0 = src(l), cost = qtyL(l, e.n) + payNote(l);
-        if (CARD_RES[s0]) { var r0 = astRule(l); cost += r0 && /N’IMPORTE QUELLE CARTE$/.test(r0.rule) ? " de N’IMPORTE QUELLE carte en votre possession" : r0 && r0.m === "where" ? " de " + r0.rule : " de cette carte"; }
+        if (CARD_RES[s0]) { var r0 = astRule(l); cost += r0 && /N’IMPORTE QUELLE CARTE$/.test(r0.rule) ? " de N’IMPORTE QUELLE carte en votre possession" : r0 && r0.m === "where" ? " de " + E.tournures(r0.rule) : " de cette carte"; }
         dire(l, "Dépensez " + cost + " pour " + withPer(nx, cn).inf);
         k++; continue;
       }

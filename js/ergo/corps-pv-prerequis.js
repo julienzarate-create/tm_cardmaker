@@ -530,6 +530,9 @@ function reqHF(l) {
   var c = cat(l), s = src(l);
   if (c === "VPs") return 1.08;
   if (s === "generation") return 1.0;   // pastille Gen N : toute la hauteur de l'encadré, elle dépasse un peu comme les badges
+  // Point 624 (27 décembre 2026) : la jauge Vénus tient dans l'encadré : 42 px au lieu de 60, mesuré sur « Faune de Vénus » et sur la carte
+  // « Arche de Vénus » corrigée par Julien (même taille sur les deux).
+  if (c === "globalparameters" && s === "venus") return 42 / 60;
   // Audit des icônes P7 (20 décembre) : grandes icônes (tuiles, oxygène, température, NT, parti) à 60 px dans un encadré de 60.
   if (c === "tiles" || c === "globalparameters" || c === "parties" || s === "TR") return 1.0;
   if (s === "megacredit") return 58 / 60;   // P4 : M€ à 58 px (comme l'acier de prérequis)

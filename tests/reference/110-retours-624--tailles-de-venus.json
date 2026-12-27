@@ -1,0 +1,20 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "corps": [
+   140,
+   78
+  ],
+  "deux": [
+   289,
+   78
+  ],
+  "prerequis": {
+   "dedans": true,
+   "taille": [
+    75,
+    42
+   ]
+  }
+ }
+}

@@ -320,7 +320,7 @@ function applyAst(l, c) {
   if (c.imp && c.imp.toUpperCase().indexOf(key) >= 0) return c;
   if (m === "where") {
     var de = /retire|retirer|Retirez/.test(c.imp);
-    var rep = (de ? "de " : "sur ") + t;
+    var rep = (de ? "de " : "sur ") + E.tournures(t);   // point 627
     if (/(sur|de) cette carte/.test(c.imp)) return { imp: c.imp.replace(/(sur|de) cette carte/, rep), inf: c.inf.replace(/(sur|de) cette carte/, rep) };
     return { imp: c.imp + " " + rep, inf: c.inf + " " + rep };
   }
@@ -359,8 +359,8 @@ function changerPhrase(txt, avant, apres, mots) {
   });
   if (out !== null || !mots) return out;
   // Tournure différente : dans la phrase qui pose ou retire cette ressource, seul l'endroit (« sur cette carte ») change.
-  var lieu = /((?:sur|de|à)\s+)(?:cette\s+carte|(?:une\s+autre|n[’']importe\s+quelle)\s+carte(?:\s+(?:v[ée]nus|animal|avec\s+une\s+ressource))?)/i;
-  var neuf2 = /(?:sur|de) ((?:cette carte|UNE AUTRE|N’IMPORTE QUELLE).*)$/.exec(apres.imp || ""); if (!neuf2) return null;
+  var lieu = /((?:sur|de|à)\s+)(?:cette\s+carte|(?:une\s+autre|n[’']importe\s+quelle)\s+carte(?:\s+(?:v[ée]nus|animal|avec\s+une\s+ressource))?|une\s+carte\s+v[ée]nus)/i;
+  var neuf2 = /(?:sur|de) ((?:cette carte|une carte Vénus|UNE AUTRE|N’IMPORTE QUELLE).*)$/.exec(apres.imp || ""); if (!neuf2) return null;
   var re2 = new RegExp("\\b(?:ajout|plac|retir|dépens|gagn)[^.]*?(?:" + mots.map(motif).join("|") + ")(?![\\wà-ÿ])[^.]*?" + lieu.source, "i"), m2 = re2.exec(txt); if (!m2) return null;
   var bout = lieu.exec(m2[0]); while (lieu.exec(m2[0].slice(bout.index + bout[0].length))) { var s = lieu.exec(m2[0].slice(bout.index + bout[0].length)); s.index += bout.index + bout[0].length; bout = s; }
   var i = m2.index + bout.index;
@@ -381,7 +381,7 @@ function regleEcrite(t, a) {
   var act = { rule: (a._ast && a._ast.rule) || "", m: (a._ast && a._ast.m) || "after" }, r = roles();
   if (!t || t.type !== "block" || act.m === "adj" || act.m === "vpcap") return act;
   var l = textesDe(t); if (!l.length || l.some(function (id) { return isAutoable(L(id), id === r.description ? "description" : "effect"); })) return act;
-  function dans(txt, regle) { return new RegExp(motif(regle), "i").test(txt); }
+  function dans(txt, regle) { return new RegExp(motif(regle) + "|" + motif(E.tournures(regle)), "i").test(txt); }   // point 627 : « une carte Vénus »
   if (act.rule && l.some(function (id) { return dans(aPlat(L(id).data), act.rule); })) return act;
   var kind = astKind(t), lue = null;
   l.some(function (id) {

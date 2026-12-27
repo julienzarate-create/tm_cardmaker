@@ -525,3 +525,9 @@ Point 623 (27 décembre 2026), `FORMAT_RAW` inchangé. Règles communes dans `ou
 (`iconicRule(nb, true)`). « Optimiser cette carte » : 2 associations sur 4. Le générateur de cartes garde ses règles (jamais de visage réel).
 **Plan A / plan B** : `drawOne` envoie le vrai nom ; refus d'OpenAI = `rewriteSafe` (Claude, sinon ChatGPT) retire tous les noms, puis UN seul nouvel essai.
 Personnage de fiction protégé : jamais nommé ni reproduit, même en plan A. Personne réelle : illustration, jamais une fausse photo.
+
+Points 624 à 628 (27 décembre 2026), `FORMAT_RAW` inchangé.
+**624** : `reqHF` : jauge Vénus du prérequis à 42 px (encadré de 60). **628** : `VENUS_H` 92 (140 × 78 sur la carte) ; proportions dans `VENUS_AR`.
+**625** : `moyenneTexte` (`journal-apprentissage.js`), choix gardé dans `tm_moyenne_glissante`.
+**626** : `_sm.negIn` vaut aussi pour la pièce M€ d'une boîte de production : le signe reste `_sm.psg`, seul le dessin change (`E.mcBoiteNegIn`).
+**627** : `E.tournures(texte)` (`description-auto.js`), appliqué à l'import et aux règles d'astérisque ; une nouvelle tournure s'ajoute là.
