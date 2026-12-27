@@ -450,6 +450,8 @@
     "base": {
      "adjusted": 14.0125,
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 11,
      "count": 0,
      "delta": -5,
@@ -640,6 +642,8 @@
    "bleue-action": {
     "base": {
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 14,
      "count": 0,
      "ecart": 3,
@@ -782,6 +786,8 @@
    "bleue-action-avec-prerequis": {
     "base": {
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 10,
      "count": 0,
      "ecart": -1,
@@ -941,6 +947,8 @@
    "bleue-effet-reduction": {
     "base": {
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 10,
      "count": 0,
      "ecart": -8,
@@ -1085,6 +1093,8 @@
     "base": {
      "adjusted": 0,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 5,
@@ -1187,6 +1197,8 @@
    "bleue-pv-par-ressource": {
     "base": {
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 8,
      "count": 0,
      "ecart": -1,
@@ -1514,6 +1526,8 @@
     "base": {
      "adjusted": 68.64,
      "big": 0.12,
+     "bigPerso": false,
+     "bigTier": "b30",
      "cost": 66,
      "count": 0,
      "delta": -31,
@@ -1839,6 +1853,8 @@
     "base": {
      "adjusted": 19.95,
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "breakEven": 4,
      "cost": 17,
      "count": 4,
@@ -1963,6 +1979,8 @@
     "base": {
      "adjusted": 37.4,
      "big": 0.12,
+     "bigPerso": false,
+     "bigTier": "b30",
      "cost": 34,
      "count": 0,
      "delta": -19,
@@ -2236,6 +2254,8 @@
     "base": {
      "adjusted": 25.425985401459855,
      "big": 0.1,
+     "bigPerso": false,
+     "bigTier": "b20",
      "cost": 22,
      "count": 0,
      "delta": -2,
@@ -2441,6 +2461,8 @@
     "base": {
      "adjusted": -3,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 4,
@@ -2617,6 +2639,8 @@
     "base": {
      "adjusted": 18.05,
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 15,
      "count": 0,
      "delta": -1,
@@ -3019,6 +3043,8 @@
     "base": {
      "adjusted": 26.1,
      "big": 0.1,
+     "bigPerso": false,
+     "bigTier": "b20",
      "cost": 23,
      "count": 0,
      "delta": 2,
@@ -3169,6 +3195,8 @@
     "base": {
      "adjusted": 23.715000000000003,
      "big": 0.1,
+     "bigPerso": false,
+     "bigTier": "b20",
      "cost": 21,
      "count": 0,
      "delta": -4,
@@ -3367,6 +3395,8 @@
     "base": {
      "adjusted": 7.678571428571429,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 5,
      "count": 0,
      "delta": 5,
@@ -3516,6 +3546,8 @@
     "base": {
      "adjusted": 19,
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 16,
      "count": 0,
      "delta": -8,
@@ -3641,6 +3673,8 @@
     "base": {
      "adjusted": 27,
      "big": 0.1,
+     "bigPerso": false,
+     "bigTier": "b20",
      "cost": 24,
      "count": 0,
      "delta": -3,
@@ -3813,6 +3847,8 @@
     "base": {
      "adjusted": 15.2,
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 12,
      "count": 0,
      "exact": 12.2,
@@ -3928,6 +3964,8 @@
     "base": {
      "adjusted": 19.95,
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 17,
      "count": 0,
      "delta": 3,
@@ -4101,6 +4139,8 @@
     "base": {
      "adjusted": 23.75,
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 21,
      "count": 0,
      "delta": -6,
@@ -4294,6 +4334,8 @@
     "base": {
      "adjusted": 24.4125,
      "big": 0.1,
+     "bigPerso": false,
+     "bigTier": "b20",
      "cost": 21,
      "count": 0,
      "delta": -9,

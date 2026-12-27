@@ -5,11 +5,12 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": false,
       "_hmode": 1,
       "_imgH": {
-       "b": 41,
+       "b": 44,
        "t": 158,
        "tpl": "blue_normal"
       },
@@ -122,7 +123,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 839
+      "y": 842
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -138,13 +139,13 @@
        "key": "Gagnez 2 plantes.|28|4|Pagella|normal|normal|349|0",
        "lines": [
         {
-         "by": 942,
+         "by": 937,
          "cx": 506,
          "t": "Gagnez 2 plantes."
         }
        ],
        "x0": 397,
-       "y0": 942
+       "y0": 937
       },
       "_frame": {
        "dy": -3,
@@ -167,7 +168,7 @@
       "weight": "normal",
       "width": 349,
       "x": 397,
-      "y": 931
+      "y": 930
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -257,7 +258,7 @@
       "type": "line",
       "width": 2,
       "x": 247,
-      "y": 980
+      "y": 975
      },
      "id": "dragdropdiv9",
      "nom": "Ligne d’ambiance"
@@ -284,7 +285,7 @@
       "weight": "bold",
       "width": 366,
       "x": 413,
-      "y": 1005
+      "y": 1003
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’ambiance"
@@ -474,7 +475,7 @@
       "_ar": 1,
       "_auto": false,
       "_ax": 212,
-      "_ay": 881,
+      "_ay": 880,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -496,7 +497,7 @@
       "type": "block",
       "width": 165,
       "x": 212,
-      "y": 881
+      "y": 880
      },
      "id": "dragdropdiv18",
      "nom": "Plante"
@@ -505,6 +506,8 @@
    "equilibrage": {
     "calcul": {
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 26,
      "count": 0,
      "ecart": 8,

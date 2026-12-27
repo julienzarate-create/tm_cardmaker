@@ -1,0 +1,94 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "blue_normal 1024x1024": {
+   "couvre": true,
+   "gauche": true,
+   "l": [
+    25,
+    209,
+    745,
+    745
+   ],
+   "zoom": 1.1
+  },
+  "blue_normal 1024x1536": {
+   "couvre": true,
+   "gauche": true,
+   "l": [
+    25,
+    23,
+    745,
+    1118
+   ],
+   "zoom": 1.1
+  },
+  "blue_normal 1536x1024": {
+   "couvre": true,
+   "gauche": true,
+   "l": [
+    25,
+    333,
+    745,
+    497
+   ],
+   "zoom": 1.1
+  },
+  "blue_normal 1840x1010": {
+   "couvre": true,
+   "gauche": true,
+   "l": [
+    -3,
+    361,
+    802,
+    441
+   ],
+   "zoom": 1.1
+  },
+  "deplacee": true,
+  "green_normal 1024x1024": {
+   "couvre": true,
+   "gauche": true,
+   "l": [
+    27,
+    32,
+    743,
+    743
+   ],
+   "zoom": 1.1
+  },
+  "green_normal 1024x1536": {
+   "couvre": true,
+   "gauche": true,
+   "l": [
+    27,
+    -154,
+    743,
+    1115
+   ],
+   "zoom": 1.1
+  },
+  "green_normal 1536x1024": {
+   "couvre": true,
+   "gauche": true,
+   "l": [
+    27,
+    155,
+    743,
+    496
+   ],
+   "zoom": 1.1
+  },
+  "green_normal 1840x1010": {
+   "couvre": true,
+   "gauche": true,
+   "l": [
+    27,
+    199,
+    744,
+    409
+   ],
+   "zoom": 1.1
+  }
+ }
+}

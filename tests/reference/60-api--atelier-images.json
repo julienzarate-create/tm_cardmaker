@@ -44,6 +44,7 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": false,
       "_t28": 1,
@@ -226,7 +227,7 @@
       "type": "line",
       "width": 2,
       "x": 254,
-      "y": 1012
+      "y": 1007
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -248,7 +249,7 @@
       "weight": "bold",
       "width": 664,
       "x": 413,
-      "y": 1037
+      "y": 1035
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -290,6 +291,8 @@
     "calcul": {
      "adjusted": 2.375,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 10,
@@ -396,6 +399,12 @@
    "Faire un croquis",
    "2. Générer",
    "Images par style :124",
+   "Qualité :Brouillon",
+   "≈ 0,005 €",
+   "Normal",
+   "≈ 0,018 €",
+   "Élevé",
+   "≈ 0,054 €",
    "Générer 2 images (une par style)",
    "≈ 0,011 €",
    "Styles : Charte officielle (photo réaliste), Animation 3D façon Pixar.",
@@ -403,7 +412,7 @@
    "Même style, autre image",
    "Même image, autre style",
    "Tout changer",
-   "Un brouillon à chaque clic (≈ 0,005 €) : il arrive dans la bande du bas.",
+   "Une image à chaque clic (≈ 0,005 €) : elle arrive dans la bande du bas.",
    "Référence de style (facultatif)",
    "📎 Choisir une image",
    "Consigne envoyée : Message 2 · marge de 15 à 20 % sur chaque bord"

@@ -4,6 +4,8 @@
   "apresModification": {
    "adjusted": 24.4125,
    "big": 0.1,
+   "bigPerso": false,
+   "bigTier": "b20",
    "cost": 21,
    "count": 0,
    "delta": -9,

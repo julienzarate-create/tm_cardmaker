@@ -375,18 +375,21 @@ function smParts0(l, h) {
 // Point 195 (habillage 15) : affichage d'une quantité forcé par icône (_sm.aff, champ FACULTATIF du RAW) :
 // absent = Automatique (règle officielle ci-dessous), "chiffre" = « 3 » + une seule icône, "icones" = N icônes répétées.
 // Aussi dans l'encadré de prérequis depuis le 24 décembre 2026 (« max 3 » + une tuile Océan) ; jamais dans la pastille PV.
-function affOk(l) { var s = src(l); return !!(l && l.type === "block" && l._sm && smKind(l) === "icon" && !l._inVP && !l._vpOne && !l._sm.x && s !== "TR" && s !== "plus_minus" && s !== "wild_standard"); }
+// Vénus, température et oxygène aussi, hors prérequis (27 décembre 2026, demande de Julien : « 3 [Vénus] » comme sur la carte d'origine).
+function affOk(l) { var s = src(l); return !!(l && l.type === "block" && l._sm && (smKind(l) === "icon" || (smKind(l) === "gp" && !l._inReq)) && !l._inVP && !l._vpOne && !l._sm.x && s !== "TR" && s !== "plus_minus" && s !== "wild_standard"); }
 function affMode(l) { var a = l && l._sm && l._sm.aff; return affOk(l) && (a === "chiffre" || a === "icones") ? a : ""; }
 function affChiffre(l, n) {
   var sm = l._sm || {}, a = affMode(l);
   if (a && n > 1) return a === "chiffre";
-  return n >= 4 || (l._inVP && n > 1) || (n > 1 && sm.ov && cardInHand(l));
+  // 27 décembre : ressource de carte demandée en prérequis (« 3 flotteurs ») : toujours le chiffre et une seule icône, comme sur les
+  // cartes officielles ; les badges restent répétés jusqu'à 3 (point 578).
+  return n >= 4 || (l._inVP && n > 1) || (n > 1 && sm.ov && cardInHand(l)) || (n > 1 && !!l._inReq && !!CARD_RES[src(l)] && cat(l) === "resources");
 }
 // Point 217 (habillage 18) : icônes répétées l'une AU-DESSUS de l'autre (« Vertical ») au lieu de côte à côte.
 // Champ FACULTATIF du RAW `_sm.vert` (absent = horizontal, comme avant). Le calque devient plus haut : chaque icône garde
 // sa taille ; `_sm.vk` retient le coefficient de hauteur appliqué (n icônes + écarts), pour revenir en arrière sans dériver.
 var VERT_GAP = 0.15;
-function vertOk(l) { return affOk(l) && !l._inReq && !boxOf(l) && smCount(l) > 1 && !affChiffre(l, smCount(l)) && !(l._sm && l._sm.ov); }
+function vertOk(l) { return affOk(l) && smKind(l) === "icon" && !l._inReq && !boxOf(l) && smCount(l) > 1 && !affChiffre(l, smCount(l)) && !(l._sm && l._sm.ov); }
 function vertOn(l) { return !!(l && l._sm && l._sm.vert && vertOk(l)); }
 function vertK(l) { if (!vertOn(l)) return 1; var n = smCount(l); return n + (n - 1) * VERT_GAP; }
 // Remet la hauteur du calque d'accord avec le nombre d'icônes empilées (centre gardé).
@@ -1352,7 +1355,7 @@ E.toggleAst = function (id) {
   var l = L(id); if (!l) return;
   var list = astsOf(l);
   if (list.length) {
-    ecrireRegle(l, function () {
+    ecrireRegle(l, list[0], function () {
       list.forEach(function (a) { var rule = a._ast ? a._ast.rule : ""; removeLayer(idOf(a)); astRemoved(l, rule); });
       reflowFor(l); if (typeof reflow === "function" && l._sm) reflow(l);
     });

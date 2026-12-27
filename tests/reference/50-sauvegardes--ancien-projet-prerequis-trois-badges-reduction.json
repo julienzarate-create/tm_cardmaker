@@ -350,6 +350,8 @@
     "calcul": {
      "adjusted": 6.917908653846154,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 4,
      "count": 0,
      "delta": 8,

@@ -161,11 +161,10 @@ function reqAlert(q) {
   return L && a > L[0] ? 'Prérequis hors des cartes officielles : ' + (q.kind === 'temperature_min' && a > 0 ? '+' : '') + a + ' ' + L[2] + ' demandés, le maximum officiel est ' + (q.kind === 'temperature_min' ? '+' : '') + L[0] + ' ' + L[2] + ' (' + L[1] + ').' + HARD : null;
 }
 // Point 188 (habillage 13) : la ligne « Grosse carte » des Réductions porte le nom de sa tranche (« Carte à 10-19 M€ »).
-function bigTierName(rate) {
-  var k = ['b30', 'b20', 'b10'].filter(function (t) { return BIG[t] && BIG[t][0] === rate; })[0];
+function bigTierName(k) {
   return { b10: 'Carte à 10-19 M€', b20: 'Carte à 20-29 M€', b30: 'Carte à 30 M€ et plus' }[k] || 'Carte chère';
 }
-function bigDiscount(cost) { return cost < 10 ? 0 : cost < 20 ? BIG.b10[0] : cost < 30 ? BIG.b20[0] : BIG.b30[0]; }
+function bigTier(cost) { return cost < 10 ? '' : cost < 20 ? 'b10' : cost < 30 ? 'b20' : 'b30'; }
 // Point 92 : fourchette des corporations officielles (étude du 14 décembre 2026 : 10 % à 90 % = 57 à 74, médiane 68).
 var CORP_MIN = 57, CORP_MAX = 74;
 var KIND_FR = { automated: 'carte verte (automatique)', event: 'carte rouge (événement)', active: 'carte bleue (action ou effet)', prelude: 'Prélude', corporation: 'corporation' };
@@ -617,6 +616,9 @@ var BAISSE_GRATUITE = { oxygen: 1, temperature: 1, venus: 1 };
 function compute(r, usesOverride, countOverride, adjOverride) {
   var lines = [], unknown = [], uncounted = [], gain = 0, loss = 0, vpNet = 0;
   // Point 6 (13 décembre) : valeur d'un PV réglable pour tester (5 par défaut, pas de 0,5, jamais gardée d'une carte à l'autre).
+  // Point 611 : mode expert : réduction (en %) réglée pour cette carte, une par tranche de coût : adj.b10, adj.b20, adj.b30.
+  var bigPerso = function (t) { return t && expertActif() && adjOverride && finite(adjOverride[t]) !== null ? Math.max(0, Math.min(90, adjOverride[t])) / 100 : null; };
+  var bigDiscount = function (cost) { var t = bigTier(cost), p = bigPerso(t); return !t ? 0 : p !== null ? p : BIG[t][0]; };
   var vpU = adjOverride && finite(adjOverride.vp) !== null ? adjOverride.vp : B.vp[0];
   function add(l) { lines.push(l); if (l.v >= 0) gain += l.v; else loss -= l.v; if (l.vp) vpNet += l.v; }
   r.items.forEach(function (it, idx) {
@@ -731,8 +733,9 @@ function compute(r, usesOverride, countOverride, adjOverride) {
     // Point 285 (18 décembre) : la décote « grosses cartes » (0 / 5 / 10 / 12 %) manquait sur les cartes bleues à action.
     // Elle s'applique aussi ici, à toute la valeur (partie immédiate + action), selon le coût imprimé (ou, sans coût lu,
     // selon le coût conseillé au nombre d'utilisations visé).
-    var bigB = printed !== null ? bigDiscount(printed) : bigDiscount(Math.round(valNow + g * tMid) - 3);
-    if (printed === null && bigB && bigDiscount(Math.round((valNow + g * tMid) * (1 - bigB)) - 3) < bigB) bigB = bigDiscount(Math.round((valNow + g * tMid) * (1 - bigB)) - 3);
+    var bigC = printed !== null ? printed : Math.round(valNow + g * tMid) - 3, bigB = bigDiscount(bigC), bigR = Math.round((valNow + g * tMid) * (1 - bigB)) - 3;
+    if (printed === null && bigB && bigDiscount(bigR) < bigB) { bigC = bigR; bigB = bigDiscount(bigR); }
+    c.bigTier = bigTier(bigC); c.bigPerso = bigPerso(c.bigTier) !== null;
     function valueAt(u) { return (valNow + g * Math.max(0, u)) * (1 - bigB); }
     c.valueAt = valueAt;
     // Session 7, point 231 : valeur, écart, jauge et verdict suivent le nombre d'utilisations choisi (4 par défaut, « ↺ 4 »).
@@ -764,12 +767,12 @@ function compute(r, usesOverride, countOverride, adjOverride) {
   // Valeur ajustée = (PV + reste × (1 - réduction du prérequis)) × (1 - réduction grosse carte).
   function adjusted(v) {
     var fxR = reqFixed(rq, Math.max(0, v - vpNet)), nonVp = v - vpNet, afterReq = vpNet + nonVp * (1 - rq.rate) - fxR;
-    var b = bigDiscount(afterReq - 3), a = afterReq * (1 - b);
-    if (bigDiscount(a - 3) < b) { b = bigDiscount(a - 3); a = afterReq * (1 - b); }
-    return { afterReq: afterReq, big: b, adj: a, redReq: nonVp * rq.rate + fxR, redBig: afterReq * b };
+    var t = bigTier(afterReq - 3), b = bigDiscount(afterReq - 3), a = afterReq * (1 - b);
+    if (bigDiscount(a - 3) < b) { t = bigTier(a - 3); b = bigDiscount(a - 3); a = afterReq * (1 - b); }
+    return { tier: t, afterReq: afterReq, big: b, adj: a, redReq: nonVp * rq.rate + fxR, redBig: afterReq * b };
   }
   var A = adjusted(val);
-  c.big = A.big; c.redReq = A.redReq; c.redBig = A.redBig; c.adjusted = A.adj;
+  c.big = A.big; c.bigTier = A.tier; c.bigPerso = bigPerso(A.tier) !== null; c.redReq = A.redReq; c.redBig = A.redBig; c.adjusted = A.adj;
   c.exact = A.adj - 3;
   c.cost = Math.max(0, Math.round(c.exact));
   if (r.requirement.kind !== 'none') {
@@ -1122,7 +1125,10 @@ function panelHtml(r, c, opt) {
     reqReglable ? pas('req', c.req.perso ? -c.req.fixed || 0 : -Math.round(c.redReq || 0), { d: 1, mc: 1, titre: 'Ce que le prérequis retire à la valeur de la carte (0 = rien)' }) + (c.req.perso ? '<button type="button" class="eqp-ret" data-eqs="req-reset" title="Revenir au barème">↺</button>' : '') : '']);
   // Point 204 (habillage 17) : plus de petite ligne grise « coût imprimé de 10 à 19 M€ » : le libellé de la ligne
   // (« Carte à 10-19 M€ ») dit déjà la tranche (avant : écrit deux fois). Le détail du prérequis reste (il dit autre chose).
-  if (c.redBig >= 0.5) reds.push([bigTierName(c.big), c.big, c.redBig, null]);
+  // Point 611 : mode expert : cette réduction se règle comme celle du prérequis, dans la ligne, pour cette carte seulement.
+  var bigReglable = !!(opt.live && opt.expert && c.bigTier);
+  if (c.redBig >= 0.5 || (bigReglable && (c.big || c.bigPerso))) reds.push([bigTierName(c.bigTier), c.big, c.redBig || 0, null,
+    bigReglable ? pas('big', -Math.round(c.big * 100), { d: 1, mk: c.bigTier, titre: 'Réduction de cette carte, en % de sa valeur (0 = rien)' }) + ' %' + (c.bigPerso ? '<button type="button" class="eqp-ret" data-eqs="big-reset" data-mk="' + c.bigTier + '" title="Revenir au barème">↺</button>' : '') : '']);
   if (reds.length) {
     h.push('<div class="eqp-sec">Réductions</div>');
     reds.forEach(function (x) {

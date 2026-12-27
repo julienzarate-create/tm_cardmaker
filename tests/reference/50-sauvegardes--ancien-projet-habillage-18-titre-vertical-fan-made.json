@@ -272,6 +272,8 @@
     "calcul": {
      "adjusted": 0,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 9,

@@ -4,6 +4,7 @@
   "calques": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -199,7 +200,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -221,7 +222,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -382,6 +383,8 @@
    "calcul": {
     "adjusted": 4.375,
     "big": 0,
+    "bigPerso": false,
+    "bigTier": "",
     "cost": 1,
     "count": 0,
     "delta": 9,

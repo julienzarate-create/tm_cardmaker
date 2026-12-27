@@ -251,6 +251,8 @@ function renderBalance(inp) {
       else if (k === 'vpv-reset') delete bal.adj.vp;
       else if (k === 'req') bal.adj.req = Math.max(0, Math.min(99, (bal.adj.req != null ? bal.adj.req : Math.round(bal.calc.redReq || 0)) - d));   // point 583 : ▶ monte vers 0
       else if (k === 'req-reset') delete bal.adj.req;
+      else if (k === 'big') { var bk = b.getAttribute('data-mk'); bal.adj[bk] = Math.max(0, Math.min(90, (bal.adj[bk] != null ? bal.adj[bk] : Math.round(bal.calc.big * 100)) - d)); }   // point 611 : ▶ monte vers 0
+      else if (k === 'big-reset') delete bal.adj[b.getAttribute('data-mk')];
       else if (k === 'eff') bal.adj.eff = Math.max(0, Math.min(40, (bal.adj.eff != null ? bal.adj.eff : bal.calc.effUses || 0) + d));   // point 92
       else if (k === 'eff-reset') delete bal.adj.eff;
       else if (k === 'astv') { var au = b.getAttribute('data-mk'), al2 = (bal.calc.lines || []).filter(function (x) { return x.ast && x.ast.uid === au; })[0]; if (al2) E.setAstValue(au, al2.ast.v + d); }
@@ -259,7 +261,7 @@ function renderBalance(inp) {
       else if (k === 'unite-reset') TB().expertSet(b.getAttribute('data-mk'), null);
       else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
       // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…). Point 477 : le réglage est gardé dans la carte.
-      if (/^(uses|count|adj|x|vpv|eff|req)(-reset)?$/.test(k)) { garderEquil(); autoCost(); drawProject(); saveToHistory(); }
+      if (/^(uses|count|adj|x|vpv|eff|req|big)(-reset)?$/.test(k)) { garderEquil(); autoCost(); drawProject(); saveToHistory(); }
       else if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
       lastSig = ''; tick();
     };
@@ -452,8 +454,10 @@ function gaugeHtml(r, c) {
   var pos = gaugePos(r, c); if (pos === null) return '';
   var lo = c.mode === 'prelude' ? 'Trop fort' : 'Trop forte', hi = c.mode === 'prelude' || c.mode === 'corporation' ? 'Trop faible' : 'Trop chère';
   var drag = r.costId && r.cost != null && (c.mode === 'project' || c.mode === 'engine');
+  // Point 609 : le prix conseillé (celui que « Auto » mettrait) se lit sans cliquer.
+  var conseil = drag ? ' : <b>' + Math.max(0, Math.min(99, Math.round(c.cost))) + ' M€</b>' : '';
   return '<div class="eqp-gauge' + (c.ecart === 0 ? ' perfect' : '') + '" id="as-gauge"' + (drag ? ' title="Glisse le curseur pour changer le prix de la carte"' : ' style="cursor:default"') + '><span class="zone"></span><span class="mark"></span><i style="left:' + (50 + pos * 48) + '%"></i></div>' +
-    '<div class="eqp-glab"><span>' + lo + '</span><span class="c" id="as-gauge-lab">Équilibre parfait</span><span>' + hi + '</span></div>';
+    '<div class="eqp-glab"><span>' + lo + '</span><span class="c" id="as-gauge-lab">Équilibre parfait' + conseil + '</span><span>' + hi + '</span></div>';
 }
 function wireGauge(r, c) {
   var g = $('as-gauge'); if (!g || !r.costId || r.cost == null || !(c.mode === 'project' || c.mode === 'engine')) return;
@@ -1492,7 +1496,7 @@ function imagesHtml() {
   var key = lsGet(LS_OAI), p = priceOne();
   var h = '<div class="as-sec">Illustrations</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
-  else h += '<div class="as-muted">Les illustrations arrivent en brouillon, bien moins cher. « Améliorer cette image » redessine celle que tu gardes. Modèle d’image : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  else h += '<div class="as-muted">Les illustrations arrivent en brouillon, bien moins cher (réglage « Qualité » de l’Atelier d’images). « Améliorer cette image » en dessine une nouvelle, plus belle, d’après celle que tu gardes. Modèle d’image : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   // Session 6, point 204 : on choisit 1 ou 4 illustrations à chaque fois.
   if (IMG.busy) h += '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>';
   // Point 34 (habillage 2) : même ordre que les titres et les textes d'ambiance : le gros lot à gauche, le choix unique à droite.
@@ -1811,17 +1815,17 @@ function wireImages(box) {
   var at = $('as-atelier'); if (at) at.onclick = function () { if (window.TMAtelier) TMAtelier.open(null); };
 }
 // Point 491 : version finie d'un brouillon de la liste. Elle se range juste après lui (rien n'est perdu) ; si ce brouillon est sur la carte,
-// elle prend sa place, avec le même cadrage et la même lumière.
+// elle prend sa place, cadrée et éclairée automatiquement (nouvelle composition, point 601).
 function affinerProposition(it, q) {
   if (!it || !it.url || it.finit) return Promise.resolve(false);
   if (!lsGet(LS_OAI)) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
   var liste = IMG.items, cid = carteId() || '';
   it.finit = true; it.finErr = ''; renderWritingKeep(); wst('OpenAI dessine la version finie du brouillon (20 secondes)…');
   return TMAtelier.finir(it, q).then(function (url) {
-    var n = { url: url, fr: it.fr, prompt: it.prompt, style: it.style, styles: it.styles, sujet: it.sujet, q: q };
+    var n = { url: url, fr: it.fr, prompt: it.prompt, style: it.style, styles: it.styles, q: q };
     galAdd(n); liste.splice(liste.indexOf(it) + 1, 0, n);
     var l = (carteId() || '') === cid && E.artLayer && E.artLayer();
-    if (l && it.id && l._atlId === it.id) { TMAtelier.noterCadrage(it); if (it.cad) n.cad = { z: it.cad.z, dx: it.cad.dx, dy: it.cad.dy }; if (it.lum) n.lum = { l: it.lum.l, c: it.lum.c, v: it.lum.v }; useImage(n, { proposition: !n.cad }); if (window.TMOptim) TMOptim.imageRetouchee(n); }
+    if (l && it.id && l._atlId === it.id) { TMAtelier.noterCadrage(it); useImage(n, { proposition: true }); if (window.TMOptim) TMOptim.imageRetouchee(n); }
     wst('Version finie prête' + (n.id ? ' et posée sur la carte' : '') + '. Le brouillon reste juste avant.'); return true;
   }, function (e) { it.finErr = (e && e.message) || String(e); wst(it.finErr, true); return false; }).then(function (ok) { delete it.finit; renderWritingKeep(); return ok; });
 }
@@ -2025,6 +2029,8 @@ function drawOne0(key, prompt, size, opts) {
 }
 // Point 133 (14 décembre) : « Variantes de cette idée » (4 variantes au hasard) est retiré : on peaufine une image dans
 // l'Atelier d'images (retouches précises cochées une à une, phrase libre, un seul bouton « Générer »).
+// L'Atelier donne un cadrage neutre à toute image affichée : seul un cadrage changé compte comme réglé à la main.
+function cadree(it) { return !!(it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)); }
 function useImage(it, opts) {
   if (!it || !it.url) return;
   var remplace = opts && opts.remplace;   // point 176 : calque image à remplacer (celui d'où l'Atelier a été ouvert)
@@ -2043,7 +2049,7 @@ function useImage(it, opts) {
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; var ns = nomDuStyle(it); if (ns) aLayers[ok]._artStyle = ns; }   // _artStyle : point 538, champ facultatif du RAW
     if (aLayers[ok] && it.q === 'low') aLayers[ok]._brouillon = true;   // point 491 : champ facultatif du RAW, seulement pour un brouillon
     // Point 142 : cadrage fait dans l'Atelier (déplacer, zoomer, dézoomer) appliqué tel quel sur la carte.
-    if (aLayers[ok] && it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)) cadApply(aLayers[ok], it.cad);
+    if (aLayers[ok] && cadree(it)) cadApply(aLayers[ok], it.cad);
     // Point 148 : image agrandie par IA : la pastille dpi de la carte le dit (jamais confondue avec une vraie haute résolution).
     if (aLayers[ok] && it.agr) aLayers[ok]._agr = { f: Math.round(it.agr.f * 100) / 100 };
     // Point 312 : luminosité et contraste de l'Atelier, gardés dans le RAW (l'image d'origine reste intacte).
@@ -2055,13 +2061,14 @@ function useImage(it, opts) {
     var pose = aLayers[ok], lumAuto = false;
     if (opts && opts.proposition && pose && window.TMFinitions) {
       if (it.sujet) { pose._sujet = it.sujet; TMFinitions.cadrer(pose, true); }
+      else if (!cadree(it)) TMFinitions.cadrer(pose);   // point 604 : même départ qu'une image importée, en attendant que Claude repère le sujet
       // Synthèse du journal (solution 3, 26 décembre) : lumière de départ calculée sur l'image elle-même (« Réglage auto »), plus de valeur
       // poussée au maximum. « Zéro » l'annule.
       if (!pose._lum) { TMFinitions.reglageAuto(pose); lumAuto = true; }
     }
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
-    if (opts && opts.proposition && pose && !it.sujet && !it.cad) centrerApres(it, pose, lumAuto);
+    if (opts && opts.proposition && pose && !it.sujet && !cadree(it)) centrerApres(it, pose, lumAuto);
     wst('Illustration mise sur la carte (style ' + (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : styleName(it.style)) + ').');
   };
   im.onerror = function () { wst('Image illisible.', true); };
@@ -2176,7 +2183,7 @@ function keysSection() {
     '<div class="smod-label" style="margin:8px 0 4px">Clé OpenAI : illustrations, avis ChatGPT et propositions de « Optimiser »</div>' +
     '<input class="as-in" id="key-openai" type="password" autocomplete="off" placeholder="sk-…"><div data-niveaux-de="chatgpt"></div>' +
     '<div class="smod-row" style="margin-top:6px"><span class="smod-label">Modèle d’image</span><select class="as-in" id="key-oai-model" style="width:60%"></select></div>' +
-    '<div class="smod-label">Qualité des images : les illustrations arrivent en brouillon (qualité basse, bien moins chère), puis « Améliorer cette image » redessine celle que tu gardes en qualité moyenne ou haute. Le brouillon n’est pas perdu.</div>' +
+    '<div class="smod-label">Qualité des images : les illustrations arrivent en brouillon (qualité basse, bien moins chère), sauf si tu choisis « Normal » ou « Élevé » dans l’Atelier d’images. « Améliorer cette image » dessine une nouvelle image, en qualité moyenne ou haute, d’après l’idée de celle que tu gardes : elle peut être différente. Le brouillon n’est pas perdu.</div>' +
     '<div class="smod-row"><span class="smod-label">Autre modèle (nom exact)</span><input class="as-in" id="key-oai-custom" style="width:60%" placeholder="facultatif"></div>' +
     '<div class="smod-row"><button class="smod-btn" id="key-save">Enregistrer</button><button class="smod-btn" id="key-forget">Effacer les clés</button></div>' +
     '<div class="smod-label" id="key-msg">Les clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.</div>';

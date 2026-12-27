@@ -2,43 +2,43 @@
  "erreursJs": [],
  "resultat": {
   "claire": {
-   "fenetre": 403,
+   "fenetre": 406,
    "image": [
-    716,
-    716
+    743,
+    743
    ],
    "lumiere": null,
    "modele": "icônes au-dessus du texte"
   },
   "paysage": {
-   "fenetre": 403,
+   "fenetre": 406,
    "image": [
-    675,
-    450
+    743,
+    496
    ],
    "lumiere": {
     "c": 5,
-    "l": 10
+    "l": 13
    },
    "modele": "icônes au-dessus du texte"
   },
   "portrait": {
-   "fenetre": 403,
+   "fenetre": 406,
    "image": [
-    675,
-    1013
+    743,
+    1115
    ],
    "lumiere": {
     "c": 6,
-    "l": 20
+    "l": 23
    },
    "modele": "icônes au-dessus du texte"
   },
   "sombre": {
-   "fenetre": 403,
+   "fenetre": 406,
    "image": [
-    675,
-    450
+    743,
+    496
    ],
    "lumiere": {
     "c": 8,

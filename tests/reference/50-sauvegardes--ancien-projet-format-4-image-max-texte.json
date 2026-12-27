@@ -335,6 +335,8 @@
    "equilibrage": {
     "calcul": {
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 8,
      "count": 0,
      "ecart": -6,

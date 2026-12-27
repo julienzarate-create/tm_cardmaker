@@ -4,7 +4,8 @@
   "calques": [
    {
     "calque": {
-     "_bodyF": 0.9,
+     "_amb": 1,
+     "_bodyF": 0.8,
      "_ergoVP": false,
      "_t28": 1,
      "color": "#ffffff",
@@ -138,7 +139,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 894
+     "y": 883
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -156,7 +157,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -178,7 +179,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -188,8 +189,8 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 91,
-     "_ay": 777,
+     "_ax": 104,
+     "_ay": 776,
      "_defH": 78,
      "_defW": 78,
      "_hidePresetMenu": true,
@@ -200,17 +201,17 @@
       "o": 1797000000007001,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 131,
      "element": "resources/steel",
-     "height": 70,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 148,
-     "x": 91,
-     "y": 777
+     "width": 131,
+     "x": 104,
+     "y": 776
     },
     "id": "dragdropdiv9",
     "nom": "Acier"
@@ -219,20 +220,20 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 299,
-     "_ay": 795,
+     "_ax": 295,
+     "_ay": 791,
      "_defH": 39,
      "_defW": 62,
-     "_sw": 56,
+     "_sw": 50,
      "_uid": "umxj3ei32931ez",
      "element": "misc/or",
-     "height": 35,
+     "height": 31,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 56,
-     "x": 299,
-     "y": 795
+     "width": 50,
+     "x": 295,
+     "y": 791
     },
     "id": "dragdropdiv10",
     "nom": "OU"
@@ -242,8 +243,8 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 415,
-     "_ay": 777,
+     "_ax": 405,
+     "_ay": 776,
      "_defH": 78,
      "_defW": 78,
      "_hidePresetMenu": true,
@@ -254,17 +255,17 @@
       "o": 1797000000021002,
       "row": "pos"
      },
-     "_sw": 70,
+     "_sw": 62,
      "element": "resources/titanium",
-     "height": 70,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 70,
-     "x": 415,
-     "y": 777
+     "width": 62,
+     "x": 405,
+     "y": 776
     },
     "id": "dragdropdiv11",
     "nom": "Titane"
@@ -274,8 +275,8 @@
      "_appliedPreset": "MC",
      "_ar": 1,
      "_auto": true,
-     "_ax": 534,
-     "_ay": 777,
+     "_ax": 527,
+     "_ay": 776,
      "_defH": 78,
      "_defW": 78,
      "_miscReqSrc": "megacredit",
@@ -286,17 +287,17 @@
       "row": "pos",
       "x": "2X"
      },
-     "_sw": 70,
+     "_sw": 62,
      "element": "misc/megacredit",
-     "height": 70,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 70,
-     "x": 534,
-     "y": 777
+     "width": 62,
+     "x": 527,
+     "y": 776
     },
     "id": "dragdropdiv12",
     "nom": "M€"
@@ -306,7 +307,7 @@
      "_appliedPreset": "Card",
      "_ar": 0.698744769874477,
      "_auto": true,
-     "_ax": 653,
+     "_ax": 649,
      "_ay": 765,
      "_defH": 104,
      "_defW": 75,
@@ -319,16 +320,16 @@
       "row": "pos",
       "sub": "space"
      },
-     "_sw": 85,
+     "_sw": 75,
      "element": "resources/card",
-     "height": 94,
+     "height": 83,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 653,
+     "width": 75,
+     "x": 649,
      "y": 765
     },
     "id": "dragdropdiv13",
@@ -339,6 +340,8 @@
    "calcul": {
     "adjusted": 11.5,
     "big": 0,
+    "bigPerso": false,
+    "bigTier": "",
     "cost": 9,
     "count": 0,
     "delta": -2,

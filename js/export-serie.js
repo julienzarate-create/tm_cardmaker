@@ -260,14 +260,20 @@
   // Point 491 : cartes dont l'illustration est encore un brouillon : rappelées avant l'export.
   function brouillons(cartes) { return Promise.all(cartes.map(function (c) { return C().lire(c.id); })).then(function (l) { return cartes.filter(function (c, i) { return l[i] && /"_brouillon":true/.test(l[i].json || ''); }); }, function (e) { console.warn('[TM]', e); return []; }); }
   function abrege(l) { return l.slice(0, 6).map(nomDe).join(', ') + (l.length > 6 ? '…' : '.'); }
-  function phraseBrouillons(l) { return (l.length === 1 ? 'L’illustration de ' + nomDe(l[0]) + ' est encore un brouillon.' : l.length + ' illustrations sont encore des brouillons : ' + abrege(l)) + ' « Améliorer cette image », à droite de la carte, la redessine avec plus de détails.'; }
+  function phraseBrouillons(l) { return (l.length === 1 ? 'L’illustration de ' + nomDe(l[0]) + ' est encore un brouillon.' : l.length + ' illustrations sont encore des brouillons : ' + abrege(l)) + ' « Améliorer cette image », à droite de la carte, en dessine une version finie.'; }
+  function phraseNonValidees(nv) { return nv.length === 1 ? 'La carte ' + nomDe(nv[0]) + ' n’est pas validée.' : nv.length + ' cartes ne sont pas validées : ' + abrege(nv); }
+  function nonValidees(cartes) {
+    var nv = cartes.filter(function (c) { return !c.valide; }); if (!nv.length) return Promise.resolve(true);
+    return TMDialogue.confirmer(phraseNonValidees(nv) + '\nVeux-tu enregistrer quand même toute la série ?', { titre: 'Attention : cartes non validées', oui: 'Enregistrer quand même', non: 'Annuler' });
+  }
   // « Enregistrer toutes les cartes de la série » : cartes = fiches de la série, dans l'ordre.
   function serie(code, cartes) {
     if (occupe()) return Promise.resolve();
-    if (TMNum.disque.possible()) return fenetre(code, cartes).then(function (r) { if (r && !occupe()) return lancerDossiers(cartes, r.d, r.dedans, r.remplacer); });
+    // Point 619 : des cartes ne sont pas validées : la question est posée avant tout le reste.
+    if (TMNum.disque.possible()) return nonValidees(cartes).then(function (ok) { return ok && !occupe() ? fenetre(code, cartes).then(function (r) { if (r && !occupe()) return lancerDossiers(cartes, r.d, r.dedans, r.remplacer); }) : null; });
     return brouillons(cartes).then(function (br) {
       var nv = cartes.filter(function (c) { return !c.valide; }), t = [];
-      if (nv.length) t.push((nv.length === 1 ? 'La carte ' + nomDe(nv[0]) + ' n’est pas validée.' : nv.length + ' cartes ne sont pas validées : ' + abrege(nv)));
+      if (nv.length) t.push(phraseNonValidees(nv));
       if (br.length) t.push(phraseBrouillons(br));
       return t.length ? TMDialogue.confirmer(t.join('\n') + '\nSûr de vouloir tout exporter ?', { oui: 'Tout exporter', non: 'Annuler' }) : true;
     })

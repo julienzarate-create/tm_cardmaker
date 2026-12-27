@@ -22,6 +22,13 @@ const etatMicro = (page, sel) => page.evaluate(s => {
   return { texte: b.getAttribute('data-mic-etat'), affiche: getComputedStyle(b, '::after').content, rouge: st.backgroundColor, champEntoure: c.classList.contains('mic-champ') && getComputedStyle(c).outlineColor, champ: c.value, ouverts: window.__micro.ouverts };
 }, sel);
 
+// Point 619 : des cartes ne sont pas validées : la question passe avant la fenêtre des dossiers. Rend cette question, ou null.
+const fenetreSerie = async page => {
+  const oui = '.tm-dialogue .btn:has-text("Enregistrer quand même")'; await page.waitForSelector('#es-fenetre, ' + oui, { timeout: 6000 });
+  if (!await page.$(oui)) return null;
+  const q = await page.evaluate(() => document.querySelector('.tm-dialogue p').textContent); await page.click(oui); await page.waitForSelector('#es-fenetre', { timeout: 6000 }); return q;
+};
+
 module.exports = [
   // 299 : message du navigateur seulement si une écriture de « Mes cartes » attend.
   { nom: 'avertissement-a-la-fermeture', noeud: async page => {
@@ -53,7 +60,7 @@ module.exports = [
       await TMCartes.enregistrer(true); const s = (await TMCartes.series())[0]; await TMCartes.ajouterAttente({ attente: true, contenu: { genre: 'site', couches: JSON.parse(lastAutoSave).map((l, i) => i ? l : { _jz: 1, v: 6 }) }, titre: 'Pluie de glace', serie: 'B', serieId: s.id, num: 3, p: {} });
     });
     const avant = await photo(); out.illustration = await page.evaluate(async () => Object.keys((await TMCartes.liste()).find(r => r.num === 1).images).length);
-    await page.evaluate(() => document.getElementById('btn-export-serie').click()); await page.waitForSelector('#es-fenetre', { timeout: 6000 });
+    await page.evaluate(() => document.getElementById('btn-export-serie').click()); await fenetreSerie(page);
     out.fenetre = await page.evaluate(() => document.querySelector('#es-fenetre .modal').innerText.split('\n').map(x => x.trim()).filter(Boolean));
     out.boutonAvantChoix = await page.evaluate(() => document.querySelector('#es-fenetre [data-a="go"]').disabled);
     await page.click('[data-choix="images"]'); await page.click('[data-choix="raw"]'); await page.waitForTimeout(100);
@@ -75,7 +82,7 @@ module.exports = [
       return r;
     });
     // Deuxième fois : dossiers déjà proposés, une seule question pour les fichiers déjà là.
-    await page.click('#export-serie [data-es="fermer"]'); await page.evaluate(() => document.getElementById('btn-export-serie').click()); await page.waitForFunction(() => { const b = document.querySelector('#es-fenetre [data-a="go"]'); return b && !b.disabled; });
+    await page.click('#export-serie [data-es="fermer"]'); await page.evaluate(() => document.getElementById('btn-export-serie').click()); await fenetreSerie(page); await page.waitForFunction(() => { const b = document.querySelector('#es-fenetre [data-a="go"]'); return b && !b.disabled; });
     await page.click('#es-fenetre [data-a="go"]'); await page.waitForSelector('#es-fenetre [data-a="garder"]'); out.dejaLa = await page.evaluate(() => document.querySelector('.es-message').textContent);
     await page.click('#es-fenetre [data-a="garder"]'); await page.waitForSelector('#export-serie [data-es="fermer"]', { timeout: 60000 }); out.apresGarder = await page.evaluate(() => __disque.liste());
     return out;
@@ -90,7 +97,7 @@ module.exports = [
       }
       const r = (await TMCartes.liste()).find(x => x.num === 2); r.images = {}; await TMCartes.ecrireCarte(r);
     }, FICHES);
-    const lancer = async () => { await page.evaluate(() => document.getElementById('btn-export-serie').click()); await page.waitForSelector('#es-fenetre', { timeout: 6000 }); await page.click('[data-choix="images"]'); await page.click('[data-choix="raw"]'); await page.waitForTimeout(100); await page.click('#es-fenetre [data-a="go"]'); };
+    const lancer = async () => { await page.evaluate(() => document.getElementById('btn-export-serie').click()); await fenetreSerie(page); await page.click('[data-choix="images"]'); await page.click('[data-choix="raw"]'); await page.waitForTimeout(100); await page.click('#es-fenetre [data-a="go"]'); };
     const fin = async () => { await page.waitForSelector('#export-serie [data-es="fermer"]', { timeout: 60000 }); const t = await page.evaluate(() => { const p = document.getElementById('export-serie'); return { role: p.querySelector('[role]').getAttribute('role'), texte: p.innerText.split('\n').filter(Boolean) }; }); await page.click('#export-serie [data-es="fermer"]'); return t; };
     await lancer(); out.imagePerdue = await fin();
     await page.evaluate(() => __disque.vider()); await page.evaluate(() => { TMNum.disque.ecrire = (e => (d, n, b) => /B02/.test(n) ? Promise.reject(new DOMException('x', 'NotFoundError')) : e(d, n, b))(TMNum.disque.ecrire); });
@@ -190,4 +197,4 @@ module.exports = [
     return out;
   } }
 ];
-module.exports.outils = { DISQUE };
+module.exports.outils = { DISQUE, fenetreSerie };

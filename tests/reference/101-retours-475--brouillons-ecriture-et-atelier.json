@@ -11,17 +11,18 @@
    1
   ],
   "demandes": [
-   "images/generations | gpt-image-2.6-flare | low"
+   "images/generations | gpt-image-2.6-flare | low",
+   "images/generations | gpt-image-2.6-flare | high"
   ],
   "dialogue": [
    "✕",
    "Avant d’exporter",
-   "L’illustration de B07 SERRE est encore un brouillon. « Améliorer cette image », à droite de la carte, la redessine avec plus de détails.",
+   "L’illustration de B07 SERRE est encore un brouillon. « Améliorer cette image », à droite de la carte, en dessine une version finie.",
    "Exporter quand même",
    "Annuler"
   ],
   "exporter": [
-   "Illustration encore en brouillon : « Améliorer cette image », à droite de la carte ou dans l’Atelier d’images, la redessine avec plus de détails."
+   "Illustration encore en brouillon : « Améliorer cette image », à droite de la carte ou dans l’Atelier d’images, en dessine une version finie."
   ],
   "gardes": [
    "low",
@@ -30,7 +31,6 @@
    "low"
   ],
   "qualites": [
-   "high",
    "medium",
    "low"
   ]

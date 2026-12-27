@@ -4,7 +4,7 @@
   "annulations": 1,
   "annule": true,
   "apres": {
-   "image": 269,
+   "image": 280,
    "textes": [
     66,
     50,
@@ -15,7 +15,7 @@
    ]
   },
   "avant": {
-   "image": 269,
+   "image": 280,
    "textes": [
     66,
     50,
@@ -30,11 +30,12 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": -31,
+       "b": -20,
        "t": 49,
        "tpl": "blue_normal"
       },
@@ -147,7 +148,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 767
+      "y": 778
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -163,23 +164,23 @@
        "key": "Gagnez 2 plantes. 1 PV par groupe de 3 microbes sur cette carte.|28|4|Pagella|normal|normal|477|0",
        "lines": [
         {
-         "by": 841,
+         "by": 844,
          "cx": 436,
          "t": "Gagnez 2 plantes. 1 PV par"
         },
         {
-         "by": 873,
+         "by": 876,
          "cx": 402,
          "t": "groupe de 3 microbes"
         },
         {
-         "by": 905,
+         "by": 908,
          "cx": 356,
          "t": "sur cette carte."
         }
        ],
        "x0": 269,
-       "y0": 841
+       "y0": 844
       },
       "_frame": {
        "dy": -3,
@@ -202,7 +203,7 @@
       "weight": "normal",
       "width": 477,
       "x": 269,
-      "y": 830
+      "y": 837
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -272,8 +273,8 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 150,
-      "y": 948
+      "x": 149,
+      "y": 943
      },
      "id": "dragdropdiv9",
      "nom": "Ligne d’ambiance"
@@ -298,9 +299,9 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 392,
-      "x": 316,
-      "y": 973
+      "width": 390,
+      "x": 315,
+      "y": 971
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’ambiance"
@@ -554,7 +555,7 @@
       "_ar": 1,
       "_auto": false,
       "_ax": 84,
-      "_ay": 842,
+      "_ay": 841,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -576,7 +577,7 @@
       "type": "block",
       "width": 165,
       "x": 84,
-      "y": 842
+      "y": 841
      },
      "id": "dragdropdiv22",
      "nom": "Plante"
@@ -653,6 +654,8 @@
    "equilibrage": {
     "calcul": {
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 14,
      "count": 0,
      "ecart": 1,

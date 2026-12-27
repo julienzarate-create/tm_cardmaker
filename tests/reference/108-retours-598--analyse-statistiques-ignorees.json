@@ -1,0 +1,10 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "baisse": [],
+  "depart": 2.89,
+  "monte": true,
+  "sansRienIgnorer": 2.89,
+  "toutIgnore": 10
+ }
+}

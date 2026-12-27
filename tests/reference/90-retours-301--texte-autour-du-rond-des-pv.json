@@ -35,19 +35,19 @@
    "lignes": [
     {
      "croiseLeRond": true,
-     "ecart": 15,
+     "ecart": 16,
      "t": "(Augmentez votre production de M€",
-     "x1": 570
+     "x1": 573
     },
     {
      "croiseLeRond": true,
      "ecart": 15,
      "t": "de 1 pour chaque tuile Cité posée",
-     "x1": 545
+     "x1": 547
     },
     {
      "croiseLeRond": true,
-     "ecart": 14,
+     "ecart": 15,
      "t": "sur la carte, puis placez une tuile",
      "x1": 536
     },
@@ -61,7 +61,7 @@
      "croiseLeRond": true,
      "ecart": 14,
      "t": "AUTRE TUILE et gagnez 3 plantes.)",
-     "x1": 537
+     "x1": 536
     }
    ]
   }

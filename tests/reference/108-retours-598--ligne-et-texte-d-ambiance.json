@@ -1,0 +1,25 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "auto": {
+   "ligne": 943,
+   "neuve": true,
+   "texte": 971
+  },
+  "boutons": "Ligne d’ambiance Ligne d’ambiance ▲ 40 px ▼ Auto : ligne et texte bien placés",
+  "evitement": [
+   -8,
+   0
+  ],
+  "monteeDe1": {
+   "ligne": 1006,
+   "neuve": false,
+   "texte": 1047
+  },
+  "neuve": {
+   "ligne": 1007,
+   "neuve": true,
+   "texte": 1035
+  }
+ }
+}

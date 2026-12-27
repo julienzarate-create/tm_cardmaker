@@ -6,7 +6,8 @@
     "calques": [
      {
       "calque": {
-       "_bodyF": 0.5,
+       "_amb": 1,
+       "_bodyF": 0.45,
        "_ergoVP": true,
        "_t28": 1,
        "color": "#ffffff",
@@ -162,18 +163,18 @@
         "key": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)|22|0|Pagella|normal|normal|664|0",
         "lines": [
          {
-          "by": 972,
+          "by": 967,
           "cx": 313,
           "t": "(Nécessite une tuile Océan. Augmentez votre"
          },
          {
-          "by": 994,
+          "by": 989,
           "cx": 315,
           "t": "production de chaleur de 1. Gagnez 1 plante.)"
          }
         ],
         "x0": 414,
-        "y0": 972
+        "y0": 967
        },
        "color": "#000000",
        "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
@@ -190,7 +191,7 @@
        "weight": "normal",
        "width": 664,
        "x": 414,
-       "y": 972
+       "y": 967
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -208,7 +209,7 @@
        "type": "line",
        "width": 2,
        "x": 160,
-       "y": 1012
+       "y": 1007
       },
       "id": "dragdropdiv7",
       "nom": "Ligne d’ambiance"
@@ -230,7 +231,7 @@
        "weight": "bold",
        "width": 487,
        "x": 326,
-       "y": 1037
+       "y": 1035
       },
       "id": "dragdropdiv8",
       "nom": "Texte d’ambiance"
@@ -274,14 +275,14 @@
      },
      {
       "calque": {
-       "_H": 39,
-       "_ah": 51,
-       "_aw": 55,
+       "_H": 35,
+       "_ah": 47,
+       "_aw": 49,
        "_deco": [],
        "_geo": [
         {
-         "cy": 25.5,
-         "h": 39,
+         "cy": 23.5,
+         "h": 35,
          "items": [
           "dragdropdiv12"
          ],
@@ -294,16 +295,16 @@
        "_nLines": 1,
        "_nNeg": 0,
        "_pm": {},
-       "_px": 312,
-       "_py": 890,
+       "_px": 321,
+       "_py": 889,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
-       "height": 51,
+       "height": 47,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 55,
-       "x": 312,
-       "y": 890
+       "width": 49,
+       "x": 321,
+       "y": 889
       },
       "id": "dragdropdiv11",
       "nom": "Production"
@@ -316,7 +317,7 @@
        "_hidePresetMenu": true,
        "_inReq": false,
        "_resSrc": "heat",
-       "_rx": 8,
+       "_rx": 7,
        "_ry": 6,
        "_sm": {
         "g": "pbmxj3ei2v931e",
@@ -327,15 +328,15 @@
         "row": "pos"
        },
        "element": "resources/heat",
-       "height": 39,
+       "height": 35,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 39,
-       "x": 320,
-       "y": 896
+       "width": 35,
+       "x": 328,
+       "y": 895
       },
       "id": "dragdropdiv12",
       "nom": "Chaleur"
@@ -345,7 +346,7 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 287,
+       "_ax": 289,
        "_ay": 874,
        "_defH": 78,
        "_defW": 78,
@@ -357,16 +358,16 @@
         "o": 1797000000028003,
         "row": "pos"
        },
-       "_sw": 39,
+       "_sw": 35,
        "element": "resources/plant",
-       "height": 39,
+       "height": 35,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 39,
-       "x": 287,
+       "width": 35,
+       "x": 289,
        "y": 874
       },
       "id": "dragdropdiv13",
@@ -444,7 +445,8 @@
     "calques": [
      {
       "calque": {
-       "_bodyF": 0.65,
+       "_amb": 1,
+       "_bodyF": 0.62,
        "_ergoVP": true,
        "_t28": 1,
        "color": "#ffffff",
@@ -597,31 +599,26 @@
        "_evit": -12,
        "_evitBord": -4,
        "_flow": {
-        "key": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)|23|0|Pagella|normal|normal|664|0",
+        "key": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)|22|0|Pagella|normal|normal|664|0",
         "lines": [
          {
-          "by": 946,
+          "by": 943,
           "cx": 313,
           "t": "(Nécessite une tuile Océan. Augmentez votre"
          },
          {
-          "by": 969,
+          "by": 965,
           "cx": 313,
-          "t": "production de chaleur de 1. Gagnez 1"
-         },
-         {
-          "by": 992,
-          "cx": 315,
-          "t": "plante.)"
+          "t": "production de chaleur de 1. Gagnez 1 plante.)"
          }
         ],
         "x0": 414,
-        "y0": 946
+        "y0": 943
        },
        "color": "#000000",
        "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
        "font": "Pagella",
-       "height": 23,
+       "height": 22,
        "justify": "center",
        "lineSpace": 0,
        "locked": false,
@@ -633,7 +630,7 @@
        "weight": "normal",
        "width": 664,
        "x": 414,
-       "y": 946
+       "y": 943
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -651,7 +648,7 @@
        "type": "line",
        "width": 2,
        "x": 160,
-       "y": 1012
+       "y": 1007
       },
       "id": "dragdropdiv7",
       "nom": "Ligne d’ambiance"
@@ -673,7 +670,7 @@
        "weight": "bold",
        "width": 487,
        "x": 326,
-       "y": 1037
+       "y": 1035
       },
       "id": "dragdropdiv8",
       "nom": "Texte d’ambiance"
@@ -717,14 +714,14 @@
      },
      {
       "calque": {
-       "_H": 51,
-       "_ah": 67,
-       "_aw": 71,
+       "_H": 48,
+       "_ah": 64,
+       "_aw": 67,
        "_deco": [],
        "_geo": [
         {
-         "cy": 33.5,
-         "h": 51,
+         "cy": 32,
+         "h": 48,
          "items": [
           "dragdropdiv12"
          ],
@@ -737,15 +734,15 @@
        "_nLines": 1,
        "_nNeg": 0,
        "_pm": {},
-       "_px": 267,
+       "_px": 269,
        "_py": 848,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
-       "height": 67,
+       "height": 64,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 71,
-       "x": 267,
+       "width": 67,
+       "x": 269,
        "y": 848
       },
       "id": "dragdropdiv11",
@@ -770,14 +767,14 @@
         "row": "pos"
        },
        "element": "resources/heat",
-       "height": 51,
+       "height": 48,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 51,
-       "x": 277,
+       "width": 48,
+       "x": 279,
        "y": 856
       },
       "id": "dragdropdiv12",
@@ -788,7 +785,7 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 281,
+       "_ax": 282,
        "_ay": 824,
        "_defH": 78,
        "_defW": 78,
@@ -800,16 +797,16 @@
         "o": 1797000000028003,
         "row": "pos"
        },
-       "_sw": 51,
+       "_sw": 48,
        "element": "resources/plant",
-       "height": 51,
+       "height": 48,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 51,
-       "x": 281,
+       "width": 48,
+       "x": 282,
        "y": 824
       },
       "id": "dragdropdiv13",
@@ -887,6 +884,7 @@
     "calques": [
      {
       "calque": {
+       "_amb": 1,
        "_bodyF": 1,
        "_ergoVP": true,
        "_t28": 1,
@@ -1072,7 +1070,7 @@
        "type": "line",
        "width": 2,
        "x": 160,
-       "y": 1012
+       "y": 1007
       },
       "id": "dragdropdiv7",
       "nom": "Ligne d’ambiance"
@@ -1094,7 +1092,7 @@
        "weight": "bold",
        "width": 487,
        "x": 326,
-       "y": 1037
+       "y": 1035
       },
       "id": "dragdropdiv8",
       "nom": "Texte d’ambiance"
@@ -1158,7 +1156,7 @@
        "_nLines": 1,
        "_nNeg": 0,
        "_pm": {},
-       "_px": 248,
+       "_px": 249,
        "_py": 653,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
@@ -1166,7 +1164,7 @@
        "params": "allimages allpreset",
        "type": "production",
        "width": 109,
-       "x": 248,
+       "x": 249,
        "y": 653
       },
       "id": "dragdropdiv11",
@@ -1198,7 +1196,7 @@
        "params": "allimages res_otherbg allpreset",
        "type": "block",
        "width": 78,
-       "x": 264,
+       "x": 265,
        "y": 665
       },
       "id": "dragdropdiv12",
@@ -1308,6 +1306,7 @@
     "calques": [
      {
       "calque": {
+       "_amb": 1,
        "_bodyF": 1,
        "_ergoVP": true,
        "_t28": 1,
@@ -1464,23 +1463,23 @@
         "key": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)|28|4|Pagella|normal|normal|664|0",
         "lines": [
          {
-          "by": 886,
+          "by": 885,
           "cx": 321,
           "t": "(Nécessite une tuile Océan."
          },
          {
-          "by": 918,
+          "by": 917,
           "cx": 315,
           "t": "Augmentez votre production de"
          },
          {
-          "by": 950,
+          "by": 949,
           "cx": 313,
           "t": "chaleur de 1. Gagnez 1 plante.)"
          }
         ],
         "x0": 414,
-        "y0": 886
+        "y0": 885
        },
        "color": "#000000",
        "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
@@ -1497,7 +1496,7 @@
        "weight": "normal",
        "width": 664,
        "x": 414,
-       "y": 886
+       "y": 885
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1515,7 +1514,7 @@
        "type": "line",
        "width": 2,
        "x": 160,
-       "y": 1012
+       "y": 1007
       },
       "id": "dragdropdiv7",
       "nom": "Ligne d’ambiance"
@@ -1537,7 +1536,7 @@
        "weight": "bold",
        "width": 487,
        "x": 326,
-       "y": 1037
+       "y": 1035
       },
       "id": "dragdropdiv8",
       "nom": "Texte d’ambiance"
@@ -1601,16 +1600,16 @@
        "_nLines": 1,
        "_nNeg": 0,
        "_pm": {},
-       "_px": 285,
-       "_py": 749,
+       "_px": 291,
+       "_py": 748,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
        "height": 102,
        "params": "allimages allpreset",
        "type": "production",
        "width": 109,
-       "x": 285,
-       "y": 749
+       "x": 291,
+       "y": 748
       },
       "id": "dragdropdiv11",
       "nom": "Production"
@@ -1641,8 +1640,8 @@
        "params": "allimages res_otherbg allpreset",
        "type": "block",
        "width": 78,
-       "x": 301,
-       "y": 761
+       "x": 307,
+       "y": 760
       },
       "id": "dragdropdiv12",
       "nom": "Chaleur"
@@ -1751,7 +1750,8 @@
     "calques": [
      {
       "calque": {
-       "_bodyF": 1,
+       "_amb": 1,
+       "_bodyF": 0.9,
        "_ergoVP": true,
        "_t28": 1,
        "color": "#ffffff",
@@ -1907,23 +1907,23 @@
         "key": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)|28|4|Pagella|normal|normal|664|0",
         "lines": [
          {
-          "by": 926,
-          "cx": 314,
+          "by": 916,
+          "cx": 315,
           "t": "(Nécessite une tuile Océan."
          },
          {
-          "by": 958,
+          "by": 948,
           "cx": 313,
           "t": "Augmentez votre production de"
          },
          {
-          "by": 990,
+          "by": 980,
           "cx": 314,
           "t": "chaleur de 1. Gagnez 1 plante.)"
          }
         ],
         "x0": 414,
-        "y0": 926
+        "y0": 916
        },
        "color": "#000000",
        "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
@@ -1940,7 +1940,7 @@
        "weight": "normal",
        "width": 664,
        "x": 414,
-       "y": 926
+       "y": 916
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1958,7 +1958,7 @@
        "type": "line",
        "width": 2,
        "x": 160,
-       "y": 1012
+       "y": 1007
       },
       "id": "dragdropdiv7",
       "nom": "Ligne d’ambiance"
@@ -1980,7 +1980,7 @@
        "weight": "bold",
        "width": 487,
        "x": 326,
-       "y": 1037
+       "y": 1035
       },
       "id": "dragdropdiv8",
       "nom": "Texte d’ambiance"
@@ -2024,14 +2024,14 @@
      },
      {
       "calque": {
-       "_H": 78,
-       "_ah": 102,
-       "_aw": 109,
+       "_H": 70,
+       "_ah": 92,
+       "_aw": 98,
        "_deco": [],
        "_geo": [
         {
-         "cy": 51,
-         "h": 78,
+         "cy": 46,
+         "h": 70,
          "items": [
           "dragdropdiv12"
          ],
@@ -2044,15 +2044,15 @@
        "_nLines": 1,
        "_nNeg": 0,
        "_pm": {},
-       "_px": 248,
+       "_px": 254,
        "_py": 789,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
-       "height": 102,
+       "height": 92,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 109,
-       "x": 248,
+       "width": 98,
+       "x": 254,
        "y": 789
       },
       "id": "dragdropdiv11",
@@ -2066,8 +2066,8 @@
        "_hidePresetMenu": true,
        "_inReq": false,
        "_resSrc": "heat",
-       "_rx": 16,
-       "_ry": 12,
+       "_rx": 14,
+       "_ry": 11,
        "_sm": {
         "g": "pbmxj3ei2v931e",
         "n": 1,
@@ -2077,15 +2077,15 @@
         "row": "pos"
        },
        "element": "resources/heat",
-       "height": 78,
+       "height": 70,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 78,
-       "x": 264,
-       "y": 801
+       "width": 70,
+       "x": 268,
+       "y": 800
       },
       "id": "dragdropdiv12",
       "nom": "Chaleur"
@@ -2095,7 +2095,7 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 375,
+       "_ax": 379,
        "_ay": 765,
        "_defH": 78,
        "_defW": 78,
@@ -2107,16 +2107,16 @@
         "o": 1797000000028003,
         "row": "pos"
        },
-       "_sw": 78,
+       "_sw": 70,
        "element": "resources/plant",
-       "height": 78,
+       "height": 70,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 78,
-       "x": 375,
+       "width": 70,
+       "x": 379,
        "y": 765
       },
       "id": "dragdropdiv13",
@@ -2195,6 +2195,7 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": true,
       "_t28": 1,
@@ -2351,23 +2352,23 @@
        "key": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 832,
+         "by": 831,
          "cx": 414,
          "t": "(Nécessite une tuile Océan. Augmentez votre"
         },
         {
-         "by": 864,
+         "by": 863,
          "cx": 330,
          "t": "production de chaleur de 1. Gagnez 1"
         },
         {
-         "by": 896,
+         "by": 895,
          "cx": 318,
          "t": "plante.)"
         }
        ],
        "x0": 414,
-       "y0": 832
+       "y0": 831
       },
       "color": "#000000",
       "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
@@ -2384,7 +2385,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 832
+      "y": 831
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -2402,7 +2403,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 1012
+      "y": 1007
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -2424,7 +2425,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 1037
+      "y": 1035
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -2488,16 +2489,16 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_pm": {},
-      "_px": 285,
-      "_py": 695,
+      "_px": 291,
+      "_py": 694,
       "_sid": "pbmxj3ei2v931e",
       "_splitRel": null,
       "height": 102,
       "params": "allimages allpreset",
       "type": "production",
       "width": 109,
-      "x": 285,
-      "y": 695
+      "x": 291,
+      "y": 694
      },
      "id": "dragdropdiv11",
      "nom": "Production"
@@ -2528,8 +2529,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 301,
-      "y": 707
+      "x": 307,
+      "y": 706
      },
      "id": "dragdropdiv12",
      "nom": "Chaleur"
@@ -2623,6 +2624,8 @@
     "calcul": {
      "adjusted": 13.541666666666666,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 11,
      "count": 0,
      "delta": 3,

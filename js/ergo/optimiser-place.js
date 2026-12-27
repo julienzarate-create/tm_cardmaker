@@ -120,12 +120,12 @@
     delete fl._frame; delete fl._overflow; fl.height = AMB_H; fl.justify = "center";
     if (!fl._sautsMain && String(fl.data).indexOf("\n") >= 0) fl.data = String(fl.data).replace(/\s*\n\s*/g, " ");
     var h = AMB_H, pas = h + (Number(fl.lineSpace) || 0), best = null;
-    for (var x1 = Math.round(limiteDroite(FLAVOR_Y - h * 0.75, FLAVOR_Y + h * 0.22)); x1 >= 300; x1 -= 4) {
+    for (var x1 = Math.round(limiteDroite(flavorY() - h * 0.75, flavorY() + h * 0.22)); x1 >= 300; x1 -= 4) {
       fl.width = x1 - FL_X0; fl.x = (FL_X0 + x1) / 2;
       var lines = wrapLines(fl), n = lines.length, ok = true;
       setFont(fl);
       for (var i = 0; i < n && ok; i++) {
-        var by = FLAVOR_Y - (n - 1 - i) * pas, w = _mctx.measureText(lines[i]).width;
+        var by = flavorY() - (n - 1 - i) * pas, w = _mctx.measureText(lines[i]).width;
         if (w > fl.width + 1 || fl.x + w / 2 > limiteDroite(by - h * 0.75, by + h * 0.22)) ok = false;
       }
       if (!ok) continue;
@@ -133,27 +133,36 @@
       else if (n === best.n && n >= 2) best.x1 = x1;   // la largeur la plus étroite qui garde ce nombre de lignes (lignes équilibrées)
       if (best && n > best.n) break;
     }
-    if (!best) best = { n: 0, x1: Math.round(limiteDroite(FLAVOR_Y - 120, FLAVOR_Y)) };
+    if (!best) best = { n: 0, x1: Math.round(limiteDroite(flavorY() - 120, flavorY())) };
     fl.width = best.x1 - FL_X0; fl.x = (FL_X0 + best.x1) / 2;
     // Lignes équilibrées, puis centrées dans la largeur libre (jusqu'au rond des PV).
     if (best.xm > best.x1) {
       var lg = wrapLines(fl); setFont(fl);
       for (var c = (FL_X0 + best.xm) / 2; c > fl.x; c -= 3) {
-        if (lg.every(function (t, k) { var b1 = FLAVOR_Y - (lg.length - 1 - k) * pas; return c + _mctx.measureText(t).width / 2 <= limiteDroite(b1 - h * 0.75, b1 + h * 0.22); })) { fl.x = Math.round(c); break; }
+        if (lg.every(function (t, k) { var b1 = flavorY() - (lg.length - 1 - k) * pas; return c + _mctx.measureText(t).width / 2 <= limiteDroite(b1 - h * 0.75, b1 + h * 0.22); })) { fl.x = Math.round(c); break; }
       }
     }
     // Une seule ligne : centrée sur la largeur libre, comme les cartes officielles sans PV.
     if (best.n === 1 && best.x1 > 735) { fl.width = TEXT_W; fl.x = 413; }
     var nb = countLines(fl), haut = (nb - 1) * pas + h;
-    fl.y = FLAVOR_Y - (nb - 1) * pas;
+    fl.y = flavorY() - (nb - 1) * pas;
     var tb = E.textBounds(fl), y1 = Math.round(tb.y + tb.h + 3), y0 = Math.round(tb.y - 3);
     E.flavorFrameFit(fl, { x: fl.x - fl.width / 2, y: y0, w: fl.width, h: Math.max(haut, y1 - y0) });
-    if (fl.y !== FLAVOR_Y - (nb - 1) * pas) { var dy = FLAVOR_Y - (nb - 1) * pas - fl.y; fl.y += dy; if (fl._frame) fl._frame.ty = Math.round((y0 - fl.y) * 100) / 100; }
-    if (ln) { ln.y = fl.y + (LINE_Y - FLAVOR_Y); ln.x = Math.max(SIDE_L, Math.round(fl.x - ln.len / 2)); }
+    if (fl.y !== flavorY() - (nb - 1) * pas) { var dy = flavorY() - (nb - 1) * pas - fl.y; fl.y += dy; if (fl._frame) fl._frame.ty = Math.round((y0 - fl.y) * 100) / 100; }
+    if (ln) { ln.y = fl.y + (ligneY() - flavorY()); ln.x = Math.max(SIDE_L, Math.round(fl.x - ln.len / 2)); }
     if (fl._align) poserJustify(fl, fl._align, { x: fl.x - fl.width / 2, w: fl.width });   // point 281
     return ln ? ln.y : fl.y - h;
   }
 
+  // Point 606 : bouton « Auto » de la ligne d'ambiance : le texte et sa ligne prennent la place des nouvelles cartes, selon le nombre de
+  // lignes et le rond des PV. Rien d'autre ne bouge.
+  E.ambianceAutoPoser = function () {
+    var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!vertical() || !fl || !String(fl.data || "").trim()) return false;
+    if (!r.line) E.adapterLigneAmbiance();
+    var h0 = AMB_H; base()._amb = 1; AMB_H = Math.min(FLAVOR_H, Number(fl.height) || FLAVOR_H);
+    E._explicit++; try { placerAmbiance(); } finally { E._explicit--; AMB_H = h0; if (E.oublierPositions) E.oublierPositions(); }
+    return true;
+  };
   E.placerAmbiance = placerAmbiance;
   // L'ambiance est-elle exactement là où « Optimiser la place » la mettrait ? (calculé puis remis tel quel)
   E.ambianceAuto = function () {
@@ -399,7 +408,7 @@
     return out;
   }
   // Point 243 : icônes répétées écrites en chiffre (« 2 [microbe] »), quand l'illustration devient trop petite.
-  var IMAGE_PETITE = 270, AIR = 26, VIDE_IMAGE = 23;
+  var IMAGE_PETITE = 270, AIR = 26, VIDE_IMAGE = 15;   // VIDE_IMAGE : 23 avant le point 605
   // Point 541 (26 décembre) : hauteur de fenêtre UTILE d'après la forme de l'image. Sur les cartes validées de Julien, la fenêtre finit
   // autour de 460 px ; plus haute, une image en largeur est trop agrandie et coupée sur les côtés. Paysage : 420 à 480 ; carrée : 490 ;
   // portrait : 560. Sans illustration : comme un paysage (les images générées le sont).
@@ -415,12 +424,12 @@
     var q = E.formeImage(), a = ART[E.templateName()];
     if (q.forme === "carre") return 490;
     if (q.forme === "portrait") return 560;
-    return Math.round(Math.max(420, Math.min(480, (a[2] - a[0]) / q.ratio * 1.06)));
+    return Math.round(Math.max(420, Math.min(480, (a[2] - a[0]) / q.ratio * 1.08)));   // 1,06 avant le point 605 : l'image était remontée un peu trop haut
   }
   function enChiffres() {
     var fait = [];
     bodyIconIds().forEach(function (id) {
-      var l = L(id); if (!l || l.type !== "block" || !l._sm || l._sm.g || l._sm.aff || l._inReq || !affOk(l) || smCount(l) < 2) return;
+      var l = L(id); if (!l || l.type !== "block" || !l._sm || l._sm.g || l._sm.aff || l._inReq || !affOk(l) || smKind(l) !== "icon" || smCount(l) < 2) return;
       if (l._vertPlace) { delete l._sm.vert; delete l._vertPlace; vertSync(l); }
       l._sm.aff = "chiffre"; l._affPlace = true; l.width = smartWidth(l); fait.push(l);
     });

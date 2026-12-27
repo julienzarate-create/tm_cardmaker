@@ -6,11 +6,12 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": -89,
+       "b": -86,
        "t": -32,
        "tpl": "blue_normal"
       },
@@ -154,7 +155,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 709
+      "y": 712
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -168,28 +169,28 @@
        "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 897,
-         "cx": 316,
-         "t": "Requiert 13 % d’oxygène. Diminuez"
+         "by": 892,
+         "cx": 317,
+         "t": "Requiert 13 % d’oxygène. Diminuez la"
         },
         {
-         "by": 929,
+         "by": 924,
          "cx": 312,
-         "t": "la production de plantes de"
+         "t": "production de plantes de n’importe"
         },
         {
-         "by": 961,
+         "by": 956,
          "cx": 311,
-         "t": "n’importe quel joueur de 2. 1 PV par"
+         "t": "quel joueur de 2. 1 PV par animal sur"
         },
         {
-         "by": 993,
-         "cx": 313,
-         "t": "animal sur cette carte."
+         "by": 988,
+         "cx": 312,
+         "t": "cette carte."
         }
        ],
        "x0": 414,
-       "y0": 897
+       "y0": 892
       },
       "_frame": {
        "dy": -3,
@@ -212,7 +213,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 886
+      "y": 885
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -291,8 +292,8 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 156,
-      "y": 1012
+      "x": 155,
+      "y": 1007
      },
      "id": "dragdropdiv9",
      "nom": "Ligne d’ambiance"
@@ -317,9 +318,9 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 484,
-      "x": 322,
-      "y": 1037
+      "width": 482,
+      "x": 321,
+      "y": 1035
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’ambiance"
@@ -409,8 +410,8 @@
       "_ah": 102,
       "_auto": false,
       "_aw": 246,
-      "_ax": 208,
-      "_ay": 751,
+      "_ax": 211,
+      "_ay": 750,
       "_deco": [
        {
         "cy": 51,
@@ -439,8 +440,8 @@
       "_nNeg": 1,
       "_ord": 0,
       "_pm": {},
-      "_px": 208,
-      "_py": 751,
+      "_px": 211,
+      "_py": 750,
       "_sid": "pbmxj3ei3u367k",
       "_splitRel": null,
       "_uf": 1,
@@ -448,8 +449,8 @@
       "params": "allimages allpreset",
       "type": "production",
       "width": 246,
-      "x": 208,
-      "y": 751
+      "x": 211,
+      "y": 750
      },
      "id": "dragdropdiv16",
      "nom": "Production"
@@ -480,8 +481,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 267,
-      "y": 763
+      "x": 270,
+      "y": 762
      },
      "id": "dragdropdiv17",
      "nom": "Plante"
@@ -512,8 +513,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 360,
-      "y": 763
+      "x": 363,
+      "y": 762
      },
      "id": "dragdropdiv18",
      "nom": "Plante"
@@ -590,6 +591,8 @@
    "equilibrage": {
     "calcul": {
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 12,
      "count": 0,
      "ecart": 2,

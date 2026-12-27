@@ -5,6 +5,7 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": false,
       "_t28": 1,
@@ -187,7 +188,7 @@
       "type": "line",
       "width": 2,
       "x": 254,
-      "y": 1012
+      "y": 1007
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -209,7 +210,7 @@
       "weight": "bold",
       "width": 664,
       "x": 413,
-      "y": 1037
+      "y": 1035
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -303,6 +304,8 @@
     "calcul": {
      "adjusted": 1.6,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 10,
@@ -422,6 +425,7 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": false,
       "_t28": 1,
@@ -605,7 +609,7 @@
       "type": "line",
       "width": 2,
       "x": 254,
-      "y": 1012
+      "y": 1007
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -627,7 +631,7 @@
       "weight": "bold",
       "width": 664,
       "x": 413,
-      "y": 1037
+      "y": 1035
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -721,6 +725,8 @@
     "calcul": {
      "adjusted": 1.6,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 10,

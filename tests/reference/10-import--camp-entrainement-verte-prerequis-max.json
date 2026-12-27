@@ -6,6 +6,7 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
@@ -159,13 +160,13 @@
        "key": "L’oxygène doit être de 5 % ou moins.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 886,
+         "by": 884,
          "cx": 321,
          "t": "L’oxygène doit être de 5 % ou moins."
         }
        ],
        "x0": 414,
-       "y0": 886
+       "y0": 884
       },
       "color": "#000000",
       "data": "L’oxygène doit être de 5 % ou moins.",
@@ -182,7 +183,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 886
+      "y": 884
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -200,7 +201,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 980
+      "y": 975
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -222,7 +223,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 1005
+      "y": 1003
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -333,6 +334,8 @@
     "calcul": {
      "adjusted": 12.4,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 9,
      "count": 0,
      "delta": -1,

@@ -1618,6 +1618,8 @@
     "calcul": {
      "adjusted": -25,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "exact": -28,

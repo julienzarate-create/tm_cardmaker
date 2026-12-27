@@ -438,7 +438,7 @@
     "calque": {
      "_appliedPreset": null,
      "_ax": 578,
-     "_ay": 854,
+     "_ay": 849,
      "height": 150,
      "lockedRatio": true,
      "name": "",
@@ -446,7 +446,7 @@
      "type": "block",
      "width": 150,
      "x": 578,
-     "y": 854
+     "y": 849
     },
     "description": "",
     "effets": [],
@@ -2359,7 +2359,7 @@
     "calque": {
      "_appliedPreset": null,
      "_ax": 578,
-     "_ay": 831,
+     "_ay": 826,
      "height": 173,
      "lockedRatio": true,
      "name": "",
@@ -2367,7 +2367,7 @@
      "type": "block",
      "width": 150,
      "x": 578,
-     "y": 831
+     "y": 826
     },
     "description": "",
     "effets": [],

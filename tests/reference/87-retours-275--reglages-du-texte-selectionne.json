@@ -25,9 +25,14 @@
      "Centrer",
      "Aligné à gauche",
      "Centré",
-     "Aligné à droite"
+     "Aligné à droite",
+     "−",
+     "+",
+     "−",
+     "+"
     ],
-    "sousLesAvis": true
+    "sousLesAvis": true,
+    "taille": "4 px"
    }
   },
   "deselection": "absente",
@@ -54,24 +59,29 @@
      "Centrer",
      "Aligné à gauche",
      "Centré",
-     "Aligné à droite"
+     "Aligné à droite",
+     "−",
+     "+",
+     "−",
+     "+"
     ],
-    "sousLesAvis": true
+    "sousLesAvis": true,
+    "taille": "4 px"
    }
   },
   "flavor": {
    "avant": {
     "aligne": "center",
     "hauteur": 99,
-    "largeur": 392,
-    "milieu": 316,
+    "largeur": 390,
+    "milieu": 315,
     "police": 28,
     "selection": true
    },
    "centre": {
     "aligne": "center",
     "hauteur": 99,
-    "largeur": 392,
+    "largeur": 390,
     "milieu": 413,
     "police": 28,
     "selection": true
@@ -79,8 +89,8 @@
    "defaut": {
     "aligne": "center",
     "hauteur": 99,
-    "largeur": 392,
-    "milieu": 316,
+    "largeur": 390,
+    "milieu": 315,
     "police": 28,
     "selection": true
    },
@@ -95,6 +105,9 @@
      "Aligné à gauche",
      "Centré",
      "Aligné à droite",
+     "▲",
+     "▼",
+     "Auto : ligne et texte bien placés",
      "Adapter la ligne d’ambiance"
     ],
     "sousLesAvis": true,

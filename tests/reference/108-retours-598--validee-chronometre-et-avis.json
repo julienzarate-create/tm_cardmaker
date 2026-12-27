@@ -1,0 +1,14 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avisFermes": [
+   true,
+   true
+  ],
+  "chronometre": {
+   "arretee": true,
+   "repart": true
+  },
+  "finie": true
+ }
+}

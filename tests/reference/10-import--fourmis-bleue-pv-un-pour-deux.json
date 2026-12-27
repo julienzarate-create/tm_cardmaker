@@ -6,6 +6,7 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
@@ -159,18 +160,18 @@
        "key": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 879,
-         "cx": 323,
+         "by": 876,
+         "cx": 324,
          "t": "Requiert 4 % d’oxygène. 1 PV pour"
         },
         {
-         "by": 911,
-         "cx": 315,
+         "by": 908,
+         "cx": 316,
          "t": "2 microbes sur cette carte."
         }
        ],
        "x0": 414,
-       "y0": 879
+       "y0": 876
       },
       "color": "#000000",
       "data": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
@@ -187,7 +188,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 879
+      "y": 876
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -247,7 +248,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 948
+      "y": 943
      },
      "id": "dragdropdiv9",
      "nom": "Ligne d’ambiance"
@@ -269,7 +270,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 973
+      "y": 971
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’ambiance"
@@ -458,6 +459,8 @@
     "calcul": {
      "adjusted": 0.8571428571428572,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 9,

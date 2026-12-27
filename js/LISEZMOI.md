@@ -497,3 +497,20 @@ larges, dépassent en haut et en bas). Modèle d'image qui refuse : `tailleClass
 **596** : `tailleLibre` : le titre garde au moins 1 px avec la case du coût (`CASE_COUT`) et les badges (`badgesHaut`), sur les vrais pixels.
 **597** : `note()` de `serie-conseils.js` = couleurs 40 %, badges 30 %, le reste 30 %, et jamais plus que ce que permettent les couleurs, puis les badges.
 **Journal** : `memeTexte` ignore espaces insécables et apostrophes ; rien n'est capturé pendant la frappe (`enFrappe`).
+
+Points 598 à 619 (27 décembre 2026), `FORMAT_RAW` inchangé. Champs **facultatifs** nouveaux : `_amb` sur le fond de carte (ambiance placée avec les
+nouvelles mesures ; absent = anciennes places) et `_equil.adj.b10`, `b20`, `b30` (réduction des cartes à 10-19, 20-29, 30 M€ et plus, en % ; absent =
+barème). `_sm.aff` vaut aussi pour Vénus, la température et l'oxygène hors prérequis. Témoin : `projet-venus-en-chiffre-ambiance-reduction.png`.
+**598** : `recharger` (`series.js`) : la carte garde identifiant, numéro et place ; le RAW est lu avant la question ; en cas d'échec l'ancienne revient.
+**599** : `aDroite` (`zone-rapide.js`) : pouces et boutons partent du bord de la barre de défilement de la carte.
+**600** : `tm_atelier_qualite` (`low` d'office, `medium`, `high`) ; ne touche pas aux retouches ni à l'optimisation, toujours en brouillon.
+**601** : « Améliorer cette image » demande une NOUVELLE image, d'après la description que Claude fait du brouillon (sans clé Claude : la consigne de
+départ). Elle n'hérite ni du cadrage ni de la lumière du brouillon.
+**602** : `phraseTuile` (`asterisque-modes.js`) retrouve la règle écrite dans la phrase de la tuile, même tapée à la main : en choisir une autre la remplace.
+**603** : `apresValidation` : un geste fait sur une carte validée n'allonge pas son temps. **612** : l'événement `tm-carte-validee` ferme les avis.
+**604** : `ZOOM_DEPART` 1,1 et `GLISSE` 15 px à gauche (`finitions-image.js`), pour toute image qui vient d'être posée ; jamais de vide à droite.
+**605** : `VIDE_IMAGE` 15. **606** : `flavorY()`, `ligneY()` suivent `_amb`. **607** : ligne d'ambiance et évitements dans la zone à droite de la carte.
+**611** : `bigTier`, `bigPerso` (`equilibrage.js`). **613** : plus de comparaison « proche » avec les cartes d'un fichier Excel : même titre ou même effet.
+**614 à 616, 618** : `serie-conseils.js` : `b:wild`, `rs:offre`, `rs:moy`, bloc `colonies` (`co:*`, seulement avec l'extension Colonies) et solutions `plus:*`
+qui AJOUTENT un badge ou un prérequis. `tests/outils/reference-serie.js` compte aussi les colonies.
+**617** : une statistique ignorée compte comme réussie ; `note(M, true)` = sans rien ignorer. **619** : une seule fenêtre au départ (`#es-fenetre`).

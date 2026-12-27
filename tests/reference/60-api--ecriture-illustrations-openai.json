@@ -5,6 +5,7 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": false,
       "_t28": 1,
@@ -25,10 +26,10 @@
       "_atlId": "i1",
       "_brouillon": true,
       "_cadreAuto": [
-       76,
-       163,
-       675,
-       506
+       27,
+       125,
+       743,
+       557
       ],
       "_lum": {
        "c": 20,
@@ -42,13 +43,13 @@
       ],
       "_sujetPos": [
        76,
-       136,
-       712,
-       534
+       124,
+       744,
+       558
       ],
       "alpha": 100,
       "filename": "illustration générée",
-      "height": 534,
+      "height": 558,
       "iNum": 0,
       "params": "allimages clipimages",
       "sheight": 300,
@@ -56,9 +57,9 @@
       "sx": 0,
       "sy": 0,
       "type": "userFile",
-      "width": 712,
+      "width": 744,
       "x": 76,
-      "y": 136
+      "y": 124
      },
      "id": "dragdropdiv10",
      "nom": "Local:illustration générée"
@@ -203,7 +204,7 @@
       "type": "line",
       "width": 2,
       "x": 254,
-      "y": 1012
+      "y": 1007
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -225,7 +226,7 @@
       "weight": "bold",
       "width": 664,
       "x": 413,
-      "y": 1037
+      "y": 1035
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -267,6 +268,8 @@
     "calcul": {
      "adjusted": 2.375,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 10,
@@ -380,7 +383,7 @@
    "1 texte d’ambiance",
    "≈ 0,007 €",
    "Illustrations",
-   "Les illustrations arrivent en brouillon, bien moins cher. « Améliorer cette image » redessine celle que tu gardes. Modèle d’image : ⚙️ Paramètres → Clés API",
+   "Les illustrations arrivent en brouillon, bien moins cher (réglage « Qualité » de l’Atelier d’images). « Améliorer cette image » en dessine une nouvelle, plus belle, d’après celle que tu gardes. Modèle d’image : ⚙️ Paramètres → Clés API",
    "4 autres illustrations",
    "≈ 0,095 €",
    "1 autre illustration",

@@ -456,6 +456,8 @@
         (fiche && window.TMSerieGen ? '<button type="button" class="sb-b sb-gen" data-a="generer" title="Ouvre une fenêtre : nombre de cartes à créer (1 = une seule, réglable), thème, puis génération (payante)">Générer une ou des cartes…</button>' : '') +
         (aConf ? '<button type="button" class="sb-b att" data-a="inconnues" title="Clique pour voir la première : Valider ou « Elle existe déjà »">' + aConf + ' icône' + (aConf > 1 ? 's' : '') + ' à confirmer</button>' : '') +
         (window.TMIconesInconnues && TMIconesInconnues.nombre() ? '<button type="button" class="sb-b ii-open" title="Icônes que l’import n’a pas reconnues : à télécharger en un ZIP et à envoyer dans le fil">Icônes à ajouter au site (' + TMIconesInconnues.nombre() + ')</button>' : '') +   // point 547
+        // Point 598 : le contenu de CETTE carte repris d'un fichier RAW (image perdue…) ; numéro et place gardés.
+        (dansSerie ? '<button type="button" class="sb-b" data-a="recharger" title="Choisis un fichier RAW : il remplace le contenu de cette carte. Elle garde son numéro et sa place dans la série, aucune carte n’est ajoutée.">Recharger depuis un RAW</button>' : '') +
         // Point 92 : supprimer la carte en cours de la série (rouge, avec confirmation ; aucune renumérotation).
         (dansSerie ? '<button type="button" class="sb-b tm-danger" data-a="supprimer" title="Retire cette carte de la série et de « Mes cartes » (confirmation). Les autres cartes gardent leur numéro : le trou reste (« Renuméroter la série » dans Fichier).">Supprimer la carte</button>' : '') +
         (fiche ? '<button type="button" class="sb-b" data-a="plier" title="Replier ou déplier la bande des cartes de la série">' + (lsGet(LS_PLIE) === '1' ? 'Afficher la bande ▾' : 'Replier la bande ▴') + '</button>' : '') +
@@ -594,6 +596,7 @@
     else if (a === 'optimiser-ajout') TMOptim.ajouter();
     else if (a === 'optimiser') TMOptim.demarrer();
     else if (a === 'supprimer') supprimerCarte();
+    else if (a === 'recharger') choisirRechargement();
     else if (a === 'generer') { if (window.TMSerieGen && vue.serie) TMSerieGen.fenetreUne(vue.serie); }
     else if (a === 'gen-stop') { if (window.TMSerieGen) TMSerieGen.arreter(); }
     else if (a === 'inconnues') { var p = TMImport.pendingUnknowns(); if (p.length && window.TMErgo) { TMErgo.deselectAll(); TMErgo.selectId(p[0]); } }
@@ -731,6 +734,35 @@
     if (window.TMErgo && TMErgo.texteEnEdition && TMErgo.texteEnEdition()) return;
     var cv = $('cmcanvas'); if (cv && cv.classList.contains('dragging')) return;
     ouvrirEnAttente(vue.serie.code, true);
+  }
+
+  // ---------- Point 598 : recharger la carte en cours depuis un fichier RAW ----------
+  function choisirRechargement() {
+    var id = C().courante(), fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/png,.png'; fi.style.display = 'none'; fi.id = 'sb-recharger';
+    fi.onchange = function () { var f = fi.files && fi.files[0]; fi.remove(); if (f) recharger(id, f); };
+    fi.addEventListener('cancel', function () { fi.remove(); });
+    var vieux = $('sb-recharger'); if (vieux) vieux.remove();
+    document.body.appendChild(fi); fi.click();
+  }
+  // Le RAW est lu AVANT la question, et l'ancienne carte revient si le fichier ne s'ouvre pas.
+  function recharger(id, f) {
+    return classer(f).then(function (c) {
+      if (c.genre !== 'raw') { TMDialogue.alerte('« ' + f.name + ' » n’est pas un fichier RAW du site. Choisis un fichier dont le nom commence par RAW_ : la carte n’a pas changé.'); return; }
+      return C().enregistrer(true).then(function () { return C().lire(id); }).then(function (rec) {
+        if (!rec) { toast('Cette carte n’existe plus.'); return; }
+        return TMDialogue.confirmer('Remplacer le contenu de la carte ' + (code(rec) ? code(rec) + ' ' : '') + '« ' + (rec.titre || 'Sans titre') + ' » par celui de « ' + f.name + ' » ?\nElle garde son numéro et sa place dans la série.', { titre: 'Recharger depuis un RAW', oui: 'Remplacer' }).then(function (ok) {
+          if (!ok || id !== C().courante()) return;
+          var neuve = Object.assign({}, rec, { attente: true, contenu: { genre: 'raw' }, src: c.src, fichier: f.name });
+          ['valide', 'valideSig', 'aVerifier', 'aOptimiser'].forEach(function (k) { delete neuve[k]; });
+          if (lot) lot.dernierAuto = null;
+          return C().ecrireCarte(neuve).then(function () { return construire(id); }).then(function (r) {
+            if (r === false) return C().ecrireCarte(rec).then(function () { return C().ouvrirCarte(id, { garderCourante: true }); });
+            if (window.TMErgo && TMErgo.deselectAll) { TMErgo.deselectAll(); drawProject(); }
+            toast('Carte rechargée depuis « ' + f.name + ' ».');
+          });
+        });
+      });
+    }).catch(function (e) { toast('Fichier non ouvert : ' + (e && e.message || e)); }).then(majBande);
   }
 
   // ---------- Point 92 : supprimer la carte en cours de la série ----------

@@ -98,7 +98,7 @@
   }
 
   // ---------- Réglages rapides du texte sélectionné (277) ----------
-  var AMBIANCE_H = 28, NOMS_TEXTE = { titre: 'Titre', ambiance: 'Texte d’ambiance', effet: 'Texte d’effet', description: 'Description', libre: 'Zone de texte', prod: 'Boîte de production' };
+  var AMBIANCE_H = 28, NOMS_TEXTE = { titre: 'Titre', ambiance: 'Texte d’ambiance', effet: 'Texte d’effet', description: 'Description', libre: 'Zone de texte', prod: 'Boîte de production', ligne: 'Ligne d’ambiance' };
   var TITRE_MAX = 70;
   var ALIGNER = { left: 'Aligné à gauche', center: 'Centré', right: 'Aligné à droite' };
   // { id, l, genre } du texte sélectionné, ou null (coût, FAN MADE, prérequis : rien à régler ici). Plusieurs éléments sélectionnés
@@ -108,6 +108,7 @@
     var id = typeof selectedLayerId !== 'undefined' ? selectedLayerId : null, l = id && aLayers[id]; if (!l) return null;
     // Point 305 : une boîte de production (ou une icône posée dedans) : taille et marges de la boîte.
     var bx = l.type === 'production' ? l : l.type === 'block' ? boxOf(l) : null; if (bx) return { id: id, l: bx, genre: 'prod' };
+    if (l.type === 'line') return vertical() && roles().line === id && roles().flavor ? { id: id, l: l, genre: 'ligne' } : null;   // point 607
     if (l.type !== 'text') return null;
     if (E.isTitle(l)) return { id: id, l: l, genre: 'titre' };
     if (!E.textHasHandles(l)) return null;
@@ -133,6 +134,12 @@
   function reglerTexte(a, v) {
     var t = texteChoisi(); if (!t) return;
     if (t.genre === 'prod') { var pr = /^pm-(taille|h|b|c)-(plus|moins)$/.exec(a); if (pr) E.prodRegler(t.l, pr[1], pr[2] === 'plus' ? 1 : -1); else if (a === 'pm-defaut') E.prodRegler(t.l, 'defaut'); champs(t.id); return; }
+    // Point 607 : position de la ligne d'ambiance, évitement des icônes et des bords de carte, sans ouvrir la colonne des calques.
+    var li = /^li-(haut|bas)$/.exec(a), ev = /^ev-(icones|bords)-(plus|moins)$/.exec(a);
+    if (li) { var ln = L(roles().line); if (ln) ln.y = Number(ln.y) + (li[1] === 'haut' ? -1 : 1); }
+    else if (ev) E.reglerEvitement(t.id, ev[1] === 'bords', ev[2] === 'plus' ? 1 : -1);
+    else if (a === 'li-auto') { if (!E.ambianceAutoPoser()) { E.toast('Le texte d’ambiance est vide : la ligne n’a pas bougé.'); return; } }
+    if (li || ev || a === 'li-auto') { champs(t.id); drawProject(); saveToHistory(); return; }
     if (t.genre === 'groupe') { if (a === 'centrer') E.centrerGroupe(t.liste); drawProject(); saveToHistory(); return; }
     var n = tailles(t);
     // Un texte réduit pour tenir : « − » part de la taille qu'on voit, sinon le bouton semblerait ne rien faire.
@@ -176,6 +183,14 @@
       }).join('') + bt('pm-defaut', 'Par défaut', 'Taille normale et marges automatiques', r.defaut);
       ecrire(b, h); return;
     }
+    // Réglages à pas fixe : nom, −, valeur, +.
+    function pas(nom, aide, v, moins, plus) { return '<div class="zr-tx-taille zr-pm"><em title="' + aide + '">' + nom + '</em>' + bt(moins[0], moins[1], moins[2], moins[3], false, nom + ' : ' + moins[2]) + '<span>' + v + ' px</span>' + bt(plus[0], plus[1], plus[2], plus[3], false, nom + ' : ' + plus[2]) + '</div>'; }
+    function ligne() {
+      var ro = roles(), ln = ro.line && L(ro.line), fl = ro.flavor && L(ro.flavor), auto = bt('li-auto', 'Auto : ligne et texte bien placés', 'Place la ligne et le texte d’ambiance comme sur une nouvelle carte, selon le nombre de lignes et le rond des points de victoire');
+      if (!ln || !fl) return auto;
+      return pas('Ligne d’ambiance', 'Distance entre la ligne et le bas de la première ligne du texte', Math.round(Number(fl.y) - Number(ln.y)), ['li-haut', '▲', 'Monter la ligne de 1 px'], ['li-bas', '▼', 'Descendre la ligne de 1 px']) + auto;
+    }
+    if (g === 'ligne') { ecrire(b, h + ligne()); return; }
     if (g === 'groupe') { ecrire(b, h + bt('centrer', 'Centrer', 'L’ensemble au milieu de la carte. Chaque élément garde sa place dans le groupe, et sa hauteur')); return; }
     if (g === 'effet' || g === 'description') h += bt('maj', 'Mettre à jour le texte', 'Réécrit seulement ce texte d’après les icônes actuelles. Rien d’autre ne change');
     if (g === 'titre' || g === 'ambiance' || libre) {
@@ -190,7 +205,12 @@
       h += bt('centrer', 'Centrer', 'Glisse le cadre du texte au milieu de la carte. Sa taille, ses lignes et son alignement ne changent pas') +
         '<div class="zr-tx-align">' + Object.keys(ALIGNER).map(function (k) { return bt(k, icoAlign(k), ALIGNER[k] + ' : les lignes du texte dans leur cadre, qui ne bouge pas', false, (t.l.justify || 'left') === k, ALIGNER[k]); }).join('') + '</div>';
     }
-    if (g === 'ambiance' && vertical()) h += bt('ligne', 'Adapter la ligne d’ambiance', 'Remet la petite ligne à sa place, juste au-dessus du texte d’ambiance');
+    if (g === 'effet' || g === 'description') h += ['icones', 'bords'].map(function (k) {
+      var e = E.evitement(t.id, k === 'bords');
+      return pas(k === 'bords' ? 'Évitement des bords de carte' : 'Évitement des icônes', k === 'bords' ? 'Marge gardée le long des bords gauche et droit' : 'Marge gardée autour des icônes et du rond des points de victoire', e.v,
+        ['ev-' + k + '-moins', '−', 'Le texte s’approche', e.v <= e.min], ['ev-' + k + '-plus', '+', 'Le texte s’éloigne', e.v >= e.max]);
+    }).join('');
+    if (g === 'ambiance' && vertical()) h += ligne() + bt('ligne', 'Adapter la ligne d’ambiance', 'Remet la petite ligne à sa place, juste au-dessus du texte d’ambiance');
     ecrire(b, h);
   }
 
@@ -261,14 +281,14 @@
     }).catch(function (e) { M.err = (e && e.message) || String(e); }).then(function () { M.enCours = null; sigs = {}; maj(); });
     maj();
   }
-  // Point 491 : l'illustration de la carte est un brouillon : sa version finie prend sa place (même cadrage, même lumière). Le brouillon reste
+  // Point 491 : l'illustration de la carte est un brouillon : sa version finie prend sa place (nouvelle image, cadrée et éclairée automatiquement, point 601). Le brouillon reste
   // dans « Dernières images essayées », et « Revenir au brouillon » le remet d'un clic.
   var affErr = '';
   function affiner(qualite) {
     var id = carteId(); if (M.enCours || !art()) return;
     M.enCours = id; M.affine = true; affErr = '';
     TMAtelier.affinerCarte(qualite).then(function (r) {
-      r.apres.de = r.avant.url;
+      r.apres.de = r.avant.url; delete r.apres.cad;   // jamais cadrée à la main : l'Atelier lui avait donné un cadrage neutre
       if (carteId() !== id) { essais[id] = (essais[id] || []).concat(r.avant, r.apres).filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(-ESSAIS_MAX); E.toast('La version finie est prête : elle t’attend dans « Modifier l’illustration » de l’autre carte.'); return; }
       retenir(r.avant); retenir(r.apres); poserEssai(r.apres);
     }).catch(function (e) { affErr = (e && e.message) || String(e); }).then(function () { M.enCours = null; M.affine = false; sigs = {}; maj(); document.dispatchEvent(new CustomEvent('tm-affiner')); });
@@ -461,6 +481,12 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
     function pose(k, t) { var c = String(t || '').trim().toLocaleUpperCase('fr-FR'), x = c && R().liste(k).filter(function (y) { return String(y.t || '').trim().toLocaleUpperCase('fr-FR') === c; })[0]; return x ? { k: k, c: x.t } : null; }
     return { t: pose('t', tx.title), f: pose('f', tx.flavor), i: l && (l._artIdea || l._artStyle) ? TMPouces.image(l._artIdea, nomStyle(l)) : null };
   }
+  // Point 599 : carte agrandie : la barre de défilement de la carte est à sa droite. Les pouces et les boutons orange partent du bord de
+  // cette barre, jamais dessous. bord : premier pixel libre à droite ; barre : largeur de la barre (0 : la carte tient à l'écran).
+  function aDroite(cv) {
+    var st = el('canvas-stage'), l = st && st.scrollHeight > st.clientHeight + 1 ? st.offsetWidth - st.clientWidth : 0;
+    return { bord: l ? Math.max(cv.right, st.getBoundingClientRect().right) : cv.right, barre: l };
+  }
   function pouces(ok) {
     var p = el('pouces-carte'), q = ok && !validee() ? aJuger() : {}, h = ['t', 'i', 'f'].map(function (k) { return q[k] ? '<div data-p="' + k + '">' + TMPouces.html(q[k]) + '</div>' : ''; }).join(''), w = h ? LARGEUR_P : 0;
     if (!p) { if (!h) return; p = document.createElement('div'); p.id = 'pouces-carte'; document.body.appendChild(p); }
@@ -468,7 +494,9 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
     if (w !== placePouces) { placePouces = w; if (window.TMZoomAuto) TMZoomAuto.plusTard(); }
     if (!h) return;
     var cv = el('cmcanvas').getBoundingClientRect(), a = el('canvas-area').getBoundingClientRect(), d = el('layer-panel').getBoundingClientRect(), k = cv.height / el('cmcanvas').height;
-    p.style.left = Math.round(Math.min(cv.right + 6, (d.left || window.innerWidth) - LARGEUR_P)) + 'px';
+    var dr = aDroite(cv), fin = (d.left || window.innerWidth) - LARGEUR_P, x = dr.bord + 6;
+    if (x > fin) x = dr.barre ? Math.min(fin, dr.bord - dr.barre - LARGEUR_P) : fin;   // plus de place à droite : à gauche de la barre
+    p.style.left = Math.round(x) + 'px';
     var ro = roles(), f = null; try { f = TMFinitions.fenetre(); } catch (e) { f = null; }
     function milieu(l, sinon) { var r = l && rectOf(l); return cv.top + (r ? r.y + r.h / 2 : sinon) * k; }
     var y = { t: milieu(ro.title && L(ro.title), 120), i: cv.top + (f ? f.V.y + f.V.h / 2 : 500) * k, f: milieu(ro.flavor && L(ro.flavor), el('cmcanvas').height - 120) }, bas = 0;
@@ -479,7 +507,7 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
   }
   function placer() {
     var cv = el('cmcanvas').getBoundingClientRect(), a = el('canvas-area').getBoundingClientRect(), d = el('layer-panel').getBoundingClientRect();
-    var x0 = cv.right + MARGE + placePouces, x1 = d.left - 14, y0 = Math.max(4, a.top, cv.top), y1 = Math.min(window.innerHeight, a.bottom > y0 + 100 ? a.bottom : window.innerHeight) - 6, w = x1 - x0;
+    var x0 = aDroite(cv).bord + MARGE + placePouces, x1 = d.left - 14, y0 = Math.max(4, a.top, cv.top), y1 = Math.min(window.innerHeight, a.bottom > y0 + 100 ? a.bottom : window.innerHeight) - 6, w = x1 - x0;
     if (!(cv.width > 20) || w < LARGEUR_MIN || y1 - y0 < 260) return false;
     w = Math.min(w, 640); z.style.left = Math.round(x0) + 'px'; z.style.top = Math.round(y0) + 'px'; z.style.width = Math.round(w) + 'px'; z.style.height = Math.round(y1 - y0) + 'px';
     var k = cv.height / el('cmcanvas').height, H = y1 - y0, deux = w >= DEUX_COL, wg = deux ? Math.min(236, Math.round(w * 0.47)) : Math.min(w, 260);

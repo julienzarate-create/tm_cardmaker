@@ -49,7 +49,13 @@ var VENUS_H = 102,   // audit des icônes P2 : Vénus 156 x 87 avec l’acier à
 var SLASH_AR = 121 / 327;
 var TEXT_W = 664;                       // largeur pleine d'un cadre de texte centré en x 413
 var TAB_L = 290, TAB_R = 540;           // l'onglet FAN MADE descend au centre
-var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne
+var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne, cartes d'avant le point 606
+// Point 606 (27 décembre) : nouvelles cartes : le texte 2 px et sa ligne 5 px plus haut (carte réglée par Julien). Marque facultative
+// `_amb` sur la base (RAW compris) ; absente = anciennes places : une carte déjà faite ne change que par le bouton « Auto ».
+function ambNeuve() { var b = aLayers.dragdropdiv0; return !!(b && b._amb); }
+function flavorY() { return ambNeuve() ? 1035 : FLAVOR_Y; }
+function ligneY() { return ambNeuve() ? 1007 : LINE_Y; }
+E.ligneY = ligneY;
 var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110;
 // Point 543 (26 décembre) : un rond de la même taille qu'un carré paraît plus petit à l'œil. Dans le corps de la carte (rangées d'action et
 // d'effet comprises) et dans les boîtes de production, un badge rond dépasse donc une ressource carrée de 8 %. La zone des badges

@@ -7,7 +7,11 @@
     "Centrer",
     "Aligné à gauche",
     "Centré",
-    "Aligné à droite"
+    "Aligné à droite",
+    "−",
+    "+",
+    "−",
+    "+"
    ],
    "center": [
     {
@@ -48,7 +52,11 @@
     "Centrer",
     "Aligné à gauche",
     "Centré",
-    "Aligné à droite"
+    "Aligné à droite",
+    "−",
+    "+",
+    "−",
+    "+"
    ],
    "center": [
     {
@@ -92,6 +100,9 @@
     "Aligné à gauche",
     "Centré",
     "Aligné à droite",
+    "▲",
+    "▼",
+    "Auto : ligne et texte bien placés",
     "Adapter la ligne d’ambiance"
    ],
    "center": [

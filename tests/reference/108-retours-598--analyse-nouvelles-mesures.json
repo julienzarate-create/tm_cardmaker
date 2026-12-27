@@ -1,0 +1,105 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "mesures": {
+   "b:wild": [
+    0,
+    0,
+    "ok",
+    "0,2 à 0,5 %",
+    ""
+   ],
+   "co:colonie": [
+    25,
+    20.83,
+    "bad",
+    "1,9 à 3 %",
+    "Retirer cet élément de 20 cartes"
+   ],
+   "co:commerce": [
+    0,
+    0,
+    "ok",
+    "0,2 à 0,4 %",
+    ""
+   ],
+   "co:flotte": [
+    10,
+    8.33,
+    "bad",
+    "0,7 à 1,1 %",
+    "Retirer cet élément de 8 cartes"
+   ],
+   "rs:moy": [
+    10,
+    5,
+    "bad",
+    "2 à 3,1 badges",
+    "Baisser de 1 le prérequis Science de 10 cartes"
+   ],
+   "rs:offre": [
+    14,
+    1.4,
+    "warn",
+    "1,9 à 5,7 badges",
+    "Ajouter un badge Science à 3 cartes"
+   ],
+   "rs:tous": [
+    10,
+    8.33,
+    "warn",
+    "1,6 à 5,7 %",
+    "Retirer ce prérequis de 2 cartes"
+   ]
+  },
+  "pasDeNombre": [],
+  "sansColonies": 0,
+  "solutions": [
+   [
+    "ote:co:colonie",
+    "Retirer la colonie de 20 cartes",
+    20
+   ],
+   [
+    "plus:r:min",
+    "Ajouter un prérequis minimum sur 21 cartes",
+    21
+   ],
+   [
+    "plus:b:power",
+    "Ajouter 9 badges Énergie sur 9 cartes",
+    9
+   ],
+   [
+    "plus:b:plant",
+    "Ajouter 4 badges Plante sur 4 cartes",
+    4
+   ],
+   [
+    "ote:rs:5",
+    "Passer le prérequis 5 Science ou plus à 2 Science sur 8 cartes",
+    8
+   ],
+   [
+    "ote:co:flotte",
+    "Retirer le gain de Flotte marchande de 8 cartes",
+    8
+   ],
+   [
+    "plus:r:max",
+    "Ajouter un prérequis maximum sur 5 cartes",
+    5
+   ],
+   [
+    "creer:rs:2",
+    "Créer 3 cartes avec un prérequis 2 Science",
+    0
+   ],
+   [
+    "ote:rs:tous",
+    "Retirer le prérequis Science de 2 cartes",
+    2
+   ]
+  ]
+ }
+}

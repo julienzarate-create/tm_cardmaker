@@ -6,9 +6,18 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_imgH": {
+       "b": -76,
+       "t": 0,
+       "tpl": "green_normal"
+      },
+      "_place": 1,
+      "_placeAmb": 1,
+      "_placeN": 2,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -124,7 +133,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 221
+      "y": 217
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -146,37 +155,39 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 612
+      "y": 536
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
     },
     {
      "calque": {
-      "_evit": -12,
+      "_evit": 4,
       "_evitBord": -4,
+      "_evitPlace": -12,
       "_flow": {
        "key": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 927,
-         "cx": 314,
+         "by": 956,
+         "cx": 311,
          "t": "Placez une tuile spéciale. Retirez"
         },
         {
-         "by": 959,
-         "cx": 313,
-         "t": "jusqu’à 6 M€ à n’importe quel"
-        },
-        {
-         "by": 991,
-         "cx": 315,
-         "t": "joueur."
+         "by": 988,
+         "cx": 312,
+         "t": "jusqu’à 6 M€ à n’importe quel joueur."
         }
        ],
        "x0": 414,
-       "y0": 927
+       "y0": 956
       },
+      "_frame": {
+       "dy": -3,
+       "h": 65.15999999999997,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.",
       "font": "Pagella",
@@ -192,7 +203,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 927
+      "y": 949
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -209,14 +220,19 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 160,
-      "y": 1012
+      "x": 155,
+      "y": 1007
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
     },
     {
      "calque": {
+      "_frame": {
+       "h": 35,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "Personne ne pourra jamais le prouver",
       "font": "Pagella",
@@ -230,9 +246,9 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 487,
-      "x": 326,
-      "y": 1037
+      "width": 482,
+      "x": 321,
+      "y": 1035
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -305,9 +321,9 @@
      "calque": {
       "_appliedPreset": "Corps de carte",
       "_ar": 0.8665254237288136,
-      "_auto": true,
-      "_ax": 88,
-      "_ay": 679,
+      "_auto": false,
+      "_ax": 114,
+      "_ay": 585,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
@@ -331,8 +347,8 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 88,
-      "y": 679
+      "x": 114,
+      "y": 585
      },
      "id": "dragdropdiv14",
      "nom": "Antenne"
@@ -341,9 +357,9 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
-      "_auto": true,
-      "_ax": 224,
-      "_ay": 701,
+      "_auto": false,
+      "_ax": 239,
+      "_ay": 607,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -364,8 +380,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 224,
-      "y": 701
+      "x": 239,
+      "y": 607
      },
      "id": "dragdropdiv15",
      "nom": "Acier"
@@ -374,9 +390,9 @@
      "calque": {
       "_appliedPreset": "Corps de carte",
       "_ar": 0.865424430641822,
-      "_auto": true,
-      "_ax": 339,
-      "_ay": 679,
+      "_auto": false,
+      "_ax": 343,
+      "_ay": 585,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
@@ -399,8 +415,8 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 339,
-      "y": 679
+      "x": 343,
+      "y": 585
      },
      "id": "dragdropdiv16",
      "nom": "Océan"
@@ -409,9 +425,9 @@
      "calque": {
       "_appliedPreset": "MC",
       "_ar": 1,
-      "_auto": true,
-      "_ax": 487,
-      "_ay": 701,
+      "_auto": false,
+      "_ax": 480,
+      "_ay": 607,
       "_defH": 78,
       "_defW": 78,
       "_miscReqSrc": "megacredit",
@@ -433,8 +449,8 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 122,
-      "x": 487,
-      "y": 701
+      "x": 480,
+      "y": 607
      },
      "id": "dragdropdiv17",
      "nom": "M€"
@@ -443,9 +459,9 @@
      "calque": {
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
-      "_auto": true,
-      "_ax": 646,
-      "_ay": 688,
+      "_auto": false,
+      "_ax": 628,
+      "_ay": 594,
       "_defH": 104,
       "_defW": 75,
       "_hidePresetMenu": true,
@@ -467,8 +483,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 94,
-      "x": 646,
-      "y": 688
+      "x": 628,
+      "y": 594
      },
      "id": "dragdropdiv18",
      "nom": "Carte"
@@ -477,9 +493,9 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 0.9939577039274925,
-      "_auto": true,
-      "_ax": 267,
-      "_ay": 814,
+      "_auto": false,
+      "_ax": 375,
+      "_ay": 750,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -500,8 +516,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 267,
-      "y": 814
+      "x": 375,
+      "y": 750
      },
      "id": "dragdropdiv19",
      "nom": "Microbe"
@@ -548,6 +564,8 @@
     "calcul": {
      "adjusted": 24.596605839416057,
      "big": 0.1,
+     "bigPerso": false,
+     "bigTier": "b20",
      "cost": 22,
      "count": 0,
      "delta": -8,

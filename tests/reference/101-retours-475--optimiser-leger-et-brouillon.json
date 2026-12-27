@@ -4,11 +4,11 @@
   "apres": {
    "brouillon": false,
    "lum": {
-    "c": 5,
-    "l": 12
+    "c": 20,
+    "l": 9
    },
    "oublis": 0,
-   "place": "49,347,678,452",
+   "place": "74,344,780,521",
    "zone": [
     "Revenir au brouillon"
    ]
@@ -20,7 +20,7 @@
     "l": 12
    },
    "oublis": 1,
-   "place": "49,347,678,453",
+   "place": "49,334,780,521",
    "zone": [
     "Brouillon Elle te plaît ?",
     "Améliorer cette image",
@@ -52,14 +52,7 @@
    true,
    null
   ],
-  "retouche": [
-   [
-    "gpt-image-2.6-flare",
-    "medium",
-    "1536x1024",
-    "This picture is a quick draft of a card illustration. Redraw it as the finished artwork: E"
-   ]
-  ],
+  "retouche": [],
   "revenu": {
    "brouillon": true,
    "lum": {
@@ -67,7 +60,7 @@
     "l": 12
    },
    "oublis": 1,
-   "place": "49,347,678,452",
+   "place": "49,335,780,520",
    "zone": [
     "Brouillon Elle te plaît ?",
     "Améliorer cette image",

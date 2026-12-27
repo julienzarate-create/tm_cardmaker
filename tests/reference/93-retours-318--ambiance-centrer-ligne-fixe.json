@@ -5,108 +5,108 @@
    "centre": {
     "cadre": 413,
     "ligne": 414,
-    "y": 1009
+    "y": 1004
    },
    "depart": {
     "cadre": 326,
     "ligne": 327,
-    "y": 1012
+    "y": 1007
    },
    "deuxiemeClic": true,
    "tire": {
     "cadre": 272,
     "ligne": 327,
-    "y": 1009
+    "y": 1004
    }
   },
   "avec PV, largeur -16": {
    "centre": {
     "cadre": 413,
     "ligne": 414,
-    "y": 1009
+    "y": 1004
    },
    "depart": {
     "cadre": 326,
     "ligne": 327,
-    "y": 1012
+    "y": 1007
    },
    "deuxiemeClic": true,
    "tire": {
     "cadre": 319,
     "ligne": 327,
-    "y": 1009
+    "y": 1004
    }
   },
   "avec PV, largeur 40": {
    "centre": {
     "cadre": 413,
     "ligne": 414,
-    "y": 1009
+    "y": 1004
    },
    "depart": {
     "cadre": 326,
     "ligne": 327,
-    "y": 1012
+    "y": 1007
    },
    "deuxiemeClic": true,
    "tire": {
     "cadre": 347,
     "ligne": 327,
-    "y": 1009
+    "y": 1004
    }
   },
   "sans PV, largeur -110": {
    "centre": {
     "cadre": 413,
     "ligne": 421,
-    "y": 1009
+    "y": 1004
    },
    "depart": {
     "cadre": 413,
     "ligne": 421,
-    "y": 1012
+    "y": 1007
    },
    "deuxiemeClic": true,
    "tire": {
     "cadre": 358,
     "ligne": 421,
-    "y": 1009
+    "y": 1004
    }
   },
   "sans PV, largeur -16": {
    "centre": {
     "cadre": 413,
     "ligne": 421,
-    "y": 1009
+    "y": 1004
    },
    "depart": {
     "cadre": 413,
     "ligne": 421,
-    "y": 1012
+    "y": 1007
    },
    "deuxiemeClic": true,
    "tire": {
     "cadre": 405,
     "ligne": 421,
-    "y": 1009
+    "y": 1004
    }
   },
   "sans PV, largeur 40": {
    "centre": {
     "cadre": 413,
     "ligne": 421,
-    "y": 1009
+    "y": 1004
    },
    "depart": {
     "cadre": 413,
     "ligne": 421,
-    "y": 1012
+    "y": 1007
    },
    "deuxiemeClic": true,
    "tire": {
     "cadre": 433,
     "ligne": 421,
-    "y": 1009
+    "y": 1004
    }
   }
  }
