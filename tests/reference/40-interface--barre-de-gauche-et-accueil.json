@@ -721,6 +721,13 @@
    ],
    [
     "misc",
+    "a#image:misc/purification.sb-icon",
+    "Purification",
+    "",
+    ""
+   ],
+   [
+    "misc",
     "a#image:misc/generation.sb-icon",
     "Génération",
     "",
@@ -2225,6 +2232,7 @@
    "Volez",
    "Récompense",
    "Projets standards",
+   "Purification",
    "Génération",
    "Coche",
    "Effet papillon",

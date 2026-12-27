@@ -1316,7 +1316,7 @@ E.toggleSm = function (id, what) {
   if (what === "neg" && mcNegIn(l)) delete l._sm.negIn;   // point 279 : le moins sort de la pièce et passe devant
   else if (what === "neg") { l._sm.neg = !l._sm.neg; delete l._sm.negIn; if (l._sm.neg) l._sm.pos = false; }
   else if (what === "pos") { delete l._sm.negIn; l._sm.pos = !l._sm.pos; if (l._sm.pos) l._sm.neg = false; }
-  else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = 6; syncCardObg(l); }
+  else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = obgDefaut(l); syncCardObg(l); }
   reflow(l);
   E.refreshTexts(); fixDescription();
   drawProject(); saveToHistory();

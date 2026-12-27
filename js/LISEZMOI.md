@@ -531,3 +531,8 @@ Points 624 à 628 (27 décembre 2026), `FORMAT_RAW` inchangé.
 **625** : `moyenneTexte` (`journal-apprentissage.js`), choix gardé dans `tm_moyenne_glissante`.
 **626** : `_sm.negIn` vaut aussi pour la pièce M€ d'une boîte de production : le signe reste `_sm.psg`, seul le dessin change (`E.mcBoiteNegIn`).
 **627** : `E.tournures(texte)` (`description-auto.js`), appliqué à l'import et aux règles d'astérisque ; une nouvelle tournure s'ajoute là.
+
+Points 629 et 630 (27 décembre 2026), `FORMAT_RAW` inchangé.
+**629** : `misc/purification` (« Purification », 1056 × 360, 176 × 60 sur la carte), à côté de Projets standards ; reconnu à l'import (`IMPORT_ICONS`).
+**630** : fond rouge « autre joueur » de Vénus : même option que les autres icônes (`otherbg`, `obg`, `obgSize`), mais dessiné par `drawVenusBg`
+(`rendu.js`) pour suivre la jauge et le « V » ; épaisseur de départ `obgDefaut` (8 px, 6 ailleurs). Jamais dans l'encadré de prérequis.

@@ -521,7 +521,7 @@ function addBlock(th) {
     layer.params += " " + thisBlock.otherbg;
     layer.obg = false;
     // VP blank (fond VP) : épaisseur par défaut = 2, sinon 6
-    layer.obgSize = (thisBlock.src === "blank") ? 2 : 6;
+    layer.obgSize = (thisBlock.src === "blank") ? 2 : obgDefaut(layer);
   }
   if (blockDefaults[thisBlock.putUnder]) layer.params += " allpreset";
 

@@ -51,7 +51,8 @@ var MOTS_EN_PLUS = {
   venus: ["cran de Vénus", "crans de Vénus", "de Vénus"], ocean: ["Océan", "Océans", "d’Océan"],
   chairman: ["Président", "Présidents", "de Président"], party_leader: ["chef de parti", "chefs de parti", "de chef de parti"],
   delegate: ["délégué", "délégués", "de délégué"], generation: ["génération", "générations", "de génération"],
-  influence: ["point d’influence", "points d’influence", "d’influence"], standard_projects: ["projet standard", "projets standard", "de projet standard"]
+  influence: ["point d’influence", "points d’influence", "d’influence"], standard_projects: ["projet standard", "projets standard", "de projet standard"],
+  purification: ["projet standard Purification", "projets standards Purification", "de projet standard Purification"]
 };
 function motRes(s, c) {
   if (c === "tags" && CARD_RES[s] && RES_FR[s]) return RES_FR[s];   // badge Animal / Microbe en coût = la ressource sur la carte
@@ -115,7 +116,7 @@ function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && 
 var PS_FIN = "\u0002";
 var GP_BACK_RULE = "Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte";
 // Session 7, point 225 : symboles sans mot dans une phrase (jamais de nom interne écrit dans le texte).
-var NO_WORD = { plus_minus: 1, standard_projects: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
+var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
 function noWord(l) { return !!(l && l.type === "block" && (cat(l) === "parties" || (cat(l) !== "resources" && cat(l) !== "tiles" && NO_WORD[src(l)]))); }
 function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
 // Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
@@ -259,6 +260,7 @@ function clauseBase0(l, nOverride) {
   if (c === "misc" && s === "swap_arrows") return { imp: "Ne faites rien (cela ne compte pas comme passer)", inf: "ne rien faire (cela ne compte pas comme passer)" };
   // Audit des textes 5.5 : projet standard (la marque PS_FIN devient « , et gagnez … » ou la parenthèse acier / titane, voir finMax).
   if (c === "misc" && s === "standard_projects") return { imp: "Réalisez un projet standard, sauf Vente de brevets" + PS_FIN, inf: "réaliser un projet standard, sauf Vente de brevets" + PS_FIN };
+  if (c === "misc" && s === "purification") return { imp: "Réalisez le projet standard Purification", inf: "réaliser le projet standard Purification" };   // point 629
   // Audit des textes 5.7, 5.8, 5.9, 5.11 : symboles en gain (action ou corps).
   if (c === "misc" && s === "chairman") return { imp: "Devenez Président", inf: "devenir Président" };
   if (c === "misc" && s === "party_leader") return { imp: "Devenez chef d’un parti", inf: "devenir chef d’un parti" };
@@ -973,6 +975,8 @@ function rowText0(rw) {
       // Session 4, point 123 (Standard Technology) : « Après avoir payé le coût d’un projet standard, sauf Vente de brevets, … ».
       var spr = astRule(l0);
       trig = "Après avoir payé le coût d’un projet standard" + (spr && /BREVETS/.test(spr.rule) ? ", sauf Vente de brevets" : "");
+    } else if (s0 === "purification") {
+      trig = "Après avoir payé le coût du projet standard Purification";   // point 629
     } else if (s0 === "generation") {
       // Session 4, point 128 : « Gen : » = au début de chaque génération ; « Génération N : » = au début de la génération N.
       trig = genValue(l0) ? "Au début de la génération " + genValue(l0) : "Au début de chaque génération";
@@ -986,6 +990,7 @@ function rowText0(rw) {
         : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une tuile spéciale ou Cité est placée" : "Lorsqu’une tuile spéciale est placée";
       else trig = "Lorsque vous placez " + (pairNb && /^(ocean|greenery|greenery_no_O2|city)$/.test(s0) && !(l0._sm && l0._sm.sub) ? shortTile(l0) : tileNoun(l0, 1));
     }
+    else if (c0 === "globalparameters" && l0.obg) trig = "Lorsque " + gpNom(s0) + (l0._sm && l0._sm.neg ? " diminue" : " augmente");   // point 630 : fond rouge = n'importe quel joueur
     else if (c0 === "globalparameters") trig = "Lorsque vous " + (l0._sm && l0._sm.neg ? "diminuez " : "augmentez ") + gpNom(s0);
     // Audit des textes 13 (20 décembre) : carte seule = achat (phase de recherche) ; ×2 / ×3 = « si vous achetez 2 cartes » ;
     // signe moins = défausse (« … supplémentaire ») ; fond rouge ignoré ; carte bleue / verte = « active (bleue) » / « automatisée (verte) ».
