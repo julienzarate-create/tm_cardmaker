@@ -40,6 +40,9 @@ function blockIndex(id) {
 var TAGS = catalog(['tags']).map(function (s) { return s.split('/')[1]; });
 var ICONS = catalog(['tags', 'resources', 'tiles', 'globalparameters']);
 var BODY_ICONS = ICONS.concat(['misc/megacredit', 'misc/plus_minus', 'misc/milestone', 'misc/red_cross', 'misc/swap_arrows']);
+// Point 620 : éléments du site posés dans le corps d'une carte, proposés seulement à l'import d'une image (le générateur garde sa liste).
+var IMPORT_ICONS = BODY_ICONS.concat(['standard_projects', 'generation', 'award', 'steal', 'effet_papillon', 'influence', 'delegate', 'chairman', 'party_leader',
+  'checkmark', 'circle_checkmark', 'shield', 'first_player'].map(function (s) { return 'misc/' + s; }), catalog(['parties']));
 var SYMBOLS = ['-', '+', '/', ':', '*', '=', 'OR', 'arrow', 'X'];
 
 // ---------- Utilitaires ----------
@@ -133,8 +136,9 @@ function baseSchema() {
 }
 
 // ---------- Consigne (stable, mise en cache) ----------
+function ligneIcone(id) { return '- ' + id + (FR_NAMES[id] ? ' : ' + FR_NAMES[id] : ''); }
 function basePromptLines() {
-  var cat = BODY_ICONS.map(function (id) { return '- ' + id + (FR_NAMES[id] ? ' : ' + FR_NAMES[id] : ''); }).join('\n');
+  var cat = BODY_ICONS.map(ligneIcone).join('\n');
   var ex = DATA.examples.map(function (e) { return 'EN: ' + e[0] + '\nFR: ' + e[1]; }).join('\n\n');
   return [
     'You read ONE Terraforming Mars card from an image (a photo or a digital card, official or fan-made) and return its CONTENT as JSON matching the schema. A web app then rebuilds a brand new card from its own templates: never describe positions, sizes, fonts or colours.',
@@ -226,7 +230,7 @@ function buildSchema(opts) {
   P.description = { type: 'object', additionalProperties: false, required: ['source', 'fr', 'box', 'align'],
     properties: { source: { type: 'string' }, fr: { type: 'string' }, box: nullable(boxSchema()), align: { type: 'string', enum: ['left', 'center', 'right'] } } };
   var item = P.body.items.properties.items.items;
-  item.required = item.required.concat(['box', 'productionBox']); item.properties.box = nullable(boxSchema()); item.properties.productionBox = { type: 'integer' };   // point 526
+  item.required = item.required.concat(['box', 'productionBox']); item.properties.icon = { type: 'string', enum: IMPORT_ICONS.concat(['']) }; item.properties.box = nullable(boxSchema()); item.properties.productionBox = { type: 'integer' };   // point 526
   P.cardBox = boxSchema();
   // Points 547 et 567 : icônes sans équivalent dans le site, gardées à part (« Icônes à ajouter au site ») ; jamais posées sur la carte.
   // Points 85 et 86 (habillage 6) : toujours pas de champ « extensions » (icônes d'extension non lues).
@@ -264,6 +268,8 @@ function buildSystemPrompt(opts) {
     if (/^- ignored: /.test(l)) { out.push(IMPORT_IGNORED); return; }
     if (/^CLOSED ICON LIST/.test(l)) { IMPORT_POSITIONS.forEach(function (x) { out.push(x); }); out.push(''); }
     out.push(l);
+    // Point 620 : à la suite de l'en-tête, les éléments réservés aux rangées d'icônes (body).
+    if (/^CLOSED ICON LIST/.test(l)) IMPORT_ICONS.slice(BODY_ICONS.length).forEach(function (id) { out.push(ligneIcone(id) + ' [body only]'); });
   });
   return out.join('\n');
 }
@@ -564,7 +570,7 @@ function sanitize(f, opts) {
   // icône non reconnue n'est toujours pas posée sur la carte, mais elle est notée ici (nonReconnus), puis découpée par noterNonReconnus().
   function inconnue(quoi, zone, box, proche) {
     if (!imp || zone === 'extension' || /bandeau jaune|yellow banner|ic[oô]nes? d.extension/i.test(quoi)) return;
-    out.nonReconnus.push({ what: quoi, zone: UNKNOWN_ZONES.indexOf(zone) >= 0 ? zone : 'other', box: normBox(box), closest: BODY_ICONS.indexOf(proche) >= 0 ? proche : '' });
+    out.nonReconnus.push({ what: quoi, zone: UNKNOWN_ZONES.indexOf(zone) >= 0 ? zone : 'other', box: normBox(box), closest: IMPORT_ICONS.indexOf(proche) >= 0 ? proche : '' });
   }
   (Array.isArray(f.extensions) ? f.extensions : []).forEach(function (x) {
     if (x && typeof x === 'object') out.ignored.push({ what: String(x.what || x.icon || 'icône d’extension'), why: 'icône d’extension : non lue (point 85)' });
@@ -605,7 +611,7 @@ function sanitize(f, opts) {
       if (!it || typeof it !== 'object') return;
       var type = ['icon', 'symbol', 'number'].indexOf(it.type) >= 0 ? it.type : null;
       var value = String(it.value == null ? '' : it.value).trim(), box = normBox(it.box);
-      if (type === 'icon' && BODY_ICONS.indexOf(it.icon) < 0) {
+      if (type === 'icon' && (imp ? IMPORT_ICONS : BODY_ICONS).indexOf(it.icon) < 0) {
         // Point 86 : icône hors catalogue glissée dans une rangée : écartée en silence.
         out.ignored.push({ what: 'icône ' + (it.icon || '?'), why: 'absente du catalogue du site' });
         inconnue('icône ' + (it.icon || '?'), row.zone === 'effect' ? 'effect' : 'body', box);

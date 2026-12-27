@@ -514,3 +514,8 @@ départ). Elle n'hérite ni du cadrage ni de la lumière du brouillon.
 **614 à 616, 618** : `serie-conseils.js` : `b:wild`, `rs:offre`, `rs:moy`, bloc `colonies` (`co:*`, seulement avec l'extension Colonies) et solutions `plus:*`
 qui AJOUTENT un badge ou un prérequis. `tests/outils/reference-serie.js` compte aussi les colonies.
 **617** : une statistique ignorée compte comme réussie ; `note(M, true)` = sans rien ignorer. **619** : une seule fenêtre au départ (`#es-fenetre`).
+
+Points 620 et 621 (27 décembre 2026), `FORMAT_RAW` inchangé.
+**620** : `IMPORT_ICONS` (`import.js`) = `BODY_ICONS` + Projets standards, Génération, Récompense, Volez, Turmoil, partis, coches… : import d'image et rangées
+d'icônes seulement ; le générateur garde `BODY_ICONS`. Un nouvel élément « misc » doit y être ajouté pour être reconnu.
+**621** : `misc/standard_projects.png` redessiné (1056 × 492, mêmes proportions, `defW` et `defH` inchangés).
