@@ -1,0 +1,38 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "accepte": [
+   "data:image/png;",
+   [
+    "image"
+   ]
+  ],
+  "refuse": [
+   "data:image/png;",
+   [
+    "image",
+    "claude",
+    "image"
+   ],
+   true,
+   true,
+   true
+  ],
+  "sansCleClaude": [
+   "data:image/png;",
+   [
+    "image",
+    "chatgpt",
+    "image"
+   ]
+  ],
+  "toutRefuse": [
+   "ERREUR image refusée par le filtre de sécurité d’OpenAI (sans doute une personne réelle, ou une référence trop proche d’un personnage ou d’une marque protégés ; OpenAI ne garantit pas la ressemblance d’une personne réelle), même après un nouvel essai : reformule l’idée",
+   [
+    "image",
+    "claude",
+    "image"
+   ]
+  ]
+ }
+}

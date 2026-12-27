@@ -201,7 +201,8 @@
     REGLE_ARTICLE, REGLE_COULEUR,
     'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (90 caractères au plus en général : deux lignes sur la carte), qui a une voix, liée au titre et au dessin, sans point final.',
     'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
-    'Pour le dessin, tu es aussi directeur artistique : une idée claire, un seul sujet principal, lisible d’un coup d’œil sur une carte tenue en main ; un style graphique choisi pour CETTE carte. Le dessin ne montre jamais un personnage, une créature, un logo ou un vaisseau protégés, et sa description ne cite aucune œuvre, marque, studio ni artiste : même si le titre fait une référence, le dessin invente son propre sujet. Pas de texte ni d’icône de jeu dans le dessin.'
+    'Pour le dessin, tu es aussi directeur artistique : une idée claire, un seul sujet principal, lisible d’un coup d’œil sur une carte tenue en main ; un style graphique choisi pour CETTE carte. Le dessin ne montre jamais un personnage, une créature ou un vaisseau de FICTION protégés, et sa description ne cite aucune œuvre, studio ni artiste : si le titre y fait référence, le dessin invente un sujet original qui en garde l’esprit. Pas de texte ni d’icône de jeu dans le dessin, sauf le logo d’une marque nommée.',
+    IMAGE_VRAIS_NOMS, REFERENCES_FR
   ].join('\n');
   function ch() { return { type: 'string' }; }
   function objet(p) { return { type: 'object', additionalProperties: false, required: Object.keys(p), properties: p }; }
@@ -229,6 +230,8 @@
     if (!une) l.push('Les 4 associations sont RADICALEMENT différentes : ni le même angle, ni le même sujet dessiné, ni la même construction de titre.');
     if (o.illustration && !une) l.push('"origine.dessin" : juge l’illustration de la carte d’origine. "bon" = true seulement si elle est belle, lisible, et fait comprendre l’effet : le créateur pourra alors la garder. "avis" = une phrase. "titre" et "ambiance" = ceux qui vont le mieux avec CE dessin (mêmes règles que plus bas ; "titreGarde" et "ambianceGardee" = true si ce sont ceux d’origine), "synthese" = pourquoi garder ce dessin.');
     else l.push('"origine.dessin" : "bon" = false et textes vides.');
+    // Point 623 : deux propositions sur quatre à référence, les autres sobres.
+    if (!une) l.push('MÉLANGE : exactement 2 des 4 associations sont ICONIQUES À RÉFÉRENCE : le titre et l’ambiance (s’ils changent) et le dessin (s’il change) portent ensemble la même référence connue. Les 2 autres restent SOBRES : ni marque, ni célébrité, ni clin d’œil. ' + (o.titre ? TITRE_ICONIQUE : ''));
     if (o.titre) l.push('Titre : si le titre d’origine est déjà excellent (8 ou plus), ' + (une ? 'tu peux le garder' : 'garde-le dans la première association') + ' ("titreGarde" = true) ; ne le remplace que par nettement mieux.');
     else l.push('Titre : l’auteur garde son titre d’origine. Recopie-le dans chaque association ("titreGarde" = true) et construis l’ambiance et le dessin autour de lui.');
     if (o.ambiance) l.push('Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true).');

@@ -149,7 +149,8 @@
     "resources/power_heat = Énergie ou chaleur",
     "tiles/sp_neutronia = Neutronia",
     "tiles/sp_solar_farm = Ferme solaire",
-    "tiles/sp_energy_nexus = Nexus énergétique"
+    "tiles/sp_energy_nexus = Nexus énergétique",
+    "parties/empower = Émancipateurs"
    ]
   }
  }
