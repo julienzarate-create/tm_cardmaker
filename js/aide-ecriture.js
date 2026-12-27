@@ -827,23 +827,26 @@ function cardBrief(ct, kind) {
   if (kind !== 'f' && W.lockF.length) L.push('Textes d’ambiance gardés par l’auteur (🔒, prioritaires) : ' + W.lockF.join(' | '));
   return L.join('\n');
 }
+// Point 623 (27 décembre) : 4 titres iconiques à référence sur 10, les 6 autres gardent les angles sobres ci-dessous, en plus petit nombre.
 // Point 145 (14 décembre, validé par Julien) : 10 titres par série, répartis par angle (l'angle n'est jamais affiché) :
 // 3 proches de l'orientation de l'auteur, 2 sur ce que fait la carte, 2 imagés, 2 inventés / futuristes, 1 décalé.
 // Exemple validé (3 Cités groupées, orientation « mégalopole ») : Hyperpole, Métropolis, Ville-monde / Triple Cité,
 // Mains jointes / Essaim, Éclosion / Néo-Tharsis, Marsopole / Embouteillage martien.
 var TITLE_ANGLES = [
-  [3, 'proche', 'PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, du thème principal de la carte) : synonyme fort, variante, mot forgé sur la même racine'],
-  [2, 'effet', 'CE QUE FAIT LA CARTE : le titre dit l’effet principal (ex. 3 Cités groupées → « Triple Cité », « Mains jointes »)'],
-  [2, 'image', 'IMAGÉS : une métaphore ou une image forte (ex. « Essaim », « Éclosion »)'],
-  [2, 'invente', 'INVENTÉS / FUTURISTES : un mot inventé ou une évocation de Mars et du futur (ex. « Néo-Tharsis », « Marsopole »)'],
+  [2, 'proche', 'PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, du thème principal de la carte) : synonyme fort, variante, mot forgé sur la même racine'],
+  [4, 'reference', TITRE_ICONIQUE + 'Quatre références de domaines différents'],
+  [1, 'effet', 'CE QUE FAIT LA CARTE : le titre dit l’effet principal (ex. 3 Cités groupées → « Triple Cité », « Mains jointes »)'],
+  [1, 'image', 'IMAGÉS : une métaphore ou une image forte (ex. « Essaim », « Éclosion »)'],
+  [1, 'invente', 'INVENTÉS / FUTURISTES : un mot inventé ou une évocation de Mars et du futur (ex. « Néo-Tharsis », « Marsopole »)'],
   [1, 'decale', 'DÉCALÉ : un ton humoristique sobre et concret (ex. « Embouteillage martien »)']
 ];
 // Point 154 : sur une corporation, les propositions sont des NOMS DE MARQUE ou d'entreprise (mélange libre).
 var CORP_ANGLES = [
-  [3, 'invente', 'NOMS DE MARQUE INVENTÉS, courts et sonores (ex. « Aquanova », « Hydrion », « Ferrolux », « Titanor »)'],
+  [2, 'invente', 'NOMS DE MARQUE INVENTÉS, courts et sonores (ex. « Aquanova », « Hydrion », « Ferrolux », « Titanor »)'],
   [2, 'realiste', 'NOMS D’ENTREPRISE RÉALISTES (ex. « Source Mars », « Ondine Industries », « Consortium des Eaux »)'],
-  [2, 'guilde', 'NOMS D’ORGANISATION OU D’INDUSTRIE (guilde, consortium, république, coopérative… ex. « Guilde des Forgerons »)'],
-  [2, 'serieux', 'NOMS SÉRIEUX DE GROUPE INDUSTRIEL (ex. « Bluecore », style Teractor, Helion, Credicor)'],
+  [3, 'reference', 'NOMS À RÉFÉRENCE : une vraie marque ou entreprise connue en France, telle quelle ou détournée pour Mars (ex. du ton voulu, à ne pas recopier : « Le Crédit Agricole », « Uber Eats Bio »). ' + REFERENCES_FR],
+  [1, 'guilde', 'NOMS D’ORGANISATION OU D’INDUSTRIE (guilde, consortium, république, coopérative… ex. « Guilde des Forgerons »)'],
+  [1, 'serieux', 'NOMS SÉRIEUX DE GROUPE INDUSTRIEL (ex. « Bluecore », style Teractor, Helion, Credicor)'],
   [1, 'fun', 'UN NOM PLUS FUN, qui fait sourire tout en sonnant comme une vraie marque']
 ];
 function isCorp() { return /^corporation/.test((E.templateName && E.templateName()) || ''); }
@@ -855,20 +858,18 @@ function corpName(t) {
 }
 function titleAngles() { return isCorp() ? CORP_ANGLES : TITLE_ANGLES; }
 // Point 121 : une référence à un personnage, une créature ou une œuvre protégée devient une créature ORIGINALE détaillée.
-var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur cite un personnage, une créature, une mascotte ou une œuvre de marque (ex. un Pokémon, un héros de dessin animé), ' +
-  'ne la nomme JAMAIS dans "prompt" et ne reproduis pas son apparence exacte ni ses signes distinctifs (couleurs exactes, marques sur les joues, forme de queue, costume, logo). ' +
+// Point 623 : marques, produits, logos et personnes réels gardent leur nom (plan A) ; un refus d'OpenAI mène au plan B (drawOne).
+var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur ou le titre cite un personnage de FICTION, une créature, une mascotte ou une œuvre protégée (ex. un Pokémon, un héros de dessin animé, un monstre de film), ' +
+  'ne la nomme JAMAIS dans "prompt" et ne reproduis pas son apparence exacte ni ses signes distinctifs (couleurs exactes, marques sur les joues, forme de queue, costume). ' +
   'Invente à la place une créature ou un personnage ORIGINAL qui en garde l’esprit, décrit en détail : animal réel d’inspiration (ex. écureuil, chinchilla), morphologie, ' +
   'couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor. ' +
-  // Point 310 (18 décembre) : une PERSONNE RÉELLE nommée par l'auteur garde son nom (le générateur d'images décide ; en cas de refus,
-  // le site relance une fois sans le nom). Les personnages de fiction protégés restent remplacés (règle ci-dessus).
-  'PERSONNES RÉELLES : si l’idée de l’auteur nomme une personne réelle (ex. une personnalité publique), garde son NOM tel quel dans CHAQUE idée, en français dans "fr" ' +
-  'et en anglais dans "prompt" (ex. « Barack Obama giving a speech under a dome »), sans le remplacer par « un dirigeant » ou « un orateur ». ' +
-  'Cette exception ne vaut que pour les personnes réelles, jamais pour un personnage de fiction, une mascotte ou une marque.';
+  IMAGE_VRAIS_NOMS + 'Si l’idée de l’auteur nomme une personne réelle, son nom est dans CHAQUE idée. Un personnage de fiction ou une mascotte n’est jamais nommé.';
+var NOMS_IMAGE = 'sans nom de jeu, d’auteur ni d’artiste (une vraie marque ou une personne réelle seulement pour une idée à référence ou demandée par l’auteur), sans texte écrit dans l’image, sauf le logo d’une marque nommée';
 var SYS = [
   'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
   '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars.',
   'TITRES : des titres ICONIQUES, faciles à retenir et compréhensibles tout de suite : UN mot fort, ou DEUX au maximum (jamais un assemblage',
-  'technique ou obscur, jamais une référence réelle lointaine). Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration',
+  'technique ou obscur, jamais une référence que personne ne reconnaît) ; un titre à référence peut aller jusqu’à quatre mots courts. Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration',
   'et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan).',
   'Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les 10 titres d’une série sont TOUS différents',
   '(pas 10 variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_ARTICLE, REGLE_COULEUR,
@@ -878,7 +879,8 @@ var SYS = [
   'jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur.',
   'Exemples validés pour 3 Cités collées, −2 énergie, +3 M€ : « Trois villes, un seul réseau électrique, et un seul embouteillage » ;',
   '« Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ».',
-  'Un clin d’œil à la science-fiction ou à la culture populaire reste possible s’il colle à un élément concret de la carte.',
+  'Un texte d’ambiance écrit pour un titre à référence prolonge cette référence. Dans une série de 10 textes d’ambiance, environ 4 font un clin d’œil à une référence connue qui colle à un élément concret de la carte, les autres restent sobres.',
+  REFERENCES_FR,
   'Respecte le lexique des ressources donné avec la fiche.',
   'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
   '(nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
@@ -889,7 +891,7 @@ var SYS_IMG = [
   'Tu aides un auteur de cartes de jeu de société à imaginer les illustrations de ses cartes, en français.',
   'Le décor, la lumière et la palette suivent le SUJET de la carte (Terre, campagne, mer, ville, laboratoire, usine, espace, autre planète, intérieur…) :',
   'une planète rouge ou un sol martien seulement si le sujet l’appelle vraiment, jamais par défaut.',
-  'Ne reprends jamais un nom de jeu, de marque, d’auteur ni d’artiste.',
+  'Ne reprends jamais un nom de jeu, d’auteur ni d’artiste.',
   REF_RULE_FR
 ].join(' ');
 var SCHEMAS = {
@@ -930,7 +932,7 @@ function ask(kind, ct, extra, around, one) {
   } else if (kind === 't') {
     var ang = extra || titleAngles(), corp = isCorp(), quoi = corp ? 'noms de corporation' : 'titres';
     if (!ideeAuteur()) b += 'Pas d’idée de l’auteur : l’angle « proches » part du thème principal de la carte.\n';
-    if (one) { var a1 = ang[Math.floor(Math.random() * ang.length)]; b += 'Propose exactement 1 ' + (corp ? 'nom de corporation' : 'titre') + ', selon cet angle : ' + a1[2] + '.\n' + IDEA_RULE; }
+    if (one) { var tir = [].concat.apply([], ang.map(function (a) { return Array(a[0]).fill(a); })), a1 = tir[Math.floor(Math.random() * tir.length)]; b += 'Propose exactement 1 ' + (corp ? 'nom de corporation' : 'titre') + ', selon cet angle : ' + a1[2] + '.\n' + IDEA_RULE; }
     else b += 'Propose exactement 10 ' + quoi + ', répartis par angle, dans cet ordre :\n' + ang.map(function (a) { return '- ' + a[0] + ' × ' + a[2] + ' (angle « ' + a[1] + ' »)'; }).join('\n') + '\n' + IDEA_RULE;
     var seenT = dejaVus('t'); if (seenT.length) b += '\nDéjà proposés : n’en reprends AUCUN et trouve d’autres mots : ' + seenT.join(' ; ');
     b += '\n' + regleAmbiance(ct, one);
@@ -1914,16 +1916,19 @@ var ART_RULES = 'Card illustration, iconic: one clear main subject with a readab
   'Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); ' +
   'nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
   'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, ' +
-  'never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. ' +
+  'never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no card frame, no border; no logo either, except the logo of a real brand explicitly named in the description. ' +
+  'A real person named in the description is painted as a dignified, stylised illustration, never as a realistic photograph. ' +
   'No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. ' +
   // Point 149 (Julien) : contraste fort, lumière dirigée, fond simple mais souple (pas de « peu de détails » ni de « cadrage serré »).
   'Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. ' +
   'Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it).';
 // Point 14 : consigne commune des idées d'images (Claude).
-function iconicRule(nb) {
+// sansMelange : l'auteur a écrit lui-même ce qu'il veut voir, aucune référence n'est ajoutée d'office.
+function iconicRule(nb, sansMelange) {
   return 'Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) ' +
     'et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). ' +
-    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit. Jamais de texte ni de chiffre dans l’image. ' +
+    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit. Jamais de texte ni de chiffre dans l’image (sauf le logo d’une marque nommée). ' +
+    (sansMelange ? '' : melangeImages(nb, 'idées')) +
     (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
       : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +
     'Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
@@ -1934,7 +1939,7 @@ function iconicRule(nb) {
 // Idées ET styles libres (E2, E3). garder = scènes déjà trouvées, à redessiner dans d'autres styles.
 var STYLE_LIBRE = '"style" = le nom du style en français (2 à 5 mots). "styleConsigne" = la consigne de style EN ANGLAIS pour le générateur d’images (15 à 35 mots : technique, matière, trait, lumière, palette). ' +
   'Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). ' +
-  'Jamais le nom d’un artiste, d’un studio, d’une marque ou d’une œuvre dans la consigne. ';
+  'Jamais le nom d’un artiste, d’un studio, d’une marque ou d’une œuvre dans la consigne de style. ';
 function ideesStyles(ct, nb, idees, styles, garder, consigne) {
   var dejI = (idees || []).filter(Boolean).slice(-16), dejS = (styles || []).filter(Boolean).slice(-24);
   var txt;
@@ -1949,7 +1954,7 @@ function ideesStyles(ct, nb, idees, styles, garder, consigne) {
   if (dejI.length && !garder) txt += 'Ces idées ont DÉJÀ été proposées pour cette carte : n’en reprends AUCUNE, ni la même scène ni le même sujet principal, trouve des angles neufs : ' + dejI.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ';
   if (dejS.length) txt += 'Styles déjà utilisés pour cette carte, à ne pas reprendre (sauf pouce vert) : ' + dejS.map(TMPouces.stylePourIA).join(', ') + '. ';
   var pouces = TMPouces.consigne(['i']); if (pouces) txt += '\n' + pouces;   // point 535
-  txt += '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image, sans parler du style. ';
+  txt += '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, ' + NOMS_IMAGE + ', sans parler du style. ';
   // Point 536 : trois styles tirés au sort pour chaque image, l'IA prend le meilleur des trois. Avec une consigne, elle reste libre.
   var styles = consigne ? null : TMPouces.tirage(nb);
   txt += styles ? '\n' + styles.consigne('style', 'dessin') : STYLE_LIBRE;
@@ -1966,24 +1971,29 @@ function ideesStyles(ct, nb, idees, styles, garder, consigne) {
 // Point 121 : image refusée par le filtre de sécurité d'OpenAI (souvent une référence à un personnage de marque) :
 // message clair en français, et UNE seule relance par image, avec une description réécrite par Claude encore plus
 // éloignée de la référence (jamais de boucle).
-function isSafetyMsg(m) { return /safety|moderation|content[_ ]?policy|rejected|not allowed|inappropriate|violat/i.test(String(m || '')); }
+function isSafetyMsg(m) { return /safety|moderation|copyright|trademark|likeness|public figure|content[_ ]?policy|rejected|not allowed|inappropriate|violat/i.test(String(m || '')); }
 var SAFETY_FR = 'image refusée par le filtre de sécurité d’OpenAI (sans doute une personne réelle, ou une référence trop proche d’un personnage ou d’une marque protégés ; OpenAI ne garantit pas la ressemblance d’une personne réelle)';
+// Point 623, plan B : la même scène sans aucun vrai nom, tirée automatiquement de la description refusée. Claude l'écrit ; sans clé Claude
+// (ou s'il échoue), ChatGPT, dont la clé est forcément là puisque c'est OpenAI qui dessine.
 function rewriteSafe(prompt) {
-  var txt = 'Le générateur d’images a REFUSÉ cette description (filtre de sécurité), sans doute parce qu’elle évoque une personne réelle, un personnage, une créature ou une marque protégés : « ' + prompt + ' ». ' +
-    'Réécris-la pour qu’elle passe : garde le même sujet, le même décor, le même style et les mêmes consignes de cadrage, mais retire TOUT nom de personne réelle ' +
-    '(remplacé par une personne anonyme décrite par son rôle, sa tenue et son attitude, sans chercher de ressemblance) et remplace toute référence de fiction par une créature ou un personnage ' +
-    'entièrement ORIGINAL décrit en détail (animal réel d’inspiration, morphologie, couleurs, yeux, oreilles, queue, attitude, effets), encore plus éloigné de la référence, ' +
-    'sans aucun nom propre ni signe distinctif. Donne exactement 1 idée : "fr" = l’idée en 6 à 12 mots en français, "prompt" = la description complète EN ANGLAIS.';
-  return callClaude('i', txt).then(function (o) {
-    var x = (o.j.ideas || [])[0]; if (!x || !x.prompt) throw new Error('pas de réécriture');
-    return String(x.prompt);
+  var txt = 'PLAN B. Le générateur d’images a REFUSÉ cette description (filtre de sécurité ou droits d’auteur), sans doute parce qu’elle nomme une personne, une marque, un logo, un personnage ou une créature protégés : « ' + prompt + ' ». ' +
+    'Réécris-la pour qu’elle passe : garde le même concept, le même sujet, le même décor, le même style et les mêmes consignes de cadrage, mais retire TOUT nom propre (la règle « vrais noms » ne vaut plus ici). ' +
+    'Personne réelle : une personne anonyme décrite par son rôle, sa tenue et son attitude, sans chercher de ressemblance. Marque ou produit : un objet du même genre décrit par sa forme générale et sa matière, avec un logo de marque INVENTÉ, abstrait et sans lettres ' +
+    '(ex. « Elon Musk sur un Cybertruck avec le logo SpaceX » devient « un homme d’affaires sur une voiture cubique métallique, avec un logo de marque inventé »). ' +
+    'Référence de fiction : une créature ou un personnage entièrement ORIGINAL décrit en détail (animal réel d’inspiration, morphologie, couleurs, yeux, oreilles, queue, attitude, effets), encore plus éloigné de la référence, ' +
+    'sans signe distinctif. Donne exactement 1 idée : "fr" = l’idée en 6 à 12 mots en français, "prompt" = la description complète EN ANGLAIS.';
+  function lire(j) { var x = (j.ideas || [])[0]; if (!x || !x.prompt) throw new Error('pas de réécriture'); return String(x.prompt); }
+  return callClaude('i', txt).then(function (o) { return lire(o.j); }).catch(function (e) {
+    console.warn('[TM] plan B par ChatGPT :', e);
+    return TMAvisGPT.appelerJson(SYS_IMG, [{ type: 'text', text: txt }], SCHEMAS.i, 'plan_b', 'associations').then(lire);
   });
 }
+// Plan A : la description telle quelle. Refus (ou réponse sans image) : UN seul nouvel essai, avec le plan B.
 function drawOne(key, prompt, size, opts) {
   return drawOne0(key, prompt, size, opts).catch(function (e) {
-    if (!(e && e.safety) || (opts && opts.noRetry)) throw e;
+    if (!(e && (e.safety || e.vide)) || (opts && opts.noRetry)) throw e;
     var o2 = {}; for (var k in (opts || {})) o2[k] = opts[k]; o2.noRetry = true;
-    if (typeof wst === 'function') wst('Image refusée par OpenAI (personne réelle ou référence protégée) : nouvel essai sans le nom, avec une description plus originale…');
+    if (typeof wst === 'function') wst('OpenAI n’a pas voulu dessiner un vrai nom ou une référence protégée : nouvel essai automatique avec une version inventée…');
     return rewriteSafe(prompt).then(function (p2) { return drawOne0(key, p2, size, o2); }, function () { throw e; })
       .catch(function (e2) { throw (e2 && e2.safety) ? new Error(SAFETY_FR + ', même après un nouvel essai : reformule l’idée') : e2; });
   });
@@ -2018,10 +2028,10 @@ function drawOne0(key, prompt, size, opts) {
     var d0 = (r.d.data || [])[0] || {};
     if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne(q || 'medium') || TMCost.DEFAUT.images);   // point 267 : prix de la qualité réellement demandée
     var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
-    if (!u) throw new Error('réponse sans image');
+    if (!u) { var ve = new Error('réponse sans image'); ve.vide = true; throw ve; }
     return opts && opts.transparent ? detourer(u) : u;
   }).catch(function (e) {
-    if (e && (e.safety || e.stopSerie || e.status)) throw e;   // point 299 : erreur d’API déjà en français, code gardé
+    if (e && (e.safety || e.vide || e.stopSerie || e.status)) throw e;   // point 299 : erreur d’API déjà en français, code gardé
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'connexion impossible à OpenAI';
     throw new Error(m);
@@ -2263,7 +2273,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, NOMS_IMAGE: NOMS_IMAGE, iconicRule: iconicRule, rewriteSafe: rewriteSafe, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, artRatio: artRatio, tailleRatio: tailleRatio, tailleClassique: tailleClassique, tailleRefusee: tailleRefusee, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {

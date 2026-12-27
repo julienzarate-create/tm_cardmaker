@@ -1,0 +1,40 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "fictionToujoursOriginale": true,
+  "images": [
+   "MÉLANGE : exactement 2 des 4 idées sont ICONIQUES À RÉFÉRENCE ",
+   "MÉLANGE : exactement 1 des 2 idées sont ICONIQUES À RÉFÉRENCE ",
+   ""
+  ],
+  "logoPermis": true,
+  "messageDeLAuteur": "",
+  "titres": [
+   [
+    2,
+    "proche"
+   ],
+   [
+    4,
+    "reference"
+   ],
+   [
+    1,
+    "effet"
+   ],
+   [
+    1,
+    "image"
+   ],
+   [
+    1,
+    "invente"
+   ],
+   [
+    1,
+    "decale"
+   ]
+  ],
+  "total": 10
+ }
+}

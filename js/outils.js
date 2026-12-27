@@ -15,6 +15,24 @@ var REGLE_COULEUR = 'COULEUR ET TITRE : une carte VERTE ou BLEUE reste en jeu ; 
   'Une carte ROUGE (événement) se joue une fois : son titre nomme un événement ou une action ponctuelle (« Ferraille à vendre », « Pluie de comètes »).';
 var REGLE_ARTICLE = 'ARTICLE : un titre ne commence PAS par un article (Le, La, Les, L’, Un, Une, Des) : « Moulin à carbone », « Dunes », « Orage », et non « Le moulin à carbone », « Les dunes », « L’orage ». ' +
   'Seule exception : le titre reprend tel quel le nom d’une œuvre ou d’un lieu, ou une expression figée, qui perdrait son sens sans son article (« Les bronzés font du ski », « Le Caire ») : alors "reference" = true. Dans tous les autres cas "reference" = false.';
+// Point 623 (27 décembre) : propositions « iconiques » : références connues d'un joueur français, vrais noms permis. Une partie seulement
+// des propositions : le reste garde le style sobre.
+var REFERENCES_FR = 'RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconnaît tout de suite : marques françaises ou très présentes en France, films, séries, chansons, publicités et expressions connus en France, mèmes Internet, ' +
+  'personnalités et figures historiques, grands projets scientifiques. Jamais une référence obscure, ni une marque ou une célébrité étrangère peu connue en France ; dans le doute, prends plus connu. ' +
+  'La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait. ';
+var TITRE_ICONIQUE = 'TITRE ICONIQUE À RÉFÉRENCE : un jeu de mots ou une référence connue, avec le VRAI nom de la marque, de l’œuvre ou de la personne si c’est plus fort (exemples du ton voulu, à ne pas recopier : « Dyson Atmos’Air », ' +
+  '« Uber Eats Bio », « Projet Oppenheimer », « Concession Tesla », « Parasite Xénomorphe »). 1 à 4 mots, 22 caractères au plus si possible, espaces compris. ' + REFERENCES_FR;
+// Images, plan A : le vrai nom part tel quel à OpenAI. S'il est refusé, drawOne (aide-ecriture.js) passe seul au plan B, sans aucun nom.
+var IMAGE_VRAIS_NOMS = 'VRAIS NOMS : une marque, un produit, un logo, un lieu ou une personne RÉELS, cités par l’auteur ou par le titre, ou choisis par toi pour une idée à référence, gardent leur vrai nom, en français dans l’idée et en anglais ' +
+  'dans la description de la scène (ex. « Elon Musk standing on a Tesla Cybertruck, SpaceX logo on the door »), sans les remplacer par « un dirigeant » ou « une marque » : si le générateur d’images refuse, le site relance seul une version sans nom. ' +
+  'Une personne réelle est montrée avec respect, jamais ridiculisée ni dans une situation dégradante. ';
+// k idées à référence sur nb ; nb = 1 : seulement si la référence s'impose.
+function melangeImages(nb, mot) {
+  var k = Math.floor(nb / 2);
+  return (nb > 1 ? 'MÉLANGE : exactement ' + k + ' des ' + nb + ' ' + mot + ' sont ICONIQUES À RÉFÉRENCE : l’image montre une référence connue (marque, produit, personnalité, scène culte évoquée) qui fait comprendre l’effet. ' +
+    'Si le titre de la carte fait déjà une référence, l’image colle exactement à celle-là. Les autres restent SOBRES : ni marque, ni célébrité, ni clin d’œil. '
+    : 'Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cet effet, ou bien une scène sobre. ') + REFERENCES_FR;
+}
 function sansArticle(titre, reference) {
   var t = String(titre || '').trim(); if (reference) return t;
   var r = t.replace(/^(?:(?:les?|la|une?|des)\s+|l\s*['’]\s*)(?=\S)/i, '');

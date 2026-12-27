@@ -850,7 +850,7 @@
   var DECRIRE = 'Tu regardes le brouillon d’une illustration de carte de jeu de société. Décris-le pour qu’un illustrateur en peigne une NOUVELLE version, plus belle, sans voir le brouillon. ' +
     '"scene" : EN ANGLAIS, 40 à 80 mots : le sujet principal (ce que c’est, ce qu’il fait, ses traits distinctifs), le décor en quelques mots seulement, la lumière et les 3 ou 4 couleurs dominantes. ' +
     'Garde l’idée, pas les défauts : ne parle ni des maladresses du dessin, ni des petits objets sans importance, ni des détails de l’arrière-plan. "style" : EN ANGLAIS, le style de dessin en 3 à 10 mots (technique, trait, rendu). ' +
-    'Aucun nom de jeu, de marque, d’artiste ni de personnage connu, aucun texte écrit dans l’image.';
+    'Aucun nom de jeu, d’artiste ni de personnage de fiction ; une marque ou une personne réelle seulement si l’idée de départ la nomme. Aucun texte écrit dans l’image, sauf le logo de cette marque.';
   var DECRIRE_SCHEMA = { type: 'object', additionalProperties: false, required: ['scene', 'style'], properties: { scene: { type: 'string' }, style: { type: 'string' } } };
   // Rend { scene, style }, ou null si Claude n'est pas joignable.
   function decrire(it) {
@@ -1152,7 +1152,7 @@
     if (!silencieux) occupe(true, 'Claude cherche 4 façons de suggérer l’effet de la carte…');
     var txt = 'Propose 4 façons TRÈS différentes de suggérer l’effet de cette carte en image : 4 « messages » à faire passer, chacun avec une scène différente. ' + a.iconicRule(4) +
       '"fr" = le message en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
-      'sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
+      '' + a.NOMS_IMAGE + '.';
     return a.callClaude('i', a.ask('i', ct, txt)).then(function (o) {
       var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; }).slice(0, 4);
       if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
@@ -1233,8 +1233,8 @@
     var txt = 'Propose exactement ' + nb + ' idée' + (nb > 1 ? 's' : '') + ' d’image ' + (nb > 1 ? 'TRÈS différentes les unes des autres : sujet principal, lieu, cadrage, point de vue, moment et composition changent d’une idée à l’autre (pas la même scène vue autrement). ' : 'COMPLÈTEMENT nouvelle. ') +
       (base ? 'Toutes restent dans l’esprit de cette description de l’auteur : « ' + (base.fr || base.prompt) + ' ». ' : 'Elles illustrent cette carte. ') +
       (eviter ? 'Surtout PAS cette scène déjà dessinée (ni son sujet, ni sa composition) : « ' + eviter + ' ». ' : '') +
-      a.iconicRule(nb) + '"fr" = l’idée en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés, cadrage), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
-      'sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
+      a.iconicRule(nb, !!base) + '"fr" = l’idée en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés, cadrage), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
+      '' + a.NOMS_IMAGE + '.';
     return a.callClaude('i', a.ask('i', ct, txt)).then(function (o) {
       var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; }).slice(0, nb);
       if (!l.length) throw new Error('vide');
@@ -1336,7 +1336,9 @@
       // Style inconnu (image importée ou ancienne image) : l'image elle-même sert de référence de style.
       var p = mi.prompt + '. ' + regles() + ' Use the attached image ONLY as a style reference (colour palette, brushwork, rendering, mood, line work): keep exactly the same art style, but do not copy its subject, characters, objects or composition; draw a completely different scene.';
       return serie(1, 'OpenAI dessine une image complètement différente dans le style de l’image affichée (20 secondes)…',
-        function () { return blobDe(base.url).then(function (b) { return editer(key, base, p, { image: b, q: qualite() }); }); },
+        function () { return blobDe(base.url).then(function (b) {
+          return editer(key, base, p, { image: b, q: qualite() }).catch(function (e) { if (!e.safety) throw e; return a.rewriteSafe(p).then(function (p2) { return editer(key, base, p2, { image: b, q: qualite() }); }); });   // point 623
+        }); },
         function () { return { fr: mi.fr + ' (variante d’idée)', prompt: p, style: base.style, styles: base.styles, importe: base.importe, styleLib: base.importe ? 'Style de l’image importée' : base.styleLib }; }, null, qualite());
     }, function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
@@ -1443,7 +1445,7 @@
   function erreurOai(r) {
     var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
     // Point 299 : phrase claire + message d'origine + code ; 429 « plus de crédit » distinct de 429 « trop de demandes ».
-    if (r.res.status !== 401 && r.res.status !== 429 && A().isSafetyMsg && A().isSafetyMsg(m)) { var se = new Error(A().SAFETY_FR); se.status = r.res.status; return se; }   // point 121
+    if (r.res.status !== 401 && r.res.status !== 429 && A().isSafetyMsg && A().isSafetyMsg(m)) { var se = new Error(A().SAFETY_FR); se.status = r.res.status; se.safety = true; return se; }   // point 121
     return TMErreurApi.erreur('openai', r.res.status, r.d);
   }
   // Point 591 : une image plus ancienne n'a pas les proportions de la zone d'illustration : c'est sa partie visible sur la carte qui part,

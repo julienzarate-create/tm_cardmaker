@@ -519,3 +519,9 @@ Points 620 et 621 (27 décembre 2026), `FORMAT_RAW` inchangé.
 **620** : `IMPORT_ICONS` (`import.js`) = `BODY_ICONS` + Projets standards, Génération, Récompense, Volez, Turmoil, partis, coches… : import d'image et rangées
 d'icônes seulement ; le générateur garde `BODY_ICONS`. Un nouvel élément « misc » doit y être ajouté pour être reconnu.
 **621** : `misc/standard_projects.png` redessiné (1056 × 492, mêmes proportions, `defW` et `defH` inchangés).
+
+Point 623 (27 décembre 2026), `FORMAT_RAW` inchangé. Règles communes dans `outils.js` : `REFERENCES_FR`, `TITRE_ICONIQUE`, `IMAGE_VRAIS_NOMS`, `melangeImages`.
+**Titres** : 4 à référence sur 10 (3 sur une corporation), les autres sobres. **Images** : 2 sur 4 ; jamais ajoutées d'office quand Julien a écrit son message
+(`iconicRule(nb, true)`). « Optimiser cette carte » : 2 associations sur 4. Le générateur de cartes garde ses règles (jamais de visage réel).
+**Plan A / plan B** : `drawOne` envoie le vrai nom ; refus d'OpenAI = `rewriteSafe` (Claude, sinon ChatGPT) retire tous les noms, puis UN seul nouvel essai.
+Personnage de fiction protégé : jamais nommé ni reproduit, même en plan A. Personne réelle : illustration, jamais une fausse photo.
