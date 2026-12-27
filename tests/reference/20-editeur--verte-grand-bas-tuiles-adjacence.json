@@ -4,7 +4,8 @@
   "calques": [
    {
     "calque": {
-     "_bodyF": 0.9,
+     "_amb": 1,
+     "_bodyF": 0.8,
      "_ergoVP": false,
      "_t28": 1,
      "color": "#ffffff",
@@ -138,7 +139,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 896
+     "y": 872
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -156,7 +157,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -178,7 +179,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -188,7 +189,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
      "_auto": true,
-     "_ax": 88,
+     "_ax": 90,
      "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -201,18 +202,18 @@
       "o": 1797000000007001,
       "row": "pos"
      },
-     "_sw": 94,
+     "_sw": 84,
      "_tileSrc": "city",
      "_uid": "umxj3ei32931ez",
      "element": "tiles/city",
-     "height": 109,
+     "height": 97,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 94,
-     "x": 88,
+     "width": 84,
+     "x": 90,
      "y": 629
     },
     "id": "dragdropdiv9",
@@ -234,7 +235,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 176,
+     "x": 168,
      "y": 617
     },
     "id": "dragdropdiv10",
@@ -246,7 +247,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 261,
+     "_ax": 265,
      "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -259,18 +260,18 @@
       "o": 1797000000021002,
       "row": "pos"
      },
-     "_sw": 94,
+     "_sw": 84,
      "_tileSrc": "sp_mining_area",
      "_uid": "umxj3ei3g367k8",
      "element": "tiles/sp_mining_area",
-     "height": 109,
+     "height": 97,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 94,
-     "x": 261,
+     "width": 84,
+     "x": 265,
      "y": 629
     },
     "id": "dragdropdiv11",
@@ -292,7 +293,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 349,
+     "x": 343,
      "y": 617
     },
     "id": "dragdropdiv12",
@@ -303,8 +304,8 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 427,
-     "_ay": 649,
+     "_ax": 438,
+     "_ay": 647,
      "_defH": 78,
      "_defW": 78,
      "_hidePresetMenu": true,
@@ -315,17 +316,17 @@
       "o": 1797000000035003,
       "row": "pos"
      },
-     "_sw": 70,
+     "_sw": 62,
      "element": "resources/steel",
-     "height": 70,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 70,
-     "x": 427,
-     "y": 649
+     "width": 62,
+     "x": 438,
+     "y": 647
     },
     "id": "dragdropdiv13",
     "nom": "Acier"
@@ -335,7 +336,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.865424430641822,
      "_auto": true,
-     "_ax": 538,
+     "_ax": 558,
      "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -348,17 +349,17 @@
       "o": 1797000000042004,
       "row": "pos"
      },
-     "_sw": 202,
+     "_sw": 180,
      "_tileSrc": "ocean",
      "element": "tiles/ocean",
-     "height": 109,
+     "height": 97,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 202,
-     "x": 538,
+     "width": 180,
+     "x": 558,
      "y": 629
     },
     "id": "dragdropdiv14",
@@ -370,8 +371,8 @@
      "_ar": 0.8661087866108786,
      "_astRule": "SANS AUGMENTER L’OXYGÈNE",
      "_auto": true,
-     "_ax": 352,
-     "_ay": 752,
+     "_ax": 357,
+     "_ay": 740,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_defH": 121,
@@ -383,19 +384,19 @@
       "o": 1797000000049005,
       "row": "pos"
      },
-     "_sw": 94,
+     "_sw": 84,
      "_tileSrc": "greenery_no_O2",
      "_uid": "umxj3ei48ks5mq",
      "element": "tiles/greenery_no_O2",
-     "height": 109,
+     "height": 97,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 94,
-     "x": 352,
-     "y": 752
+     "width": 84,
+     "x": 357,
+     "y": 740
     },
     "id": "dragdropdiv15",
     "nom": "Forêt sans O₂"
@@ -416,8 +417,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 440,
-     "y": 740
+     "x": 435,
+     "y": 728
     },
     "id": "dragdropdiv16",
     "nom": "Astérisque"
@@ -427,6 +428,8 @@
    "calcul": {
     "adjusted": 51.92,
     "big": 0.12,
+    "bigPerso": false,
+    "bigTier": "b30",
     "cost": 49,
     "count": 0,
     "delta": -31,

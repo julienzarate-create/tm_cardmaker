@@ -6,11 +6,12 @@
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": 16,
+       "b": 18,
        "t": 140,
        "tpl": "blue_normal"
       },
@@ -122,7 +123,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 814
+      "y": 816
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -138,23 +139,23 @@
        "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|28|4|Pagella|normal|normal|501|0",
        "lines": [
         {
-         "by": 891,
+         "by": 886,
          "cx": 382,
          "t": "Ajoutez 2 flotteurs sur"
         },
         {
-         "by": 923,
+         "by": 918,
          "cx": 382,
          "t": "N’IMPORTE QUELLE"
         },
         {
-         "by": 955,
+         "by": 950,
          "cx": 367,
          "t": "CARTE JOVIENNE."
         }
        ],
        "x0": 245,
-       "y0": 891
+       "y0": 886
       },
       "_frame": {
        "dy": -3,
@@ -177,7 +178,7 @@
       "weight": "normal",
       "width": 501,
       "x": 245,
-      "y": 880
+      "y": 879
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -266,8 +267,8 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 156,
-      "y": 1012
+      "x": 155,
+      "y": 1007
      },
      "id": "dragdropdiv9",
      "nom": "Ligne d’ambiance"
@@ -292,9 +293,9 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 484,
-      "x": 322,
-      "y": 1037
+      "width": 482,
+      "x": 321,
+      "y": 1035
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’ambiance"
@@ -487,7 +488,7 @@
       "_ar": 1,
       "_auto": false,
       "_ax": 131,
-      "_ay": 823,
+      "_ay": 822,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -513,7 +514,7 @@
       "type": "block",
       "width": 94,
       "x": 131,
-      "y": 823
+      "y": 822
      },
      "id": "dragdropdiv19",
      "nom": "Flotteur"
@@ -559,6 +560,8 @@
    "equilibrage": {
     "calcul": {
      "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
      "cost": 17,
      "count": 0,
      "ecart": -1,

@@ -3,34 +3,35 @@
  "resultat": {
   "colle": [
    "illustration déposée",
-   76,
-   150,
-   675,
-   506,
+   27,
+   125,
+   743,
+   557,
    0,
    0,
    800,
    600,
-   356,
+   323,
    "Bonne"
   ],
   "depose": [
    "illustration déposée",
-   76,
-   178,
-   675,
-   450,
+   27,
+   155,
+   743,
+   496,
    0,
    0,
    1536,
    1024,
-   683,
+   619,
    "Bonne"
   ],
   "fin": {
    "calques": [
     {
      "calque": {
+      "_amb": 1,
       "_bodyF": 1,
       "_ergoVP": false,
       "_t28": 1,
@@ -47,18 +48,18 @@
      "calque": {
       "_art": true,
       "_cadreAuto": [
-       76,
-       150,
-       675,
-       506
+       27,
+       125,
+       743,
+       557
       ],
       "_lum": {
        "c": 20,
-       "l": 15
+       "l": 9
       },
       "alpha": 100,
       "filename": "illustration déposée",
-      "height": 506,
+      "height": 557,
       "iNum": 1,
       "params": "allimages clipimages",
       "sheight": 600,
@@ -66,9 +67,9 @@
       "sx": 0,
       "sy": 0,
       "type": "userFile",
-      "width": 675,
-      "x": 76,
-      "y": 150
+      "width": 743,
+      "x": 27,
+      "y": 125
      },
      "id": "dragdropdiv10",
      "nom": "Local:illustration déposée"
@@ -192,7 +193,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 830
+      "y": 827
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -210,7 +211,7 @@
       "type": "line",
       "width": 2,
       "x": 254,
-      "y": 1012
+      "y": 1007
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -232,7 +233,7 @@
       "weight": "bold",
       "width": 664,
       "x": 413,
-      "y": 1037
+      "y": 1035
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -242,6 +243,8 @@
     "calcul": {
      "adjusted": 0,
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 0,
      "count": 0,
      "delta": 10,
@@ -313,7 +316,7 @@
   },
   "nbIllustrations": 1,
   "zoome": [
-   228,
+   206,
    "Limite"
   ]
  }

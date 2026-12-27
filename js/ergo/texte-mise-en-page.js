@@ -309,7 +309,7 @@ E.frameLimits = function (layer) {
   if (g === "effect" || g === "effect2") { var bt = BLUE_TOP[E.templateName()]; if (!bt) return null; return { x0: SIDE_L - 10, x1: SIDE_R + 10, y0: 222, y1: bt[1] + 30, tab: null }; }
   // Point 201 (habillage 16) : cadre du texte d'ambiance réglé à la main : de la carte (bords gauche et droit), sous le bas
   // de la zone de description possible (120 px au-dessus de sa ligne), jusqu'au liseré du bas.
-  if (g === "flavor") { var lnF = roles().line ? L(roles().line) : null; return { x0: FRAME_L, x1: FRAME_R, y0: (lnF ? lnF.y : LINE_Y) - 120, y1: FLAVOR_FRAME_Y1, tab: null, notch: null }; }
+  if (g === "flavor") { var lnF = roles().line ? L(roles().line) : null; return { x0: FRAME_L, x1: FRAME_R, y0: (lnF ? lnF.y : ligneY()) - 120, y1: FLAVOR_FRAME_Y1, tab: null, notch: null }; }
   if (g !== "description") return null;
   // Description : jusque sur le liseré vert (marge d'impression minimale), du bas du cadre central à la ligne d'ambiance,
   // en évitant le petit rectangle en haut à droite de la zone grise.
@@ -672,9 +672,9 @@ E.flavorInfo = function () {
 var FLAVOR_FRAME_Y1 = 1088, FLAVOR_FRAME_PAD = 3;
 // Point 283 : la petite ligne suit le texte d'ambiance tant qu'elle est à sa place au-dessus de lui (à 12 px près) ; déplacée plus
 // loin à la main, elle reste où elle est. « Adapter la ligne d'ambiance » (E.adapterLigneAmbiance) la remet en place.
-var ECART_LIGNE = LINE_Y - FLAVOR_Y;
+function ecartLigne() { return ligneY() - flavorY(); }
 function ligneDe() { var r = roles(); return r.line ? L(r.line) : null; }
-function ligneSuit(fl, ln) { return !!(fl && ln && Math.abs(Number(ln.y) - Number(fl.y) - ECART_LIGNE) <= 12); }
+function ligneSuit(fl, ln) { return !!(fl && ln && Math.abs(Number(ln.y) - Number(fl.y) - ecartLigne()) <= 12); }
 E.ligneSuit = function (fl) { return ligneSuit(fl, ligneDe()); };
 // Exécute fn (mise en page de l'ambiance) sans ramener une ligne déplacée à la main.
 E.garderLigneMain = function (fn) {
@@ -685,7 +685,7 @@ E.adapterLigneAmbiance = function () {
   var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl || !vertical()) return false;
   var ln = ligneDe(); if (!ln) { var sel = selectedLayerId; addLine(); ln = ligneDe(); if (sel) selectId(sel); } if (!ln) return false;
   var b = E.textBounds(fl);
-  ln.y = Math.round(Number(fl.y) + ECART_LIGNE); ln.x = Math.max(SIDE_L, Math.round(b.x + b.w / 2 - ln.len / 2));
+  ln.y = Math.round(Number(fl.y) + ecartLigne()); ln.x = Math.max(SIDE_L, Math.round(b.x + b.w / 2 - ln.len / 2));
   return true;
 };
 // Nouveau texte d'ambiance : le bas du bloc ne bouge pas ; une ligne de plus le fait monter, une ligne de moins le fait descendre, sa
@@ -714,7 +714,7 @@ E.flavorFrameFit = function (fl, f, suit) {
   fl.y = Math.round(f.y + f.h - FLAVOR_FRAME_PAD - desc - (n - 1) * (h + ls));
   fl._frame = { h: Math.round(f.h), ty: Math.round(f.y) - fl.y };
   fl._overflow = E.textBounds(fl).y < f.y - 1;   // le texte dépasse en haut du cadre : contour rouge
-  if (suit && !magnetOff()) ln.y = fl.y + ECART_LIGNE;
+  if (suit && !magnetOff()) ln.y = fl.y + ecartLigne();
   return true;
 };
 E.layoutFlavor = function () {
@@ -737,8 +737,8 @@ E.layoutFlavor = function () {
   }
   poserJustify(fl, fl._align || "center", { x: fl.x - fl.width / 2, w: fl.width });
   var n = countLines(fl), shift = (n - 1) * (Number(fl.height) + Number(fl.lineSpace || 0));
-  fl.y = FLAVOR_Y - shift;
-  if (ln) { ln.y = LINE_Y - shift; ln._appliedPreset = (n > 1 ? "Flavor 2 lignes" : "Flavor 1 ligne") + (v ? " + PV" : ""); }
+  fl.y = flavorY() - shift;
+  if (ln) { ln.y = ligneY() - shift; ln._appliedPreset = (n > 1 ? "Flavor 2 lignes" : "Flavor 1 ligne") + (v ? " + PV" : ""); }
 };
 function handleVPChange(force) {
   var base = aLayers.dragdropdiv0; if (!base || !vertical()) return;

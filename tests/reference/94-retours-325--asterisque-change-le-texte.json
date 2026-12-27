@@ -13,10 +13,11 @@
    "icône en place : true"
   ],
   "etrangere": [
+   "Le texte de la carte ne parle pas de cette icône : la règle de l’astérisque n’a pas pu y être ajoutée.\nVeux-tu réécrire ce texte d’après les icônes de la carte ?",
    "Un texte sans rapport.",
+   "Le texte de la carte ne parle pas de cette icône : la règle de l’astérisque n’a pas pu y être ajoutée.\nVeux-tu réécrire ce texte d’après les icônes de la carte ?",
    "Un texte sans rapport.",
-   "Un texte sans rapport.",
-   "Le texte de la carte ne contient pas la phrase de cette icône : clique sur « Écrire les textes » pour le réécrire avec la règle de l’astérisque."
+   "Un texte sans rapport."
   ],
   "repris": [
    "(Nécessite une température d’au moins -12°C. Gagnez 1 plante. Ajoutez 1 animal sur UNE AUTRE CARTE.)",

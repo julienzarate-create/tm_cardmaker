@@ -300,6 +300,14 @@ const CONSTRUIRE = {
       TMErgo.setTagMode('top'); T.deselectionner(); T.clic('VPs/1'); TMErgo.applyTitle('Accord des trois terres'); TMErgo.applyCost(12); aLayers.dragdropdiv0._equil = { adj: { req: 0 } }; T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
   }
+  // Points 598 à 619 : Vénus en chiffre (« _sm.aff »), texte d'ambiance placé au plus juste (« _amb »), réduction des cartes chères réglée (« _equil.adj.b20 »).
+  ,'venus-en-chiffre-ambiance-reduction': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal', { vp: true }); hideStart(); const b = T.deposerBoite('production', 400, 850); T.deposer('misc/megacredit', Math.round(aLayers[b].x + 40), Math.round(aLayers[b].y + 40)); T.deselectionner();
+      const v = T.deposer('globalparameters/venus', 400, 960); TMErgo.setSm(v, 'n', 3); TMErgo.setSm(v, 'aff', 'chiffre');
+      TMErgo.applyTitle('Voiles de Vénus'); TMErgo.applyCost(23); aLayers.dragdropdiv0._equil = { adj: { b20: 6 } }; T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
+  }
 };
 const NOMS = Object.keys(CONSTRUIRE);
 const fichierDe = n => path.join(DOSSIER, 'projet-' + n + '.png');

@@ -137,5 +137,12 @@ var TMAvisDemande = (function () {
       if (e.has && !e.error && !e.vu && !document.querySelector('.overlay:not(.hidden):not(.tm-cote), #settings-overlay:not(.hidden)')) { if (q === 'gpt') TMAvisGPT.montrer(); else TMBalance.show(); }
     });
   });
-  return { appel: appel, ranger: ranger, sigs: sigs, bas: bas, lancer: lancer, aFaire: aFaire, bouton: bouton };
+  // Point 612 : la carte affichée vient d'être validée : ses avis se ferment tout de suite, même quand la carte suivante s'ouvre dans la
+  // foulée, et un avis encore en préparation pour elle ne s'ouvrira pas.
+  function fermer() {
+    ATTENDUS = {};
+    ['eq-overlay', 'gpt-overlay'].forEach(function (i) { var o = document.getElementById(i); if (o) o.classList.add('hidden'); });
+  }
+  document.addEventListener('tm-carte-validee', function (ev) { if (ev.detail && window.TMCartes && ev.detail.id === TMCartes.courante()) fermer(); });
+  return { appel: appel, ranger: ranger, fermer: fermer, sigs: sigs, bas: bas, lancer: lancer, aFaire: aFaire, bouton: bouton };
 })();

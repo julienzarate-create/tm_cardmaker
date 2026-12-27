@@ -1,0 +1,19 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "annulee": true,
+  "deux": [
+   "✕ Enregistrer les 2 cartes de la série B Choisis les deux dossiers, puis continue à travailler : les fichiers s’enregistrent tout seuls. La carte B01 CARTE 1 n’est pas validée. Dossier des images à imprimer, 600 DPI Mes images Changer… Dossier des RAW pour rouvrir les cartes Mes RAW Changer… Annuler Enregistrer",
+   false
+  ],
+  "ouverture": [
+   "✕ Enregistrer les 2 cartes de la série B Choisis les deux dossiers, puis continue à travailler : les fichiers s’enregistrent tout seuls. La carte B01 CARTE 1 n’est pas validée. Dossier des images à imprimer, 600 DPI pas encore choisi Choisir… Dossier des RAW pour rouvrir les cartes pas encore choisi Choisir… Annuler Enregistrer",
+   true
+  ],
+  "question": "✕ Attention : cartes non validées La carte B01 CARTE 1 n’est pas validée. Veux-tu enregistrer quand même toute la série ? Enregistrer quand même Annuler",
+  "unDossier": [
+   "✕ Enregistrer les 2 cartes de la série B Choisis les deux dossiers, puis continue à travailler : les fichiers s’enregistrent tout seuls. La carte B01 CARTE 1 n’est pas validée. Dossier des images à imprimer, 600 DPI Mes images Changer… Dossier des RAW pour rouvrir les cartes pas encore choisi Choisir… Annuler Enregistrer",
+   true
+  ]
+ }
+}

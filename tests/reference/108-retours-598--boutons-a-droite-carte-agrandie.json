@@ -1,0 +1,40 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "zoom 100": {
+   "barre": true,
+   "ensemble": false,
+   "surLaBarre": [],
+   "vus": [
+    "pouces-carte",
+    "zone-rapide"
+   ]
+  },
+  "zoom 140": {
+   "barre": true,
+   "ensemble": false,
+   "surLaBarre": [],
+   "vus": [
+    "pouces-carte"
+   ]
+  },
+  "zoom 50": {
+   "barre": false,
+   "ensemble": false,
+   "surLaBarre": [],
+   "vus": [
+    "pouces-carte",
+    "zone-rapide"
+   ]
+  },
+  "zoom 70": {
+   "barre": false,
+   "ensemble": false,
+   "surLaBarre": [],
+   "vus": [
+    "pouces-carte",
+    "zone-rapide"
+   ]
+  }
+ }
+}

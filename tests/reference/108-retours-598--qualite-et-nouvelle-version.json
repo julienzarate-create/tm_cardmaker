@@ -1,0 +1,52 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "amelioreeAvecClaude": [
+   {
+    "ia": "Claude",
+    "image": true
+   },
+   {
+    "decritParClaude": true,
+    "genre": "nouvelle image",
+    "ia": "OpenAI",
+    "qualite": "high"
+   }
+  ],
+  "amelioreeSansClaude": [
+   {
+    "decritParClaude": false,
+    "genre": "nouvelle image",
+    "ia": "OpenAI",
+    "qualite": "medium"
+   }
+  ],
+  "bouton": [
+   "Générer 1 image ≈ 0,054 €",
+   "high"
+  ],
+  "dOffice": [
+   {
+    "decritParClaude": false,
+    "genre": "nouvelle image",
+    "ia": "OpenAI",
+    "qualite": "low"
+   }
+  ],
+  "eleve": [
+   {
+    "decritParClaude": false,
+    "genre": "nouvelle image",
+    "ia": "OpenAI",
+    "qualite": "high"
+   }
+  ],
+  "gardees": [
+   "low",
+   "medium",
+   "high",
+   "high"
+  ],
+  "reglage": "Qualité :Brouillon ≈ 0,005 € Normal ≈ 0,018 € Élevé ≈ 0,054 €"
+ }
+}

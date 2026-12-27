@@ -3,13 +3,13 @@
 'use strict';
 const path = require('path');
 const { serie } = require('./80-optimiser.js').outils;
-const { DISQUE } = require('./89-retours-296.js').outils;
+const { DISQUE, fenetreSerie } = require('./89-retours-296.js').outils;
 const AIDE = path.join(__dirname, '..', 'outils', 'aide-page.js');
 
 // Lance « Enregistrer toutes les cartes de la série » dans les faux dossiers ; rend le bilan et l'empreinte de chaque image.
 async function exporter(page) {
   await page.evaluate(() => { const f = document.querySelector('#export-serie [data-es="fermer"]'); if (f) f.click(); return __disque.vider(); });
-  await page.evaluate(() => document.getElementById('btn-export-serie').click()); await page.waitForSelector('#es-fenetre', { timeout: 6000 });
+  await page.evaluate(() => document.getElementById('btn-export-serie').click()); await fenetreSerie(page);
   await page.click('[data-choix="images"]'); await page.click('[data-choix="raw"]'); await page.waitForTimeout(100); await page.click('#es-fenetre [data-a="go"]');
   await page.waitForSelector('#export-serie [data-es="fermer"]', { timeout: 90000 });
   return page.evaluate(async () => {

@@ -4,6 +4,8 @@
   "Captage d’astéroïdes azotés": {
    "calcul": {
     "big": 0,
+    "bigPerso": false,
+    "bigTier": "",
     "cost": 6,
     "count": 0,
     "ecart": -2,
@@ -83,6 +85,8 @@
   "Impacteurs directs": {
    "calcul": {
     "big": 0,
+    "bigPerso": false,
+    "bigTier": "",
     "cost": 6,
     "count": 0,
     "ecart": -2,

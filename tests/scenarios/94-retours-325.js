@@ -121,12 +121,13 @@ module.exports = [
       const ast = () => Object.keys(aLayers).find(k => aLayers[k].iNum !== undefined && blockList[aLayers[k].iNum].src === 'asterisc');
       if (c.libre) { const l = aLayers[an]; T.deposer('misc/asterisc', Math.round(l.x + l.width + 14), Math.round(l.y + 10)); } else TMErgo.toggleAst(an);
       await T.pause(150);
-      const regle = async v => { T.selectionner(ast()); drawProject(); await T.pause(100); const s = document.querySelector('#ast-menu select'); s.value = v; s.onchange(); await T.pause(150); };
+      const regle = async v => { T.selectionner(ast()); drawProject(); await T.pause(100); const s = document.querySelector('#ast-menu select'); s.value = v; s.onchange(); await T.pause(150);
+        // Point 602 : le texte ne parle pas de l'icône : une question remplace l'ancien message.
+        const q = [...document.querySelectorAll('.tm-dialogue .btn')].find(x => /Garder mon texte/.test(x.textContent)); if (q) { r.push(q.closest('.tm-dialogue').querySelector('p').textContent); q.click(); await T.pause(50); } };
       if (c.libre) { await regle('free'); const z = document.querySelector('.tm-dialogue input, .tm-dialogue textarea'); z.value = 'sur une autre carte'; document.querySelector('.tm-dialogue .btn-o, .tm-dialogue .btn-p').click(); await T.pause(200); }
       else await regle('r0');
       r.push(d.data); await regle('r1'); r.push(d.data); TMErgo.toggleAst(an); await T.pause(150); r.push(d.data);
       if (c.coupe) r.push('icône en place : ' + (geo() === place));
-      const m = [...document.querySelectorAll('.toast, #tm-toast, #ergo-toast')].map(x => x.textContent).join(); if (/Écrire les textes/.test(m)) r.push(m);
       return r;
     }, cas[nom]);
     return out;

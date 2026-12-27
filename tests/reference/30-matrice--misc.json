@@ -8417,14 +8417,14 @@
     "calque": {
      "_appliedPreset": null,
      "_ax": 116,
-     "_ay": 886,
+     "_ay": 881,
      "height": 118,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 680,
      "x": 116,
-     "y": 886
+     "y": 881
     },
     "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
     "effets": [],

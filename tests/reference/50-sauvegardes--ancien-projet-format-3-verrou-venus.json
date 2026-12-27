@@ -366,6 +366,8 @@
     "calcul": {
      "adjusted": 28.8,
      "big": 0.1,
+     "bigPerso": false,
+     "bigTier": "b20",
      "cost": 26,
      "count": 0,
      "delta": -14,

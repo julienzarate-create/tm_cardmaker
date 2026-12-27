@@ -1,0 +1,20 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "affichee": "ACCORD DES TROIS TERRES",
+  "apres": [
+   "1 ACCORD DES TROIS TERRES",
+   "2 CARTE 2"
+  ],
+  "avant": [
+   "1 CARTE 1",
+   "2 CARTE 2"
+  ],
+  "inchangee": [
+   "1 CARTE 1",
+   "2 CARTE 2"
+  ],
+  "pasUnRaw": "✕ Information « plant.png » n’est pas un fichier RAW du site. Choisis un fichier dont le nom commence par RAW_ : la carte n’a pas changé. OK",
+  "question": "✕ Recharger depuis un RAW Remplacer le contenu de la carte B01 « CARTE 1 » par celui de « projet-prerequis-trois-badges-reduction.png » ? Elle garde son numéro et sa place dans la série. Remplacer Annuler"
+ }
+}

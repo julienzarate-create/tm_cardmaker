@@ -109,7 +109,7 @@ body #sr-retour small { font-size: 12px; font-weight: 600; }
 /* Points 533 et 552 : fichiers Excel, recherche, doublons, carte théorique (js/series-excel.js). */
 #sr-body .sr-xl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #sr-body .sr-xl-x { width: auto; margin: 0 0 0 -8px; padding: 2px 6px; border: 0; background: none; box-shadow: none; color: #C9C2B5; font-size: 13px; cursor: pointer; } #sr-body .sr-xl-x:hover { color: #fff; }
 #sr-body .sr-cherche input { width: 340px; margin: 0; } #sr-body #sr-trouves .sr-liste { max-height: 420px; overflow-y: auto; }
-.xl-dbl { margin: 4px 0; padding: 5px 8px; border-radius: 6px; background: #5a1c14; color: #ffd9d0; font-size: 12.5px; line-height: 1.35; } .xl-dbl.doux { background: #4b390f; color: #ffe08a; } .xl-dbl a { color: #fff; }
+.xl-dbl { margin: 4px 0; padding: 5px 8px; border-radius: 6px; background: #5a1c14; color: #ffd9d0; font-size: 12.5px; line-height: 1.35; } .xl-dbl a { color: #fff; }
 #xl-voir { position: fixed; inset: 0; z-index: 1400; display: flex; align-items: center; justify-content: center; padding: 20px; background: #000b; overflow: auto; }
 #xl-voir .xl-boite { width: 380px; max-width: 100%; margin: auto; } #xl-voir .xl-pied { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; color: #E9E4DA; font: 500 14px Barlow, sans-serif; } #xl-voir .xl-pied .btn { width: auto; margin: 0; }
 .xl-carte { position: relative; display: flex; flex-direction: column; min-height: 530px; border: 8px solid #3f8f3a; border-radius: 16px; background: #d9d4cb; color: #1c1815; font: 500 14px/1.35 Barlow, sans-serif; overflow: hidden; }

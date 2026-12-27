@@ -4,6 +4,7 @@
   "calques": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 0.4,
      "_ergoVP": false,
      "_t28": 1,
@@ -137,7 +138,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 841
+     "y": 838
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -155,7 +156,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -177,7 +178,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -409,17 +410,17 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 212,
+     "_ax": 221,
      "_ay": 741,
      "_defH": 100,
      "_defW": 578,
      "element": "misc/effet_papillon",
-     "height": 70,
+     "height": 67,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 405,
-     "x": 212,
+     "width": 387,
+     "x": 221,
      "y": 741
     },
     "id": "dragdropdiv16",
@@ -430,6 +431,8 @@
    "calcul": {
     "adjusted": 19,
     "big": 0.05,
+    "bigPerso": false,
+    "bigTier": "b10",
     "cost": 16,
     "count": 0,
     "delta": -6,

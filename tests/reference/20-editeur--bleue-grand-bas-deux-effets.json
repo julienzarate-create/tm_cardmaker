@@ -4,11 +4,12 @@
   "calques": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_hmode": 1,
      "_imgH": {
-      "b": 84,
+      "b": 87,
       "t": 198,
       "tpl": "blue_normal"
      },
@@ -120,7 +121,7 @@
      "weight": "normal",
      "width": 150,
      "x": 413,
-     "y": 882
+     "y": 885
     },
     "id": "dragdropdiv5",
     "nom": "Fan made"
@@ -138,18 +139,18 @@
       "key": "(Augmentez votre production de plantes de 1.)|28|4|Pagella|normal|normal|517|0",
       "lines": [
        {
-        "by": 957,
+        "by": 952,
         "cx": 478,
         "t": "(Augmentez votre production de plantes"
        },
        {
-        "by": 989,
+        "by": 984,
         "cx": 261,
         "t": "de 1.)"
        }
       ],
       "x0": 229,
-      "y0": 957
+      "y0": 952
      },
      "_frame": {
       "dy": -3,
@@ -172,7 +173,7 @@
      "weight": "normal",
      "width": 517,
      "x": 229,
-     "y": 946
+     "y": 945
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -239,7 +240,7 @@
      "type": "line",
      "width": 2,
      "x": 247,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -266,7 +267,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -502,7 +503,7 @@
      "_auto": false,
      "_aw": 109,
      "_ax": 100,
-     "_ay": 889,
+     "_ay": 888,
      "_deco": [],
      "_geo": [
       {
@@ -523,7 +524,7 @@
      "_ord": 0,
      "_pm": {},
      "_px": 100,
-     "_py": 889,
+     "_py": 888,
      "_sid": "pbmxj3ei41ks5m",
      "_splitRel": null,
      "_uf": 1,
@@ -532,7 +533,7 @@
      "type": "production",
      "width": 109,
      "x": 100,
-     "y": 889
+     "y": 888
     },
     "id": "dragdropdiv21",
     "nom": "Production"
@@ -564,7 +565,7 @@
      "type": "block",
      "width": 78,
      "x": 116,
-     "y": 901
+     "y": 900
     },
     "id": "dragdropdiv22",
     "nom": "Plante"
@@ -573,6 +574,8 @@
   "equilibrage": {
    "calcul": {
     "big": 0.05,
+    "bigPerso": false,
+    "bigTier": "b10",
     "cost": 23,
     "count": 0,
     "ecart": 10,

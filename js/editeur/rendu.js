@@ -304,14 +304,17 @@ function drawOtherBg(ctx, layer, bx, by, bw, bh) {
         if (blockList[layer.iNum] && blockList[layer.iNum].src === "blank") brdr = brdr - 8;
         // Point 120 (habillage 7) : icône PV libre (plus petite que la pastille native de 223 px) : même proportion.
         if (layer._pvLibre && layer.width) brdr = brdr * layer.width / 223;
-        // Offset spécifique pour colony/trade (forme triangulaire) : décaler 3px vers le haut
-        var bgOffsetY = 0;
-        if (tileSrc === "colony" || tileSrc === "trade") bgOffsetY = -3;
+        // Point 610 : triangle de la Colonie et du Commerce : même épaisseur de rouge sur les trois côtés (avant : 4 px sur les côtés, 3 px en
+        // bas, contre 6 px autour d'une icône carrée). Un bord régulier t dépasse de 2 t en haut, t en bas et √3 t de chaque côté.
+        if (tileSrc === "colony" || tileSrc === "trade") {
+          var t = Math.max(1, brdr - 0.5), cote = t * Math.sqrt(3);
+          ctx.drawImage(bgImg, bx - cote, by - 2 * t, bw + 2 * cote, bh + 3 * t); return;
+        }
         // Point 21 (13 décembre) : Forêt (avec O₂) et cité hors Mars : l'image porte un rond à droite, l'hexagone
         // n'en occupe que la partie gauche (414 px) ; le fond rouge suit l'hexagone, comme le contour jaune.
         var bObj = blockList[layer.iNum] && blockList[layer.iNum].obj, natW = bObj && bObj.naturalWidth ? bObj.naturalWidth : 0;
         if ((tileSrc === "greenery" || tileSrc === "off-world_city") && natW > 450) bw = bw * 414 / natW;
-        ctx.drawImage(bgImg, bx-brdr, by-brdr+bgOffsetY, bw+2*brdr, bh+2*brdr);
+        ctx.drawImage(bgImg, bx-brdr, by-brdr, bw+2*brdr, bh+2*brdr);
       }
     }
 

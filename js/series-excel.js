@@ -5,7 +5,7 @@
 //  - Fichiers Excel chargés (« Ajouter le fichier Excel », fenêtre « Analyser une série ») : rangés dans ce navigateur (IndexedDB `tm_excel`). Une coche
 //    par fichier : cochée = branchée partout : comparaison de l'analyse (branchees()), alertes de doublon, « Cartes officielles proches », recherche
 //    et générateur (consigneEviter(), doublonDe()). Décochée = ignorée partout.
-//  - Doublons : titre ou effet EXACTEMENT identique (alerte rouge), effet très proche (alerte douce) ; un titre voisin ne dit rien. Une carte n'est jamais
+//  - Doublons : titre ou effet EXACTEMENT identique (alerte rouge) ; un titre ou un effet voisin ne dit rien (point 613). Une carte n'est jamais
 //    comparée à elle-même : le fichier garde l'identifiant de la carte du site.
 //  - Recherche par mots (chercher()) dans toutes les cartes du site et dans les fichiers cochés ; textes lus une fois par carte (LUES).
 //  - Une carte de fichier n'a pas d'image : cliquer dessus montre une carte THÉORIQUE construite avec ses données.
@@ -174,26 +174,24 @@
     F.forEach(function (f) { if (f.coche) f.cartes.forEach(function (c, i) { var j = jeu(c), m = mots(j); l.push({ c: c, f: f, ref: f.id + ':' + i, titre: titreNet(c.titre), jeu: j, mots: m, n: total(m) }); }); });
     return (_index = l);
   }
-  // Ressemblance de deux textes, de 0 à 1 (mots en commun, répétitions comprises).
-  function proche(a, na, b, nb) { var s = 0; for (var k in a) if (b[k]) s += Math.min(a[k], b[k]); return na + nb ? 2 * s / (na + nb) : 0; }
-  var PROCHE = 0.85, MOTS_MIN = 4;
+  var MOTS_MIN = 4;   // un effet plus court (« Gagnez 1 plante ») revient forcément
   // La même carte (identifiant du site, sinon même numéro ET même titre : fichier retouché qui a perdu ses données).
   function memeCarte(a, b) { return a.id && b.id ? a.id === b.id : !!a.num && a.num === b.num && titreNet(a.titre) === titreNet(b.titre); }
-  // c : { id, num, titre, effets, description } → [{ genre: 'titre' | 'effet' | 'proche', o: entrée de l'index }], les plus graves d'abord.
+  // c : { id, num, titre, effets, description } → [{ genre: 'titre' | 'effet', o: entrée de l'index }]. Point 613 : seulement ce qui est EXACTEMENT identique ; plus d'alerte
+  // pour un effet « très proche ».
   function doublons(c, l) {
-    var t = titreNet(c.titre), j = jeu(c), m = mots(j), n = total(m), out = [];
+    var t = titreNet(c.titre), j = jeu(c), n = total(mots(j)), out = [];
     (l || index()).forEach(function (o) {
       if (memeCarte(o.c, c)) return;
-      if (t && o.titre === t) out.push({ genre: 'titre', o: o, p: 2 });
-      if (n < MOTS_MIN || o.n < MOTS_MIN || Math.min(n, o.n) / Math.max(n, o.n) < 0.7) return;
-      if (j === o.jeu) out.push({ genre: 'effet', o: o, p: 2 }); else { var p = proche(m, n, o.mots, o.n); if (p >= PROCHE) out.push({ genre: 'proche', o: o, p: p }); }
+      if (t && o.titre === t) out.push({ genre: 'titre', o: o });
+      if (n >= MOTS_MIN && j === o.jeu) out.push({ genre: 'effet', o: o });
     });
-    return out.sort(function (a, b) { return b.p - a.p; });
+    return out;
   }
   function nomDe(o) { return (o.c.num ? o.c.num + ' ' : '') + '« ' + o.c.titre + ' »'; }
   function lien(o, texte) { return '<a href="#" class="tm-carte-off tm-carte-fan" data-fan="' + esc(o.ref) + '" title="Voir cette carte (carte théorique, sans illustration)">' + esc(texte || nomDe(o)) + '</a>'; }
-  var PHRASES = { titre: 'Titre déjà pris par ', effet: 'Effet identique à ', proche: 'Effet très proche de ' };
-  function htmlDoublon(d) { return '<div class="xl-dbl' + (d.genre === 'proche' ? ' doux' : '') + '">' + PHRASES[d.genre] + (d.o.ref ? lien(d.o) + ' (' + esc(d.o.f.nom) + ')' : esc(nomDe(d.o))) + '.</div>'; }
+  var PHRASES = { titre: 'Titre déjà pris par ', effet: 'Effet identique à ' };
+  function htmlDoublon(d) { return '<div class="xl-dbl">' + PHRASES[d.genre] + (d.o.ref ? lien(d.o) + ' (' + esc(d.o.f.nom) + ')' : esc(nomDe(d.o))) + '.</div>'; }
   // Alertes de la carte affichée (onglets Équilibrage et Écriture). quoi : 'titre' ou 'effet'. Un nouveau doublon exact est aussi annoncé en bas de l'écran.
   var _vu = { cle: '', l: [] }, dits = {};
   function alertes(quoi) {
@@ -202,7 +200,7 @@
       var t = TMErgo.cardTexts(), e = TMNum.etat(), id = TMCartes.courante() || '', cle = JSON.stringify([version, id, e.serie, e.num, t.title, t.effects, t.description]);
       if (cle !== _vu.cle) {
         _vu = { cle: cle, l: doublons({ id: id, num: e.serie ? TMNum.codePour(e.serie, e.num) : '', titre: t.title, effets: t.effects, description: t.description }) };
-        _vu.l.forEach(function (d) { var k = id + '|' + d.genre + '|' + d.o.ref; if (d.genre !== 'proche' && !dits[k]) { dits[k] = 1; dire(PHRASES[d.genre] + nomDe(d.o) + ' (' + d.o.f.nom + ').'); } });
+        _vu.l.forEach(function (d) { var k = id + '|' + d.genre + '|' + d.o.ref; if (!dits[k]) { dits[k] = 1; dire(PHRASES[d.genre] + nomDe(d.o) + ' (' + d.o.f.nom + ').'); } });
       }
       return _vu.l.filter(function (d) { return (d.genre === 'titre') === (quoi === 'titre'); }).slice(0, 3).map(htmlDoublon).join('');
     } catch (e) { console.warn('[TM]', e); return ''; }

@@ -351,12 +351,14 @@
     ['rangement', /harmoniser|optimiser|disposition|aimant|aligner|centrer/i], ['navigation', /carte|série|accueil|fichier|zoom|paramètres|export|sauvegarder/i], ['icônes', /calque|icône|lib|glisser|quantité/i], ['autres gestes', /./]];
   function sorte(t) { return SORTES.filter(function (s) { return s[1].test(t); })[0][0]; }
   // Appelé par js/journal.js pour chaque action notée ; plus = { souris: [x, y] } ou { dx, dy } en pixels de la carte.
+  function carteFinie() { return !!(window.TMOptim && TMOptim.estValidee()); }
   function geste(quoi, detail, plus) {
     var id = courante(); if (!id) return;
     var t = ms(), g = { t: t, quoi: quoi, detail: plus && plus.nom || detail || '', ou: lieu() };
     if (/^clic/.test(quoi)) { rangerConsignes(true); _clic = { nom: g.detail, ou: g.ou }; }
     if (/^Ctrl\+Z|^Annuler/.test(g.detail)) { if (++_annules === 3) setTimeout(function () { capturer('après 3 « Annuler » de suite'); }, 300); } else _annules = 0;
     if (dernierGeste && dernierGeste.id === id) { g.apres = t - dernierGeste.t; var at = Math.min(g.apres, iaMs() - dernierGeste.ia); if (g.apres > 5000 && at > 1000) g.attente = Math.round(at); }
+    if (carteFinie()) g.apresValidation = true;   // point 603 : le chronomètre de la carte est arrêté
     if (plus && plus.souris) g.souris = plus.souris;
     if (plus && plus.dx !== undefined) { g.dx = plus.dx; g.dy = plus.dy; g.distance = Math.round(Math.sqrt(plus.dx * plus.dx + plus.dy * plus.dy)); }
     dernierGeste = { id: id, t: t, ia: iaMs() };
@@ -369,6 +371,7 @@
         t[id].forEach(function (g) {
           f.gestes.push(g);
           var d = (g.apres || 0) - (g.attente || 0), s = sorte(g.quoi + ' ' + g.detail); if (d > PAUSE) d = 0;   // une pause n'est pas du travail, l'attente de l'IA non plus
+          if (g.apresValidation) return;   // point 603 : la carte est finie ; le temps repart si elle est dévalidée
           f.attente = (f.attente || 0) + (g.attente || 0); f.lieux = f.lieux || {}; f.lieux[g.ou] = (f.lieux[g.ou] || 0) + d;
           f.actif += d; f.temps[s] = (f.temps[s] || 0) + d;
         });
@@ -572,7 +575,7 @@
     verser();
     _file = _file.then(function () { return Promise.all([fiche(id), _faites || (_faites = toutes())]); }).then(function (r) {
       var f = r[0], l = r[1].filter(function (x) { return x.fin && x.actif && x.id !== id; });
-      e.textContent = 'Cette carte : ' + duree(f.actif) + (l.length ? ' · moyenne : ' + duree(moyenne(l.map(function (x) { return x.actif; }))) + ' sur ' + pl(l.length, 'carte') : '');
+      e.textContent = 'Cette carte : ' + duree(f.actif) + (carteFinie() ? ' (validée, chronomètre arrêté)' : '') + (l.length ? ' · moyenne : ' + duree(moyenne(l.map(function (x) { return x.actif; }))) + ' sur ' + pl(l.length, 'carte') : '');
     }).catch(rate);
   }
   function init() {

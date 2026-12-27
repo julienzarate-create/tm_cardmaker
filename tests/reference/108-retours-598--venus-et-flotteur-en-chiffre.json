@@ -1,0 +1,19 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "chiffre": [
+   226,
+   "chiffre",
+   "(Augmentez Vénus de 3.)"
+  ],
+  "flotteur": {
+   "dansPrerequis": true,
+   "largeur": 86
+  },
+  "icones": [
+   219,
+   "auto",
+   "(Augmentez Vénus de 3.)"
+  ]
+ }
+}

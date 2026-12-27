@@ -672,6 +672,8 @@
    "equilibrage": {
     "calcul": {
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 25,
      "count": 0,
      "ecart": 16,
@@ -1559,6 +1561,8 @@
    "equilibrage": {
     "calcul": {
      "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
      "cost": 25,
      "count": 0,
      "ecart": 16,

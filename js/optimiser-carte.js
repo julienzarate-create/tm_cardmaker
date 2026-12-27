@@ -105,6 +105,7 @@
     if (it.style && it.style.nom && !it.conservee) l._artStyle = it.style.nom;   // point 538 : nom du style, champ facultatif du RAW
     else if (it.nomStyle) l._artStyle = it.nomStyle;
     if (it.sujet) { l._sujet = it.sujet; TMFinitions.cadrer(l, true); }
+    else if (!it.conservee) TMFinitions.cadrer(l);   // point 604 : sujet pas repéré, départ habituel
     if (it.lum) l._lum = it.lum;
     if (it.agr) l._agr = { f: it.agr };
     if (it.q === 'low') l._brouillon = true;
@@ -570,6 +571,7 @@
   function valideVue(ok) {
     if (ok === _valide) return; _valide = ok; rendreValider(memoire[courante()] || null);
     // Point 589 : une carte validée n'a plus besoin des avis ; dévalidée, ils se rouvrent comme d'habitude.
+    // (La fermeture au clic sur « Valider la carte » : TMAvisDemande.fermer, js/avis-demande.js, point 612.)
     if (ok) ['eq-overlay', 'gpt-overlay'].forEach(function (i) { var o = el(i); if (o && o.classList.contains('tm-cote') && !o.classList.contains('hidden')) o.classList.add('hidden'); });
     if (window.TMZone && TMZone.maj) TMZone.maj();
   }

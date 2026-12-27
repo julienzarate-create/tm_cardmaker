@@ -389,7 +389,7 @@ E.afterMove = function (id) {
 var ICON_ZONE_TOP = 232, ICON_GAP = 6;
 function iconZone() {
   var r = roles(), ln = r.line ? L(r.line) : null;
-  return { x0: SIDE_L - 30, x1: SIDE_R + 50, y0: ICON_ZONE_TOP, y1: (ln ? ln.y : LINE_Y) - 8 };
+  return { x0: SIDE_L - 30, x1: SIDE_R + 50, y0: ICON_ZONE_TOP, y1: (ln ? ln.y : ligneY()) - 8 };
 }
 function settleable(l) {
   if (!l || (l.type !== "block" && l.type !== "production") || l.locked || l._inReq || l._inVP || l._vpOne || isAst(l)) return false;
@@ -490,15 +490,43 @@ E.afterPreset = function (id, dName, preset) {
     fl.justify = "center";
     if (withVP) { fl.x = Math.round(l.x + l.len / 2); fl.width = Math.max(300, 569 - SIDE_L); }
     else { fl.x = 413; fl.width = TEXT_W; }
-    fl.y = two ? FLAVOR_Y - (fl.height + (fl.lineSpace || 0)) : FLAVOR_Y;
+    fl.y = flavorY() - (two ? fl.height + (fl.lineSpace || 0) : 0); l.y = Number(l.y) + ligneY() - LINE_Y;
   }
 };
+// Évitement des icônes, ou des bords de carte (bord) : panneau du calque (points 106 et 193) et zone rapide (point 607).
+E.evitement = function (id, bord) {
+  var l = L(id), cle = bord ? "_evitBord" : "_evit", v = l && l[cle] !== undefined && isFinite(Number(l[cle])) ? Number(l[cle]) : bord ? EVIT_BORD_DEF : EVIT_DEF;
+  return { v: v, min: bord ? EVIT_BORD_MIN : EVIT_MIN, max: bord ? EVIT_BORD_MAX : EVIT_MAX };
+};
+E.reglerEvitement = function (id, bord, k) {
+  var l = L(id), e = E.evitement(id, bord);
+  l[bord ? "_evitBord" : "_evit"] = Math.max(e.min, Math.min(e.max, e.v + k * EVIT_STEP));
+  delete l._flow;
+  if (l._frame) fitFrame(l, id);
+  else if (!vertical()) E.hzLayoutAll();
+  else if (id === roles().description || l.role === "description") E.autoDescription(id, true);
+  else { try { E.layoutTopRows(); } catch (x) { console.warn("[TM]", x); } }
+};
+// Point 606 : panneau de la ligne d'ambiance.
+function lignePanel(id, layer) {
+  var div = document.createElement("div"), b = document.createElement("button");
+  div.id = "ergo-auto-btns"; div.style.cssText = "display:flex;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);";
+  b.type = "button"; b.id = "ligne-auto"; b.className = "btn btn-p"; b.style.flex = "1"; b.innerText = "Auto";
+  b.title = "Place la ligne et le texte d’ambiance comme sur une nouvelle carte, selon le nombre de lignes du texte (1, 2 ou 3) et le rond des points de victoire. Rien d’autre ne bouge.";
+  b.onclick = function (ev) {
+    ev.stopPropagation(); if (!E.ambianceAutoPoser()) { toast("Le texte d’ambiance est vide : la ligne n’a pas bougé."); return; }
+    ["x", "y"].forEach(function (k) { var e = $("input" + k); if (e) e.value = Math.round(layer[k]); });
+    drawProject(); saveToHistory();
+  };
+  div.appendChild(b); domParams.insertBefore(div, domParams.firstChild);
+}
 E.onSelect = function (id, layer) {
   var old = $("ergo-auto-btns"); if (old) old.remove();
   // Point 295 : la police se choisit aussi dans le panneau d'une zone de texte libre (ailleurs, seulement en mode expert).
   var pol = $("pr-police"); if (pol) pol.classList.toggle("expert-only", !(layer && E.textHasHandles(layer) && !(layer.role || guessRole(layer))));
   if (layer && layer.type === "production") { prodPanel(id, layer); return; }
   if (layer && E.hzPanelButtons && E.hzPanelButtons(id, layer)) return;   // lot B : cadre EFFET / ACTION
+  if (layer && layer.type === "line" && vertical() && roles().line === id && roles().flavor) { lignePanel(id, layer); return; }   // point 606
   if (!layer || layer.type !== "text") return;
   // Point 118 : Préludes et corporations : la « Tolérance d'évitement » existe aussi pour leurs textes.
   var hzCard = !vertical() && !!hzFam();
@@ -529,7 +557,6 @@ E.onSelect = function (id, layer) {
   // Point 106 (14 décembre) : « Tolérance d'évitement » (marge gardée autour des icônes et de la pastille PV).
   // Point 193 : deux réglages séparés : « Évitement des icônes » (_evit) et « Évitement des bords de carte » (_evitBord).
   function evitRow(bord) {
-    var cle = bord ? "_evitBord" : "_evit", DEF = bord ? EVIT_BORD_DEF : EVIT_DEF, MIN = bord ? EVIT_BORD_MIN : EVIT_MIN, MAX = bord ? EVIT_BORD_MAX : EVIT_MAX;
     var row = document.createElement("div"); row.className = "evit-row" + (bord ? " evit-bord" : "");
     // Point 233 (16 décembre) : le libellé sur sa propre ligne, au-dessus des boutons − / + (il n'est plus coupé).
     row.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:12px Roboto,sans-serif;color:var(--text,#ddd);" + (bord ? "margin-top:7px;" : "");
@@ -537,17 +564,8 @@ E.onSelect = function (id, layer) {
     lab.title = bord ? "Marge gardée le long des bords gauche et droit de la zone de texte. + : le texte s’éloigne des bords de la carte. − (valeur négative) : le texte s’élargit et peut dépasser le bord."
       : "Marge gardée autour des icônes et de la pastille PV. − : le texte s’approche des icônes. + : il passe à la ligne plus tôt.";
     var val = document.createElement("b"); val.style.cssText = "min-width:44px;text-align:center;white-space:nowrap;";
-    function cur() { return layer[cle] !== undefined && isFinite(Number(layer[cle])) ? Number(layer[cle]) : DEF; }
-    function show() { val.textContent = cur() + " px"; }
-    function step(k) {
-      layer[cle] = Math.max(MIN, Math.min(MAX, cur() + k * EVIT_STEP)); show();
-      delete layer._flow;
-      if (hzCard) { if (layer._frame) fitFrame(layer, id); else E.hzLayoutAll(); }
-      else if (layer._frame) fitFrame(layer, id);
-      else if (role === "description") E.autoDescription(id, true);
-      else { try { E.layoutTopRows(); } catch (e) { console.warn("[TM]", e); } }
-      drawProject(); saveToHistory();
-    }
+    function show() { val.textContent = E.evitement(id, bord).v + " px"; }
+    function step(k) { E.reglerEvitement(id, bord, k); show(); drawProject(); saveToHistory(); }
     (bord ? [["−", -1, "Moins de marge : le texte s’approche des bords"], ["+", 1, "Plus de marge : le texte s’éloigne des bords"]]
       : [["−", -1, "Moins de marge : le texte s’approche des icônes"], ["+", 1, "Plus de marge : retour à la ligne plus tôt"]]).forEach(function (a, i) {
       var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn btn-g evit-" + (bord ? "bord-" : "") + (a[1] < 0 ? "moins" : "plus");
@@ -625,6 +643,7 @@ E.afterStart = function (name) {
   var r = roles();
   ["description", "flavor", "effect", "title", "cost", "fanmade"].forEach(function (k) { if (r[k]) L(r[k]).role = k; });
   refreshNames();
+  if (base && vertical() && r.flavor && r.line) { base._amb = 1; L(r.flavor).y = flavorY(); L(r.line).y = ligneY(); }   // point 606
   if (!E.quiet && r.description && vertical()) E.autoDescription(r.description, true);
   if (!vertical() && E.hzAfterStart) E.hzAfterStart(name);
   deselectAll();
@@ -720,7 +739,7 @@ E.addReadyText = function (kind) {
     l = addTextBox(t("default_flavor"));
     l.font = "Pagella"; l.style = "italic"; l.weight = "bold"; l.height = FLAVOR_H; l.lineSpace = 4; l.color = "#000000"; l.justify = "center"; l.role = "flavor";
     id = idOf(l); setName(id, ROLE_NAMES.flavor);
-    if (!r.line) addLine();
+    if (!r.line) { if (vertical()) aLayers.dragdropdiv0._amb = 1; addLine(); }   // point 606 : ambiance neuve
     E.layoutFlavor(); fixDescription();
   } else if (kind === "req") {
     if (!reqBoxLayer()) addBlock(idxOf("requisites", "min_medium"));

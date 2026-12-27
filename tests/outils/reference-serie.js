@@ -113,6 +113,7 @@ const PIOCHE = {};
 ['effet', { 'Mars University': 1, 'Olympus Conference': 1 }]].forEach(([t, l]) => { Object.keys(l).forEach((n) => { (PIOCHE[cle(n)] = PIOCHE[cle(n)] || {})[t] = l[n]; }); });
 // Turmoil, Prélude 2 et Promo (448) : cartes dont le texte est absent ou à la phrase inhabituelle, corrigées à la main.
 const MAIN = {
+  'Colonies|titanfloatinglaunchpad': (c) => { c.co.commerce = 1; },   // « Dépensez 1 flotteur ici pour commercer gratuitement » (texte absent du CSV)
   'Promo|deimosdown': (c) => { c.j.gains.steel = 1; c.j.retire.plants = 6; }, 'Promo|lawsuit': (c) => { c.j.retire.megacredits = 3; }, 'Promo|soilenrichment': (c) => { c.j.gains.plants = 1; c.f.ressources = true; },
   'Promo|weatherballoons': (c) => { c.action = c.f.moteur = true; c.pose = ['res_floater']; }, 'Promo|projectinspection': (c) => { c.action = false; }, 'Promo|interplanetarytrade': (c) => { c.prod = ['megacredits']; c.f.production = true; },
   'Promo|energymarket': (c) => { c.action = c.f.moteur = true; }, 'Promo|asteroidrights': (c) => { c.action = c.f.moteur = true; }, 'Prélude 2|unexpectedapplication': (c) => { c.j.venus = 1; c.crans = 1; }
@@ -153,7 +154,9 @@ function lire(r) {
   const sci = /(?:^|; )Science ≥ (\d+)/.exec(q), reqSci = sci ? Number(sci[1]) : 0;
   const pvPar = !pvv ? '' : pvv.resourcesHere ? 'ressource' : pvv.tag ? 'badge' : /cities|colonies|oceans|greeneries/.test(r.pvVar) ? 'tuile' : 'autre';
   const taux = pvPar ? (pvv.each || 1) / (pvv.per || 1) : 0, pvFixe = r.pvFixe;
-  return { tags, reqSci, reqPar, reqMoment, pvPar, pvTotal: pvFixe + (pvPar ? taux * EST[pvPar] : 0), cout: r.cout, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
+  // Point 616 : Colonies : la carte fait gagner une flotte marchande, commercer gratuitement (corrigé à la main plus haut), placer une colonie.
+  const co = { flotte: /gain \d+ trade fleet/i.test(r['effet EN']) ? 1 : 0, commerce: 0, colonie: /place (a|1) colony/i.test(r['effet EN']) ? 1 : 0 };
+  return { co, tags, reqSci, reqPar, reqMoment, pvPar, pvTotal: pvFixe + (pvPar ? taux * EST[pvPar] : 0), cout: r.cout, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
     crans: j.temperature + j.oxygene + j.ocean + j.venus,
     prod: ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'].filter((k) => x.indexOf('prod_' + k) >= 0),
     pioche: x.indexOf('card') >= 0 || /\bdraw\b/i.test(String(r['effet EN'] || '')), action: x.indexOf('eng_action') >= 0,
@@ -180,7 +183,8 @@ function boites(L) {
   PROD6.forEach((k) => { o.prodNette[k] = m3(L.reduce((s, c) => s + (c.net[k] || 0), 0) / n); });
   // Point 493 : prérequis Science : part des cartes, puis part de chaque valeur parmi elles (5 = 5 badges ou plus), et combien par carte à badge Science.
   const S = L.filter((c) => c.reqSci), nS = L.filter((c) => c.tags.indexOf('science') >= 0).length;
-  o.reqScience = { cartes: S.length, badges: nS, pct: pc(S.length, n), valeurs: {} };
+  // Point 614 : moy = nombre moyen de badges Science demandés par ces cartes.
+  o.reqScience = { cartes: S.length, badges: nS, pct: pc(S.length, n), moy: S.length ? Math.round(S.reduce((s, c) => s + c.reqSci, 0) * 100 / S.length) / 100 : null, valeurs: {} };
   [2, 3, 4, 5].forEach((v) => { o.reqScience.valeurs['v' + v] = pcOu(S.filter((c) => (v === 5 ? c.reqSci >= 5 : c.reqSci === v)).length, S.length); });
   o.energie = { donnee: m3(L.reduce((s, c) => s + Math.max(0, c.net.energy || 0), 0) / n), consommee: m3(L.reduce((s, c) => s + Math.max(0, -(c.net.energy || 0)), 0) / n) };
   return o;
@@ -217,6 +221,8 @@ function calculer(L) {
     pvTotal: r3(L.reduce((s, c) => s + c.pvTotal, 0) / n),
     pvMoyen: r3(L.reduce((s, c) => s + c.pvFixe, 0) / n),
     tuiles: { ville: pc(cnt((c) => c.j.ville > 0), n), speciale: pc(cnt((c) => c.speciale), n), foret: pc(cnt((c) => c.j.foret > 0), n) } };
+  // Point 616 : null sans l'extension Colonies : ces combinaisons ne disent rien de ces trois statistiques.
+  const avecCo = L.some((c) => c.co.colonie); o.colonies = {}; ['flotte', 'commerce', 'colonie'].forEach((k) => { o.colonies[k] = avecCo ? pc(cnt((c) => c.co[k]), n) : null; });
   function reqD(est) { const L1 = ['temperature', 'oxygene', 'ocean', 'venus', 'badge'], o = { par: {}, moment: {} }; L1.forEach((t) => { o.par[t] = pc(cnt((c) => est(c) && c.reqPar === t), n); }); ['debut', 'milieu', 'fin'].forEach((t) => { o.moment[t] = pc(cnt((c) => est(c) && c.reqMoment === t), n); }); return o; }
   function r3(v) { return Math.round(v * 1000) / 1000; }
   function par(k, l) { return r3(l.reduce((s, c) => s + c.j[k], 0) / n); }
@@ -245,7 +251,7 @@ const js = '// FICHIER FABRIQUÉ par tests/outils/reference-serie.js (ne pas mod
   '// TM_REFERENCE_SERIE : une seule référence (bp ; bv = + Vénus ; bc = + Colonies ; tous = + Vénus et Colonies). Pourcentages en %. badges = nombre de\n' +
   '// cartes par badge ; crans = crans de paramètres globaux posés en jouant la carte, params = par carte ; retire = ce qui est retiré aux autres ;\n' +
   '// production, gains, pose, tuiles… en % des cartes ; pvMoyen = PV fixes par carte ; pvTotal = avec l’estimation des PV « par quelque chose » ;\n' +
-  '// pioches = ce qui fait piocher ; boites = coût moyen par badge, prérequis Science et production nette par carte sur ' + toutesBoites.n + ' cartes (sans Ère des corporations).\n' +
+  '// colonies = cartes qui donnent une flotte marchande, un commerce gratuit, une colonie ; pioches = ce qui fait piocher ; boites = coût moyen par badge, prérequis Science et production nette par carte sur ' + toutesBoites.n + ' cartes (sans Ère des corporations).\n' +
   '// TM_REFERENCE_COMBOS (points 435 et 444) : les mêmes nombres pour chaque combinaison de V (Vénus), C (Colonies), T (Turmoil), D (Prélude 2) et\n' +
   '// P (Promo) ; « b » à la fin = sans le jeu de base, « e » = sans l’Ère des corporations (point 542). cles = chemin de chaque nombre, valeurs = les nombres dans le même ordre ; null = aucune carte de ce genre.\n' +
   'window.TM_REFERENCE_SERIE = ' + JSON.stringify(out, null, 1).replace(/\n\s*/g, ' ') + ';\n' +

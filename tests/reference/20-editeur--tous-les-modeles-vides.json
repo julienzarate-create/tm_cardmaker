@@ -4,6 +4,7 @@
   "blue_big_bottom {\"dual\":\"ee\"}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -135,7 +136,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 895
+     "y": 892
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -177,7 +178,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -199,7 +200,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -263,6 +264,7 @@
   "blue_big_top {\"dual\":\"ae\"}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -394,7 +396,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 943
+     "y": 941
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -452,7 +454,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -474,7 +476,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -522,6 +524,7 @@
   "blue_normal": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -653,7 +656,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 918
+     "y": 916
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -711,7 +714,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -733,7 +736,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -742,6 +745,7 @@
   "blue_normal {\"colon\":true,\"vp\":true}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": true,
      "_t28": 1,
@@ -862,18 +866,18 @@
       "key": "Description de carte (effet immédiat éventuel).|28|4|Pagella|normal|normal|664|0",
       "lines": [
        {
-        "by": 903,
+        "by": 900,
         "cx": 317,
         "t": "Description de carte (effet immédiat"
        },
        {
-        "by": 935,
+        "by": 932,
         "cx": 313,
         "t": "éventuel)."
        }
       ],
       "x0": 414,
-      "y0": 903
+      "y0": 900
      },
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
@@ -890,7 +894,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 903
+     "y": 900
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -932,7 +936,7 @@
      "type": "line",
      "width": 2,
      "x": 160,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -954,7 +958,7 @@
      "weight": "bold",
      "width": 487,
      "x": 326,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -1016,6 +1020,7 @@
   "blue_normal {\"colon\":true}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -1147,7 +1152,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 918
+     "y": 916
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -1189,7 +1194,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -1211,7 +1216,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -1236,6 +1241,7 @@
   "blue_normal {\"dual\":\"aa\"}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -1367,7 +1373,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 918
+     "y": 916
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -1425,7 +1431,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -1447,7 +1453,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -1490,6 +1496,7 @@
   "blue_normal {\"vp\":true}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": true,
      "_t28": 1,
@@ -1610,18 +1617,18 @@
       "key": "Description de carte (effet immédiat éventuel).|28|4|Pagella|normal|normal|664|0",
       "lines": [
        {
-        "by": 903,
+        "by": 900,
         "cx": 317,
         "t": "Description de carte (effet immédiat"
        },
        {
-        "by": 935,
+        "by": 932,
         "cx": 313,
         "t": "éventuel)."
        }
       ],
       "x0": 414,
-      "y0": 903
+      "y0": 900
      },
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
@@ -1638,7 +1645,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 903
+     "y": 900
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -1696,7 +1703,7 @@
      "type": "line",
      "width": 2,
      "x": 160,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -1718,7 +1725,7 @@
      "weight": "bold",
      "width": 487,
      "x": 326,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -1764,6 +1771,7 @@
   "blue_xl_art {\"colon\":true}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -1895,7 +1903,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 952
+     "y": 950
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -1937,7 +1945,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -1959,7 +1967,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -1984,6 +1992,7 @@
   "blue_xl_top": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -2173,7 +2182,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv9",
     "nom": "Ligne d’ambiance"
@@ -2195,7 +2204,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv10",
     "nom": "Texte d’ambiance"
@@ -2455,6 +2464,7 @@
   "green_big_bottom": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -2586,7 +2596,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 805
+     "y": 802
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -2604,7 +2614,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -2626,7 +2636,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -2635,6 +2645,7 @@
   "green_normal": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -2766,7 +2777,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 830
+     "y": 827
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -2784,7 +2795,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -2806,7 +2817,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -2815,6 +2826,7 @@
   "green_normal {\"vp\":true}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": true,
      "_t28": 1,
@@ -2946,7 +2958,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 830
+     "y": 827
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -2964,7 +2976,7 @@
      "type": "line",
      "width": 2,
      "x": 160,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -2986,7 +2998,7 @@
      "weight": "bold",
      "width": 487,
      "x": 326,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -3032,6 +3044,7 @@
   "green_small_bottom": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -3163,7 +3176,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 856
+     "y": 854
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3181,7 +3194,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -3203,7 +3216,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -3212,6 +3225,7 @@
   "green_xl_art": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -3343,7 +3357,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 886
+     "y": 884
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3361,7 +3375,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -3383,7 +3397,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -3392,6 +3406,7 @@
   "green_xl_text": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -3523,7 +3538,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 771
+     "y": 769
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3541,7 +3556,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -3563,7 +3578,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -3716,6 +3731,7 @@
   "red_normal": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -3847,7 +3863,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 857
+     "y": 854
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3865,7 +3881,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -3887,7 +3903,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -3896,6 +3912,7 @@
   "red_normal {\"vp\":true}": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": true,
      "_t28": 1,
@@ -4016,18 +4033,18 @@
       "key": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)|28|4|Pagella|normal|normal|664|0",
       "lines": [
        {
-        "by": 857,
-        "cx": 334,
+        "by": 854,
+        "cx": 336,
         "t": "(Description de la carte : ajoute des"
        },
        {
-        "by": 889,
-        "cx": 320,
+        "by": 886,
+        "cx": 321,
         "t": "icônes ici, le texte s'adapte tout seul)"
        }
       ],
       "x0": 414,
-      "y0": 857
+      "y0": 854
      },
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
@@ -4044,7 +4061,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 857
+     "y": 854
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -4062,7 +4079,7 @@
      "type": "line",
      "width": 2,
      "x": 160,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -4084,7 +4101,7 @@
      "weight": "bold",
      "width": 487,
      "x": 326,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -4130,6 +4147,7 @@
   "red_small_bottom": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -4261,7 +4279,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 873
+     "y": 870
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -4279,7 +4297,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -4301,7 +4319,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -4310,6 +4328,7 @@
   "red_xl_art": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -4441,7 +4460,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 901
+     "y": 899
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -4459,7 +4478,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -4481,7 +4500,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"
@@ -4490,6 +4509,7 @@
   "red_xl_text": [
    {
     "calque": {
+     "_amb": 1,
      "_bodyF": 1,
      "_ergoVP": false,
      "_t28": 1,
@@ -4621,7 +4641,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 811
+     "y": 809
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -4639,7 +4659,7 @@
      "type": "line",
      "width": 2,
      "x": 254,
-     "y": 1012
+     "y": 1007
     },
     "id": "dragdropdiv7",
     "nom": "Ligne d’ambiance"
@@ -4661,7 +4681,7 @@
      "weight": "bold",
      "width": 664,
      "x": 413,
-     "y": 1037
+     "y": 1035
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’ambiance"

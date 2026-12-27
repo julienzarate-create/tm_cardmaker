@@ -865,7 +865,7 @@ function addLine() {
     }
   }
   // Point 12 : valeurs par défaut corrigées + preset allpreset pour ligne
-  var layer = {type:"line", x:254, y:1012, width:2, angle:0, len:333, color:"#000000", opacity:1, locked:true, params:"allangle alllen allpreset color"};
+  var layer = {type:"line", x:254, y:window.TMErgo && TMErgo.ligneY ? TMErgo.ligneY() : 1012, width:2, angle:0, len:333, color:"#000000", opacity:1, locked:true, params:"allangle alllen allpreset color"};
   layer._appliedPreset = "Flavor 1 ligne";
   var newLayer = addLayer(t("layer_line"), layer);
   drawProject();

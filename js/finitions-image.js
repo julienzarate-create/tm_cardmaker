@@ -31,7 +31,7 @@
     var W = F.W, V = F.V, sx = s[0] * iw, sy = s[1] * ih, sw = Math.max(1, (s[2] - s[0]) * iw), sh = Math.max(1, (s[3] - s[1]) * ih);
     var cx = sx + sw / 2, cy = sy + sh / 2, vx = V.x + V.w / 2, vy = V.y + V.h / 2;
     var k0 = Math.max(W.w / iw, W.h / ih), kSujet = Math.min(PART * V.w / sw, PART * V.h / sh);
-    var k = Math.max(k0 * zoomForme(iw / ih), Math.min(k0 * ZOOM_MAX, kSujet));
+    var k = Math.max(k0 * ZOOM_DEPART, Math.min(k0 * ZOOM_MAX, kSujet));
     if (s.length === 6) {
       var fx = s[4] * iw, fy = s[5] * ih, mx = sw / 2 - PART_MAX * V.w / k / 2, my = sh / 2 - PART_MAX * V.h / k / 2;
       if (mx > 0) cx = Math.max(cx - mx, Math.min(cx + mx, fx));
@@ -47,15 +47,15 @@
   function valide(s) { return Array.isArray(s) && (s.length === 4 || s.length === 6) && s.every(num) && s[2] - s[0] > 0.02 && s[3] - s[1] > 0.02; }
   function bouge(l, champ) { var p = l[champ || '_sujetPos']; return !(Array.isArray(p) && Math.abs(p[0] - l.x) < 1.5 && Math.abs(p[1] - l.y) < 1.5 && Math.abs(p[2] - l.width) < 1.5 && Math.abs(p[3] - l.height) < 1.5); }
   // force : même si l'image a été déplacée à la main (nouvelle image posée). Rend true si l'image est centrée.
-  // Image sans sujet repéré, jamais déplacée à la main : la plus petite taille qui remplit la fenêtre (on voit le plus d'image possible), centrée.
-  // Point 541 : une image presque carrée part un peu plus grande (sur ses cartes validées, Julien l'agrandit de 5 à 10 %) ; les autres
-  // formes partent à la plus petite taille qui remplit la fenêtre.
-  function zoomForme(a) { return a > 0.85 && a < 1.25 ? 1.06 : 1; }
+  // Image sans sujet repéré, jamais déplacée à la main : elle remplit la fenêtre, un peu agrandie (point 604).
+  // Point 604 (27 décembre) : mesuré sur ses cartes validées, Julien agrandit l'image de 10 % (valeur médiane, toutes formes) et la fait
+  // glisser un peu à gauche. Elle part donc ainsi ; elle couvre toujours toute la fenêtre (un vrai décalage de 100 px laisserait un vide à droite).
+  var ZOOM_DEPART = 1.1, GLISSE = 15;
   function centrer(l) {
     if (!l || valide(l._sujet) || bouge(l, '_cadreAuto') || !(l.width > 0) || !(l.height > 0)) return false;
     var F = fenetre(); if (!F) return false;
-    var W = F.W, V = F.V, k = Math.max(W.w / l.width, W.h / l.height) * zoomForme(l.width / l.height), w = Math.ceil(l.width * k), h = Math.ceil(l.height * k);
-    l.x = Math.round(W.x + (W.w - w) / 2); l.y = Math.round(Math.min(W.y, Math.max(W.y + W.h - h, V.y + V.h / 2 - h / 2))); l.width = w; l.height = h;
+    var W = F.W, V = F.V, k = Math.max(W.w / l.width, W.h / l.height) * ZOOM_DEPART, w = Math.ceil(l.width * k), h = Math.ceil(l.height * k);
+    l.x = Math.round(W.x + (W.w - w) / 2 - Math.min(GLISSE, (w - W.w) / 2)); l.y = Math.round(Math.min(W.y, Math.max(W.y + W.h - h, V.y + V.h / 2 - h / 2))); l.width = w; l.height = h;
     l._cadreAuto = [l.x, l.y, w, h]; return true;
   }
   function cadrer(l, force) {
