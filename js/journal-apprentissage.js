@@ -570,21 +570,31 @@
 
   // ---------- Chronomètre (501) et aperçu de mes corrections ----------
   var _faites = null;   // fiches lues une fois, jusqu'à la prochaine carte validée
+  // Point 625 : un clic sur la ligne passe de la moyenne de toutes les cartes à celle des 10 dernières terminées (choix gardé).
+  var LS_MOY = 'tm_moyenne_glissante', GLISSANTE = 10;
+  function moyenneTexte(l) {
+    if (!l.length) return '';
+    var court = lsGet(LS_MOY) === '1', d = court ? l.slice().sort(function (a, b) { return b.fin - a.fin; }).slice(0, GLISSANTE) : l, m = duree(moyenne(d.map(function (x) { return x.actif; })));
+    return ' · moyenne ' + (court ? (d.length > 1 ? 'des ' + d.length + ' dernières cartes' : 'de la dernière carte') + ' : ' + m : 'de toutes les cartes : ' + m + ' sur ' + pl(d.length, 'carte'));
+  }
+  function basculerMoyenne() { lsSet(LS_MOY, lsGet(LS_MOY) === '1' ? '0' : '1'); chrono(); }
   function chrono() {
     var e = el('appr-chrono'), id = courante(); if (!e || !e.offsetParent || !id) return;
     verser();
     _file = _file.then(function () { return Promise.all([fiche(id), _faites || (_faites = toutes())]); }).then(function (r) {
       var f = r[0], l = r[1].filter(function (x) { return x.fin && x.actif && x.id !== id; });
-      e.textContent = 'Cette carte : ' + duree(f.actif) + (carteFinie() ? ' (validée, chronomètre arrêté)' : '') + (l.length ? ' · moyenne : ' + duree(moyenne(l.map(function (x) { return x.actif; }))) + ' sur ' + pl(l.length, 'carte') : '');
+      e.textContent = 'Cette carte : ' + duree(f.actif) + (carteFinie() ? ' (validée, chronomètre arrêté)' : '') + moyenneTexte(l);
     }).catch(rate);
   }
   function init() {
     var h = el('sauve-bloc'); if (!h) return;
     var d = document.createElement('div'); d.id = 'appr-bloc';
     d.innerHTML = '<div class="sauve-titre">Journal d’apprentissage</div><button type="button" class="btn" id="btn-journal-appr" title="Un fichier ZIP : les nouvelles cartes depuis le dernier export (gestes, images, différences) et un historique léger des autres. À envoyer dans le fil. Tout s’enregistre tout seul, rien n’est envoyé par le site">Exporter le journal d’apprentissage</button><div class="appr-info" id="appr-info"></div>' +
-      '<div class="appr-info" id="appr-chrono"></div>';
+      '<div class="appr-info" id="appr-chrono" role="button" tabindex="0" title="Clic : moyenne de toutes les cartes, ou des 10 dernières cartes terminées"></div>';
     h.parentNode.insertBefore(d, h.nextSibling);
     el('btn-journal-appr').onclick = function () { exporter(); };
+    el('appr-chrono').onclick = basculerMoyenne;
+    el('appr-chrono').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculerMoyenne(); } };
     // « Optimiser la place » et « Harmoniser » : seulement quand ils sont demandés (pas quand le site s'en sert lui-même).
     suivre('Optimiser la place', TMErgo, 'optimiserPlace', true, function (a) { return !!a[0]; });
     suivre('Harmoniser', TMErgo, 'harmonize', true, function () { return !!TMErgo._silentHarmo; });

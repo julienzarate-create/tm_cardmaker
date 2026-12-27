@@ -42,8 +42,9 @@ var SIDE_L = 82, SIDE_R = 746;          // bords utiles de la zone de texte (poi
 var ICON_K = 0.85, BODY_H = 78;
 // Point 194 : paramètre Vénus aux proportions de son image (775 × 432, plus de déformation comme avec le rapport 1,5 de
 // l'audit F1) et à 79 % de l'ancienne taille 220 × 123 (taille réglée à la main par Julien). Anciennes cartes : 220 × 123.
-var VENUS_H = 102,   // audit des icônes P2 : Vénus 156 x 87 avec l’acier à 78
-    VENUS_W = Math.round(VENUS_H * 775 / 432);
+// Point 628 (27 décembre 2026) : 10 % plus petite d'office, 140 × 78 au lieu de 156 × 87 (taille validée par Julien sur la série Vénus).
+// Seule la taille de départ change : les proportions restent celles d'avant (VENUS_AR), une carte déjà faite garde ses tailles.
+var VENUS_AR = 183 / 102, VENUS_H = 92, VENUS_W = Math.round(VENUS_H * VENUS_AR);
 // Point 8 (13 décembre) : UN seul « / » partout (boîte de production, corps, rangées du haut) : hauteur d'une icône,
 // trait de 8 % de cette hauteur (misc/bar.png redessiné). Largeur = hauteur × SLASH_AR.
 var SLASH_AR = 121 / 327;
