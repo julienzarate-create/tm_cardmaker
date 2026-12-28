@@ -1,0 +1,60 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancienne": [
+   [
+    "2 50px Prototype"
+   ],
+   true,
+   true
+  ],
+  "globalparameters/oxygen": {
+   "hauteur": 96,
+   "largeur": 132,
+   "police": [
+    "2 50px Prototype"
+   ],
+   "taille": 80
+  },
+  "globalparameters/temperature": {
+   "hauteur": 96,
+   "largeur": 65,
+   "police": [
+    "2 50px Prototype"
+   ],
+   "taille": 80
+  },
+  "globalparameters/venus": {
+   "hauteur": 62,
+   "largeur": 145,
+   "police": [
+    "2 50px Prototype"
+   ],
+   "taille": 79
+  },
+  "resources/TR": {
+   "hauteur": 72,
+   "largeur": 132,
+   "police": [
+    "2 51px Prototype"
+   ],
+   "taille": 80
+  },
+  "resources/animal": {
+   "hauteur": 62,
+   "largeur": 92,
+   "police": [
+    "2 44px Prototype"
+   ],
+   "taille": 79
+  },
+  "tiles/ocean": {
+   "hauteur": 97,
+   "largeur": 156,
+   "police": [
+    "2 51px Prototype"
+   ],
+   "taille": 80
+  }
+ }
+}

@@ -12781,7 +12781,7 @@
       "row": "pos",
       "x": "X"
      },
-     "_sw": 164,
+     "_sw": 151,
      "_tileSrc": "ocean",
      "height": 121,
      "name": "",
@@ -12789,7 +12789,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 164,
+     "width": 151,
      "x": 82,
      "y": 679
     },
