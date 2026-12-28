@@ -149,6 +149,7 @@
   // ---------- Les statistiques ----------
   // { id, bloc, nom, val(carte) → 0/1 ou nombre de crans, ref (pour 100 cartes), unite, role }. role : 'conseil' (solutions et plan),
   // 'discret' (ignorée d'office : la Forêt seulement, point 489). mere : statistique dont elle est un détail (366). avance : seulement en Mode expert (358).
+  // sur (635) : statistique plus haute dont elle dépend, pour l'affichage en retrait seulement (elle garde son poids et sa case « ignorer »).
   // compte(carte) : seules ces cartes entrent dans le calcul (« cartes à action qui piochent » = part des cartes À ACTION).
   // moyenne(carte) : la statistique est la moyenne (ou la médiane, med) de ce nombre, en M€ ; refDe(cartes) = valeur visée si elle dépend de la série.
   function definitions(R, o) {
@@ -187,9 +188,9 @@
       var RS = R.boites.reqScience;
       add('rs:tous', 'req', 'Prérequis Science', function (c) { return un(c.reqSci); }, RS.pct, { note: 'Cartes qui demandent des badges Science pour être jouées : c’est ce qui récompense un joueur qui les accumule.' });
       // 614 : l'offre (cartes à badge Science) face à la demande (cartes à prérequis Science), puis ce que ces cartes demandent en moyenne.
-      add('rs:offre', 'req', 'Badges Science pour 1 carte à prérequis Science', null, RS.cartes ? RS.badges / RS.cartes : null, { unite: 'badge', quotient: true, moyenne: function (c) { return un(aBadgeSci(c)); }, compte: function (c) { return !!c.reqSci; },
+      add('rs:offre', 'req', 'Badges Science pour 1 carte à prérequis Science', null, RS.cartes ? RS.badges / RS.cartes : null, { sur: 'rs:tous', unite: 'badge', quotient: true, moyenne: function (c) { return un(aBadgeSci(c)); }, compte: function (c) { return !!c.reqSci; },
         note: 'Cartes à badge Science de la série, divisées par les cartes à prérequis Science. Trop bas : ces prérequis seront durs à remplir. Trop haut : accumuler la Science ne sert presque à rien.' });
-      add('rs:moy', 'req', 'Prérequis Science moyen', null, RS.moy, { unite: 'badge', moyenne: function (c) { return c.reqSci; }, compte: function (c) { return !!c.reqSci; }, note: 'Nombre moyen de badges Science demandés par les cartes qui ont ce prérequis.' });
+      add('rs:moy', 'req', 'Prérequis Science moyen', null, RS.moy, { sur: 'rs:tous', unite: 'badge', moyenne: function (c) { return c.reqSci; }, compte: function (c) { return !!c.reqSci; }, note: 'Nombre moyen de badges Science demandés par les cartes qui ont ce prérequis.' });
       SCI.forEach(function (v) { add('rs:' + v, 'req', 'dont ' + nomSci(v), function (c) { return un(sciDe(c) === v); }, RS.valeurs['v' + v], { plein: 'Prérequis ' + nomSci(v), sous: true, mere: 'rs:tous', vide: true, compte: function (c) { return !!c.reqSci; }, parmi: 'à prérequis Science' }); });
     }
     EFFETS.forEach(function (e) { add('p:' + e[0], 'effet', e[1], function (c) { return un(e[0] === 'mixte' ? mixte(c) : c.f && c.f[e[0]]); }, R.profil[e[0]], e[0] === 'tuiles' ? { avance: true } : null); });
@@ -212,13 +213,13 @@
     // 388, 389 et 392 : pioche.
     add('i:pioche', 'pioche', 'Font piocher des cartes', function (c) { return un(c.pioche); }, R.pioche);
     if (R.pioches) {
-      add('h:action', 'pioche', 'Cartes à action qui piochent', function (c) { return un(c.action && c.piocheAction); }, R.pioches.action, { compte: function (c) { return !!c.action; }, parmi: 'à action' });
-      add('h:effet', 'pioche', 'Cartes qui piochent quand on les joue', function (c) { return un(c.piocheN > 0); }, R.pioches.effet);
-      add('h:total', 'pioche', 'Cartes piochées par carte', function (c) { return c.piocheN || 0; }, R.pioches.parCarte * 100, { unite: 'carte', note: 'Cartes prises en main en jouant les cartes de la série, divisées par le nombre de cartes. Les actions n’y sont pas.' });
+      add('h:action', 'pioche', 'Cartes à action qui piochent', function (c) { return un(c.action && c.piocheAction); }, R.pioches.action, { sur: 'i:pioche', compte: function (c) { return !!c.action; }, parmi: 'à action' });
+      add('h:effet', 'pioche', 'Cartes qui piochent quand on les joue', function (c) { return un(c.piocheN > 0); }, R.pioches.effet, { sur: 'i:pioche' });
       BADGES.forEach(function (b) {
         if ((o && o.toutes ? R.pioches.badges[b[0]] === null : !(R.pioches.badges[b[0]] > 0)) || (b[0] === 'venus' && !venus)) return;
-        add('hb:' + b[0], 'pioche', 'Cartes ' + b[1] + ' qui piochent', function (c) { return un(c.pioche && (c.tags || []).indexOf(b[0]) >= 0); }, R.pioches.badges[b[0]], { avance: b[0] !== 'science', compte: function (c) { return (c.tags || []).indexOf(b[0]) >= 0; }, parmi: b[1] });
+        add('hb:' + b[0], 'pioche', 'Cartes ' + b[1] + ' qui piochent', function (c) { return un(c.pioche && (c.tags || []).indexOf(b[0]) >= 0); }, R.pioches.badges[b[0]], { sur: 'i:pioche', avance: b[0] !== 'science', compte: function (c) { return (c.tags || []).indexOf(b[0]) >= 0; }, parmi: b[1] });
       });
+      add('h:total', 'pioche', 'Cartes piochées par carte', function (c) { return c.piocheN || 0; }, R.pioches.parCarte * 100, { unite: 'carte', note: 'Cartes prises en main en jouant les cartes de la série, divisées par le nombre de cartes. Les actions n’y sont pas.' });
     }
     add('o:action', 'pose', 'Ont une action', function (c) { return un(c.action); }, R.action, { avance: true });
     add('o:tous', 'pose', 'Posent des ressources sur une carte', function (c) { return un(c.pose && c.pose.length); }, R.pose.total, { avance: true });
@@ -253,7 +254,7 @@
         // Cartes montrées par un clic : hors du vert, celles qui tirent du mauvais côté.
         var ref = borner(serie, f[0], f[1]), hors = N && verdict(serie, ref, o && o.tol, nTol(d, N)) !== 'ok' ? (serie > ref ? 1 : -1) : 0; val = function (c) { return un(d.compte(c) && !horsDe(c, d.id) && (!hors || (d.moyenne(c) - ref) * hors > 0)); };
       } else { B.forEach(function (c) { s += val(c); }); serie = N ? s * 100 / N : 0; }
-      m = { id: d.id, bloc: d.bloc, nom: d.nom, court: d.court || '', plein: d.plein || '', unite: d.unite, role: d.role, sous: !!d.sous, mere: d.mere || '', parMere: mere, avance: !!d.avance, vide: !!d.vide, note: d.note || '', parmi: d.parmi || '', cnt: s, N: N, serie: serie, min: f[0], max: f[1],
+      m = { id: d.id, bloc: d.bloc, nom: d.nom, court: d.court || '', plein: d.plein || '', unite: d.unite, role: d.role, sous: !!d.sous, mere: d.mere || '', sur: d.sur || d.mere || '', parMere: mere, avance: !!d.avance, vide: !!d.vide, note: d.note || '', parmi: d.parmi || '', cnt: s, N: N, serie: serie, min: f[0], max: f[1],
         ignoree: mere || ignoree(d, o), val: val, compte: d.compte || null, moyenne: d.moyenne || null, quotient: !!d.quotient, med: !!d.med, valeurs: V, hors: P.filter(function (c) { return horsDe(c, d.id); }).length };
       return situer(m, o && o.tol, nTol(m));
     }).filter(function (m) { return m.moyenne || m.parmi ? m.N : !m.vide || m.cnt || m.max; });

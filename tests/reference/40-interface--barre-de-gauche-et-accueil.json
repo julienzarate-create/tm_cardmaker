@@ -197,7 +197,7 @@
    [
     "tags",
     "a#sbowner-tags_special.sb-icon.sb-text-owner",
-    "Badges spéciaux 8 éléments ▼",
+    "Badges spéciaux 9 éléments ▼",
     "Badges spéciaux",
     ""
    ],
@@ -268,6 +268,13 @@
     "sbfolder-tags_special",
     "a#image:tags/multitag.sb-icon",
     "Badge différent",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
+    "a#image:tags/no_tag.sb-icon",
+    "Aucun badge",
     "",
     ""
    ],
@@ -716,6 +723,13 @@
     "misc",
     "a#image:misc/standard_projects.sb-icon",
     "Projets standards",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/purification.sb-icon",
+    "Purification",
     "",
     ""
    ],
@@ -2187,7 +2201,7 @@
    "Vénus",
    "Joker",
    "Badges spéciaux",
-   "8 éléments ▼",
+   "9 éléments ▼",
    "Ressources",
    "▼",
    "Production",
@@ -2225,6 +2239,7 @@
    "Volez",
    "Récompense",
    "Projets standards",
+   "Purification",
    "Génération",
    "Coche",
    "Effet papillon",

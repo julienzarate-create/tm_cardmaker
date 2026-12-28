@@ -51,10 +51,12 @@ var MOTS_EN_PLUS = {
   venus: ["cran de Vénus", "crans de Vénus", "de Vénus"], ocean: ["Océan", "Océans", "d’Océan"],
   chairman: ["Président", "Présidents", "de Président"], party_leader: ["chef de parti", "chefs de parti", "de chef de parti"],
   delegate: ["délégué", "délégués", "de délégué"], generation: ["génération", "générations", "de génération"],
-  influence: ["point d’influence", "points d’influence", "d’influence"], standard_projects: ["projet standard", "projets standard", "de projet standard"]
+  influence: ["point d’influence", "points d’influence", "d’influence"], standard_projects: ["projet standard", "projets standard", "de projet standard"],
+  purification: ["projet standard Purification", "projets standards Purification", "de projet standard Purification"]
 };
 function motRes(s, c) {
   if (c === "tags" && CARD_RES[s] && RES_FR[s]) return RES_FR[s];   // badge Animal / Microbe en coût = la ressource sur la carte
+  if (s === "no_tag") return ["carte sans badge", "cartes sans badge"];   // point 638
   if (c === "tags") { var tg = TAG_FR[s] || s; return ["badge " + tg, "badges " + tg]; }
   if (c === "tiles") return [tileWord(s, 1), tileWord(s, 2)];
   if (c === "parties") { var pt = PARTY_FR[s] || s; return ["délégué " + pt, "délégués " + pt]; }
@@ -115,7 +117,7 @@ function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && 
 var PS_FIN = "\u0002";
 var GP_BACK_RULE = "Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte";
 // Session 7, point 225 : symboles sans mot dans une phrase (jamais de nom interne écrit dans le texte).
-var NO_WORD = { plus_minus: 1, standard_projects: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
+var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
 function noWord(l) { return !!(l && l.type === "block" && (cat(l) === "parties" || (cat(l) !== "resources" && cat(l) !== "tiles" && NO_WORD[src(l)]))); }
 function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
 // Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
@@ -224,6 +226,11 @@ function tagPerPhrase(tg) {
   var t0 = tg[0], k = nOf(t0);
   if (tg.every(function (t3) { return src(t3) === "multitag"; }))
     return k > 1 ? " pour chaque groupe de " + k + " badges différents que vous avez en jeu" : " pour chaque badge différent que vous avez en jeu";
+  // Point 638 : « aucun badge » = une carte sans badge.
+  if (tg.every(function (t3) { return src(t3) === "no_tag"; })) {
+    var kn = tg.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0);
+    return (kn > 1 ? " pour chaque groupe de " + kn + " cartes" : " pour chaque carte") + " sans badge " + (tg.some(function (t3) { return t3.obg; }) ? "en jeu" : "que vous avez en jeu");
+  }
   // Session 2, point 83 : plusieurs badges identiques après le « / » = un groupe (« par groupe de 3 badges Radioactif »).
   var tgAll = tg;
   if (tg.length > 1 && tg.every(function (t3) { return src(t3) === src(t0); })) { k = tg.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0); tg = [t0]; }
@@ -259,6 +266,7 @@ function clauseBase0(l, nOverride) {
   if (c === "misc" && s === "swap_arrows") return { imp: "Ne faites rien (cela ne compte pas comme passer)", inf: "ne rien faire (cela ne compte pas comme passer)" };
   // Audit des textes 5.5 : projet standard (la marque PS_FIN devient « , et gagnez … » ou la parenthèse acier / titane, voir finMax).
   if (c === "misc" && s === "standard_projects") return { imp: "Réalisez un projet standard, sauf Vente de brevets" + PS_FIN, inf: "réaliser un projet standard, sauf Vente de brevets" + PS_FIN };
+  if (c === "misc" && s === "purification") return { imp: "Réalisez le projet standard Purification", inf: "réaliser le projet standard Purification" };   // point 629
   // Audit des textes 5.7, 5.8, 5.9, 5.11 : symboles en gain (action ou corps).
   if (c === "misc" && s === "chairman") return { imp: "Devenez Président", inf: "devenir Président" };
   if (c === "misc" && s === "party_leader") return { imp: "Devenez chef d’un parti", inf: "devenir chef d’un parti" };
@@ -453,7 +461,7 @@ function reqSentence() {
         else extra.push("Nécessite que vous ayez joué " + most + ev);   // point 24
         return;
       }
-      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n !== 1 ? n + " badges " : "un badge ") + tagName(s);
+      var tg = s === "no_tag" ? n + (n > 1 ? " cartes" : " carte") + " sans badge" : s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n !== 1 ? n + " badges " : "un badge ") + tagName(s);
       if (red) inPlay.push(tg.replace(/^un badge/, "1 badge"));
       else if (isMax) extra.push("Nécessite " + tg.replace(/^un badge/, "1 badge") + " ou moins");   // session 7, point 228
       else need.push(tg);
@@ -955,7 +963,8 @@ function rowText0(rw) {
   if (tg.length) {
     var nm = joinFr(tg.map(function (l) { return tagName(src(l)); }), "ou");
     var anyRed = tg.some(function (l) { return l.obg; }), rl = tg.map(astRule).filter(Boolean)[0], hasAst = tg.some(function (l) { return astsOf(l).length; });
-    if (!anyRed && tg.length === 1 && src(tg[0]) === "event" && !hasAst) trig = "Après avoir joué une carte Événement";
+    if (tg.every(function (l) { return src(l) === "no_tag"; })) trig = (anyRed ? "Lorsque n’importe quel joueur joue" : "Lorsque vous jouez") + " une carte sans badge";   // point 638
+    else if (!anyRed && tg.length === 1 && src(tg[0]) === "event" && !hasAst) trig = "Après avoir joué une carte Événement";
     else if (anyRed) trig = "Lorsque n’importe quel joueur joue un badge " + nm;
     else if (hasAst && !rl) trig = "Lorsque vous jouez une carte avec un badge " + nm;
     else trig = "Lorsque vous jouez un badge " + nm + (rl ? "" : selfTag(tg));
@@ -973,6 +982,8 @@ function rowText0(rw) {
       // Session 4, point 123 (Standard Technology) : « Après avoir payé le coût d’un projet standard, sauf Vente de brevets, … ».
       var spr = astRule(l0);
       trig = "Après avoir payé le coût d’un projet standard" + (spr && /BREVETS/.test(spr.rule) ? ", sauf Vente de brevets" : "");
+    } else if (s0 === "purification") {
+      trig = "Après avoir payé le coût du projet standard Purification";   // point 629
     } else if (s0 === "generation") {
       // Session 4, point 128 : « Gen : » = au début de chaque génération ; « Génération N : » = au début de la génération N.
       trig = genValue(l0) ? "Au début de la génération " + genValue(l0) : "Au début de chaque génération";
@@ -986,6 +997,7 @@ function rowText0(rw) {
         : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une tuile spéciale ou Cité est placée" : "Lorsqu’une tuile spéciale est placée";
       else trig = "Lorsque vous placez " + (pairNb && /^(ocean|greenery|greenery_no_O2|city)$/.test(s0) && !(l0._sm && l0._sm.sub) ? shortTile(l0) : tileNoun(l0, 1));
     }
+    else if (c0 === "globalparameters" && l0.obg) trig = "Lorsque " + gpNom(s0) + (l0._sm && l0._sm.neg ? " diminue" : " augmente");   // point 630 : fond rouge = n'importe quel joueur
     else if (c0 === "globalparameters") trig = "Lorsque vous " + (l0._sm && l0._sm.neg ? "diminuez " : "augmentez ") + gpNom(s0);
     // Audit des textes 13 (20 décembre) : carte seule = achat (phase de recherche) ; ×2 / ×3 = « si vous achetez 2 cartes » ;
     // signe moins = défausse (« … supplémentaire ») ; fond rouge ignoré ; carte bleue / verte = « active (bleue) » / « automatisée (verte) ».

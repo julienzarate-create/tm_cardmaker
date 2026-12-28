@@ -234,7 +234,7 @@
       out.coutSur = bestC.e < 18;
     }
     // Badges du haut à droite.
-    var tx = type === 'v' ? TAGS_V : TAGS_P, ty = TAG_Y[type], tagsC = R.cands.filter(function (c) { return c.b.putUnder === 'tags'; });
+    var tx = type === 'v' ? TAGS_V : TAGS_P, ty = TAG_Y[type], tagsC = R.cands.filter(function (c) { return c.b.putUnder === 'tags' && c.b.src !== 'no_tag'; });
     tx.forEach(function (x) {
       var zr = [x - 3, ty - 3, x + TAG_T + 3, ty + TAG_T + 3], vraie = vignettePlus(R.carte, zr), vide = ecart(vraie, vignettePlus(R.fond, zr));
       if (vide < 6) return;

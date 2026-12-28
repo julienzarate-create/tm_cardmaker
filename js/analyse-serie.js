@@ -178,7 +178,7 @@
     couches.forEach(function (l) {
       var b = l.type === 'block' ? blockList[l.iNum] : null;
       if (b && b.putUnder === 'templates') out.kind = /^red/.test(b.src) ? 'event' : /^blue/.test(b.src) ? 'active' : /prelude/.test(b.src) ? 'prelude' : /corp/.test(b.src) ? 'corporation' : 'automated';
-      if (b && b.putUnder === 'tags' && l.y < 200 && l.x > 380) out.tags.push(b.src === 'multitag' ? 'wild' : b.src);
+      if (b && b.putUnder === 'tags' && b.src !== 'no_tag' && l.y < 200 && l.x > 380) out.tags.push(b.src === 'multitag' ? 'wild' : b.src);
       if (l.type === 'text' && (l.role === 'cost' || (l.font === 'Prototype' && l.x < 200 && l.y < 200)) && /^\d+$/.test(String(l.data).trim())) out.cout = Number(String(l.data).trim());
       if (l.type === 'text' && l.role === 'title') out.titre = String(l.data || '').trim();
     });
@@ -493,13 +493,52 @@
   // Repère blanc = officiel (au milieu), pastille = la série. Vert au centre, orange puis rouge vers les bords.
   var NOM_BLOC = { couleur: 'Couleur des cartes', param: 'Paramètres globaux', production: 'Production par ressource', pioche: 'Pioche de cartes', cout: 'Coût affiché', coutbadge: 'Coût moyen par badge', badge: 'Badges', nb: 'Nombre de badges par carte', req: 'Prérequis',
     pv: 'Points de victoire', retire: 'Attaques contre les autres joueurs', effet: 'Effets des cartes', pose: 'Actions et ressources posées', gain: 'Gains immédiats', valeur: 'Valeur au barème du site', tuile: 'Tuiles posées', colonies: 'Colonies' };
-  // 395 : icônes du site devant chaque titre.
-  var ICO_BLOC = { couleur: ['templates/green_normal', 'templates/blue_normal', 'templates/red_normal'], param: ['globalparameters/temperature', 'globalparameters/oxygen'], production: ['misc/megacredit'], pioche: ['resources/card'], cout: ['misc/megacredit'], coutbadge: ['misc/megacredit', 'tags/space'], badge: ['tags/science'],
-    nb: ['tags/building', 'tags/space'], req: ['requisites/min_medium'], pv: ['VPs/blank'], retire: ['resources/plant', 'misc/red_cross'], effet: ['resources/plant', 'globalparameters/oxygen'], pose: ['misc/arrow', 'resources/microbe'], gain: ['resources/steel', 'resources/titanium'], valeur: ['misc/megacredit'], tuile: ['tiles/city'], colonies: ['tiles/merchant_fleet', 'tiles/colony'] };
-  function images(l) { return l.map(function (f) { return '<img src="' + f + '.png" alt="">'; }).join(''); }
-  function iconeBloc(b) { return '<span class="sr-ico' + (b === 'production' ? ' sr-ico-prod' : '') + '">' + images(ICO_BLOC[b] || []) + '</span>'; }
-  // Icône d'une statistique précise (aide de la tolérance).
-  function iconeDe(m) { var k = m.id.split(':')[1]; return '<span class="sr-ico">' + images(m.bloc === 'couleur' ? ['templates/' + { vert: 'green', bleu: 'blue', rouge: 'red' }[k] + '_normal'] : m.bloc === 'badge' ? ['tags/' + k] : ICO_BLOC[m.bloc]) + '</span>'; }
+  // 395 : icônes du site devant chaque titre. Points 631 à 641 : une icône devant chaque statistique, fabriquée avec les images du site.
+  function im(f, cl) { return '<img src="' + f + '.png" alt=""' + (cl ? ' class="' + cl + '"' : '') + '>'; }
+  function images(l) { return l.map(function (f) { return im(f); }).join(''); }
+  function iProd(f) { return '<span class="sr-i-prod">' + im(f) + '</span>'; }                                  // boîte de production
+  function iMC(t) { return '<span class="sr-i-mc' + (/[a-z]/.test(t) ? ' mot' : '') + '">' + (t === undefined ? '' : t) + '</span>'; }                                   // pièce M€, chiffre dedans
+  function iPas(h) { return '<span class="sr-i-pas">' + h + im('misc/red_cross', 'sr-i-x') + '</span>'; }        // barré d'une croix
+  function iReq(max, h) { return '<span class="sr-i-req' + (max ? ' max' : '') + '">' + h + '</span>'; }         // encadré de prérequis
+  function iCarte(k) { return '<span class="sr-i-carte ' + k + '">' + im(I_COUL[k]) + '</span>'; }                   // petite carte au bord coloré
+  function petit(h) { return '<span class="sr-i-petit">' + h + '</span>'; }
+  function iMot(t) { return '<b>' + t + '</b>'; }
+  var CARTE = 'resources/card', JOKER = 'resources/wild', PV = 'VPs/blank', FLECHE = 'misc/arrow', SCIENCE = 'tags/science';
+  var I_RES = { megacredits: 'misc/megacredit', steel: 'resources/steel', titanium: 'resources/titanium', plants: 'resources/plant', energy: 'resources/power', heat: 'resources/heat', animal: 'resources/animal', microbe: 'resources/microbe', floater: 'resources/floater' };
+  var I_PAR = { temperature: 'globalparameters/temperature', oxygene: 'globalparameters/oxygen', ocean: 'tiles/ocean', venus: 'globalparameters/venus', badge: 'tags/wild' }, I_COUL = { vert: 'templates/green_normal', bleu: 'templates/blue_normal', rouge: 'templates/red_normal' };
+  function parametres() { return images(['temperature', 'oxygene', 'ocean', 'venus'].map(function (k) { return I_PAR[k]; })); }
+  // Icônes fixes ; les autres (badge, ressource, prérequis…) viennent de la fin de l'identifiant, dans iconesDe().
+  var I_FIXE = {
+    'c:0': iMC(0) + 'à' + iMC(9), 'c:1': iMC(10) + 'à' + iMC(19), 'c:2': iMC(20) + 'à' + iMC(29), 'c:3': iMC(30) + 'et +', 'a:moy': iMC('moy.'), 'a:med': iMC('méd.'), 'a:valeur': iMC(),
+    'n:0': im('tags/no_tag'), 'n:1': im('tags/wild'), 'n:2': images(['tags/wild', 'tags/wild']), 'n:3': images(['tags/wild', 'tags/wild', 'tags/wild']),
+    'p:production': iProd(JOKER), 'p:parametres': petit(parametres() + im('resources/TR')), 'p:ressources': images([JOKER, CARTE]), 'p:moteur': iCarte('bleu') + im(FLECHE), 'p:pv': im(PV), 'p:mixte': iProd(JOKER) + '+' + im(I_PAR.temperature), 'p:tuiles': petit(images(['tiles/city', 'tiles/greenery', 'tiles/ocean', 'tiles/special'])),
+    'x:tous': iPas(im(JOKER)), 'x:prod': iPas(iProd(JOKER)), 'pv:total': im(PV), 'o:pv': '<span class="sr-i-pv">1</span>', 'v:ressource': im(PV) + '/' + im(JOKER), 'v:badge': im(PV) + '/' + im('tags/wild'), 'v:tuile': im(PV) + '/' + im('tiles/empty'),
+    'i:tous': im(JOKER), 'i:pioche': im(CARTE), 'h:action': images([FLECHE, CARTE]), 'h:effet': im(CARTE), 'h:total': images([CARTE, CARTE]), 'o:action': im(FLECHE), 'o:tous': im(JOKER) + '+' + im(CARTE),
+    't:ville': im('tiles/city'), 't:speciale': im('tiles/special'), 't:foret': im('tiles/greenery'), 'co:flotte': im('tiles/merchant_fleet'), 'co:commerce': im('tiles/trade'), 'co:colonie': im('tiles/colony'),
+    'r:min': iReq(false, iMot('min')), 'r:max': iReq(true, iMot('max')), 'rs:tous': iReq(false, im(SCIENCE)), 'rs:offre': im(SCIENCE) + '/' + iReq(false, im(SCIENCE)), 'rs:moy': iReq(false, iMot('moy.') + im(SCIENCE))
+  };
+  var MOMENT_JEU = { debut: 'early', milieu: 'mid', fin: 'end' };
+  function iconesDe(m) {
+    if (I_FIXE[m.id]) return I_FIXE[m.id];
+    var i = m.id.split(':'), g = i[0], k = i[1], q = k.split('-');
+    if (g === 'k') return iCarte(k); if (g === 'b' || g === 'cb') return im('tags/' + k); if (g === 'hb') return images(['tags/' + k, CARTE]);
+    if (g === 'g') return im(I_PAR[k]); if (g === 'y') return iProd(I_RES[k]); if (g === 'i' || g === 'o') return im(I_RES[k]); if (g === 'x' || g === 'q') return iPas(im(I_RES[k]));
+    if (g === 'r') return iReq(q[0] === 'max', (q[0] === 'max' ? iMot('max') : '') + im(I_PAR[q[1]])); if (g === 'm') return iReq(q[0] === 'max', iMot(MOMENT_JEU[q[1]])); if (g === 'rs') return iReq(false, iMot(k + (k === '5' ? '+' : '')) + im(SCIENCE));
+    return '';
+  }
+  var ICO_BLOC = { couleur: iCarte('vert') + iCarte('bleu') + iCarte('rouge'), param: parametres(), production: iProd('misc/megacredit'), pioche: im(CARTE), cout: iMC(), coutbadge: iMC() + '/' + im('tags/wild'), badge: images(['tags/building', 'tags/space', SCIENCE]), nb: images(['tags/wild', 'tags/wild']),
+    req: iReq(false, ''), pv: im(PV), retire: iPas(im(JOKER)), effet: iProd(JOKER) + images([I_PAR.temperature, PV]), pose: images([FLECHE, 'resources/microbe']), gain: images(['resources/steel', 'resources/titanium']), valeur: iMC(), tuile: im('tiles/city'), colonies: images(['tiles/merchant_fleet', 'tiles/colony']) };
+  function iconeBloc(b) { return '<span class="sr-ico">' + (ICO_BLOC[b] || '') + '</span>'; }
+  // Icône d'une statistique précise (lignes et aide de la tolérance).
+  function iconeDe(m) { return '<span class="sr-ico">' + iconesDe(m) + '</span>'; }
+  // 631 : « Affichage : icônes » d'office ; le choix est gardé dans le navigateur.
+  var LS_TEXTE = 'tm_serie_texte';
+  function enIcones() { return lsGet(LS_TEXTE) !== '1'; }
+  // Petit texte à côté de l'icône : l'essentiel, le nom complet reste au survol.
+  function petitNom(m) {
+    if (m.unite === 'prod') return m.court + ' par carte'; if (m.id.charAt(0) === 'q') return m.court + ' : quantité en tout';
+    var t = m.nom.replace(/^dont /, '').replace(/ \(cartes\)$/, ''); return t.charAt(0).toUpperCase() + t.slice(1);
+  }
   var PREFIXE = { cout: 'Coût ', param: 'Paramètre ', coutbadge: 'Coût moyen ' };
   // Nom hors de son bloc (résumé, « Si tu fais ça », alertes).
   function nomSeul(m) {
@@ -550,14 +589,21 @@
   function porteurs(m) { return stats0.P.filter(function (c) { return m.val(c) > 0; }).length; }
   var stats0 = { P: [] };
   // 359 : chiffre de l'écart, et ce qui manque pour entrer dans le vert (Mode expert).
-  function enUnites(m, pts) {
-    var x = m.unite === '%' || m.unite === 'mc' || m.unite === 'badge' ? fr1(pts) : m.unite === 'pv' ? fr2(pts / 100) : fr1(pts * m.N / 100), v = m.unite === '%' ? 2 : pts * m.N / 100;
-    return x + { '%': ' pts', cran: ' cran' + (v >= 2 ? 's' : ''), pv: ' PV par carte', res: '', prod: ' de production', carte: ' piochée' + (v >= 2 ? 's' : ''), mc: ' M€', badge: ' badge' + (pts >= 2 ? 's' : '') }[m.unite];
+  // 642 : jamais de « pts » : un écart en pourcentage est dit en cartes ou en badges (pts × nombre de cartes / 100).
+  function unites(m, n) {
+    var s = n >= 2 ? 's' : '', c = 'carte' + s;
+    if (m.bloc === 'badge') return 'badge' + s + ' ' + m.nom;
+    return m.bloc === 'couleur' ? c + ' ' + m.nom.replace(/^Cartes (.*)s$/, '$1') + s : c;
+  }
+  function enUnites(m, pts, entier) {
+    if (m.unite === '%') { var n = pts * m.N / 100; if (entier) n = Math.max(1, entier === 'haut' ? Math.ceil(n - 1e-9) : Math.round(n)); return (entier ? n : fr1(n)) + ' ' + unites(m, n); }
+    var x = m.unite === 'mc' || m.unite === 'badge' ? fr1(pts) : m.unite === 'pv' ? fr2(pts / 100) : fr1(pts * m.N / 100), v = pts * m.N / 100;
+    return x + { cran: ' cran' + (v >= 2 ? 's' : ''), pv: ' PV par carte', res: '', prod: ' de production', carte: ' piochée' + (v >= 2 ? 's' : ''), mc: ' M€', badge: ' badge' + (pts >= 2 ? 's' : '') }[m.unite];
   }
   function verdictTxt(m, ex) {
     if (m.verdict === 'ok') return '<span class="sr-j-txt ok">OK</span>';
-    var trop = m.ecart > 0, d = Math.abs(m.ecart), reste = Math.max(m.unite === '%' || m.unite === 'mc' || m.unite === 'badge' ? 0.1 : m.unite === 'pv' ? 1 : 10 / m.N, d - m.tol.vert);
-    return '<span class="sr-j-txt ' + (trop ? 'trop' : 'peu') + '">' + (trop ? 'Trop' : 'Pas assez') + (ex ? ' : ' + (trop ? '+' : '−') + enUnites(m, d) + '<small>encore ' + enUnites(m, reste) + ' pour passer au vert</small>' : '') + '</span>';
+    var trop = m.ecart > 0, d = Math.abs(m.ecart), reste = Math.max(m.unite === 'mc' || m.unite === 'badge' ? 0.1 : m.unite === 'pv' ? 1 : 10 / m.N, d - m.tol.vert);
+    return '<span class="sr-j-txt ' + (trop ? 'trop' : 'peu') + '">' + (ex && trop && m.unite === '%' ? enUnites(m, d, 'rond') + ' en trop' : (trop ? 'Trop' : 'Pas assez') + (ex ? ' : ' + (m.unite === '%' ? 'il manque ' + enUnites(m, d, 'rond') : (trop ? '+' : '−') + enUnites(m, d)) : '')) + (ex ? '<small>encore ' + enUnites(m, reste, 'haut') + ' pour passer au vert</small>' : '') + '</span>';
   }
   // 360 : quoi faire. Un clic montre la solution complète, plus bas.
   function actionHtml(m, L) {
@@ -571,15 +617,15 @@
   // Cartes d'une statistique. 466 : pour un paramètre global, celles qui le baissent aussi.
   function dedans(m) { return function (c) { var v = m.val(c); return v > 0 || (v < 0 && m.bloc === 'param'); }; }
   function jauge(m, L, ex) {
-    var k = filtreDe(m.id, nomFiltre(m), dedans(m)), mere = m.contexte;
+    var k = filtreDe(m.id, nomFiltre(m), dedans(m)), mere = m.contexte, icones = enIcones();
     var ign = '<label class="sr-j-ign" title="' + (m.parMere ? 'Ignorée avec la statistique dont elle fait partie' : 'Ignorer : cette statistique ne compte plus et ne propose plus de solution. Gardé pour toujours.') + '"><input type="checkbox" data-sr-ign="' + m.id + '"' + (m.ignoree ? ' checked' : '') + (m.parMere ? ' disabled' : '') + '> ignorer</label>';
-    return '<div class="sr-j' + (filtreOn(k) ? ' sr-j-on' : '') + (m.ignoree || mere ? ' sr-j-gris' : '') + (m.sous ? ' sr-j-sous' : '') + '"><button type="button" class="sr-j-b" data-sr-f="' + k + '" aria-pressed="' + filtreOn(k) + '" title="' + esc((m.note ? m.note + ' ' : '') + (ex ? (m.min === m.max ? 'Vert jusqu’à ' + enUnites(m, m.tol.vert) + ' d’écart. ' : 'Vert jusqu’à ' + enUnites(m, m.tol.vert) + ' en dehors de la fourchette officielle. ') : '') + (m.limite ? 'Le curseur ne resserre plus cette ligne : le vert accepte toujours au moins ' + limiteTxt(m) + ' d’écart. ' : '') + 'Clique pour ne voir que ces cartes.') + '">' +
-      '<span class="sr-j-nom">' + esc(m.nom) + delta(m.id, m.serie) + (m.limite ? '<small class="sr-j-lim">limite : ' + limiteTxt(m) + '</small>' : '') + (m.hors ? '<small class="sr-j-lim">' + pl(m.hors, 'carte') + ' exclue' + (m.hors > 1 ? 's' : '') + ' du compte</small>' : '') + '</span>' + barre(m) + verdictTxt(m, ex) + (ex ? '<small class="sr-j-det">' + valeurs(m) + '</small>' : '') + '</button>' + actionHtml(m, L) + ign + '</div>';
+    return '<div class="sr-j' + (filtreOn(k) ? ' sr-j-on' : '') + (m.ignoree || mere ? ' sr-j-gris' : '') + (m.sur ? ' sr-j-sous' : '') + '"><button type="button" class="sr-j-b" data-sr-f="' + k + '" aria-pressed="' + filtreOn(k) + '" title="' + esc((m.note ? m.note + ' ' : '') + (ex ? (m.min === m.max ? 'Vert jusqu’à ' + enUnites(m, m.tol.vert) + ' d’écart. ' : 'Vert jusqu’à ' + enUnites(m, m.tol.vert) + ' en dehors de la fourchette officielle. ') : '') + (m.limite ? 'Le curseur ne resserre plus cette ligne : le vert accepte toujours au moins ' + limiteTxt(m) + ' d’écart. ' : '') + 'Clique pour ne voir que ces cartes.') + '">' +
+      '<span class="sr-j-nom"' + (icones ? ' title="' + esc(nomSeul(m)) + '"' : '') + '>' + (icones ? iconeDe(m) + '<span class="sr-j-lib">' + esc(petitNom(m)) : '<span>' + esc(m.nom)) + delta(m.id, m.serie) + (m.limite && !icones ? '<small class="sr-j-lim">limite : ' + limiteTxt(m) + '</small>' : '') + (m.hors ? '<small class="sr-j-lim">' + pl(m.hors, 'carte') + ' exclue' + (m.hors > 1 ? 's' : '') + ' du compte</small>' : '') + '</span></span>' + barre(m) + verdictTxt(m, ex) + (ex ? '<small class="sr-j-det">' + valeurs(m) + '</small>' : '') + '</button>' + actionHtml(m, L) + ign + '</div>';
   }
   // 387 et 459 : « Vue simplifiée » : seulement ce qui ne va pas. Une ligne « dont » hors du vert amène sa ligne mère, grisée si elle va bien (contexte).
   function aMontrer(M) {
     var q = K().parId(M), garde = {};
-    M.forEach(function (m) { m.contexte = false; if (m.ignoree || m.verdict === 'ok') return; garde[m.id] = 1; var p = q[m.mere]; if (p && p.verdict === 'ok') garde[p.id] = 2; });
+    M.forEach(function (m) { m.contexte = false; if (m.ignoree || m.verdict === 'ok') return; garde[m.id] = 1; var p = q[m.sur]; if (p && p.verdict === 'ok') garde[p.id] = 2; });
     return M.filter(function (m) { m.contexte = garde[m.id] === 2; return garde[m.id]; });
   }
   // 493 : combien de cartes à prérequis Science pour chaque carte à badge Science, dans la série et dans les boîtes officielles.
@@ -609,10 +655,10 @@
       if (b === 'retire') pied = 'Les lignes « (cartes) » comptent des cartes ; « quantité retirée en tout » compte les ressources. « 2 animaux ou 5 plantes » compte pour les deux.';
       if (b === 'tuile') pied = 'La Forêt est là pour information : elle compte déjà pour 1 cran d’oxygène dans « Paramètres globaux ».';
       if (b === 'valeur') pied = 'Le prix d’une carte = son coût + 3 M€ pour l’acheter. ' + pl(v.n, 'carte') + ' comptée' + (v.n > 1 ? 's' : '') + '.' + (v.malLues ? ' ' + pl(v.malLues, 'carte') + ' laissée' + (v.malLues > 1 ? 's' : '') + ' de côté : le site lit mal leur effet, ça ne veut pas dire qu’elles sont déséquilibrées.' : '') + (v.nonEval ? ' ' + pl(v.nonEval, 'carte') + ' avec un élément absent du barème, laissée' + (v.nonEval > 1 ? 's' : '') + ' de côté aussi.' : '');
-      h.push('<div class="sr-bloc"' + (b === 'valeur' ? ' id="sr-valeur"' : '') + '><div class="sr-h">' + iconeBloc(b) + NOM_BLOC[b] + '</div><div class="sr-jauges">' + l.map(function (m) { return jauge(m, L, ex); }).join('') + '</div>' +
+      h.push('<div class="sr-bloc' + (enIcones() ? ' sr-icones' : '') + '"' + (b === 'valeur' ? ' id="sr-valeur"' : '') + '><div class="sr-h">' + iconeBloc(b) + NOM_BLOC[b] + '</div><div class="sr-jauges">' + l.map(function (m) { return jauge(m, L, ex); }).join('') + '</div>' +
         (b === 'cout' && l.some(function (m) { return m.moyenne; }) ? '<p class="sr-muted"><b>Moyenne</b> : tous les coûts additionnés, divisés par le nombre de cartes ; quelques cartes très chères la font monter. <b>Médiane</b> : le coût de la carte du milieu ; la moitié coûte moins, l’autre moitié plus.</p>' : '') + ((ex || b === 'tuile') && pied ? '<p class="sr-muted">' + pied + '</p>' : '') + '</div>');
     });
-    return '<h4 class="sr-titre">Statistiques <button type="button" class="as-btn alt sr-simple' + (simple ? ' on' : '') + '" id="sr-simple" aria-pressed="' + simple + '" title="' + (simple ? 'Remontrer toutes les lignes' : 'Ne montrer que les lignes qui ont un problème') + '">Vue simplifiée : ' + (simple ? 'activée' : 'désactivée') + '</button></h4><p class="sr-muted">' + (ex ? (o.R.combos ? 'Bande claire entre deux traits blancs = fourchette officielle (un seul trait si elle est très étroite), pastille = ta série. ' : 'Repère blanc = cartes officielles, pastille = ta série. ') + 'À droite, il y en a trop ; à gauche, pas assez. ' : '') + 'Clique sur une ligne pour ne voir que ses cartes' + (S.dock ? ' dans la bande' : '') + '.</p>' +
+    return '<h4 class="sr-titre">Statistiques <button type="button" class="as-btn alt sr-simple' + (simple ? ' on' : '') + '" id="sr-simple" aria-pressed="' + simple + '" title="' + (simple ? 'Remontrer toutes les lignes' : 'Ne montrer que les lignes qui ont un problème') + '">Vue simplifiée : ' + (simple ? 'activée' : 'désactivée') + '</button><button type="button" class="as-btn alt sr-simple" id="sr-icones" aria-pressed="' + enIcones() + '" title="' + (enIcones() ? 'Afficher les statistiques en texte seulement' : 'Afficher une icône devant chaque statistique') + '">Affichage : ' + (enIcones() ? 'icônes' : 'texte') + '</button></h4><p class="sr-muted">' + (ex ? (o.R.combos ? 'Bande claire entre deux traits blancs = fourchette officielle (un seul trait si elle est très étroite), pastille = ta série. ' : 'Repère blanc = cartes officielles, pastille = ta série. ') + 'À droite, il y en a trop ; à gauche, pas assez. ' : '') + 'Clique sur une ligne pour ne voir que ses cartes' + (S.dock ? ' dans la bande' : '') + '.</p>' +
       (h.length ? '<div class="sr-grille quatre">' + h.join('') + '</div>' : '<p>Aucun problème : toutes les statistiques suivies sont dans le vert.</p>');
   }
 
@@ -1004,6 +1050,7 @@
     tous('[data-sr-rec]', function (el) { el.onclick = function () { exclure(Number(el.getAttribute('data-sr-rec')), el.getAttribute('data-sr-stat'), false); }; });
     if ($('sr-tout')) $('sr-tout').onclick = function () { S.filtres = []; rendre(); };
     tous('[data-sr-c]', function (el) { el.onchange = function () { corriger(el); }; });
+    if ($('sr-icones')) $('sr-icones').onclick = function () { lsSet(LS_TEXTE, enIcones() ? '1' : '0'); rendre(); };
     if ($('sr-simple')) $('sr-simple').onclick = function () { lsSet(LS_SIMPLE, simplifiee() ? '0' : '1'); rendre(); };
     if ($('sr-cocher')) $('sr-cocher').onclick = function () { var l = S.solus.filter(function (s) { return s.type === 'creer'; }), oui = !l.every(function (s) { return S.coches[s.id]; }); l.forEach(function (s) { S.coches[s.id] = oui; }); rendre(); };
     if ($('sr-idee')) $('sr-idee').onclick = function () { if (S.idee) return autreIdee(); S.idee = {}; rendre(); };
@@ -1038,7 +1085,7 @@
     vues.forEach(function (c) {
       var i = S.cartes.indexOf(c), r = c.reco, k = c.corr || {}, hz = r.modele === 'prelude' || r.modele === 'corporation';
       var mod = k.modele || r.modele, types = blockList.filter(function (b) { return b.putUnder === 'templates' && hz === /prelude|corporation/.test(b.src); }).map(function (b) { return [b.src, b.fr || b.src]; });
-      var tags = k.tags || r.tags.map(function (t) { return t.cle; }), tagsC = [['', '—']].concat(blockList.filter(function (b) { return b.putUnder === 'tags' && !b.hidden && !(b.text && /otherbg/.test(b.text)); }).map(function (b) { return ['tags/' + b.src, b.fr || b.src]; }));
+      var tags = k.tags || r.tags.map(function (t) { return t.cle; }), tagsC = [['', '—']].concat(blockList.filter(function (b) { return b.putUnder === 'tags' && b.src !== 'no_tag' && !b.hidden && !(b.text && /otherbg/.test(b.text)); }).map(function (b) { return ['tags/' + b.src, b.fr || b.src]; }));
       var cout = k.cout !== undefined ? k.cout : r.cout, pv = k.pv !== undefined ? k.pv : r.pv ? r.pv.cle || '' : '';
       var douteux = [];
       if (!hz && r.cout !== null && !r.coutSur) douteux.push('coût');

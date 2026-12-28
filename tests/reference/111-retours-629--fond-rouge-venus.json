@@ -1,0 +1,27 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": [
+   true,
+   8
+  ],
+  "bouton": "Autre joueur (fond rouge)",
+  "deux": [
+   305,
+   "(Augmentez Vénus de 2.)"
+  ],
+  "effet": {
+   "false": [
+    "(Effet : Lorsque vous augmentez Vénus, gagnez 1 acier.)"
+   ],
+   "true": [
+    "(Effet : Lorsque Vénus augmente, gagnez 1 acier.)"
+   ]
+  },
+  "panneau": true,
+  "prerequis": [
+   false,
+   false
+  ]
+ }
+}

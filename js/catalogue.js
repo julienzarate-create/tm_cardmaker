@@ -85,6 +85,8 @@ var CATALOGUE = [
   {putUnder:"tags", src:"radioactive", fr:"Radioactif", ia:"badge Radioactif", mot:"Radioactif", otherbg:"tag_otherbg", folder:"tags_special"},
   {putUnder:"tags", src:"planetary", fr:"Planète", ia:"badge Planétaire", mot:"Planète", otherbg:"tag_otherbg", folder:"tags_special"},
   {putUnder:"tags", src:"multitag", fr:"Badge différent", mot:"différent", ia:"badge différent (multicolore)", otherbg:"tag_otherbg", folder:"tags_special"},
+  // Point 638 : « aucun badge » (carte sans badge). N'est jamais compté comme un badge de la carte.
+  {putUnder:"tags", src:"no_tag", fr:"Aucun badge", mot:"Aucun badge", ia:"« aucun badge » : rond blanc barré d’une croix rouge (carte sans badge)", otherbg:"tag_otherbg", folder:"tags_special"},
 
   // ---------- RESSOURCES (dans l’ordre de la barre de gauche) ----------
   {putUnder:"misc", src:"megacredit", fr:"M€", mot:["M€", "M€"], prod:"de M€", bareme:"megacredits", qte:1, req:1, otherbg:"mc_otherbg", menuSection:"resources"},
@@ -212,7 +214,7 @@ var CATALOGUE = [
   // ---------- PARAMÈTRES GLOBAUX ----------
   {putUnder:"globalparameters", src:"oxygen", fr:"Oxygène", ia:"oxygène"},
   {putUnder:"globalparameters", src:"temperature", fr:"Température", ia:"température"},
-  {putUnder:"globalparameters", src:"venus", fr:"Vénus", ia:"Vénus"},
+  {putUnder:"globalparameters", src:"venus", fr:"Vénus", ia:"Vénus", otherbg:"res_otherbg"},
 
   // ---------- PARTIS (Turmoil) ----------
   {putUnder:"parties", src:"bureacrats", fr:"Bureaucrates", ia:"plaque ovale grise, enveloppe blanche (parti Bureaucrates)", mot:"Bureaucrates", folder:"turmoil"},
@@ -250,6 +252,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"steal", fr:"Volez", mot:["vol","vols"], ia:"mot « VOLEZ » en lettres noires avant un montant (voler des ressources à un autre joueur)", defW:272, defH:72},   // point 78 : l’ancien rendu à 179 % devient la taille native (100 %)
   {putUnder:"misc", src:"award", fr:"Récompense", bareme:"award", ia:"plaque orange « RÉCOMPENSE » (financer une récompense)", defW:190, defH:46},
   {putUnder:"misc", src:"standard_projects", fr:"Projets standards", ia:"pastille orange arrondie « PROJETS STANDARDS » (déclencheur : après avoir payé un projet standard)", seul:1, defW:176, defH:82},
+  {putUnder:"misc", src:"purification", fr:"Purification", ia:"pastille orange arrondie « PURIFICATION » (le projet standard Purification)", seul:1, defW:176, defH:60},   // point 629
   {putUnder:"misc", src:"generation", fr:"Génération", ia:"pastille orange arrondie « Génération » ou « Gen N » (à chaque génération / à la génération N)", qte:1, req:1, defW:210, defH:70},
   // Session 8, point 248 : symboles du jeu en ligne officiel (bouclier, premier joueur en français, coches).
   {putUnder:"misc", src:"checkmark", fr:"Coche", req:1, ia:"coche noire « ✓ »", defW:70, defH:56},

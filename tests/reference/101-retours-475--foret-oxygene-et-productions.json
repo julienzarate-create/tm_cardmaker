@@ -48,9 +48,9 @@
    }
   },
   "tuiles": [
-   "Posent une Cité | limite : 1,5 carte | Pas assez | Créer 9 cartes | ignorer",
-   "Posent une tuile spéciale | limite : 1,5 carte | Pas assez | Créer 7 cartes | ignorer",
-   "Posent une Forêt | limite : 1,5 carte | Pas assez | Créer 1 carte | ignorer"
+   "Posent une Cité | Pas assez | Créer 9 cartes | ignorer",
+   "Posent une tuile spéciale | Pas assez | Créer 7 cartes | ignorer",
+   "Posent une Forêt | Pas assez | Créer 1 carte | ignorer"
   ]
  }
 }

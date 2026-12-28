@@ -45,6 +45,10 @@
    "(Nécessite un badge Lune.)",
    "(Nécessite 2 badges Lune.)"
   ],
+  "no_tag": [
+   "(Nécessite 1 carte sans badge.)",
+   "(Nécessite 2 cartes sans badge.)"
+  ],
   "planetary": [
    "(Nécessite un badge Planète.)",
    "(Nécessite 2 badges Planète.)"

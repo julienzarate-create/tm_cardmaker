@@ -287,8 +287,34 @@ function drawProject() {
   if (!window.TM_CLEAN && !layerToDrag && typeof majVueCalques === "function") { try { majVueCalques(); } catch (e) { console.warn("[TM]", e); } }
 }
 
+// Épaisseur de départ du fond rouge : celui de Vénus suit la forme de l'icône, un peu plus épais (mesuré sur l'ancienne carte de Julien).
+function estVenus(layer) { var b = blockList[layer.iNum]; return !!b && b.putUnder === "globalparameters" && b.src === "venus"; }
+function obgDefaut(layer) { return estVenus(layer) ? 8 : 6; }
+// Point 630 : fond rouge de Vénus : contour de la jauge et du « V » (tracé dans le repère de l'image, 775 × 432), rouge en haut à
+// gauche et en bas à droite, jaune dans les deux autres coins, avec les teintes des autres fonds rouges.
+function drawVenusBg(ctx, bx, by, bw, bh, brdr) {
+  if (!(brdr > 0) || !(bw > 0) || !(bh > 0)) return;
+  var k = bw / 775, r = brdr / k, g = ctx.createConicGradient(-Math.PI / 4, 387, 230);
+  [[0, "#fad728"], [0.1, "#f5931f"], [0.2, "#e42522"], [0.3, "#e42522"], [0.4, "#f5931f"]].forEach(function (c) { g.addColorStop(c[0], c[1]); g.addColorStop(c[0] + 0.5, c[1]); });
+  g.addColorStop(1, "#fad728");
+  ctx.save();
+  ctx.translate(bx, by); ctx.scale(k, bh / 432);
+  ctx.fillStyle = ctx.strokeStyle = g; ctx.lineWidth = 2 * r; ctx.lineJoin = "miter"; ctx.miterLimit = 4;
+  ctx.beginPath();   // la jauge
+  ctx.moveTo(0, 428); ctx.arc(387.5, 420, 387.5, Math.PI, 0); ctx.lineTo(775, 428);
+  ctx.lineTo(611, 428); ctx.arc(387.5, 420, 223, 0, Math.PI, true); ctx.lineTo(164, 428); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.beginPath();   // le « V »
+  [[181, 3], [287, 1], [388, 322], [488, 3], [594, 3], [465, 410], [435, 431], [340, 431], [310, 410]].forEach(function (p, i) { ctx[i ? "lineTo" : "moveTo"](p[0], p[1]); });
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(335, 180); ctx.lineTo(441, 180); ctx.lineTo(388, 340); ctx.closePath();   // le creux du « V », jaune uni
+  ctx.fillStyle = "#fad728"; ctx.fill();
+  ctx.restore();
+}
+
 // Fond rouge « autre joueur » d'une icône, sur le rectangle donné (une icône répétée en dessine un par copie).
 function drawOtherBg(ctx, layer, bx, by, bw, bh) {
+      if (estVenus(layer)) { drawVenusBg(ctx, bx, by, bw, bh, layer.obgSize !== undefined ? Number(layer.obgSize) : obgDefaut(layer)); return; }
       var bgKey = blockList[layer.iNum].otherbg;
       var tileSrc = blockList[layer.iNum].src;
       if (tileSrc === "greenery") bgKey = "tiles_otherbg";

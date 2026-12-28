@@ -15,7 +15,7 @@ function balKind() {
 }
 function balName(l) {
   var s = src(l), c = cat(l);
-  if (c === "tags") return "badge " + tagName(s);
+  if (c === "tags") return s === "no_tag" ? "carte sans badge" : "badge " + tagName(s);
   if (c === "tiles") return TILE_FR[s] ? "tuile " + TILE_FR[s] : s === "trade" ? "commerce" : (s === "colony" || s === "colony_tile") ? "colonie" : "tuile " + s.replace(/^sp_/, "").replace(/_/g, " ");
   if (c === "globalparameters") return s === "oxygen" ? "oxygène" : s === "temperature" ? "température" : "Vénus";
   if (RES_FR[s]) return RES_FR[s][0];
@@ -89,7 +89,7 @@ function balItems0(l, ctx, opt) {
   }
   if (c === "globalparameters") { push(s, sgn * n, lab); return out; }
   if (c === "misc" && s === "delegate") { push("delegate", n, lab); return out; }
-  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals|generation|standard_projects|red_cross|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
+  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals|generation|standard_projects|purification|red_cross|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
   push("other", 0, lab);
   return out;
 }
@@ -157,7 +157,7 @@ E.balanceInput = function () {
   // Badges du coin en haut à droite.
   ids().map(L).forEach(function (l) {
     if (!l || cat(l) !== "tags" || l._inReq || l._inVP) return;
-    if (!inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return;
+    if (!inTagZone(l.x + l.width / 2, l.y + l.height / 2) || src(l) === "no_tag") return;   // point 638 : « aucun badge » ne compte pas
     r.tags.push(src(l) === "multitag" ? "wild" : src(l));
   });
   // PV : fixes, ou « N PV par ressource sur cette carte ».
@@ -382,7 +382,7 @@ E.setAjouts = function (list) {
 var TILE_UNIT = { city: "cités", colony: "colonies", colony_tile: "colonies", ocean: "océans", greenery: "forêts", greenery_no_O2: "forêts" };
 function perUnitName(per) {
   var p = per[0], c = cat(p), k = nOf(p);
-  var w = c === "tags" ? "badges " + tagName(src(p)) : c === "tiles" ? (TILE_UNIT[src(p)] || "tuiles") : c === "VPs" ? "" : (RES_FR[src(p)] || [src(p), src(p)])[1];
+  var w = src(p) === "no_tag" ? "cartes sans badge" : c === "tags" ? "badges " + tagName(src(p)) : c === "tiles" ? (TILE_UNIT[src(p)] || "tuiles") : c === "VPs" ? "" : (RES_FR[src(p)] || [src(p), src(p)])[1];
   return (k > 1 ? "groupes de " + k + " " : "") + w;
 }
 // Petits outils pour le panneau d'aide (lot 7).
@@ -446,7 +446,7 @@ E.cardTexts = function () {
   var desc = real(ro.description, "description");
   if (DESC_PLACEHOLDERS.indexOf(desc) >= 0) desc = "";
   var eff = textesEffetLus().map(function (t) { return aPlat(t.data); }).filter(function (d) { return d && EFFECT_PLACEHOLDERS.indexOf(d) < 0 && knownTexts("effect_action").indexOf(d) < 0; });
-  var tags = ids().map(L).filter(function (l) { return l && cat(l) === "tags" && !l._inReq && !l._inVP && inTagZone(l.x + l.width / 2, l.y + l.height / 2); }).map(function (l) { return tagName(src(l)); });
+  var tags = ids().map(L).filter(function (l) { return l && cat(l) === "tags" && src(l) !== "no_tag" && !l._inReq && !l._inVP && inTagZone(l.x + l.width / 2, l.y + l.height / 2); }).map(function (l) { return tagName(src(l)); });
   var auto = ""; try { auto = E.generateDescription(); } catch (e) { console.warn("[TM]", e); }
   return { title: real(ro.title, "card_name"), flavor: real(ro.flavor, "flavor"), description: desc || auto, effects: eff, tags: tags,
     cost: ro.cost ? String(L(ro.cost).data || "").trim() : "", template: E.templateName(), kind: balKind(), titleId: ro.title || null, flavorId: ro.flavor || null };
