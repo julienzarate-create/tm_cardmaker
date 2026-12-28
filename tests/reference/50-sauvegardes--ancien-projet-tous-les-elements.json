@@ -3650,7 +3650,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "10",
-    "description": "Piochez 1 carte Corporation. Piochez 1 carte Prélude. Validez un objectif, même si les 3 sont déjà validés. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Ne faites rien (cela ne compte pas comme passer). Ajoutez 1 ressource maladie sur cette carte. Ajoutez 1 ressource graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une tuile spéciale ou Cité ou construisez une Cathédrale dans une Cité. Financez une récompense, même si les 3 sont déjà financées. Placez une tuile.",
+    "description": "Piochez 1 carte Corporation. Piochez 1 carte Prélude. Validez un objectif, même si les 3 sont déjà validés. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Ne faites rien (cela ne compte pas comme passer). Ajoutez 1 ressource maladie sur cette carte. Ajoutez 1 ressource graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une tuile spéciale ou Cité ou construisez une Cathédrale dans une Cité. Financez gratuitement une récompense. Placez une tuile.",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv8",

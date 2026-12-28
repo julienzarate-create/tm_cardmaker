@@ -43,7 +43,7 @@
   // ---------- Remise à zéro : ce que « Optimiser la place » avait posé ----------
   E.placeEffacer = function () {
     var b = base(), r = roles(); if (!b || !b._place) return false;
-    delete b._place; delete b._imgH; delete b._tplVerrou; delete b._placeV; delete b._placeN; delete b._placeAmb;
+    delete b._place; delete b._imgH; delete b._tplVerrou; delete b._placeV; delete b._placeN; delete b._placeH; delete b._placeAmb;
     [r.description, r.flavor].concat(effectTexts().map(idOf)).forEach(function (id) {
       var l = id && L(id); if (!l) return;
       delete l._frame; delete l._flow; delete l._overflow;
@@ -178,7 +178,7 @@
     var f = base(), av = Number(f._placeAmb) || 0, id = roles().flavor, n;
     E._explicit++; try { E.garderLigneMain(placerAmbiance); } finally { E._explicit--; if (E.oublierPositions) E.oublierPositions(); }
     n = id ? countLines(L(id)) : 0;
-    if (n > av && !E._natif) E.optimiserPlace(true, f._placeV);
+    if (n > av && !E._natif) E.optimiserPlace(true, f._placeH ? "harmonieux" : f._placeV);
   };
 
   // Point 271 : passer d'une proposition à l'autre change le texte d'ambiance et RIEN d'autre : même largeur, même taille, bas du
@@ -544,7 +544,82 @@
   function fenetreH(b, t) { var a = ART[E.templateName()], d = E.imgDecal(); return a[3] - a[1] + b - ((t === null ? 0 : t) - d.t); }
   // muet : pas de message ni d'entrée dans l'historique (appelé par « Ajouter une carte et l'optimiser » et les associations).
   // v0 : autre disposition (0 = la meilleure), voir E.placeVariante.
+  // ---------- Point 673 (28 décembre 2026) : « Espacement harmonieux » ----------
+  // Une disposition de plus dans les flèches ◀ ▶ : les tailles ne changent pas, seuls les vides. Même écart entre toutes les icônes d'une
+  // rangée (et d'une rangée à l'autre), chaque rangée centrée dans sa largeur libre, puis le bloc icônes + texte centré en hauteur entre
+  // l'illustration et le bas. Les éléments liés (« / », tuiles collées) restent ensemble. Les badges et le prérequis ne bougent pas.
+  function unites(ids0) {
+    var out = [];
+    ids0.forEach(function (id, i) {
+      var l = L(id), p = i ? L(ids0[i - 1]) : null, barre = function (o) { return cat(o) === "misc" && src(o) === "bar"; };
+      if (p && (barre(l) || barre(p) || (l._sm && l._sm.ov) || (cat(l) === "tiles" && l._sm && l._sm.adj))) out[out.length - 1].push(id); else out.push([id]);
+    });
+    return out;
+  }
+  function etaler(us, x0, x1, g) {   // même écart g entre les unités, rangée centrée entre x0 et x1
+    var rs = us.map(function (u) { return rectDe(avecAst(u)); }), tot = rs.reduce(function (t, r) { return t + r.w; }, 0) + g * (rs.length - 1), x = (x0 + x1 - tot) / 2;
+    us.forEach(function (u, i) { bouger(u, x - rs[i].x, 0); x += rs[i].w + g; });
+  }
+  function ecartDe(us, large, min, max) {
+    var w = us.reduce(function (t, u) { return t + rectDe(avecAst(u)).w; }, 0);
+    return Math.max(min, Math.min(max, (large - w) / (us.length + 1)));
+  }
+  E.espacer = function () {
+    if (!vertical() || !BAS[famille()]) return false;
+    var r = roles(), d = r.description ? L(r.description) : null, rgs = rangees(), gx = SIDE_L, change = false;
+    if (d && !String(d.data || "").trim()) d = null;
+    edgeRects(8).forEach(function (e) { gx = Math.max(gx, e.x + e.w); });
+    function droite(y0, y1) { var c = cordeVP(y0, y1, 8), x = SIDE_R; if (c !== null) x = Math.min(x, c); rectsVP().forEach(function (q) { if (q.y < y1 && q.y + q.h > y0) x = Math.min(x, q.x - 8); }); return x; }
+    var fl = r.flavor ? L(r.flavor) : null, ln = r.line ? L(r.line) : null, plein = fl && String(fl.data || "").trim();
+    var fond = ln && plein ? ln.y - 10 : plein ? E.textBounds(fl).y - 10 : 1040;
+    if (rgs.length || d) {
+      // Texte à côté des icônes : elles se centrent dans la largeur qu'il leur laisse, et sur sa hauteur.
+      var tx = d ? lignes(d) : [], tg = 1e9, th = 1e9, tb = -1e9, bloc = rgs.length ? rectDe([].concat.apply([], rgs)) : null;
+      tx.forEach(function (q) { tg = Math.min(tg, q.x); th = Math.min(th, q.y); tb = Math.max(tb, q.y + q.h); });
+      var cote = !!(d && bloc && bloc.x + bloc.w <= tg + 2 && Math.min(bloc.y + bloc.h, tb) - Math.max(bloc.y, th) > 10);
+      var infos = rgs.map(function (g) { var q = rectDe(avecAst(g)); return { us: unites(g), r: q, x1: cote ? tg - 12 : droite(q.y, q.y + q.h) }; });
+      var ec = infos.filter(function (o) { return o.us.length > 1; }).map(function (o) { return ecartDe(o.us, o.x1 - gx, 10, 60); }), g0 = ec.length ? Math.min.apply(null, ec) : 0;
+      infos.forEach(function (o) {
+        var w = o.us.reduce(function (t, u) { return t + rectDe(avecAst(u)).w; }, 0) + g0 * (o.us.length - 1); if (w > o.x1 - gx) return;
+        etaler(o.us, gx, o.x1, g0); change = true;
+      });
+      followAsterisks();
+      // En hauteur : mêmes vides au-dessus, entre les blocs et au-dessous, 36 px au plus entre deux blocs.
+      var blocs = cote ? [{ ids: [].concat.apply([], rgs), d: d, y: Math.min(bloc.y, th), h: Math.max(bloc.y + bloc.h, tb) - Math.min(bloc.y, th) }]
+        : infos.map(function (o, i) { return { ids: rgs[i], y: o.r.y, h: o.r.h }; }).concat(d ? [{ ids: [], d: d, y: th, h: tb - th }] : []).sort(function (a, b) { return a.y - b.y; });
+      if (cote) { var dyI = (Math.min(bloc.y, th) + blocs[0].h / 2) - (bloc.y + bloc.h / 2), dyT = (Math.min(bloc.y, th) + blocs[0].h / 2) - (th + tb) / 2; }
+      var ph = photo(), y0d = d ? Number(d.y) : 0, somme = blocs.reduce(function (t, b) { return t + b.h; }, 0);
+      var toit = Math.max.apply(null, infos.map(function (o) { var q = rectDe(avecAst([].concat.apply([], o.us))); return E.grisBas(q.x, q.x + q.w); }).concat(tx.map(function (q) { return E.grisBas(q.x, q.x + q.w); })));
+      var vide = fond - toit - somme, pas = Math.min(36, vide / (blocs.length + 1)), bord = (vide - pas * (blocs.length - 1)) / 2;
+      function tient() {
+        var q = [].concat.apply([], rgs.map(function (g) { return avecAst(g).map(function (id) { return rectOf(L(id)); }); })).concat(d ? lignes(d) : []);
+        return q.every(function (o) { return o.x >= gx - 6 && o.x + o.w <= droite(o.y, o.y + o.h) + 8 && o.y + o.h <= fond + 4 && o.y >= E.grisBas(o.x, o.x + o.w) + 2; });
+      }
+      if (pas >= 6) for (var k = 1; k >= 0; k -= 0.25) {   // le rond des PV ou la courbe du modèle gênent : on va moins loin
+        var y = toit + bord; remettrePhoto(ph); if (d) d.y = y0d;
+        if (!k) break;
+        blocs.forEach(function (b) {
+          var dy = y - b.y; y += b.h + pas;
+          bouger(b.ids, 0, (dy + (cote ? dyI : 0)) * k); if (b.d) b.d.y = Math.round(y0d + (dy + (cote ? dyT : 0)) * k);
+        });
+        followAsterisks();
+        if (tient()) { change = true; break; }
+      }
+      bodyIconIds().forEach(function (id) { var l = L(id); if (l._inReq) return; l._auto = false; l._ax = l.x; l._ay = l.y; });
+    }
+    // Rangées d'action ou d'effet : même écart de part et d'autre de la flèche.
+    if (BLUE_TOP[E.templateName()]) topRows().forEach(function (rw) {
+      var els = rw.left.concat([rw.a], rw.right).filter(function (l) { return !isAst(l); }).sort(function (a, b) { return a.x - b.x; }), us = unites(els.map(idOf)); if (us.length < 2) return;
+      var g = ecartDe(us, 640, 12, 40), w = us.reduce(function (t, u) { return t + rectDe(avecAst(u)).w; }, 0) + g * (us.length - 1); if (w > 660) return;
+      etaler(us, 413 - 330, 413 + 330, g); els.forEach(function (l) { l._man = true; }); change = true;
+    });
+    followAsterisks();
+    return change;
+  };
+
+  // v0 : numéro de la disposition ; « harmonieux » = la première, puis l'espacement harmonieux (la dernière de la liste, point 673).
   E.optimiserPlace = function (muet, v0) {
+    var harmo = v0 === "harmonieux"; if (harmo) v0 = 0;
     var f = base(); if (!f || Object.keys(aLayers).length < 2) return null;
     if (!vertical() || !BAS[famille()]) {
       // Préludes et corporations : zones fixes, la mise en page native fait déjà ce travail.
@@ -626,7 +701,9 @@
       if (bas && bas.d) serrer(bas.d);
       var nTextes = bleu && E._placeTextes ? E._placeTextes.length : 1;
       res.nBas = nBas; res.n = nBas + Math.max(0, Math.min(3, nTextes) - 1); res.v = variante < res.n ? variante : 0;
-      f._placeN = res.n; if (res.v) f._placeV = res.v; else delete f._placeV;
+      f._placeN = res.n; delete f._placeH;   // _placeN : sans compter l'espacement harmonieux (champ facultatif _placeH)
+      if (harmo) { f._placeH = 1; E.espacer(); }
+      if (res.v) f._placeV = res.v; else delete f._placeV;
       if (verrou) f._tplVerrou = verrou;
       E.recalerFanMade();
       if (E.artLayer) E.imgCouvrir(E.artLayer());
@@ -646,10 +723,10 @@
   E.placeVariante = function (dir) {
     var f = base(); if (!f || !f._place) return false;
     var n = Number(f._placeN) || 0; if (!n) n = (E.optimiserPlace(true) || {}).n || 1;
-    if (n < 2) { toast("Cette carte n’a qu’une disposition possible à la taille native."); return true; }
-    var r = E.optimiserPlace(true, ((Number(f._placeV) || 0) + dir + n) % n);
+    var v = ((f._placeH ? n : Number(f._placeV) || 0) + dir + n + 1) % (n + 1), r = E.optimiserPlace(true, v === n ? "harmonieux" : v);
     drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory(); E.updateHarmoLabel();
-    toast("Disposition " + (r.v + 1) + "/" + r.n + (r.v && r.v >= r.nBas ? " : autre largeur du texte d’effet." : r.disposition ? " : " + r.disposition + "." : "."));
+    if (f._placeH) { toast("Disposition " + (r.n + 1) + "/" + (r.n + 1) + " : espacement harmonieux."); return true; }
+    toast("Disposition " + (r.v + 1) + "/" + (r.n + 1) + (r.v && r.v >= r.nBas ? " : autre largeur du texte d’effet." : r.disposition ? " : " + r.disposition + "." : "."));
     return true;
   };
 

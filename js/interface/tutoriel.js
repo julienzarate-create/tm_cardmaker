@@ -27,7 +27,7 @@
     { id: 'ressources', texte: 'Mets des ressources ou une zone de production où tu veux.', cible: function () { return $('#resources'); },
       fait: function () { return uneCarte() && (aDesCalques('resources') || aDesCalques('productionboxes') || calques().some(function (l) { return l.type === 'production'; })); } },
     { id: 'pv', texte: 'Mets des points de victoire où tu veux.', facultatif: true, cible: function () { return $('#VPs'); }, fait: function () { return uneCarte() && aDesCalques('VPs'); } },
-    { id: 'titre', texte: 'Onglet Écriture : clique « 1 titre » (ou « 10 titres »).', cout: true, cible: ecriture('#as-gen-t1'), fait: function () { return uneCarte() && !!textes().title; } },
+    { id: 'titre', texte: 'Onglet Écriture : clique « 1 titre » (ou « 4 titres »).', cout: true, cible: ecriture('#as-gen-t1'), fait: function () { return uneCarte() && !!textes().title; } },
     { id: 'ambiance', texte: 'Clique « 1 texte d’ambiance ».', cout: true, cible: ecriture('#as-gen-f1'), fait: function () { return uneCarte() && !!textes().flavor; } },
     { id: 'illustration', texte: 'Clique « 1 illustration ».', cout: true, cible: ecriture('#as-img-one'), fait: function () { return uneCarte() && !!(E().artLayer && E().artLayer()); } }
   ];

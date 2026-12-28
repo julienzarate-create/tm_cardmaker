@@ -305,6 +305,7 @@ E.iconAt = function (x, y) {
 E.astOwner = function (id) { var a = L(id); if (!isAst(a) || magnetOff()) return null; var t = astTarget(a); return t ? idOf(t) : null; };
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
+  if (typeof resizeHandle !== "undefined" && resizeHandle && E.estPrerequis(l)) { E.hover = null; return; }   // point 659
   if (E.extAfterMove(id)) return;
   if (l._pvLibre) { E.hover = null; return; }   // point 121 : icône PV libre, aucune consigne de ligne ni d'alignement
   if (l._autoOff) { E.hover = null; return; }   // point 224 : « Désactiver les automatismes » : le calque reste où on l'a lâché

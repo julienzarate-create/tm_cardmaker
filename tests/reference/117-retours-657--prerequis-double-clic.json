@@ -1,0 +1,17 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "double": [
+   true,
+   false
+  ],
+  "simple": true,
+  "tire": [
+   true,
+   true,
+   true,
+   true,
+   false
+  ]
+ }
+}

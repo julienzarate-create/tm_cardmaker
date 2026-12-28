@@ -726,6 +726,10 @@ function prodHF(l, base, dansReq) {
   if (!o || !o.h) return base;
   return Math.max(0.6, Math.min(1.6, base * o.h / 92));   // 92 = hauteur officielle d'une ressource
 }
+// Contenu d'une boîte de production, sans les tailles (champ facultatif _manSig d'une boîte réglée à la main).
+function contenuProd(box) {
+  return members(box).map(L).map(function (l) { var m = l._sm || {}; return [src(l), m.n, m.x || "", prodSign(l), m.row || "", m.ln || 0, l.obg ? 1 : 0].join(","); }).sort().join("|");
+}
 function arrangeProd(box) {
   if (!box || box.type !== "production") return;
   var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
@@ -837,6 +841,11 @@ function arrangeProd(box) {
   var padX, padH, padB;
   function marges() { padX = lay.cote !== undefined ? lay.cote : marge(lay.H * PROD_PADX); padH = lay.haut !== undefined ? lay.haut : marge(lay.H * PROD_PADY); padB = lay.bas !== undefined ? lay.bas : marge(lay.H * PROD_PADY); }
   marges();
+  // Point 658 : une boîte redimensionnée à la main garde sa taille tant que son contenu ne change pas ; ensuite, elle le suit de nouveau.
+  if (box._manual) {
+    var cs = contenuProd(box);
+    if (box._manSig === undefined) box._manSig = cs; else if (box._manSig !== cs && !magnetOff()) { box._manual = false; delete box._manSig; }
+  } else delete box._manSig;
   if (box._manual && !inReq && lay.lines.length) {
     var f = Math.min(1, (box.width - 2 * padX) / Math.max(1, lay.W), (box.height - padH - padB) / Math.max(1, lay.Hc));
     if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); marges(); }
@@ -1126,7 +1135,8 @@ E.sync = function () {
   if (E.suivreSansAimant) { if (magnetOff()) { E.suivreSansAimant(); return; } E.oublierPositions(); }   // points 258 et 259
   ids().forEach(function (id) {
     var b = L(id); if (!b || b.type !== "production" || !b._sid) return;
-    if (b._aw !== undefined && !b._inReq && (b.width !== b._aw || b.height !== b._ah)) { b._manual = true; arrangeProd(b); return; }
+    if (b._aw !== undefined && !b._inReq && (b.width !== b._aw || b.height !== b._ah)) { b._manual = true; delete b._manSig; arrangeProd(b); return; }
+    if (b._manual && b._manSig === undefined) b._manSig = contenuProd(b);   // point 658 : ancien fichier
     if (b._px !== undefined && (b.x !== b._px || b.y !== b._py)) followBox(b);
   });
   var rb = reqBoxLayer();

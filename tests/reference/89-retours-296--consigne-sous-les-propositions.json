@@ -3,21 +3,16 @@
  "resultat": {
   "ambiance": {
    "demandes": [
-    "Propose exactement 10",
-    "Propose exactement 5",
-    "Propose exactement 3"
+    "Propose exactement 4",
+    "Propose exactement 2",
+    "Propose exactement 1"
    ],
    "lignes": [
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
     2
    ],
-   "message": "Fait, longueur vérifiée : 8 propositions "
+   "message": "Fait, longueur vérifiée : 3 propositions "
   },
   "colonneEcriture": [
    "revoir t",
@@ -74,7 +69,7 @@
   "sansConsigne": "Écris ou dicte d’abord ta consigne.",
   "titres": {
    "consigneAvant": true,
-   "nb": 10,
+   "nb": 4,
    "premiersRefuses": true
   }
  }

@@ -2264,7 +2264,7 @@
      "x": 82,
      "y": 733
     },
-    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2307,7 +2307,7 @@
      "x": 220,
      "y": 699
     },
-    "description": "(Gagnez 1 acier. Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Gagnez 1 acier. Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2355,7 +2355,7 @@
      "x": 347,
      "y": 720
     },
-    "description": "(Placez une tuile Cité. Financez une récompense, même si les 3 sont déjà financées. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Financez gratuitement une récompense. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2408,7 +2408,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2490,17 +2490,17 @@
      "_auto": false,
      "_rowA": "umxj3ejyqx5e4x",
      "_top": true,
-     "height": 36,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 149,
-     "x": 399,
-     "y": 277
+     "width": 161,
+     "x": 397,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, financez une récompense, même si les 3 sont déjà financées.)"
+     "(Effet : Lorsque vous jouez un badge Science, financez gratuitement une récompense.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2547,7 +2547,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2590,7 +2590,7 @@
      "x": 482,
      "y": 573
     },
-    "description": "Financez une récompense, même si les 3 sont déjà financées.",
+    "description": "Financez gratuitement une récompense.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2633,7 +2633,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2671,7 +2671,7 @@
      "x": 558,
      "y": 923
     },
-    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2780,7 +2780,7 @@
      "x": 317,
      "y": 819
     },
-    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2820,7 +2820,7 @@
      "x": 307,
      "y": 649
     },
-    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2863,7 +2863,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
+    "description": "(Financez gratuitement une récompense.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
