@@ -1,0 +1,36 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bouton": [
+   3,
+   true,
+   "(Nécessite d’avoir perdu au moins 3 M€ cette génération.)"
+  ],
+  "equilibrage": {
+   "amount": null,
+   "kind": "other_min",
+   "label": "Nécessite d’avoir perdu au moins 3 M€ cette génération",
+   "tag": null
+  },
+  "moinsTrois": [
+   3,
+   true,
+   "(Nécessite d’avoir perdu au moins 3 M€ cette génération.)"
+  ],
+  "moinsUn": [
+   1,
+   true,
+   "(Nécessite d’avoir perdu au moins 1 M€ cette génération.)"
+  ],
+  "retour": [
+   1,
+   false,
+   "(Nécessite d’avoir 1 M€.)"
+  ],
+  "un": [
+   1,
+   false,
+   "(Nécessite d’avoir 1 M€.)"
+  ]
+ }
+}

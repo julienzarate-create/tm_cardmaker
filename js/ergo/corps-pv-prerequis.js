@@ -568,7 +568,7 @@ function arrangeReq() {
   // La case prend exactement la longueur de son contenu (elle s'allonge et se raccourcit).
   // Bouts de l'image (dessinés sans déformation) : 70 px à gauche, 26 px de bord à droite, à l'échelle de la hauteur.
   // Session 8, point 254 : le bout jaune (ou rouge) de la case dépasse nettement à droite de la dernière icône (+ 12 % de la hauteur).
-  var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3 + Math.round(box.height * 0.12), gap = (tw && icons.length) ? (affMode(icons[0]) === "chiffre" && smCount(icons[0]) > 1 ? 13 : 6) : 0;   // « max 3 » : un vrai espace
+  var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3 + Math.round(box.height * 0.12), gap = (tw && icons.length) ? (affMode(icons[0]) === "chiffre" ? 13 : 6) : 0;   // « max 3 » : un vrai espace
   var genOnly = !tw && icons.length === 1 && src(icons[0]) === "generation";
   if (!tw && !icons.length) box.width = src(box) === "max_big" ? 200 : 147;   // case vide : taille d'origine
   else if (genOnly) box.width = Math.round(box.height * 2.9);   // « Gen N » : une seule longueur, entre l'ancien minimum et l'ancien maximum
@@ -622,6 +622,7 @@ function putInReq(id) {
     if (same) { ensureSm(same); ensureSm(l); same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); arrangeReq(); return true; }
   }
   if (l.type === "block") ensureSm(l);
+  if (!l._inReq && smKind(l) === "mc" && l._sm && l._sm.neg && !l._sm.x) l._sm.perdu = true;   // point 652 : une perte de M€ glissée dans l'encadré
   moveAbove(id, idOf(box));
   if (!l._inReq) { if (l._sm) l._sm.o = nextO(); else l._reqO = nextO(); }
   l._inReq = true; l._auto = false; l._appliedPreset = "Prérequis";

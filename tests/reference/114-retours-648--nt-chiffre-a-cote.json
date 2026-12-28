@@ -1,0 +1,43 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancienne": [
+   "",
+   true,
+   167,
+   90,
+   "En chiffre"
+  ],
+  "auto": [
+   "",
+   false,
+   386,
+   90,
+   "Affichage auto"
+  ],
+  "boutons": [
+   "◀",
+   "▶",
+   "En chiffre",
+   "−",
+   "+",
+   "",
+   "✱"
+  ],
+  "chiffre": [
+   "chiffre",
+   false,
+   167,
+   90,
+   "En chiffre"
+  ],
+  "icones": [
+   "icones",
+   false,
+   386,
+   90,
+   "En icônes"
+  ],
+  "texte": "(Augmentez votre NT de 3.)"
+ }
+}

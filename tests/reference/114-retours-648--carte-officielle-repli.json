@@ -1,0 +1,156 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "Boom Town": {
+   "cassees": 0,
+   "icones": [],
+   "image": [
+    "https://cards.hadronikle.com/preludes/Prelude%20%26%20Promo%20-%20X80%20-%20Boom%20Town.jpg",
+    true
+   ],
+   "liens": [
+    "https://tm.hadronikle.com/?card=prelude-promo-x80-boom-town"
+   ],
+   "texte": "✕ | Boom Town | Chargement de la carte… | Carte en anglais. Ouvrir sur hadronikle.com"
+  },
+  "Boom Town (panne)": {
+   "cassees": 0,
+   "icones": [
+    "tags/building.png",
+    "tags/city.png",
+    "tiles/city.png",
+    "resources/titanium.png",
+    "resources/titanium.png"
+   ],
+   "image": null,
+   "liens": [
+    "https://www.google.com/search?udm=2&q=%22Terraforming%20Mars%22%20%22Boom%20Town%22%20card"
+   ],
+   "texte": "✕ | Boom Town | BOOM TOWN | 2 | : | − | 1 | Placez une tuile Cité sur une case AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Augmentez votre production de titane de 2. Effet : votre titane vaut 1 M€ de moins. | Promo · Prélude · Construction · Cité | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée."
+  },
+  "Floyd Continuum": {
+   "cassees": 0,
+   "icones": [
+    "tags/science.png",
+    "misc/arrow.png",
+    "globalparameters/temperature.png",
+    "globalparameters/oxygen.png",
+    "tiles/ocean.png"
+   ],
+   "image": null,
+   "liens": [
+    "https://www.google.com/search?udm=2&q=%22Terraforming%20Mars%22%20%22Floyd%20Continuum%22%20card"
+   ],
+   "texte": "✕ | Continuum Floyd | 4 | CONTINUUM FLOYD | 3 | / | Action : gagnez 3 M€ par paramètre de terraformation terminé. | Promo · Carte bleue · Science | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée."
+  },
+  "New Holland": {
+   "cassees": 0,
+   "icones": [
+    "tags/building.png",
+    "tags/city.png",
+    "tiles/city.png"
+   ],
+   "image": null,
+   "liens": [
+    "https://www.google.com/search?udm=2&q=%22Terraforming%20Mars%22%20%22New%20Holland%22%20card"
+   ],
+   "texte": "✕ | Néo Pays-Bas | 20 | NÉO PAYS-BAS | 4 | 3 | Nécessite 4 tuiles Cité SUR MARS. Augmentez votre production de M€ de 3. | Promo · Carte verte · Construction · Cité | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée."
+  },
+  "PolderTECH Dutch": {
+   "cassees": 0,
+   "icones": [
+    "tags/earth.png",
+    "tiles/ocean.png",
+    "resources/power.png",
+    "tiles/greenery.png",
+    "resources/plant.png",
+    "tiles/ocean.png",
+    "tiles/greenery.png"
+   ],
+   "image": null,
+   "liens": [
+    "https://www.google.com/search?udm=2&q=%22Terraforming%20Mars%22%20%22PolderTECH%20Dutch%22%20card"
+   ],
+   "texte": "✕ | PolderTECH Dutch | POLDERTECH DUTCH | 35 | : | : | Vous commencez avec 35 M€. Effet : lorsque vous placez une tuile Océan, gagnez 1 énergie. Effet : lorsque vous placez une Forêt, gagnez 1 plante. Pour votre première action, placez une tuile Océan et une tuile Forêt adjacentes, SANS TENIR COMPTE DES RÈGLES DE PLACEMENT DES FORÊTS. | Promo · Corporation · Terre | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée."
+  },
+  "Public Plans": {
+   "cassees": 0,
+   "icones": [
+    "tags/event.png",
+    "resources/card.png"
+   ],
+   "image": null,
+   "liens": [
+    "https://www.google.com/search?udm=2&q=%22Terraforming%20Mars%22%20%22Public%20Plans%22%20card"
+   ],
+   "texte": "✕ | Plans publics | 7 | PLANS PUBLICS | + | 1 | / | 1 | Révélez autant de cartes de votre main que vous voulez (les autres joueurs peuvent les regarder). Gagnez 1 M€ par carte révélée. | Promo · Événement | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée."
+  },
+  "Septem Tribus": {
+   "cassees": 0,
+   "icones": [],
+   "image": [
+    "https://cards.hadronikle.com/corporations/Turmoil%20-%20Septem%20Tribus.png",
+    true
+   ],
+   "liens": [
+    "https://tm.hadronikle.com/?card=turmoil-septem-tribus"
+   ],
+   "texte": "✕ | Septem Tribus | Chargement de la carte… | Carte en anglais. Ouvrir sur hadronikle.com"
+  },
+  "Septem Tribus (panne)": {
+   "cassees": 0,
+   "icones": [
+    "tags/wild.png",
+    "misc/arrow.png",
+    "misc/delegate.png"
+   ],
+   "image": null,
+   "liens": [
+    "https://www.google.com/search?udm=2&q=%22Terraforming%20Mars%22%20%22Septem%20Tribus%22%20card"
+   ],
+   "texte": "✕ | Septem Tribus | SEPTEM TRIBUS | 36 | 2 | / | Vous commencez avec 36 M€. Action : gagnez 2 M€ par parti où vous avez au moins 1 délégué. Lorsque vous réalisez une action, le badge Joker compte comme le badge de votre choix. | Turmoil · Corporation · Joker | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée."
+  },
+  "Shipment to Earth": {
+   "cassees": 0,
+   "icones": [
+    "tags/event.png",
+    "tags/space.png",
+    "resources/plant.png",
+    "resources/steel.png",
+    "resources/TR.png",
+    "tags/earth.png"
+   ],
+   "image": null,
+   "liens": [
+    "https://www.google.com/search?udm=2&q=%22Terraforming%20Mars%22%20%22Shipment%20to%20Earth%22%20card"
+   ],
+   "texte": "✕ | Shipment to Earth | 17 | SHIPMENT TO EARTH | − | ×3 | ×3 | 3 | + | 2 | / | Perdez 3 plantes et 3 aciers. Augmentez votre NT de 3. Gagnez 2 M€ par badge Terre. | Promo · Événement · Espace | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée."
+  },
+  "Sterling Vents": {
+   "cassees": 0,
+   "icones": [],
+   "image": [
+    "https://cards.hadronikle.com/projects/Promo%20-%20X79%20-%20Sterling%20Vents.png",
+    true
+   ],
+   "liens": [
+    "https://tm.hadronikle.com/?card=promo-x79-sterling-vents"
+   ],
+   "texte": "✕ | Sterling Vents | Chargement de la carte… | Carte en anglais. Ouvrir sur hadronikle.com"
+  },
+  "Sterling Vents (panne)": {
+   "cassees": 0,
+   "icones": [
+    "tags/building.png",
+    "tags/power.png",
+    "resources/heat.png",
+    "resources/power.png"
+   ],
+   "image": null,
+   "liens": [
+    "https://www.google.com/search?udm=2&q=%22Terraforming%20Mars%22%20%22Sterling%20Vents%22%20card"
+   ],
+   "texte": "✕ | Sterling Vents | 5 | STERLING VENTS | − | 2 | + | 2 | 1 | Diminuez votre production de chaleur de 2. Augmentez votre production d’énergie de 2. | Promo · Carte verte · Construction · Énergie | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée."
+  }
+ }
+}

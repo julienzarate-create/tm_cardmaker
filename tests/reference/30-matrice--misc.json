@@ -2728,6 +2728,2664 @@
     "prerequisTexte": null
    }
   },
+  "misc/card_blue": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3ekx5xuvj5",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekx5xuvj5",
+      "s": "L"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 281,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 carte bleue pour piocher 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte bleue → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 7.6,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3ekxqg4p5y",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekxqg4p5y",
+      "s": "R"
+     },
+     "height": 72,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 57,
+     "x": 483,
+     "y": 257
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → 1 carte bleue",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 362,
+     "_ay": 733,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 362,
+     "y": 733
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 220,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 61,
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 220,
+     "y": 679
+    },
+    "description": "(Gagnez 1 acier.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 247,
+     "_ay": 701,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 61,
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 247,
+     "y": 701
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 carte bleue"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 384,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 384,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3ekybcp165",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekybcp165",
+      "s": "L"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 323,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous jouez une carte bleue, gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3ekywkpkw3",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekywkpkw3",
+      "s": "R"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 447,
+     "y": 288
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : 1 carte bleue",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 313,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 203,
+     "x": 313,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "3 cartes bleues"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 61,
+     "_hz": "body",
+     "_hzo": 10,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 533,
+     "y": 553
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 362,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 362,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpSig": "1_for",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 69,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 54,
+     "x": 663,
+     "y": 911
+    },
+    "description": "(1 PV par carte bleue que vous avez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par carte bleue que vous avez",
+      "perUnit": 5,
+      "unit": "cartes bleues",
+      "vp": true,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 14.25,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 46,
+     "x": 280,
+     "y": 93
+    },
+    "description": "(Nécessite que vous ayez joué au maximum 1 carte bleue.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite que vous ayez joué au maximum 1 carte bleue",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 98,
+     "x": 202,
+     "y": 93
+    },
+    "description": "(Nécessite que vous ayez joué 2 cartes bleues.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous ayez joué 2 cartes bleues",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_ax": 376,
+     "_ay": 820,
+     "_defH": 92,
+     "_defW": 72,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 72,
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 72,
+     "x": 376,
+     "y": 820
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_ax": 376,
+     "_ay": 605,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 124,
+     "x": 350,
+     "y": 605
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte bleue"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 364,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 100,
+     "x": 364,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "X cartes bleues (X = 3)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
+  "misc/card_green": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3ekrb1yqjz",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekrb1yqjz",
+      "s": "L"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 281,
+     "y": 288
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 carte verte pour piocher 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte verte → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 7.6,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3ekrwjkiew",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekrwjkiew",
+      "s": "R"
+     },
+     "height": 72,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 57,
+     "x": 483,
+     "y": 257
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → 1 carte verte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 362,
+     "_ay": 733,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 362,
+     "y": 733
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 220,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 61,
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 220,
+     "y": 679
+    },
+    "description": "(Gagnez 1 acier.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 247,
+     "_ay": 701,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 61,
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 247,
+     "y": 701
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 carte verte"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 384,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 384,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3ekshm659v",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekshm659v",
+      "s": "L"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 323,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous jouez une carte verte, gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3ekt28zdv3",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekt28zdv3",
+      "s": "R"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 447,
+     "y": 288
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : 1 carte verte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 313,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 203,
+     "x": 313,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "3 cartes vertes"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 61,
+     "_hz": "body",
+     "_hzo": 10,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 533,
+     "y": 553
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 362,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 362,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpSig": "1_for",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 69,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 54,
+     "x": 663,
+     "y": 911
+    },
+    "description": "(1 PV par carte verte que vous avez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par carte verte que vous avez",
+      "perUnit": 5,
+      "unit": "cartes vertes",
+      "vp": true,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 14.25,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 46,
+     "x": 280,
+     "y": 93
+    },
+    "description": "(Nécessite que vous ayez joué au maximum 1 carte verte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite que vous ayez joué au maximum 1 carte verte",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 98,
+     "x": 202,
+     "y": 93
+    },
+    "description": "(Nécessite que vous ayez joué 2 cartes vertes.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous ayez joué 2 cartes vertes",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_ax": 376,
+     "_ay": 820,
+     "_defH": 92,
+     "_defW": 72,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 72,
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 72,
+     "x": 376,
+     "y": 820
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_ax": 376,
+     "_ay": 605,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 124,
+     "x": 350,
+     "y": 605
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte verte"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 364,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 100,
+     "x": 364,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "X cartes vertes (X = 3)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
+  "misc/card_red": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3el2zeo4r2",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3el2zeo4r2",
+      "s": "L"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 281,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 carte rouge pour piocher 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte rouge → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 7.6,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3el3kl83j7",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3el3kl83j7",
+      "s": "R"
+     },
+     "height": 72,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 57,
+     "x": 483,
+     "y": 257
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → 1 carte rouge",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 362,
+     "_ay": 733,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 362,
+     "y": 733
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 220,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 61,
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 220,
+     "y": 679
+    },
+    "description": "(Gagnez 1 acier.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 247,
+     "_ay": 701,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 61,
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 247,
+     "y": 701
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 carte rouge"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 384,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 384,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3el452i52j",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3el452i52j",
+      "s": "L"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 323,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous jouez une carte rouge, gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_rowA": "umxj3el4q524dj",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3el4q524dj",
+      "s": "R"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 447,
+     "y": 288
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : 1 carte rouge",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 313,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 203,
+     "x": 313,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "3 cartes rouges"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 61,
+     "_hz": "body",
+     "_hzo": 10,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 61,
+     "x": 533,
+     "y": 553
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 362,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 362,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpSig": "1_for",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 69,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 54,
+     "x": 663,
+     "y": 911
+    },
+    "description": "(1 PV par carte rouge que vous avez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par carte rouge que vous avez",
+      "perUnit": 5,
+      "unit": "cartes rouges",
+      "vp": true,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 14.25,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 46,
+     "x": 280,
+     "y": 93
+    },
+    "description": "(Nécessite que vous ayez joué au maximum 1 carte rouge.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite que vous ayez joué au maximum 1 carte rouge",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.7870967741935484,
+     "_auto": false,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 98,
+     "x": 202,
+     "y": 93
+    },
+    "description": "(Nécessite que vous ayez joué 2 cartes rouges.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous ayez joué 2 cartes rouges",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_ax": 376,
+     "_ay": 820,
+     "_defH": 92,
+     "_defW": 72,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 72,
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 72,
+     "x": 376,
+     "y": 820
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_ax": 376,
+     "_ay": 605,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 124,
+     "x": 350,
+     "y": 605
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 carte rouge"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 0.7870967741935484,
+     "_auto": true,
+     "_ax": 364,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 61,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 100,
+     "x": 364,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "X cartes rouges (X = 3)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
   "misc/chairman": {
    "actionCout": {
     "badges": [],
@@ -4375,7 +7033,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3ekwya624t",
+     "_rowA": "umxj3eleg3ptkc",
      "_top": true,
      "height": 54,
      "name": "",
@@ -4423,7 +7081,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3ekxjk6i0s",
+     "_rowA": "umxj3elf1cbq63",
      "_top": true,
      "height": 50,
      "name": "",
@@ -4664,7 +7322,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3ekxqfhf9j",
+     "_rowA": "umxj3elf8fvypn",
      "_top": true,
      "height": 54,
      "name": "",
@@ -4712,7 +7370,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3ekybz3cpa",
+     "_rowA": "umxj3elfts0rep",
      "_top": true,
      "height": 54,
      "name": "",
@@ -9303,7 +11961,7 @@
      "_appliedPreset": null,
      "_ar": 1.5,
      "_auto": false,
-     "_rowA": "umxj3ekufeo4r2",
+     "_rowA": "umxj3elbxnlbqb",
      "_top": true,
      "height": 51,
      "name": "",
@@ -9351,7 +12009,7 @@
      "_appliedPreset": null,
      "_ar": 1.5,
      "_auto": false,
-     "_rowA": "umxj3ekv0l83j7",
+     "_rowA": "umxj3elciqy281",
      "_top": true,
      "height": 51,
      "name": "",
@@ -9592,7 +12250,7 @@
      "_appliedPreset": null,
      "_ar": 1.5,
      "_auto": false,
-     "_rowA": "umxj3ekv72i52j",
+     "_rowA": "umxj3elcpl82g2",
      "_top": true,
      "height": 51,
      "name": "",
@@ -9640,7 +12298,7 @@
      "_appliedPreset": null,
      "_ar": 1.5,
      "_auto": false,
-     "_rowA": "umxj3ekvs524dj",
+     "_rowA": "umxj3elda9zmpk",
      "_top": true,
      "height": 51,
      "name": "",
@@ -17415,7 +20073,7 @@
      "_appliedPreset": null,
      "_ar": 0.9090909090909091,
      "_auto": false,
-     "_rowA": "umxj3ekrwxuvj5",
+     "_rowA": "umxj3el9ed0cdz",
      "_top": true,
      "height": 59,
      "name": "",
@@ -17463,7 +20121,7 @@
      "_appliedPreset": null,
      "_ar": 0.9090909090909091,
      "_auto": false,
-     "_rowA": "umxj3ekshg4p5y",
+     "_rowA": "umxj3el9zp7qw4",
      "_top": true,
      "height": 55,
      "name": "",
@@ -17704,7 +20362,7 @@
      "_appliedPreset": null,
      "_ar": 0.9090909090909091,
      "_auto": false,
-     "_rowA": "umxj3eksocp165",
+     "_rowA": "umxj3ela6a2ly0",
      "_top": true,
      "height": 59,
      "name": "",
@@ -17752,7 +20410,7 @@
      "_appliedPreset": null,
      "_ar": 0.9090909090909091,
      "_auto": false,
-     "_rowA": "umxj3ekt9kpkw3",
+     "_rowA": "umxj3elarwyhsj",
      "_top": true,
      "height": 59,
      "name": "",
@@ -19721,7 +22379,7 @@
      "_appliedPreset": null,
      "_ar": 1.2,
      "_auto": false,
-     "_rowA": "umxj3ekpd1yqjz",
+     "_rowA": "umxj3el6va624t",
      "_top": true,
      "height": 68,
      "name": "",
@@ -19769,7 +22427,7 @@
      "_appliedPreset": null,
      "_ar": 1.2,
      "_auto": false,
-     "_rowA": "umxj3ekpyjkiew",
+     "_rowA": "umxj3el7gk6i0s",
      "_top": true,
      "height": 68,
      "name": "",
@@ -20006,7 +22664,7 @@
      "_appliedPreset": null,
      "_ar": 1.2,
      "_auto": false,
-     "_rowA": "umxj3ekq5m659v",
+     "_rowA": "umxj3el7nfhf9j",
      "_top": true,
      "height": 68,
      "name": "",
@@ -20054,7 +22712,7 @@
      "_appliedPreset": null,
      "_ar": 1.2,
      "_auto": false,
-     "_rowA": "umxj3ekqq8zdv3",
+     "_rowA": "umxj3el88z3cpa",
      "_top": true,
      "height": 68,
      "name": "",

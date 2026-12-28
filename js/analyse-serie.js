@@ -512,13 +512,14 @@
   function iProd(f) { return '<span class="sr-i-prod">' + im(f) + '</span>'; }                                  // boîte de production
   function iMC(t) { return '<span class="sr-i-mc' + (/[a-z]/.test(t) ? ' mot' : '') + '">' + (t === undefined ? '' : t) + '</span>'; }                                   // pièce M€, chiffre dedans
   function iPas(h) { return '<span class="sr-i-pas">' + h + im('misc/red_cross', 'sr-i-x') + '</span>'; }        // barré d'une croix
+  // 651 : mêmes proportions que l'encadré d'une vraie carte (reqHF et REQ_FS, js/ergo/corps-pv-prerequis.js), voir analyse-serie.css.
   function iReq(max, h) { return '<span class="sr-i-req' + (max ? ' max' : '') + '">' + h + '</span>'; }         // encadré de prérequis
-  function iCarte(k) { return '<span class="sr-i-carte ' + k + '">' + im(I_COUL[k]) + '</span>'; }                   // petite carte au bord coloré
+  function iCarte(k) { return im(I_COUL[k], 'sr-i-carte'); }                   // petite carte au bord coloré : aussi un asset à poser (650)
   function petit(h) { return '<span class="sr-i-petit">' + h + '</span>'; }
   function iMot(t) { return '<b>' + t + '</b>'; }
   var CARTE = 'resources/card', JOKER = 'resources/wild', PV = 'VPs/blank', FLECHE = 'misc/arrow', SCIENCE = 'tags/science';
   var I_RES = { megacredits: 'misc/megacredit', steel: 'resources/steel', titanium: 'resources/titanium', plants: 'resources/plant', energy: 'resources/power', heat: 'resources/heat', animal: 'resources/animal', microbe: 'resources/microbe', floater: 'resources/floater' };
-  var I_PAR = { temperature: 'globalparameters/temperature', oxygene: 'globalparameters/oxygen', ocean: 'tiles/ocean', venus: 'globalparameters/venus', badge: 'tags/wild' }, I_COUL = { vert: 'templates/green_normal', bleu: 'templates/blue_normal', rouge: 'templates/red_normal' };
+  var I_PAR = { temperature: 'globalparameters/temperature', oxygene: 'globalparameters/oxygen', ocean: 'tiles/ocean', venus: 'globalparameters/venus', badge: 'tags/wild' }, I_COUL = { vert: 'misc/card_green', bleu: 'misc/card_blue', rouge: 'misc/card_red' };
   function parametres() { return images(['temperature', 'oxygene', 'ocean', 'venus'].map(function (k) { return I_PAR[k]; })); }
   // Icônes fixes ; les autres (badge, ressource, prérequis…) viennent de la fin de l'identifiant, dans iconesDe().
   var I_FIXE = {

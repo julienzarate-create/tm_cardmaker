@@ -310,6 +310,10 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"mars_space", fr:"Case de Mars", ia:"case de Mars vide (hexagone au contour noir épais, intérieur transparent)", otherbg:"tiles_otherbg", menuSection:"custom_assets"},
   {putUnder:"tiles", src:"mars_space_group3", fr:"Groupe de 3 cases", ia:"groupe de 3 cases de Mars en nid d’abeille (contours noirs)", menuSection:"custom_assets", defW:230, defH:206},
   {putUnder:"misc", src:"red_cross", fr:"Croix rouge", req:1, ia:"grande croix rouge posée sur une icône (retirer / annuler) : mettre juste après l’icône barrée", defW:80, defH:80, menuSection:"custom_assets"},
+  // Point 650 (28 décembre 2026) : les icônes « carte verte / bleue / rouge » des statistiques d'une série (js/analyse-serie.js lit ces mêmes images).
+  {putUnder:"misc", src:"card_green", fr:"Icône carte verte", ia:"petite carte au large bord vert (une carte verte)", mot:["carte verte","cartes vertes"], fem:1, req:1, qte:1, defW:72, defH:92, menuSection:"custom_assets"},
+  {putUnder:"misc", src:"card_blue", fr:"Icône carte bleue", ia:"petite carte au large bord bleu (une carte bleue)", mot:["carte bleue","cartes bleues"], fem:1, req:1, qte:1, defW:72, defH:92, menuSection:"custom_assets"},
+  {putUnder:"misc", src:"card_red", fr:"Icône carte rouge", ia:"petite carte au large bord rouge (une carte rouge, Événement)", mot:["carte rouge","cartes rouges"], fem:1, req:1, qte:1, defW:72, defH:92, menuSection:"custom_assets"},
   {putUnder:"misc", src:"swap_arrows", fr:"Échange", req:1, bareme:"card_swap", ia:"deux flèches rouges courbes d’échange", defW:96, defH:80, menuSection:"custom_assets"},
   {putUnder:"misc", src:"shield", fr:"Bouclier", req:1, ia:"bouclier noir (protection)", defW:64, defH:70, menuSection:"custom_assets"},
   {putUnder:"misc", src:"first_player", fr:"Premier joueur", ia:"onglet gris « 1er » (premier joueur)", defW:90, defH:60, menuSection:"custom_assets"},

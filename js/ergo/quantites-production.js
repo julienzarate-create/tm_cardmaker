@@ -188,7 +188,10 @@ E.mcMettreNegIn = function (id) {
   reflow(l); if (topRowOf(l)) E.layoutTopRows();
   E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); return true;
 };
-function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : l._vpOne ? "1" : (mcNegIn(l) ? "–" : "") + String(Math.max(1, sm.n | 0)); }
+// Point 652 (28 décembre 2026) : M€ PERDUS demandés en prérequis (« −3 » écrit dans la pièce). Champ facultatif _sm.perdu, lu seulement dans
+// l'encadré de prérequis ; absent = M€ à avoir, comme avant.
+function mcPerdu(l) { return !!(l && l._sm && l._sm.perdu && l._inReq && smKind(l) === "mc" && !boxOf(l)); }
+function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : l._vpOne ? "1" : (mcNegIn(l) || mcPerdu(l) ? "–" : "") + String(Math.max(1, sm.n | 0)); }
 // Petits symboles posés sur une icône : en haut à droite (badge, carte bleue…), coût minimal en haut à gauche.
 // Session 2, point 59 : place officielle du symbole (jeu en ligne, cards_v2.less .card-icon : 20×20 px, right −9 px,
 // top −8 px) : tuile de 40 px -> taille 0,5 L, gauche 0,725 L, haut −0,2 L ; carte de 30 px -> 0,67 L, 0,63 L, −0,27 L.
@@ -347,9 +350,6 @@ function smParts0(l, h) {
     var xs0 = (src(l) === "card" ? h * 0.8 : h) * 0.7, xw = protoW(sm.x.replace("-", "−"), xs0);
     parts.push({ k: "txt", s: sm.x.replace("-", "−"), x: x, w: xw, size: xs0 }); x += xw + gap * 0.7;
     parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
-  } else if (sm.chiffre && src(l) === "TR" && !l._inReq && !l._inVP) {
-    // Point 130 (habillage 8) : une seule icône NT, le chiffre au milieu (Préludes officielles).
-    parts.push({ k: "img", x: x, w: iw }); parts.push({ k: "in", s: String(n), x: x, w: iw, nt: 1 }); x += iw;
   } else if (affChiffre(l, n)) {
     // Point 159 (14 décembre) : des CARTES EN MAIN après le « / » s'écrivent toujours « 3 [carte] » (chiffre + UNE carte),
     // jamais 3 mini-cartes illisibles. Badges et ressources gardent leurs icônes répétées de 1 à 3.
@@ -387,11 +387,14 @@ function smParts0(l, h) {
 // absent = Automatique (règle officielle ci-dessous), "chiffre" = « 3 » + une seule icône, "icones" = N icônes répétées.
 // Aussi dans l'encadré de prérequis depuis le 24 décembre 2026 (« max 3 » + une tuile Océan) ; jamais dans la pastille PV.
 // Vénus, température et oxygène aussi, hors prérequis (27 décembre 2026, demande de Julien : « 3 [Vénus] » comme sur la carte d'origine).
-function affOk(l) { var s = src(l); return !!(l && l.type === "block" && l._sm && (smKind(l) === "icon" || (smKind(l) === "gp" && !l._inReq)) && !l._inVP && !l._vpOne && !l._sm.x && s !== "TR" && s !== "plus_minus" && s !== "wild_standard"); }
-function affMode(l) { var a = l && l._sm && l._sm.aff; return affOk(l) && (a === "chiffre" || a === "icones") ? a : ""; }
+function affOk(l) { var s = src(l); return !!(l && l.type === "block" && l._sm && (smKind(l) === "icon" || (smKind(l) === "gp" && !l._inReq)) && !l._inVP && !l._vpOne && !l._sm.x && !(s === "TR" && l._inReq && l._sm.trRef) && s !== "plus_minus" && s !== "wild_standard"); }
+// Point 648 (28 décembre 2026) : NT aussi, « 3 [NT] » : le chiffre à côté du logo, comme sur les cartes officielles (n° 165, P57). L'ancien
+// champ _sm.chiffre (point 130 : chiffre écrit SUR le logo) reste lu dans les cartes enregistrées : il vaut maintenant « En chiffre ».
+function ntChiffre(l) { return !!(l && l._sm && l._sm.chiffre && src(l) === "TR" && !l._inReq); }
+function affMode(l) { var a = l && l._sm && (l._sm.aff || (ntChiffre(l) ? "chiffre" : "")); return affOk(l) && (a === "chiffre" || a === "icones") ? a : ""; }
 function affChiffre(l, n) {
   var sm = l._sm || {}, a = affMode(l);
-  if (a && n > 1) return a === "chiffre";
+  if (a && (n > 1 || (a === "chiffre" && l._inReq))) return a === "chiffre";   // point 653 : « max 1 [Science] » dans l'encadré de prérequis
   // 27 décembre : ressource de carte demandée en prérequis (« 3 flotteurs ») : toujours le chiffre et une seule icône, comme sur les
   // cartes officielles ; les badges restent répétés jusqu'à 3 (point 578).
   return n >= 4 || (l._inVP && n > 1) || (n > 1 && sm.ov && cardInHand(l)) || (n > 1 && !!l._inReq && !!CARD_RES[src(l)] && cat(l) === "resources");
@@ -427,7 +430,7 @@ function needsSmartDraw(l) {
   if (!l || !l._sm) return false;
   if (maxOf(l)) return true;   // point 298
   var sm = l._sm;
-  return !!sm.chiffre || smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || src(l) === "wild_standard" || !!(sm.trRef && l._inReq) || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
+  return smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || src(l) === "wild_standard" || !!(sm.trRef && l._inReq) || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || affChiffre(l, smCount(l)) || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
 }
 E.ownsObg = function (l) { return needsSmartDraw(l); };
 // Symbole dessiné sur une icône (point 29) : badge, carte bleue, carte avec prérequis, sans badge, flotteur, badge différent.
@@ -504,7 +507,7 @@ E.drawSmart = function (ctx, l, img) {
   // Point 165 : un projet enregistré avant la taille native du signe garde son icône : la largeur du calque est recalculée
   // une fois (centre conservé), sinon l'icône serait agrandie pour remplir l'ancienne largeur.
   // Marque invisible (jamais enregistrée dans le projet) : une seule fois par calque ouvert.
-  if (l._sm && (l._sm.neg || l._sm.pos) && !l._sm.g && !l._inReq && !l._gW && !l._sg2) {
+  if (l._sm && (l._sm.neg || l._sm.pos || ntChiffre(l)) && !l._sm.g && !l._inReq && !l._gW && !l._sg2) {
     Object.defineProperty(l, "_sg2", { value: 1, enumerable: false, writable: true, configurable: true });
     var w2 = smartWidth(l);
     if (Math.abs(w2 - (Number(l.width) || 0)) > 1) { var cx2 = l.x + (Number(l.width) || 0) / 2; l.width = w2; l.x = Math.round(cx2 - w2 / 2); }
@@ -543,16 +546,14 @@ E.drawSmart = function (ctx, l, img) {
       var cf = ch * 0.5; while (cf > 6 && protoW(p.s, cf) > w * 0.8) cf--;
       ctx.font = "normal normal " + Math.round(cf) + "px Prototype"; ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(p.s, x + w / 2, cy0 + ch / 2 + cf * 0.06);
-    } else if (p.k === "in" && !p.nt && !p.vp && /^[-−–]./.test(p.s) && smKind(l) === "mc") {
+    } else if (p.k === "in" && !p.vp && /^[-−–]./.test(p.s) && smKind(l) === "mc") {
       moinsPiece(ctx, p.s.slice(1), x, y0, w, hh);
     } else {
-      var fs = p.k === "in" ? hh * (p.nt ? 0.78 : p.vp ? 0.56 : 0.5) : p.size * s;
+      var fs = p.k === "in" ? hh * (p.vp ? 0.56 : 0.5) : p.size * s;
       if (p.k === "in") { while (fs > 8 && protoW(p.s, fs) > w * (p.vp ? 0.62 : 0.78)) fs--; }
       ctx.font = "normal normal " + Math.round(fs) + "px Prototype";
       ctx.fillStyle = "#000000"; ctx.textBaseline = "middle";
       ctx.textAlign = p.k === "in" ? "center" : "left";
-      // Point 130 : chiffre sur le NT, liseré blanc pour rester lisible sur le logo.
-      if (p.nt) { ctx.lineJoin = "round"; ctx.lineWidth = Math.max(2, fs * 0.16); ctx.strokeStyle = "#ffffff"; ctx.strokeText(p.s, x + w / 2, y0 + hh / 2 + fs * 0.06); }
       ctx.fillText(p.s, p.k === "in" ? x + w / 2 : x, (p.ty !== undefined ? y0 + p.ty * s : y0 + hh / 2) + fs * 0.06);
     }
     ctx.restore();
@@ -1228,6 +1229,12 @@ E.changeN = function (id, d, bouton) {
     if (w1 < 0) l._sm.psg = "-";
     else if (w0 < 0) l._sm.psg = members(b0).map(L).some(function (m) { return m !== l && /[+-]/.test(prodSign(m)); }) ? "+" : "";
     reflow(l);
+  } else if (l._inReq && smKind(l) === "mc" && !boxOf(l) && (mcPerdu(l) || (bouton && (l._sm.n || 1) + d <= 0))) {
+    // Point 652 : la pièce du prérequis continue sous 1 : 1, −1, −2… (M€ perdus cette génération), jamais 0.
+    var p0 = mcPerdu(l) ? -(l._sm.n || 1) : (l._sm.n || 1), p1 = p0 + d;
+    if (p0 > 0 && p1 <= 0) p1--; else if (p0 < 0 && p1 >= 0) p1++;
+    l._sm.n = Math.min(99, Math.abs(p1)); if (p1 < 0) l._sm.perdu = true; else delete l._sm.perdu;
+    arrangeReq();
   } else if (bouton && d < 0 && !l._inVP && smKind(l) !== "gen" && smKind(l) !== "vp" && !(smKind(l) === "gp" && l._inReq) &&
     (l._sm.x ? l._sm.x !== "0" : (l._sm.n || 1) <= 1 && l._inReq)) {
     toast(l._sm.x ? "X est la plus petite valeur. Pour enlever l’icône : touche Suppr." : "1 est la plus petite valeur. Pour enlever l’icône : touche Suppr."); return;
@@ -1292,7 +1299,7 @@ document.addEventListener("keydown", function (ev) {
   if (k === "gen") { E.changeN(id, v - genValue(l)); return; }
   if (v < 1) return;   // « 0 » seul ne supprime pas l'icône
   if (l._sm.x) { delete l._sm.x; l._sm.n = 1; }
-  if (mcNegIn(l)) { E.changeN(id, (l._sm.n || 1) - v); return; }   // point 279 : le signe reste, le nombre change
+  if (mcNegIn(l) || mcPerdu(l)) { E.changeN(id, (l._sm.n || 1) - v); return; }   // point 279 : le signe reste, le nombre change
   E.changeN(id, v - (l._sm.n || 1));
 });
 E.toggleSm = function (id, what) {
@@ -1335,7 +1342,7 @@ E.setSm = function (id, key, val) {
   ensureSm(l);
   if (key === "x" && val && l._sm.negIn) { delete l._sm.negIn; delete l._sm.neg; }   // point 279
   if (val === "" || val === null || val === undefined || val === 0) delete l._sm[key]; else l._sm[key] = val;
-  if (key === "aff") delete l._affPlace;   // choisi à la main : « Harmoniser » ne le défait plus (point 243)
+  if (key === "aff") { delete l._affPlace; delete l._sm.chiffre; }   // choisi à la main : « Harmoniser » ne le défait plus (point 243)
   // Tuile marquée X (une de vos tuiles) : l'astérisque « Ordre Hermétique » posée d'office n'a plus lieu d'être (points 78 et 79).
   if (key === "own" && val) astsOf(l).forEach(function (a) { if (a._ast && a._ast.h78 && !a._ast.rule) removeLayer(idOf(a)); });
   if (key === "adj" && typeof syncAdjAst === "function") syncAdjAst(l);   // audit des textes 16 : astérisque de la tuile collée
@@ -1473,13 +1480,14 @@ E.updateStepper = function () {
     var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
     var trFixed = !!(l._inReq && l._sm && (l._sm.trRef === "top" || l._sm.trRef === "bottom"));   // point 253 : pas de nombre
     if (canSmart(l) && k !== "one" && !trFixed) {
-      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" && mcNegInOk(l) && !(l._sm && (l._sm.x || (l._sm.neg && !l._sm.negIn))) ? "Une de moins (sous 1 : −1, −2… écrit dans la pièce)" : mcBoite(l) ? "Une de moins (sous 1 : −1, −2…, signe devant la pièce)" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins", function () { E.changeN(id, -1, true); });
+      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" && l._inReq && !boxOf(l) ? "Une de moins (sous 1 : −1, −2… = M€ perdus cette génération)" : k === "mc" && mcNegInOk(l) && !(l._sm && (l._sm.x || (l._sm.neg && !l._sm.negIn))) ? "Une de moins (sous 1 : −1, −2… écrit dans la pièce)" : mcBoite(l) ? "Une de moins (sous 1 : −1, −2…, signe devant la pièce)" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins", function () { E.changeN(id, -1, true); });
       var lab = document.createElement("span"); lab.className = "sm-n";
       lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" && !l._vpOne ? (mcBoite(l) && prodSign(l) === "-" && !mcNegIn(l) ? "−" : "") + mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
       el.appendChild(lab);
       btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1, true); });
       // Point 279 : sous 1, la pièce passe à −1 : la valeur X a donc son propre bouton.
       if ((mcNegInOk(l) || mcBoite(l)) && !(l._sm && l._sm.x)) btn("X", "Valeur en lettres : X, 2X, X+2, ?…", function () { E.setSm(id, "x", "X"); }).classList.add("sm-x");
+      if (k === "mc" && l._inReq && !boxOf(l)) { var pdOn = mcPerdu(l); btn("Perdus", pdOn ? "Revenir à des M€ à avoir" : "M€ perdus cette génération : « −N » dans la pièce", function () { E.setSm(id, "perdu", !pdOn); }, pdOn).classList.add("sm-perdu"); }
       // Point 626 : baisse de production écrite dans la pièce (« −1 ») ; un second clic remet le « − » devant.
       if (mcBoite(l)) { var dedans = mcNegIn(l); btn("−" + Math.max(1, l._sm && l._sm.n | 0 || 1), dedans ? "Remettre le « − » devant la pièce" : "Écrire la baisse dans la pièce M€ (« −1 »), sans signe devant", function () { E.mcBoiteNegIn(id); }, dedans).classList.add("sm-dedans"); }
       // Valeurs en lettres du M€ (point 32)
@@ -1497,19 +1505,16 @@ E.updateStepper = function () {
     }
     // Point 195 (habillage 15) : bouton à 3 états, propre à cette icône : Automatique (règle officielle : de 1 à 3 icônes
     // répétées, à partir de 4 le chiffre) / Chiffre (« 3 » + une icône) / Icônes répétées. Visible dès qu'il y en a 2 ou plus.
-    if (affOk(l) && smCount(l) > 1) {
-      var afM = affMode(l), afNx = afM === "" ? "chiffre" : afM === "chiffre" ? "icones" : "";
+    if (affOk(l) && (smCount(l) > 1 || l._inReq)) {
+      var afM = affMode(l), afNx = smCount(l) < 2 ? (afM === "chiffre" ? "" : "chiffre") : afM === "" ? "chiffre" : afM === "chiffre" ? "icones" : "";
       var afLab = { "": "Affichage auto", chiffre: "En chiffre", icones: "En icônes" };
-      btn(afLab[afM], "Affichage de la quantité : " + (afM === "" ? "automatique (de 1 à 3 icônes répétées, à partir de 4 le chiffre)" : afM === "chiffre" ? "forcé en chiffre + une icône" : "forcé en icônes répétées") + ". Clic : " + (afNx === "" ? "revenir à l’automatique" : afNx === "chiffre" ? "forcer le chiffre" : "forcer les icônes répétées") + ".", function () { E.setSm(id, "aff", afNx); }, !!afM).classList.add("sm-aff");
+      btn(afLab[afM], "Affichage de la quantité : " + (afM === "" ? "automatique (" + (l._inReq && smCount(l) < 2 ? "l’icône seule" : "de 1 à 3 icônes répétées, à partir de 4 le chiffre") + ")" : afM === "chiffre" ? "forcé en chiffre + une icône" : "forcé en icônes répétées") + ". Clic : " + (afNx === "" ? "revenir à l’automatique" : afNx === "chiffre" ? "forcer le chiffre" : "forcer les icônes répétées") + ".", function () { E.setSm(id, "aff", afNx); }, !!afM).classList.add("sm-aff");
     }
     // Point 217 (habillage 18) : icônes répétées côte à côte (Horizontal) ou l'une au-dessus de l'autre (Vertical).
     if (vertOk(l)) {
       var vtOn = !!(l._sm && l._sm.vert);
       btn(vtOn ? "Vertical" : "Horizontal", "Disposition des icônes répétées : " + (vtOn ? "l’une au-dessus de l’autre" : "côte à côte") + ". Clic : " + (vtOn ? "les remettre côte à côte (horizontal)." : "les mettre l’une au-dessus de l’autre (vertical)."), function () { E.setSm(id, "vert", !vtOn); }, vtOn).classList.add("sm-vert");
     }
-    // Point 130 (habillage 8) : NT avec son chiffre DESSUS (comme sur les Préludes) au lieu de N icônes répétées ; la quantité
-    // ne change pas (◀ n ▶ la règle toujours) et la description dit toujours « 2 NT ».
-    if (src(l) === "TR" && cat(l) === "resources" && !l._inReq && !l._inVP && !boxOf(l)) { var chOn = !!(l._sm && l._sm.chiffre); btn("Chiffre", chOn ? "Revenir aux icônes NT répétées" : "Une seule icône NT avec le chiffre dessus (comme sur les Préludes)", function () { E.setSm(id, "chiffre", !chOn); }, chOn); }
     // Session 8, point 253 : NT de l'encadré de prérequis comparé aux autres joueurs.
     if (l._inReq && src(l) === "TR") sel(TR_REFS.map(function (o) { return [o[0], "Comparer à : " + o[1]]; }), (l._sm && l._sm.trRef) || "", "NT comparé à un nombre ou aux autres joueurs", function (v) { E.setSm(id, "trRef", v); });
     var inBoxOrReq = !!(boxOf(l) || l._inReq);

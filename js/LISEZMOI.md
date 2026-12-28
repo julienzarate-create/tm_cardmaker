@@ -127,6 +127,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `journal-apprentissage.js` | point 500 : journal d'apprentissage automatique (`TMApprentissage`) : trois états par carte, différences en français, gestes, temps, fichier ZIP |
 | `regles-apprises.js` | point 501 : règles apprises en local (`TMRegles`) : recherche d'une cause mesurable, proposition, application, suivi et recalage |
 | `touches-cartes.js` | point 501 : touches Alt + P, H, V, N, S |
+| `fiche-officielle.js` | point 649 : fiche simplifiée d'une carte officielle absente des deux sites (`TMFiche`) ; `FICHES` = effets écrits à la main |
 | `cartes-proches.js` | cartes officielles proches et cartes citées par les avis : noms approchés, liste, liens (`TMProches`) |
 | `logos-extension.js` | menu Fichier : logos d'extension des nouvelles cartes, posés aussi à l'import et à l'optimisation (`TMLogos` ; champ `icones` de la série, `tm_logos_hors_serie` hors série) |
 | `memoire-navigateur.js` | jauge de mémoire dans Paramètres, alerte visible seulement si un enregistrement échoue ou si la limite approche (`TMMemoire`) |
@@ -551,3 +552,11 @@ Points 644 à 647 (28 décembre 2026), `FORMAT_RAW` inchangé.
 = `{ statistique: écart }` ; clé `stat:…` = écart accepté sans solution. `freins(M)` = ce qui retient encore la note (« Si tu fais ça »). `creations` : sans une carte de plus,
 les cartes à créer ramènent les couleurs vers le vert ; une demande sur dix au plus peut alors manquer.
 **647** : `icons_extensions/24_J` (« J (série perso) »), comme les autres icônes d'extension.
+
+Points 648 à 653 (28 décembre 2026), `FORMAT_RAW` inchangé (champs facultatifs).
+**648** : l'icône NT suit `_sm.aff` comme les autres (« 3 [NT] »). `_sm.chiffre` (ancien chiffre écrit sur le logo) n'est plus écrit, mais reste lu : il vaut « En chiffre » (`ntChiffre`).
+**649** : `HADRO_CARTES` (`cartes-proches.js`) = cartes absentes d'ensonc.com que hadronikle possède ; sinon, ou si l'image ne répond pas, `TMFiche.html` (`fiche-officielle.js`).
+**650** : `misc/card_green`, `card_blue`, `card_red` (rubrique « Assets perso ») : les mêmes fichiers servent aux statistiques (`iCarte`, `analyse-serie.js`).
+**651** : `.sr-i-req` (`analyse-serie.css`) reprend les proportions de `reqHF` et `REQ_FS` : si elles changent, changer les deux.
+**652** : `_sm.perdu` sur la pièce M€ de l'encadré de prérequis = M€ perdus cette génération (`mcPerdu`) ; ignoré partout ailleurs.
+**653** : dans l'encadré de prérequis, `_sm.aff = "chiffre"` vaut aussi pour une quantité de 1 (« max 1 [Science] »).
