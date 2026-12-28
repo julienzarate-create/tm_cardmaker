@@ -542,6 +542,7 @@ function reqHF(l) {
   if (DIVERS_REQ[s]) return 50 / 60;        // P6 : croix rouge et autres symboles Divers à 50 px
   return 0.97;
 }
+var _reqNat = 0, _reqMin = 0;   // largeur automatique et largeur minimale au dernier calcul (point 658)
 function arrangeReq() {
   var box = reqBoxLayer(); if (!box) return;
   box._px = box.x; box._py = box.y;
@@ -574,6 +575,9 @@ function arrangeReq() {
   if (!tw && !icons.length) box.width = src(box) === "max_big" ? 200 : 147;   // case vide : taille d'origine
   else if (genOnly) box.width = Math.round(box.height * 2.9);   // « Gen N » : une seule longueur, entre l'ancien minimum et l'ancien maximum
   else box.width = Math.max(Math.round(300 * sc), Math.round(padL + tw + gap + total + padR));
+  // Point 658 : largeur tirée à la main (E.reqLargeur), gardée tant que le contenu demande la même largeur ; dès qu'il change, retour à l'automatique.
+  _reqNat = box.width; _reqMin = Math.max(box.height, Math.round(padL + total + padR + (tw ? 30 : 0)));
+  if (box._larg && box._larg.nat === box.width) box.width = Math.max(_reqMin, box._larg.w); else delete box._larg;
   box.lockedRatio = false;
   // Sans texte, les icônes sont centrées dans la partie droite de la case ; la pastille « Gen N » au milieu de l'encadré.
   var x = genOnly ? box.x + (box.width - total) / 2 : tw ? box.x + box.width - padR - total : box.x + padL + (box.width - padL - padR - total) / 2;
@@ -591,6 +595,23 @@ function arrangeReq() {
   }
   box._px = box.x; box._py = box.y;
 }
+// Points 658 et 659 : largeur de l'encadré réglée à la main (poignée du bord droit, champ « largeur ») : la hauteur ne bouge pas, le texte et les
+// icônes se recentrent. Champ facultatif _larg { w, nat } ; absent = largeur automatique. Aimant coupé : seul le texte suit (point 259).
+E.estPrerequis = function (l) { return !!l && l === reqBoxLayer() && vertical() && (src(l) === "min_medium" || src(l) === "max_big"); };
+E.reqLargeur = function (w) {
+  var box = reqBoxLayer(), txt = reqTextLayer(); if (!box || !isFinite(Number(w))) return;
+  if (magnetOff()) {
+    box.width = Math.max(box.height, Math.round(w)); box._px = box.x; box._py = box.y;
+    if (!txt) return;
+    var g = box.x + Math.round(70 * box.height / 263) + 6, ic = reqIcons(box).map(function (l) { return l.x; }).filter(function (x) { return x > g; });
+    var d = ic.length && txt.data ? Math.min.apply(null, ic) - 6 : box.x + box.width - Math.round(26 * box.height / 263) - 10;
+    txt.justify = "center"; txt.x = Math.round((g + d) / 2); txt.width = Math.max(40, Math.round(d - g) + 4);
+    return;
+  }
+  delete box._larg; arrangeReq();
+  w = Math.max(_reqMin, Math.round(w));
+  if (w !== _reqNat) { box._larg = { w: w, nat: _reqNat }; arrangeReq(); }
+};
 function ensureReqText(defaultData) {
   var txt = reqTextLayer(); if (txt) return txt;
   var box = reqBoxLayer();
@@ -658,6 +679,7 @@ function wrapReqButtons() {
   window.updateValue = function (th) {
     origUV.apply(this, arguments);
     try {
+      if (th.id === "inputwidth" && Number(th.value) > 0 && E.estPrerequis(L(selectedLayerId))) { E.reqLargeur(Number(th.value)); drawProject(); return; }   // point 658
       if (magnetOff()) return;   // point 259 : un texte tapé ou une place changée à la main ne déplace rien d'autre
       var id = th.parentNode.parentNode.parentNode.parentNode.id, l = L(id);
       if (l && (l.role === "req" || (cat(l) === "requisites" && th.id !== "inputwidth"))) { arrangeReq(); drawProject(); }
@@ -734,21 +756,41 @@ E.afterAddImage = function (id) {
 
 // ---------- Point 145 (habillage 9, audit E14) : texte du prérequis « d'office » ----------
 // Plus de bouton « Texte du prérequis » : un encadré de prérequis a toujours son calque de texte (vide tant qu'il n'a ni icône
-// ni texte tapé : rien ne se dessine). Un clic sur l'encadré (pas sur une de ses icônes) ouvre l'écriture sur la carte.
+// ni texte tapé : rien ne se dessine). Un clic sur l'encadré ou son texte (pas sur une de ses icônes) ouvre l'écriture sur la carte.
+// Point 659 : un double-clic n'importe où dans le prérequis sélectionne l'encadré, avec sa poignée de largeur sur le bord droit. L'écriture
+// attend donc un instant, pour laisser passer un double-clic.
 // Interactions : icône ajoutée après = le texte tapé reste, à gauche des icônes ; texte automatique (« max », « 5 % »…) tant
 // qu'on n'a rien tapé ; icône retirée = le texte tapé reste ; « Sans prérequis » retire l'encadré ET son texte.
 E.ensureReqTextVide = function () { var box = reqBoxLayer(); if (!box || !vertical()) return null; var had = !!reqTextLayer(), t = ensureReqText(reqIcons(box).length ? undefined : ""); if (!had) arrangeReq(); return t; };
 (function () {
   var cv = document.getElementById("cmcanvas"); if (!cv) return;
-  var bas = null;
-  cv.addEventListener("mousedown", function (e) { bas = { x: e.clientX, y: e.clientY }; }, true);
+  var bas = null, attente = null, DOUBLE = 260;
+  cv.addEventListener("mousedown", function (e) {
+    clearTimeout(attente);
+    var p = getMousePos(e), s = L(selectedLayerId);
+    bas = { x: e.clientX, y: e.clientY, poignee: E.estPrerequis(s) && !!getResizeHandle(s, p.x, p.y) };
+  }, true);
+  cv.addEventListener("dblclick", function (e) {
+    var box = reqBoxLayer(), p = getMousePos(e);
+    if (e.ctrlKey || !E.estPrerequis(box) || (E.texteEnEdition && E.texteEnEdition())) return;
+    if (p.x < box.x || p.x > box.x + box.width || p.y < box.y || p.y > box.y + box.height) return;
+    e.stopImmediatePropagation(); clearTimeout(attente);
+    deselectAll(); selectId(idOf(box)); drawProject();
+  }, true);
   cv.addEventListener("click", function (e) {
+    if (e.detail > 1 || (bas && bas.poignee)) return;
     if (e.ctrlKey || e.metaKey || e.shiftKey || !bas || Math.abs(e.clientX - bas.x) + Math.abs(e.clientY - bas.y) > 4) return;
     if (!vertical() || (E.texteEnEdition && E.texteEnEdition())) return;
-    var box = reqBoxLayer(); if (!box || selectedLayerId !== idOf(box)) return;
-    var txt = E.ensureReqTextVide(); if (!txt) return;
-    var tid = idOf(txt), cx = e.clientX, cy = e.clientY;
-    deselectAll(); selectId(tid); drawProject(); saveToHistory();
-    setTimeout(function () { if (E.ouvrirTexteSurCarte) E.ouvrirTexteSurCarte(tid, cx, cy); }, 30);
+    // L'encadré d'office est verrouillé : un clic dessus ne sélectionne rien, il ouvre quand même l'écriture.
+    var box = reqBoxLayer(), t0 = reqTextLayer(), choisi = selectedLayerId, p = getMousePos(e), dedans = box && !groupSelection.length && p.x >= box.x && p.x <= box.x + box.width && p.y >= box.y && p.y <= box.y + box.height;
+    if (!box || (choisi !== idOf(box) && !(t0 && choisi === idOf(t0)) && !(!choisi && dedans))) return;
+    var cx = e.clientX, cy = e.clientY;
+    attente = setTimeout(function () {
+      if (reqBoxLayer() !== box || selectedLayerId !== choisi) return;
+      var txt = E.ensureReqTextVide(); if (!txt) return;
+      var tid = idOf(txt);
+      deselectAll(); selectId(tid); drawProject(); saveToHistory();
+      if (E.ouvrirTexteSurCarte) E.ouvrirTexteSurCarte(tid, cx, cy);
+    }, DOUBLE);
   }, false);
 })();

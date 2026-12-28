@@ -68,7 +68,8 @@ var HMODES = [null,
   { n: "Équilibré" },
   { n: "Icônes prioritaires", big: 1 },
   { n: "Icônes à gauche, texte à droite", align: "left", col: 0.42 },
-  { n: "Une seule ligne", single: 1 }];
+  { n: "Une seule ligne", single: 1 },
+  { n: "Espacement harmonieux", harmo: 1 }];   // point 673 : E.espacer, appelé à la fin d'« Harmoniser »
 // Point 40 (après PR 43) : la version « Compact » est retirée. Les icônes restent à leur taille native dans toutes les
 // versions ; elles ne rapetissent que s'il manque de la place (dernier recours, signalé par un message).
 var HM_N = HMODES.length - 1;

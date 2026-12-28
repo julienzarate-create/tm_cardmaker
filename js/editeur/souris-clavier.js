@@ -221,6 +221,8 @@ function endGroupResize() {
   document.getElementById("cmcanvas").classList.remove("dragging");
   return true;
 }
+// Point 659 : le prérequis n'a qu'une poignée, au milieu de son bord droit : elle règle la largeur, la hauteur est fixe.
+function poigneeLargeur(layer) { return [Number(layer.x) + Number(layer.width), Number(layer.y) + Number(layer.height) / 2]; }
 function getResizeHandle(layer, mx, my) {
   if (layer.type === "line" || layer.type === "base") return null;
   if (layer.type === "text" && !(window.TMErgo && TMErgo.textHasHandles(layer))) return null;
@@ -231,6 +233,7 @@ function getResizeHandle(layer, mx, my) {
   // (centre du carré dessiné ± HANDLE_GRAB), le coin le plus proche l'emporte.
   var hc = HANDLE_SIZE / 2 - 4;
   var corners = { nw: [r.sx + hc, r.sy + hc], ne: [r.sx + r.sw - hc, r.sy + hc], sw: [r.sx + hc, r.sy + r.sh - hc], se: [r.sx + r.sw - hc, r.sy + r.sh - hc] };
+  if (window.TMErgo && TMErgo.estPrerequis && TMErgo.estPrerequis(layer)) corners = { e: poigneeLargeur(layer) };   // point 659
   var g = Math.min(HANDLE_GRAB, Math.max(HANDLE_SIZE, Math.min(r.sw, r.sh) / 3)), best = null, bd = 1e9;
   for (var h in corners) {
     var dx = Math.abs(mx - corners[h][0]), dy = Math.abs(my - corners[h][1]);
@@ -246,7 +249,7 @@ function updateHoverHandle(event) {
   var sel = selectedLayerId ? aLayers[selectedLayerId] : null, h = null;
   // Point 201 (habillage 16) : le texte d'ambiance (verrouillé dans les modèles) a quand même ses poignées de cadre.
   var ambiance = sel && sel.locked && window.TMErgo && TMErgo.roles && TMErgo.roles().flavor === selectedLayerId;
-  if (sel && (!sel.locked || ambiance)) { var p = getMousePos(event); h = getResizeHandle(sel, p.x, p.y); }
+  if (sel && (!sel.locked || ambiance || (window.TMErgo && TMErgo.estPrerequis && TMErgo.estPrerequis(sel)))) { var p = getMousePos(event); h = getResizeHandle(sel, p.x, p.y); }
   if (h !== hoverHandle) { hoverHandle = h; drawProject(); }
 }
 
@@ -421,6 +424,13 @@ function drag(event) {
       var iwT = document.getElementById("inputwidth"); if (iwT) iwT.value = layerToDrag.width;
       var ixT = document.getElementById("inputx"); if (ixT) ixT.value = layerToDrag.x;
       var iyT = document.getElementById("inputy"); if (iyT) iyT.value = layerToDrag.y;
+      drawProject();
+      return;
+    }
+
+    if (resizeHandle === "e") {   // point 659
+      TMErgo.reqLargeur(resizeStartW + dx);
+      var iwP = document.getElementById("inputwidth"); if (iwP) iwP.value = layerToDrag.width;
       drawProject();
       return;
     }

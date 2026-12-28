@@ -34,7 +34,7 @@
   "zone": {
    "aDroiteDeLaCarte": true,
    "boutons": [
-    "10 titres",
+    "4 titres",
     "🎤",
     "Validé par Claude",
     "ChatGPT propose",
@@ -48,7 +48,7 @@
     "Alertes",
     "Réglage auto",
     "Zéro",
-    "10 textes d’ambiance"
+    "4 textes d’ambiance"
    ]
   }
  }

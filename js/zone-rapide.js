@@ -1,9 +1,9 @@
 // ============================================================
 // Points 240 à 242, 249, 252 et 255 (22 décembre 2026) : ZONE RAPIDE, dans l'espace libre à droite de la carte.
 // Le but : la souris bouge le moins possible et rien ne demande de faire défiler la page.
-//  - Chaque bouton est à la hauteur de l'élément qu'il change : « 10 titres » au titre, les outils de l'illustration à la
+//  - Chaque bouton est à la hauteur de l'élément qu'il change : « 4 titres » au titre, les outils de l'illustration à la
 //    hauteur de l'image (« 4 illustrations », Atelier, « Remplir les zones vides », Luminosité, Contraste, Vignettage, Alertes,
-//    Zéro, image d'origine), « 10 textes d'ambiance » en bas.
+//    Zéro, image d'origine), « 4 textes d'ambiance » en bas.
 //  - Les propositions (les mêmes que dans la colonne Écriture) s'affichent ici, toutes visibles ; un clic = sur la carte.
 //  - Avis de Claude et de ChatGPT : une ligne chacun (« Validé par Claude » ou le changement demandé, avec « Appliquer » et
 //    « Pourquoi ? ») ; un clic sur la ligne ouvre l'avis complet.
@@ -21,7 +21,7 @@
   function el(id) { return document.getElementById(id); }
   function R() { return window.TMAssist && TMAssist.rapide; }
   function q(s) { return z.querySelector(s); }
-  function titreBouton(k, encore) { return (k === 'i' ? '4 ' : '10 ') + NOMS[k][encore ? 1 : 0]; }
+  function titreBouton(k, encore) { return '4 ' + NOMS[k][encore ? 1 : 0]; }
   function art() { try { return E.artLayer(); } catch (e) { return null; } }
 
   // ---------- Construction (une fois) ----------
@@ -64,7 +64,7 @@
     var b = ev.target.closest('[data-zr]'); if (!b || b.disabled) return;
     var a = b.getAttribute('data-zr'), k = b.getAttribute('data-k');
     if (a === 't' || a === 'f' || a === 'i') {
-      // Des propositions existent déjà : le premier clic les montre, « 10 autres… » (dans la liste) en demande de nouvelles.
+      // Des propositions existent déjà : le premier clic les montre, « 4 autres… » (dans la liste) en demande de nouvelles.
       ouvert = a; if (!R().liste(a).length && !R().occupe(a)) R().demander(a);
     } else if (a === 'encore') R().demander(ouvert);
     else if (a === 'regen') R().regenerer(ouvert, R().consigne(ouvert));   // point 297

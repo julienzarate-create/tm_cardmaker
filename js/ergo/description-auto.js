@@ -153,6 +153,10 @@ function oceanRetire(n) {
   return n > 1 ? { imp: "Retirez " + n + " tuiles Océan en jeu et remettez-les dans leur réserve de départ", inf: "retirer " + n + " tuiles Océan en jeu et les remettre dans leur réserve de départ" }
     : { imp: "Retirez 1 tuile Océan en jeu et remettez-la dans sa réserve de départ", inf: "retirer 1 tuile Océan en jeu et la remettre dans sa réserve de départ" };
 }
+// Point 664 : retrait imposé par l'effet de la carte (pas un coût d'action, qui reste au choix du joueur).
+function oceanRetireForce(n) {
+  return { imp: n > 1 ? "Vous devez retirer " + n + " tuiles Océan en jeu, remettez-les dans leur réserve de départ" : "Vous devez retirer 1 tuile Océan en jeu, remettez-la dans sa réserve de départ", inf: oceanRetire(n).inf };
+}
 function tilePlural(l) {
   var s = src(l);
   if (s === "empty" || s === "any_tile") return "tuiles";
@@ -262,7 +266,7 @@ function clauseBase0(l, nOverride) {
   if (s === "delegate") { var dl = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dl + " dans n’importe quel parti", inf: "placer " + dl + " dans n’importe quel parti" }; }
   // Plaque « RÉCOMPENSE » et « Objectif » seuls (session 4, point 125) : en plus de la limite de 3.
   // Audit des textes 19 et 5.1-5.2 (20 décembre) : phrase courte ; en gain d'action : « pour financer une récompense ».
-  if (c === "misc" && s === "award") return { imp: "Financez une récompense, même si les 3 sont déjà financées", inf: "financer une récompense" };
+  if (c === "misc" && s === "award") return { imp: "Financez gratuitement une récompense", inf: "financer une récompense" };
   if (c === "misc" && s === "milestone") return { imp: "Validez un objectif, même si les 3 sont déjà validés", inf: "valider un objectif" };
   // Audit des textes 5.3 et 12 : l'Échange = ne rien faire (jamais « Passez votre tour »).
   if (c === "misc" && s === "swap_arrows") return { imp: "Ne faites rien (cela ne compte pas comme passer)", inf: "ne rien faire (cela ne compte pas comme passer)" };
@@ -325,7 +329,7 @@ function clauseBase0(l, nOverride) {
     if (s === "mars_space" || s === "mars_space_group3") return null;
     if ((s === "empty" || s === "any_tile") && neg) return { imp: "Retirez " + n + " de vos tuiles", inf: "retirer " + n + " de vos tuiles" };
     // Tuile retirée (signe moins, Kaguya Tech, point 22) : « Retirez 1 de vos tuiles Forêt ».
-    if (neg && s === "ocean") return oceanRetire(n);
+    if (neg && s === "ocean") return oceanRetireForce(n);
     if (neg) return { imp: "Retirez " + n + " de vos " + tilePlural(l), inf: "retirer " + n + " de vos " + tilePlural(l) };
     t2 = tileNoun(l, n);
     return { imp: "Placez " + t2, inf: "placer " + t2 };
@@ -376,6 +380,7 @@ function prodSentenceOf(box, mem) {
   // Session 7, point 224 : productions de même valeur regroupées, comme les cartes officielles :
   // « vos productions de plantes et d’énergie de 1 chacune », « vos productions de M€, d’acier et de titane de 1 chacune »
   // (point 307 : « chacune » dès 2 productions de même valeur, quel que soit leur nombre).
+  var SIX_PROD = ["megacredit", "steel", "titanium", "plant", "power", "heat"];
   function grouped(list, own, hasPer) {
     var plain = function (l) { return !astRule(l) && !(l.obg && !own) && !xOf(l) && src(l) !== "wild"; };   // point 280 : Joker jamais regroupé
     var out = [], byN = {};
@@ -388,6 +393,7 @@ function prodSentenceOf(box, mem) {
     return joinFr(out.map(function (g) {
       if (g.one) return prodOf(g.one, own);
       if (g.ls.length < 2) return prodOf(g.ls[0], own);
+      if (own && !hasPer && SIX_PROD.every(function (s0) { return g.ls.some(function (l) { return src(l) === s0; }); }) && g.ls.length === SIX_PROD.length) return "toutes vos productions de " + g.n;   // point 666
       var ofs = g.ls.map(function (l) { var s0 = src(l); return prodDe(s0); });
       return "vos productions " + joinFr(ofs) + " de " + g.n + (g.ls.length >= 2 && !hasPer ? " chacune" : "");
     }));
@@ -441,6 +447,7 @@ function maxTuile(s, n, enJeu) {
   var mots = TILE_FR[s] ? ["tuile " + TILE_FR[s], "tuiles " + TILE_FR[s]] : (s === "colony" || s === "colony_tile") ? ["colonie", "colonies"]
     : s === "city_or_special" ? ["tuile spéciale ou Cité", "tuiles spéciales ou Cités"] : ["tuile spéciale", "tuiles spéciales"];
   var zero = n === 0, qte = zero ? "aucune " + mots[0] : (n === 1 ? "1 " + mots[0] : n + " " + mots[1]);
+  if (s === "ocean" && !zero) return "Nécessite " + qte + " ou moins";   // point 671 : tournure officielle
   if (enJeu) return zero ? "Nécessite qu’il n’y ait " + qte + " en jeu" : "Le nombre de " + mots[1] + " en jeu doit être de " + n + " ou moins";   // point 335 : phrase complète
   return zero ? "Nécessite que vous n’ayez " + qte : "Nécessite que vous ayez au maximum " + qte;
 }
@@ -1171,7 +1178,7 @@ function bodyClauses(rows, skip0) {
     if (l._sm && l._sm.neg && !l.obg && nx && isPlus(nx.l)) {
       var cn = clauseFor(nx.l, nx.n);
       if (cat(l) === "tiles" && cat(nx.l) === "tiles" && cn) {
-        dire(l, src(l) === "ocean" ? oceanRetire(e.n).imp : "Retirez " + e.n + " de vos " + tilePlural(l));
+        dire(l, src(l) === "ocean" ? oceanRetireForce(e.n).imp : "Retirez " + e.n + " de vos " + tilePlural(l));
         dire(l, src(l) === "ocean" ? cn.imp : cn.imp.replace(/^Placez /, "Placez-y "));
         k++; continue;
       }

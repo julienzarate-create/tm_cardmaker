@@ -5,26 +5,26 @@
    "bouton": "Affichage auto",
    "encadre": 286,
    "largeur": 170,
-   "texte": "(Le nombre de tuiles Océan en jeu doit être de 3 ou moins.)"
+   "texte": "(Nécessite 3 tuiles Océan ou moins.)"
   },
   "chiffre": {
    "bouton": "En chiffre",
    "encadre": 203,
    "largeur": 80,
-   "texte": "(Le nombre de tuiles Océan en jeu doit être de 3 ou moins.)"
+   "texte": "(Nécessite 3 tuiles Océan ou moins.)"
   },
   "icones": {
    "bouton": "En icônes",
    "encadre": 286,
    "largeur": 170,
-   "texte": "(Le nombre de tuiles Océan en jeu doit être de 3 ou moins.)"
+   "texte": "(Nécessite 3 tuiles Océan ou moins.)"
   },
   "sauve": "chiffre",
   "un": {
    "bouton": "Affichage auto",
    "encadre": 168,
    "largeur": 52,
-   "texte": "(Le nombre de tuiles Océan en jeu doit être de 1 ou moins.)"
+   "texte": "(Nécessite 1 tuile Océan ou moins.)"
   }
  }
 }

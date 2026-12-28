@@ -130,13 +130,13 @@ module.exports = [
     });
     await page.evaluate(async f => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); hideStart(); TMImport.creer(f); await T.pause(400); T.deselectionner(); }, FICHES.mimetiques); await page.waitForTimeout(700);
     const liste = () => page.evaluate(() => [...document.querySelectorAll('.zr-prop, .zr-img .lg:not(.sty)')].map(e => e.textContent)), pret = k => page.waitForFunction(k => !TMAssist.rapide.occupe(k) && !document.querySelector('[data-zr="regen"]').disabled, k, { timeout: 15000 });
-    // Ambiance : 5 textes sur 10 trop courts ; le site redemande les 5 puis les 3 qui manquent.
+    // Ambiance : 2 textes sur 4 trop courts ; le site redemande ceux qui manquent (3 demandes au plus).
     await page.click('.zr-bloc > [data-zr="f"]'); await page.waitForSelector('#zr-consigne'); await pret('f'); const avant = await liste();
     await page.click('#zr-cons-mic'); await page.evaluate(() => __micro.dit('sur 2 lignes')); out.dicte = await page.inputValue('#zr-consigne'); await page.click('#zr-cons-mic');
     retard = 300; const d0 = demandes.length; await page.click('[data-zr="regen"]'); await page.waitForTimeout(150); out.garderPendant = JSON.stringify(await liste()) === JSON.stringify(avant);
     await page.focus('#zr-consigne'); await page.waitForTimeout(500); out.curseurGarde = await page.evaluate(() => document.activeElement.id);
     await pret('f'); retard = 0; const l2 = await liste(); out.ambiance = { demandes: demandes.slice(d0).map(t => (/Propose exactement \d+/.exec(t) || [])[0]), lignes: await page.evaluate(l => l.map(TMAssist.rapide.lignes), l2), message: await page.evaluate(() => TMAssist.rapide.message().m.replace(/\(.*/, '')) };
-    out.consigneEnvoyee = { texte: /CONSIGNE DE L’AUTEUR[^«]*« sur 2 lignes »/.test(demandes[d0]), dejaVus: demandes[d0].includes(avant[9]), longueur: (/Longueur : [^.]*/.exec(demandes[d0]) || [])[0], rates: /Essais précédents écartés/.test(demandes[d0 + 1]) };
+    out.consigneEnvoyee = { texte: /CONSIGNE DE L’AUTEUR[^«]*« sur 2 lignes »/.test(demandes[d0]), dejaVus: demandes[d0].includes(avant[3]), longueur: (/Longueur : [^.]*/.exec(demandes[d0]) || [])[0], rates: /Essais précédents écartés/.test(demandes[d0 + 1]) };
     await page.click('[data-zr="revoir"]'); out.revenir = JSON.stringify(await liste()) === JSON.stringify(avant); await page.click('[data-zr="revoir"]'); out.revenirEncore = JSON.stringify(await liste()) === JSON.stringify(l2);
     await page.click('[data-zr="fermer"]');
     // Titres : consignes précédentes et titres refusés envoyés.

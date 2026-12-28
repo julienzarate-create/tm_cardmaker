@@ -567,3 +567,11 @@ Une carte enregistrée avant s'ouvre avec le nouveau chiffre : la largeur du cal
 
 Points 655 et 656 (28 décembre 2026), `FORMAT_RAW` inchangé.
 **655** : `misc/action` (« Pastille Action », actions supplémentaires pendant ce tour) ; à ne pas confondre avec `misc/arrow` (« Action », la flèche). **656** : `misc/opponent_pawn` (« Pion adversaire », « pour chaque adversaire »). Les deux : rubrique Divers, sans valeur au barème, reconnus à l'import (`IMPORT_ICONS`).
+
+Points 657 à 673 (28 décembre 2026), `FORMAT_RAW` inchangé (champs facultatifs).
+**657** : `NB_PROPS` (4, `aide-ecriture.js`) titres ou textes d'ambiance par demande, 3 variantes ; un angle sobre change à chaque demande (`titleAngles`). `dejaVus` = tout ce qui a été montré pour la
+carte, propositions de l'optimisation comprises (`TMOptim.montres`) : filtré sur place, plus seulement dit à l'IA. Panneau d'optimisation : `listeTitres` (clic = titre + ambiance, l'illustration reste).
+**658** : `_larg { w, nat }` sur l'encadré de prérequis = largeur tirée à la main, valable tant que la largeur automatique (`nat`) est la même. `_manSig` sur une boîte de production réglée à la main = son
+contenu à ce moment-là ; s'il change, la boîte redevient automatique. **659** : `E.reqLargeur`, `poigneeLargeur`, poignée « e » ; double-clic dans le prérequis = encadré sélectionné ; simple clic = écriture, après 260 ms.
+**663, 664, 666, 671** : phrases (`description-auto.js`). `oceanRetireForce` = retrait imposé par la carte ; `oceanRetire` reste pour un coût d'action.
+**673** : `E.espacer` (`optimiser-place.js`) = « Espacement harmonieux », dernière disposition des flèches ◀ ▶ : `HMODES` 5 (`harmo`), ou `_placeH` sur une carte optimisée (`_placeN` ne la compte pas).

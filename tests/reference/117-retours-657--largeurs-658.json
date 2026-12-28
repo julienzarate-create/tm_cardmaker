@@ -1,0 +1,27 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresAjout": [
+   true,
+   true
+  ],
+  "garde": 90,
+  "main": [
+   true,
+   169
+  ],
+  "reste": [
+   true,
+   169
+  ],
+  "suit": [
+   false,
+   true,
+   200
+  ],
+  "tire": [
+   90,
+   true
+  ]
+ }
+}

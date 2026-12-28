@@ -1,0 +1,12 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cinq": "(Augmentez vos productions d’acier, de plantes, de titane, d’énergie et de M€ de 1 chacune.)",
+  "max1": "(Nécessite 1 tuile Océan ou moins.)",
+  "max3": "(Nécessite 3 tuiles Océan ou moins.)",
+  "recompense": "(Financez gratuitement une récompense.)",
+  "retrait1": "(Vous devez retirer 1 tuile Océan en jeu, remettez-la dans sa réserve de départ.)",
+  "retrait2": "(Vous devez retirer 2 tuiles Océan en jeu, remettez-les dans leur réserve de départ.)",
+  "six": "(Augmentez toutes vos productions de 1.)"
+ }
+}

@@ -11980,7 +11980,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez 1 tuile Océan en jeu et remettez-la dans sa réserve de départ.)",
+    "description": "(Vous devez retirer 1 tuile Océan en jeu, remettez-la dans sa réserve de départ.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12460,7 +12460,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 tuile Océan en jeu et remettez-la dans sa réserve de départ.)",
+    "description": "(Vous devez retirer 1 tuile Océan en jeu, remettez-la dans sa réserve de départ.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12573,7 +12573,7 @@
      "x": 280,
      "y": 92
     },
-    "description": "(Le nombre de tuiles Océan en jeu doit être de 1 ou moins.)",
+    "description": "(Nécessite 1 tuile Océan ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12584,7 +12584,7 @@
      "prerequis": {
       "amount": 1,
       "kind": "max",
-      "label": "Le nombre de tuiles Océan en jeu doit être de 1 ou moins",
+      "label": "Nécessite 1 tuile Océan ou moins",
       "param": "ocean",
       "tag": null
      },

@@ -35,10 +35,10 @@
    "Analyser la carte en cours : monte",
    " : monte",
    "Générer une carte : monte",
-   "10 titres : monte",
+   "4 titres : monte",
    "4 illustrations : monte",
    "Remplir les zones vides : pareil",
-   "10 textes d’ambiance : monte"
+   "4 textes d’ambiance : monte"
   ],
   "parametres": [
    "eco",

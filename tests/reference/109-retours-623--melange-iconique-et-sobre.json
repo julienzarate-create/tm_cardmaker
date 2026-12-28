@@ -11,30 +11,18 @@
   "messageDeLAuteur": "",
   "titres": [
    [
-    2,
+    1,
     "proche"
    ],
    [
-    4,
+    2,
     "reference"
    ],
    [
     1,
     "effet"
-   ],
-   [
-    1,
-    "image"
-   ],
-   [
-    1,
-    "invente"
-   ],
-   [
-    1,
-    "decale"
    ]
   ],
-  "total": 10
+  "total": 4
  }
 }

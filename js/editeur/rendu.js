@@ -226,7 +226,13 @@ function drawProject() {
         ctx.fillStyle = "#E8651A";
         ctx.strokeStyle = "#fff";
         ctx.lineWidth = 1.5;
-        for (var hxi = 0; hxi < 2; hxi++) {
+        var _req = window.TMErgo && TMErgo.estPrerequis && TMErgo.estPrerequis(selLayer);
+        if (_req) {   // point 659 : une seule poignée, plus haute que large, sur le bord droit
+          var _pp = poigneeLargeur(selLayer), _vif = typeof hoverHandle !== "undefined" && hoverHandle === "e", _lg = _vif ? 18 : 14, _ht = _vif ? 38 : 32;
+          if (_vif) { ctx.fillStyle = "#FFD400"; ctx.strokeStyle = "#000"; }
+          ctx.fillRect(_pp[0] - _lg / 2, _pp[1] - _ht / 2, _lg, _ht); ctx.strokeRect(_pp[0] - _lg / 2, _pp[1] - _ht / 2, _lg, _ht);
+        }
+        for (var hxi = _req ? 2 : 0; hxi < 2; hxi++) {
           for (var hyi = 0; hyi < 2; hyi++) {
             // Point 24 (13 décembre) : la poignée survolée grossit et passe en jaune vif (un clic la saisira).
             var _hn = (hyi ? "s" : "n") + (hxi ? "e" : "w");

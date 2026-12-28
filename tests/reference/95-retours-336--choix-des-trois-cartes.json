@@ -71,7 +71,7 @@
    "requis": {
     "amount": 1,
     "kind": "max",
-    "label": "Le nombre de tuiles Océan en jeu doit être de 1 ou moins",
+    "label": "Nécessite 1 tuile Océan ou moins",
     "param": "ocean",
     "tag": null
    }

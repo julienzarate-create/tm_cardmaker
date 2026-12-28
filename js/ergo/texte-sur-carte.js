@@ -371,6 +371,7 @@
       var ta = selectedLayerId === id ? $("inputdata") : null;
       if (ta) { ta.value = res.t; try { updateValue(ta); } catch (e) { l.data = res.t; console.warn("[TM]", e); } }
       else { noterSauts(l, avant, res.t); if (E.roles().flavor === id) E.poserTexteAmbiance(l, res.t); else l.data = res.t; }
+      if (l.role === "req" && !magnetOff()) arrangeReq();   // point 658 : l'encadré prend la largeur du nouveau texte
     }
     if (res.r.length) l._fmt = { t: String(l.data || ""), r: res.r }; else delete l._fmt;
     var capsChange = !estTitre && capsVoulu !== !!l.caps;

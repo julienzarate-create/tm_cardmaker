@@ -6,10 +6,10 @@
    "Ton idée",
    "🎤",
    "Titres",
-   "10 autres titres",
+   "4 autres titres",
    "≈ 0,073 €",
    "1 titre",
-   "≈ 0,029 €",
+   "≈ 0,047 €",
    "TITRE PROPOSÉ 1",
    "🎯",
    "TITRE PROPOSÉ 2",
@@ -18,19 +18,7 @@
    "🎯",
    "TITRE PROPOSÉ 4",
    "🎯",
-   "TITRE PROPOSÉ 5",
-   "🎯",
-   "TITRE PROPOSÉ 6",
-   "🎯",
-   "TITRE PROPOSÉ 7",
-   "🎯",
-   "TITRE PROPOSÉ 8",
-   "🎯",
-   "TITRE PROPOSÉ 9",
-   "🎯",
-   "TITRE PROPOSÉ 10",
-   "🎯",
-   "Clic sur une proposition = elle va sur la carte. 🎯 = 10 variantes autour d’elle.",
+   "Clic sur une proposition = elle va sur la carte. 🎯 = 3 variantes autour d’elle.",
    "🎤",
    "Régénérer avec cette consigne",
    "≈ 0,073 €",
@@ -40,10 +28,10 @@
    "2 lignes",
    "3 lignes",
    "Mélange",
-   "10 textes d’ambiance",
-   "≈ 0,018 €",
+   "4 textes d’ambiance",
+   "≈ 0,013 €",
    "1 texte d’ambiance",
-   "≈ 0,007 €",
+   "≈ 0,009 €",
    "Illustrations",
    "Clé API OpenAI manquante : ⚙️ Paramètres → Clés API",
    "4 illustrations",
@@ -53,7 +41,7 @@
    "Atelier d’images",
    "Environ 0,005 € par brouillon, 0,018 € pour en améliorer un, + les idées de Claude.",
    "Fait (0,073 €).",
-   "Historique (10)",
+   "Historique (4)",
    "Claude : 1 appel(s), 0,073 € au total (import, équilibrage et écriture)."
   ],
   "boutonCoherence": false,
@@ -63,10 +51,10 @@
    "Ton idée",
    "🎤",
    "Titres",
-   "10 autres titres",
+   "4 autres titres",
    "≈ 0,073 €",
    "1 titre",
-   "≈ 0,029 €",
+   "≈ 0,047 €",
    "TITRE PROPOSÉ 1",
    "🎯",
    "TITRE PROPOSÉ 2",
@@ -75,19 +63,7 @@
    "🎯",
    "TITRE PROPOSÉ 4",
    "🎯",
-   "TITRE PROPOSÉ 5",
-   "🎯",
-   "TITRE PROPOSÉ 6",
-   "🎯",
-   "TITRE PROPOSÉ 7",
-   "🎯",
-   "TITRE PROPOSÉ 8",
-   "🎯",
-   "TITRE PROPOSÉ 9",
-   "🎯",
-   "TITRE PROPOSÉ 10",
-   "🎯",
-   "Clic sur une proposition = elle va sur la carte. 🎯 = 10 variantes autour d’elle.",
+   "Clic sur une proposition = elle va sur la carte. 🎯 = 3 variantes autour d’elle.",
    "🎤",
    "Régénérer avec cette consigne",
    "≈ 0,073 €",
@@ -97,10 +73,10 @@
    "2 lignes",
    "3 lignes",
    "Mélange",
-   "10 autres textes d’ambiance",
+   "4 autres textes d’ambiance",
    "≈ 0,073 €",
    "1 texte d’ambiance",
-   "≈ 0,029 €",
+   "≈ 0,047 €",
    "🔓",
    "Texte d’ambiance numéro 11 lignesérieux",
    "🎯",
@@ -113,25 +89,7 @@
    "🔓",
    "Texte d’ambiance numéro 41 lignesérieux",
    "🎯",
-   "🔓",
-   "Texte d’ambiance numéro 51 ligneironique",
-   "🎯",
-   "🔓",
-   "Texte d’ambiance numéro 61 lignehumoristique",
-   "🎯",
-   "🔓",
-   "Texte d’ambiance numéro 71 lignesérieux",
-   "🎯",
-   "🔓",
-   "Texte d’ambiance numéro 81 ligneironique",
-   "🎯",
-   "🔓",
-   "Texte d’ambiance numéro 91 lignehumoristique",
-   "🎯",
-   "🔓",
-   "Texte d’ambiance numéro 101 lignesérieux",
-   "🎯",
-   "Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes. 🎯 = 10 variantes autour d’elle.",
+   "Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes. 🎯 = 3 variantes autour d’elle.",
    "🎤",
    "Régénérer avec cette consigne",
    "≈ 0,073 €",
@@ -146,12 +104,12 @@
    "Atelier d’images",
    "Environ 0,005 € par brouillon, 0,018 € pour en améliorer un, + les idées de Claude.",
    "Mis sur la carte (Ctrl+Z pour annuler).",
-   "Historique (20)",
+   "Historique (8)",
    "Claude : 2 appel(s), 0,15 € au total (import, équilibrage et écriture)."
   ],
   "memoire": {
-   "tm_assist_hist": "[{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 10\",\"d\":1797000000168},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 9\",\"d\":1797000000161},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 8\",\"d\":1797000000154},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 7\",\"d\":1797000000147},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 6\",\"d\":1797000000140},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 5\",\"d\":1797000000133},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 4\",\"d\":1797000000126},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 3\",\"d\":1797000000119},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 2\",\"d\":1797000000112},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 1\",\"d\":1797000000105},{\"k\":\"t\",\"t\":\"Titre proposé 10\",\"d\":1797000000091},{\"k\":\"t\",\"t\":\"Titre proposé 9\",\"d\":1797000000084},{\"k\":\"t\",\"t\":\"Titre proposé 8\",\"d\":1797000000077},{\"k\":\"t\",\"t\":\"Titre proposé 7\",\"d\":1797000000070},{\"k\":\"t\",\"t\":\"Titre proposé 6\",\"d\":1797000000063},{\"k\":\"t\",\"t\":\"Titre proposé 5\",\"d\":1797000000056},{\"k\":\"t\",\"t\":\"Titre proposé 4\",\"d\":1797000000049},{\"k\":\"t\",\"t\":\"Titre proposé 3\",\"d\":1797000000042},{\"k\":\"t\",\"t\":\"Titre proposé 2\",\"d\":1797000000035},{\"k\":\"t\",\"t\":\"Titre proposé 1\",\"d\":1797000000028}]",
-   "tm_assist_writing": "{\"titles\":[{\"t\":\"Titre proposé 1\",\"f\":\"\",\"idea\":\"idée 1\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 2\",\"f\":\"\",\"idea\":\"idée 2\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 3\",\"f\":\"\",\"idea\":\"idée 3\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 4\",\"f\":\"\",\"idea\":\"idée 4\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 5\",\"f\":\"\",\"idea\":\"idée 5\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 6\",\"f\":\"\",\"idea\":\"idée 6\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 7\",\"f\":\"\",\"idea\":\"idée 7\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 8\",\"f\":\"\",\"idea\":\"idée 8\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 9\",\"f\":\"\",\"idea\":\"idée 9\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 10\",\"f\":\"\",\"idea\":\"idée 10\",\"angle\":\"\",\"variant\":false}],\"flavors\":[{\"t\":\"Texte d’ambiance numéro 1\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 2\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 3\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 4\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 5\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 6\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 7\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 8\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 9\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 10\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false}],\"lockT\":[],\"lockF\":[],\"check\":null,\"hint\":{\"t\":\"\",\"f\":\"\",\"i\":\"\"},\"flen\":\"mix\"}",
+   "tm_assist_hist": "[{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 4\",\"d\":1797000000084},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 3\",\"d\":1797000000077},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 2\",\"d\":1797000000070},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 1\",\"d\":1797000000063},{\"k\":\"t\",\"t\":\"Titre proposé 4\",\"d\":1797000000049},{\"k\":\"t\",\"t\":\"Titre proposé 3\",\"d\":1797000000042},{\"k\":\"t\",\"t\":\"Titre proposé 2\",\"d\":1797000000035},{\"k\":\"t\",\"t\":\"Titre proposé 1\",\"d\":1797000000028}]",
+   "tm_assist_writing": "{\"titles\":[{\"t\":\"Titre proposé 1\",\"f\":\"\",\"idea\":\"idée 1\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 2\",\"f\":\"\",\"idea\":\"idée 2\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 3\",\"f\":\"\",\"idea\":\"idée 3\",\"angle\":\"\",\"variant\":false},{\"t\":\"Titre proposé 4\",\"f\":\"\",\"idea\":\"idée 4\",\"angle\":\"\",\"variant\":false}],\"flavors\":[{\"t\":\"Texte d’ambiance numéro 1\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 2\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 3\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 4\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false}],\"lockT\":[],\"lockF\":[],\"check\":null,\"hint\":{\"t\":\"\",\"f\":\"\",\"i\":\"\"},\"flen\":\"mix\"}",
    "tm_import_stats": "{\"count\":2,\"usd\":0.162}"
   },
   "requetes": [
@@ -163,7 +121,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : (vide)\nTexte d’ambiance actuel : (vide)\n\nPas d’idée de l’auteur : l’angle « proches » part du thème principal de la carte.\nPropose exactement 10 titres, répartis par angle, dans cet ordre :\n- 2 × PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, du thème principal de la carte) : synonyme fort, variante, mot forgé sur la même racine (angle « proche »)\n- 4 × TITRE ICONIQUE À RÉFÉRENCE : un jeu de mots ou une référence connue, avec le VRAI nom de la marque, de l’œuvre ou de la personne si c’est plus fort (exemples du ton voulu, à ne pas recopier : « Dyson Atmos’Air », « Uber Eats Bio », « Projet Oppenheimer », « Concession Tesla », « Parasite Xénomorphe »). 1 à 4 mots, 22 caractères au plus si possible, espaces compris. RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconnaît tout de suite : marques françaises ou très présentes en France, films, séries, chansons, publicités et expressions connus en France, mèmes Internet, personnalités et figures historiques, grands projets scientifiques. Jamais une référence obscure, ni une marque ou une célébrité étrangère peu connue en France ; dans le doute, prends plus connu. La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait. Quatre références de domaines différents (angle « reference »)\n- 1 × CE QUE FAIT LA CARTE : le titre dit l’effet principal (ex. 3 Cités groupées → « Triple Cité », « Mains jointes ») (angle « effet »)\n- 1 × IMAGÉS : une métaphore ou une image forte (ex. « Essaim », « Éclosion ») (angle « image »)\n- 1 × INVENTÉS / FUTURISTES : un mot inventé ou une évocation de Mars et du futur (ex. « Néo-Tharsis », « Marsopole ») (angle « invente »)\n- 1 × DÉCALÉ : un ton humoristique sobre et concret (ex. « Embouteillage martien ») (angle « decale »)\n\"idea\" = chaîne vide. \"angle\" = le code de l’angle suivi.\n\"flavor\" = le texte d’ambiance écrit POUR ce titre : les deux racontent la même idée et se complètent (l’ambiance ne répète pas le titre). 2 lignes au maximum, soit 98 caractères au plus. Les règles des textes d’ambiance s’appliquent (élément concret de la carte, tons variés, pas de point final) ; aucun ne ressemble à un autre. Ne tiens pas compte du texte d’ambiance actuel : il sera remplacé.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : (vide)\nTexte d’ambiance actuel : (vide)\n\nPas d’idée de l’auteur : l’angle « proches » part du thème principal de la carte.\nPropose exactement 4 titres, répartis par angle, dans cet ordre :\n- 1 × PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, du thème principal de la carte) : synonyme fort, variante, mot forgé sur la même racine (angle « proche »)\n- 2 × TITRE ICONIQUE À RÉFÉRENCE : un jeu de mots ou une référence connue, avec le VRAI nom de la marque, de l’œuvre ou de la personne si c’est plus fort (exemples du ton voulu, à ne pas recopier : « Dyson Atmos’Air », « Uber Eats Bio », « Projet Oppenheimer », « Concession Tesla », « Parasite Xénomorphe »). 1 à 4 mots, 22 caractères au plus si possible, espaces compris. RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconnaît tout de suite : marques françaises ou très présentes en France, films, séries, chansons, publicités et expressions connus en France, mèmes Internet, personnalités et figures historiques, grands projets scientifiques. Jamais une référence obscure, ni une marque ou une célébrité étrangère peu connue en France ; dans le doute, prends plus connu. La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait. Deux références de domaines différents (angle « reference »)\n- 1 × CE QUE FAIT LA CARTE : le titre dit l’effet principal (ex. 3 Cités groupées → « Triple Cité », « Mains jointes ») (angle « effet »)\n\"idea\" = chaîne vide. \"angle\" = le code de l’angle suivi.\n\"flavor\" = le texte d’ambiance écrit POUR ce titre : les deux racontent la même idée et se complètent (l’ambiance ne répète pas le titre). 2 lignes au maximum, soit 98 caractères au plus. Les règles des textes d’ambiance s’appliquent (élément concret de la carte, tons variés, pas de point final) ; aucun ne ressemble à un autre. Ne tiens pas compte du texte d’ambiance actuel : il sera remplacé.",
          "type": "text"
         }
        ],
@@ -222,7 +180,7 @@
        "cache_control": {
         "type": "ephemeral"
        },
-       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars. TITRES : des titres ICONIQUES, faciles à retenir et compréhensibles tout de suite : UN mot fort, ou DEUX au maximum (jamais un assemblage technique ou obscur, jamais une référence que personne ne reconnaît) ; un titre à référence peut aller jusqu’à quatre mots courts. Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan). Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les 10 titres d’une série sont TOUS différents (pas 10 variantes du même mot). Pas de phrase d’explication : \"idea\" reste vide. ARTICLE : un titre ne commence PAS par un article (Le, La, Les, L’, Un, Une, Des) : « Moulin à carbone », « Dunes », « Orage », et non « Le moulin à carbone », « Les dunes », « L’orage ». Seule exception : le titre reprend tel quel le nom d’une œuvre ou d’un lieu, ou une expression figée, qui perdrait son sens sans son article (« Les bronzés font du ski », « Le Caire ») : alors \"reference\" = true. Dans tous les autres cas \"reference\" = false. COULEUR ET TITRE : une carte VERTE ou BLEUE reste en jeu ; son titre nomme quelque chose qui DURE : une entité, un métier, un lieu, une machine, une technologie (« Ferrailleur », « Fonderie orbitale »), jamais une action faite une seule fois (« Ferraille à vendre »). Une carte ROUGE (événement) se joue une fois : son titre nomme un événement ou une action ponctuelle (« Ferraille à vendre », « Pluie de comètes »). CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline, Credicor, Guilde minière), jamais un titre de carte projet. TEXTES D’AMBIANCE (point 147) : chaque texte se rattache à un élément CONCRET de la carte (un effet, une ressource, une tuile, l’illustration, le titre) ; jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur. Exemples validés pour 3 Cités collées, −2 énergie, +3 M€ : « Trois villes, un seul réseau électrique, et un seul embouteillage » ; « Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ». Un texte d’ambiance écrit pour un titre à référence prolonge cette référence. Dans une série de 10 textes d’ambiance, environ 4 font un clin d’œil à une référence connue qui colle à un élément concret de la carte, les autres restent sobres. RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconnaît tout de suite : marques françaises ou très présentes en France, films, séries, chansons, publicités et expressions connus en France, mèmes Internet, personnalités et figures historiques, grands projets scientifiques. Jamais une référence obscure, ni une marque ou une célébrité étrangère peu connue en France ; dans le doute, prends plus connu. La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait.  Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
+       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars. TITRES : des titres ICONIQUES, faciles à retenir et compréhensibles tout de suite : UN mot fort, ou DEUX au maximum (jamais un assemblage technique ou obscur, jamais une référence que personne ne reconnaît) ; un titre à référence peut aller jusqu’à quatre mots courts. Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan). Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les titres d’une série sont TOUS différents (pas des variantes du même mot). Pas de phrase d’explication : \"idea\" reste vide. ARTICLE : un titre ne commence PAS par un article (Le, La, Les, L’, Un, Une, Des) : « Moulin à carbone », « Dunes », « Orage », et non « Le moulin à carbone », « Les dunes », « L’orage ». Seule exception : le titre reprend tel quel le nom d’une œuvre ou d’un lieu, ou une expression figée, qui perdrait son sens sans son article (« Les bronzés font du ski », « Le Caire ») : alors \"reference\" = true. Dans tous les autres cas \"reference\" = false. COULEUR ET TITRE : une carte VERTE ou BLEUE reste en jeu ; son titre nomme quelque chose qui DURE : une entité, un métier, un lieu, une machine, une technologie (« Ferrailleur », « Fonderie orbitale »), jamais une action faite une seule fois (« Ferraille à vendre »). Une carte ROUGE (événement) se joue une fois : son titre nomme un événement ou une action ponctuelle (« Ferraille à vendre », « Pluie de comètes »). CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline, Credicor, Guilde minière), jamais un titre de carte projet. TEXTES D’AMBIANCE (point 147) : chaque texte se rattache à un élément CONCRET de la carte (un effet, une ressource, une tuile, l’illustration, le titre) ; jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur. Exemples validés pour 3 Cités collées, −2 énergie, +3 M€ : « Trois villes, un seul réseau électrique, et un seul embouteillage » ; « Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ». Un texte d’ambiance écrit pour un titre à référence prolonge cette référence. Dans une série de textes d’ambiance, un ou deux font un clin d’œil à une référence connue qui colle à un élément concret de la carte, les autres restent sobres. RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconnaît tout de suite : marques françaises ou très présentes en France, films, séries, chansons, publicités et expressions connus en France, mèmes Internet, personnalités et figures historiques, grands projets scientifiques. Jamais une référence obscure, ni une marque ou une célébrité étrangère peu connue en France ; dans le doute, prends plus connu. La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait.  Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
        "type": "text"
       }
      ]
@@ -243,7 +201,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : (vide)\n\nPropose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ 52 caractères) ; mélange les tons.\nIls doivent coller au titre « TITRE PROPOSÉ 3 ».\nPoint 147 : chaque texte s’appuie sur un élément CONCRET de cette carte (un effet, une ressource, une tuile, l’illustration ou le titre), aucun texte passe-partout ; 10 textes très différents (élément choisi, construction, ton).\n\"angle\" = l’élément de la carte auquel le texte se rattache, en 2 à 5 mots (ex. « les trois Cités », « −2 énergie »).\n\"effectIdeas\" : laisse la liste vide.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : (vide)\n\nPropose exactement 4 textes d’ambiance de longueurs variées, d’une à trois lignes (une ligne ≈ 52 caractères) ; mélange les tons.\nIls doivent coller au titre « TITRE PROPOSÉ 3 ».\nPoint 147 : chaque texte s’appuie sur un élément CONCRET de cette carte (un effet, une ressource, une tuile, l’illustration ou le titre), aucun texte passe-partout ; des textes très différents (élément choisi, construction, ton).\n\"angle\" = l’élément de la carte auquel le texte se rattache, en 2 à 5 mots (ex. « les trois Cités », « −2 énergie »).\n\"effectIdeas\" : laisse la liste vide.",
          "type": "text"
         }
        ],
@@ -306,7 +264,7 @@
        "cache_control": {
         "type": "ephemeral"
        },
-       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars. TITRES : des titres ICONIQUES, faciles à retenir et compréhensibles tout de suite : UN mot fort, ou DEUX au maximum (jamais un assemblage technique ou obscur, jamais une référence que personne ne reconnaît) ; un titre à référence peut aller jusqu’à quatre mots courts. Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan). Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les 10 titres d’une série sont TOUS différents (pas 10 variantes du même mot). Pas de phrase d’explication : \"idea\" reste vide. ARTICLE : un titre ne commence PAS par un article (Le, La, Les, L’, Un, Une, Des) : « Moulin à carbone », « Dunes », « Orage », et non « Le moulin à carbone », « Les dunes », « L’orage ». Seule exception : le titre reprend tel quel le nom d’une œuvre ou d’un lieu, ou une expression figée, qui perdrait son sens sans son article (« Les bronzés font du ski », « Le Caire ») : alors \"reference\" = true. Dans tous les autres cas \"reference\" = false. COULEUR ET TITRE : une carte VERTE ou BLEUE reste en jeu ; son titre nomme quelque chose qui DURE : une entité, un métier, un lieu, une machine, une technologie (« Ferrailleur », « Fonderie orbitale »), jamais une action faite une seule fois (« Ferraille à vendre »). Une carte ROUGE (événement) se joue une fois : son titre nomme un événement ou une action ponctuelle (« Ferraille à vendre », « Pluie de comètes »). CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline, Credicor, Guilde minière), jamais un titre de carte projet. TEXTES D’AMBIANCE (point 147) : chaque texte se rattache à un élément CONCRET de la carte (un effet, une ressource, une tuile, l’illustration, le titre) ; jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur. Exemples validés pour 3 Cités collées, −2 énergie, +3 M€ : « Trois villes, un seul réseau électrique, et un seul embouteillage » ; « Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ». Un texte d’ambiance écrit pour un titre à référence prolonge cette référence. Dans une série de 10 textes d’ambiance, environ 4 font un clin d’œil à une référence connue qui colle à un élément concret de la carte, les autres restent sobres. RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconnaît tout de suite : marques françaises ou très présentes en France, films, séries, chansons, publicités et expressions connus en France, mèmes Internet, personnalités et figures historiques, grands projets scientifiques. Jamais une référence obscure, ni une marque ou une célébrité étrangère peu connue en France ; dans le doute, prends plus connu. La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait.  Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
+       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars. TITRES : des titres ICONIQUES, faciles à retenir et compréhensibles tout de suite : UN mot fort, ou DEUX au maximum (jamais un assemblage technique ou obscur, jamais une référence que personne ne reconnaît) ; un titre à référence peut aller jusqu’à quatre mots courts. Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan). Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les titres d’une série sont TOUS différents (pas des variantes du même mot). Pas de phrase d’explication : \"idea\" reste vide. ARTICLE : un titre ne commence PAS par un article (Le, La, Les, L’, Un, Une, Des) : « Moulin à carbone », « Dunes », « Orage », et non « Le moulin à carbone », « Les dunes », « L’orage ». Seule exception : le titre reprend tel quel le nom d’une œuvre ou d’un lieu, ou une expression figée, qui perdrait son sens sans son article (« Les bronzés font du ski », « Le Caire ») : alors \"reference\" = true. Dans tous les autres cas \"reference\" = false. COULEUR ET TITRE : une carte VERTE ou BLEUE reste en jeu ; son titre nomme quelque chose qui DURE : une entité, un métier, un lieu, une machine, une technologie (« Ferrailleur », « Fonderie orbitale »), jamais une action faite une seule fois (« Ferraille à vendre »). Une carte ROUGE (événement) se joue une fois : son titre nomme un événement ou une action ponctuelle (« Ferraille à vendre », « Pluie de comètes »). CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline, Credicor, Guilde minière), jamais un titre de carte projet. TEXTES D’AMBIANCE (point 147) : chaque texte se rattache à un élément CONCRET de la carte (un effet, une ressource, une tuile, l’illustration, le titre) ; jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur. Exemples validés pour 3 Cités collées, −2 énergie, +3 M€ : « Trois villes, un seul réseau électrique, et un seul embouteillage » ; « Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ». Un texte d’ambiance écrit pour un titre à référence prolonge cette référence. Dans une série de textes d’ambiance, un ou deux font un clin d’œil à une référence connue qui colle à un élément concret de la carte, les autres restent sobres. RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconnaît tout de suite : marques françaises ou très présentes en France, films, séries, chansons, publicités et expressions connus en France, mèmes Internet, personnalités et figures historiques, grands projets scientifiques. Jamais une référence obscure, ni une marque ou une célébrité étrangère peu connue en France ; dans le doute, prends plus connu. La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait.  Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
        "type": "text"
       }
      ]

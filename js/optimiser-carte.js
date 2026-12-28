@@ -283,6 +283,7 @@
       return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie, d, styles) }, { type: 'image_url', image_url: { url: x[1] } }], SCHEMA, 'associations', 'associations').then(function (r) {
         if (r.origine && !(d && s.lecture)) s.lecture = r.origine;
         var pris = {}, off = officiels(); serie.forEach(function (t) { pris[normal(t)] = 1; }); s.associations.forEach(function (a) { if (!a.titreGarde && !(d && d.de === a)) pris[normal(a.titre)] = 1; });
+        if (s.id === courante() && s.options.titre && window.TMAssist && TMAssist.vus) TMAssist.vus('t').forEach(function (t) { if (!(d && normal(d.de && d.de.titre) === normal(t)) && normal(t) !== normal(s.original.titre)) pris[normal(t)] = 1; });   // point 657
         if (r.ancrage && !d) s.ancrage = r.ancrage;
         function asso(a, image) {
           var tg = !s.options.titre || !!a.titreGarde || !a.titre, ag = !s.options.ambiance || !!a.ambianceGardee;
@@ -611,6 +612,11 @@
         if (!s.cadrage) s.cadrage = cadrageIci();
         avancer(s); rendre();
       }
+      else if (a === 'titre') {   // point 657
+        var x = s.associations[Number(b.getAttribute('data-i'))]; if (!x) return;
+        if (s.options.ambiance && x.ambiance) E.applyDuo(x.titre, x.ambiance); else E.applyTitle(x.titre);
+        C().marquer({ aVerifier: true }); rendre();
+      }
       else if (a === 'critique') { s._critique = !s._critique; rendre(); }
       else if (a === 'original') aller(s, -1);
       else if (a === 'vue') vue(!voulue());
@@ -661,6 +667,20 @@
     var n = s.associations.length; s.associations = s.associations.filter(function (a) { return a.etat !== 'idee' || !!a.image.conservee; });
     if (s.associations.length !== n) garder(s);
   });
+  // Point 657 : les titres déjà écrits par l'IA se voient d'un coup (4 par demande), sans passer par ▶. Un clic pose le titre et son texte
+  // d'ambiance sur la carte ; l'illustration ne change pas.
+  function listeTitres(s) {
+    if (!s.actif || s.validee || !s.options.titre) return '';
+    var t = E.cardTexts().title, l = s.associations.map(function (a, i) { return { a: a, i: i }; }).filter(function (x, i, tous) { return x.a.titre && !tous.slice(0, i).some(function (y) { return normal(y.a.titre) === normal(x.a.titre); }); }).slice(-4);
+    if (l.length < 2) return '';
+    return '<div class="opt-titres"><small>Titres proposés (un clic pose le titre' + (s.options.ambiance ? ' et son ambiance' : '') + ', l’illustration reste)</small>' + l.map(function (x) {
+      return '<button type="button" data-o="titre" data-i="' + x.i + '"' + (normal(x.a.titre) === normal(t) ? ' class="on"' : '') + (s._applique ? ' disabled' : '') + '><b>' + esc(x.a.titre) + '</b>' + (s.options.ambiance && x.a.ambiance ? '<span>' + esc(x.a.ambiance) + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function montres(k) {   // titres ('t') ou ambiances ('f') déjà proposés pour la carte ouverte
+    var s = memoire[courante()]; if (!s) return [];
+    return s.associations.map(function (a) { return k === 't' ? a.titre : a.ambiance; }).filter(Boolean);
+  }
   function rendre() {
     var p = panneau(), id = courante(), s = memoire[id] || null;
     if (!p) return;
@@ -676,7 +696,7 @@
         '<button type="button" class="as-btn alt" data-o="suiv" title="' + (suiv ? 'Proposition suivante' : neuve ? 'Demande une nouvelle proposition, ajoutée à la suite' : 'La proposition suivante n’est pas encore prête') + '"' + ((suiv || neuve) && !s._applique ? '' : ' disabled') + '>▶</button></div>' +
         (neuve ? '<div class="opt-neuve">▶ demande une nouvelle proposition' + prixProposition() + '</div>' : '');
     }
-    h += etatTexte(s);
+    h += etatTexte(s) + listeTitres(s);
     if (a && s.actif) h += styleProposition(s, a);
     // Point 273 : titre, ambiance et dessin se voient déjà sur la carte : le panneau dit seulement « pourquoi ça colle ».
     if (a && (a.pourquoi || a.reel || a.image.conservee)) {
@@ -779,6 +799,6 @@
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMOptim = { valideVue: valideVue, estValidee: estValidee, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, pouces: pouces, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
+  window.TMOptim = { montres: montres, valideVue: valideVue, estValidee: estValidee, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, pouces: pouces, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
     cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
 })();

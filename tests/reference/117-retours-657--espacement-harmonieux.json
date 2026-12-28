@@ -1,0 +1,19 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "harmonisee": [
+   "5/5",
+   true,
+   true,
+   true
+  ],
+  "optimisee": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "retour": true
+ }
+}

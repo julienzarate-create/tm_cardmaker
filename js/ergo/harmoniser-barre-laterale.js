@@ -254,6 +254,7 @@ E.harmonize = function (delta) {
   if (touched.length) E.layoutTopRows(touched);
   // 2) Icônes du corps de la carte : taille naturelle (× réglage fin), rangées centrées.
   // Sans −/+ : retour à la taille OFFICIELLE (proportions du jeu d'origine), position rangée (session 2, point 3).
+  if (whole && reqBoxLayer()) delete reqBoxLayer()._larg;   // point 658
   var body = bodyIconIds().filter(function (id) { return whole || sel.indexOf(id) >= 0; });
   if (whole) orderBody(bodyIconIds());
   body.forEach(function (id) {
@@ -292,7 +293,7 @@ E.harmonize = function (delta) {
   if (whole && !delta && r.description && L(r.description) && !L(r.description)._frame && !layoutViable(r.description)) {
     E.autoDescription(r.description, true);
     var bV = aLayers.dragdropdiv0, m0 = bV ? bV._hmode : undefined;
-    for (var hv = 1; hv <= HM_N && !layoutViable(r.description) && bV; hv++) { bV._hmode = hv; relayoutAuto(); E.autoDescription(r.description, true); }
+    for (var hv = 1; hv < HM_N && !layoutViable(r.description) && bV; hv++) { bV._hmode = hv; relayoutAuto(); E.autoDescription(r.description, true); }
     if (bV && !layoutViable(r.description)) { bV._hmode = m0; relayoutAuto(); E.autoDescription(r.description, true); }
   }
   // Point 222 (habillage 18) : le texte FAN MADE reprend la place de notre modèle (jamais celle de la carte scannée).
@@ -302,6 +303,7 @@ E.harmonize = function (delta) {
   // Points 231 et 239 : textes et icônes ne sont plus jamais réduits par « Harmoniser » : s'il manque de la place, c'est
   // l'illustration qui rétrécit (mise en page de « Optimiser la place »).
   var place = shrunk && !E._natif && E.optimiserPlace && vertical() ? E.optimiserPlace(true) : null;
+  if (whole && !delta && !place && !E._natif && hm().harmo && E.espacer) E.espacer();   // point 673
   drawProject(); if (place && E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory(); updateHarmoLabel();
   // Point 25 : quand même le plus grand modèle ne suffit pas, le texte et les icônes rapetissent (dernier recours) : on le dit.
   if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/" + HM_N + " : " + hm().n + ")." + (place ? " Il manquait de la place : l’illustration a été réduite, textes et icônes restent à 100 %." : shrunk ? " Pas assez de place même avec le plus grand modèle : texte et icônes un peu réduits." : "") : "Sélection harmonisée."));
@@ -325,7 +327,7 @@ function updateHarmoLabel() {
   var lab = $("harmo-ver"); if (!lab) return;
   if (!vertical() && hzFam()) { lab.textContent = E.hzModeIndex() + "/" + E.hzModeCount; lab.title = "Variante de disposition : " + E.hzModeName(); return; }
   var bL = aLayers.dragdropdiv0;
-  if (bL && bL._place && bL._placeN) { lab.textContent = (Number(bL._placeV) || 0) + 1 + "/" + bL._placeN; lab.title = "Disposition de la carte optimisée"; majVerrouModele(); return; }
+  if (bL && bL._place && bL._placeN) { lab.textContent = (bL._placeH ? bL._placeN : Number(bL._placeV) || 0) + 1 + "/" + (Number(bL._placeN) + 1); lab.title = "Disposition de la carte optimisée" + (bL._placeH ? " : espacement harmonieux" : ""); majVerrouModele(); return; }
   lab.textContent = hmIndex() + "/" + HM_N; lab.title = "Disposition (variante de mise en page) : " + hm().n;
   majVerrouModele();
 }
@@ -451,7 +453,7 @@ function buildHarmoBar() {
   var hg = b("Harmoniser", "Rien de sélectionné : remet les icônes à leur taille officielle et range toute la carte (description en 27). Avec une sélection : donne seulement la même taille aux icônes choisies, le reste ne bouge pas. Les flèches ◀ ▶ changent de disposition.", function () { E.harmonize(0); }); hg.id = "harmo-go";
   disp.appendChild(hg);
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; disp.appendChild(lab);
-  disp.appendChild(b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); })); disp.lastChild.id = "harmo-next";
+  disp.appendChild(b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne, espacement harmonieux)", function () { E.harmoVersion(1); })); disp.lastChild.id = "harmo-next";
   // Point 147 (habillage 9, audit E17) : « Écrire les textes », « Régler la hauteur de l'image » et « Aimant » passent sur le
   // CÔTÉ GAUCHE de la carte (colonne #carte-outils, toujours dans la barre pour garder leur style) ; au-dessus de la carte
   // restent le zoom et « ◀ Harmoniser ▶ ».
