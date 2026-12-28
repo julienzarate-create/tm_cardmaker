@@ -10,6 +10,7 @@
 //    possible les autres statistiques ; le reste de la carte est choisi pour combler aussi d'autres manques ;
 //  - action(mesure) (360) : quoi faire, en quelques mots, pour qu'une statistique revienne au vert ;
 //  - note(mesures), problemes(...) et risques(...) (390, 392, 394, 426) : note sur 10 de la série, ses 3 plus gros problèmes, ses 3 plus gros risques ;
+//  - accepter(M, G) et freins(M) (646) : écarts acceptés par Julien (solutions refusées), comptés comme réussis ; ce qui retient encore la note ;
 //  - fourchette(lettres) (430 à 436, 444) : référence à fourchettes ; chaque statistique va du plus petit au plus grand chiffre officiel de toutes les
 //    combinaisons des extensions cochées. m.min et m.max = la fourchette ; m.ref = le chiffre officiel LE PLUS PROCHE de la série (la valeur de la
 //    série elle-même quand elle est dans la fourchette) : écart, tolérance, solutions et note visent donc toujours le bord le plus proche.
@@ -771,6 +772,7 @@
     var M = mesures(P, R, tout).filter(function (x) { return !x.moyenne; }), K = M.length, n, cnt = M.map(function (x) { return x.cnt; }), val = M.map(function (x) { return x.val; }), rang = {}; M.forEach(function (x, i) { rang[x.id] = i; });
     var actif = M.map(function (x) { return !x.ignoree && !(o && o.simple && x.avance); }), oriente = M.map(function (x) { return !x.ignoree && /^([diomy]:|r:m..-)/.test(x.id); }), horsVert = M.map(function (x) { return x.verdict !== 'ok'; });
     var avant = M.map(function (x) { return x.verdict !== 'ok' && x.serie > x.ref; }), enRetard = M.map(function (x) { return x.verdict !== 'ok' && x.serie < x.ref; }), but = M.map(function (x) { return buts.indexOf(x.id) >= 0; });
+    var couleur = M.map(function (x) { return x.bloc === 'couleur' && !x.ignoree; }), lourd = M.map(function () { return 1; }), tenir = 60;
     // Pour N + n cartes : bornes du vert, puis fourchette officielle et son milieu.
     var B;
     function zone(x, N) { var b = N ? tolerance(x.min, o && o.tol, N).vert : 0, h = N ? tolerance(x.max, o && o.tol, N).vert : 0; return [Math.ceil((x.min - b) / 100 * N - 1e-6), Math.floor((x.max + h) / 100 * N + 1e-6), x.min / 100 * N, x.max / 100 * N]; }
@@ -785,10 +787,10 @@
         var bas = B[i][0] - s[i], haut = s[i] - B[i][1];
         if (!actif[i]) { if (oriente[i]) sc += 0.02 * Math.max(0, bas, haut); continue; }   // détails cachés : seulement pour choisir la ressource, sans sortir du vert
         if (horsVert[i] || but[i]) sc += 0.1 * loin(s[i], B[i]);   // 472 et 473 : une statistique verte n'attire jamais
-        if (bas > 0) sc += (but[i] ? 10 : enRetard[i] ? 5 : 6) * bas;
-        if (haut > 0) sc += (avant[i] ? 3 : 8) * haut;   // ni nouvel excès, ni excès aggravé
+        if (bas > 0) sc += lourd[i] * (but[i] ? 10 : enRetard[i] ? 5 : 6) * bas;
+        if (haut > 0) sc += lourd[i] * (avant[i] ? 3 : 8) * haut;   // ni nouvel excès, ni excès aggravé
       }
-      if (libre) BUTS.forEach(function (b, j) { var x = s[KC + j]; if (x < b.n) sc += 60 * (b.n - x); });   // 449 : chaque case cochée garde son nombre de cartes
+      if (libre) BUTS.forEach(function (b, j) { var x = s[KC + j]; if (x < b.n) sc += tenir * (b.n - x); });   // 449 : chaque case cochée garde son nombre de cartes
       return sc;
     }
     var cache = {}, libre = false, KC = K + C.length, BUTS = [];
@@ -824,9 +826,9 @@
       return L;
     }
     // Améliore les cartes une par une. strict : une carte par demande, qui sert sa demande ; sinon les demandes sont partagées.
-    function resoudre(nb, strict) {
+    function resoudre(nb, strict, depuisS) {
       n = nb; libre = !strict; B = M.map(function (x) { return zone(x, x.N + n); });
-      var S = strict ? buts.map(depuis) : melange(), t = vides.slice(), i;
+      var S = strict ? buts.map(depuis) : depuisS ? depuisS.slice() : melange(), t = vides.slice(), i;
       S.forEach(function (s) { var v = vec(s); for (i = 0; i < KT; i++) t[i] += v[i]; });
       var sc = score(t);
       for (var tour = 0; tour < 5; tour++) {
@@ -839,8 +841,9 @@
         if (!mieux) break;
       }
       score(t);   // remet les bornes sur le résultat
-      var abimees = 0; for (i = 0; i < K; i++) if (actif[i] && M[i].verdict === 'ok' && (t[i] < B[i][0] || t[i] > B[i][1])) abimees++;
-      return { S: S, tenu: BUTS.every(function (b, j) { return t[KC + j] >= b.n; }), abimees: abimees };
+      var abimees = 0, teinte = 0; for (i = 0; i < K; i++) if (couleur[i]) teinte += Math.max(0, B[i][0] - t[i], t[i] - B[i][1]);
+      for (i = 0; i < K; i++) if (actif[i] && M[i].verdict === 'ok' && (t[i] < B[i][0] || t[i] > B[i][1])) abimees++;
+      return { S: S, tenu: BUTS.every(function (b, j) { return t[KC + j] >= b.n; }), abimees: abimees, teinte: teinte, court: BUTS.reduce(function (a, b, j) { return a + Math.max(0, b.n - t[KC + j]); }, 0) };
     }
     var X = null;
     if (BUTS.length > 1) {   // 449 : d'abord le plus petit nombre de cartes qui tient toutes les demandes…
@@ -851,6 +854,20 @@
       [0, 1, 2, 4, 7].forEach(function (p) { var k = bas + p; if (k >= buts.length || k - bas >= 3 * (X ? X.abimees : 99)) return; var y = essai(k), c = k + 3 * y.abimees; if (y.tenu && c < cout) { cout = c; X = y; } });
     }
     if (!X) X = resoudre(buts.length, true);
+    // 646 : les couleurs décident de la note (point 597). SANS UNE CARTE DE PLUS, on cherche les cartes qui les ramènent vers le vert ; quand
+    // plusieurs cases sont cochées, il peut manquer pour cela jusqu'à une demande sur dix (sur 56 demandes partagées par 20 cartes : 5 au plus).
+    if (X.teinte > 0) {
+      var nb = X.S.length, permisCourt = Math.max(X.court, BUTS.length > 1 ? Math.floor(buts.length / 10) : 0), depart0 = X.S;
+      [8, 20, 40].forEach(function (p) {
+        if (!X.teinte) return;
+        lourd = couleur.map(function (k) { return k ? p : 1; });
+        [depart0, null].forEach(function (S0) {
+          if (!X.teinte) return;
+          var y = resoudre(nb, false, S0); if (y.court) { tenir = 400; y = resoudre(nb, false, y.S); tenir = 60; }
+          if (y.court <= permisCourt && y.teinte < X.teinte - 1e-9) X = y;
+        });
+      });
+    }
     var specs = X.S.map(specDe);
     return { n: specs.length, demandees: buts.length, specs: specs, groupes: grouper(specs), types: X.S.map(carteType) };
   }
@@ -945,7 +962,7 @@
 
   // ---------- Note sur 10, problèmes et risques (points 390, 392, 394 et 426) ----------
   // Poids 3 : ce qui fait le jeu ; 2 : important ; 1 : détails ; 0 : ignoré.
-  function poidsDe(m) { return m.ignoree ? 0 : poidsBrut(m); }
+  function poidsDe(m) { return m.ignoree || m.acceptee ? 0 : poidsBrut(m); }
   function poidsBrut(m) {
     if (/^(k:|g:|i:pioche$|h:|y:megacredits$|pv:total$|a:moy$)/.test(m.id)) return 3;
     if (m.sous) return 1;
@@ -954,7 +971,7 @@
   // 1 dans le vert, puis de 1 à 0 en traversant l'orange, 0 dans le rouge.
   function scoreDe(m) { var a = Math.abs(m.ecart); return m.verdict === 'ok' ? 1 : m.verdict === 'bad' ? 0 : 1 - (a - m.tol.vert) / (m.tol.orange - m.tol.vert); }
   // 455 : trop de paramètres globaux compte comme le reste ; le danger est dit dans les risques (« Partie trop courte »).
-  function gravite(m) { return m.verdict === 'ok' || m.ignoree ? 0 : Math.min(4, Math.abs(m.ecart) / m.tol.vert); }
+  function gravite(m) { return m.verdict === 'ok' || m.ignoree || m.acceptee ? 0 : Math.min(4, Math.abs(m.ecart) / m.tol.vert); }
   // Point 597 : les couleurs des cartes et les badges sont la base d'une série. Trois parts : couleurs, badges, tout le reste.
   // Chaque badge compte selon sa place (la plus grande des deux parts : la série ou l'officiel) ; le badge Événement, c'est la couleur rouge : une seule fois.
   var PARTS = [['couleurs', 'Couleurs', 0.4, 0.5], ['badges', 'Badges', 0.3, 2], ['reste', 'Reste', 0.3, 10]];   // [clé, nom, poids dans la moyenne, note maximale quand la part est à zéro]
@@ -962,11 +979,32 @@
   // Point 617 : une statistique ignorée compte comme réussie : la note monte, et ne peut jamais baisser. (La sortir du calcul la faisait parfois baisser,
   // quand elle était moins mauvaise que les autres.) tout : note sans rien ignorer. La Forêt, ignorée d'office, ne compte jamais.
   function poidsNote(m) { return m.role === 'discret' && m.ignoree ? 0 : poidsBrut(m); }
+  // Point 646 : une solution refusée (« Impossible / je ne veux pas ») = un écart ACCEPTÉ, compté comme réussi, avec ses « dont ».
+  // G : { statistique: écart au moment du refus }. Un écart qui se réduit reste accepté ; s'il s'aggrave nettement, il compte de nouveau.
+  // Couleurs, nombre de badges et tranches de coût font toujours 100 % : quand tout ce qui manque dans le bloc est accepté, l'excès d'en face,
+  // qui n'est que son reflet, l'est aussi. Marque m.acceptee et rend M.
+  function aggravee(m, e) { return (m.ecart * e <= 0 || Math.abs(m.ecart) > Math.abs(e)) && Math.abs(m.ecart - e) > Math.max(0.5 * Math.abs(e), m.tol.vert); }
+  function accepter(M, G) {
+    var q = parId(M);
+    M.forEach(function (m) { m.acceptee = !m.ignoree && m.verdict !== 'ok' && G[m.id] !== undefined && !aggravee(m, G[m.id]); });
+    ['couleur', 'nb', 'cout'].forEach(function (b) {
+      var l = M.filter(function (m) { return m.bloc === b && !m.moyenne && !m.ignoree && m.verdict !== 'ok'; }), manques = l.filter(function (m) { return m.ecart < 0; });
+      if (manques.length && manques.every(function (m) { return m.acceptee; })) l.forEach(function (m) { m.acceptee = true; });
+    });
+    M.forEach(function (m) { if (m.mere && q[m.mere] && q[m.mere].acceptee && m.verdict !== 'ok' && !m.ignoree) m.acceptee = true; });
+    return M;
+  }
+  // Ce qui empêche encore la note de monter, du plus lourd au plus léger : [{ m, gain }], gain = points gagnés si l'écart disparaissait.
+  function freins(M) {
+    var n = note(M).exact;
+    return M.filter(function (m) { return m.verdict !== 'ok' && poidsDe(m); }).map(function (m) { m.acceptee = true; var g = note(M).exact - n; m.acceptee = false; return { m: m, gain: g, force: poidsDe(m) * gravite(m) }; })
+      .sort(function (a, b) { return b.gain - a.gain || b.force - a.force; });
+  }
   // sens : −1 (surtout des manques) à +1 (surtout des excès). parts : { couleurs, badges, reste } sur 10 (absente si tout y est ignoré).
   function note(M, tout) {
     var q = {}, perte = 0, sens = 0, parts = {}, moy = 0, pt = 0, plafond = 10;
     M.forEach(function (m) {
-      var k = partDe(m), w = poidsNote(m), sc = m.ignoree && !tout ? 1 : scoreDe(m), x = w * (1 - sc); perte += x; sens += m.ecart > 0 ? x : -x; if (!k || !w) return;
+      var k = partDe(m), w = poidsNote(m), sc = (m.ignoree || m.acceptee) && !tout ? 1 : scoreDe(m), x = w * (1 - sc); perte += x; sens += m.ecart > 0 ? x : -x; if (!k || !w) return;
       if (k === 'badges') w = Math.max(m.serie, m.ref);
       var o = q[k] = q[k] || { p: 0, s: 0 }; o.p += w; o.s += w * sc;
     });
@@ -993,7 +1031,7 @@
     function dire(id, poids, force, titre, texte, stats) { if (force > 0) out.push({ id: id, titre: titre, texte: texte, stats: stats, force: poids * force }); }
     function pire(ids, sens) { return ids.map(function (i) { return { m: q[i], f: g(i) * sens }; }).filter(function (x) { return x.f > 0; }).sort(function (a, b) { return b.f - a.f; }); }
     // 1 et 2 : durée de la partie, sur le total des paramètres suivis.
-    var par = M.filter(function (m) { return m.bloc === 'param' && !m.ignoree; });
+    var par = M.filter(function (m) { return m.bloc === 'param' && !m.ignoree && !m.acceptee; });
     if (par.length) {
       var s = par.reduce(function (a, m) { return a + m.serie; }, 0), rf = par.reduce(function (a, m) { return a + m.ref; }, 0), N = par[0].N, t = tolerance(rf, tol, N), a = Math.abs(s - rf), f = a > t.vert + 1e-9 ? Math.min(4, a / t.vert) : 0, chiffres = Math.round(s * N / 100) + ' crans, il en faudrait ' + Math.round(rf * N / 100);
       var noms = liste(par.filter(function (m) { return m.verdict !== 'ok' && (m.ecart > 0) === (s > rf); }).map(function (m) { return nomBas(m); }));
@@ -1052,5 +1090,5 @@
     return pl(n, 'carte') + ' ' + { vert: 'verte', bleu: 'bleue', rouge: 'rouge' }[s.couleur] + (n > 1 ? 's' : '') + (b.length ? ' ' + b.join(' + ') : s.couleur === 'rouge' ? '' : ' sans badge') + ', ' + TRANCHES[s.tranche][2] + ', ' + eff + (s.pv && s.genre !== 'pv' ? ' + ' + s.pvNom : '') + (s.reqNom ? ', prérequis : ' + (/^(V|\d)/.test(s.reqNom) ? s.reqNom : s.reqNom.charAt(0).toLowerCase() + s.reqNom.slice(1)) : '');
   }
 
-  window.TMSerieConseils = { nTol: nTol, brancher: brancher, choix: choixExces, diluer: diluer, combinaison: combinaison, TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, idees: idees, differente: differente, effetDe: effetDe, note: note, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };
+  window.TMSerieConseils = { nTol: nTol, brancher: brancher, choix: choixExces, diluer: diluer, combinaison: combinaison, TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, idees: idees, differente: differente, effetDe: effetDe, note: note, accepter: accepter, freins: freins, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };
 })();

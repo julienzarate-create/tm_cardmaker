@@ -9845,6 +9845,664 @@
     "prerequisTexte": null
    }
   },
+  "icons_extensions/24_J": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 452,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 266,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Action : Piochez 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 7.6,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 453,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 546,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 447,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 457,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "(Gagnez 1 acier.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 458,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 443,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 454,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 317,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 455,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 511,
+     "y": 308
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 444,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 459,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 64,
+     "y": 642
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 446,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 456,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 634,
+     "y": 927
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "vp",
+       1,
+       "1 PV"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 5,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 451,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 214,
+     "y": 103
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 450,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 235,
+     "y": 103
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 448,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 393,
+     "y": 767
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 449,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 393,
+     "y": 704
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 445,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
   "icons_extensions/2prelude": {
    "actionCout": {
     "badges": [],
@@ -15115,7 +15773,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 452,
+     "_extOrd": 469,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15162,7 +15820,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 453,
+     "_extOrd": 470,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15208,7 +15866,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 447,
+     "_extOrd": 464,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15242,7 +15900,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 457,
+     "_extOrd": 474,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15282,7 +15940,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 458,
+     "_extOrd": 475,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15327,7 +15985,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 443,
+     "_extOrd": 460,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15362,7 +16020,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 454,
+     "_extOrd": 471,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15409,7 +16067,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 455,
+     "_extOrd": 472,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15453,7 +16111,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 444,
+     "_extOrd": 461,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15487,7 +16145,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 459,
+     "_extOrd": 476,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15521,7 +16179,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 446,
+     "_extOrd": 463,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15556,7 +16214,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 456,
+     "_extOrd": 473,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15597,7 +16255,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 451,
+     "_extOrd": 468,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15632,7 +16290,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 450,
+     "_extOrd": 467,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15667,7 +16325,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 448,
+     "_extOrd": 465,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15702,7 +16360,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 449,
+     "_extOrd": 466,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -15736,7 +16394,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 445,
+     "_extOrd": 462,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -16431,664 +17089,6 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 469,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 266,
-     "y": 272
-    },
-    "description": "",
-    "effets": [
-     "(Action : Piochez 1 carte.)"
-    ],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": 2,
-      "keys": [
-       "card"
-      ],
-      "kind": "action",
-      "label": "action : 1 carte",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 7.6,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "actionGain": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
-     "_extOrd": 470,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 546,
-     "y": 272
-    },
-    "description": "",
-    "effets": [
-     "(Action : Dépensez 1 M€.)"
-    ],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": -1,
-      "keys": [],
-      "kind": "action",
-      "label": "action : 1 M€ → ",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "adversaire": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extOrd": 464,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 60.2,
-     "y": 930
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   },
-   "apresRessource": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extOrd": 474,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 60.2,
-     "y": 930
-    },
-    "description": "(Gagnez 1 acier.)",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [
-      [
-       "steel",
-       1,
-       "1 acier"
-      ]
-     ],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 2,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": null
-   },
-   "apresTuile": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extOrd": 475,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 60.2,
-     "y": 930
-    },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [
-      [
-       "city",
-       1,
-       "1 tuile Cité"
-      ],
-      [
-       "plants",
-       1,
-       "1 plante"
-      ]
-     ],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 17.45625,
-     "zeros": []
-    },
-    "nbCalques": 12,
-    "prerequisTexte": null
-   },
-   "corps": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extOrd": 460,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 60.2,
-     "y": 930
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   },
-   "effetDeclencheur": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
-     "_extOrd": 471,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 317,
-     "y": 272
-    },
-    "description": "",
-    "effets": [
-     "(Effet : Gagnez 1 M€.)"
-    ],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": 1,
-      "keys": [
-       "megacredits"
-      ],
-      "kind": "effect",
-      "label": "effet : 1 M€",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 3.8,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "effetGain": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
-     "_extOrd": 472,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 511,
-     "y": 308
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": 0,
-      "keys": [],
-      "kind": "effect",
-      "label": "effet : ",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "fois3": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extOrd": 461,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 60.2,
-     "y": 930
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   },
-   "horizontale": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extOrd": 476,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 64,
-     "y": 642
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 8,
-    "prerequisTexte": null
-   },
-   "negatif": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extOrd": 463,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 60.2,
-     "y": 930
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   },
-   "pastillePV": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
-     "_extOrd": 473,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 634,
-     "y": 927
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 5,
-     "zeros": []
-    },
-    "nbCalques": 12,
-    "prerequisTexte": null
-   },
-   "prerequisMax": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
-     "_extOrd": 468,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 214,
-     "y": 103
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "max",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": "max"
-   },
-   "prerequisMin": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
-     "_extOrd": 467,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 235,
-     "y": 103
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": ""
-   },
-   "production": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
-     "_extOrd": 465,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 393,
-     "y": 767
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": null
-   },
-   "productionBaisse": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
-     "_extOrd": 466,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 393,
-     "y": 704
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": null
-   },
-   "x": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extOrd": 462,
-     "height": 38,
-     "lockedRatio": true,
-     "name": "",
-     "params": "allimages",
-     "type": "block",
-     "width": 38,
-     "x": 60.2,
-     "y": 930
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   }
-  },
-  "icons_extensions/off_community": {
-   "actionCout": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "_extFree": true,
      "_extOrd": 486,
      "height": 38,
      "lockedRatio": true,
@@ -17741,7 +17741,7 @@
     "prerequisTexte": null
    }
   },
-  "icons_extensions/off_deltaProject": {
+  "icons_extensions/off_community": {
    "actionCout": {
     "badges": [],
     "calque": {
@@ -18399,7 +18399,7 @@
     "prerequisTexte": null
    }
   },
-  "icons_extensions/off_escapeVelocity": {
+  "icons_extensions/off_deltaProject": {
    "actionCout": {
     "badges": [],
     "calque": {
@@ -19057,7 +19057,7 @@
     "prerequisTexte": null
    }
   },
-  "icons_extensions/off_extras": {
+  "icons_extensions/off_escapeVelocity": {
    "actionCout": {
     "badges": [],
     "calque": {
@@ -19715,7 +19715,7 @@
     "prerequisTexte": null
    }
   },
-  "icons_extensions/off_pathfinders": {
+  "icons_extensions/off_extras": {
    "actionCout": {
     "badges": [],
     "calque": {
@@ -20343,6 +20343,664 @@
     "calque": {
      "_appliedPreset": null,
      "_extOrd": 547,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
+  "icons_extensions/off_pathfinders": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 571,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 266,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Action : Piochez 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 7.6,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 572,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 546,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 566,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 576,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "(Gagnez 1 acier.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 577,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 562,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 573,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 317,
+     "y": 272
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 574,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 511,
+     "y": 308
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 563,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 578,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 64,
+     "y": 642
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 565,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 60.2,
+     "y": 930
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 575,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 634,
+     "y": 927
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "vp",
+       1,
+       "1 PV"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 5,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 570,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 214,
+     "y": 103
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 569,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 235,
+     "y": 103
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 567,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 393,
+     "y": 767
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extFree": true,
+     "_extOrd": 568,
+     "height": 38,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages",
+     "type": "block",
+     "width": 38,
+     "x": 393,
+     "y": 704
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_extOrd": 564,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21037,7 +21695,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 571,
+     "_extOrd": 588,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21084,7 +21742,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 572,
+     "_extOrd": 589,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21130,7 +21788,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 566,
+     "_extOrd": 583,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21164,7 +21822,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 576,
+     "_extOrd": 593,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21204,7 +21862,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 577,
+     "_extOrd": 594,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21249,7 +21907,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 562,
+     "_extOrd": 579,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21284,7 +21942,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 573,
+     "_extOrd": 590,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21331,7 +21989,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 574,
+     "_extOrd": 591,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21375,7 +22033,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 563,
+     "_extOrd": 580,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21409,7 +22067,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 578,
+     "_extOrd": 595,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21443,7 +22101,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 565,
+     "_extOrd": 582,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21478,7 +22136,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 575,
+     "_extOrd": 592,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21519,7 +22177,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 570,
+     "_extOrd": 587,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21554,7 +22212,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 569,
+     "_extOrd": 586,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21589,7 +22247,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 567,
+     "_extOrd": 584,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21624,7 +22282,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 568,
+     "_extOrd": 585,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -21658,7 +22316,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 564,
+     "_extOrd": 581,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22353,7 +23011,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 588,
+     "_extOrd": 605,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22400,7 +23058,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 589,
+     "_extOrd": 606,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22446,7 +23104,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 583,
+     "_extOrd": 600,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22480,7 +23138,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 593,
+     "_extOrd": 610,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22520,7 +23178,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 594,
+     "_extOrd": 611,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22565,7 +23223,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 579,
+     "_extOrd": 596,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22600,7 +23258,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 590,
+     "_extOrd": 607,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22647,7 +23305,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 591,
+     "_extOrd": 608,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22691,7 +23349,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 580,
+     "_extOrd": 597,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22725,7 +23383,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 595,
+     "_extOrd": 612,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22759,7 +23417,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 582,
+     "_extOrd": 599,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22794,7 +23452,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 592,
+     "_extOrd": 609,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22835,7 +23493,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 587,
+     "_extOrd": 604,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22870,7 +23528,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 586,
+     "_extOrd": 603,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22905,7 +23563,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 584,
+     "_extOrd": 601,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22940,7 +23598,7 @@
     "calque": {
      "_appliedPreset": null,
      "_extFree": true,
-     "_extOrd": 585,
+     "_extOrd": 602,
      "height": 38,
      "lockedRatio": true,
      "name": "",
@@ -22974,7 +23632,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_extOrd": 581,
+     "_extOrd": 598,
      "height": 38,
      "lockedRatio": true,
      "name": "",

@@ -100,15 +100,21 @@
   function url(c) { var i = numero(c); return ENSONC + (i ? 'card-selection#' + encodeURIComponent(i) : ''); }
   function fermer() { var v = document.getElementById('off-voir'); if (v) v.remove(); document.removeEventListener('keydown', clavier, true); }
   function clavier(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fermer(); } }
+  // Point 644 : la fenêtre se déplace et s'agrandit comme celles des avis (js/interface/fenetres-avis.js), à côté de la carte en cours ; le
+  // reste du site reste utilisable. La carte (320 × 384 chez ensonc.com) suit la taille de la fenêtre.
+  var CARTE_L = 320, CARTE_H = 384;
+  function ajuster(cadre, f) { var z = Math.min(cadre.clientWidth / CARTE_L, cadre.clientHeight / CARTE_H); f.style.transform = 'translate(' + Math.round((cadre.clientWidth - CARTE_L * z) / 2) + 'px, 0) scale(' + z + ')'; }
   // Le cadre est fermé à tout le reste du site ; s'il ne répond pas, le lien du bas ouvre la même carte dans un onglet.
   function voir(c) {
-    fermer(); var i = numero(c), v = document.createElement('div'); v.id = 'off-voir'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Carte officielle ' + nom(c));
-    v.innerHTML = '<div class="off-boite"><div class="off-haut"><b>' + esc(nom(c)) + '</b><button type="button" class="btn btn-g">Fermer</button></div>' +
+    fermer(); var i = numero(c), v = document.createElement('div'); v.id = 'off-voir'; v.className = 'tm-cote'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Carte officielle ' + nom(c));
+    v.innerHTML = '<div class="modal off-boite"><button type="button" class="fen-x" title="Fermer (Échap)" aria-label="Fermer">✕</button><h3>' + esc(nom(c)) + '</h3>' +
       (i ? '<div class="off-cadre"><p class="off-msg">Chargement de la carte…</p><iframe title="Carte officielle" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" scrolling="no" src="' + esc(url(c)) + '"></iframe></div><p class="off-pied">Carte en anglais. <a href="' + esc(url(c)) + '" target="_blank" rel="noopener">Ouvrir sur ensonc.com</a></p>'
         : '<p>Cette carte n’existe pas sur ensonc.com : elle ne peut pas être affichée.</p>' + (c.d ? '<p>' + esc([prix(c), c.d].filter(Boolean).join(' · ')) + '</p>' : '')) + '</div>';
     v.onclick = function (e) { if (e.target === v || e.target.closest('button')) fermer(); };
     document.body.appendChild(v); document.addEventListener('keydown', clavier, true); v.querySelector('button').focus();
+    if (window.TMFenetresAvis) TMFenetresAvis.brancher('off');
     var f = v.querySelector('iframe'), m = v.querySelector('.off-msg'); if (!f) return;
+    ajuster(f.parentNode, f); if (window.ResizeObserver) new ResizeObserver(function () { ajuster(f.parentNode, f); }).observe(f.parentNode);
     f.onload = function () { f.classList.add('la'); };
     setTimeout(function () { if (!f.classList.contains('la')) m.textContent = 'La carte ne s’affiche pas. Utilise le lien « Ouvrir sur ensonc.com » en dessous.'; }, 8000);
   }

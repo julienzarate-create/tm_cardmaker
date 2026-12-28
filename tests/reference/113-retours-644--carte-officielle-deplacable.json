@@ -1,0 +1,36 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "agrandie": [
+   300,
+   300,
+   580,
+   true
+  ],
+  "autreCarte": true,
+  "depart": {
+   "carte": 480,
+   "dedans": true,
+   "h": 664,
+   "w": 504,
+   "x": 648,
+   "y": 168
+  },
+  "deplacee": [
+   -400,
+   -60,
+   0
+  ],
+  "echap": true,
+  "fermee": true,
+  "origine": true,
+  "reduite": [
+   -150,
+   -180,
+   330,
+   true
+  ],
+  "retrouvee": true,
+  "sousLaFenetre": true
+ }
+}

@@ -1,8 +1,9 @@
 // ============================================================
 // FENÊTRES D'AVIS À DÉPLACER ET À AGRANDIR (point 579, 26 décembre 2026)
-// « Avis Claude » (#eq-overlay) et « Avis ChatGPT » (#gpt-overlay), quand elles sont rangées à côté de la carte (.tm-cote) :
+// « Avis Claude » (#eq-overlay) et « Avis ChatGPT » (#gpt-overlay), quand elles sont rangées à côté de la carte (.tm-cote), et la
+// carte officielle affichée sur place (#off-voir, js/cartes-proches.js, point 644) :
 // - le titre se tire à la souris pour déplacer la fenêtre, les bords et les coins pour changer sa taille ;
-// - la place et la taille sont gardées dans ce navigateur (tm_fenetres_avis = { eq: { x, y, w, h }, gpt: … }, en pixels) et
+// - la place et la taille sont gardées dans ce navigateur (tm_fenetres_avis = { eq: { x, y, w, h }, gpt: …, off: … }, en pixels) et
 //   reprises à chaque ouverture, ramenées dans l'écran s'il est plus petit ; double-clic sur le titre : place d'origine ;
 // - la fenêtre touchée passe devant l'autre.
 // Sans rien de gardé, la disposition est celle de css/ergonomie.css (rangées à droite, l'une à côté de l'autre).
@@ -10,7 +11,7 @@
 // ============================================================
 var TMFenetresAvis = (function () {
   'use strict';
-  var LS = 'tm_fenetres_avis', IDS = { eq: 'eq-overlay', gpt: 'gpt-overlay' }, W_MIN = 320, H_MIN = 220, DEHORS = 7, DEDANS = 5;
+  var LS = 'tm_fenetres_avis', IDS = { eq: 'eq-overlay', gpt: 'gpt-overlay', off: 'off-voir' }, W_MIN = 320, H_MIN = 220, DEHORS = 7, DEDANS = 5;
   var CURSEURS = { n: 'ns', s: 'ns', e: 'ew', o: 'ew', no: 'nwse', se: 'nwse', ne: 'nesw', so: 'nesw' };
   var geste = null;
   function places() { try { return JSON.parse(lsGet(LS) || '{}') || {}; } catch (e) { return {}; } }
@@ -44,12 +45,13 @@ var TMFenetresAvis = (function () {
   function curseur(c) { document.documentElement.setAttribute('data-fa', c || ''); }
   function debut(ev) {
     if (ev.button !== 0) return;
-    var b = bordSous(ev), titre = !b && ev.target.closest && ev.target.closest('.overlay.tm-cote > .modal > h3');
+    var b = bordSous(ev), titre = !b && ev.target.closest && ev.target.closest('.tm-cote > .modal > h3');
     var k = b ? b.k : Object.keys(IDS).filter(function (x) { return ouverte(x) && fenetre(x).contains(ev.target); })[0];
     if (k) devant(k);
     if (!k || (!b && !titre)) return;
     var r = fenetre(k).getBoundingClientRect();
     geste = { k: k, bord: b ? b.bord : '', x: ev.clientX, y: ev.clientY, r: { x: r.left, y: r.top, w: r.width, h: r.height }, bouge: false };
+    document.documentElement.classList.add('fa-geste');   // un cadre (iframe) sous la souris avalerait la suite du geste
     ev.preventDefault(); ev.stopPropagation();
   }
   function suivre(ev) {
@@ -66,14 +68,14 @@ var TMFenetresAvis = (function () {
     }
     geste.fin = r; poser(geste.k, r);
   }
-  function fin() { if (!geste) return; if (geste.fin) garder(geste.k, geste.fin); geste = null; curseur(''); }
+  function fin() { if (!geste) return; document.documentElement.classList.remove('fa-geste'); if (geste.fin) garder(geste.k, geste.fin); geste = null; curseur(''); }
   window.addEventListener('pointerdown', debut, true);
   // Le même appui ne doit ni sélectionner ni déplacer quelque chose sur la carte, juste derrière le bord.
   window.addEventListener('mousedown', function (ev) { if (geste) { ev.preventDefault(); ev.stopPropagation(); } }, true);
   window.addEventListener('pointermove', suivre, true);
   window.addEventListener('pointerup', fin, true); window.addEventListener('pointercancel', fin, true);
   document.addEventListener('dblclick', function (ev) {
-    var t = ev.target.closest && ev.target.closest('.overlay.tm-cote > .modal > h3'); if (!t) return;
+    var t = ev.target.closest && ev.target.closest('.tm-cote > .modal > h3'); if (!t) return;
     var k = Object.keys(IDS).filter(function (x) { return ouverte(x) && fenetre(x).contains(t); })[0]; if (!k) return;
     garder(k, null); poser(k, null);
   });

@@ -347,6 +347,7 @@ var CATALOGUE = [
   {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1040, w:40}},
   {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter"},
   {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}},
+  {putUnder:"icons_extensions", src:"24_J", text:"J (série perso)", ia:"hexagone bleu à liseré blanc et rouge avec un J blanc"},
   {putUnder:"icons_extensions", src:"off_agendas", text:"Agendas (officielle)"},
   {putUnder:"icons_extensions", src:"off_ceo", text:"PDG (officielle)"},
   {putUnder:"icons_extensions", src:"off_community", text:"Communauté (officielle)"},

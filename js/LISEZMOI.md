@@ -63,7 +63,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `interface/accueil-astres.js` | Mars, Soleil, Jupiter et Vénus par la carte graphique (WebGL), avec les cartes de couleur et d’altitude de `images/accueil/` (origine : `SOURCES.txt`). `DUREE` (120) = secondes jusqu'à l'état final, qui reste (point 316 : pas de remise à zéro). `TMAstres.etapes(secondes)` = où en est la terraformation (tout avance ensemble ; `poussiere` = tempête qui cache la remise à zéro). Sans WebGL : ancien dessin de Mars et du Soleil, sans terraformation ni événements. |
 | `interface/accueil-evenements.js` | point 309 : 25 événements tirés des cartes du jeu (`catalogue`), 24 en deux minutes dans un ordre au hasard (`programme(graine)`), « Zone nucléaire » toujours au milieu, rien après la fin, 3 chutes et 6 effets au plus à la fois ; lunes de Jupiter, Phobos et Déimos, Saturne et Titan (`TMEvenements`) |
 | `interface/accueil.js` | boutons de l'accueil (points 49 à 51) : « Créer une carte » → types de carte, choix « Dans quelle série ? » au-dessus des types, « Importer une carte (RAW ou image) » (un ou plusieurs fichiers, glisser-déposer) (`TMAccueil`) |
-| `interface/fenetres-avis.js` | point 579 : fenêtres « Avis Claude » et « Avis ChatGPT » à déplacer (par le titre) et à agrandir (par les bords), place gardée dans le navigateur (`tm_fenetres_avis`), double-clic sur le titre = place d'origine (`TMFenetresAvis`) |
+| `interface/fenetres-avis.js` | points 579 et 644 : fenêtres « Avis Claude », « Avis ChatGPT » et carte officielle (`#off-voir`) à déplacer (par le titre) et à agrandir (par les bords), place gardée dans le navigateur (`tm_fenetres_avis`), double-clic sur le titre = place d'origine (`TMFenetresAvis`) |
 | `interface/fenetres.js` | fermeture commune de toutes les fenêtres : croix ✕, clic sur le fond, touche Échap |
 | `interface/tutoriel.js` | guide très court (point 31 de « habillage 2 ») : petit encadré fixe en haut à gauche, une consigne à la fois qui avance seule dès que l’action est faite (modèle, badges, prérequis, ressources / production, PV, titre, ambiance, illustration), « Suivant » et petite croix ; s’ouvre seul à la toute première visite (LS `tm_guide_vu`), relancé par « Tutoriel » sur l’accueil ; ne touche ni la carte ni le RAW |
 | `import.js` | 📷 import d'une carte : Claude fait l'inventaire (avec positions), la carte est construite comme des clics du panneau de gauche, éléments placés à leur position d'origine, icônes inconnues ciblées, original en calque « Référence » |
@@ -543,3 +543,11 @@ Points 631 à 643 (28 décembre 2026), `FORMAT_RAW` inchangé.
 **638** : `tags/no_tag` (« Aucun badge », Badges spéciaux) : « une carte sans badge » dans les phrases ; jamais compté parmi les badges de la carte, ni proposé comme tel à l'import.
 **642** : `enUnites` : plus de « pts » ; écart × nombre de cartes / 100, en cartes ou en badges.
 **643** : `cartes-proches.js` : `url`, `numero`, `voir` ; une seule source, ensonc.com, dans un cadre (`#off-voir`). `NUMEROS` = seulement les numéros différents des nôtres ; vide = carte absente.
+
+Points 644 à 647 (28 décembre 2026), `FORMAT_RAW` inchangé.
+**644** : `#off-voir` (`cartes-proches.js`) suit `TMFenetresAvis` (clé `off` de `tm_fenetres_avis`) ; plus de fond noir : le reste du site reste utilisable. `ajuster` = la carte suit la taille de la fenêtre.
+**645** : plus de minimum de cartes ; `MIN_CARTES` (20) ne sert qu'à l'avertissement et à l'alerte « cette carte aggrave la série ».
+**646** : `accepter(M, G)` (`serie-conseils.js`) marque `m.acceptee` : écart refusé par Julien, compté comme réussi, sauf s'il s'aggrave nettement. `tm_serie_ecartees` garde `m`
+= `{ statistique: écart }` ; clé `stat:…` = écart accepté sans solution. `freins(M)` = ce qui retient encore la note (« Si tu fais ça »). `creations` : sans une carte de plus,
+les cartes à créer ramènent les couleurs vers le vert ; une demande sur dix au plus peut alors manquer.
+**647** : `icons_extensions/24_J` (« J (série perso) »), comme les autres icônes d'extension.

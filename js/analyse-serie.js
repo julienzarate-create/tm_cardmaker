@@ -8,7 +8,7 @@
 //   - badges par carte, coût affiché (min, max, moyenne, médiane, tranches), valeur du barème (moyenne, médiane, écart au
 //     prix réel), couleur, profil des effets, prérequis, PV, accélération de la partie (point 170) et crans de paramètres ;
 //   - corporations et préludes comptés à part (point 177), Joker compté sans verdict, carte avec un élément hors barème
-//     = « non évaluée » (hors des moyennes) ; bandeau « série très petite / petite » (< 20, 20 à 59 cartes) ;
+//     = « non évaluée » (hors des moyennes) ; dès la 1re carte (645), avertissement discret sous 20 cartes, « série petite » de 20 à 59 ;
 //   - tri dynamique des cartes (point 175) : « dans les statistiques » (vert) / « hors statistiques » (rouge), filtre en
 //     cliquant sur un badge ou une ligne en écart, tri par coût, nombre de badges, écart d'équilibrage ; recharger une carte
 //     modifiée (même série et numéro, ou même nom de fichier) la remplace ;
@@ -95,8 +95,7 @@
   // series, choix : séries du site et coches (552) ; cherche : mots cherchés ; dbl : doublons affichés (533).
   var S = { ref: '', fourchette: null, ext: null, series: null, choix: {}, cherche: '', dbl: '', cartes: [], filtres: [], coches: {}, modifs: {}, ouverts: {}, reduit: false, tri: 'nom', msg: '', aide: false, aideF: false, idee: null, tol: 0 };
   // Points 99 à 107 (habillage 6) : minimum de cartes, version simple par défaut (« Version expert » retenue), lignes cliquables.
-  var MIN_CARTES = 20, LS_EXPERT = 'tm_serie_expert';
-  function minCartes() { return window.TM_TEST_MIN_SERIE || MIN_CARTES; }   // les essais automatiques baissent le seuil
+  var MIN_CARTES = 20, LS_EXPERT = 'tm_serie_expert';   // 645 : sous 20 cartes, un simple avertissement
   function expert() { try { return localStorage.getItem(LS_EXPERT) === '1'; } catch (e) { return false; } }
   function setExpert(v) { try { localStorage.setItem(LS_EXPERT, v ? '1' : '0'); } catch (e) { console.warn('[TM]', e); } }
   // Points 444 et 445 : à quoi la série est comparée. Lettres : les mêmes que dans equilibrage/reference-serie.js. Comme la tolérance, chaque réglage
@@ -417,7 +416,8 @@
   function aColonies(l) { return l.some(function (c) { return c.flotte || c.commerce || c.colonie; }); }   // 616
   function reglages() { return { tol: tolPct(), venus: avecVenus(), colonies: aColonies(S.cartes), ignores: ignores(), simple: !expert() }; }
   function solutions(o) { return o.R && o.N ? K().solutions(o.P, o.R, reglages()) : []; }
-  // 371 et 374 : solutions écartées (« Impossible / je ne veux pas »), gardées pour la série analysée seulement : { CODE: { solution: { e: écart } } }.
+  // 371 et 374 : solutions écartées (« Impossible / je ne veux pas »), gardées pour la série analysée seulement : { CODE: { solution: { e: écart, m: { statistique: écart } } } }.
+  // 646 : m = les écarts acceptés avec ce refus : ils ne pèsent plus sur la note. « stat:… » = écart accepté depuis « Si tu fais ça ».
   // 461 et 462 : e = écart de la statistique au moment du refus. S'il change nettement, la solution revient. Ancienne valeur 1 : l'écart du jour est retenu.
   // Fichiers chargés depuis l'accueil : pas de série, donc gardées tant que la page reste ouverte.
   var LS_ECART = 'tm_serie_ecartees', ECART_ICI = {};
@@ -431,14 +431,27 @@
   }
   function ecarter(id, oui) {
     var g = ecartees(), s = (S.tout || []).filter(function (x) { return x.id === id; })[0];
-    if (oui) { S.coches[id] = false; g[id] = s ? { e: s.ecart } : 1; } else delete g[id];
+    if (oui) { S.coches[id] = false; g[id] = s ? { e: s.ecart, m: ecartsDe(s) } : 1; } else delete g[id];
     garderEcartees(g);
+  }
+  function ecartsDe(s) { var q = K().parId(S.M || []), o = {}; s.corrige.forEach(function (id) { if (q[id] && q[id].verdict !== 'ok') o[id] = q[id].ecart; }); return o; }
+  // 646 : « Ignorer » une ligne de « Si tu fais ça » : l'écart est accepté pour cette série. S'il a des solutions, elles sont refusées ; sinon il est rangé à leurs côtés.
+  function accepterStat(id, ecart) {
+    var l = (S.tout || []).filter(function (s) { return s.corrige[0] === id; }); l.forEach(function (s) { ecarter(s.id, true); });
+    var g = ecartees(), m = {}; m[id] = ecart;
+    if (!l.length) g['stat:' + id] = { e: ecart, m: m }; else if (g[l[0].id].m) g[l[0].id].m[id] = ecart;
+    garderEcartees(g);
+  }
+  // { statistique: écart accepté }, le plus grand si elle a été refusée plusieurs fois.
+  function acceptes() {
+    var g = ecartees(), o = {}; Object.keys(g).forEach(function (k) { var m = g[k] && g[k].m; for (var id in m || {}) if (o[id] === undefined || Math.abs(m[id]) > Math.abs(o[id])) o[id] = m[id]; }); return o;
   }
   // Sépare les solutions refusées des autres, et marque celles qui reviennent (s.revenue).
   function trierEcartees(L) {
     var g = ecartees(), change = false, x = { oui: [], non: [] };
     L.forEach(function (s) {
       var r = g[s.id]; if (r === 1) { r = g[s.id] = { e: s.ecart }; change = true; }
+      if (r && !r.m) { r.m = ecartsDe(s); change = true; }   // refus d'avant le point 646
       s.revenue = !!r && Math.abs(s.ecart - r.e) > Math.max(0.5 * Math.abs(r.e), s.vert);
       (r && !s.revenue ? x.non : x.oui).push(s);
     });
@@ -725,6 +738,8 @@
   }
   // Point 617 : ce que changent les statistiques ignorées, avec deux décimales : sur 60 statistiques, une seule pèse souvent moins de 0,1 point.
   function phraseIgnorees(M, n) {
+    var na = M.filter(function (m) { return m.acceptee && !m.mere; }).length;
+    if (na) { var sans = K().note(M, true); return pl(na, 'écart') + ' accepté' + (na > 1 ? 's' : '') + ' (« Impossible / je ne veux pas ») compte' + (na > 1 ? 'nt' : '') + ' comme réussi' + (na > 1 ? 's' : '') + ', comme une statistique ignorée : la note est de <b>' + fr2(n.exact) + '</b>, au lieu de ' + fr2(sans.exact) + ' en les comptant.'; }
     var k = M.filter(function (m) { return m.ignoree && !m.parMere && m.role !== 'discret'; }).length; if (!k) return 'Une statistique que tu ignores compte comme réussie.';
     var t = K().note(M, true), un = k < 2;
     if (t.exact === n.exact) return pl(k, 'statistique') + ' ignorée' + (un ? '' : 's') + ', sans effet sur la note : ' + (n.bloquee ? 'elle est limitée par les couleurs des cartes ou par les badges, à corriger d’abord.' : (un ? 'elle était déjà dans le vert, ou pèse très peu.' : 'elles étaient déjà dans le vert, ou pèsent très peu.'));
@@ -801,12 +816,14 @@
     return '<div class="sr-bloc sr-col" data-sr-col="' + cle + '"><div class="sr-h">' + titre + ' <span class="sr-muted">' + aide + '</span>' + (plus || '') + '</div>' + (l.length ? '<div class="sr-lsolu">' + l.slice(0, n).map(solution).join('') + '</div>' : '<p class="sr-muted">Rien.</p>') +
       (suite.length ? '<details class="sr-autres" data-sr-d="' + cle + '"' + (S.ouverts[cle] || suite.some(function (s) { return S.coches[s.id]; }) ? ' open' : '') + '><summary>Voir ' + (suite.length > 1 ? 'les ' + suite.length + ' autres solutions' : 'l’autre solution') + '</summary><div class="sr-lsolu">' + suite.map(solution).join('') + '</div></details>' : '') + '</div>';
   }
+  // 646 : écarts acceptés un par un, à remettre comme une solution refusée.
+  function statsAcceptees() { var q = K().parId(S.M || []); return Object.keys(ecartees()).filter(function (k) { return k.indexOf('stat:') === 0 && q[k.slice(5)]; }).map(function (k) { return { id: k, t: 'Écart accepté : ' + nomSeul(q[k.slice(5)]) }; }); }
   // 371 : les solutions écartées sont rangées à part, repliées.
   function htmlSolutions(o, L, tout) {
-    var non = trierEcartees(tout).non, cr = L.filter(function (s) { return s.type === 'creer'; }), re = L.filter(function (s) { return s.type !== 'creer'; }), toutes = cr.length && cr.every(function (s) { return S.coches[s.id]; });
+    var non = trierEcartees(tout).non.concat(statsAcceptees()), cr = L.filter(function (s) { return s.type === 'creer'; }), re = L.filter(function (s) { return s.type !== 'creer'; }), toutes = cr.length && cr.every(function (s) { return S.coches[s.id]; });
     var d = non.length ? '<details class="sr-autres sr-ecartees" data-sr-d="ecart"' + (S.ouverts.ecart ? ' open' : '') + '><summary>Solutions écartées (' + non.length + ')</summary>' + non.map(function (s) { return '<div class="sr-solu"><button type="button" class="btn btn-g sr-mini sr-remettre" data-sr-oui="' + esc(s.id) + '">Remettre</button><div>' + esc(s.t) + '</div></div>'; }).join('') + '</details>' : '';
     return '<h4 class="sr-titre">Solutions</h4>' + htmlIdee(o) + (L.length ? '<p class="sr-muted">Les plus importantes en haut. Coche ce que tu veux faire : le résultat s’affiche à droite. Clique sur un titre pour voir toutes les cartes concernées, et choisis celles que tu modifies.</p>' : '') + '<div class="sr-solus"><div>' +
-      (L.length ? '<div class="sr-deux">' + htmlListe(re.some(function (s) { return s.ajout; }) ? 'À retirer ou à ajouter' : 'À retirer', re.some(function (s) { return s.ajout; }) ? 'sur tes cartes' : 'ou à changer sur tes cartes', re, 'retirer') + htmlListe('À créer', 'nouvelles cartes', cr, 'creer', cr.length ? '<button type="button" class="btn btn-g sr-mini" id="sr-cocher">' + (toutes ? 'Tout décocher' : 'Tout cocher') + '</button>' : '') + '</div>' : '<p>' + (non.length ? 'Plus rien à corriger, à part les solutions écartées.' : 'Rien à corriger.') + '</p>') + d + htmlHors(o) + '</div>' + (L.length ? htmlSi(o, L) : '') + '</div>';
+      (L.length ? '<div class="sr-deux">' + htmlListe(re.some(function (s) { return s.ajout; }) ? 'À retirer ou à ajouter' : 'À retirer', re.some(function (s) { return s.ajout; }) ? 'sur tes cartes' : 'ou à changer sur tes cartes', re, 'retirer') + htmlListe('À créer', 'nouvelles cartes', cr, 'creer', cr.length ? '<button type="button" class="btn btn-g sr-mini" id="sr-cocher">' + (toutes ? 'Tout décocher' : 'Tout cocher') + '</button>' : '') + '</div>' : '<p>' + (non.length ? 'Plus rien à corriger, à part les solutions écartées.' : 'Rien à corriger.') + '</p>') + d + htmlHors(o) + '</div>' + (L.length || non.length ? htmlSi(o, L) : '') + '</div>';
   }
   // ---------- 415 à 421 : « Créer une carte qui améliore ma série » ----------
   // S.idee = { cle, P, liste, bloque, n: place de l'idée montrée, tour } ; refaite dès que la série ou un réglage change.
@@ -852,18 +869,31 @@
   // 376 : pastille de couleur avant → après.
   function rond(v) { return '<span class="sr-rond ' + VCL[v] + '" title="' + { ok: 'dans le vert', warn: 'orange', bad: 'rouge' }[v] + '">' + VTX[v] + '</span>'; }
   function valSi(m) { return m.unite === '%' || m.unite === 'badge' ? fr1(m.serie) : m.moyenne ? fr1(m.serie) + ' M€' : m.unite === 'prod' || m.unite === 'carte' ? fr2(m.serie / 100) : m.unite === 'pv' ? fr2(m.serie / 100) : fr1(m.cnt) + ' sur ' + entre(m, function (v) { return String(Math.round(v * m.N / 100)); }); }   // crans et quantités : le nombre voulu grandit avec la série
+  // 646 : ce qui retient encore la note une fois tout ce qui est coché fait. Sous 8 : liste ouverte ; sinon repliée.
+  function htmlFreins(M, n, L) {
+    var l = K().freins(M), haut = 6; if (!l.length) return '';
+    function ligne(f) {
+      var m = f.m, s = L.filter(function (y) { return y.type !== 'info' && y.corrige.indexOf(m.id) >= 0 && !S.coches[y.id]; }).sort(function (a, b) { return (a.type === 'creer') - (b.type === 'creer'); })[0], a = K().action(m);
+      return '<div class="sr-reste-l" data-sr-reste="' + esc(m.id) + '"><div>' + esc(nomSeul(m)) + ' : ' + (m.moyenne ? m.ecart > 0 ? 'trop haut' : 'trop bas' : m.ecart > 0 ? 'trop' : 'pas assez') + (a ? '<small>' + esc(a) + '</small>' : '') + '</div><div class="sr-reste-b">' +
+        (s ? '<button type="button" class="btn btn-g sr-mini" data-sr-aussi="' + esc(s.id) + '" title="Coche aussi : ' + esc(s.t) + '">' + (s.type === 'creer' ? 'Créer' : s.ajout ? 'Ajouter' : /^Retirer/.test(s.t) ? 'Retirer' : 'Corriger') + '</button>' : '') +
+        '<button type="button" class="btn btn-g sr-mini" data-sr-accepte="' + esc(m.id) + '" data-e="' + m.ecart + '" title="J’accepte cet écart, pour cette série seulement : il ne pèse plus sur la note. Tu peux le remettre dans « Solutions écartées ».">Ignorer</button></div></div>';
+    }
+    var corps = l.slice(0, haut).map(ligne).join('') + (l.length > haut ? '<details class="sr-autres" data-sr-d="freins2"' + (S.ouverts.freins2 ? ' open' : '') + '><summary>Voir ' + (l.length - haut > 1 ? 'les ' + (l.length - haut) + ' autres' : 'l’autre') + '</summary>' + l.slice(haut).map(ligne).join('') + '</details>' : '');
+    if (n.note >= 8) return '<details class="sr-autres sr-reste" data-sr-d="freins"' + (S.ouverts.freins ? ' open' : '') + '><summary>Encore hors du vert (' + l.length + ')</summary>' + corps + '</details>';
+    return '<div class="sr-reste"><b>Pourquoi la note reste sous 8</b><div class="sr-muted">Ces statistiques sont encore hors du vert, la plus lourde en haut. Corrige-les, ou ignore celles que tu acceptes.</div>' + corps + '</div>';
+  }
   function htmlSi(o, L) {
-    var x = projection(o, L), rg = reglages(), ex = expert(), h = '<div class="sr-si"><div class="sr-h">Si tu fais ça</div>';
-    if (!x.l.length) return h + '<p class="sr-muted">Coche une ou plusieurs solutions : tu verras ici ta série après.</p></div>';
+    var x = projection(o, L), M = S.M, rg = reglages(), ex = expert(), h = '<div class="sr-si"><div class="sr-h">Si tu fais ça</div>';
+    if (!x.l.length) return h + '<p class="sr-muted">Coche une ou plusieurs solutions : tu verras ici ta série après.</p>' + (Object.keys(acceptes()).length ? htmlFreins(M, K().note(M), L) : '') + '</div>';
     var av = K().mesures(o.P, o.R, rg).filter(function (m) { return !m.ignoree; }), ap = K().parId(K().mesures(x.cartes, o.R, rg)); av = av.filter(function (m) { return ap[m.id]; });
     var bouge = av.filter(function (m) { return Math.abs(ap[m.id].serie - m.serie) >= 0.05 && (m.verdict !== 'ok' || ap[m.id].verdict !== 'ok'); }).sort(function (a, b) { return Math.abs(ap[b.id].serie - b.serie) / b.tol.vert - Math.abs(ap[a.id].serie - a.serie) / a.tol.vert; });
     var change = bouge.filter(function (m) { return ap[m.id].verdict !== m.verdict; }), pareil = bouge.filter(function (m) { return ap[m.id].verdict === m.verdict; });
     var n0 = av.filter(function (m) { return m.verdict === 'ok'; }).length, n1 = av.filter(function (m) { return ap[m.id].verdict === 'ok'; }).length, tou = [];
     x.ret.forEach(function (s) { s.cartes.forEach(function (c) { if (tou.indexOf(c) < 0) tou.push(c); }); });
     function l(m) { var a = ap[m.id]; return '<div class="sr-si-l' + (ex ? '' : ' simple') + '"><span>' + esc(nomSeul(m)) + '</span><span class="sr-si-r">' + rond(m.verdict) + ' → ' + rond(a.verdict) + '</span>' + (ex ? barre(a, m) + '<span>' + valSi(m) + ' → ' + valSi(a) + (m.unite === '%' ? ' %' : '') + '</span>' : '') + '</div>'; }
-    var rt = reglages(); rt.simple = false; var a0 = K().note(K().mesures(o.P, o.R, rt)), a1 = K().note(K().mesures(x.cartes, o.R, rt));   // 468 : la même note qu'en haut de la fenêtre
+    var rt = reglages(); rt.simple = false; var ga = acceptes(), m1 = K().accepter(K().mesures(x.cartes, o.R, rt), ga), a0 = K().note(K().accepter(K().mesures(o.P, o.R, rt), ga)), a1 = K().note(m1);   // 468 : la même note qu'en haut de la fenêtre ; 646 : écarts acceptés
     function nt(n) { return '<b class="' + VCL[n.verdict] + 'txt">' + fr1(n.note) + '</b>'; }
-    h += '<p class="sr-si-note">Note de la série : ' + nt(a0) + ' → ' + nt(a1) + ' / 10</p>';
+    h += '<p class="sr-si-note">Note de la série : ' + nt(a0) + ' → ' + nt(a1) + ' / 10</p>' + htmlFreins(m1, a1, L);
     h += '<p><b>' + n0 + ' → ' + n1 + '</b> statistiques dans le vert sur ' + av.length + '.<br>' + [tou.length ? pl(tou.length, 'carte') + ' à retoucher' : '', x.p.n ? pl(x.p.n, 'carte') + ' à créer' + (x.p.n < x.p.demandees ? ' au lieu de ' + x.p.demandees : '') : ''].filter(Boolean).join(', ') + '.</p>' + (x.p.n && x.p.n < x.p.demandees ? '<p class="sr-muted">Une même carte répond à plusieurs cases cochées à la fois.</p>' : '');
     h += change.length ? change.map(l).join('') : '<p class="sr-muted">Aucune statistique ne change de couleur.</p>';
     if (pareil.length) h += '<details class="sr-autres" data-sr-d="pareil"' + (S.ouverts.pareil ? ' open' : '') + '><summary>' + pl(pareil.length, 'statistique') + ' qui bouge' + (pareil.length > 1 ? 'nt' : '') + ' sans changer de couleur</summary>' + pareil.map(l).join('') + '</details>';
@@ -880,7 +910,7 @@
 
   // ---------- Mode expert : listes de cartes ----------
   function bandeau(N) {
-    if (N < 20) return '<div class="sr-band bad">Série très petite (' + pl(N, 'carte') + ' projet) : résultats peu fiables.</div>';
+    if (N < MIN_CARTES) return '<div class="sr-band doux">Attention, votre série fait moins de ' + MIN_CARTES + ' cartes, l’analyse est peu fiable.</div>';
     if (N < 60) return '<div class="sr-band warn">Série petite (' + N + ' cartes projet) : résultats indicatifs.</div>';
     return '';
   }
@@ -919,7 +949,7 @@
   }
   // ---------- La fenêtre : réglages en haut (gardés pendant qu'on déplace le curseur), puis tout le reste ----------
   function htmlTete(o) {
-    var ex = expert(), h = [], assez = o.R && o.N >= minCartes();
+    var ex = expert(), h = [], assez = o.R && o.N;
     h.push('<div class="sr-top">' + (S.dock ? '<span>Série <b>' + esc(S.dock.code) + '</b>, ' + pl(o.N, 'carte') + '</span>' : '') +
       '<button class="btn ' + (S.dock ? 'btn-g' : 'btn-p') + '" type="button" id="sr-add" title="Un fichier fait par « Exporter l’Excel » (onglet Fichier). Il devient une extension à cocher : ta série lui est comparée, et ses cartes servent à repérer les doublons">Ajouter le fichier Excel</button>' + (!S.dock && S.cartes.length ? '<button class="btn btn-g" type="button" id="sr-vider">🗑 Tout retirer</button>' : '') +
       '<input type="file" id="sr-files" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple style="display:none">' +
@@ -936,7 +966,7 @@
       (f ? '<span>Extensions utilisées par ma série :</span>' + SOCLE.map(function (e) { return '<label title="' + e[2] + '"><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) < 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + EXTENSIONS.map(function (e) { return '<label title="' + BULLE_EXT[e[0]] + '"><input type="checkbox" data-sr-ext="' + e[0] + '"' + (l.indexOf(e[0]) >= 0 ? ' checked' : '') + '> ' + e[1] + '</label>'; }).join('') + '<span class="sr-muted">Prélude toujours compté.' + (/[A-Z]/.test(l) ? '' : ' Aucune extension cochée : valeur unique, très strict.') + (REF() && REF().n < 40 ? ' <b class="sr-warntxt">Il ne reste que ' + REF().n + ' cartes officielles : la comparaison ne veut plus dire grand-chose.</b>' : '') + '</span>'
         : '<label>Référence : <select id="sr-ref">' + Object.keys(REFS).map(function (x) { return '<option value="' + x + '"' + (k === x ? ' selected' : '') + '>' + REFS[x] + '</option>'; }).join('') + '</select></label>') +
       (xl.length ? '<span class="sr-xl"><span>Fichiers Excel :</span>' + xl.map(function (x) { return '<label title="Coché : tes séries sont aussi comparées à ces cartes, et le site prévient si une carte les refait"><input type="checkbox" data-sr-xl="' + esc(x.id) + '"' + (x.coche ? ' checked' : '') + '> ' + esc(x.nom) + ' <span class="sr-muted">' + pl(x.n, 'carte') + '</span></label><button type="button" class="sr-xl-x" data-sr-xlx="' + esc(x.id) + '" title="Retirer ce fichier du site (le fichier sur ton ordinateur ne change pas)" aria-label="Retirer ' + esc(x.nom) + '">✕</button>'; }).join('') + '</span>' : '') +
-      (o.R && o.N >= minCartes() ? '<button type="button" class="as-btn alt" id="sr-aide-fb" aria-pressed="false">? Comprendre la fourchette</button>' : '') + '</div>');
+      (o.R && o.N ? '<button type="button" class="as-btn alt" id="sr-aide-fb" aria-pressed="false">? Comprendre la fourchette</button>' : '') + '</div>');
     if (!S.dock) h.push('<p class="sr-muted">Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée.</p>');
     h.push('<div class="sr-top sr-cherche"><label>Chercher une carte <input type="search" id="sr-cherche" value="' + esc(S.cherche) + '" placeholder="un mot du titre, de l’effet, un badge…" autocomplete="off" spellcheck="false"></label><span class="sr-muted">dans toutes tes séries du site et les fichiers Excel cochés</span></div><div id="sr-trouves"></div>');
     if (S.msg) h.push('<p class="sr-msg">' + esc(S.msg) + '</p>');
@@ -948,11 +978,11 @@
     var autres = [o.preludes.length ? pl(o.preludes.length, 'prélude') : '', o.corpos.length ? pl(o.corpos.length, 'corporation') : '', o.illisibles.length ? pl(o.illisibles.length, 'fichier') + ' illisible' + (o.illisibles.length > 1 ? 's' : '') : ''].filter(Boolean).join(', ');
     var h = [bandeau(o.N), S.dock && !autres ? '' : '<p class="sr-muted">' + pl(o.N, 'carte') + ' projet dans les statistiques' + (autres ? ' ; à part : ' + autres : '') + '.</p>', htmlImages()];
     FILTRES = {};
-    if (o.N < minCartes()) return h.join('') + '<div class="sr-band bad">Il faut au moins ' + MIN_CARTES + ' cartes projet pour analyser une série (ici ' + o.N + '). Sur si peu de cartes, les statistiques ne servent à rien.</div>' + htmlListes(o);
+    if (!o.N) return h.slice(1).join('') + '<p>Aucune carte projet à analyser pour l’instant.</p>' + htmlListes(o);
     // Toutes les statistiques (note, risques, filtres), puis celles du mode choisi. Un filtre posé en Mode expert reste valable en Mode normal.
     var rg = reglages(), ex = expert(), M = K().mesures(o.P, o.R, rg), tous = M; if (!ex) { rg.simple = false; tous = K().mesures(o.P, o.R, rg); }
     S.M = tous; stats0 = o; tous.forEach(function (m) { filtreDe(m.id, nomFiltre(m), dedans(m)); });
-    var tout = S.tout = solutions(o), L = S.solus = gardees(tout), jauges = htmlJauges(o, M, tout, ex), sol = htmlSolutions(o, L, tout), resume = htmlResume(o, M, L, tous, ex);
+    var tout = S.tout = solutions(o), L = S.solus = gardees(tout); K().accepter(tous, acceptes()); var jauges = htmlJauges(o, M, tout, ex), sol = htmlSolutions(o, L, tout), resume = htmlResume(o, M, L, tous, ex);
     S.filtres = S.filtres.filter(function (k) { return FILTRES[k]; });   // solution terminée : son filtre s'en va
     h.push(resume, '<div id="sr-doublons"></div>', htmlConcernees(o), jauges, sol, ex ? htmlListes(o) : '');
     return h.join('');
@@ -963,7 +993,7 @@
     var o = stats(), b = $('sr-body'), m = b.closest('.modal'), y = m ? m.scrollTop : 0; S.N = o.N;
     if (!$('sr-tete')) b.innerHTML = '<div id="sr-tete"></div><div id="sr-aide"></div><div id="sr-base"></div><div id="sr-aide-f"></div><div id="sr-suite"></div>';
     S.M = null; var av = S.filtres.length;
-    var suite = htmlSuite(o); if (S.filtres.length !== av && o.R && o.N >= minCartes()) suite = htmlSuite(o);
+    var suite = htmlSuite(o); if (S.filtres.length !== av && o.R && o.N) suite = htmlSuite(o);
     if (garderTete !== true) { $('sr-tete').innerHTML = htmlTete(o); $('sr-base').innerHTML = htmlBase(o); brancherTete(); }
     $('sr-suite').innerHTML = suite; majAide(garderTete !== true);
     brancher(); majDoublons(); if (garderTete !== true && S.cherche) chercher();
@@ -1044,6 +1074,8 @@
     tous('[data-sr-coche]', function (el) { el.onchange = function () { S.coches[el.getAttribute('data-sr-coche')] = el.checked; rendre(); }; });
     tous('[data-sr-non]', function (el) { el.onclick = function () { ecarter(el.getAttribute('data-sr-non'), true); rendre(); }; });
     tous('[data-sr-oui]', function (el) { el.onclick = function () { ecarter(el.getAttribute('data-sr-oui'), false); rendre(); }; });
+    tous('[data-sr-aussi]', function (el) { el.onclick = function () { S.coches[el.getAttribute('data-sr-aussi')] = true; rendre(); }; });
+    tous('[data-sr-accepte]', function (el) { el.onclick = function () { accepterStat(el.getAttribute('data-sr-accepte'), Number(el.getAttribute('data-e'))); rendre(); }; });
     tous('[data-sr-va]', function (el) { el.onclick = function () { var x = b.querySelector('[data-sr-s="' + el.getAttribute('data-sr-va') + '"]'); if (x) { var dt = x.closest('details'); if (dt) dt.open = true; x.scrollIntoView({ block: 'center' }); x.classList.add('vu'); setTimeout(function () { x.classList.remove('vu'); }, 1600); } }; });
     tous('[data-sr-d]', function (el) { el.ontoggle = function () { var d = el.getAttribute('data-sr-d'), avant = !!S.ouverts[d]; S.ouverts[d] = el.open; if (el.open && !avant && /^c:/.test(d)) rendre(); }; });   // c: = liste écrite à l'ouverture
     tous('[data-sr-hors]', function (el) { el.onclick = function () { exclure(Number(el.getAttribute('data-sr-hors')), el.getAttribute('data-sr-stat'), true); }; });
@@ -1197,7 +1229,7 @@
   function aggrave(code, id, avant, apres) {
     var R = REF(); if (!R || !avant || !apres || groupe(avant) !== 'projet' || groupe(apres) !== 'projet') return Promise.resolve([]);
     return evaluerAutres(code, id).then(function (P) {
-      if (P.length + 1 < minCartes()) return [];
+      if (P.length + 1 < (window.TM_TEST_MIN_SERIE || MIN_CARTES)) return [];
       var rg = reglages(); rg.colonies = aColonies(P.concat([avant, apres])); var a = K().parId(K().mesures(P.concat([avant]), R, rg));
       return K().mesures(P.concat([apres]), R, rg).filter(function (m) { var x = a[m.id]; return !m.ignoree && !m.moyenne && m.verdict !== 'ok' && (x ? Math.abs(m.cnt - x.cnt) > 1e-9 && Math.abs(m.ecart) > Math.abs(x.ecart) + 1e-9 : m.ecart > 0); })
         .sort(function (x, y) { return Math.abs(y.ecart) / y.tol.vert - Math.abs(x.ecart) / x.tol.vert; }).map(function (m) { return { id: m.id, nom: nomSeul(m), trop: m.ecart > 0 }; });

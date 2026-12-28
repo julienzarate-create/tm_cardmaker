@@ -39,7 +39,7 @@
 //    en cours est rouverte ensuite, avec son Annuler / Refaire.
 //  - 92 et 113 : « Supprimer la carte » (bande et Fichier, avec confirmation), aucune renumérotation automatique ; trou dans
 //    les numéros signalé dans le bandeau ; « Renuméroter la série » à la demande (Fichier).
-//  - 99 : « Analyser la série » refusée sous 20 cartes. 102 : plus de bouton « Quitter la série ».
+//  - 99 : (abandonné, point 645) « Analyser la série » refusée sous 20 cartes. 102 : plus de bouton « Quitter la série ».
 //  - 111 : « Générer une carte aléatoire » (bouton orange, payant) dans le bandeau (js/serie-generation.js).
 //  - 87 : « Appliquer à toutes les cartes de la série » (icônes d'extension de la carte en cours).
 // Ne change pas le format des RAW (règle « RAW ouvrables à vie »).
@@ -450,7 +450,7 @@
         '<button type="button" class="sb-b sb-ajout" data-a="ajouter" title="' + (fiche ? 'Ajouter à la série une carte existante : une image de carte ou un fichier RAW. Elle prend le dernier numéro + 1. Tu peux aussi glisser-déposer des cartes sur la bande.' : 'Ouvrir une carte existante : une image de carte ou un fichier RAW (elle reste hors série)') + '">Ajouter une carte</button>' +
         // Point 143 : « Dupliquer pour la carte suivante » sort du menu Fichier.
         '<button type="button" class="sb-b" data-a="dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire">Dupliquer pour la carte suivante</button>' +
-        (fiche ? '<button type="button" class="sb-b" data-a="analyser" title="Analyse toutes les cartes de la bande (statistiques officielles, conseils, plan d’action) dans une grande fenêtre (20 cartes au moins)">Analyser la série</button>' : '') +
+        (fiche ? '<button type="button" class="sb-b" data-a="analyser" title="Analyse toutes les cartes de la bande (statistiques officielles, conseils, plan d’action) dans une grande fenêtre">Analyser la série</button>' : '') +
         // Point 111 : une carte qui comble ce qui manque à la série (payant : bouton orange, prix en bas à droite).
         // Point 125 (habillage 8) : bouton gris qui ouvre la fenêtre de réglages ; le bouton orange de génération est dans la fenêtre.
         (fiche && window.TMSerieGen ? '<button type="button" class="sb-b sb-gen" data-a="generer" title="Ouvre une fenêtre : nombre de cartes à créer (1 = une seule, réglable), thème, puis génération (payante)">Générer une ou des cartes…</button>' : '') +
@@ -983,16 +983,12 @@
   }
 
   // ---------- Point 77 : « Analyser la série » depuis la bande ----------
-  // Point 99 (habillage 6) : au moins 20 cartes, sinon message clair. Point 96 : les cartes pas encore ouvertes le sont d'abord.
-  var MIN_ANALYSE = 20;
+  // Point 645 : dès la première carte. Point 96 : les cartes pas encore ouvertes le sont d'abord.
   function analyserSerie() {
     if (!window.TMSerie || !vue.serie) return;
     var codeS = vue.serie.code;
     C().enregistrer(true).then(function () { return cartesDeLaSerie(codeS); }).then(function (l) {
-      if (l.length < (window.TM_TEST_MIN_SERIE || MIN_ANALYSE)) {
-        TMDialogue.alerte('La série a ' + l.length + ' carte' + (l.length > 1 ? 's' : '') + '. Il en faut au moins ' + MIN_ANALYSE + ' pour l’analyser : sur moins de cartes, les statistiques ne veulent rien dire (une seule carte change tout).', 'Série trop petite');
-        return;
-      }
+      if (!l.length) { TMDialogue.alerte('Cette série n’a encore aucune carte.', 'Série vide'); return; }
       return (l.some(function (c) { return c.attente; }) ? ouvrirEnAttente(codeS).then(function () { return cartesDeLaSerie(codeS); }) : Promise.resolve(l)).then(function (l2) {
         var ids = l2.filter(function (c) { return !c.attente; }).map(function (c) { return c.id; });
         if (TMSerie.ouvrirDansBande) TMSerie.ouvrirDansBande(codeS, ids);
@@ -1210,5 +1206,5 @@
     numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande, ouvertureEnCours: function () { return !!_ouvr || _enLot > 0; },
     enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie,
     ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, filtrer: filtrer, trous: trous,
-    ouvrirDepuisBilan: ouvrirDepuisBilan, ajouterUneCarte: ajouterUneCarte, serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); }, MIN_ANALYSE: MIN_ANALYSE };
+    ouvrirDepuisBilan: ouvrirDepuisBilan, ajouterUneCarte: ajouterUneCarte, serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); } };
 })();

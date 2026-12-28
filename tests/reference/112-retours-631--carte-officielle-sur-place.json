@@ -3,27 +3,27 @@
  "resultat": {
   "AI Central": {
    "cadre": "https://ensonc.com/terraformingmars/card-selection#208",
-   "texte": "IA Centrale | Fermer | Chargement de la carte… | Carte en anglais. Ouvrir sur ensonc.com",
+   "texte": "✕ | IA Centrale | Chargement de la carte… | Carte en anglais. Ouvrir sur ensonc.com",
    "visible": true
   },
   "Allied Bank": {
    "cadre": "https://ensonc.com/terraformingmars/card-selection#P01",
-   "texte": "Banque Partenaire | Fermer | Chargement de la carte… | Carte en anglais. Ouvrir sur ensonc.com",
+   "texte": "✕ | Banque Partenaire | Chargement de la carte… | Carte en anglais. Ouvrir sur ensonc.com",
    "visible": true
   },
   "Aphrodite": {
    "cadre": "https://ensonc.com/terraformingmars/card-selection#CORP13",
-   "texte": "Aphrodite | Fermer | Chargement de la carte… | Carte en anglais. Ouvrir sur ensonc.com",
+   "texte": "✕ | Aphrodite | Chargement de la carte… | Carte en anglais. Ouvrir sur ensonc.com",
    "visible": true
   },
   "Heather": {
    "cadre": "https://ensonc.com/terraformingmars/card-selection#088",
-   "texte": "Bruyère | Fermer | Chargement de la carte… | Carte en anglais. Ouvrir sur ensonc.com",
+   "texte": "✕ | Bruyère | Chargement de la carte… | Carte en anglais. Ouvrir sur ensonc.com",
    "visible": true
   },
   "Septem Tribus": {
    "cadre": null,
-   "texte": "Septem Tribus | Fermer | Cette carte n’existe pas sur ensonc.com : elle ne peut pas être affichée. | 36 M€ de départ · Action : Gain 2 M€ for each party where you have at least 1 delegate. Vous commencez avec 36 M€. Lorsque vous réalisez une action, le badge Joker compte comme le badge de votre choix.",
+   "texte": "✕ | Septem Tribus | Cette carte n’existe pas sur ensonc.com : elle ne peut pas être affichée. | 36 M€ de départ · Action : Gain 2 M€ for each party where you have at least 1 delegate. Vous commencez avec 36 M€. Lorsque vous réalisez une action, le badge Joker compte comme le badge de votre choix.",
    "visible": false
   },
   "echap": null,

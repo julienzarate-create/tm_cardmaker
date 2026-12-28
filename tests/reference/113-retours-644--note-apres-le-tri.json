@@ -1,0 +1,105 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "depart": {
+   "creer": null,
+   "note": "3,4 / 10",
+   "ouvert": false,
+   "reste": []
+  },
+  "ignorer": {
+   "apres": "Note de la série : 3,4 → 4,9 / 10",
+   "avant": "Note de la série : 3,4 → 4,8 / 10",
+   "ecartees": [
+    "Solutions écartées (1)"
+   ],
+   "encoreLa": false,
+   "id": "b:plant"
+  },
+  "problemes": [
+   "Cartes vertes",
+   "Coût 0 à 9 M€",
+   "Ressources, cartes"
+  ],
+  "remise": true,
+  "sansSolution": [
+   false,
+   "Solutions écartées (2)RemettreRetirer le badge Plante de 10 cartesRemettreÉcart accepté : Coût moyen des cartes Microbe"
+  ],
+  "toutCreer": {
+   "creer": [
+    "20 cartes à créer"
+   ],
+   "note": "3,4 / 10",
+   "ouvert": false,
+   "reste": [
+    "Badge Plante : tropRetirer ce badge de 9 cartesRetirerIgnorer",
+    "Production de M€ par carte : pas assezIl manque 3 de production de M€Ignorer",
+    "Coût 0 à 9 M€ : pas assezCréer 9 cartesIgnorer",
+    "Coût moyen : trop hautBaisser de 3 M€ le coût de 18 cartesIgnorer",
+    "Mixtes (2 types d’effets ou plus) : pas assezCréer 4 cartesIgnorer",
+    "Donnent des PV : pas assezCréer 5 cartesIgnorer",
+    "Coût 10 à 19 M€ : tropEnlever 6 cartesCorrigerIgnorer",
+    "Ressources, cartes : pas assezCréer 3 cartesIgnorer",
+    "Paramètre Océans : pas assezCréer 1 carteIgnorer",
+    "Coût moyen des cartes Microbe : trop hautBaisser de 5 M€ le coût de 4 cartesIgnorer",
+    "Coût moyen des cartes Jovien : trop basMonter de 11 M€ le coût de 1 carteIgnorer",
+    "Coût moyen des cartes Animal : trop basMonter de 4 M€ le coût de 1 carteIgnorer",
+    "Valeur moyenne d’une carte : trop basRenforcer 16 cartes d’environ 6 M€Ignorer",
+    "Prérequis minimum : oxygène : tropRetirer ce prérequis de 6 cartesIgnorer",
+    "PV fixes par carte : pas assezAjouter 9 PV en toutIgnorer",
+    "Cartes à PV par badge : tropRetirer ces PV de 7 cartesIgnorer",
+    "Production : pas assezCréer 3 cartesIgnorer",
+    "Prérequis minimum : milieu de partie : tropRetirer ce prérequis de 5 cartesRetirerIgnorer",
+    "Coût moyen des cartes Énergie : trop hautBaisser de 3 M€ le coût de 3 cartesIgnorer",
+    "Production de chaleur par carte : pas assezIl manque 1 de production de chaleurIgnorer",
+    "Tuiles (cité, spéciale, colonie) : pas assezCréer 1 carteIgnorer",
+    "Coût moyen des cartes Science : trop hautBaisser de 3 M€ le coût de 4 cartesIgnorer",
+    "Gain chaleur : tropRetirer ce gain de 3 cartesIgnorer",
+    "Coût moyen des cartes Événement : trop basMonter de 3 M€ le coût de 3 cartesIgnorer",
+    "Cartes à PV par ressource : pas assezCréer 2 cartesIgnorer",
+    "Retirent : M€ : pas assezEn retirer 1 de plusIgnorer",
+    "Coût médian : trop hautPasser 1 carte à 12 M€ ou moinsIgnorer",
+    "Posent microbes : tropNe plus en poser sur 1 carteIgnorer",
+    "Retirent : Plantes : pas assezEn retirer 1 de plusIgnorer"
+   ],
+   "si": "Note de la série : 3,4 → 8,2 / 10"
+  },
+  "toutRefuser": {
+   "creer": [
+    "20 cartes à créer"
+   ],
+   "note": "3,4 / 10",
+   "ouvert": false,
+   "reste": [
+    "Production de M€ par carte : pas assezIl manque 3 de production de M€Ignorer",
+    "Coût 0 à 9 M€ : pas assezCréer 9 cartesIgnorer",
+    "Mixtes (2 types d’effets ou plus) : pas assezCréer 4 cartesIgnorer",
+    "Donnent des PV : pas assezCréer 5 cartesIgnorer",
+    "Coût moyen : trop hautBaisser de 3 M€ le coût de 18 cartesIgnorer",
+    "Ressources, cartes : pas assezCréer 3 cartesIgnorer",
+    "Coût moyen des cartes Microbe : trop hautBaisser de 5 M€ le coût de 4 cartesIgnorer",
+    "Coût moyen des cartes Jovien : trop basMonter de 11 M€ le coût de 1 carteIgnorer",
+    "Coût moyen des cartes Animal : trop basMonter de 4 M€ le coût de 1 carteIgnorer",
+    "Valeur moyenne d’une carte : trop basRenforcer 16 cartes d’environ 6 M€Ignorer",
+    "Prérequis minimum : oxygène : tropRetirer ce prérequis de 6 cartesIgnorer",
+    "PV fixes par carte : pas assezAjouter 9 PV en toutIgnorer",
+    "Cartes à PV par badge : tropRetirer ces PV de 7 cartesIgnorer",
+    "Production : pas assezCréer 3 cartesIgnorer",
+    "Coût moyen des cartes Énergie : trop hautBaisser de 3 M€ le coût de 3 cartesIgnorer",
+    "Paramètre Océans : pas assezCréer 1 carteIgnorer",
+    "Production de chaleur par carte : pas assezIl manque 1 de production de chaleurIgnorer",
+    "Coût moyen des cartes Science : trop hautBaisser de 3 M€ le coût de 4 cartesIgnorer",
+    "Gain chaleur : tropRetirer ce gain de 3 cartesIgnorer",
+    "Coût moyen des cartes Événement : trop basMonter de 3 M€ le coût de 3 cartesIgnorer",
+    "Cartes à PV par ressource : pas assezCréer 2 cartesIgnorer",
+    "Tuiles (cité, spéciale, colonie) : pas assezCréer 1 carteIgnorer",
+    "Retirent : M€ : pas assezEn retirer 1 de plusIgnorer",
+    "Coût médian : trop hautPasser 1 carte à 12 M€ ou moinsIgnorer",
+    "Posent microbes : tropNe plus en poser sur 1 carteIgnorer",
+    "Retirent : Plantes : pas assezEn retirer 1 de plusIgnorer"
+   ],
+   "si": "Note de la série : 3,4 → 9,4 / 10"
+  }
+ }
+}
