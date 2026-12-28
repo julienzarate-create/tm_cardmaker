@@ -145,7 +145,7 @@ body #off-voir h3 { flex: none; margin: -12px -12px 8px; padding: 14px 52px 10px
 #off-voir .off-msg { margin: 0; padding: 30% 40px 0; text-align: center; } #off-voir .off-pied { flex: none; margin: 6px 0 0; text-align: center; } #off-voir a { color: #ffd23c; }
 .fa-geste #off-voir iframe { pointer-events: none; }
 /* Point 649 : image d'hadronikle, puis fiche simplifiée quand la carte n'existe sur aucun des deux sites. */
-#off-voir .off-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top; opacity: 0; } #off-voir .off-img.la { opacity: 1; background: #2b2724; }
+#off-voir .off-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top; } #off-voir .off-img.la { background: #2b2724; }
 #off-voir .off-fiche { flex: 1 1 auto; min-height: 0; overflow: auto; } #off-voir .off-chercher { display: inline-block; padding: 7px 14px; border: 1px solid #ffd23c; border-radius: 6px; font-weight: 600; text-decoration: none; } #off-voir .off-pourquoi { color: #C9C2B5; font-size: 12.5px; }
 .fo-tete, .fo-corps { border: 3px solid #000; border-radius: 12px; } .fo-tete { display: flex; align-items: center; gap: 12px; padding: 7px 10px; background: #2f8f3f; color: #fff; } .fo-tete.bleu { background: #1f6fb5; } .fo-tete.rouge { background: #c62f2f; } .fo-tete.prelude { background: #c4568a; } .fo-tete.corpo { background: #55504c; }
 .fo-tete strong { flex: 1; min-width: 0; font: 400 21px/1.15 Prototype, Barlow, sans-serif; text-transform: uppercase; overflow-wrap: anywhere; } .fo-badges { display: flex; gap: 5px; } .fo-badges img { width: 38px; height: 38px; }

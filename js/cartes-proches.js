@@ -121,7 +121,8 @@
     if (window.TMFenetresAvis) TMFenetresAvis.brancher('off');
     var g = v.querySelector('.off-img');
     if (g) {
-      g.onload = function () { g.classList.add('la'); };
+      // Image lourde (jusqu'à 8 Mo) : elle s'affiche au fur et à mesure. Carte couchée (Prélude, corporation) : fenêtre moins haute.
+      g.onload = function () { g.classList.add('la'); if (g.naturalWidth > g.naturalHeight) g.parentNode.style.aspectRatio = g.naturalWidth + ' / ' + g.naturalHeight, g.parentNode.style.height = 'auto'; };
       g.onerror = function () { var d = document.createElement('div'); d.className = 'off-fiche'; d.innerHTML = fiche(c); v.querySelector('.off-pied').remove(); g.parentNode.replaceWith(d); };
       g.src = HADRO_IMG + h[1].split('/').map(encodeURIComponent).join('/'); return;
     }
