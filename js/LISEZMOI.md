@@ -564,3 +564,6 @@ Points 648 à 653 (28 décembre 2026), `FORMAT_RAW` inchangé (champs facultatif
 Point 654 (28 décembre 2026), `FORMAT_RAW` inchangé (aucun champ).
 **654** : `chiffreRef` (`quantites-production.js`) : le chiffre à côté de l'océan, de l'oxygène, de la température et de Vénus a la taille de celui du NT ; l'icône ne change pas.
 Une carte enregistrée avant s'ouvre avec le nouveau chiffre : la largeur du calque est recalculée une fois au dessin, centre gardé (comme au point 165).
+
+Points 655 et 656 (28 décembre 2026), `FORMAT_RAW` inchangé.
+**655** : `misc/action` (« Pastille Action », actions supplémentaires pendant ce tour) ; à ne pas confondre avec `misc/arrow` (« Action », la flèche). **656** : `misc/opponent_pawn` (« Pion adversaire », « pour chaque adversaire »). Les deux : rubrique Divers, sans valeur au barème, reconnus à l'import (`IMPORT_ICONS`).

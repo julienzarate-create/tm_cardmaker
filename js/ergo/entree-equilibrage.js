@@ -89,7 +89,7 @@ function balItems0(l, ctx, opt) {
   }
   if (c === "globalparameters") { push(s, sgn * n, lab); return out; }
   if (c === "misc" && s === "delegate") { push("delegate", n, lab); return out; }
-  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals|generation|standard_projects|purification|red_cross|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
+  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals|generation|standard_projects|purification|action|opponent_pawn|red_cross|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
   push("other", 0, lab);
   return out;
 }

@@ -1,0 +1,18 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "action": [
+   238,
+   59
+  ],
+  "deux": "(Réalisez 2 actions supplémentaires pendant ce tour.)",
+  "parAdversaire": "(Gagnez 1 plante pour chaque adversaire.)",
+  "pion": [
+   89,
+   116
+  ],
+  "pionSeul": "",
+  "tout": "(Réalisez 2 actions supplémentaires pendant ce tour. Gagnez 1 plante pour chaque adversaire.)",
+  "une": "(Réalisez 1 action supplémentaire pendant ce tour.)"
+ }
+}
