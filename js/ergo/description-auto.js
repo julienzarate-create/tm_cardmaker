@@ -52,6 +52,7 @@ var MOTS_EN_PLUS = {
   chairman: ["Président", "Présidents", "de Président"], party_leader: ["chef de parti", "chefs de parti", "de chef de parti"],
   delegate: ["délégué", "délégués", "de délégué"], generation: ["génération", "générations", "de génération"],
   influence: ["point d’influence", "points d’influence", "d’influence"], standard_projects: ["projet standard", "projets standard", "de projet standard"],
+  card_green: ["carte verte", "cartes vertes", "de cartes vertes"], card_blue: ["carte bleue", "cartes bleues", "de cartes bleues"], card_red: ["carte rouge", "cartes rouges", "de cartes rouges"],   // point 650
   purification: ["projet standard Purification", "projets standards Purification", "de projet standard Purification"]
 };
 function motRes(s, c) {
@@ -521,10 +522,13 @@ function reqSentence() {
       return;
     }
     // Point 131 (habillage 8) : M€ dans l'encadré : « Nécessite d’avoir 10 M€ » (« … ou moins » en maximum).
+    // Point 652 : pièce négative = M€ perdus pendant la génération.
+    if (s === "megacredit" && mcPerdu(l)) { extra.push("Nécessite d’avoir perdu " + (isMax ? "" : "au moins ") + n + " M€" + (isMax ? " ou moins" : "") + " cette génération"); return; }
     if (s === "megacredit") { extra.push("Nécessite d’avoir " + n + " M€" + (isMax ? " ou moins" : "")); return; }
     if (s === "influence") { extra.push(isMax ? "Nécessite une influence de " + n + " ou moins" : "Nécessite une influence d’au moins " + n); return; }
     // Symboles Divers (croix rouge, bouclier, coches, échange) : dessin seulement, pas de phrase.
     if (typeof DIVERS_REQ !== "undefined" && DIVERS_REQ[s]) return;
+    if (/^card_(green|blue|red)$/.test(s)) { extra.push("Nécessite que vous ayez joué " + (isMax ? "au maximum " : "") + n + " " + motRes(s)[n > 1 ? 1 : 0]); return; }   // point 650
     // Session 8, point 255 : cartes en main (« Nécessite 10 cartes en main », « … ou moins »).
     if (s === "card" && !red) { extra.push("Nécessite " + n + (n > 1 ? " cartes" : " carte") + " en main" + (isMax ? " ou moins" : "")); return; }
     // Session 8, point 253 : NT comparé aux autres joueurs.
@@ -984,6 +988,8 @@ function rowText0(rw) {
       trig = "Après avoir payé le coût d’un projet standard" + (spr && /BREVETS/.test(spr.rule) ? ", sauf Vente de brevets" : "");
     } else if (s0 === "purification") {
       trig = "Après avoir payé le coût du projet standard Purification";   // point 629
+    } else if (/^card_(green|blue|red)$/.test(s0)) {
+      trig = (l0.obg ? "Lorsque n’importe quel joueur joue" : "Lorsque vous jouez") + " une " + motRes(s0)[0];   // point 650
     } else if (s0 === "generation") {
       // Session 4, point 128 : « Gen : » = au début de chaque génération ; « Génération N : » = au début de la génération N.
       trig = genValue(l0) ? "Au début de la génération " + genValue(l0) : "Au début de chaque génération";

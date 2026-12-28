@@ -13,6 +13,7 @@
    "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
+   "button.sm-aff « Affichage auto » (Affichage de la quantité : automatique (l’icône seule). Clic : forcer le chiffre.)",
    "button «  » (En jeu : compte les éléments de tous les joueurs (fond rouge))"
   ],
   "boiteProduction": [
@@ -103,7 +104,6 @@
    "button « ◀ » (Une de moins)",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
-   "button « Chiffre » (Une seule icône NT avec le chiffre dessus (comme sur les Préludes))",
    "button « − » (Perte : la ressource est retirée (signe moins))",
    "button « + » (Gain : signe plus devant l’icône)",
    "button «  » (Autre joueur (fond rouge))",

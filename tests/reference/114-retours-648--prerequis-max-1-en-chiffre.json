@@ -1,0 +1,36 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "auto": [
+   1,
+   "",
+   false,
+   "Affichage auto"
+  ],
+  "deux": [
+   2,
+   "chiffre",
+   true,
+   "En chiffre"
+  ],
+  "retourUn": [
+   1,
+   "chiffre",
+   true,
+   "En chiffre"
+  ],
+  "texte": "(Nécessite 1 badge Science ou moins.)",
+  "un": [
+   1,
+   "",
+   false,
+   "Affichage auto"
+  ],
+  "unChiffre": [
+   1,
+   "chiffre",
+   true,
+   "En chiffre"
+  ]
+ }
+}

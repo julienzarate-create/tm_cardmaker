@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": 12,
+  "corps": "",
+  "effet": [
+   "(Effet : Lorsque vous jouez une carte rouge, gagnez 1 acier.)"
+  ],
+  "prerequis": "(Nécessite que vous ayez joué 2 cartes vertes. Nécessite que vous ayez joué 1 carte bleue.)",
+  "rubrique": [
+   [
+    "Icône carte verte",
+    "custom_assets"
+   ],
+   [
+    "Icône carte bleue",
+    "custom_assets"
+   ],
+   [
+    "Icône carte rouge",
+    "custom_assets"
+   ]
+  ],
+  "taille": [
+   61,
+   78
+  ]
+ }
+}

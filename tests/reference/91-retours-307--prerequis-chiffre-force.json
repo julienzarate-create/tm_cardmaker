@@ -21,7 +21,7 @@
   },
   "sauve": "chiffre",
   "un": {
-   "bouton": null,
+   "bouton": "Affichage auto",
    "encadre": 168,
    "largeur": 52,
    "texte": "(Le nombre de tuiles Océan en jeu doit être de 1 ou moins.)"

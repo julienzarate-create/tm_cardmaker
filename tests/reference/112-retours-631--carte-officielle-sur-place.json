@@ -23,13 +23,15 @@
   },
   "Septem Tribus": {
    "cadre": null,
-   "texte": "✕ | Septem Tribus | Cette carte n’existe pas sur ensonc.com : elle ne peut pas être affichée. | 36 M€ de départ · Action : Gain 2 M€ for each party where you have at least 1 delegate. Vous commencez avec 36 M€. Lorsque vous réalisez une action, le badge Joker compte comme le badge de votre choix.",
+   "texte": "✕ | Septem Tribus | SEPTEM TRIBUS | 36 | 2 | / | Vous commencez avec 36 M€. Action : gagnez 2 M€ par parti où vous avez au moins 1 délégué. Lorsque vous réalisez une action, le badge Joker compte comme le badge de votre choix. | Turmoil · Corporation · Joker | Chercher une image | Carte non disponible sur ensonc.com ni hadronikle : fiche visuelle simplifiée.",
    "visible": false
   },
   "echap": null,
   "onglets": 1,
   "sources": [
-   "ensonc.com"
+   "ensonc.com",
+   "www.google.com",
+   "tm.hadronikle.com"
   ]
  }
 }

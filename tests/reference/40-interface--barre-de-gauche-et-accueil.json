@@ -1631,6 +1631,27 @@
    ],
    [
     "custom_assets",
+    "a#image:misc/card_green.sb-icon",
+    "Icône carte verte",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:misc/card_blue.sb-icon",
+    "Icône carte bleue",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:misc/card_red.sb-icon",
+    "Icône carte rouge",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
     "a#image:misc/swap_arrows.sb-icon",
     "Échange",
     "",

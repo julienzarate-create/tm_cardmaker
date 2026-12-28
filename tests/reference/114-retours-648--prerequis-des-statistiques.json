@@ -1,0 +1,15 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cassees": 0,
+  "debord": 0,
+  "tailles": [
+   "globalparameters/oxygen.png 1.00",
+   "globalparameters/temperature.png 1.00",
+   "globalparameters/venus.png 0.69",
+   "tags/science.png 0.97",
+   "tags/wild.png 0.97",
+   "tiles/ocean.png 1.00"
+  ]
+ }
+}
