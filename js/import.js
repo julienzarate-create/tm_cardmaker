@@ -41,8 +41,8 @@ var TAGS = catalog(['tags']).map(function (s) { return s.split('/')[1]; }).filte
 var ICONS = catalog(['tags', 'resources', 'tiles', 'globalparameters']);
 var BODY_ICONS = ICONS.concat(['misc/megacredit', 'misc/plus_minus', 'misc/milestone', 'misc/red_cross', 'misc/swap_arrows']);
 // Point 620 : éléments du site posés dans le corps d'une carte, proposés seulement à l'import d'une image (le générateur garde sa liste).
-var IMPORT_ICONS = BODY_ICONS.concat(['standard_projects', 'purification', 'action', 'opponent_pawn', 'generation', 'award', 'steal', 'effet_papillon', 'influence', 'delegate', 'chairman', 'party_leader',
-  'checkmark', 'circle_checkmark', 'shield', 'first_player'].map(function (s) { return 'misc/' + s; }), catalog(['parties']));
+var IMPORT_ICONS = BODY_ICONS.concat(['standard_projects', 'purification', 'action', 'opponent_pawn', 'research_phase', 'milestone_plate', 'generation', 'award', 'steal', 'effet_papillon', 'influence', 'delegate', 'chairman', 'party_leader',
+  'checkmark', 'circle_checkmark', 'shield', 'first_player'].map(function (s) { return 'misc/' + s; }), catalog(['parties']), ['custom_assets/cube_blanc']);   // points 674 à 676
 var SYMBOLS = ['-', '+', '/', ':', '*', '=', 'OR', 'arrow', 'X'];
 
 // ---------- Utilitaires ----------
@@ -230,7 +230,7 @@ function buildSchema(opts) {
   P.description = { type: 'object', additionalProperties: false, required: ['source', 'fr', 'box', 'align'],
     properties: { source: { type: 'string' }, fr: { type: 'string' }, box: nullable(boxSchema()), align: { type: 'string', enum: ['left', 'center', 'right'] } } };
   var item = P.body.items.properties.items.items;
-  item.required = item.required.concat(['box', 'productionBox']); item.properties.icon = { type: 'string', enum: IMPORT_ICONS.concat(['']) }; item.properties.box = nullable(boxSchema()); item.properties.productionBox = { type: 'integer' };   // point 526
+  item.required = item.required.concat(['box', 'productionBox', 'free']); item.properties.free = { type: 'boolean' }; item.properties.icon = { type: 'string', enum: IMPORT_ICONS.concat(['']) }; item.properties.box = nullable(boxSchema()); item.properties.productionBox = { type: 'integer' };   // point 526
   P.cardBox = boxSchema();
   // Points 547 et 567 : icônes sans équivalent dans le site, gardées à part (« Icônes à ajouter au site ») ; jamais posées sur la carte.
   // Points 85 et 86 (habillage 6) : toujours pas de champ « extensions » (icônes d'extension non lues).
@@ -249,6 +249,7 @@ var IMPORT_POSITIONS = [
   '- cardBox: the rectangle of the card in the image. When the image is a digital card file (the whole image is the card, even with a white margin around the coloured frame), use {0, 0, 1000, 1000}. On a photo, the edge of the card.',
   '- body items: box = the drawn item itself (the icon, the number, the symbol). null only if you really cannot locate it.',
   '- body items: productionBox = the number of the brown production box the item is drawn in: 1 for the first box of the card, 2 for the second one, and so on; 0 when the item is not in a brown box. Look at the brown background, not at the rows: ONE box often holds TWO visual rows (losses with a minus on the first row, gains on the second): then both rows are two body entries with the SAME productionBox number. Use a new number only for a brown rectangle that is really separate from the previous one.',
+  '- body items: free = true only for resources/card with a small yellow or orange plate « FREE » on its bottom edge (a card taken without paying); that plate is never an item of its own, never a M€ icon and never an unknown. The small tag of the top right corner stays in marker. false for every other item.',
   '- description.box: the whole block of rules text (null if there is none).',
   '- description.align: how the printed lines of the rules text are aligned: left (every line starts at the same x, e.g. text to the right of an icon or a production box), right, or center (lines centered on the same axis).',
   'EXPANSION ICONS: the small expansion / set icons printed along the LEFT EDGE of the card, a little below the middle (on preludes and corporations in the bottom-left corner), e.g. the Venus, Colonies, Turmoil or Prelude symbols, or the logo of a fan-made set: IGNORE them completely. They are NEVER tags (tags are only in the top-right corner) and never body icons; do not list them anywhere.',
@@ -623,6 +624,7 @@ function sanitize(f, opts) {
       if (!type || (type === 'number' && !value)) return;
       var o = { type: type, icon: type === 'icon' ? it.icon : '', value: type === 'symbol' && value.toUpperCase() === 'OR' ? 'OR' : value,
         otherPlayer: it.otherPlayer === true, marker: TAGS.indexOf(it.marker) >= 0 ? it.marker : '', production: it.production === true, yellowOutline: it.yellowOutline === true };
+      if (imp && it.free === true && o.icon === 'resources/card') o.free = true;   // point 677
       if (box) o.box = box;
       if (o.production && it.productionBox > 0) o.boite = Math.round(it.productionBox);   // point 526
       items.push(o);
@@ -847,11 +849,21 @@ function resumeLu(f) {
 function placeRows(rows, f) {
   var size = cardSize(templateKey(f)), moved = 0;
   rows.forEach(function (r) {
-    var o = null;
-    (r.row.items || []).forEach(function (it) { if (it.box) o = union(o, toCard(it.box, f, size)); });
-    if (!o) return;
-    var idsR = [];
+    var o = null, idsR = [];
     for (var n = r.a; n < r.b; n++) if (aLayers['dragdropdiv' + n]) idsR.push('dragdropdiv' + n);
+    (r.row.items || []).forEach(function (it) {
+      if (!it.box) return;
+      var c = toCard(it.box, f, size);
+      // Point 675 : un asset perso (Cube blanc) ne se range pas avec les icônes de la rangée : il va seul à sa place d'origine.
+      if (/^custom_assets\//.test(it.icon)) {
+        var k = idsR.findIndex(function (id) { var q = aLayers[id], b = q.type === 'block' && blockList[q.iNum]; return b && b.putUnder + '/' + b.src === it.icon; }); if (k < 0) return;
+        var a = aLayers[idsR.splice(k, 1)[0]]; a._auto = false; moved++;
+        a.x = Math.round(Math.max(24, Math.min(size.w - 24 - a.width, (c.x0 + c.x1 - a.width) / 2))); a.y = Math.round(Math.max(24, Math.min(size.h - 24 - a.height, (c.y0 + c.y1 - a.height) / 2)));
+        return;
+      }
+      o = union(o, c);
+    });
+    if (!o) return;
     if (!idsR.length) return;
     var bb = null;
     idsR.forEach(function (id) { bb = union(bb, layerRect(aLayers[id])); });

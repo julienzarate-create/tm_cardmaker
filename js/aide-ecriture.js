@@ -2064,7 +2064,7 @@ function useImage(it, opts) {
     c.getContext('2d').drawImage(im, 0, 0);
     // L'illustration précédente, quelle qu'elle soit (générée, déposée, celle de la carte d'origine), est remplacée, jamais empilée (E4, 248).
     E.retirerIllustrations();
-    if (remplace && !remplace._isReference && !remplace._hzLogo) Object.keys(aLayers).forEach(function (id) { if (aLayers[id] === remplace) E.removeLayer(id); });
+    if (remplace && !remplace._isReference && !remplace._hzLogo && !remplace._logo) Object.keys(aLayers).forEach(function (id) { if (aLayers[id] === remplace) E.removeLayer(id); });
     var tpl = E.templateName();
     // Point 111 : l'image remplit toute la zone blanche. Point 129 : l'image reste ENTIÈRE (le cadre cache ce qui dépasse).
     var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'entiere');

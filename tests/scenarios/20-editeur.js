@@ -513,8 +513,8 @@ const S = [
     await T.demarrer('green_normal');
     const dt = new DataTransfer(); dt.items.add(await fichier(1536, 1024, '#2050c0'));
     const cv = document.getElementById('cmcanvas'), r = cv.getBoundingClientRect();
-    cv.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt, clientX: r.left + 50, clientY: r.top + 50 }));
-    cv.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt, clientX: r.left + 50, clientY: r.top + 50 }));
+    cv.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt, clientX: r.left + r.width / 2, clientY: r.top + r.height * 0.35 }));
+    cv.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt, clientX: r.left + r.width / 2, clientY: r.top + r.height * 0.35 }));
     await attendre('illustration déposée'); await T.pause(50);
     const l1 = TMErgo.artLayer(), depose = [l1.filename, l1.x, l1.y, l1.width, l1.height, l1.sx, l1.sy, l1.swidth, l1.sheight, TMErgo.artDpi(l1), TMErgo.dpiNiveau(TMErgo.artDpi(l1)).mot];
     // Zoom ×3 : l'image devient floue à l'impression.

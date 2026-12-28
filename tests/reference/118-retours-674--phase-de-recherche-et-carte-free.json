@@ -1,0 +1,112 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bouton": "FREE",
+  "boutonPlante": false,
+  "deux": {
+   "cost": "10",
+   "description": "",
+   "effects": [
+    "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement 2 cartes.)"
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_mid_top",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  },
+  "event": {
+   "cost": "10",
+   "description": "",
+   "effects": [
+    "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes Événements en les révélant aux autres joueurs.)"
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_big_top",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  },
+  "free": {
+   "cost": "10",
+   "description": "",
+   "effects": [
+    "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement 1 carte.)"
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_mid_top",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  },
+  "jovian": {
+   "cost": "10",
+   "description": "",
+   "effects": [
+    "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes avec un badge Jovien en les révélant aux autres joueurs.)"
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_big_top",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  },
+  "notag": {
+   "cost": "10",
+   "description": "",
+   "effects": [
+    "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes sans badge en les révélant aux autres joueurs.)"
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_big_top",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  },
+  "pastille": [
+   215,
+   70
+  ],
+  "plusLarge": true,
+  "remis": true,
+  "retire": true,
+  "sansFree": {
+   "cost": "10",
+   "description": "",
+   "effects": [
+    "(Effet : Lors de la phase de recherche, piochez 1 carte.)"
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_mid_top",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  },
+  "science": {
+   "cost": "10",
+   "description": "",
+   "effects": [
+    "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes avec un badge Science en les révélant aux autres joueurs.)"
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_big_top",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

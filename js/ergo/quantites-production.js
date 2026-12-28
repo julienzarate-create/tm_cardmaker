@@ -216,8 +216,35 @@ function adjOn(a, b, top) {
   return !!top && !magnetOff() && src(a) !== "trade" && src(b) !== "trade";
 }
 function subList(l) { var sm = l._sm || {}, a = [sm.sub, sm.sub2].filter(Boolean); if (a.length > 1 && a[1] === "event") a.reverse(); return a; }
+// Point 677 (28 décembre 2026) : bandeau « FREE » (carte acquise sans la payer) en bas à droite de l'icône Carte, sous le badge éventuel.
+// Champ facultatif _sm.free, lu seulement sur l'icône Carte du corps ou d'une rangée action / effet ; absent = carte normale.
+function freeOk(l) { return !!l && l.type === "block" && cardInHand(l) && !l._inReq && !l._inVP && !boxOf(l); }
+function carteFree(l) { return !!(l && l._sm && l._sm.free && freeOk(l)); }
+function drawFree(ctx, x, y, w, h) {
+  var t = Math.max(1, h * 0.055), c = h * 0.24;
+  function octo(m) {
+    var a = x + m, b = y + m, e = x + w - m, f = y + h - m, k = c - m * 0.4;
+    ctx.beginPath(); ctx.moveTo(a + k, b); ctx.lineTo(e - k, b); ctx.lineTo(e, b + k); ctx.lineTo(e, f - k); ctx.lineTo(e - k, f); ctx.lineTo(a + k, f); ctx.lineTo(a, f - k); ctx.lineTo(a, b + k); ctx.closePath();
+  }
+  ctx.save(); ctx.lineJoin = "round";
+  octo(0); ctx.fillStyle = "#4a2a10"; ctx.fill();
+  var g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#ffd21f"); g.addColorStop(0.5, "#fbb018"); g.addColorStop(1, "#ee8a12");
+  octo(t); ctx.fillStyle = g; ctx.fill();
+  g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#ffe81a"); g.addColorStop(1, "#fdb913");
+  ctx.fillStyle = g; ctx.fillRect(x + w * 0.09, y + h * 0.22, w * 0.82, h * 0.56);
+  // Les deux petites encoches de la plaque, en haut et en bas, comme sur la pièce M€.
+  ctx.lineWidth = Math.max(1, h * 0.035); ctx.strokeStyle = "#fff6a0";
+  ctx.beginPath(); ctx.moveTo(x + w * 0.3, y + t * 1.4); ctx.lineTo(x + w * 0.34, y + h * 0.16); ctx.lineTo(x + w * 0.66, y + h * 0.16); ctx.lineTo(x + w * 0.7, y + t * 1.4); ctx.stroke();
+  ctx.strokeStyle = "#a8480c";
+  ctx.beginPath(); ctx.moveTo(x + w * 0.3, y + h - t * 1.4); ctx.lineTo(x + w * 0.34, y + h * 0.84); ctx.lineTo(x + w * 0.66, y + h * 0.84); ctx.lineTo(x + w * 0.7, y + h - t * 1.4); ctx.stroke();
+  var fs = h * 0.6; while (fs > 5 && protoW("FREE", fs) > w * 0.82) fs -= 0.5;
+  ctx.font = "normal normal " + Math.round(fs) + "px Prototype"; ctx.fillStyle = "#000000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("FREE", x + w / 2, y + h / 2 + fs * 0.06);
+  ctx.restore();
+}
 function subParts(l, x, iw, h) {
   var sm = l._sm || {}, out = [], isT = cat(l) === "tiles";
+  if (carteFree(l)) { var fw = iw * 0.76, fh = fw * 0.74; out.push({ k: "free", x: x + iw * 0.55, w: fw, y: h * 1.06 - fh, h: fh }); }
   // Session 8, point 250 : le rond de la « Ressource standard » dépasse à droite ; la rangée lui garde sa place.
   if (src(l) === "wild_standard") out.push({ k: "pad", x: x + iw, w: iw * WILD_STD_K * 0.9 });
   if (sm.cost && src(l) === "card") {
@@ -377,8 +404,8 @@ function smParts0(l, h) {
     // Après un « / » : badges / ressources identiques superposés, chacun décalé des 2/3 de sa largeur (Solar Probe, points 28 et 48).
     var step = sm.ov && n > 1 && !l.obg ? -iw / 3 : gap;
     // Session 6, point 187 : avec un badge en coin, les icônes s'écartent juste assez pour que le badge ne morde pas la voisine.
-    if (n > 1 && step > 0 && (subList(l).length || sm.cost || src(l) === "wild_standard")) {
-      var ovh = 0; subParts(l, 0, iw, h).forEach(function (p0) { if (p0.k === "sub" || p0.k === "subslash" || p0.k === "pad") ovh = Math.max(ovh, p0.x + p0.w - iw); });
+    if (n > 1 && step > 0 && (subList(l).length || sm.cost || carteFree(l) || src(l) === "wild_standard")) {
+      var ovh = 0; subParts(l, 0, iw, h).forEach(function (p0) { if (p0.k === "sub" || p0.k === "free" || p0.k === "subslash" || p0.k === "pad") ovh = Math.max(ovh, p0.x + p0.w - iw); });
       if (ovh > 0) step = Math.max(step, ovh + gap * 0.5);
     }
     for (var i = 0; i < n; i++) { if (i) x += step; parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw; }
@@ -389,7 +416,7 @@ function smParts0(l, h) {
     if (ip) { var xf = h * 0.55, xw1 = protoW("X", xf); parts.push({ k: "txt", s: "X", x: ip.x + (ip.w - xw1) / 2, w: xw1, size: xf }); }
   }
   // Le symbole officiel dépasse à droite de l'icône : la rangée lui garde sa place.
-  var mr = x; parts.forEach(function (p) { if (p.k === "sub" || p.k === "pad") mr = Math.max(mr, p.x + p.w); });
+  var mr = x; parts.forEach(function (p) { if (p.k === "sub" || p.k === "free" || p.k === "pad") mr = Math.max(mr, p.x + p.w); });
   return { w: mr, parts: parts };
 }
 // Point 195 (habillage 15) : affichage d'une quantité forcé par icône (_sm.aff, champ FACULTATIF du RAW) :
@@ -439,7 +466,7 @@ function needsSmartDraw(l) {
   if (!l || !l._sm) return false;
   if (maxOf(l)) return true;   // point 298
   var sm = l._sm;
-  return smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || src(l) === "wild_standard" || !!(sm.trRef && l._inReq) || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || affChiffre(l, smCount(l)) || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
+  return smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || src(l) === "wild_standard" || !!(sm.trRef && l._inReq) || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || affChiffre(l, smCount(l)) || !!sm.sub || !!sm.sub2 || !!sm.cost || carteFree(l) || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
 }
 E.ownsObg = function (l) { return needsSmartDraw(l); };
 // Symbole dessiné sur une icône (point 29) : badge, carte bleue, carte avec prérequis, sans badge, flotteur, badge différent.
@@ -530,6 +557,7 @@ E.drawSmart = function (ctx, l, img) {
     ctx.save();
     if (p.k === "gen") { drawGenPill(ctx, x, y0, w, hh, p.s, p.inReq ? REQ_FS : 0); ctx.restore(); return; }
     if (p.k === "pad") { ctx.restore(); return; }
+    if (p.k === "free") { drawFree(ctx, x, y0 + p.y * s, w, p.h * s); ctx.restore(); return; }   // point 677
     if (p.k === "trref") { drawTrRef(ctx, p.s, x, y0, w, hh); ctx.restore(); return; }
     if (p.k === "img") {
       var iy = p.y !== undefined ? y0 + p.y * s : y0, ih = p.h !== undefined ? p.h * s : hh;   // point 217 : icônes empilées
@@ -1577,6 +1605,8 @@ E.updateStepper = function () {
     // Symbole sur l'icône (points 29 et 30) : cartes (badge, carte bleue…, coût minimal) et tuiles Cité (badge Espace).
     var subOk = !l._inReq && !l._inVP && (src(l) === "card" || src(l) === "city" || src(l) === "empty" || (cat(l) === "resources" && SM_COIN[src(l)]));
     if (subOk) btn("◉", "Symbole sur l’icône", function () { el._subOpen = !el._subOpen; el._key = ""; E.updateStepper(); }, !!(l._sm && (l._sm.sub || l._sm.cost)) || el._subOpen);
+    // Point 677 : carte acquise sans la payer (« FREE »), avec ou sans badge.
+    if (freeOk(l)) btn("FREE", carteFree(l) ? "Retirer le bandeau « FREE »" : "Carte gratuite : bandeau « FREE » en bas de l’icône (carte acquise sans la payer)", function () { E.setSm(id, "free", !carteFree(l)); }, carteFree(l)).classList.add("sm-free");
     // Deux tuiles collées = adjacence (HydroSol, Martian Natural Mechanics), points 61 et 64.
     var adjAct = !!(l._sm && (l._sm.adj === true || (l._sm.adj !== false && topRowOf(l) && !magnetOff())));
     if (canSmart(l) && cat(l) === "tiles" && !inBoxOrReq && !l._inVP) btn("⬡⬡", "Collée à la tuile de gauche (adjacente)", function () { E.setSm(id, "adj", !adjAct); }, adjAct);

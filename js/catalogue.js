@@ -247,6 +247,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"effect", fr:"Effet (fond)"},
   {putUnder:"misc", src:"plus_minus", fr:"Plus ou moins", ia:"symbole ± (plus ou moins), suivi de son chiffre", qte:1, defW:44, defH:55},
   {putUnder:"misc", src:"milestone", fr:"Objectif", bareme:"milestone", ia:"Objectif (médaille dorée sur une barre, avec « TM »)", defW:230, defH:93},
+  {putUnder:"misc", src:"milestone_plate", fr:"Plaque Objectif", bareme:"milestone", ia:"plaque rectangulaire orange à bord rouge « MILESTONE » / « OBJECTIF » (valider un objectif)", defW:209, defH:46},   // point 676 : mêmes textes que « Objectif »
   {putUnder:"misc", src:"equals", fr:"Égal", ia:"signe égal « = »", defW:46, defH:30},
   {putUnder:"misc", src:"or", fr:"OU", ia:"mot « OU » entre deux lignes ou deux icônes", defW:73, defH:46},   // point 196 (habillage 15) : 120 % de l’ancienne taille (61 × 38)
   {putUnder:"misc", src:"steal", fr:"Volez", mot:["vol","vols"], ia:"mot « VOLEZ » en lettres noires avant un montant (voler des ressources à un autre joueur)", defW:272, defH:72},   // point 78 : l’ancien rendu à 179 % devient la taille native (100 %)
@@ -254,6 +255,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"standard_projects", fr:"Projets standards", ia:"pastille orange arrondie « PROJETS STANDARDS » (déclencheur : après avoir payé un projet standard)", seul:1, defW:176, defH:82},
   {putUnder:"misc", src:"purification", fr:"Purification", ia:"pastille orange arrondie « PURIFICATION » (le projet standard Purification)", seul:1, defW:176, defH:60},   // point 629
   {putUnder:"misc", src:"action", fr:"Pastille Action", ia:"pastille orange arrondie avec le seul mot « Action » (« +2 [Action] » : actions supplémentaires pendant ce tour ; à ne pas confondre avec « PROJETS STANDARDS » ni avec la flèche rouge d’action)", qte:1, defW:278, defH:69},   // point 655
+  {putUnder:"misc", src:"research_phase", fr:"Pastille Phase de recherche", ia:"pastille ROUGE arrondie à bord gris « RESEARCH PHASE » / « Phase de recherche » (début de génération, quand on reçoit 4 cartes ; à ne pas confondre avec « PROJETS STANDARDS », orange)", seul:1, defW:252, defH:82},   // point 674
   {putUnder:"misc", src:"generation", fr:"Génération", ia:"pastille orange arrondie « Génération » ou « Gen N » (à chaque génération / à la génération N)", qte:1, req:1, defW:210, defH:70},
   // Session 8, point 248 : symboles du jeu en ligne officiel (bouclier, premier joueur en français, coches).
   {putUnder:"misc", src:"opponent_pawn", fr:"Pion adversaire", ia:"pion d’un adversaire : silhouette noire (tête ronde, corps carré) à contour rouge ; souvent après un « / » ou un « + » : par adversaire (à ne pas confondre avec le Délégué, blanc)", qte:1, defW:105, defH:137},   // point 656
@@ -290,6 +292,7 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"cube_bronze", text:"Cube Bronze", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_or", text:"Cube Or", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_argent_metal", text:"Cube Argent", caW:100, caH:95},
+  {putUnder:"custom_assets", src:"cube_blanc", text:"Cube blanc", ia:"carré blanc en relief à bord gris foncé, sans symbole (cube marqueur d’un joueur)", caW:78, caH:78},   // point 675
   {putUnder:"custom_assets", src:"cube_argent", text:"Cube transparent", caW:100, caH:100},
   // Habillage 14 (point 193) : remplacé par la tuile « Dôme » (tiles/sp_dome) des Tuiles spéciales, pas de doublon. Clé gardée, cachée.
   {putUnder:"custom_assets", src:"dome1", text:"Dôme", caW:130, caH:130, hidden:true},

@@ -711,7 +711,7 @@ function fitAllGradients() {
 // derrière le cadre, même après un changement de modèle (le nouveau cadre était posé dessous et l'image passait devant).
 function isArtImage(l, win) {
   if (!isImage(l)) return false;
-  if (l._isReference || l._hzLogo || l._inconnu) return false;
+  if (l._isReference || l._hzLogo || l._logo || l._inconnu) return false;
   // Point 248 : le nom suffit. L'illustration d'une carte importée n'était reconnue qu'à sa place : après un changement de modèle
   // (fenêtre plus basse), elle passait devant le cadre et les illustrations proposées se glissaient dessous.
   if (l._art || /^illustration (générée|importée|déposée|de la carte d.origine)$/.test(l.filename || "")) return true;

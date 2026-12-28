@@ -575,3 +575,9 @@ carte, propositions de l'optimisation comprises (`TMOptim.montres`) : filtré su
 contenu à ce moment-là ; s'il change, la boîte redevient automatique. **659** : `E.reqLargeur`, `poigneeLargeur`, poignée « e » ; double-clic dans le prérequis = encadré sélectionné ; simple clic = écriture, après 260 ms.
 **663, 664, 666, 671** : phrases (`description-auto.js`). `oceanRetireForce` = retrait imposé par la carte ; `oceanRetire` reste pour un coût d'action.
 **673** : `E.espacer` (`optimiser-place.js`) = « Espacement harmonieux », dernière disposition des flèches ◀ ▶ : `HMODES` 5 (`harmo`), ou `_placeH` sur une carte optimisée (`_placeN` ne la compte pas).
+
+Points 674 à 678 (28 décembre 2026), `FORMAT_RAW` inchangé (champs facultatifs).
+**674** : `misc/research_phase` (« Pastille Phase de recherche », rouge, sans quantité) ; à gauche des deux-points = « Lors de la phase de recherche, … ». **675** : `custom_assets/cube_blanc` (« Cube blanc ») ; `cube_argent` reste le « Cube transparent ».
+**676** : `misc/milestone_plate` (« Plaque Objectif ») : mêmes phrases et même ligne du barème que `misc/milestone` (toute phrase changée pour l'un vaut pour l'autre).
+**677** : `_sm.free` sur `resources/card` (`carteFree`, bouton « FREE » de la barre) = bandeau dessiné par `drawFree` ; phrase dans `carteGratuite` ; lu à l'import (champ `free` d'une icône). Ignoré dans une boîte, l'encadré de prérequis et la pastille PV.
+**678** : image glissée hors de la zone du dessin (carte ou espace autour) = `E.ajouterLogo`, calque marqué `_logo` au-dessus du cadre. `artLayer`, `isArtImage` et l'Atelier l'ignorent : il n'est jamais retiré ni recadré avec l'illustration. Dans la zone du dessin, ou collée (Ctrl+V) : l'illustration, comme avant.

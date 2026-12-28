@@ -19,7 +19,7 @@ function artLayer() {
   for (var i = 0; i < list.length; i++) {
     var l = L(list[i]);
     if (isFrame(l)) break;
-    if (!isImage(l) || l._hzLogo || l._inconnu || l._isReference || Number(l.alpha) === 0) continue;
+    if (!isImage(l) || l._hzLogo || l._logo || l._inconnu || l._isReference || Number(l.alpha) === 0) continue;
     if (/^custom_assets\/corporation\/fond-\d\.jpg$/.test(l.filename || "")) continue;
     if (l.x >= win[2] || l.y >= win[3] || l.x + l.width <= win[0] || l.y + l.height <= win[1]) continue;
     out = l;
@@ -54,6 +54,13 @@ E.drawArtInfo = function (ctx) {
   var win = artWin(); if (!win) return;
   if (_artDropOn) {
     // Point 138 : la zone du dessin s'allume pendant qu'on glisse une image au-dessus de la carte.
+    if (_artDropOn === "logo") {   // point 678 : hors de la zone du dessin, l'image s'ajoute sans rien remplacer
+      var cw = ctx.canvas.width, ch = ctx.canvas.height;
+      ctx.save(); ctx.strokeStyle = "rgba(26,143,60,0.95)"; ctx.lineWidth = 8; ctx.setLineDash([12, 8]); ctx.strokeRect(6, 6, cw - 12, ch - 12);
+      ctx.setLineDash([]); ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.shadowColor = "#000"; ctx.shadowBlur = 8;
+      ctx.fillText("Lâcher ici : l’image s’ajoute (logo),", cw / 2, (win[1] + win[3]) / 2 - 18); ctx.fillText("l’illustration reste", cw / 2, (win[1] + win[3]) / 2 + 18);
+      ctx.restore(); return;
+    }
     ctx.save();
     ctx.fillStyle = "rgba(60,150,255,0.28)"; ctx.fillRect(win[0], win[1], win[2] - win[0], win[3] - win[1]);
     ctx.strokeStyle = "rgba(30,120,255,0.95)"; ctx.lineWidth = 5; ctx.setLineDash([12, 8]);
@@ -100,7 +107,7 @@ function imageFile(list) {
   for (var i = 0; list && i < list.length; i++) { var f = list[i]; if (f && /^image\//.test(f.type || "")) return f; }
   return null;
 }
-function artFromFile(file) {
+function lireImage(file, suite) {
   if (!file || !cardOpen()) return false;
   var reader = new FileReader();
   reader.onload = function () {
@@ -108,7 +115,7 @@ function artFromFile(file) {
     im.onload = function () {
       var c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
       c.getContext("2d").drawImage(im, 0, 0);
-      E.useArtCanvas(c, ART_DROP_NAME);
+      suite(c);
     };
     im.onerror = function () { toast("Image illisible."); };
     im.src = reader.result;
@@ -116,6 +123,19 @@ function artFromFile(file) {
   reader.readAsDataURL(file);
   return true;
 }
+function artFromFile(file) { return lireImage(file, function (c) { E.useArtCanvas(c, ART_DROP_NAME); }); }
+// Point 678 (28 décembre 2026) : image glissée HORS de la zone du dessin = un logo posé en plus, là où on le lâche, au-dessus du cadre.
+// Champ facultatif `_logo` du calque : jamais pris pour l'illustration, donc jamais retiré ni recadré quand elle change.
+var LOGO_MAX = 170, LOGO_BORD = 75;   // LOGO_BORD : marge blanche autour de la carte, un logo lâché à côté est ramené dessus
+E.ajouterLogo = function (c, name, x, y) {
+  if (!window.TMImport || !TMImport.addImageLayer || !c.width || !c.height) return null;
+  var cv = $("cmcanvas"), k = Math.min(1, LOGO_MAX / Math.max(c.width, c.height)), w = Math.max(4, Math.round(c.width * k)), h = Math.max(4, Math.round(c.height * k));
+  var id = TMImport.addImageLayer(c, name || "logo", { x: Math.max(LOGO_BORD, Math.min(cv.width - LOGO_BORD - w, x - w / 2)), y: Math.max(LOGO_BORD, Math.min(cv.height - LOGO_BORD - h, y - h / 2)), w: w, h: h }, true);
+  L(id)._logo = true; L(id).lockedRatio = true;
+  deselectAll(); selectId(id); drawProject(); saveToHistory();
+  toast("Image ajoutée, l’illustration n’a pas changé. Déplace-la ou agrandis-la ; Ctrl+Z pour annuler.");
+  return id;
+};
 // L'illustration précédente est remplacée, pas empilée ; Ctrl+Z la fait revenir.
 E.useArtCanvas = function (c, name) {
   if (!window.TMImport || !TMImport.placeArt) return null;
@@ -135,7 +155,7 @@ E.useArtCanvas = function (c, name) {
 };
 E.artFromFile = artFromFile;
 (function () {
-  var c = $("cmcanvas"); if (!c) return;
+  var c = $("cmcanvas"), zone = $("canvas-area") || c; if (!c) return;
   // Point 160 (14 décembre) : un glisser parti du SITE (icône de la colonne de gauche, ligne de calque…) peut porter
   // « Files » chez certains navigateurs (image glissée) : il n'est jamais pris pour une image de l'ordinateur.
   var interne = false;
@@ -146,17 +166,22 @@ E.artFromFile = artFromFile;
     var t = e.dataTransfer && e.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, "Files") >= 0;
   }
   function allume(v) { if (_artDropOn === v) return; _artDropOn = v; drawProject(); }
-  c.addEventListener("dragover", function (e) {
-    if (!fichiers(e) || !cardOpen()) return;
-    e.preventDefault(); e.dataTransfer.dropEffect = "copy"; allume(true);
+  function point(e) { var r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * c.width / r.width, y: (e.clientY - r.top) * c.height / r.height }; }
+  // Zone du dessin = l'illustration ; ailleurs sur la carte ou à côté d'elle = un logo en plus (point 678).
+  function surDessin(p) { var w = artWin(); return !!w && p.x >= w[0] && p.x <= w[2] && p.y >= w[1] && p.y <= w[3]; }
+  zone.addEventListener("dragover", function (e) {
+    if (!fichiers(e) || !cardOpen() || (e.defaultPrevented && e.target !== c)) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = "copy"; allume(surDessin(point(e)) ? "dessin" : "logo");
   });
-  c.addEventListener("dragleave", function () { allume(false); });
-  c.addEventListener("drop", function (e) {
-    if (!fichiers(e)) return;
+  zone.addEventListener("dragleave", function (e) { if (!zone.contains(e.relatedTarget)) allume(false); });
+  zone.addEventListener("drop", function (e) {
+    if (!fichiers(e) || (e.defaultPrevented && e.target !== c)) return;
     e.preventDefault(); allume(false);
     var f = imageFile(e.dataTransfer.files);
     if (!f) { toast("Ce fichier n’est pas une image."); return; }
-    artFromFile(f);
+    var p = point(e);
+    if (surDessin(p)) artFromFile(f);
+    else lireImage(f, function (cv) { E.ajouterLogo(cv, f.name, p.x, p.y); });
   });
   // Ctrl+V : une image dans le presse-papiers devient l'illustration ; sinon, le calque copié est collé comme avant.
   document.addEventListener("paste", function (e) {

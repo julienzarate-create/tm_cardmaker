@@ -1,0 +1,946 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": {
+   "calques": [
+    {
+     "calque": {
+      "_t28": 1,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/blue_big_top",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Bleue Grand haut",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Bleue Grand haut"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv2",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv3",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_ajustCadre": true,
+      "_titleH": 50,
+      "color": "#000000",
+      "data": "VOL DE BREVETS",
+      "font": "Prototype",
+      "height": 50,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 221
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 849
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Validez un objectif, même si les 3 sont déjà validés.)",
+      "_autoText": "(Validez un objectif, même si les 3 sont déjà validés.)",
+      "_evit": -12,
+      "_evitBord": -4,
+      "color": "#000000",
+      "data": "(Validez un objectif, même si les 3 sont déjà validés.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 464,
+      "x": 282,
+      "y": 895
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_autoText": "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes avec un badge Science en les révélant aux autres joueurs.)",
+      "_evit": -12,
+      "_evitBord": -4,
+      "color": "#000000",
+      "data": "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes avec un badge Science en les révélant aux autres joueurs.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 413,
+      "y": 410
+     },
+     "id": "dragdropdiv7",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1007
+     },
+     "id": "dragdropdiv8",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1035
+     },
+     "id": "dragdropdiv9",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Colon",
+      "_uid": "umxj3ei32931ez",
+      "element": "misc/colon",
+      "height": 47,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 9,
+      "x": 470,
+      "y": 306
+     },
+     "id": "dragdropdiv10",
+     "nom": "Deux-points"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 3.0697674418604652,
+      "_auto": false,
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "L"
+      },
+      "element": "misc/research_phase",
+      "height": 70,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 215,
+      "x": 238,
+      "y": 295
+     },
+     "id": "dragdropdiv11",
+     "nom": "Pastille Phase de recherche"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Card",
+      "_ar": 0.698744769874477,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_resSrc": "card",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "free": true,
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos",
+       "sub": "science"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "R"
+      },
+      "element": "resources/card",
+      "height": 103,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 94,
+      "x": 496,
+      "y": 278
+     },
+     "id": "dragdropdiv12",
+     "nom": "Carte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_auto": true,
+      "_ax": 82,
+      "_ay": 874,
+      "_defH": 39,
+      "_defW": 178,
+      "element": "misc/milestone_plate",
+      "height": 39,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 178,
+      "x": 82,
+      "y": 874
+     },
+     "id": "dragdropdiv13",
+     "nom": "Plaque Objectif"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "element": "custom_assets/cube_blanc",
+      "height": 78,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 78,
+      "x": 374,
+      "y": 524
+     },
+     "id": "dragdropdiv14",
+     "nom": "Cube blanc"
+    },
+    {
+     "calque": {
+      "_logo": true,
+      "alpha": 100,
+      "filename": "logo.png",
+      "height": 120,
+      "iNum": 1,
+      "lockedRatio": true,
+      "params": "allimages clipimages",
+      "sheight": 120,
+      "swidth": 120,
+      "sx": 0,
+      "sy": 0,
+      "type": "embedded",
+      "width": 120,
+      "x": 590,
+      "y": 640
+     },
+     "id": "dragdropdiv15",
+     "nom": "embed1"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
+     "cost": 14,
+     "count": 0,
+     "ecart": 4,
+     "gain": 8,
+     "gain1": 2.5,
+     "gainNeeded": 1.4210526315789473,
+     "gainUses": 10,
+     "gained": 18,
+     "headline": "Avec 4 utilisations : valeur 17 M€ · prix réel 13 M€ · écart +4 M€. Rentable au bout de 3 utilisations.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 8 M€",
+       "id": "dragdropdiv13",
+       "key": "milestone",
+       "label": "1 objectif",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 8,
+       "unknown": false,
+       "v": 8,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "engine",
+     "net": 4.099999999999998,
+     "netMinus": -0.6500000000000004,
+     "netPlus": 8.849999999999998,
+     "paid": 13,
+     "price": 13,
+     "redBig": 0.9,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "target": [
+      2,
+      4,
+      6
+     ],
+     "uncounted": [],
+     "unknown": [],
+     "uses": 4,
+     "usesDef": 4,
+     "usesRange": false,
+     "usesTest": false,
+     "value": 17.099999999999998,
+     "valueRaw": 18,
+     "variance": true,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5,
+     "x": 3
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv3",
+      "engine": {
+       "confident": true,
+       "gain": 2.5,
+       "keys": [
+        "card_targeted"
+       ],
+       "kind": "effect",
+       "label": "effet : 1 carte avec un badge Science",
+       "reasoning": "",
+       "uses": 4
+      },
+      "items": [
+       {
+        "id": "dragdropdiv13",
+        "key": "milestone",
+        "label": "1 objectif",
+        "qty": 1
+       }
+      ],
+      "kind": "active",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
+    "effects": [
+     "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes avec un badge Science en les révélant aux autres joueurs.)"
+    ],
+    "flavor": "",
+    "flavorId": "dragdropdiv9",
+    "kind": "active",
+    "tags": [],
+    "template": "blue_big_top",
+    "title": "VOL DE BREVETS",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "numero": {
+   "caseDuNumero": "",
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_VolDeBrevets"
+  },
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "_t28": 1,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/blue_big_top",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Bleue Grand haut",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Bleue Grand haut"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv2",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv3",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_ajustCadre": true,
+      "_titleH": 50,
+      "color": "#000000",
+      "data": "VOL DE BREVETS",
+      "font": "Prototype",
+      "height": 50,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 221
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 849
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Validez un objectif, même si les 3 sont déjà validés.)",
+      "_autoText": "(Validez un objectif, même si les 3 sont déjà validés.)",
+      "_evit": -12,
+      "_evitBord": -4,
+      "color": "#000000",
+      "data": "(Validez un objectif, même si les 3 sont déjà validés.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 464,
+      "x": 282,
+      "y": 895
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_autoText": "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes avec un badge Science en les révélant aux autres joueurs.)",
+      "_evit": -12,
+      "_evitBord": -4,
+      "color": "#000000",
+      "data": "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes avec un badge Science en les révélant aux autres joueurs.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 413,
+      "y": 410
+     },
+     "id": "dragdropdiv7",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1007
+     },
+     "id": "dragdropdiv8",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1035
+     },
+     "id": "dragdropdiv9",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Colon",
+      "_uid": "umxj3ei32931ez",
+      "element": "misc/colon",
+      "height": 47,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 9,
+      "x": 470,
+      "y": 306
+     },
+     "id": "dragdropdiv10",
+     "nom": "Deux-points"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 3.0697674418604652,
+      "_auto": false,
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "L"
+      },
+      "element": "misc/research_phase",
+      "height": 70,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 215,
+      "x": 238,
+      "y": 295
+     },
+     "id": "dragdropdiv11",
+     "nom": "Pastille Phase de recherche"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Card",
+      "_ar": 0.698744769874477,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_resSrc": "card",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "free": true,
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos",
+       "sub": "science"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "R"
+      },
+      "element": "resources/card",
+      "height": 103,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 94,
+      "x": 496,
+      "y": 278
+     },
+     "id": "dragdropdiv12",
+     "nom": "Carte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_auto": true,
+      "_ax": 82,
+      "_ay": 874,
+      "_defH": 39,
+      "_defW": 178,
+      "element": "misc/milestone_plate",
+      "height": 39,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 178,
+      "x": 82,
+      "y": 874
+     },
+     "id": "dragdropdiv13",
+     "nom": "Plaque Objectif"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "element": "custom_assets/cube_blanc",
+      "height": 78,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 78,
+      "x": 374,
+      "y": 524
+     },
+     "id": "dragdropdiv14",
+     "nom": "Cube blanc"
+    },
+    {
+     "calque": {
+      "_logo": true,
+      "alpha": 100,
+      "filename": "logo.png",
+      "height": 120,
+      "iNum": 0,
+      "lockedRatio": true,
+      "params": "allimages clipimages",
+      "sheight": 120,
+      "swidth": 120,
+      "sx": 0,
+      "sy": 0,
+      "type": "embedded",
+      "width": 120,
+      "x": 590,
+      "y": 640
+     },
+     "id": "dragdropdiv15",
+     "nom": "embed0"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "big": 0.05,
+     "bigPerso": false,
+     "bigTier": "b10",
+     "cost": 14,
+     "count": 0,
+     "ecart": 4,
+     "gain": 8,
+     "gain1": 2.5,
+     "gainNeeded": 1.4210526315789473,
+     "gainUses": 10,
+     "gained": 18,
+     "headline": "Avec 4 utilisations : valeur 17 M€ · prix réel 13 M€ · écart +4 M€. Rentable au bout de 3 utilisations.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 8 M€",
+       "id": "dragdropdiv13",
+       "key": "milestone",
+       "label": "1 objectif",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 8,
+       "unknown": false,
+       "v": 8,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "engine",
+     "net": 4.099999999999998,
+     "netMinus": -0.6500000000000004,
+     "netPlus": 8.849999999999998,
+     "paid": 13,
+     "price": 13,
+     "redBig": 0.9,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "target": [
+      2,
+      4,
+      6
+     ],
+     "uncounted": [],
+     "unknown": [],
+     "uses": 4,
+     "usesDef": 4,
+     "usesRange": false,
+     "usesTest": false,
+     "value": 17.099999999999998,
+     "valueRaw": 18,
+     "variance": true,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5,
+     "x": 3
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv3",
+      "engine": {
+       "confident": true,
+       "gain": 2.5,
+       "keys": [
+        "card_targeted"
+       ],
+       "kind": "effect",
+       "label": "effet : 1 carte avec un badge Science",
+       "reasoning": "",
+       "uses": 4
+      },
+      "items": [
+       {
+        "id": "dragdropdiv13",
+        "key": "milestone",
+        "label": "1 objectif",
+        "qty": 1
+       }
+      ],
+      "kind": "active",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
+    "effects": [
+     "(Effet : Lors de la phase de recherche, vous pouvez acquérir gratuitement les cartes avec un badge Science en les révélant aux autres joueurs.)"
+    ],
+    "flavor": "",
+    "flavorId": "dragdropdiv9",
+    "kind": "active",
+    "tags": [],
+    "template": "blue_big_top",
+    "title": "VOL DE BREVETS",
+    "titleId": "dragdropdiv4"
+   }
+  }
+ }
+}

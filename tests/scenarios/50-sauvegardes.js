@@ -307,6 +307,17 @@ const CONSTRUIRE = {
       const v = T.deposer('globalparameters/venus', 400, 960); TMErgo.setSm(v, 'n', 3); TMErgo.setSm(v, 'aff', 'chiffre');
       TMErgo.applyTitle('Voiles de Vénus'); TMErgo.applyCost(23); aLayers.dragdropdiv0._equil = { adj: { b20: 6 } }; T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Points 674 à 678 : logo glissé, Pastille Phase de recherche, Plaque Objectif, Cube blanc, carte « FREE » avec badge.
+  'phase-de-recherche-et-free': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('blue_normal'); const f = T.ancre('arrow'), y = f.y + f.height / 2; TMErgo.removeLayer(T.trouver('misc/arrow'));
+      const d = T.deposer('misc/colon', 413, y), a = aLayers[d];
+      T.gaucheDe(a, 'misc/research_phase'); const c = T.droiteDe(a, 'resources/card'); TMErgo.setSubs(c, ['science']); TMErgo.setSm(c, 'free', true);
+      T.deselectionner(); T.clic('misc/milestone_plate'); T.deselectionner(); T.clic('custom_assets/cube_blanc');
+      const lg = document.createElement('canvas'); lg.width = lg.height = 120; lg.getContext('2d').fillStyle = '#d02020'; lg.getContext('2d').fillRect(20, 20, 80, 80); TMErgo.ajouterLogo(lg, 'logo.png', 650, 700);   // point 678
+      TMErgo.applyTitle('Vol de brevets'); TMErgo.refreshTexts(); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);
