@@ -253,8 +253,10 @@ var CATALOGUE = [
   {putUnder:"misc", src:"award", fr:"Récompense", bareme:"award", ia:"plaque orange « RÉCOMPENSE » (financer une récompense)", defW:190, defH:46},
   {putUnder:"misc", src:"standard_projects", fr:"Projets standards", ia:"pastille orange arrondie « PROJETS STANDARDS » (déclencheur : après avoir payé un projet standard)", seul:1, defW:176, defH:82},
   {putUnder:"misc", src:"purification", fr:"Purification", ia:"pastille orange arrondie « PURIFICATION » (le projet standard Purification)", seul:1, defW:176, defH:60},   // point 629
+  {putUnder:"misc", src:"action", fr:"Pastille Action", ia:"pastille orange arrondie avec le seul mot « Action » (« +2 [Action] » : actions supplémentaires pendant ce tour ; à ne pas confondre avec « PROJETS STANDARDS » ni avec la flèche rouge d’action)", qte:1, defW:278, defH:69},   // point 655
   {putUnder:"misc", src:"generation", fr:"Génération", ia:"pastille orange arrondie « Génération » ou « Gen N » (à chaque génération / à la génération N)", qte:1, req:1, defW:210, defH:70},
   // Session 8, point 248 : symboles du jeu en ligne officiel (bouclier, premier joueur en français, coches).
+  {putUnder:"misc", src:"opponent_pawn", fr:"Pion adversaire", ia:"pion d’un adversaire : silhouette noire (tête ronde, corps carré) à contour rouge ; souvent après un « / » ou un « + » : par adversaire (à ne pas confondre avec le Délégué, blanc)", qte:1, defW:105, defH:137},   // point 656
   {putUnder:"misc", src:"checkmark", fr:"Coche", req:1, ia:"coche noire « ✓ »", defW:70, defH:56},
   {putUnder:"misc", src:"effet_papillon", fr:"Effet papillon", ia:"bande orange de prérequis avec des tuiles Danger (flèches circulaires, plaques argentées) suivie de « : ±1 » (Effet papillon : déplacer chaque marqueur Danger d’un palier)", defW:680, defH:118},   // point 200
   {putUnder:"misc", src:"req_diagonal", text:"req_diagonal", hidden:true},

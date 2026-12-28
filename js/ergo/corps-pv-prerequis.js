@@ -287,6 +287,7 @@ function vpSentence() {
   else if (s === "chairman") ph = "si vous êtes Président";
   else if (c === "parties") ph = (n > 1 ? "par groupe de " + n + " délégués" : "par délégué") + " que vous avez dans le parti " + (PARTY_FR[s] || s);
   else if (s === "generation") { var gk = Math.max(n, Number(genValue(l)) || 0); ph = gk > 1 ? "par tranche de " + gk + " générations jouées" : "par génération jouée"; }   // audit des textes 3
+  else if (s === "opponent_pawn") ph = n > 1 ? "par groupe de " + n + " adversaires" : "par adversaire";   // point 656
   else if (CARD_RES[s]) { var f = motRes(s); ph = (n > 1 ? "par groupe de " + n + " " + f[1] : "par " + f[0]) + " sur cette carte"; }
   else { var f2 = motRes(s), own2 = MOTS_EN_PLUS[s] || s === "plus_minus" ? "que vous avez" : own; ph = n > 1 ? "par groupe de " + n + " " + f2[1] + " " + own2 : "par " + f2[0] + " " + own2; }
   var r = astRule(l); if (r && r.rule && (r.m || "after") === "after") ph += (/^(Y COMPRIS|SAUF)\b/i.test(r.rule) ? ", " : " ") + r.rule;   // audit des textes 10

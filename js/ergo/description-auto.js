@@ -53,7 +53,8 @@ var MOTS_EN_PLUS = {
   delegate: ["délégué", "délégués", "de délégué"], generation: ["génération", "générations", "de génération"],
   influence: ["point d’influence", "points d’influence", "d’influence"], standard_projects: ["projet standard", "projets standard", "de projet standard"],
   card_green: ["carte verte", "cartes vertes", "de cartes vertes"], card_blue: ["carte bleue", "cartes bleues", "de cartes bleues"], card_red: ["carte rouge", "cartes rouges", "de cartes rouges"],   // point 650
-  purification: ["projet standard Purification", "projets standards Purification", "de projet standard Purification"]
+  purification: ["projet standard Purification", "projets standards Purification", "de projet standard Purification"],
+  action: ["action", "actions", "d’action"], opponent_pawn: ["adversaire", "adversaires", "d’adversaire"]   // points 655 et 656
 };
 function motRes(s, c) {
   if (c === "tags" && CARD_RES[s] && RES_FR[s]) return RES_FR[s];   // badge Animal / Microbe en coût = la ressource sur la carte
@@ -118,7 +119,7 @@ function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && 
 var PS_FIN = "\u0002";
 var GP_BACK_RULE = "Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte";
 // Session 7, point 225 : symboles sans mot dans une phrase (jamais de nom interne écrit dans le texte).
-var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
+var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
 function noWord(l) { return !!(l && l.type === "block" && (cat(l) === "parties" || (cat(l) !== "resources" && cat(l) !== "tiles" && NO_WORD[src(l)]))); }
 function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
 // Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
@@ -268,6 +269,7 @@ function clauseBase0(l, nOverride) {
   // Audit des textes 5.5 : projet standard (la marque PS_FIN devient « , et gagnez … » ou la parenthèse acier / titane, voir finMax).
   if (c === "misc" && s === "standard_projects") return { imp: "Réalisez un projet standard, sauf Vente de brevets" + PS_FIN, inf: "réaliser un projet standard, sauf Vente de brevets" + PS_FIN };
   if (c === "misc" && s === "purification") return { imp: "Réalisez le projet standard Purification", inf: "réaliser le projet standard Purification" };   // point 629
+  if (c === "misc" && s === "action") { var ac = n > 1 ? n + " actions supplémentaires" : "1 action supplémentaire"; return { imp: "Réalisez " + ac + " pendant ce tour", inf: "réaliser " + ac + " pendant ce tour" }; }   // point 655
   // Audit des textes 5.7, 5.8, 5.9, 5.11 : symboles en gain (action ou corps).
   if (c === "misc" && s === "chairman") return { imp: "Devenez Président", inf: "devenir Président" };
   if (c === "misc" && s === "party_leader") return { imp: "Devenez chef d’un parti", inf: "devenir chef d’un parti" };
@@ -1259,6 +1261,7 @@ function perPhrase0(per) {
     // Audit des textes 17 (20 décembre) : gains et production = « pour chaque groupe de N … » (officiel).
     if (s0 === "card") return k > 1 ? " pour chaque groupe de " + k + " cartes dans votre main" : " pour chaque carte dans votre main";
     if (s0 === "TR") return k > 1 ? " pour chaque groupe de " + k + " niveaux de NT que vous avez" : " pour chaque niveau de NT que vous avez";
+    if (s0 === "opponent_pawn") return k > 1 ? " pour chaque groupe de " + k + " adversaires" : " pour chaque adversaire";   // point 656
     var nm = motRes(s0, cat(t0));
     // Audit des textes 2 : piste globale = « pour chaque cran d’oxygène atteint ».
     if (cat(t0) === "globalparameters") return k > 1 ? " pour chaque groupe de " + k + " " + nm[1] + " atteints" : " pour chaque " + nm[0] + " atteint";
