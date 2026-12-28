@@ -560,3 +560,7 @@ Points 648 à 653 (28 décembre 2026), `FORMAT_RAW` inchangé (champs facultatif
 **651** : `.sr-i-req` (`analyse-serie.css`) reprend les proportions de `reqHF` et `REQ_FS` : si elles changent, changer les deux.
 **652** : `_sm.perdu` sur la pièce M€ de l'encadré de prérequis = M€ perdus cette génération (`mcPerdu`) ; ignoré partout ailleurs.
 **653** : dans l'encadré de prérequis, `_sm.aff = "chiffre"` vaut aussi pour une quantité de 1 (« max 1 [Science] »).
+
+Point 654 (28 décembre 2026), `FORMAT_RAW` inchangé (aucun champ).
+**654** : `chiffreRef` (`quantites-production.js`) : le chiffre à côté de l'océan, de l'oxygène, de la température et de Vénus a la taille de celui du NT ; l'icône ne change pas.
+Une carte enregistrée avant s'ouvre avec le nouveau chiffre : la largeur du calque est recalculée une fois au dessin, centre gardé (comme au point 165).

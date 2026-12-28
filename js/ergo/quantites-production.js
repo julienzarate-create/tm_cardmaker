@@ -143,6 +143,15 @@ function signRef(l, h) {
   if (!o || !o.h) return h;
   return BODY_H * h / o.h;
 }
+// Point 654 (28 décembre 2026) : océan, oxygène, température et Vénus : le chiffre a la taille de celui du NT (les quatre paramètres
+// globaux ont la même police), au lieu de suivre leur icône, bien plus haute. Comme le signe, il suit l'agrandissement ou la réduction
+// de l'icône par rapport à sa taille native. Pas dans une boîte de production, l'encadré de prérequis ni la pastille PV.
+function paramGlobal(l) { return !!(l && l.type === "block" && l._sm && !l._sm.g && !l._inReq && !l._inVP && (cat(l) === "globalparameters" || (cat(l) === "tiles" && src(l) === "ocean"))); }
+function chiffreRef(l, h) {
+  var o = paramGlobal(l) && typeof officialSize === "function" ? officialSize(l) : null;
+  if (!o || !o.h) return src(l) === "card" ? h * 0.8 : h;
+  return officialSize0({ type: "block", iNum: idxOf("resources", "TR") }).h * ICON_K * h / o.h;
+}
 // Points 1 et 8 (13 décembre) : boîte serrée autour des icônes (marge 20 % d'une icône sur les côtés, 27 % en haut et
 // en bas) ; une tuile hexagonale y fait la hauteur de la boîte, soit 1,54 × une ressource (cartes officielles).
 var PROD_PADX = 0.2, PROD_PADY = 0.27, PROD_TILE_F = 1 + 2 * PROD_PADY;
@@ -347,7 +356,7 @@ function smParts0(l, h) {
   }
   // Valeur X (2X, X+2…) sur n'importe quelle icône : « X » puis une seule icône, comme un chiffre (session 2, point 44).
   if (sm.x && !l._inReq && k === "icon") {
-    var xs0 = (src(l) === "card" ? h * 0.8 : h) * 0.7, xw = protoW(sm.x.replace("-", "−"), xs0);
+    var xs0 = chiffreRef(l, h) * 0.7, xw = protoW(sm.x.replace("-", "−"), xs0);
     parts.push({ k: "txt", s: sm.x.replace("-", "−"), x: x, w: xw, size: xs0 }); x += xw + gap * 0.7;
     parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
   } else if (affChiffre(l, n)) {
@@ -358,7 +367,7 @@ function smParts0(l, h) {
     // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
     // Point 195 : dans l'encadré, le chiffre a la taille unique des prérequis (56 % de la hauteur de l'encadré, voir reqFs),
     // quelle que soit l'icône (badge Terre, NT, tuile…), comme « 5% », « max » ou « Gen N ».
-    var ds = l._inReq ? reqFs() : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
+    var ds = l._inReq ? reqFs() : chiffreRef(l, h) * 0.7, dw = protoW(String(n), ds);
     // Session 7, point 246 : dans la pastille PV, le N de « 1/N », un peu plus petit que le « 1 ».
     // Point 3 (13 décembre) : chiffre noir simple, sans contour jaune (comme le coût en M€).
     if (l._inVP) { ds = (src(l) === "card" ? h * 0.8 : h) * 1.15; dw = protoW(String(n), ds) + ds * 0.16; parts.push({ k: "txt", s: String(n), x: x + ds * 0.08, w: dw, size: ds, vpd: true }); x += dw + gap * 0.5; }
@@ -507,7 +516,9 @@ E.drawSmart = function (ctx, l, img) {
   // Point 165 : un projet enregistré avant la taille native du signe garde son icône : la largeur du calque est recalculée
   // une fois (centre conservé), sinon l'icône serait agrandie pour remplir l'ancienne largeur.
   // Marque invisible (jamais enregistrée dans le projet) : une seule fois par calque ouvert.
-  if (l._sm && (l._sm.neg || l._sm.pos || ntChiffre(l)) && !l._sm.g && !l._inReq && !l._gW && !l._sg2) {
+  // Point 654 : pareil pour le chiffre d'un paramètre global, plus petit qu'avant.
+  var pg = paramGlobal(l) && (!!l._sm.x || affChiffre(l, smCount(l)));
+  if (l._sm && (pg || ((l._sm.neg || l._sm.pos || ntChiffre(l)) && !l._gW)) && !l._sm.g && !l._inReq && !l._sg2) {
     Object.defineProperty(l, "_sg2", { value: 1, enumerable: false, writable: true, configurable: true });
     var w2 = smartWidth(l);
     if (Math.abs(w2 - (Number(l.width) || 0)) > 1) { var cx2 = l.x + (Number(l.width) || 0) / 2; l.width = w2; l.x = Math.round(cx2 - w2 / 2); }
