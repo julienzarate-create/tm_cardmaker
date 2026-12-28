@@ -56,6 +56,7 @@ var MOTS_EN_PLUS = {
 };
 function motRes(s, c) {
   if (c === "tags" && CARD_RES[s] && RES_FR[s]) return RES_FR[s];   // badge Animal / Microbe en coût = la ressource sur la carte
+  if (s === "no_tag") return ["carte sans badge", "cartes sans badge"];   // point 638
   if (c === "tags") { var tg = TAG_FR[s] || s; return ["badge " + tg, "badges " + tg]; }
   if (c === "tiles") return [tileWord(s, 1), tileWord(s, 2)];
   if (c === "parties") { var pt = PARTY_FR[s] || s; return ["délégué " + pt, "délégués " + pt]; }
@@ -225,6 +226,11 @@ function tagPerPhrase(tg) {
   var t0 = tg[0], k = nOf(t0);
   if (tg.every(function (t3) { return src(t3) === "multitag"; }))
     return k > 1 ? " pour chaque groupe de " + k + " badges différents que vous avez en jeu" : " pour chaque badge différent que vous avez en jeu";
+  // Point 638 : « aucun badge » = une carte sans badge.
+  if (tg.every(function (t3) { return src(t3) === "no_tag"; })) {
+    var kn = tg.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0);
+    return (kn > 1 ? " pour chaque groupe de " + kn + " cartes" : " pour chaque carte") + " sans badge " + (tg.some(function (t3) { return t3.obg; }) ? "en jeu" : "que vous avez en jeu");
+  }
   // Session 2, point 83 : plusieurs badges identiques après le « / » = un groupe (« par groupe de 3 badges Radioactif »).
   var tgAll = tg;
   if (tg.length > 1 && tg.every(function (t3) { return src(t3) === src(t0); })) { k = tg.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0); tg = [t0]; }
@@ -455,7 +461,7 @@ function reqSentence() {
         else extra.push("Nécessite que vous ayez joué " + most + ev);   // point 24
         return;
       }
-      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n !== 1 ? n + " badges " : "un badge ") + tagName(s);
+      var tg = s === "no_tag" ? n + (n > 1 ? " cartes" : " carte") + " sans badge" : s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n !== 1 ? n + " badges " : "un badge ") + tagName(s);
       if (red) inPlay.push(tg.replace(/^un badge/, "1 badge"));
       else if (isMax) extra.push("Nécessite " + tg.replace(/^un badge/, "1 badge") + " ou moins");   // session 7, point 228
       else need.push(tg);
@@ -957,7 +963,8 @@ function rowText0(rw) {
   if (tg.length) {
     var nm = joinFr(tg.map(function (l) { return tagName(src(l)); }), "ou");
     var anyRed = tg.some(function (l) { return l.obg; }), rl = tg.map(astRule).filter(Boolean)[0], hasAst = tg.some(function (l) { return astsOf(l).length; });
-    if (!anyRed && tg.length === 1 && src(tg[0]) === "event" && !hasAst) trig = "Après avoir joué une carte Événement";
+    if (tg.every(function (l) { return src(l) === "no_tag"; })) trig = (anyRed ? "Lorsque n’importe quel joueur joue" : "Lorsque vous jouez") + " une carte sans badge";   // point 638
+    else if (!anyRed && tg.length === 1 && src(tg[0]) === "event" && !hasAst) trig = "Après avoir joué une carte Événement";
     else if (anyRed) trig = "Lorsque n’importe quel joueur joue un badge " + nm;
     else if (hasAst && !rl) trig = "Lorsque vous jouez une carte avec un badge " + nm;
     else trig = "Lorsque vous jouez un badge " + nm + (rl ? "" : selfTag(tg));

@@ -1,0 +1,21 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "badges": [
+   [
+    "building"
+   ],
+   [
+    "Construction"
+   ]
+  ],
+  "effet": [
+   "(Effet : Lorsque vous jouez une carte sans badge, gagnez 1 acier.)"
+  ],
+  "fiche": [
+   "Aucun badge",
+   "tags_special"
+  ],
+  "prerequis": "(Nécessite 1 carte sans badge.)"
+ }
+}

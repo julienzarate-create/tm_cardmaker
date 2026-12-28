@@ -85,6 +85,8 @@ var CATALOGUE = [
   {putUnder:"tags", src:"radioactive", fr:"Radioactif", ia:"badge Radioactif", mot:"Radioactif", otherbg:"tag_otherbg", folder:"tags_special"},
   {putUnder:"tags", src:"planetary", fr:"Planète", ia:"badge Planétaire", mot:"Planète", otherbg:"tag_otherbg", folder:"tags_special"},
   {putUnder:"tags", src:"multitag", fr:"Badge différent", mot:"différent", ia:"badge différent (multicolore)", otherbg:"tag_otherbg", folder:"tags_special"},
+  // Point 638 : « aucun badge » (carte sans badge). N'est jamais compté comme un badge de la carte.
+  {putUnder:"tags", src:"no_tag", fr:"Aucun badge", mot:"Aucun badge", ia:"« aucun badge » : rond blanc barré d’une croix rouge (carte sans badge)", otherbg:"tag_otherbg", folder:"tags_special"},
 
   // ---------- RESSOURCES (dans l’ordre de la barre de gauche) ----------
   {putUnder:"misc", src:"megacredit", fr:"M€", mot:["M€", "M€"], prod:"de M€", bareme:"megacredits", qte:1, req:1, otherbg:"mc_otherbg", menuSection:"resources"},

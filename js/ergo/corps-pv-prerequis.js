@@ -278,6 +278,7 @@ function vpSentence() {
   if (vpCapitale(l)) return vpNegative() ? "Vous perdez " + vpForValue() + " PV pour chaque tuile Océan ADJACENTE À CETTE TUILE CITÉ" : "+" + vpForValue() + " PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ";
   var own = red ? "en jeu" : "en votre possession";
   if (s === "cathedral") ph = "par Cité avec une Cathédrale dedans";
+  else if (s === "no_tag") ph = (n > 1 ? "par groupe de " + n + " cartes" : "par carte") + " sans badge " + own;   // point 638
   else if (c === "tags") ph = (n > 1 ? "par groupe de " + n + " badges " : "par badge ") + tagName(s) + " " + own;
   else if (c === "tiles") {
     var one = tileWord(s, 1);

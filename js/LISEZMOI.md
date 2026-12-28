@@ -536,3 +536,10 @@ Points 629 et 630 (27 décembre 2026), `FORMAT_RAW` inchangé.
 **629** : `misc/purification` (« Purification », 1056 × 360, 176 × 60 sur la carte), à côté de Projets standards ; reconnu à l'import (`IMPORT_ICONS`).
 **630** : fond rouge « autre joueur » de Vénus : même option que les autres icônes (`otherbg`, `obg`, `obgSize`), mais dessiné par `drawVenusBg`
 (`rendu.js`) pour suivre la jauge et le « V » ; épaisseur de départ `obgDefaut` (8 px, 6 ailleurs). Jamais dans l'encadré de prérequis.
+
+Points 631 à 643 (28 décembre 2026), `FORMAT_RAW` inchangé.
+**631 à 641** : statistiques de « Analyser une série » en icônes (`analyse-serie.js` : `iconesDe`, `I_FIXE`, `ICO_BLOC`, `petitNom`), choix gardé dans `tm_serie_texte`
+(`1` = texte). Une nouvelle statistique doit y avoir son icône. `sur` (`serie-conseils.js`) = ligne du dessus, pour le retrait seulement ; `mere` garde son sens (ignorée avec elle).
+**638** : `tags/no_tag` (« Aucun badge », Badges spéciaux) : « une carte sans badge » dans les phrases ; jamais compté parmi les badges de la carte, ni proposé comme tel à l'import.
+**642** : `enUnites` : plus de « pts » ; écart × nombre de cartes / 100, en cartes ou en badges.
+**643** : `cartes-proches.js` : `url`, `numero`, `voir` ; une seule source, ensonc.com, dans un cadre (`#off-voir`). `NUMEROS` = seulement les numéros différents des nôtres ; vide = carte absente.

@@ -3,9 +3,9 @@
  "resultat": {
   "1": {
    "limites": [
-    "limite : 1,5 carte",
-    "limite : 1,5 carte",
-    "limite : 1,5 carte"
+    "",
+    "",
+    ""
    ],
    "palier": [
     "Clone officiel"
@@ -14,8 +14,8 @@
   },
   "3": {
    "limites": [
-    "limite : 1,5 carte",
-    "limite : 1,5 carte",
+    "",
+    "",
     ""
    ],
    "palier": [
@@ -25,8 +25,8 @@
   },
   "5": {
    "limites": [
-    "limite : 1,5 carte",
-    "limite : 1,5 carte",
+    "",
+    "",
     ""
    ],
    "palier": [
@@ -36,7 +36,7 @@
   },
   "10": {
    "limites": [
-    "limite : 1,5 carte",
+    "",
     "",
     ""
    ],
@@ -47,7 +47,7 @@
   },
   "15": {
    "limites": [
-    "limite : 1,5 carte",
+    "",
     "",
     ""
    ],

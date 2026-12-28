@@ -39,7 +39,6 @@ body .modal #sr-body p { color: inherit; font-size: 14px; } body .modal #sr-body
 /* 395 : icônes des titres. */
 #sr-body .sr-bloc > .sr-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 #sr-body .sr-ico { display: inline-flex; flex: none; align-items: center; gap: 2px; } #sr-body .sr-ico img { display: block; width: auto; height: 22px; max-width: 44px; object-fit: contain; }
-#sr-body .sr-ico-prod { padding: 3px; border-radius: 3px; background: #8a6248; } #sr-body .sr-ico-prod img { height: 17px; }
 #sr-body .sr-titre .sr-simple { width: auto; margin: 0 0 0 10px; vertical-align: middle; }
 /* 408 et 409 : « Comprendre la tolérance ». */
 #sr-body .sr-aide { margin: 8px 0 12px; padding: 10px 14px; border-radius: 8px; background: #17212b; box-shadow: inset 0 0 0 2px #3f6f99; }
@@ -121,3 +120,24 @@ body #sr-retour small { font-size: 12px; font-weight: 600; }
 .xl-carte .xl-bas { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px 14px; } .xl-carte .xl-prod { align-self: flex-start; padding: 3px 9px; border-radius: 4px; background: #8a6248; color: #fff; font-weight: 600; } .xl-carte .xl-amb { padding-right: 60px; font-style: italic; font-size: 12.5px; color: #4a4139; }
 .xl-carte .xl-pv { position: absolute; right: 8px; bottom: 8px; max-width: 130px; padding: 6px 9px; border-radius: 16px; background: #b4552b; color: #fff; font: 700 13px/1.2 Barlow, sans-serif; text-align: center; }
 #sr-body .sr-note-parts { margin: 6px 0 0; font-size: 13px; }
+/* Points 631 à 641 : statistiques en icônes, avec un petit texte à côté. */
+#sr-body .sr-ico { gap: 3px; color: #C9C2B5; font: 600 13px/1 Barlow, sans-serif; }
+#sr-body .sr-i-prod { display: inline-grid; flex: none; place-items: center; width: 28px; height: 28px; background: url("../productionboxes/1x1.png") center / 100% 100%; } #sr-body .sr-ico .sr-i-prod img { height: 18px; }
+#sr-body .sr-i-mc { display: inline-grid; flex: none; place-items: center; width: 25px; height: 25px; background: url("../misc/megacredit.png") center / 100% 100%; color: #1b1b1b; font: 400 12px/1 Prototype, Barlow, sans-serif; letter-spacing: -.3px; }
+#sr-body .sr-i-mc.mot { width: 32px; font-size: 11px; letter-spacing: -.6px; } #sr-body .sr-i-petit { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 92px; } #sr-body .sr-icones .sr-j-nom .sr-ico .sr-i-petit img { height: 18px; }
+#sr-body .sr-i-carte { display: inline-flex; flex: none; padding: 3px; border-radius: 3px; background: #3c9a4a; } #sr-body .sr-i-carte.bleu { background: #2f7fc0; } #sr-body .sr-i-carte.rouge { background: #d0392b; }
+#sr-body .sr-i-pv { display: inline-grid; flex: none; place-items: center; width: 27px; height: 27px; background: url("../VPs/blank.png") center / 100% 100%; color: #fff; font: 400 15px/1 Prototype, Barlow, sans-serif; text-shadow: 0 0 2px #000, 0 0 2px #000; } #sr-body .sr-ico img[src="resources/card.png"] { border-radius: 2px; box-shadow: 0 0 0 1px #ffffff70; }
+#sr-body .sr-i-req { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 3px; box-sizing: border-box; width: 58px; height: 24px; padding-left: 4px; background: url("../requisites/min_medium.png") center / 100% 100%; } #sr-body .sr-i-req.max { width: 74px; background-image: url("../requisites/max_big.png"); }
+#sr-body .sr-i-req b { color: #1b1b1b; font: 400 13px/1 Prototype, Barlow, sans-serif; } #sr-body .sr-ico .sr-i-req img { height: 16px; }
+#sr-body .sr-i-pas { position: relative; display: inline-flex; flex: none; } #sr-body .sr-ico .sr-i-pas .sr-i-x { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: .85; }
+#sr-body .sr-icones .sr-j-nom { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; } #sr-body .sr-icones .sr-j-nom .sr-ico img { height: 25px; } #sr-body .sr-icones .sr-j-nom .sr-i-prod img { height: 18px; } #sr-body .sr-icones .sr-j-nom .sr-i-req img { height: 16px; }
+#sr-body .sr-icones .sr-j-lib { color: #DDD6CA; font-size: 12.5px; font-weight: 500; line-height: 1.2; }
+/* 635 : sous-statistiques en retrait, reliées à la ligne du dessus. */
+#sr-body .sr-j-sous { position: relative; margin-left: 20px; } #sr-body .sr-j-sous::before { content: ""; position: absolute; left: -11px; top: -3px; bottom: 0; width: 2px; background: #ffffff40; } #sr-body .sr-j-sous::after { content: ""; position: absolute; left: -11px; top: 18px; width: 11px; height: 2px; background: #ffffff40; }
+#sr-body .sr-j-sous .sr-j-nom, #sr-body .sr-j-sous .sr-j-det, #sr-body .sr-j-sous .sr-j-act { padding-left: 0; }
+/* Point 643 : carte officielle affichée sur place (js/cartes-proches.js). La carte d'ensonc.com fait 256 × 352, à 32 et 16 px du bord : agrandie 1,5 fois. */
+#off-voir { position: fixed; inset: 0; z-index: 1400; display: flex; align-items: center; justify-content: center; padding: 12px; background: #000b; overflow: auto; }
+#off-voir .off-boite { width: 480px; max-width: 100%; margin: auto; padding: 12px; box-sizing: content-box; border-radius: 10px; background: #333; color: #E9E4DA; font: 500 14px/1.4 Barlow, sans-serif; } #off-voir .off-haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; } #off-voir .off-haut .btn { width: auto; margin: 0; }
+#off-voir .off-cadre { position: relative; width: 480px; height: 576px; overflow: hidden; } #off-voir iframe { position: absolute; left: 0; top: 0; width: 320px; height: 384px; border: 0; transform: scale(1.5); transform-origin: 0 0; opacity: 0; } #off-voir iframe.la { opacity: 1; }
+#off-voir .off-msg { margin: 0; padding: 200px 40px 0; text-align: center; } #off-voir .off-pied { margin: 6px 0 0; text-align: center; } #off-voir a { color: #ffd23c; }
+@media (max-width: 520px), (max-height: 690px) { #off-voir .off-boite { width: 320px; } #off-voir .off-cadre { width: 320px; height: 384px; } #off-voir iframe { transform: none; } #off-voir .off-msg { padding-top: 120px; } }

@@ -3,7 +3,7 @@
  "resultat": {
   "apres": [
    "Retirer 2 crans d’oxygène sur 2 cartes",
-   "Oxygène | limite : 1,5 cran | 1 carte exclue du compte | Trop : +3,1 crans | encore 1,6 cran pour passer au vert | 4 crans, il en faudrait 0 à 1 (0,15 par carte, officiel 0,02 à 0,03) | Retirer 2 crans | ignorer",
+   "Oxygène | 1 carte exclue du compte | Trop : +3,1 crans | encore 1,6 cran pour passer au vert | 4 crans, il en faudrait 0 à 1 (0,15 par carte, officiel 0,02 à 0,03) | Retirer 2 crans | ignorer",
    [
     [
      "BOIS",
@@ -14,10 +14,10 @@
     ]
    ]
   ],
-  "apresF5": "Oxygène | limite : 1,5 cran | 1 carte exclue du compte | Trop : +3,1 crans | encore 1,6 cran pour passer au vert | 4 crans, il en faudrait 0 à 1 (0,15 par carte, officiel 0,02 à 0,03) | Retirer 2 crans | ignorer",
+  "apresF5": "Oxygène | 1 carte exclue du compte | Trop : +3,1 crans | encore 1,6 cran pour passer au vert | 4 crans, il en faudrait 0 à 1 (0,15 par carte, officiel 0,02 à 0,03) | Retirer 2 crans | ignorer",
   "avant": [
    "Retirer 3 crans d’oxygène sur 3 cartes",
-   "Oxygène | limite : 1,5 cran | Trop : +4,1 crans | encore 2,6 crans pour passer au vert | 5 crans, il en faudrait 0 à 1 (0,19 par carte, officiel 0,02 à 0,03) | Retirer 3 crans | ignorer"
+   "Oxygène | Trop : +4,1 crans | encore 2,6 crans pour passer au vert | 5 crans, il en faudrait 0 à 1 (0,19 par carte, officiel 0,02 à 0,03) | Retirer 3 crans | ignorer"
   ],
   "cartes": [
    "BOIS B21 | Ne pas compter comme : monte l’oxygène",

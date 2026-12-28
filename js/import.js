@@ -37,7 +37,7 @@ function blockIndex(id) {
   }
   return -1;
 }
-var TAGS = catalog(['tags']).map(function (s) { return s.split('/')[1]; });
+var TAGS = catalog(['tags']).map(function (s) { return s.split('/')[1]; }).filter(function (s) { return s !== 'no_tag'; });   // point 638 : jamais un badge de la carte
 var ICONS = catalog(['tags', 'resources', 'tiles', 'globalparameters']);
 var BODY_ICONS = ICONS.concat(['misc/megacredit', 'misc/plus_minus', 'misc/milestone', 'misc/red_cross', 'misc/swap_arrows']);
 // Point 620 : éléments du site posés dans le corps d'une carte, proposés seulement à l'import d'une image (le générateur garde sa liste).

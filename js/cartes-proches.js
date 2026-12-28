@@ -19,6 +19,7 @@
 //   TMProches.consigneProches(ch) = leurs vraies données jointes à la demande d'avis ; TMProches.completer(synthese, ch) = la réponse
 //   (champ « proches ») rangée avec les cartes du site ; TMProches.encadre(synthese) = l'encadré du « Pourquoi ? ».
 // - TMProches.lier(zone, synthese) : chaque carte nommée dans l'avis affiché devient un lien vers la carte officielle.
+// - Point 643 (28 décembre 2026) : ce lien ouvre la carte sur place, dans une fenêtre (ensonc.com, seule source).
 (function () {
   var N_PRIX_EGAL = 3, N_PROCHES = 9, BOITES = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
   // Autres noms français courants (traductions différentes de la même carte).
@@ -92,9 +93,32 @@
     });
     return out;
   }
-  function url(c) { return 'https://ssimeonoff.github.io/cards-list' + (c.u ? '#' + encodeURIComponent(c.u) : ''); }
+  // ---------- Point 643 : une seule source pour voir une carte officielle, ensonc.com, dans une fenêtre sur place ----------
+  // Le numéro d'une carte y est presque toujours le nôtre (champ u). Ici : seulement les exceptions ('' = la carte n'existe pas sur ce site).
+  var ENSONC = 'https://ensonc.com/terraformingmars/', NUMEROS = {"Aphrodite": "CORP13", "Arcadian Communities": "CORP18", "Aridor": "CORP26", "Arklight": "CORP27", "AstroDrill": "CORP39", "Beginner Corporation": "CORP00", "Celestic": "CORP14", "Cheung Shing MARS": "CORP21", "CrediCor": "CORP01", "Diaspora Movement": "T04", "EcoTec": "CORP41", "Ecoline": "CORP02", "Factorum": "CORP36", "Floyd Continuum": "", "Heather": "088", "Helion": "CORP03", "Interplanetary Cinematics": "CORP04", "Inventrix": "CORP05", "Kuiper Cooperative": "CORP46", "Lakefront Resorts": "CORP31", "Manutech": "CORP15", "Mining Guild": "CORP06", "Mons Insurance": "CORP37", "Morning Star Inc.": "CORP16", "New Holland": "", "Nirgal Enterprises": "CORP42", "Palladin Shipping": "CORP43", "Pharmacy Union": "CORP40", "Philares": "CORP38", "PhoboLog": "CORP07", "Point Luna": "CORP22", "PolderTECH Dutch": "", "Polyphemos": "CORP28", "Pristar": "CORP32", "Public Plans": "", "Recyclon": "CORP19", "Robinson Industries": "CORP23", "Saturn Systems": "CORP11", "Septem Tribus": "", "Shipment to Earth": "", "Spire": "CORP45", "Splice": "CORP20", "Stormcraft Incorporated": "CORP30", "Teractor": "CORP12", "TerraLabs Research": "CORP34", "Tharsis Republic": "CORP08", "ThorGate": "CORP09", "Tycho Magnetics": "CORP47", "United Nations Mars Initiative": "CORP10", "Utopia Invest": "CORP35", "Valley Trust": "CORP24", "Viron": "CORP17", "Boom Town": "", "Sterling Vents": ""};
+  function numero(c) { return NUMEROS[c.n] !== undefined ? NUMEROS[c.n] : c.u || ''; }
+  function url(c) { var i = numero(c); return ENSONC + (i ? 'card-selection#' + encodeURIComponent(i) : ''); }
+  function fermer() { var v = document.getElementById('off-voir'); if (v) v.remove(); document.removeEventListener('keydown', clavier, true); }
+  function clavier(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fermer(); } }
+  // Le cadre est fermé à tout le reste du site ; s'il ne répond pas, le lien du bas ouvre la même carte dans un onglet.
+  function voir(c) {
+    fermer(); var i = numero(c), v = document.createElement('div'); v.id = 'off-voir'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Carte officielle ' + nom(c));
+    v.innerHTML = '<div class="off-boite"><div class="off-haut"><b>' + esc(nom(c)) + '</b><button type="button" class="btn btn-g">Fermer</button></div>' +
+      (i ? '<div class="off-cadre"><p class="off-msg">Chargement de la carte…</p><iframe title="Carte officielle" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" scrolling="no" src="' + esc(url(c)) + '"></iframe></div><p class="off-pied">Carte en anglais. <a href="' + esc(url(c)) + '" target="_blank" rel="noopener">Ouvrir sur ensonc.com</a></p>'
+        : '<p>Cette carte n’existe pas sur ensonc.com : elle ne peut pas être affichée.</p>' + (c.d ? '<p>' + esc([prix(c), c.d].filter(Boolean).join(' · ')) + '</p>' : '')) + '</div>';
+    v.onclick = function (e) { if (e.target === v || e.target.closest('button')) fermer(); };
+    document.body.appendChild(v); document.addEventListener('keydown', clavier, true); v.querySelector('button').focus();
+    var f = v.querySelector('iframe'), m = v.querySelector('.off-msg'); if (!f) return;
+    f.onload = function () { f.classList.add('la'); };
+    setTimeout(function () { if (!f.classList.contains('la')) m.textContent = 'La carte ne s’affiche pas. Utilise le lien « Ouvrir sur ensonc.com » en dessous.'; }, 8000);
+  }
+  // Ctrl + clic ou clic du milieu : nouvel onglet, comme tout lien.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-off]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    var c = parNom(a.getAttribute('data-off')); if (c) { e.preventDefault(); voir(c); }
+  });
   function nom(c) { return c.f || c.n; }
-  function lien(c, texte) { if (c.fan) return TMSeriesExcel.lienCarte(c, texte); return '<a class="tm-carte-off" href="' + esc(url(c)) + '" target="_blank" rel="noopener" title="Voir la carte officielle « ' + esc(nom(c)) + ' » (nouvel onglet)">' + esc(texte || nom(c)) + '</a>'; }
+  function lien(c, texte) { if (c.fan) return TMSeriesExcel.lienCarte(c, texte); return '<a class="tm-carte-off" data-off="' + esc(c.n) + '" href="' + esc(url(c)) + '" target="_blank" rel="noopener" title="Voir la carte officielle « ' + esc(nom(c)) + ' »">' + esc(texte || nom(c)) + '</a>'; }
   function synthese(k) { var a = k === 'gpt' ? window.TMAvisGPT && TMAvisGPT.avis() : TMBalance.avis(); return a && a.synthese; }
   // ---------- Ce que fait une carte, avec les quantités (point 475) ----------
   // La base ne dit que « production de M€ » : le nombre est lu dans le texte de la carte, français ou anglais. { élément: quantité }, avec

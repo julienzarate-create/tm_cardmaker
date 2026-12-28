@@ -16,10 +16,10 @@
   ],
   "dont": [
    "(grisée) Total de PV par carte | OK | 0,64 PV par carte, officiel 0,58 (107 PV en tout, il en faudrait 98) | ignorer",
-   "dont PV fixes par carte | Pas assez : −0,25 PV par carte | encore 0,21 PV par carte pour passer au vert | 0,07 PV par carte, officiel 0,31 (11 PV en tout, il en faudrait 52) | Ajouter 37 PV en tout | ignorer",
-   "Cartes à PV par ressource | limite : 1,5 carte | Trop : +7,9 pts | encore 7 pts pour passer au vert | 24 cartes, 14,3 %, officiel 6,4 % | Retirer ces PV de 12 cartes | ignorer",
-   "Cartes à PV par badge | limite : 1,5 carte | Pas assez : −1,4 pts | encore 0,5 pts pour passer au vert | 0 carte, 0 %, officiel 1,4 % | Créer 1 carte | ignorer",
-   "Cartes à PV par tuile | limite : 1,5 carte | Pas assez : −1,4 pts | encore 0,5 pts pour passer au vert | 0 carte, 0 %, officiel 1,4 % | Créer 1 carte | ignorer"
+   "1 | PV fixes par carte | Pas assez : −0,25 PV par carte | encore 0,21 PV par carte pour passer au vert | 0,07 PV par carte, officiel 0,31 (11 PV en tout, il en faudrait 52) | Ajouter 37 PV en tout | ignorer",
+   "/ | Cartes à PV par ressource | 13 cartes en trop | encore 12 cartes pour passer au vert | 24 cartes, 14,3 %, officiel 6,4 % | Retirer ces PV de 12 cartes | ignorer",
+   "/ | Cartes à PV par badge | Pas assez : il manque 2 cartes | encore 1 carte pour passer au vert | 0 carte, 0 %, officiel 1,4 % | Créer 1 carte | ignorer",
+   "/ | Cartes à PV par tuile | Pas assez : il manque 2 cartes | encore 1 carte pour passer au vert | 0 carte, 0 %, officiel 1,4 % | Créer 1 carte | ignorer"
   ],
   "note": [
    [
