@@ -1,0 +1,51 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "1": {
+   "avertissement": [
+    "Attention, votre série fait moins de 20 cartes, l’analyse est peu fiable."
+   ],
+   "casse": false,
+   "jauges": true,
+   "note": true,
+   "solutions": false
+  },
+  "2": {
+   "avertissement": [
+    "Attention, votre série fait moins de 20 cartes, l’analyse est peu fiable."
+   ],
+   "casse": false,
+   "jauges": true,
+   "note": true,
+   "solutions": true
+  },
+  "5": {
+   "avertissement": [
+    "Attention, votre série fait moins de 20 cartes, l’analyse est peu fiable."
+   ],
+   "casse": false,
+   "jauges": true,
+   "note": true,
+   "solutions": true
+  },
+  "19": {
+   "avertissement": [
+    "Attention, votre série fait moins de 20 cartes, l’analyse est peu fiable."
+   ],
+   "casse": false,
+   "jauges": true,
+   "note": true,
+   "solutions": true
+  },
+  "20": {
+   "avertissement": [
+    "Série petite (20 cartes projet) : résultats indicatifs."
+   ],
+   "casse": false,
+   "jauges": true,
+   "note": true,
+   "solutions": true
+  },
+  "cocher": false
+ }
+}
