@@ -293,7 +293,7 @@
   function avecOrigine() {
     var o = window.TMOrigine && !TMOrigine.posee() ? TMOrigine.lire() : null;
     if (!o || ST.hist.some(function (h) { return h.url === o.url; })) return;
-    ST.hist.unshift({ id: uid(), url: o.url, fr: 'Image d’origine de la carte', prompt: '', style: null, styles: [], importe: true, styleLib: 'Image d’origine', lum: o.lum ? { l: o.lum.l || 0, c: o.lum.c || 0, v: o.lum.v || 0 } : null });
+    ST.hist.unshift({ id: uid(), url: o.url, fr: 'Image d’origine de la carte', prompt: '', style: null, styles: [], importe: true, styleLib: 'Image d’origine', lum: o.lum ? { l: o.lum.l || 0, c: o.lum.c || 0, v: o.lum.v || 0, s: o.lum.s || 0 } : null });
   }
   // Point 159 (habillage 10) : calque image de la carte lié à une image de l'Atelier (_atlId), ou null.
   function estImage(l) { return !!l && (l.type === 'userFile' || l.type === 'webFile' || l.type === 'embedded') && l.iNum !== -1; }
@@ -313,7 +313,7 @@
   }
   function etatDepuisCouche(it, l) {
     var c = cadDeCouche(l); if (c) it.cad = c;
-    it.lum = l._lum ? { l: l._lum.l || 0, c: l._lum.c || 0, v: l._lum.v || 0 } : { l: 0, c: 0, v: 0 };
+    it.lum = l._lum ? { l: l._lum.l || 0, c: l._lum.c || 0, v: l._lum.v || 0, s: l._lum.s || 0 } : { l: 0, c: 0, v: 0, s: 0 };
   }
   // L'illustration posée sur la carte (ou le calque image donné, point 159), comme une image de l'Atelier (cadrage repris
   // de la carte). null s'il n'y en a pas.
@@ -510,7 +510,7 @@
   }
   // ---------- Point 312 : luminosité et contraste (curseurs -100 à +100, aperçu en direct, image d'origine intacte) ----------
   // Point 160 (habillage 10) : + Vignettage (v, 0 à 100, 0 = rien), dessiné par le site, qui suit l'image.
-  function lumDe(it) { if (!it.lum) it.lum = { l: 0, c: 0, v: 0 }; if (it.lum.v == null) it.lum.v = 0; return it.lum; }
+  function lumDe(it) { if (!it.lum) it.lum = { l: 0, c: 0, v: 0, s: 0 }; if (it.lum.v == null) it.lum.v = 0; if (it.lum.s == null) it.lum.s = 0; return it.lum; }
   function reglagesHtml() {
     var r = lumDe(ST.cur), b = ST.busy ? ' disabled' : '';
     function curseur(k, nom, ic) {
@@ -519,18 +519,18 @@
         ' <input type="range" id="atl-' + k + '" min="' + (vg ? 0 : -100) + '" max="100" step="1" value="' + r[k] + '"' + b + '> <b id="atl-' + k + 'v">' + (r[k] > 0 && !vg ? '+' : '') + r[k] + '</b></label>';
     }
     // Point 161 (habillage 10) : « Alertes » = zébrures rouges (blancs cramés) et bleues (noirs bouchés), à l'écran seulement.
-    return '<div class="atl-tools atl-regs">' + curseur('l', 'Luminosité', '') + curseur('c', 'Contraste', '') + curseur('v', 'Vignettage', '') +
-      '<button type="button" class="atl-mini" id="atl-lum0"' + b + ' title="Luminosité, contraste et vignettage remis à 0">↺ Zéro</button>' +
+    return '<div class="atl-tools atl-regs">' + curseur('l', 'Luminosité', '') + curseur('c', 'Contraste', '') + curseur('s', 'Saturation', '') + curseur('v', 'Vignettage', '') +
+      '<button type="button" class="atl-mini" id="atl-lum0"' + b + ' title="Luminosité, contraste, saturation et vignettage remis à 0">↺ Zéro</button>' +
       '<button type="button" class="atl-chip' + (ST_ALERTES.on ? ' on' : '') + '" id="atl-alertes" title="Zébrures rouges = blancs cramés (plus aucun détail), bleues = noirs bouchés. Seulement à l’écran : jamais sur l’image ni sur la carte. Le bouton devient orange quand trop de zones sont touchées, même éteint.">Alertes</button>' +
       '<span class="atl-alv" id="atl-alv"></span></div>';
   }
   function brancherReglages() {
     if (!ST.cur || logo()) return;
-    ['l', 'c', 'v'].forEach(function (k) {
+    ['l', 'c', 's', 'v'].forEach(function (k) {
       var e = $('atl-' + k); if (!e) return;
       e.oninput = function () { var r = lumDe(ST.cur); r[k] = Number(e.value) || 0; var v = $('atl-' + k + 'v'); if (v) v.textContent = (r[k] > 0 && k !== 'v' ? '+' : '') + r[k]; dessiner(); surCarte(); };
     });
-    var z = $('atl-lum0'); if (z) z.onclick = function () { ST.cur.lum = { l: 0, c: 0, v: 0 }; rendreCentre(); surCarte(); };
+    var z = $('atl-lum0'); if (z) z.onclick = function () { ST.cur.lum = { l: 0, c: 0, v: 0, s: 0 }; rendreCentre(); surCarte(); };
     var al = $('atl-alertes'); if (al) al.onclick = function () {
       ST_ALERTES.on = !ST_ALERTES.on;
       try { localStorage.setItem('tm_atl_alertes', ST_ALERTES.on ? '1' : '0'); } catch (e) { /* rien */ }
@@ -598,10 +598,7 @@
     });
   }
   // Réglages rangés dans le calque (RAW) : { l, c } et v seulement s'il y a du vignettage (point 160) ; null = rien.
-  function lumCouche(r) {
-    if (!r || !(r.l || r.c || r.v)) return null;
-    var o = { l: r.l || 0, c: r.c || 0 }; if (r.v) o.v = r.v; return o;
-  }
+  function lumCouche(r) { return lumPropre(r); }
   function filtreDe(it) { return (typeof lumFiltre === 'function' && it && !logo()) ? lumFiltre(it.lum) : ''; }
   function majZoom() { var e = $('atl-zv'); if (e && ST.cur) e.textContent = Math.round(cad(ST.cur).z * 100) + ' %'; dessiner(); }
   // Point 255 : la souris est-elle sur l'image (partie visible dans la fenêtre d'illustration, jamais sur le bord de la carte) ?
@@ -833,7 +830,7 @@
       toutes.sort(function (x, y) { return choix.indexOf(x.style) - choix.indexOf(y.style); });   // dans l'ordre des styles choisis
       var t = a.artSize().split('x'), r = l ? Number(l.swidth) / Number(l.sheight) : 0;
       // Image corrigée : même cadrage (si elle a les mêmes proportions) et mêmes réglages de lumière que celle d'avant.
-      if (!zero && base) toutes.forEach(function (it) { if (base.lum) it.lum = { l: base.lum.l, c: base.lum.c, v: base.lum.v }; if (base.cad && Math.abs(r / (t[0] / t[1]) - 1) < 0.03) it.cad = { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy }; });
+      if (!zero && base) toutes.forEach(function (it) { if (base.lum) it.lum = { l: base.lum.l, c: base.lum.c, v: base.lum.v, s: base.lum.s || 0 }; if (base.cad && Math.abs(r / (t[0] / t[1]) - 1) < 0.03) it.cad = { z: base.cad.z, dx: base.cad.dx, dy: base.cad.dy }; });
       return { avant: base, apres: toutes[0], toutes: toutes, manque: ok ? '' : dit };
     });
   }

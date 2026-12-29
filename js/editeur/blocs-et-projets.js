@@ -582,6 +582,7 @@ function autoSaveImmediately() {
 // Habillage 5 (19 décembre 2026, points 64 et 79) : champ facultatif base._prixCible (prix cible d'une carte préparée par
 // l'analyse de la série) ; le titre d'une carte projet suit le Y de son calque (Y 218 = centre du bandeau).
 // Pas de nouvelle version : un RAW plus ancien s'ouvre comme avant (un titre long n'est plus descendu tout seul sous le coût).
+// Point 695 (29 décembre 2026) : saturation d'une illustration (_lum.s, -100 à +100), facultative ; absente = 0, sans changer de version.
 // Version 6 (20 décembre 2026, habillage 10, point 160) : vignettage d'une illustration (_lum.v, 0 à 100), facultatif ;
 // un RAW plus ancien s'ouvre comme avant (pas de vignettage). Point 158 : le titre garde la taille de son calque (la
 // réduction automatique est une case de ⚙️ Paramètres, éteinte par défaut) ; rien ne change dans le fichier.

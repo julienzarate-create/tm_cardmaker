@@ -14,19 +14,17 @@
   ],
   "decochee": {
    "branchees": 0,
-   "consigne": "",
+   "consigne": "Séries déjà créées par l’auteur, à ne PAS refaire.\nTitres pris : MINE DE FER & <ACIER> ; PLUIE DE COMÈTES ; LAC PROFOND\nEffets pris (n’en propose ni un identique, ni un presque identique) :\n- Augmentez votre production d’acier de 1.\n- Placez une tuile Océan. Gagnez 1 plante.\n- Placez une tuile Océan. Gagnez 1 plante.",
    "genres": [
     [],
     []
    ]
   },
   "doublons": [
-   "Doublons à vérifier : 2 cartes",
-   "PLUIE DE COMÈTES L02",
-   "Effet identique à L03 « LAC PROFOND » (Extension Ludo).",
-   "Effet identique à L03 « LAC PROFOND ».",
-   "LAC PROFOND L03",
-   "Effet identique à L02 « PLUIE DE COMÈTES » (Extension Ludo)."
+   "Doublons à vérifier : 1 carte",
+   "PLUIE DE COMÈTES L02 · Ludo",
+   "Effet identique à « LAC PROFOND » (L03 · Ludo).",
+   "Voir les deux cartes"
   ],
   "fermee": true,
   "genres": [

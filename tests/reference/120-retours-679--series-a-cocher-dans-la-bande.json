@@ -1,0 +1,25 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avant": [
+   "B ☐, P ☑ fixe",
+   "Série P, 1 carte",
+   1
+  ],
+  "coche": [
+   "B ☑, P ☑ fixe",
+   "Séries P + B, 4 cartes",
+   4
+  ],
+  "decoche": [
+   "B ☐, P ☑ fixe",
+   "Série P, 1 carte",
+   1
+  ],
+  "enDirect": [
+   "B ☑, P ☑ fixe",
+   "Séries P + B, 4 cartes",
+   4
+  ]
+ }
+}

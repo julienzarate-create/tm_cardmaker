@@ -106,7 +106,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `reconnaissance-image.js` | 🔎 lecture d’une **image** de carte pour « Analyser une série » (points 178 et 179), 100 % locale, sans IA : image exportée par le site = calques lus dans le bloc caché « tm_cardmaker » du PNG (exact) ; autre image = modèle, coût, badges, PV, prérequis et icônes du corps reconnus en redessinant les éléments du catalogue et en comparant les pixels ; renvoie des calques au format RAW |
 | `serie-conseils.js` | calculs purs de l’analyse de série (points 344 à 384, aucun affichage) : tolérance réglable (`tolerance`, `verdict`), liste des statistiques (`mesures`), solutions au minimum de cartes (`solutions`), effet des solutions cochées (`appliquer`), ordre des priorités, plan d’action (`plan`). À charger avant `analyse-serie.js` |
 | `excel.js` | point 533 : écrit et lit des fichiers `.xlsx` sans bibliothèque (`TMExcel.classeur`, `TMExcel.lire`), textes seulement |
-| `series-excel.js` | points 533 et 552 : export Excel d'une série, fichiers Excel branchés comme extensions (IndexedDB `tm_excel`), doublons de titre et d'effet, recherche, carte théorique (`TMSeriesExcel`, événement `tm-excel`) |
+| `series-excel.js` | points 533 et 552 : export Excel d'une série, fichiers Excel branchés comme extensions (IndexedDB `tm_excel`), doublons de titre et d'effet, recherche, carte théorique (`TMSeriesExcel`, événement `tm-excel`) ; depuis le point 680, les séries du site et les cartes officielles servent aussi aux doublons |
 | `analyse-serie.js` | 📊 « Analyser une série » (écran d’accueil, points 169 à 177) : lit plusieurs RAW sans toucher à la carte en cours, statistiques comparées aux cartes officielles (`equilibrage/reference-serie.js`, fabriqué par `tests/outils/reference-serie.js`), tri et filtres, une dizaine de solutions chiffrées, bouton facultatif « 🤖 Proposer des pistes » (Claude). **Points 344 à 356 : fenêtre refaite**, voir la section « Points 340 à 356 » |
 | `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CARTE_B07_Titre.png` pour l’image, `RAW_B07_Titre.png` pour le projet ; les anciens noms `CardB07_…` sont toujours lus), nom affiché à côté de chaque bouton d’export, vérification avant export, numéro suivant, dossier d’arrivée unique (« Enregistrer les deux ») |
 | `serie-generation.js` | cartes de série créées en arrière-plan (habillage 6, points 106 à 112) : « Générer une carte aléatoire », « Carte complète », « Créer toutes les cartes manquantes », générateur de série (N cartes, thème facultatif, illustrations comprises) ; plan donné par `TMSerie.planifier` ; bandeau « À ne pas toucher » et alerte non bloquante (point 108) (`TMSerieGen`) |
@@ -228,7 +228,7 @@ encadré de prérequis glissé depuis la barre de gauche (point 282, calque libr
 
 **Version 5 (18 décembre 2026, points 300 à 313)** : champs facultatifs nouveaux (un RAW de version 1 à 4 s'ouvre
 comme avant) : `_lum = { l, c }` sur une image (point 312, Luminosité et Contraste de -100 à +100, appliqués au dessin
-seulement, l'image d'origine reste intacte ; absent = 0 / 0) ; `_atlId` sur l'illustration (identifiant de l'image de
+seulement, l'image d'origine reste intacte ; absent = 0 / 0 ; `s` = Saturation depuis le point 695) ; `_atlId` sur l'illustration (identifiant de l'image de
 l'Atelier, pour que ses réglages suivent). Sans changement de fichier : le titre est mis à l'échelle et centré au dessin
 (points 301 et 303, la taille enregistrée reste la taille d'origine) ; `vis` dans une fiche du catalogue (point 311,
 partie utile d'une image décentrée, ex. le chasseur) ; le numéro de carte avance tout seul (point 308, déjà dans `num`).
@@ -523,7 +523,7 @@ d'icônes seulement ; le générateur garde `BODY_ICONS`. Un nouvel élément «
 **621** : `misc/standard_projects.png` redessiné (1056 × 492, mêmes proportions, `defW` et `defH` inchangés).
 
 Point 623 (27 décembre 2026), `FORMAT_RAW` inchangé. Règles communes dans `outils.js` : `REFERENCES_FR`, `TITRE_ICONIQUE`, `IMAGE_VRAIS_NOMS`, `melangeImages`.
-**Titres** : 4 à référence sur 10 (3 sur une corporation), les autres sobres. **Images** : 2 sur 4 ; jamais ajoutées d'office quand Julien a écrit son message
+**Titres** : 4 à référence sur 10 (3 sur une corporation), les autres sobres. **Images** : 2 sur 4 (remplacé par le point 692 : au plus 1 sur 4) ; jamais ajoutées d'office quand Julien a écrit son message
 (`iconicRule(nb, true)`). « Optimiser cette carte » : 2 associations sur 4. Le générateur de cartes garde ses règles (jamais de visage réel).
 **Plan A / plan B** : `drawOne` envoie le vrai nom ; refus d'OpenAI = `rewriteSafe` (Claude, sinon ChatGPT) retire tous les noms, puis UN seul nouvel essai.
 Personnage de fiction protégé : jamais nommé ni reproduit, même en plan A. Personne réelle : illustration, jamais une fausse photo.
@@ -587,3 +587,15 @@ Point 688 (29 décembre 2026), `FORMAT_RAW` inchangé (rien de nouveau dans le R
 **688** : `js/onglets.js`. La carte en cours, sa sauvegarde automatique et la série choisie sont lues dans `sessionStorage` (l'onglet) ; `localStorage` garde la dernière paire « carte + sauvegarde »
 pour un onglet neuf. `TMCartes.avantReprise` décide quoi reprendre à l'ouverture. Fiche de « Mes cartes » : champ facultatif `onglet` = jeton de la page qui l'a écrite ; si ce n'est pas un jeton connu de l'onglet
 (`tm_lignee`), sa sauvegarde est périmée et la fiche gagne. `_ecritureSuspendue.ailleurs` : carte tenue par un autre onglet, rien ne s'écrit ici. **Tout nouveau travail de fond payant passe par `TMOnglets.unSeul`.**
+
+Points 679 à 695 (29 décembre 2026, sans 688 ni 689), `FORMAT_RAW` inchangé (champ facultatif `_lum.s`).
+**679, 690, 691** : export Excel (`series-excel.js`) : nom de fichier = nom de la série ; colonnes « Description de l'image » (`_artIdea`, sinon une phrase fixe, jamais d'appel à l'IA) et « Logo d'extension ».
+Ces deux colonnes ne comptent pas dans l'empreinte (`SIGNEES`) : un Excel d'avant se relit tel quel.
+**680, 686, 687** : doublons cherchés dans `tout()` = séries du site (`lireSite`, relues en fond par `veiller`), Excel cochés et cartes officielles des extensions en boîte, sans rien cocher. `annoncer` = message en bas de l'écran,
+une seule fois par doublon, quand le texte ne bouge plus. `branchees()` (la comparaison de l'analyse) reste limité aux Excel cochés.
+**681, 682** : `htmlDoublon` (nom de la série des deux côtés) et `afficher` (deux cartes côte à côte, `#xl-voir.deux`). **683** : `reduire` / `revenir` (`analyse-serie.js`), bouton `#sr-retour.sr-accueil`.
+**684** : `rienCoche` (Jeu de base et Ère des Corporations compris ; un Excel coché suffit à lancer l'analyse). **685** : `autresSeries`, `choisirSerie` dans la bande ; la série ouverte reste cochée.
+**692** : `melangeImages` (`outils.js`) : au plus 1 dessin à référence sur 4, souvent aucun. Les titres et textes d'ambiance gardent leurs règles.
+**693** : `tiles/volcanic_area` (« Zone volcanique ») est un lieu, pas un gain : aucune valeur au barème, aucune phrase quand il est seul dans le corps ; prérequis « tuile » (`q.tuile`).
+**694** : pièce M€ à 0 = `_sm.x = "0"` (déjà lu par les anciennes versions). ◀ / ▶ : 2, 1, 0, −1 (`mcSuite`, `quantites-production.js`) ; la boîte de production posée dans un prérequis garde 1, 0, X.
+**695** : `_lum.s` = « Saturation » (−100 = noir et blanc). « Réglage auto » n'y touche jamais, « Zéro » la remet à 0.

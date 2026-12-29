@@ -200,6 +200,28 @@ E.mcMettreNegIn = function (id) {
 // Point 652 (28 décembre 2026) : M€ PERDUS demandés en prérequis (« −3 » écrit dans la pièce). Champ facultatif _sm.perdu, lu seulement dans
 // l'encadré de prérequis ; absent = M€ à avoir, comme avant.
 function mcPerdu(l) { return !!(l && l._sm && l._sm.perdu && l._inReq && smKind(l) === "mc" && !boxOf(l)); }
+// Point 694 (29 décembre 2026) : pièce M€ à 0. « 0 » = _sm.x = "0", déjà compris par l'encadré de prérequis et les anciens projets.
+function mcZero(l) { return !!(l && l._sm && l._sm.x === "0" && smKind(l) === "mc"); }
+// Pièces où ◀ ▶ passe par 0 : corps, rangées, encadré de prérequis, boîte de production (pas le « 1 » d'une pastille PV ; une boîte de
+// production demandée en prérequis garde sa suite 2, 1, 0, X : une production demandée n'est jamais négative sous 0).
+function mcSuite(l) { var b = l && boxOf(l); return !!l && l.type === "block" && smKind(l) === "mc" && !l._inVP && !l._vpOne && !(b && (b._inReq || b._inVP)) && !(l._sm && l._sm.x && l._sm.x !== "0"); }
+function mcValeur(l) { var n = Math.max(1, (l._sm && l._sm.n) || 1), b = boxOf(l); return mcZero(l) ? 0 : (b ? prodSign(l) === "-" : l._inReq ? mcPerdu(l) : !!l._sm.neg) ? -n : n; }
+// Écrit v (… 2, 1, 0, −1, −2…) dans la pièce. Sous 0 : signe devant la pièce dans une boîte (point 279), « M€ perdus » dans l'encadré (652).
+function mcEcrire(l, v) {
+  var sm = l._sm, b = boxOf(l), avant = mcValeur(l);
+  sm.n = Math.min(99, Math.max(1, Math.abs(v)));
+  if (v) delete sm.x; else sm.x = "0";
+  if (b) {
+    if (v >= 0) delete sm.negIn;
+    if (v < 0) sm.psg = "-";
+    else if (avant < 0 || !v) sm.psg = v && members(b).map(L).some(function (m) { return m !== l && /[+-]/.test(prodSign(m)); }) ? "+" : "";
+    reflow(l);
+  } else if (l._inReq) { if (v < 0) sm.perdu = true; else delete sm.perdu; arrangeReq(); }
+  else {
+    if (v < 0) { if (!sm.neg) sm.negIn = true; sm.neg = true; delete sm.pos; } else { sm.neg = false; delete sm.negIn; if (!v) delete sm.pos; }
+    reflow(l); if (topRowOf(l)) E.layoutTopRows();
+  }
+}
 function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : l._vpOne ? "1" : (mcNegIn(l) || mcPerdu(l) ? "–" : "") + String(Math.max(1, sm.n | 0)); }
 // Petits symboles posés sur une icône : en haut à droite (badge, carte bleue…), coût minimal en haut à gauche.
 // Session 2, point 59 : place officielle du symbole (jeu en ligne, cards_v2.less .card-icon : 20×20 px, right −9 px,
@@ -1263,23 +1285,18 @@ function reflow(l) {
     if (wasAuto) { l._ax = l.x; l._ay = l.y; relayoutAuto(); }
   }
 }
-// Point 332 (24 décembre 2026) : pièce M€ d'une boîte de production : ◀ continue aussi sous 1 (1, −1, −2…) ; le signe reste devant la
+// Point 332 (24 décembre 2026) : pièce M€ d'une boîte de production : ◀ continue aussi sous 1 (1, 0, −1, −2…, point 694) ; le signe reste devant la
 // pièce (choix du point 279) et le compteur l'écrit.
 function mcBoite(l) { var b = l && boxOf(l); return !!(b && !b._inReq && smKind(l) === "mc" && !l._inVP && !l._vpOne && !(l._sm && l._sm.x) && !perItem(l)); }
 // bouton : vrai pour ◀ ▶ de la barre sous l'icône. Un clic sur ◀ n'enlève jamais l'icône (touche Suppr pour l'enlever).
 E.changeN = function (id, d, bouton) {
   var l = L(id); if (!l) return;
   ensureSm(l);
-  if (bouton && mcBoite(l) && (prodSign(l) === "-" || (l._sm.n || 1) + d <= 0)) {
-    var b0 = boxOf(l), w0 = prodSign(l) === "-" ? -(l._sm.n || 1) : (l._sm.n || 1), w1 = w0 + d;
-    if (w0 > 0 && w1 <= 0) w1--; else if (w0 < 0 && w1 >= 0) w1++;
-    l._sm.n = Math.min(99, Math.abs(w1));
-    if (w1 > 0) delete l._sm.negIn;
-    if (w1 < 0) l._sm.psg = "-";
-    else if (w0 < 0) l._sm.psg = members(b0).map(L).some(function (m) { return m !== l && /[+-]/.test(prodSign(m)); }) ? "+" : "";
-    reflow(l);
-  } else if (l._inReq && smKind(l) === "mc" && !boxOf(l) && (mcPerdu(l) || (bouton && (l._sm.n || 1) + d <= 0))) {
-    // Point 652 : la pièce du prérequis continue sous 1 : 1, −1, −2… (M€ perdus cette génération), jamais 0.
+  // Point 694 : … 2, 1, 0, −1, −2… partout (remplace « jamais 0 » des points 279, 332 et 652).
+  if (bouton && mcSuite(l)) {
+    var signeDevant = !boxOf(l) && !l._inReq && l._sm.neg && !l._sm.negIn;   // « − » devant la pièce : ◀ ▶ règle le nombre écrit dedans
+    if (signeDevant) mcEcrire(l, -Math.max(0, (l._sm.n || 1) + d)); else mcEcrire(l, mcValeur(l) + d);
+  } else if (l._inReq && smKind(l) === "mc" && !boxOf(l) && mcPerdu(l)) {   // chiffre tapé au clavier : le signe reste
     var p0 = mcPerdu(l) ? -(l._sm.n || 1) : (l._sm.n || 1), p1 = p0 + d;
     if (p0 > 0 && p1 <= 0) p1--; else if (p0 < 0 && p1 >= 0) p1++;
     l._sm.n = Math.min(99, Math.abs(p1)); if (p1 < 0) l._sm.perdu = true; else delete l._sm.perdu;
@@ -1346,7 +1363,10 @@ document.addEventListener("keydown", function (ev) {
   ensureSm(l);
   if (k === "vp") { E.changeN(id, v - vpValue(l)); return; }
   if (k === "gen") { E.changeN(id, v - genValue(l)); return; }
-  if (v < 1) return;   // « 0 » seul ne supprime pas l'icône
+  if (v < 1) {   // « 0 » seul ne supprime pas l'icône ; point 694 : il s'écrit dans une pièce M€
+    if (k === "mc" && !l._inVP && !l._vpOne && (mcSuite(l) || l._sm.x || (boxOf(l) && boxOf(l)._inReq))) { delete l._sm.x; mcEcrire(l, 0); E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); }
+    return;
+  }
   if (l._sm.x) { delete l._sm.x; l._sm.n = 1; }
   if (mcNegIn(l) || mcPerdu(l)) { E.changeN(id, (l._sm.n || 1) - v); return; }   // point 279 : le signe reste, le nombre change
   E.changeN(id, v - (l._sm.n || 1));
@@ -1529,13 +1549,13 @@ E.updateStepper = function () {
     var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
     var trFixed = !!(l._inReq && l._sm && (l._sm.trRef === "top" || l._sm.trRef === "bottom"));   // point 253 : pas de nombre
     if (canSmart(l) && k !== "one" && !trFixed) {
-      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" && l._inReq && !boxOf(l) ? "Une de moins (sous 1 : −1, −2… = M€ perdus cette génération)" : k === "mc" && mcNegInOk(l) && !(l._sm && (l._sm.x || (l._sm.neg && !l._sm.negIn))) ? "Une de moins (sous 1 : −1, −2… écrit dans la pièce)" : mcBoite(l) ? "Une de moins (sous 1 : −1, −2…, signe devant la pièce)" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins", function () { E.changeN(id, -1, true); });
+      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" && l._inReq && !boxOf(l) ? "Une de moins (sous 1 : 0, puis −1, −2… = M€ perdus cette génération)" : k === "mc" && mcNegInOk(l) && mcSuite(l) && !(l._sm && l._sm.neg && !l._sm.negIn) ? "Une de moins (sous 1 : 0, puis −1, −2… écrit dans la pièce)" : mcSuite(l) && boxOf(l) ? "Une de moins (sous 1 : 0, puis −1, −2…, signe devant la pièce)" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins", function () { E.changeN(id, -1, true); });
       var lab = document.createElement("span"); lab.className = "sm-n";
       lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" && !l._vpOne ? (mcBoite(l) && prodSign(l) === "-" && !mcNegIn(l) ? "−" : "") + mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
       el.appendChild(lab);
       btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1, true); });
-      // Point 279 : sous 1, la pièce passe à −1 : la valeur X a donc son propre bouton.
-      if ((mcNegInOk(l) || mcBoite(l)) && !(l._sm && l._sm.x)) btn("X", "Valeur en lettres : X, 2X, X+2, ?…", function () { E.setSm(id, "x", "X"); }).classList.add("sm-x");
+      // Point 279 : sous 1, la pièce passe à 0 puis −1 : la valeur X a donc son propre bouton.
+      if ((mcNegInOk(l) || boxOf(l)) && mcSuite(l)) btn("X", "Valeur en lettres : X, 2X, X+2, ?…", function () { E.setSm(id, "x", "X"); }).classList.add("sm-x");
       if (k === "mc" && l._inReq && !boxOf(l)) { var pdOn = mcPerdu(l); btn("Perdus", pdOn ? "Revenir à des M€ à avoir" : "M€ perdus cette génération : « −N » dans la pièce", function () { E.setSm(id, "perdu", !pdOn); }, pdOn).classList.add("sm-perdu"); }
       // Point 626 : baisse de production écrite dans la pièce (« −1 ») ; un second clic remet le « − » devant.
       if (mcBoite(l)) { var dedans = mcNegIn(l); btn("−" + Math.max(1, l._sm && l._sm.n | 0 || 1), dedans ? "Remettre le « − » devant la pièce" : "Écrire la baisse dans la pièce M€ (« −1 »), sans signe devant", function () { E.mcBoiteNegIn(id); }, dedans).classList.add("sm-dedans"); }

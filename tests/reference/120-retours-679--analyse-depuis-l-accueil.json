@@ -1,0 +1,42 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bouton": "▲ Retour à l’analyse",
+  "deux": [
+   [
+    "LAC PROFOND B01 · base game Ouvrir cette carte",
+    true
+   ],
+   [
+    "VERGER SUSPENDU P01 · promo JZ : été/hiver Ouvrir cette carte",
+    true
+   ]
+  ],
+  "doublons": [
+   "LAC PROFOND B01 · base game Effet identique à « VERGER SUSPENDU » (P01 · promo JZ : été/hiver). Voir les deux cartes",
+   "VERGER SUSPENDU B02 · base game Titre déjà pris par « VERGER SUSPENDU » (P01 · promo JZ : été/hiver). Voir les deux cartes",
+   "ARCHEOBACTERIES B03 · base game Titre déjà pris par « Archéobactéries » (carte officielle, jeu de base). Voir les deux cartes"
+  ],
+  "memeEndroit": true,
+  "officielle": [
+   [
+    "ARCHEOBACTERIES B03 · base game Ouvrir cette carte",
+    true
+   ],
+   [
+    "Chargement de la carte… Carte en anglais. Ouvrir sur ensonc.com Archéobactéries carte officielle, jeu de base",
+    true
+   ]
+  ],
+  "recoche": true,
+  "relue": [
+   true,
+   4,
+   true
+  ],
+  "rienCoche": [
+   "Coche au moins une extension dans la ligne « Extensions utilisées par ma série » : sans elle, il n’y a rien à quoi comparer ta série.",
+   true
+  ]
+ }
+}

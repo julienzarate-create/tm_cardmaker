@@ -1,0 +1,39 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "annonce": [
+   "Titre déjà pris par « VERGER SUSPENDU » (B02 · base game). Et 1 autre doublon."
+  ],
+  "consigne": [
+   "Séries déjà créées par l’auteur, à ne PAS refaire.",
+   "Titres pris : LAC PROFOND ; VERGER SUSPENDU ; ARCHEOBACTERIES ; VERGER  SUSPENDU"
+  ],
+  "effet": "Effet identique à « LAC PROFOND » (B01 · base game).",
+  "genere": [
+   "Titre déjà pris par « LAC PROFOND » (B01 · base game)",
+   "Titre déjà pris par « Virus » (carte officielle, jeu de base)",
+   ""
+  ],
+  "libre": "",
+  "officielle": "Titre déjà pris par « Zeppelins » (carte officielle, jeu de base).",
+  "proches": [
+   [
+    "LAC PROFOND",
+    "base game"
+   ],
+   [
+    "VERGER SUSPENDU",
+    "base game"
+   ],
+   [
+    "ARCHEOBACTERIES",
+    "base game"
+   ],
+   [
+    "VERGER  SUSPENDU",
+    "promo JZ : été/hiver"
+   ]
+  ],
+  "titre": "Titre déjà pris par « VERGER SUSPENDU » (B02 · base game)."
+ }
+}

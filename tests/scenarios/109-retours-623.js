@@ -35,7 +35,7 @@ module.exports = [
   { nom: 'melange-iconique-et-sobre', noeud: async page => page.evaluate(async () => {
     await T.demarrer('green_normal'); hideStart(); T.clic('resources/plant'); TMErgo.applyTitle('Serre'); T.deselectionner();
     const a = TMAssist.img, ct = TMErgo.cardTexts(), titres = a.ask('t', ct), lots = [...titres.matchAll(/^- (\d+) × .*\(angle « (\w+) »\)$/gm)].map(m => [Number(m[1]), m[2]]);
-    const melange = t => (t.match(/MÉLANGE : [^:]*/) || [''])[0];
+    const melange = t => (t.match(/MÉLANGE : [^:]*|RÉFÉRENCES, AVEC RETENUE : [^,]*/) || [''])[0];
     return { titres: lots, total: lots.reduce((s, x) => s + x[0], 0), images: [4, 2, 1].map(n => melange(a.iconicRule(n))), messageDeLAuteur: melange(a.iconicRule(4, true)),
       fictionToujoursOriginale: /ORIGINAL/.test(a.iconicRule(4)), logoPermis: /except the logo of a real brand/.test(a.ART_RULES) };
   }) }

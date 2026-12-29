@@ -210,6 +210,7 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"merchant_fleet", fr:"Flotte marchande", triangle:1, bareme:"trade_fleet", ia:"flèche blanche épaisse vers le haut au contour noir (flotte marchande supplémentaire, extension Colonies)", folder:"colonies", defW:118, defH:117},
   {putUnder:"tiles", src:"city_or_special", fr:"Cité ou spéciale", ia:"tuile Cité OU spéciale (hexagone coupé en deux : gris à gauche, brun à droite)", bareme:"special_tile", otherbg:"tiles_otherbg"},
   {putUnder:"tiles", src:"any_tile", fr:"Tuile ?", bareme:"any_tile", ia:"tuile blanche avec un point d’interrogation « ? » (une de vos tuiles, n’importe laquelle)", otherbg:"tiles_otherbg"},
+  {putUnder:"tiles", src:"volcanic_area", fr:"Zone volcanique", ia:"case hexagonale BLANCHE à bord brun avec un volcan brun et une coulée de lave orange (zone volcanique : une tuile posée sur une zone volcanique ; fond rouge = la tuile de n’importe quel joueur)", otherbg:"tiles_otherbg"},
 
   // ---------- PARAMÈTRES GLOBAUX ----------
   {putUnder:"globalparameters", src:"oxygen", fr:"Oxygène", ia:"oxygène"},

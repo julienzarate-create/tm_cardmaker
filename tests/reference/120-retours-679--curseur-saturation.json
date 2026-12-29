@@ -1,0 +1,15 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresAuto": 60,
+  "gris": true,
+  "ordre": [
+   "Luminosité",
+   "Contraste",
+   "Saturation",
+   "Vignettage"
+  ],
+  "plus": true,
+  "zero": null
+ }
+}

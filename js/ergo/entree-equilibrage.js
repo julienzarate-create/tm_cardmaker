@@ -52,7 +52,7 @@ function balItems0(l, ctx, opt) {
       if (src(m) === "wild") { k = "titanium"; lab = "production de votre choix (comptée comme du titane)"; }
       if (neg && other) { push("zero", 0, lab + " d’un adversaire (0, barème)", idOf(m)); return; }
       if (!k || !B_HAS("prod_" + k)) { push("other", 0, lab, idOf(m)); return; }
-      push("prod_" + k, (neg ? -1 : 1) * n, (neg ? "baisse de " : "") + lab + " de " + (m._sm && m._sm.x ? xLab(m) + xSuffix() : n), idOf(m));
+      push("prod_" + k, (neg ? -1 : 1) * n, (neg ? "baisse de " : "") + lab + " de " + (m._sm && m._sm.x ? xLab(m) + xSuffix(m) : n), idOf(m));
     });
     if (l._sign === "-") out.forEach(function (it) { it.qty = -it.qty; });
     return out;
@@ -61,7 +61,7 @@ function balItems0(l, ctx, opt) {
   var n = isX ? xQty(l) : nOf(l);
   var neg = !!(l._sm && l._sm.neg) || !!(smKind(l) === "mc" && (overlayNumber(l, false) || {}).neg), other = !!l.obg, sgn = neg ? -1 : 1;
   var lab = (neg ? "− " : "") + (n === null ? "X " + balName(l) : c === "tiles" ? (n > 1 ? n + " " + tilePlural(l) : "1 " + balName(l)) : c === "globalparameters" ? n + (n > 1 ? " crans de " : " cran de ") + balName(l) : RES_FR[s] ? qty(n, s) : n + " " + balName(l));
-  if (isX) { lab = (neg ? "− " : "") + xLab(l) + " " + (RES_FR[s] ? (RES_FR[s][1] || RES_FR[s][0]) : balName(l)) + xSuffix(); if (xNeg(l)) { neg = true; sgn = -1; } }
+  if (isX) { lab = (neg ? "− " : "") + xLab(l) + " " + (RES_FR[s] ? (RES_FR[s][1] || RES_FR[s][0]) : balName(l)) + xSuffix(l); if (xNeg(l)) { neg = true; sgn = -1; } }
   if (opt.discount && s === "megacredit" && neg) { push("megacredits", n, "réduction de " + n + " M€"); return out; }
   if (c === "resources" || s === "megacredit" || s === "delegate" || (c === "misc" && BAL_RES[s])) {
     if (other && (neg || s === "card")) { push("zero", 0, lab + " (adversaire : 0, barème)"); return out; }
@@ -73,7 +73,7 @@ function balItems0(l, ctx, opt) {
     return out;
   }
   if (c === "tiles") {
-    if (s === "mars_space" || s === "mars_space_group3") return out;
+    if (s === "mars_space" || s === "mars_space_group3" || s === "volcanic_area") return out;
     if (neg) { push("zero", 0, lab + " retirée (0)"); return out; }
     var tk = BAL_TILE[s] || (/^sp_/.test(s) ? "special_tile" : null);
     if (tk === "city" && subList(l).indexOf("space") >= 0) tk = "space_city";
@@ -105,11 +105,12 @@ function xQty(l) {
   if (mx) X = Math.min(X, mx);
   if (m) return Number(m[1]) * X;   // point 297 : 2X à 5X
   if (f === "X+2") return X + 2;
+  if (f === "0") return 0;   // point 694
   return X;
 }
 function xLab(l) { return xForm(l).replace("-", "−"); }
-function xSuffix() { return " (X = " + fr2(E.balX) + ")"; }
-function cardHasX() { return ids().map(L).some(function (l) { return l && l._sm && l._sm.x && smKind(l) !== "vp" && !l._inReq; }); }
+function xSuffix(l) { return xForm(l) === "0" ? "" : " (X = " + fr2(E.balX) + ")"; }
+function cardHasX() { return ids().map(L).some(function (l) { return l && l._sm && l._sm.x && l._sm.x !== "0" && smKind(l) !== "vp" && !l._inReq; }); }
 function cardSubLabel(l, n) { try { return typeof cardSub === "function" ? cardSub(l, n) : ""; } catch (e) { return ""; } }
 var _balB = null;
 function B_HAS(k) { if (!_balB) { try { _balB = window.TMBalance.bareme().B; } catch (e) { _balB = {}; } } return !!_balB[k]; }
@@ -355,6 +356,7 @@ E.balanceInput = function () {
       else if (c === "tags") { q.kind = "tag_min"; q.amount = n; q.tag = s === "multitag" ? "wild" : s; }
       else if (c === "parties" || s === "chairman") q.kind = "party";
       else q.kind = "other_min";
+      if (s === "volcanic_area") q.tuile = true;   // point 693 : même valeur que tout autre prérequis, rangé avec les tuiles dans l'analyse
     }
   }
   // Lot B, point 60 : corporation : les M€ de la zone de départ sont les « M€ de départ » (ligne à part dans le détail).
@@ -466,7 +468,7 @@ E.jeuSig = function () {
     if (l.type === "production") return "boite";
     if (l.type !== "block" || cat(l) === "templates" || cat(l) === "icons_extensions") return "";
     var s = l._sm || {};
-    return cat(l) + "/" + src(l) + "|" + (s.n || 1) + "|" + (s.v === undefined ? "" : s.v) + (s.g ? "|" + (s.row || "p") : "") + (s.neg ? "|-" : "") + (l.obg ? "|adv" : "") + (s.sub ? "|" + s.sub : "") + (s.free ? "|free" : "") + (l._inReq ? "|req" : "") + (l._inVP ? "|pv" : "");
+    return cat(l) + "/" + src(l) + "|" + (s.n || 1) + "|" + (s.v === undefined ? "" : s.v) + (s.g ? "|" + (s.row || "p") : "") + (s.neg ? "|-" : "") + (l.obg ? "|adv" : "") + (s.sub ? "|" + s.sub : "") + (s.free ? "|free" : "") + (s.x === "0" && src(l) === "megacredit" ? "|zero" : "") + (l._inReq ? "|req" : "") + (l._inVP ? "|pv" : "");
   }).filter(Boolean).sort();
   return "J1:" + JSON.stringify([r.kind, r.cost, (r.items || []).map(function (x) { return x.key + x.qty; }).sort(), q.kind, q.amount, q.tag, g.kind, g.gain, t.effects.map(net), net(t.description), t.tags, el]);
 };

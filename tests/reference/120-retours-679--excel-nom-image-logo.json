@@ -1,0 +1,50 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancienExact": [
+   true,
+   true,
+   true
+  ],
+  "entetes": [
+   "Numéro",
+   "Titre",
+   "Type",
+   "Coût (M€)",
+   "Badges",
+   "Prérequis",
+   "Effet / Action",
+   "Description",
+   "Production",
+   "PV",
+   "Texte d’ambiance",
+   "Description de l’image",
+   "Logo d’extension",
+   "Données du site (ne pas modifier)"
+  ],
+  "images": [
+   "Un verger sous un dôme",
+   "Image ajoutée, pas de description",
+   "Pas d’illustration"
+  ],
+  "lignes": [
+   [
+    "LAC PROFOND",
+    "Pas d’illustration",
+    ""
+   ],
+   [
+    "VERGER SUSPENDU",
+    "Pas d’illustration",
+    "Vénus, Colonies"
+   ],
+   [
+    "ARCHEOBACTERIES",
+    "Pas d’illustration",
+    ""
+   ]
+  ],
+  "nom": "promo JZ été hiver.xlsx",
+  "nomB": "base game.xlsx"
+ }
+}

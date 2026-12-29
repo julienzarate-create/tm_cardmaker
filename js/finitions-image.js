@@ -130,12 +130,11 @@
     var F = fenetre(), A = window.TMAtelier, src = source(l);
     if (!F || !src || !A || !A.alertes) return null;
     var ici = l._lum && typeof l._lum === 'object' ? l._lum : {}, clip = F.V, R = { x: l.x, y: l.y, w: l.width, h: l.height };
-    function haut(v) { var r = A.alertes(src, R, clip, { direct: true, lum: { l: v, c: ici.c || 0, v: ici.v || 0 } }); return r ? r.hi : null; }
+    function haut(v) { var r = A.alertes(src, R, clip, { direct: true, lum: { l: v, c: ici.c || 0, v: ici.v || 0, s: ici.s || 0 } }); return r ? r.hi : null; }
     var seuil = A.alerteSeuil, h0 = haut(0), bon = 0;
     if (h0 === null) return null;
     if (h0 <= seuil) for (var v = 2; v <= LUM_MAX; v += 2) { if (haut(v) > seuil) break; bon = v; }
-    var n = { l: bon, c: ici.c || 0 }; if (ici.v) n.v = ici.v;
-    if (n.l || n.c || n.v) l._lum = n; else delete l._lum;
+    var n = lumPropre({ l: bon, c: ici.c, v: ici.v, s: ici.s }); if (n) l._lum = n; else delete l._lum;
     return bon;
   }
   // ---------- Point 307 (24 décembre) : « Réglage auto » ----------
@@ -172,8 +171,9 @@
   // Rend { l, c } (posés sur l'illustration), ou null si l'image n'est pas lisible.
   function reglageAuto(l) {
     var T = l && tons(l); if (!T) return null;
-    var r = calculAuto(T), v = l._lum && typeof l._lum === 'object' ? l._lum.v || 0 : 0;
-    if (r.l || r.c || v) { l._lum = { l: r.l, c: r.c }; if (v) l._lum.v = v; } else delete l._lum;
+    // Le vignettage et la saturation (point 695) restent le choix de l'auteur.
+    var r = calculAuto(T), a = l._lum && typeof l._lum === 'object' ? l._lum : {}, n = lumPropre({ l: r.l, c: r.c, v: a.v, s: a.s });
+    if (n) l._lum = n; else delete l._lum;
     return r;
   }
   window.TMFinitions = { reglageAuto: reglageAuto, localiser: localiser, nommer: nommer, cadrer: cadrer, luminosite: luminosite, alertes: alertes, fenetre: fenetre, rectCentre: rectCentre, reduite: reduite, chargerImage: chargerImage };

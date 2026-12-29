@@ -8,10 +8,10 @@
    "▶ 1"
   ],
   "boite": [
+   "◀ 0",
    "◀ −1",
    "◀ −2",
-   "◀ −3",
-   "▶ −2"
+   "▶ −1"
   ],
   "planteDansBoite": [
    "◀ X",
@@ -20,7 +20,7 @@
    "▶ 1"
   ],
   "retour": [
-   "▶ −1",
+   "▶ 0",
    "▶ 1",
    "▶ 2",
    "◀ 1",
@@ -29,7 +29,7 @@
    "◀ X",
    "▶ 1"
   ],
-  "texte": "(Diminuez votre production de M€ de 2 et augmentez votre production de plantes de 1.)",
+  "texte": "(Diminuez votre production de M€ de 1 et augmentez votre production de plantes de 1.)",
   "texteRetour": "(Augmentez vos productions de plantes et de M€ de 1 chacune.)"
  }
 }

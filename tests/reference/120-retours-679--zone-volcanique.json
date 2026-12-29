@@ -1,0 +1,60 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "analyse": "maximum",
+  "bouton": "Zone volcanique",
+  "deux": "(Vous devez avoir 2 tuiles sur des zones volcaniques.)",
+  "deuxReq": {
+   "amount": null,
+   "kind": "other_min",
+   "label": "Vous devez avoir 2 tuiles sur des zones volcaniques",
+   "tag": null,
+   "tuile": true
+  },
+  "deuxRouge": "(Nécessite 2 tuiles en jeu sur des zones volcaniques.)",
+  "deuxRougeReq": {
+   "amount": null,
+   "kind": "other_min",
+   "label": "Nécessite 2 tuiles en jeu sur des zones volcaniques",
+   "tag": null,
+   "tuile": true
+  },
+  "effet": [
+   "(Effet : Lorsque vous placez une tuile sur une zone volcanique, gagnez 1 chaleur.)"
+  ],
+  "effetRouge": [
+   "(Effet : Lorsqu’une tuile est placée sur une zone volcanique, gagnez 1 chaleur.)"
+  ],
+  "genre": "tuiles",
+  "max": "(Nécessite que vous ayez au maximum 1 tuile sur une zone volcanique.)",
+  "maxReq": {
+   "amount": null,
+   "kind": "max",
+   "label": "Nécessite que vous ayez au maximum 1 tuile sur une zone volcanique",
+   "tag": null
+  },
+  "maxRouge": "(Le nombre de tuiles sur des zones volcaniques en jeu doit être de 1 ou moins.)",
+  "maxRougeReq": {
+   "amount": null,
+   "kind": "max",
+   "label": "Le nombre de tuiles sur des zones volcaniques en jeu doit être de 1 ou moins",
+   "tag": null
+  },
+  "rouge": "(N’importe quelle tuile sur une zone volcanique.)",
+  "rougeReq": {
+   "amount": null,
+   "kind": "other_min",
+   "label": "N’importe quelle tuile sur une zone volcanique",
+   "tag": null,
+   "tuile": true
+  },
+  "une": "(Vous devez avoir une tuile sur une zone volcanique.)",
+  "uneReq": {
+   "amount": null,
+   "kind": "other_min",
+   "label": "Vous devez avoir une tuile sur une zone volcanique",
+   "tag": null,
+   "tuile": true
+  }
+ }
+}

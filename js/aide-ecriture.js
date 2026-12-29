@@ -333,7 +333,7 @@ function simsHtml(r) {
   if (!list.length) return h + '<div class="as-muted">Aucune carte officielle proche pour l’instant.</div>';
   h += '<div class="as-sims">' + list.map(function (o, i) {
     var cc = o.c, price = cc.k === 'R' ? 'Prélude' : cc.c == null ? '?' : cc.k === 'C' ? cc.c + ' M€ de départ' : cc.c + ' M€';
-    var t = i && list[i - 1].groupe === o.groupe ? '' : '<div class="as-sims-t">' + (o.groupe === 'fan' ? 'Tes cartes (fichiers Excel)' : o.groupe === 'prix' ? 'Même prix et effet le plus proche' : list[0].groupe === 'prix' ? 'Effet très proche, autre prix' : 'Effet très proche') + '</div>';
+    var t = i && list[i - 1].groupe === o.groupe ? '' : '<div class="as-sims-t">' + (o.groupe === 'fan' ? 'Tes cartes (séries du site et Excel)' : o.groupe === 'prix' ? 'Même prix et effet le plus proche' : list[0].groupe === 'prix' ? 'Effet très proche, autre prix' : 'Effet très proche') + '</div>';
     return t + '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + (o.plus ? ' · ' + o.plus : '') + '</span></div>';
   }).join('') + '</div>';
   return h + '<div class="as-muted">Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).</div>';
@@ -2078,7 +2078,7 @@ function useImage(it, opts) {
     if (aLayers[ok] && it.agr) aLayers[ok]._agr = { f: Math.round(it.agr.f * 100) / 100 };
     // Point 312 : luminosité et contraste de l'Atelier, gardés dans le RAW (l'image d'origine reste intacte).
     // Point 160 (habillage 10) : + vignettage (v), seulement s'il y en a.
-    if (aLayers[ok] && it.lum && (it.lum.l || it.lum.c || it.lum.v)) { aLayers[ok]._lum = { l: it.lum.l || 0, c: it.lum.c || 0 }; if (it.lum.v) aLayers[ok]._lum.v = it.lum.v; }
+    if (aLayers[ok] && lumPropre(it.lum)) aLayers[ok]._lum = lumPropre(it.lum);
     // Point 159 : chaque image posée garde un identifiant, pour que « Peaufiner » la retrouve sur la carte.
     if (!it.id) it.id = idSuite('i');
     if (aLayers[ok]) aLayers[ok]._atlId = it.id;
