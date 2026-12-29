@@ -32,6 +32,7 @@ function decorate(id, t) {
   if (t.obg && l.type === 'block' && blockList[l.iNum] && blockList[l.iNum].otherbg && !l.obg) E().toggleSm(id, 'obg');
   if (t.dedans && _import && exists(id)) E().mcMettreNegIn(id);   // point 279 : « −1 » écrit dans la pièce M€
   if (t.marker && exists(id)) E().setSubs(id, [t.marker]);
+  if (t.free && exists(id)) E().setSm(id, 'free', true);   // point 677
   // Point 197 : tuile spéciale entourée de jaune = Fond jaune ; les ressources entourées de jaune juste après = son bonus d'adjacence.
   if (t.yob && exists(id) && typeof isTuileSpeciale === 'function' && isTuileSpeciale(aLayers[id])) {
     E().setFondJaune(id, true);
@@ -55,7 +56,7 @@ function tokens(items) {
     }
     if (it.type !== 'icon' || !it.icon) return;
     if (it.icon === 'misc/red_cross') return;
-    var t = { k: 'icon', key: it.icon, n: 1, x: '', sign: sign, obg: !!it.otherPlayer, marker: it.marker || '', prod: !!it.production, boite: it.boite || 0, yob: !!it.yellowOutline };
+    var t = { k: 'icon', key: it.icon, n: 1, x: '', sign: sign, obg: !!it.otherPlayer, marker: it.marker || '', free: !!it.free, prod: !!it.production, boite: it.boite || 0, yob: !!it.yellowOutline };
     // Point 197 : bonus d'adjacence (ressource ou M€ entourés de jaune) collé à une tuile spéciale entourée de jaune.
     var pt = out[out.length - 1], ptN = pt && pt.k === 'icon' ? Catalogue.numero(pt.key) : -1;
     if (t.yob && !t.prod && ptN >= 0 && pt.yob && (blockList[ptN].folder === 'special_tiles' || blockList[ptN].folderOwner === 'special_tiles') && /^(resources|misc\/megacredit)/.test(it.icon)) {
@@ -67,7 +68,7 @@ function tokens(items) {
     else if (/x/i.test(v2)) t.x = 'X';
     if (num === 'X') t.x = 'X'; else if (num) t.n = num;
     var p = out[out.length - 1];
-    if (num === null && !v2 && p && p.k === 'icon' && p.key === t.key && p.prod === t.prod && p.boite === t.boite && p.obg === t.obg && p.marker === t.marker && p.sign === t.sign && !p.x && !p.explicit) p.n++;
+    if (num === null && !v2 && p && p.k === 'icon' && p.key === t.key && p.prod === t.prod && p.boite === t.boite && p.obg === t.obg && p.marker === t.marker && p.free === t.free && p.sign === t.sign && !p.x && !p.explicit) p.n++;
     else { if (num !== null || v2) t.explicit = true; out.push(t); }
     num = null; sign = '';
   });

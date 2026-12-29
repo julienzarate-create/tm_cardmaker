@@ -81,7 +81,7 @@
     bl.forEach(function (b) {
       var cube = b && b.putUnder === 'custom_assets' && /^cube_/.test(b.src);   // point 568 : un cube posé sur une tuile
       if (!b || !(RUBRIQUES[b.putUnder] || cube) || b.hidden || b.noMenu) return;
-      var nom = b.fr || b.text || b.src; if (b.putUnder === 'tags') nom = 'badge ' + nom; if (b.src === 'cube_argent') nom += ', le cube blanc';
+      var nom = b.fr || b.text || b.src; if (b.putUnder === 'tags') nom = 'badge ' + nom; if (b.src === 'cube_argent') nom += ', le cube en fil de fer';
       out.push({ cle: b.putUnder + '/' + b.src, nom: nom });
     });
     return out;
@@ -102,7 +102,7 @@
       '"dessus" = true si l’élément se pose PAR-DESSUS le précédent, centré sur lui (ex. misc/red_cross sur une ressource = « retirée », « interdite », « ne peut pas » ; misc/shield devant une ressource = « protégée »).',
       'Règles de lecture du jeu : misc/arrow = action (on paie à gauche, on gagne à droite) ; misc/colon = effet déclenché ; misc/bar = « par » (/) ; un cadre rouge = adversaire.',
       'COMBINE avant de renoncer (point 568). Presque tout effet du jeu se dit avec des éléments existants. Essaie, dans cet ordre : 1) l’élément seul ; 2) deux ou trois éléments côte à côte, avec flèche, « / » ou deux-points ; 3) un petit élément PAR-DESSUS un grand (cube, croix, bouclier, badge, M€, chiffre) ; 4) l’idée voisine la plus proche que les joueurs comprendraient.',
-      'EXEMPLES de superposition : « n’importe quelle colonie », « une de vos colonies » = tiles/colony puis custom_assets/cube_argent (cube blanc, taille 0,45) "dessus" ; « une tuile qui vous appartient » = la tuile puis custom_assets/cube_argent "dessus" ; « n’importe quelle tuile » = tiles/any_tile ; « ne peut pas être retiré », « protégé » = la ressource puis misc/shield (taille 0,6) "dessus" ; « interdit », « sans » = l’élément puis misc/red_cross "dessus" ; « volez 3 M€ » = misc/megacredit (nombre 3) précédé ou suivi de misc/arrow ; « une fois par génération » = l’élément précédé de misc/arrow ; « pour chaque X » = le gain, misc/bar, puis X.',
+      'EXEMPLES de superposition : « n’importe quelle colonie », « une de vos colonies » = tiles/colony puis custom_assets/cube_argent (cube transparent, taille 0,45) "dessus" ; « une tuile qui vous appartient » = la tuile puis custom_assets/cube_argent "dessus" ; « n’importe quelle tuile » = tiles/any_tile ; « ne peut pas être retiré », « protégé » = la ressource puis misc/shield (taille 0,6) "dessus" ; « interdit », « sans » = l’élément puis misc/red_cross "dessus" ; « volez 3 M€ » = misc/megacredit (nombre 3) précédé ou suivi de misc/arrow ; « une fois par génération » = l’élément précédé de misc/arrow ; « pour chaque X » = le gain, misc/bar, puis X.',
       'Fais simple et lisible en petit, dans le style des cartes officielles. Une composition imparfaite mais compréhensible vaut mieux que rien. Seulement si AUCUNE composition avec ces éléments ne rend le sens, même de loin : "possible" = false, "elements" = [] et',
       '"manque" = l’élément qu’il faudrait ajouter au site, en quelques mots en français. Sinon "manque" = "".',
       'ÉLÉMENTS DU SITE : ' + elementsSite().map(function (e) { return e.cle + ' (' + e.nom + ')'; }).join(', ')].join('\n');

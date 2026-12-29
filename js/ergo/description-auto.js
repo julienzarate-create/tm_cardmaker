@@ -54,9 +54,11 @@ var MOTS_EN_PLUS = {
   influence: ["point d’influence", "points d’influence", "d’influence"], standard_projects: ["projet standard", "projets standard", "de projet standard"],
   card_green: ["carte verte", "cartes vertes", "de cartes vertes"], card_blue: ["carte bleue", "cartes bleues", "de cartes bleues"], card_red: ["carte rouge", "cartes rouges", "de cartes rouges"],   // point 650
   purification: ["projet standard Purification", "projets standards Purification", "de projet standard Purification"],
-  action: ["action", "actions", "d’action"], opponent_pawn: ["adversaire", "adversaires", "d’adversaire"]   // points 655 et 656
+  action: ["action", "actions", "d’action"], opponent_pawn: ["adversaire", "adversaires", "d’adversaire"],   // points 655 et 656
+  research_phase: ["phase de recherche", "phases de recherche", "de phase de recherche"]   // point 674
 };
 function motRes(s, c) {
+  if (s === "milestone_plate") s = "milestone";   // point 676 : la plaque se dit exactement comme « Objectif »
   if (c === "tags" && CARD_RES[s] && RES_FR[s]) return RES_FR[s];   // badge Animal / Microbe en coût = la ressource sur la carte
   if (s === "no_tag") return ["carte sans badge", "cartes sans badge"];   // point 638
   if (c === "tags") { var tg = TAG_FR[s] || s; return ["badge " + tg, "badges " + tg]; }
@@ -104,7 +106,7 @@ function payNote(l, may) {
 }
 // Symboles Divers lus par la description sans être des icônes à quantité : récompense, objectif, échange (session 4, point 125).
 // Audit des textes 5.9 et 5.11 (20 décembre) : influence et premier joueur s’écrivent aussi (gain d’action ou corps).
-var MISC_ACT = { award: 1, milestone: 1, swap_arrows: 1, steal: 1, influence: 1, first_player: 1 };
+var MISC_ACT = { award: 1, milestone: 1, milestone_plate: 1, swap_arrows: 1, steal: 1, influence: 1, first_player: 1 };
 // Audit des icônes P6b (20 décembre) : croix rouge, bouclier, coches rangés dans les rangées d'action / d'effet (taille 68 avec l'acier à 78).
 var DIVERS_ROW = { red_cross: 1, shield: 1, checkmark: 1, circle_checkmark: 1 };
 function isDiversRow(l) { return !!(l && l.type === "block" && cat(l) === "misc" && DIVERS_ROW[src(l)]); }
@@ -119,7 +121,7 @@ function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && 
 var PS_FIN = "\u0002";
 var GP_BACK_RULE = "Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte";
 // Session 7, point 225 : symboles sans mot dans une phrase (jamais de nom interne écrit dans le texte).
-var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
+var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, research_phase: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
 function noWord(l) { return !!(l && l.type === "block" && (cat(l) === "parties" || (cat(l) !== "resources" && cat(l) !== "tiles" && NO_WORD[src(l)]))); }
 function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
 // Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
@@ -192,6 +194,13 @@ function cardSub(l, n) {
   if (sm.cost) out += " ayant un coût de base de " + sm.cost + " M€ ou " + (sm.costLe ? "moins" : "plus");
   return out;
 }
+// Point 677 (28 décembre 2026) : ce qu'une carte marquée « FREE » laisse acquérir. Avec un badge, un type ou un coût imposé, la carte se montre
+// (« les cartes avec un badge Science en les révélant aux autres joueurs »), sinon seulement le nombre (« 1 carte »).
+function carteGratuite(l, n) {
+  var sm = l._sm || {};
+  if (!subList(l).length && !sm.cost) return n > 1 ? n + " cartes" : "1 carte";
+  return (n > 1 ? "jusqu’à " + n : "les") + " cartes" + cardSub(l, 2) + " en les révélant aux autres joueurs";
+}
 // Point 594 : « une carte Jovienne », « des cartes Joviennes » : le seul nom de badge qui s'accorde avec « carte ».
 function tagCarte(s, plusieurs) { return s === "jovian" ? (plusieurs ? "Joviennes" : "Jovienne") : tagName(s); }
 function tagName(s) { return s === "multitag" ? "différent" : TAG_FR[s] || cap(String(s).replace(/_/g, " ")); }
@@ -204,7 +213,7 @@ function sameKey(l) {
   // Session 2, point 53 : deux cartes avec des symboles, un coût minimal, « payable avec » ou une valeur X
   // différents ne sont jamais regroupées.
   var sm = l._sm || {};
-  return [cat(l), src(l), !!sm.neg, !!sm.pos, !!l.obg, r ? r.rule : "", sm.sub || "", sm.sub2 || "", sm.subOr ? 1 : 0, sm.cost || "", sm.costLe ? 1 : 0, sm.pay || "", sm.x || "", sm.adj ? 1 : 0, sm.own ? 1 : 0].join("|");
+  return [cat(l), src(l), !!sm.neg, !!sm.pos, !!l.obg, r ? r.rule : "", sm.sub || "", sm.sub2 || "", sm.subOr ? 1 : 0, sm.cost || "", sm.costLe ? 1 : 0, sm.free ? 1 : 0, sm.pay || "", sm.x || "", sm.adj ? 1 : 0, sm.own ? 1 : 0].join("|");
 }
 function mergeSame(list) {
   var out = [], seen = {};
@@ -267,7 +276,7 @@ function clauseBase0(l, nOverride) {
   // Plaque « RÉCOMPENSE » et « Objectif » seuls (session 4, point 125) : en plus de la limite de 3.
   // Audit des textes 19 et 5.1-5.2 (20 décembre) : phrase courte ; en gain d'action : « pour financer une récompense ».
   if (c === "misc" && s === "award") return { imp: "Financez gratuitement une récompense", inf: "financer une récompense" };
-  if (c === "misc" && s === "milestone") return { imp: "Validez un objectif, même si les 3 sont déjà validés", inf: "valider un objectif" };
+  if (c === "misc" && (s === "milestone" || s === "milestone_plate")) return { imp: "Validez un objectif, même si les 3 sont déjà validés", inf: "valider un objectif" };
   // Audit des textes 5.3 et 12 : l'Échange = ne rien faire (jamais « Passez votre tour »).
   if (c === "misc" && s === "swap_arrows") return { imp: "Ne faites rien (cela ne compte pas comme passer)", inf: "ne rien faire (cela ne compte pas comme passer)" };
   // Audit des textes 5.5 : projet standard (la marque PS_FIN devient « , et gagnez … » ou la parenthèse acier / titane, voir finMax).
@@ -301,6 +310,8 @@ function clauseBase0(l, nOverride) {
     if (neg) return other ? { imp: "Retirez jusqu’à " + q + " à n’importe quel joueur", inf: "retirer jusqu’à " + q + " à n’importe quel joueur" }
       : CARD_RES[s] ? { imp: "Retirez " + q + " de cette carte", inf: "retirer " + q + " de cette carte" } : { imp: "Perdez " + q, inf: "perdre " + q };
     if (coin) return { imp: "Ajoutez " + q + " sur " + coin, inf: "ajouter " + q + " sur " + coin };
+    // Point 677 : bandeau « FREE » = cartes gardées sans les payer.
+    if (carteFree(l) && !other) { var gr = carteGratuite(l, n); return { imp: "Vous pouvez acquérir gratuitement " + gr, inf: "acquérir gratuitement " + gr }; }
     // Cartes en fond rouge : ce sont tous vos adversaires qui piochent (Sponsored Academies, point 7).
     if (s === "card" && other) return { imp: "Tous vos ADVERSAIRES piochent " + (n > 1 ? n + " cartes" : "1 carte"), inf: "faire piocher " + (n > 1 ? n + " cartes" : "1 carte") + " à tous vos ADVERSAIRES" };
     // Session 4, point 137 : carte avec un symbole (badge, Événement…) = formule officielle « Révélez des cartes de la pioche
@@ -997,6 +1008,8 @@ function rowText0(rw) {
       trig = "Après avoir payé le coût d’un projet standard" + (spr && /BREVETS/.test(spr.rule) ? ", sauf Vente de brevets" : "");
     } else if (s0 === "purification") {
       trig = "Après avoir payé le coût du projet standard Purification";   // point 629
+    } else if (s0 === "research_phase") {
+      trig = "Lors de la phase de recherche";   // point 674
     } else if (/^card_(green|blue|red)$/.test(s0)) {
       trig = (l0.obg ? "Lorsque n’importe quel joueur joue" : "Lorsque vous jouez") + " une " + motRes(s0)[0];   // point 650
     } else if (s0 === "generation") {

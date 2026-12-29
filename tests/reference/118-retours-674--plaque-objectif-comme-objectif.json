@@ -1,0 +1,74 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "misc/milestone": {
+   "action": {
+    "cost": "10",
+    "description": "",
+    "effects": [
+     "(Action : Validez un objectif, même si les 3 sont déjà validés.)"
+    ],
+    "flavor": "",
+    "flavorId": "dragdropdiv10",
+    "kind": "active",
+    "tags": [],
+    "template": "blue_mid_top",
+    "title": "",
+    "titleId": "dragdropdiv4"
+   },
+   "bareme": [
+    [
+     "milestone",
+     1
+    ]
+   ],
+   "corps": {
+    "cost": "10",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "misc/milestone_plate": {
+   "action": {
+    "cost": "10",
+    "description": "",
+    "effects": [
+     "(Action : Validez un objectif, même si les 3 sont déjà validés.)"
+    ],
+    "flavor": "",
+    "flavorId": "dragdropdiv10",
+    "kind": "active",
+    "tags": [],
+    "template": "blue_mid_top",
+    "title": "",
+    "titleId": "dragdropdiv4"
+   },
+   "bareme": [
+    [
+     "milestone",
+     1
+    ]
+   ],
+   "corps": {
+    "cost": "10",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "pareil": true
+ }
+}

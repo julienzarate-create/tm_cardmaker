@@ -20,6 +20,7 @@ function balName(l) {
   if (c === "globalparameters") return s === "oxygen" ? "oxygène" : s === "temperature" ? "température" : "Vénus";
   if (RES_FR[s]) return RES_FR[s][0];
   // Symboles Divers sans mot (bouclier, coche, premier joueur…) : nom du bouton, jamais la clé anglaise.
+  if (s === "milestone_plate") return "objectif";   // point 676
   var b = blockList[l.iNum]; return b && b.fr ? String(b.fr).toLowerCase() : s;
 }
 // Éléments du barème pour une icône (ou une boîte de production). ctx : { vpRes, vpPer } pour les ressources qui donnent des PV.
@@ -89,7 +90,7 @@ function balItems0(l, ctx, opt) {
   }
   if (c === "globalparameters") { push(s, sgn * n, lab); return out; }
   if (c === "misc" && s === "delegate") { push("delegate", n, lab); return out; }
-  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals|generation|standard_projects|purification|action|opponent_pawn|red_cross|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
+  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals|generation|standard_projects|purification|action|opponent_pawn|research_phase|red_cross|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
   push("other", 0, lab);
   return out;
 }
@@ -465,7 +466,7 @@ E.jeuSig = function () {
     if (l.type === "production") return "boite";
     if (l.type !== "block" || cat(l) === "templates" || cat(l) === "icons_extensions") return "";
     var s = l._sm || {};
-    return cat(l) + "/" + src(l) + "|" + (s.n || 1) + "|" + (s.v === undefined ? "" : s.v) + (s.g ? "|" + (s.row || "p") : "") + (s.neg ? "|-" : "") + (l.obg ? "|adv" : "") + (s.sub ? "|" + s.sub : "") + (l._inReq ? "|req" : "") + (l._inVP ? "|pv" : "");
+    return cat(l) + "/" + src(l) + "|" + (s.n || 1) + "|" + (s.v === undefined ? "" : s.v) + (s.g ? "|" + (s.row || "p") : "") + (s.neg ? "|-" : "") + (l.obg ? "|adv" : "") + (s.sub ? "|" + s.sub : "") + (s.free ? "|free" : "") + (l._inReq ? "|req" : "") + (l._inVP ? "|pv" : "");
   }).filter(Boolean).sort();
   return "J1:" + JSON.stringify([r.kind, r.cost, (r.items || []).map(function (x) { return x.key + x.qty; }).sort(), q.kind, q.amount, q.tag, g.kind, g.gain, t.effects.map(net), net(t.description), t.tags, el]);
 };

@@ -23,7 +23,7 @@
   function n(v) { return Number(v) || 0; }
   function loin(a, b) { return Math.abs(n(a.x) - n(b.x)) + Math.abs(n(a.y) - n(b.y)); }
   // Réglages visibles d'une icône : quantité, valeur, X, signe, petite icône jointe, fond rouge.
-  function reglages(l) { var s = l._sm || {}; return JSON.stringify([s.n || 1, s.v === undefined ? null : s.v, s.x || 0, !!s.neg, s.sub || 0, s.row || 0, s.aff || 0, !!l.obg]); }
+  function reglages(l) { var s = l._sm || {}; return JSON.stringify([s.n || 1, s.v === undefined ? null : s.v, s.x || 0, !!s.neg, s.sub || 0, !!s.free, s.row || 0, s.aff || 0, !!l.obg]); }
 
   function differences(avant, apres) {
     avant = sansTete(avant); apres = sansTete(apres);

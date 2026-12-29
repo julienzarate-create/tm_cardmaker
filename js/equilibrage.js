@@ -396,7 +396,7 @@ function currentCardText() {
       if (l._inReq) extra += ', dans la case de prérequis';
       out.push('- ' + (bl.putUnder === 'templates' ? 'Modèle de carte ' : 'Icône ') + bl.putUnder + '/' + bl.src + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + extra);
     } else if (l.type === 'production') out.push('- Boîte de production' + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + (l._inReq ? ', dans la case de prérequis' : ''));
-    else if (l.type === 'userFile' || l.type === 'embedded') out.push('- Image importée (illustration)' + pos);   // embedded : la même image, carte rouverte depuis « Mes cartes »
+    else if (l.type === 'userFile' || l.type === 'embedded') out.push((l._logo ? '- Logo ajouté' : '- Image importée (illustration)') + pos);   // embedded : la même image, carte rouverte depuis « Mes cartes »
   }
   // Point 185 : ajouts manuels du créateur, déjà comptés dans le résultat du site.
   var aj = TE() && TE().ajouts ? TE().ajouts() : [];

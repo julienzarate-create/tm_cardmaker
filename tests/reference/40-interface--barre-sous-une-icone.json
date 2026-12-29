@@ -29,6 +29,7 @@
    "button « + » (Gain : signe plus devant l’icône)",
    "button «  » (Tous vos adversaires (fond rouge))",
    "button « ◉ » (Symbole sur l’icône)",
+   "button.sm-free « FREE » (Carte gratuite : bandeau « FREE » en bas de l’icône (carte acquise sans la payer))",
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "cout": [

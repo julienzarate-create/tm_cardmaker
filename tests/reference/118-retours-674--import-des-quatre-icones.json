@@ -1,0 +1,35 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "carte": {
+   "free": true,
+   "g": "",
+   "n": 1,
+   "o": 1797000000028002,
+   "row": "pos",
+   "sub": "science"
+  },
+  "elements": [
+   "misc/research_phase true",
+   "misc/colon true",
+   "resources/card true",
+   "custom_assets/cube_blanc true",
+   "misc/milestone_plate true"
+  ],
+  "inconnues": 0,
+  "textes": {
+   "cost": "10",
+   "description": "Validez un objectif, même si les 3 sont déjà validés.",
+   "effects": [
+    "(Effet : test.)"
+   ],
+   "flavor": "",
+   "flavorId": null,
+   "kind": "active",
+   "tags": [],
+   "template": "blue_mid_top",
+   "title": "VOL DE BREVETS",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

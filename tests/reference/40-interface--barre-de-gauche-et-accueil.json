@@ -693,6 +693,13 @@
    ],
    [
     "misc",
+    "a#image:misc/milestone_plate.sb-icon",
+    "Plaque Objectif",
+    "",
+    ""
+   ],
+   [
+    "misc",
     "a#image:misc/equals.sb-icon",
     "Égal",
     "",
@@ -737,6 +744,13 @@
     "misc",
     "a#image:misc/action.sb-icon",
     "Pastille Action",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/research_phase.sb-icon",
+    "Pastille Phase de recherche",
     "",
     ""
    ],
@@ -1561,6 +1575,13 @@
    ],
    [
     "custom_assets",
+    "a#image:custom_assets/cube_blanc.sb-icon",
+    "Cube blanc",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
     "a#image:custom_assets/cube_argent.sb-icon",
     "Cube transparent",
     "",
@@ -2276,6 +2297,7 @@
    "Effet (fond)",
    "Plus ou moins",
    "Objectif",
+   "Plaque Objectif",
    "Égal",
    "OU",
    "Volez",
@@ -2283,6 +2305,7 @@
    "Projets standards",
    "Purification",
    "Pastille Action",
+   "Pastille Phase de recherche",
    "Génération",
    "Pion adversaire",
    "Coche",

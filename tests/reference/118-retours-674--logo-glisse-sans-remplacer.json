@@ -1,0 +1,76 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "aCote": [
+   [
+    "illustration",
+    "illustration déposée",
+    743,
+    557
+   ],
+   [
+    "logo",
+    "logo.png",
+    170,
+    170
+   ],
+   [
+    "logo",
+    "logo2.png",
+    90,
+    90
+   ]
+  ],
+  "apresLogo": [
+   [
+    "illustration",
+    "illustration déposée",
+    743,
+    557
+   ],
+   [
+    "logo",
+    "logo.png",
+    170,
+    170
+   ]
+  ],
+  "bord": 75,
+  "centre": [
+   198,
+   849
+  ],
+  "illustration": true,
+  "modele": [
+   330,
+   330,
+   170,
+   170,
+   3
+  ],
+  "remplacee": [
+   [
+    "logo",
+    "logo.png",
+    170,
+    170
+   ],
+   [
+    "logo",
+    "logo2.png",
+    90,
+    90
+   ],
+   [
+    "illustration",
+    "illustration déposée",
+    743,
+    594
+   ]
+  ],
+  "zone1": "dessin",
+  "zone2": "logo",
+  "zone3": "logo",
+  "zone4": "dessin"
+ }
+}
