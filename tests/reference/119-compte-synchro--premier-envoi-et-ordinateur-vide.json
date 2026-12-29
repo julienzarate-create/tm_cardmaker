@@ -1,0 +1,47 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bilan": "Tes cartes sont sur ton compte Envoyé : 1 série, 2 cartes, 2 images. Continuer",
+  "cleEnClair": false,
+  "dossierEnvoye": false,
+  "envoi": "Envoyer mes cartes sur mon compte Cet ordinateur contient 1 série, 2 cartes, 2 images. Rien n’est supprimé ici. Cartes, illustrations, séries et réglages : moins de 1 Mo Propositions, images générées et journaux : moins de 1 Mo D’abord, une copie de sécurité Le RAW de toutes tes cartes, dans un dossier de ton ordinateur. Enregistrer tous les RAW Plus tard Envoyer sans copie de sécurité",
+  "erreursPages": [],
+  "etats": [
+   "ok",
+   "ok"
+  ],
+  "fichiers": [
+   "RAW_Bleue.png",
+   "RAW_Rouge.png"
+  ],
+  "images": 0,
+  "raw": "Envoyer mes cartes sur mon compte Cet ordinateur contient 1 série, 2 cartes, 2 images. Rien n’est supprimé ici. Cartes, illustrations, séries et réglages : moins de 1 Mo Propositions, images générées et journaux : moins de 1 Mo D’abord, une copie de sécurité Le RAW de toutes tes cartes, dans un dossier de ton ordinateur. Refaire 2 RAW enregistrés dans « copies ». Plus tard Envoyer mes cartes sur mon compte",
+  "recu": "Tes cartes sont là Téléchargé : 1 série, 2 cartes, 2 images. Voir mes cartes",
+  "resteIci": [
+   "Bleue",
+   "Rouge"
+  ],
+  "rienEnvoye": 0,
+  "sansCompte": {
+   "biblio": false,
+   "bouton": "Connexion",
+   "suivi": null
+  },
+  "surB": {
+   "bouton": "Synchronisé",
+   "cartes": [
+    "Bleue",
+    "Rouge"
+   ],
+   "cle": "sk-ant-essai",
+   "favoris": "[\"a\"]",
+   "series": [
+    "Belle"
+   ]
+  },
+  "versions": [
+   1,
+   1
+  ]
+ }
+}

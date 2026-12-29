@@ -1,0 +1,56 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "autre": [
+   [
+    "heat",
+    "titanium"
+   ],
+   [
+    "heat",
+    "titanium"
+   ],
+   true
+  ],
+  "deux": [
+   2,
+   2
+  ],
+  "erreursPages": [],
+  "etat": "conflits",
+  "etats": [
+   "ok",
+   "ok"
+  ],
+  "ici": [
+   [
+    "heat"
+   ],
+   [
+    "heat"
+   ]
+  ],
+  "intact": [
+   [
+    "heat"
+   ],
+   [
+    "plant"
+   ]
+  ],
+  "question": "Quelle version garder ? « Disputée » a été modifiée sur deux ordinateurs. Cet ordinateur DATE Garder celle-ci L’autre ordinateur DATE Garder celle-ci Plus tard Garder les deux",
+  "question2": "Quelle version garder ? « Disputée » a été modifiée sur deux ordinateurs. Cet ordinateur DATE Supprimée ici La supprimer partout L’autre ordinateur DATE Garder celle-ci Plus tard",
+  "reglages": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "a",
+    "b"
+   ]
+  ],
+  "revenue": true,
+  "supprimeeContreModifiee": "conflits"
+ }
+}

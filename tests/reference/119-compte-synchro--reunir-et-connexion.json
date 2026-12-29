@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "adressePropre": true,
+  "bilan": "Tout est réuni Envoyé depuis cet ordinateur : 1 carte, 1 image. Ton compte contient maintenant 2 cartes, 2 images. Voir mes cartes",
+  "cartes": [
+   [
+    "De A",
+    "De B"
+   ],
+   [
+    "De A",
+    "De B"
+   ]
+  ],
+  "deconnecte": [
+   [
+    "De A",
+    "De B"
+   ],
+   "Connexion"
+  ],
+  "erreursPages": [],
+  "mauvais": "E-mail ou mot de passe incorrect.",
+  "nouveauMdp": true,
+  "oubli": "Si un compte existe avec cette adresse, le lien vient de partir. Regarde aussi dans les indésirables.",
+  "reunion": "Réunir les deux Cet ordinateur et ton compte contiennent tous les deux des cartes. Cet ordinateur : 1 carte, 1 image Ton compte : 1 carte, 1 image Tout est gardé des deux côtés. Si une même carte est différente, le site te demande quelle version garder. Pour un réglage simple (une case, un choix), celui du compte est pris. Cartes, illustrations, séries et réglages : moins de 1 Mo Propositions, images générées et journaux : moins de 1 Mo D’abord, une copie de sécurité Le RAW de toutes tes cartes, dans un dossier de ton ordinateur. Enregistrer tous les RAW Plus tard Réunir sans copie de sécurité"
+ }
+}

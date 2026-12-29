@@ -38,6 +38,7 @@ Un test qui échoue sans raison voulue = un bug à corriger dans le code, pas un
 | `50-sauvegardes` | anciens projets (RAW témoins) rouverts à l'identique, aller-retour exporter / ouvrir, reprise automatique (format actuel et ancien format à numéros), ancien format SliceOfBread, élément inconnu ignoré avec message, série / numéro / nom de fichier, export image 600 DPI, RAW allégé, « Analyser une série » (les témoins lus ensemble, carte en cours intacte) |
 | `60-api` | requêtes exactes envoyées à Claude et à OpenAI (import, équilibrage, générateur, écriture, illustrations) et affichage des réponses et des erreurs |
 | `70-equilibrage` | calculs du barème sur 19 cartes types, fenêtre de résultat, barème modifié, consignes et schémas |
+| `119-compte-synchro` | compte et synchro entre deux « ordinateurs » (deux navigateurs) avec un faux Supabase local (`tests/outils/faux-supabase.js`) : premier envoi, ordinateur vide, hors ligne, suppressions, conflits, réunion, compte presque plein, illustrations allégées |
 
 ## Ajouter un test
 

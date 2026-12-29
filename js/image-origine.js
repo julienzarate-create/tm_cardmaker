@@ -43,6 +43,10 @@
       return window.TMOptim ? TMOptim.fiche(id).then(function (s) { var i = s && s.original && s.original.illustration; return valide(i) ? propre(i) : null; }) : null;
     }).catch(function (e) { console.warn('[TM]', e); return null; }).then(function (o) { if (!(id in vues)) { vues[id] = o; if (o) changer(); } return vues[id]; });
   }
+  // Image reçue d'un autre ordinateur (js/synchro.js).
+  document.addEventListener('tm-synchro-recu', function (e) {
+    e.detail.forEach(function (k) { var p = window.TMSuivi && TMSuivi.lireCle(k); if (p && p.base === 'tm_origines') { delete vues[p.cle]; if (p.cle === carteId()) charger(); } });
+  });
   function lire() { if (recu) charger(); return vues[carteId()] || null; }
   function enJpeg(l, im) {
     var w = Number(l.swidth) || im.naturalWidth || im.width, h = Number(l.sheight) || im.naturalHeight || im.height, k = Math.min(1, COTE_MAX / Math.max(w, h)), c = document.createElement('canvas');

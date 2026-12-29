@@ -2210,7 +2210,7 @@ function keysSection() {
     '<div class="smod-label">Qualité des images : les illustrations arrivent en brouillon (qualité basse, bien moins chère), sauf si tu choisis « Normal » ou « Élevé » dans l’Atelier d’images. « Améliorer cette image » dessine une nouvelle image, en qualité moyenne ou haute, d’après l’idée de celle que tu gardes : elle peut être différente. Le brouillon n’est pas perdu.</div>' +
     '<div class="smod-row"><span class="smod-label">Autre modèle (nom exact)</span><input class="as-in" id="key-oai-custom" style="width:60%" placeholder="facultatif"></div>' +
     '<div class="smod-row"><button class="smod-btn" id="key-save">Enregistrer</button><button class="smod-btn" id="key-forget">Effacer les clés</button></div>' +
-    '<div class="smod-label" id="key-msg">Les clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.</div>';
+    '<div class="smod-label" id="key-msg">Les clés ne sont envoyées qu’à Anthropic et OpenAI. Avec un compte, elles y sont aussi gardées, chiffrées.</div>';
   host.insertBefore(sec, host.firstChild);
   $('key-save').onclick = function () {
     var sh = S(), c = $('key-claude').value.trim(), o = $('key-openai').value.trim(), cu = $('key-oai-custom').value.trim();

@@ -7,7 +7,8 @@
 //  - Séries (fiche « Série » : nom, code = la série de la case « B07 », icône d'extension, style d'illustration) séparées
 //    de l'historique : une carte appartient à une série quand sa série (rubrique Fichier) est le code de la fiche.
 //  - « Dupliquer pour la carte suivante », « Exporter la série » (ZIP : CARTE_… et RAW_… + planche A4), « Analyser ».
-// Rien n'est envoyé sur internet. Effacer les « données du site » dans le navigateur efface aussi « Mes cartes ».
+// Sans compte, rien n'est envoyé sur internet. Effacer les « données du site » dans le navigateur efface aussi « Mes cartes ».
+// Avec un compte (js/compte.js), js/synchro.js recopie ces bases ; il passe par recharger / oublier / relire / copier ci-dessous.
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
@@ -355,6 +356,38 @@
       });
     }).catch(function (e) { console.warn('Reprise des images impossible', e); }).then(finie);
     return true;
+  }
+
+  // ---------- Compte et synchro (js/synchro.js) ----------
+  // La carte ouverte vient d'être remplacée dans la base par la version d'un autre ordinateur : l'éditeur la relit, sans la réécrire.
+  function recharger(id) {
+    if (id !== courant || window.TM_COULISSES) return Promise.resolve();
+    if (minuterie) { clearTimeout(minuterie); minuterie = null; }
+    suspendu = true;
+    return _enCours.then(function () { return lire('cartes', id); }).then(function (rec) {
+      if (!rec || !rec.json || rec.attente || id !== courant) return;
+      return imagesDe(rec).then(function (images) {
+        if (id !== courant) return;
+        var back = $('start-back'), actif = back && !back.disabled;
+        delete _touchees[id]; ouverture = id;
+        resetProject(false); poser(JSON.parse(rec.json), images);
+        if (typeof saveToHistory === 'function') { saveToHistory(); _depart = undoHistory[undoIndex]; }
+        if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
+        if (back && actif) back.disabled = false;
+        ouverture = null; dernier = empreinte(lastAutoSave); _quand = rec.modifie || 0;
+      });
+    }).catch(function (e) { console.warn('[TM] carte non relue', e); }).then(function () { if (minuterie) { clearTimeout(minuterie); minuterie = null; } suspendu = false; });
+  }
+  // La carte ouverte a été supprimée sur un autre ordinateur.
+  function oublierSi(id) { if (id === courant) { oublierCourante(); carteVide(); toast('Cette carte a été supprimée sur ton autre ordinateur.'); } }
+  function relire() { return chargerSeries().then(function () { notifier(); if (ouverte()) rendre(); }); }
+  // « Garder les deux » : cette version devient une carte à part, au bout de la même série.
+  function copier(rec) {
+    rec = Object.assign({}, rec, { id: nouvelId(), cree: maintenant(), modifie: maintenant() });
+    return (typeof rec.num === 'number' ? dernierNumero(rec.serie, rec.serieId) : Promise.resolve(null)).then(function (n) {
+      if (n !== null) { rec.num = n + 1; if (rec.json) { var cal = JSON.parse(rec.json); if (cal[0] && cal[0]._jz) { cal[0].num = rec.num; rec.json = JSON.stringify(cal); } } }
+      return ecrire('cartes', rec);
+    }).then(function () { return rec.id; });
   }
 
   // ---------- D5 : dupliquer pour la carte suivante ----------
@@ -795,7 +828,7 @@
   window.TMCartes = { nouvelle: nouvelle, planifier: planifier, enregistrer: enregistrer, mettreAJour: mettreAJour, exporte: exporte, reprendreImages: reprendreImages, ouvrir: ouvrir, ouvrirCarte: ouvrirCarte,
     dupliquer: dupliquerCourante, commencee: commencee, styleSerie: styleSerie, serieCourante: serieCourante, apresNouvelleCarte: apresNouvelleCarte, exporter: exporterCartes, analyser: analyser,
     zip: zip, planchesA4: planchesA4, versOctets: versOctets, attendrePret: attendrePret, imagesPerdues: function () { return _perdues; }, liste: function () { return tout('cartes'); }, series: function () { return tout('series'); }, ajouterSerie: function (s) { s.id = s.id || 's' + maintenant().toString(36); s.cree = s.cree || maintenant(); return ecrire('series', s).then(chargerSeries).then(function () { return s; }); },
-    courante: function () { return courant; }, marquer: marquer, sauvegarde: sauvegarde,
+    courante: function () { return courant; }, recharger: recharger, oublier: oublierSi, relire: relire, copier: copier, proteger: function (cles) { cles.forEach(function (k) { clesSession[k] = 1; }); }, marquer: marquer, sauvegarde: sauvegarde,
     // Points 42 et 43 : carte lue, gardée « à ouvrir » (contenu lu, image d'origine), construite plus tard (js/series.js).
     ajouterAttente: function (rec) { rec.id = nouvelId(); rec.cree = rec.modifie = maintenant(); return ecrire('cartes', rec).then(function () { notifier(); return rec.id; }); },
     // La prochaine carte construite (nouvelle()) reprend cette fiche au lieu d'en créer une.

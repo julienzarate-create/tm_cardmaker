@@ -118,6 +118,10 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `zone-rapide.js` | zone toujours collée à droite de la carte (point 264 : replacée dès que la carte, une colonne ou le zoom bouge) : titres, illustrations, « Modifier l'illustration » (point 260 : même moteur que l'Atelier, `TMAtelier.retoucherCarte`, 4 dernières images essayées), luminosité, textes d'ambiance, résumé des avis (`TMZone`). Point 297 : consigne écrite ou dictée sous chaque liste, « Régénérer avec cette consigne », « Revoir les précédentes ». Point 277 : réglages rapides du texte sélectionné (bloc `data-z="texte"`, `texteChoisi`, `reglerTexte`). |
 | `dictee.js` | moteur unique de dictée (point 300, `TMMicro`) : micro rouge qui pulse, « J'écoute… », champ entouré, « Micro non autorisé » ; tous les boutons 🎤 du site passent par lui |
 | `coulisses.js` | point 296 : chargé en premier ; n'agit que dans la page cachée `#tm-coulisses` (même site, dans une iframe) : rien n'y est écrit (mémoire du navigateur, « Mes cartes », réseau), elle dessine une carte et rend ses fichiers (`TMCoulisses.rendre`). Point 308 : toutes les images cachées et les polices sont préchargées (sinon rien ne démarre), chaque carte attend les siennes, est dessinée deux fois et comparée, puis comparée à sa vignette |
+| `synchro-suivi.js` | compte et synchro : inventaire de tout ce que le site garde dans le navigateur, et note de chaque changement ; chargé juste après `coulisses.js` ; ne note rien sans compte |
+| `synchro-format.js` | format d’un élément envoyé, comparaison de deux versions d’une carte, réunion de deux listes de réglages |
+| `synchro.js` | moteur : recevoir, envoyer, conflits, reprise après coupure |
+| `compte.js` + `css/compte.css` | bouton « Connexion », fenêtre « Mon compte », premier envoi |
 | `chrono.js` | point 587 : `TMChrono.creer(élément)` : temps écoulé et temps restant, d'après la moyenne des 3 dernières cartes (`carte`, `finie`, `pause`, `fin`) |
 | `export-serie.js` | point 296 : « Enregistrer toutes les cartes de la série » en coulisses : deux dossiers demandés au début, « Carte X sur N », Annuler, reprise d'une carte dans une page neuve après un écart, bilan « N cartes enregistrées et vérifiées » ou liste « À regarder », zips en secours (`TMExportSerie`) |
 | `comparaison-carte.js` | point 310 : `TMComparaison.differences(avant, après)` dit en clair ce qui diffère entre deux cartes, `manques(calques)` repère un encadré de prérequis perdu, `lireRaw(fichier)` relit un RAW. Ne modifie rien |
@@ -256,6 +260,16 @@ et `sp_dome` ; leurs fiches restent : une ancienne carte qui les utilise s’ouv
 `tests/fichiers/projet-habillage-14-tuiles-speciales.png`.
 
 Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
+
+## Compte et synchro (29 décembre 2026)
+Facultatif : sans compte, rien n’est noté ni envoyé. La mémoire de travail reste le navigateur ; `synchro.js` recopie les changements vers Supabase et retour.
+- **Nouvelle base IndexedDB** : l’ajouter à `BASES` (`js/synchro-suivi.js`), avec le même schéma, sinon elle n’est pas synchronisée (essai `119…inventaire-des-bases`). Un nouveau réglage `tm_…` est synchronisé tout seul ; s’il est propre à un ordinateur, l’ajouter à `LOCAUX` ; si c’est une liste qui grandit des deux côtés, à `REUNIS` (`js/synchro-format.js`).
+- **Un fichier qui garde un réglage ou une fiche en mémoire** doit le relire à l’événement `tm-synchro-recu` (détail : clés reçues), sinon il réécrirait l’ancienne valeur.
+- **Nouveau champ d’une carte qui ne change pas ce qu’on voit** (date, repère de l’éditeur) : l’ajouter à `MUETS` (`js/synchro-format.js`), sinon rouvrir une carte la fait passer pour modifiée.
+- **Conflit** : `tm_ecrire` refuse d’écrire si la version a changé. Carte : on demande, jamais d’écrasement silencieux. Autre : liste réunie, ou plus récent gagnant (l’autre version reste dans la base `tm_synchro`, magasin `secours`).
+- **Tables et règles** : `supabase/installation.sql` (relançable). Changer une fonction là-bas = la changer aussi dans `tests/outils/faux-supabase.js`. Le site ne contient que la clé PUBLIQUE ; jamais la clé secrète.
+- **Place (1 Go gratuit)** : cartes d’abord ; propositions, images générées et journaux (`SECOND`) ensuite, jusqu’à 85 %. Les illustrations partent en WebP sans perte, ou allégées si les originaux ne rentrent pas (`TMFormat.alleger`) ; celles d’ici ne changent jamais.
+- `externe/` : bibliothèque de Supabase, non modifiée, chargée seulement à la connexion.
 
 ## Après chaque modification d'un fichier `css/` ou `js/`
 

@@ -795,6 +795,10 @@
     el('optim-suivante').checked = cocheSuivante();
     el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? null : '0'); };
   }
+  // Fiche reçue d'un autre ordinateur (js/synchro.js) : celle gardée en mémoire est relue, sauf si une proposition se dessine.
+  document.addEventListener('tm-synchro-recu', function (e) {
+    e.detail.forEach(function (k) { var p = window.TMSuivi && TMSuivi.lireCle(k); if (p && p.base === 'tm_optim' && memoire[p.cle] !== undefined && !(memoire[p.cle] && memoire[p.cle]._occupe)) { delete memoire[p.cle]; if (p.cle === courante()) fiche(p.cle).then(rendre); } });
+  });
   ['tm-affiner', 'tm-image-origine'].forEach(function (n) { document.addEventListener(n, function () { if (memoire[courante()]) rendre(); }); });
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

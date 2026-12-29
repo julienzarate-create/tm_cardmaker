@@ -1,0 +1,16 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": [
+   true,
+   0
+  ],
+  "bilan": "Tes cartes sont sur ton compte Envoyé : 1 carte, 1 image. 1 élément (propositions, images générées, journaux) reste seulement sur cet ordinateur, faute de place. Tes cartes, elles, sont bien envoyées. Continuer",
+  "carte": [
+   1
+  ],
+  "envoi": "Envoyer mes cartes sur mon compte Cet ordinateur contient 1 carte, 2 images. Rien n’est supprimé ici. Cartes, illustrations, séries et réglages : moins de 1 Mo Propositions, images générées et journaux : 3 Mo D’abord, une copie de sécurité Le RAW de toutes tes cartes, dans un dossier de ton ordinateur. Enregistrer tous les RAW Plus tard Envoyer sans copie de sécurité",
+  "erreursPages": [],
+  "galerie": false
+ }
+}

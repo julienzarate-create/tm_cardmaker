@@ -18,6 +18,7 @@
   function ecrit(v) { return String(arrondi(v)).replace('.', ','); }
   function mediane(l) { l = l.slice().sort(function (a, b) { return a - b; }); var m = l.length >> 1; return l.length % 2 ? l[m] : (l[m - 1] + l[m]) / 2; }
   var M = null;
+  document.addEventListener('tm-synchro-recu', function (e) { if (e.detail.indexOf('l|' + LS) >= 0) M = null; });   // règles reçues d'un autre ordinateur
   function memoire() { if (!M) { try { M = JSON.parse(lsGet(LS) || 'null'); } catch (e) { M = null; } if (!M || typeof M !== 'object') M = {}; ['regles', 'cas'].forEach(function (k) { if (!Array.isArray(M[k])) M[k] = []; }); if (!M.poses) M.poses = {}; } return M; }
   function garder() { lsSet(LS, JSON.stringify(memoire())); }
 

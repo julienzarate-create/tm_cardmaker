@@ -116,7 +116,8 @@
   // (sures : enregistrées ET vérifiées). Point 308 : une carte ratée, ou différente de sa vignette de « Mes cartes », est redessinée
   // une fois dans une copie toute neuve ; si ça ne suffit pas, elle est signalée.
   // Une erreur marquée « fatale » (dossier supprimé, autorisation retirée) arrête tout ; les autres passent à la carte suivante.
-  function dessiner(cartes, traiter) {
+  // discret (« RAW de tout », avant l'envoi sur le compte) : aucune carte n'est signalée ni ne perd sa coche ; seuls les fichiers ratés comptent.
+  function dessiner(cartes, traiter, discret) {
     var moi = enCours = { annule: false, arreter: null }, cadre = null, prete = false, res = { ok: 0, sures: 0, erreurs: [], vues: [], annule: false };
     var chrono = TMChrono.creer(function () { return document.querySelector('#export-serie .tm-chrono'); });   // point 587
     var arret = new Promise(function (ok) { moi.arreter = function () { moi.annule = true; ok('arret'); }; });
@@ -132,8 +133,9 @@
         avancer(i + 1, cartes.length, nomDe(c));
         function dessin(cadre) { return avecDelai(cadre.contentWindow.TMCoulisses.rendre(c.id), CARTE_MS, 'le dessin de la carte est trop long').catch(function (e) { fermer(); throw e; }); }
         function encore() { if (moi.annule) return null; fermer(); avancer(i + 1, cartes.length, nomDe(c) + ' : deuxième dessin…'); return coulisses().then(function (n) { return moi.annule ? null : dessin(n); }); }
-        return dessin(f).then(function (r) { return r.ecart ? encore().catch(function () { return r; }) : r; }, encore).then(function (r) {
+        return dessin(f).then(function (r) { return r.ecart && !discret ? encore().catch(function () { return r; }) : r; }, encore).then(function (r) {
           if (moi.annule || !r) return;
+          if (discret) return traiter(r, c).then(function () { res.ok++; res.sures++; });
           if (r.ecart) r.alertes.push('sa vignette dans la bande montre autre chose ' + r.ecart + ' (vignette peut-être ancienne : ouvre la carte pour vérifier)');
           return traiter(r, c).then(function () { if (r.alertes.length) return C().devalider(c.id); }).then(function () { res.ok++; if (!r.alertes.length) res.sures++; r.alertes.forEach(function (a) { res.erreurs.push({ id: c.id, nom: nomDe(c), texte: 'enregistrée, mais ' + a }); }); });
         });
@@ -291,5 +293,28 @@
     }, function (x) { if (x && x.name !== 'AbortError') TMDialogue.alerte('Dossier impossible à utiliser : ' + (x.message || x)); return null; });
   }
 
-  window.TMExportSerie = { serie: serie, sauvegarder: sauvegarder, enZip: enZip, ouvrirCoulisses: ouvrirCoulisses, alerte: alerte, enCours: function () { return !!enCours; } };
+  // Copie de sécurité avant l'envoi sur le compte (js/compte.js) : le RAW de TOUTES les cartes, dans un seul dossier, sans rien remplacer.
+  // Sans accès aux dossiers : des ZIP de 40 cartes. Rend { complet, annule, ok, total, ou }, ou null (dossier non choisi).
+  function rawDeTout(cartes) {
+    if (occupe() || !cartes.length) return Promise.resolve(null);
+    function lancer(d, dedans) {
+      var pris = new Set(dedans), lot = [], n = 0;
+      function vider() { if (!lot.length) return Promise.resolve(); telecharger(C().zip(lot), 'MES_CARTES_RAW_' + (++n) + '.zip'); lot = []; return new Promise(function (r) { setTimeout(r, 500); }); }
+      return dessiner(cartes, function (r) {
+        var v = unique(pris, { nom: r.nomRaw, nomRaw: r.nomRaw });
+        if (!d) return octets(r.nomRaw + v, r.raw).then(function (o) { lot.push(o); return lot.length >= 40 ? vider() : null; });
+        return TMNum.disque.ecrire(d, r.nomRaw + v + '.png', r.raw).catch(function (e) { e = new Error('fichier non écrit (' + (e && e.message || e) + ')'); e.fatale = true; throw e; });
+      }, true).then(function (res) {
+        return (res.annule ? Promise.resolve() : vider()).then(function () {
+          if (el('export-serie')) el('export-serie').remove(); if (bilan) afficher();
+          return { complet: !res.annule && res.ok === cartes.length, annule: res.annule, ok: res.ok, total: cartes.length, erreurs: res.erreurs, ou: d ? 'dans « ' + d.name + ' »' : 'dans tes téléchargements' };
+        });
+      });
+    }
+    if (!TMNum.disque.possible()) return lancer(null, []);
+    return window.showDirectoryPicker({ id: 'tm-raw-tout', mode: 'readwrite' }).then(function (d) { return noms(d).then(function (dedans) { return lancer(d, dedans); }); },
+      function (x) { if (x && x.name !== 'AbortError') TMDialogue.alerte('Dossier impossible à utiliser : ' + (x.message || x)); return null; });
+  }
+
+  window.TMExportSerie = { serie: serie, rawDeTout: rawDeTout, sauvegarder: sauvegarder, enZip: enZip, ouvrirCoulisses: ouvrirCoulisses, alerte: alerte, enCours: function () { return !!enCours; } };
 })();

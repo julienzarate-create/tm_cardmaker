@@ -43,6 +43,10 @@
     if (fiches[id]) return Promise.resolve(fiches[id]);
     return bdd('cartes', 'readonly', function (o) { return o.get(id); }).then(function (f) { return fiches[id] || (fiches[id] = f || { id: id, debut: ms(), etats: {}, etapes: [], gestes: [], alertes: [], actif: 0, temps: {}, regles: [] }); });
   }
+  // Fiche reçue d'un autre ordinateur (js/synchro.js) : relue, sauf si des gestes d'ici attendent d'être écrits.
+  document.addEventListener('tm-synchro-recu', function (e) {
+    e.detail.forEach(function (k) { var p = window.TMSuivi && TMSuivi.lireCle(k); if (p && p.base === 'tm_apprentissage' && p.magasin === 'cartes' && !sale[p.cle]) delete fiches[p.cle]; });
+  });
   // Les écritures passent l'une après l'autre, dans l'ordre des gestes.
   function modifier(id, fn) {
     if (!id) return Promise.resolve();

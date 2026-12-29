@@ -72,7 +72,7 @@ var I18N = {
     tos_warranty_title: "Aucune garantie",
     tos_warranty_text: "Cet outil est fourni <strong>\"tel quel\"</strong>, sans garantie de fonctionnement, conformément à la licence GPL v3. Les données non sauvegardées peuvent être perdues en cas de fermeture du navigateur.",
     tos_privacy_title: "Données personnelles",
-    tos_privacy_text: "Cet outil fonctionne <strong>entièrement dans votre navigateur</strong>. Vos créations restent sur votre machine. Seule exception : la fonction facultative « Importer une carte » envoie l'image choisie à l'API d'Anthropic (Claude) avec votre propre clé API, qui reste stockée dans votre navigateur et n'est jamais incluse dans vos projets.",
+    tos_privacy_text: "Cet outil fonctionne <strong>entièrement dans votre navigateur</strong>. Sans compte, vos créations restent sur votre machine. La fonction facultative « Importer une carte » envoie l'image choisie à l'API d'Anthropic (Claude) avec votre propre clé API, qui n'est jamais incluse dans vos projets. Le compte est facultatif : si vous vous connectez, vos cartes, vos images et vos réglages sont aussi enregistrés sur votre compte (hébergé par Supabase en Irlande), lisible par vous seul ; votre clé API y est chiffrée.",
     tos_attribution_title: "Attribution",
     tos_attribution_text: "Cet outil est basé sur le travail original de <strong>SliceOfBread</strong>. En cas de redistribution ou de fork, merci de mentionner cette attribution.",
     confirm_new: "Supprimer le travail actuel et recommencer ?",

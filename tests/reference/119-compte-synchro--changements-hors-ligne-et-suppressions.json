@@ -1,0 +1,41 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresCoupure": [
+   true,
+   true
+  ],
+  "arrive": [
+   true,
+   true
+  ],
+  "bouton": "Hors ligne",
+  "coupe": "horsligne : Pas de connexion au compte.",
+  "erreursPages": [],
+  "etats": [
+   "ok",
+   "ok"
+  ],
+  "pasReecrite": [
+   1,
+   2
+  ],
+  "revenues": [
+   [
+    "Deux",
+    "Une"
+   ],
+   [
+    "Deux",
+    "Une"
+   ]
+  ],
+  "supprimee": [
+   [
+    "Deux"
+   ],
+   false
+  ],
+  "videe": 0
+ }
+}

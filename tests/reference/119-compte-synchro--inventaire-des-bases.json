@@ -1,0 +1,30 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "duSite": [
+   "tm_apprentissage",
+   "tm_dossiers",
+   "tm_excel",
+   "tm_galerie",
+   "tm_icones_inconnues",
+   "tm_logos",
+   "tm_mes_cartes",
+   "tm_optim",
+   "tm_origines",
+   "tm_polices_titre",
+   "tm_vignettes"
+  ],
+  "suivies": [
+   "tm_apprentissage",
+   "tm_excel",
+   "tm_galerie",
+   "tm_icones_inconnues",
+   "tm_logos",
+   "tm_mes_cartes",
+   "tm_optim",
+   "tm_origines",
+   "tm_polices_titre",
+   "tm_vignettes"
+  ]
+ }
+}

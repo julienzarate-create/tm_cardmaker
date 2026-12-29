@@ -1,0 +1,15 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "legere": [
+   "image/webp",
+   true
+  ],
+  "sansPerte": [
+   "image/webp",
+   true,
+   true
+  ],
+  "transparenteIntacte": true
+ }
+}
