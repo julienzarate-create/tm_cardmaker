@@ -33,7 +33,7 @@
     "serie": 30.4,
     "verdict": "ok"
    },
-   "base": "Séries à analyser : | aucune série sur le site pour l’instant. | Fourchette : oui | Extensions utilisées par ma série : | Jeu de base | Ère des Corporations | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Prélude toujours compté. Aucune extension cochée : valeur unique, très strict. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée. | Chercher une carte | dans toutes tes séries du site et les fichiers Excel cochés",
+   "base": "Séries à analyser : | aucune série sur le site pour l’instant. | Fourchette : oui | Extensions utilisées par ma série : | Jeu de base | Ère des Corporations | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Prélude toujours compté. Jeu de base seulement : valeur unique, très strict. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée. | Chercher une carte | dans toutes tes séries du site et les fichiers Excel cochés",
    "k:vert": {
     "ecart": 0.9,
     "jauge": "trait",

@@ -66,6 +66,7 @@ function tokens(items) {
     var v2 = String(it.value || '').trim().replace(/^[−–]\s*/, '-');
     if (/^[+-]?\d+$/.test(v2)) { t.n = Math.abs(parseInt(v2, 10)) || 1; if (v2.charAt(0) === '-') { t.sign = '-'; if (t.key === 'misc/megacredit' && !t.prod) t.dedans = true; } }
     else if (/x/i.test(v2)) t.x = 'X';
+    if (t.key === 'misc/megacredit' && (v2 === '0' || num === 0)) t.x = '0';   // point 694 : pièce « 0 »
     if (num === 'X') t.x = 'X'; else if (num) t.n = num;
     var p = out[out.length - 1];
     if (num === null && !v2 && p && p.k === 'icon' && p.key === t.key && p.prod === t.prod && p.boite === t.boite && p.obg === t.obg && p.marker === t.marker && p.free === t.free && p.sign === t.sign && !p.x && !p.explicit) p.n++;

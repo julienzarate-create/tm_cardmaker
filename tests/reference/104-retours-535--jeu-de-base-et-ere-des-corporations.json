@@ -33,10 +33,7 @@
    "texte": "Prélude toujours compté."
   },
   "preludeSeul": {
-   "batiment": [
-    27.3,
-    27.3
-   ],
+   "batiment": null,
    "cases": [
     "☐ Jeu de base",
     "☐ Ère des Corporations",
@@ -47,7 +44,7 @@
     "☐ Promo"
    ],
    "n": 11,
-   "texte": "Prélude toujours compté. Aucune extension cochée : valeur unique, très strict. Il ne reste que 11 cartes officielles : la comparaison ne veut plus dire grand-chose."
+   "texte": "Prélude toujours compté. Coche au moins une extension."
   },
   "sansBase": {
    "batiment": [

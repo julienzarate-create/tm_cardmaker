@@ -39,10 +39,10 @@
         '<div class="zr-duo"><button type="button" class="as-btn alt" data-zr="atelier" title="Grande fenêtre : retouches précises, styles, historique">Atelier d’images</button></div>' +
         '<button type="button" class="as-btn alt" data-zr="remplir"></button>' +
         '<button type="button" class="as-btn alt" data-zr="origine" title="Remet sur la carte l’illustration qu’elle avait avant d’être remplacée">Remettre l’image d’origine</button>' +
-        '<div class="zr-regs">' + reg('l', 'Luminosité', -100, 'Luminosité de l’illustration (0 = image d’origine)') + reg('c', 'Contraste', -100, 'Contraste de l’illustration (0 = image d’origine)') + reg('v', 'Vignettage', 0, 'Bords assombris, centre clair (0 = rien)') +
+        '<div class="zr-regs">' + reg('l', 'Luminosité', -100, 'Luminosité de l’illustration (0 = image d’origine)') + reg('c', 'Contraste', -100, 'Contraste de l’illustration (0 = image d’origine)') + reg('s', 'Saturation', -100, 'Force des couleurs de l’illustration (−100 = noir et blanc, 0 = image d’origine, +100 = très vives)') + reg('v', 'Vignettage', 0, 'Bords assombris, centre clair (0 = rien)') +
         '<div class="zr-duo"><button type="button" class="as-btn alt as-compact" data-zr="alertes" title="Zébrures rouges = blancs cramés, bleues = noirs bouchés. Seulement à l’écran, jamais sur l’image exportée">Alertes</button>' +
-        '<button type="button" class="as-btn alt as-compact zr-auto" data-zr="auto" title="Mesure l’image visible sur la carte et règle Luminosité et Contraste en douceur (sans IA). Le vignettage ne change pas. « Zéro » annule.">Réglage auto</button>' +
-        '<button type="button" class="as-btn alt as-compact" data-zr="zero" title="Luminosité, contraste et vignettage remis à 0">Zéro</button></div><div class="zr-alv" id="zr-alv"></div></div></div>' +
+        '<button type="button" class="as-btn alt as-compact zr-auto" data-zr="auto" title="Mesure l’image visible sur la carte et règle Luminosité et Contraste en douceur (sans IA). La saturation et le vignettage ne changent pas. « Zéro » annule.">Réglage auto</button>' +
+        '<button type="button" class="as-btn alt as-compact" data-zr="zero" title="Luminosité, contraste, saturation et vignettage remis à 0">Zéro</button></div><div class="zr-alv" id="zr-alv"></div></div></div>' +
       '<div class="zr-bloc" data-z="ambiance"><button type="button" class="as-btn" data-zr="f"></button></div>' +
       '<div class="zr-bloc cache" data-z="texte"></div>' +
       '<div class="zr-props cache" id="zr-props"></div>' + modifHtml();
@@ -324,8 +324,8 @@
   }
   function regler(k, v) {
     var l = art(); if (!l) return;
-    var r = l._lum && typeof l._lum === 'object' ? { l: l._lum.l || 0, c: l._lum.c || 0, v: l._lum.v || 0 } : { l: 0, c: 0, v: 0 };
-    r[k] = v; if (r.l || r.c || r.v) { l._lum = { l: r.l, c: r.c }; if (r.v) l._lum.v = r.v; } else delete l._lum;
+    var r = l._lum && typeof l._lum === 'object' ? Object.assign({}, l._lum) : {};
+    r[k] = v; r = lumPropre(r); if (r) l._lum = r; else delete l._lum;
     drawProject(); reglages();
   }
 

@@ -17,10 +17,10 @@ module.exports = [
     const out = {}, lire = () => { TMErgo.refreshTexts(); const e = T.equilibrage(); return JSON.stringify([T.textes().description, e.entree.r.items, e.calcul]); };
     await T.demarrer('green_normal'); const b = T.deposerBoite('production', 300, 900), p = T.dansBoite(b, 'misc/megacredit');
     const etat = () => { const s = aLayers[p]._sm; return [s.n, s.psg || '', TMErgo.mcNegIn(aLayers[p]) ? 'dedans' : 'dehors', aLayers[b]._deco.filter(d => d.k === 'sgn').length, aLayers[b].width].join(' '); };
-    TMErgo.changeN(p, -1, true); out.depart = etat(); const a = lire();
+    TMErgo.changeN(p, -1, true); TMErgo.changeN(p, -1, true); out.depart = etat(); const a = lire();
     TMErgo.mcBoiteNegIn(p); out.dedans = etat(); out.pareil = lire() === a; out.texte = T.textes().description;
     selectId(p); await T.pause(80); out.boutons = [...document.querySelectorAll('button.sm-dedans')].map(x => [x.textContent, x.className]);
-    TMErgo.changeN(p, -1, true); out.moinsDeux = etat(); TMErgo.changeN(p, 1, true); TMErgo.changeN(p, 1, true); out.plusUn = etat();
+    TMErgo.changeN(p, -1, true); out.moinsDeux = etat(); for (let i = 0; i < 3; i++) TMErgo.changeN(p, 1, true); out.plusUn = etat();
     TMErgo.mcBoiteNegIn(p); TMErgo.toggleSm(p, 'neg'); out.sorti = etat(); TMErgo.mcBoiteNegIn(p); out.fin = etat();
     await T.attendreImages(); T.deselectionner(); drawProject(); return out;
   })) },

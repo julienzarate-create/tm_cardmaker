@@ -80,6 +80,7 @@ function tileWord(s, n) {
   var pl = n > 1;
   if (s === "colony" || s === "colony_tile" || s === "colony_plus1") return pl ? "colonies" : "colonie";
   if (s === "empty" || s === "any_tile") return pl ? "tuiles" : "tuile";
+  if (s === "volcanic_area") return pl ? "tuiles sur des zones volcaniques" : "tuile sur une zone volcanique";   // point 693
   if (s === "city_or_special") return pl ? "tuiles spéciales ou Cités" : "tuile spéciale ou Cité";
   if (TILE_FR[s]) return (pl ? "tuiles " : "tuile ") + TILE_FR[s];
   return pl ? "tuiles spéciales" : "tuile spéciale";
@@ -131,6 +132,7 @@ function tileNoun(l, n) {
   // Tuile vide / tuile « ? » : n'importe quelle tuile (Ingrid, Red Tourism Wave, HydroSol…), session 2 points 61 et 64.
   if (s === "empty" && l._sm && l._sm.own) return (n > 1 ? n + " de vos tuiles" : "une de vos tuiles") + moon;
   if (s === "empty" || s === "any_tile") return (n > 1 ? n + " tuiles" : "une tuile") + moon;
+  if (s === "volcanic_area") return n > 1 ? n + " tuiles sur des zones volcaniques" : "une tuile sur une zone volcanique";
   if (moon) return (TILE_FR[s] ? (n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]) : (n > 1 ? n + " tuiles" : "une tuile")) + moon;
   var t2;
   if (TILE_FR[s]) t2 = n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s];
@@ -162,6 +164,7 @@ function oceanRetireForce(n) {
 function tilePlural(l) {
   var s = src(l);
   if (s === "empty" || s === "any_tile") return "tuiles";
+  if (s === "volcanic_area") return "tuiles sur des zones volcaniques";
   if (s === "city_or_special") return "tuiles spéciales ou Cités";
   return TILE_FR[s] ? "tuiles " + TILE_FR[s] : (s === "colony" || s === "colony_tile") ? "colonies" : "tuiles spéciales";
 }
@@ -337,7 +340,7 @@ function clauseBase0(l, nOverride) {
     var t2;
     // Commerce (extension Colonies) : ce n'est pas une tuile, c'est l'action de commercer (point 20).
     if (s === "trade") return n > 1 ? { imp: "Commercez avec " + n + " colonies", inf: "commercer avec " + n + " colonies" } : { imp: "Commercez avec une colonie", inf: "commercer avec une colonie" };
-    if (s === "mars_space" || s === "mars_space_group3") return null;
+    if (s === "mars_space" || s === "mars_space_group3" || s === "volcanic_area") return null;   // point 693 : un emplacement, pas un gain
     if ((s === "empty" || s === "any_tile") && neg) return { imp: "Retirez " + n + " de vos tuiles", inf: "retirer " + n + " de vos tuiles" };
     // Tuile retirée (signe moins, Kaguya Tech, point 22) : « Retirez 1 de vos tuiles Forêt ».
     if (neg && s === "ocean") return oceanRetireForce(n);
@@ -456,7 +459,7 @@ function trRefSentence(r, n, isMax) {
 // Point 123 (habillage 7) : « 1 tuile Cité » / « 2 tuiles Cité » / « aucune tuile Cité » (accord singulier / pluriel).
 function maxTuile(s, n, enJeu) {
   var mots = TILE_FR[s] ? ["tuile " + TILE_FR[s], "tuiles " + TILE_FR[s]] : (s === "colony" || s === "colony_tile") ? ["colonie", "colonies"]
-    : s === "city_or_special" ? ["tuile spéciale ou Cité", "tuiles spéciales ou Cités"] : ["tuile spéciale", "tuiles spéciales"];
+    : s === "city_or_special" ? ["tuile spéciale ou Cité", "tuiles spéciales ou Cités"] : s === "volcanic_area" ? [tileWord(s, 1), tileWord(s, 2)] : ["tuile spéciale", "tuiles spéciales"];
   var zero = n === 0, qte = zero ? "aucune " + mots[0] : (n === 1 ? "1 " + mots[0] : n + " " + mots[1]);
   if (s === "ocean" && !zero) return "Nécessite " + qte + " ou moins";   // point 671 : tournure officielle
   if (enJeu) return zero ? "Nécessite qu’il n’y ait " + qte + " en jeu" : "Le nombre de " + mots[1] + " en jeu doit être de " + n + " ou moins";   // point 335 : phrase complète
@@ -524,6 +527,12 @@ function reqSentence() {
     // vos tuiles (« Nécessite que vous ayez au maximum 1 tuile Cité ») ; avec fond rouge : tous les joueurs (« … en jeu »).
     // Les Océans n'appartiennent à personne : toujours « en jeu ».
     if (c === "tiles" && isMax && s !== "empty") { extra.push(maxTuile(s, n, red || s === "ocean")); return; }
+    // Point 693 (29 décembre 2026) : phrases voulues par Julien ; fond rouge = la tuile de n'importe quel joueur.
+    if (s === "volcanic_area") {
+      extra.push(n === 1 ? (red ? "N’importe quelle tuile sur une zone volcanique" : "Vous devez avoir une tuile sur une zone volcanique")
+        : red ? "Nécessite " + n + " tuiles en jeu sur des zones volcaniques" : "Vous devez avoir " + n + " tuiles sur des zones volcaniques");
+      return;
+    }
     // Audit des textes 7 (20 décembre) : tuile spéciale nommée (un seul exemplaire) : « Nécessite que la tuile Capitale soit en jeu ».
     if (c === "tiles" && tuileUnique(s)) { extra.push("Nécessite que la tuile " + tuileUnique(s) + " soit en jeu"); return; }
     if (c === "tiles") {
@@ -1022,7 +1031,7 @@ function rowText0(rw) {
     } else if (c0 === "tiles") {
       if (s0 === "trade") trig = "Lorsque vous commercez";
       else if (l0.obg) trig = s0 === "city" || s0 === "off-world_city" ? "Lorsqu’une Cité est placée" : (s0 === "colony" || s0 === "colony_tile") ? "Lorsqu’une colonie est placée"
-        : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une tuile spéciale ou Cité est placée" : "Lorsqu’une tuile spéciale est placée";
+        : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une tuile spéciale ou Cité est placée" : s0 === "volcanic_area" ? "Lorsqu’une tuile est placée sur une zone volcanique" : "Lorsqu’une tuile spéciale est placée";
       else trig = "Lorsque vous placez " + (pairNb && /^(ocean|greenery|greenery_no_O2|city)$/.test(s0) && !(l0._sm && l0._sm.sub) ? shortTile(l0) : tileNoun(l0, 1));
     }
     else if (c0 === "globalparameters" && l0.obg) trig = "Lorsque " + gpNom(s0) + (l0._sm && l0._sm.neg ? " diminue" : " augmente");   // point 630 : fond rouge = n'importe quel joueur

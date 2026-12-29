@@ -5,6 +5,8 @@
 //  - Fichiers Excel chargés (« Ajouter le fichier Excel », fenêtre « Analyser une série ») : rangés dans ce navigateur (IndexedDB `tm_excel`). Une coche
 //    par fichier : cochée = branchée partout : comparaison de l'analyse (branchees()), alertes de doublon, « Cartes officielles proches », recherche
 //    et générateur (consigneEviter(), doublonDe()). Décochée = ignorée partout.
+//  - Points 680, 686 et 687 (29 décembre 2026) : les doublons, « Cartes proches » et le générateur regardent aussi toutes les séries du site (SITE, relues en
+//    fond dès qu'une carte change) et, pour le titre, toutes les cartes officielles : rien à cocher. La comparaison de l'analyse (branchees()) ne change pas.
 //  - Doublons : titre ou effet EXACTEMENT identique (alerte rouge) ; un titre ou un effet voisin ne dit rien (point 613). Une carte n'est jamais
 //    comparée à elle-même : le fichier garde l'identifiant de la carte du site.
 //  - Recherche par mots (chercher()) dans toutes les cartes du site et dans les fichiers cochés ; textes lus une fois par carte (LUES).
@@ -28,30 +30,35 @@
     ['cout', 'Coût (M€)', 9, 'Coût imprimé, en M€. Vide pour un Prélude ; M€ de départ pour une corporation.'], ['badges', 'Badges', 22, 'Badges de la carte, séparés par des virgules : ' + BADGES.map(function (b) { return b[1]; }).join(', ') + '.'],
     ['prerequis', 'Prérequis', 30, 'Condition pour jouer la carte. Vide s’il n’y en a pas.'], ['effets', 'Effet / Action', 55, 'Textes des cadres « Effet : … » et « Action : … », un par ligne.'], ['description', 'Description', 55, 'Ce qui se passe quand on joue la carte.'],
     ['production', 'Production', 24, 'Productions gagnées (+) ou perdues (−) par le joueur, par exemple « M€ +2, Énergie −1 ».'], ['pv', 'PV', 18, 'Points de victoire : un nombre, ou une phrase (« 1 PV par badge Jovien »).'], ['ambiance', 'Texte d’ambiance', 45, 'Texte d’ambiance, sans effet sur le jeu.'],
+    // Points 690 et 691 : à lire seulement ; hors de l'empreinte, pour que les fichiers faits avant ces colonnes restent relus exactement.
+    ['image', 'Description de l’image', 45, 'Ce que montre l’illustration, si le site le sait : « Image ajoutée, pas de description » pour une image ajoutée à la main, « Pas d’illustration » s’il n’y en a pas.'], ['logo', 'Logo d’extension', 18, 'Logos d’extension posés sur la carte (Vénus, Colonies, Turmoil…). Vide s’il n’y en a pas.'],
     ['donnees', 'Données du site (ne pas modifier)', 14, 'Lecture exacte de la carte par le site. À laisser telle quelle ; si une autre colonne est changée, le site relit la carte d’après ses textes.']];
   var LISIBLES = COLS.slice(0, -1).map(function (c) { return c[0]; });
+  var SIGNEES = LISIBLES.filter(function (k) { return k !== 'image' && k !== 'logo'; });
   function nomType(k) { return (TYPES.filter(function (t) { return t[0] === k; })[0] || ['', ''])[1]; }
   function nomBadge(k) { return (BADGES.filter(function (b) { return b[0] === k; })[0] || [k, k])[1]; }
   // Empreinte des colonnes lisibles : dit si elles ont été changées depuis l'export (Excel réécrit les fins de ligne et les espaces).
-  function empreinte(c) { var t = LISIBLES.map(function (k) { return String(c[k] == null ? '' : c[k]).replace(/\s+/g, ' ').trim(); }).join('|'), h = 5381; for (var i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function empreinte(c) { var t = SIGNEES.map(function (k) { return String(c[k] == null ? '' : c[k]).replace(/\s+/g, ' ').trim(); }).join('|'), h = 5381; for (var i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
   function signe(n) { return (n < 0 ? '−' : '+') + String(Math.abs(n)).replace('.', ','); }
   // Une carte de « Mes cartes » (rec) et sa lecture (TMSerie.fiche) → une carte du fichier.
   function carteDe(rec, f) {
     var ev = f.ev, tags = (ev.tags || []).filter(function (t) { return t !== 'event' || ev.kind !== 'event'; });
     var prod = RES.filter(function (r) { return ev.prodNet && ev.prodNet[r[0]]; }).map(function (r) { return r[1] + ' ' + signe(ev.prodNet[r[0]]); });
     return { num: rec.num == null && !rec.serie ? '' : TMNum.codePour(rec.serie, rec.num) || '', titre: rec.titre || ev.titre || '', type: nomType(ev.kind), cout: ev.cout, badges: tags.map(nomBadge).join(', '), prerequis: f.prerequis || '', effets: (f.effets || []).join('\n'), description: f.description || '',
-      production: prod.join(', '), pv: f.pv || (ev.pvFixe ? String(ev.pvFixe) : ''), ambiance: f.ambiance || '', ev: ev, x: f.x || [], id: rec.id };
+      production: prod.join(', '), pv: f.pv || (ev.pvFixe ? String(ev.pvFixe) : ''), ambiance: f.ambiance || '', image: f.image || '', logo: f.logo || '', ev: ev, x: f.x || [], id: rec.id };
   }
   function exporter(code) {
     var b = el('btn-serie-excel'); if (b) b.disabled = true;
-    return lireSite(code).then(function (L) {
+    return Promise.all([lireSite(code), TMCartes.series()]).then(function (r) {
+      var L = r[0], fs = TMCartes.ficheDeCode(r[1], code), nomS = fs && String(fs.nom || '').trim();
       if (!L.length) { TMDialogue.alerte('Aucune carte à exporter dans cette série.'); return null; }
       var lignes = [COLS.map(function (c) { return c[1]; })].concat(L.map(function (c) {
         var ev = Object.assign({}, c.ev); delete ev.titre; delete ev.hors;
         return LISIBLES.map(function (k) { var v = c[k]; return k === 'pv' && /^-?\d+$/.test(v) ? Number(v) : v; }).concat(JSON.stringify({ v: 1, id: c.id, e: empreinte(c), ev: ev, x: c.x }));
       }));
       var aide = [['Colonne', 'Ce qu’elle contient']].concat(COLS.map(function (c) { return [c[1], c[3]]; }), [['', ''], ['À propos', 'Cartes fan made pour le jeu Terraforming Mars, série ' + code + ', ' + pl(L.length, 'carte') + '. Une ligne par carte dans la première feuille. Fichier fait par TM Card Maker ; il se recharge dans « Analyser une série », bouton « Ajouter le fichier Excel ».']]);
-      var nom = 'SERIE_' + String(code).replace(/[^\p{L}\p{N}_-]+/gu, '_') + '.xlsx';
+      // Point 679 : le nom de la série (champ « Nom »), sans les signes refusés dans un nom de fichier ; série sans nom : sa lettre, comme avant.
+      var nom = (String(nomS || '').replace(/[\\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').replace(/^[ .]+|[ .]+$/g, '') || 'SERIE_' + String(code).replace(/[^\p{L}\p{N}_-]+/gu, '_')) + '.xlsx';
       telecharger(TMExcel.classeur([{ nom: 'Série ' + code, lignes: lignes, largeurs: COLS.map(function (c) { return c[2]; }) }, { nom: 'Lisez-moi', lignes: aide, largeurs: [32, 110] }]), nom);
       dire(pl(L.length, 'carte') + ' dans ' + nom + '.');
       return nom;
@@ -61,17 +68,18 @@
   // ---------- Les cartes du site, lues une fois ----------
   var LUES = {};   // { id: { modifie, c } }
   // Par petits paquets : la page reste fluide. code absent = toutes les cartes du site.
-  function lireSite(code) {
-    return (code ? TMSeries.cartesDeLaSerie(code) : TMCartes.liste()).then(function (l) {
-      l = l.filter(function (c) { return !c.attente && c.json; }); var i = 0, out = [];
+  // fond : lecture en arrière-plan (une carte à la fois, avec des pauses). Chaque carte porte le nom de sa série (c.serie ; '' = hors série).
+  function lireSite(code, fond) {
+    return Promise.all([code ? TMSeries.cartesDeLaSerie(code) : TMCartes.liste(), TMCartes.series()]).then(function (r) {
+      var l = r[0].filter(function (c) { return !c.attente && c.json; }), series = r[1], i = 0, out = [];
       return new Promise(function (ok) {
         (function lot() {
-          for (var t = performance.now(); i < l.length && performance.now() - t < 40; i++) {
-            var r = l[i], v = LUES[r.id];
+          for (var t = performance.now(); i < l.length && performance.now() - t < (fond ? 8 : 40); i++) {
+            var r = l[i], v = LUES[r.id], s = TMCartes.serieDeCarte(r, series);
             if (!v || v.modifie !== (r.modifie || 0) || v.c.titre !== (r.titre || v.c.titre)) { try { v = { modifie: r.modifie || 0, c: carteDe(r, TMSerie.fiche(JSON.parse(r.json))) }; LUES[r.id] = v; } catch (e) { console.warn('[TM] carte illisible', r.titre, e); v = null; } }
-            if (v) out.push(v.c);
+            if (v) { v.c.serie = s ? String(s.nom || '').trim() || 'Série ' + s.code : ''; out.push(v.c); }
           }
-          if (i < l.length) setTimeout(lot, 0); else ok(out);
+          if (i < l.length) setTimeout(lot, fond ? 25 : 0); else ok(out);
         })();
       });
     });
@@ -116,7 +124,7 @@
     return c;
   }
   // En-têtes reconnus même un peu différents (fichier retouché ou fait par une IA), dans n'importe quel ordre.
-  var ENTETES = [['donnees', /donnees/], ['prerequis', /prerequis|condition/], ['production', /production/], ['num', /numero|^n°|^no\b|^num/], ['titre', /titre|^nom/], ['cout', /cout|prix/], ['badges', /badge/], ['effets', /effet|action/], ['description', /description|^texte$/], ['pv', /^pv|points? de victoire/], ['ambiance', /ambiance/], ['type', /type|couleur/]];
+  var ENTETES = [['donnees', /donnees/], ['image', /image|illustration/], ['logo', /logo/], ['prerequis', /prerequis|condition/], ['production', /production/], ['num', /numero|^n°|^no\b|^num/], ['titre', /titre|^nom/], ['cout', /cout|prix/], ['badges', /badge/], ['effets', /effet|action/], ['description', /description|^texte$/], ['pv', /^pv|points? de victoire/], ['ambiance', /ambiance/], ['type', /type|couleur/]];
   function cartesDuClasseur(feuilles) {
     for (var i = 0; i < feuilles.length; i++) for (var j = 0; j < Math.min(10, feuilles[i].lignes.length); j++) {
       var ou = {}; feuilles[i].lignes[j].forEach(function (t, k) { var e = ENTETES.filter(function (x) { return ou[x[0]] === undefined && x[1].test(plat(t).trim()); })[0]; if (e) ou[e[0]] = k; });
@@ -168,48 +176,99 @@
   function mots(t) { var o = Object.create(null); t.split(/[ ']+/).forEach(function (m) { if (m && !STOP.test(m)) o[m] = (o[m] || 0) + 1; }); return o; }
   function total(m) { var n = 0; for (var k in m) n += m[k]; return n; }
   function jeu(c) { return net([].concat(c.effets || [], c.description || '').join(' ')); }
+  function entree(c, f, ref) { var j = jeu(c), m = mots(j), t = titreNet(c.titre); return { c: c, f: f, ref: ref, titre: t === 'NOM DE LA CARTE' ? '' : t, jeu: j, mots: m, n: total(m) }; }
   function index() {
     if (_index) return _index;
     var l = [];
-    F.forEach(function (f) { if (f.coche) f.cartes.forEach(function (c, i) { var j = jeu(c), m = mots(j); l.push({ c: c, f: f, ref: f.id + ':' + i, titre: titreNet(c.titre), jeu: j, mots: m, n: total(m) }); }); });
+    F.forEach(function (f) { if (f.coche) f.cartes.forEach(function (c, i) { l.push(entree(c, f, f.id + ':' + i)); }); });
     return (_index = l);
   }
+
+  // ---------- Toutes les séries du site et les cartes officielles (points 680, 686 et 687) ----------
+  var SITE = [], vSite = 0, _tout = null, _toutDe = '', _sale = true, _luA = 0, _luPour = null, _enCours = null;
+  function entreeSite(c) { var n = c.serie || 'hors série'; return c._e && c._e.f.nom === n ? c._e : (c._e = entree(c, { nom: n }, 's:' + c.id)); }
+  function siteLu(fond) {
+    if (_enCours) return _enCours;
+    _sale = false; _luA = performance.now(); _luPour = TMCartes.courante() || '';
+    return (_enCours = lireSite('', fond).then(function (L) { SITE = L.filter(function (c) { return c.serie; }).map(entreeSite); vSite++; return SITE; }, function (e) { console.warn('[TM] séries du site', e); return SITE; }).then(function (l) { _enCours = null; return l; }));
+  }
+  // Séries du site, puis cartes des fichiers Excel cochés qui n'y sont pas déjà.
+  function tout() {
+    var k = version + '|' + vSite; if (_tout && _toutDe === k) return _tout;
+    var ids = {}, num = {}; SITE.forEach(function (o) { ids[o.c.id] = 1; if (o.c.num) num[o.c.num + '|' + o.titre] = 1; });
+    _toutDe = k; return (_tout = SITE.concat(index().filter(function (o) { return o.c.id ? !ids[o.c.id] : !num[o.c.num + '|' + o.titre]; })));
+  }
+  // Titres officiels des boîtes du jeu : le nom français, ou l'anglais quand la carte n'a pas été traduite (Cartel, Mangrove, CrediCor…).
+  var BOITES = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 }, _off = null;
+  function cleTitre(t) { return plat(t).replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function officielle(titre) {
+    if (!_off) { _off = Object.create(null); (window.TM_OFFICIAL_CARDS || []).forEach(function (c) { var k = cleTitre(c.f || c.n); if (BOITES[c.m] && k && !_off[k]) _off[k] = { off: c, ref: 'o:' + c.n, c: { titre: c.f || c.n, num: '' }, f: { nom: 'carte officielle, ' + (c.m === 'Base' ? 'jeu de base' : c.m) } }; }); }
+    return _off[cleTitre(titre)] || null;
+  }
+  // Une carte a changé : relue en fond, au plus tôt quand on passe à une autre carte (la carte affichée n'est jamais comparée à elle-même).
+  document.addEventListener('tm-mes-cartes', function () { _sale = true; });
+  function accueil() { var s = el('start-screen'); return !!s && s.style.display !== 'none'; }
+  function veiller() {
+    if (document.hidden || !window.TMCartes || !window.TMSerie || !window.TMErgo) return;
+    if (_sale && !_enCours && (!_luA || (TMCartes.courante() || '') !== _luPour || performance.now() - _luA > 20000)) siteLu(true);
+    if (!accueil()) annoncer();
+  }
+  if (!window.TM_COULISSES) setInterval(veiller, 1500);
   var MOTS_MIN = 4;   // un effet plus court (« Gagnez 1 plante ») revient forcément
   // La même carte (identifiant du site, sinon même numéro ET même titre : fichier retouché qui a perdu ses données).
   function memeCarte(a, b) { return a.id && b.id ? a.id === b.id : !!a.num && a.num === b.num && titreNet(a.titre) === titreNet(b.titre); }
-  // c : { id, num, titre, effets, description } → [{ genre: 'titre' | 'effet', o: entrée de l'index }]. Point 613 : seulement ce qui est EXACTEMENT identique ; plus d'alerte
+  // c : { id, num, titre, effets, description } → [{ genre: 'titre' | 'effet', o: entrée de l'index }] ; o.off = carte officielle (titre seulement). Point 613 : seulement ce qui est EXACTEMENT identique ; plus d'alerte
   // pour un effet « très proche ».
   function doublons(c, l) {
-    var t = titreNet(c.titre), j = jeu(c), n = total(mots(j)), out = [];
-    (l || index()).forEach(function (o) {
+    var t = titreNet(c.titre), j = jeu(c), n = total(mots(j)), out = [], off = t && t !== 'NOM DE LA CARTE' ? officielle(c.titre) : null;
+    if (off) out.push({ genre: 'titre', o: off });
+    (l || tout()).forEach(function (o) {
       if (memeCarte(o.c, c)) return;
       if (t && o.titre === t) out.push({ genre: 'titre', o: o });
       if (n >= MOTS_MIN && j === o.jeu) out.push({ genre: 'effet', o: o });
     });
     return out;
   }
-  function nomDe(o) { return (o.c.num ? o.c.num + ' ' : '') + '« ' + o.c.titre + ' »'; }
-  function lien(o, texte) { return '<a href="#" class="tm-carte-off tm-carte-fan" data-fan="' + esc(o.ref) + '" title="Voir cette carte (carte théorique, sans illustration)">' + esc(texte || nomDe(o)) + '</a>'; }
-  var PHRASES = { titre: 'Titre déjà pris par ', effet: 'Effet identique à ' };
-  function htmlDoublon(d) { return '<div class="xl-dbl">' + PHRASES[d.genre] + (d.o.ref ? lien(d.o) + ' (' + esc(d.o.f.nom) + ')' : esc(nomDe(d.o))) + '.</div>'; }
-  // Alertes de la carte affichée (onglets Équilibrage et Écriture). quoi : 'titre' ou 'effet'. Un nouveau doublon exact est aussi annoncé en bas de l'écran.
-  var _vu = { cle: '', l: [] }, dits = {};
-  function alertes(quoi) {
-    if (!index().length || !window.TMErgo) return '';
-    try {
-      var t = TMErgo.cardTexts(), e = TMNum.etat(), id = TMCartes.courante() || '', cle = JSON.stringify([version, id, e.serie, e.num, t.title, t.effects, t.description]);
-      if (cle !== _vu.cle) {
-        _vu = { cle: cle, l: doublons({ id: id, num: e.serie ? TMNum.codePour(e.serie, e.num) : '', titre: t.title, effets: t.effects, description: t.description }) };
-        _vu.l.forEach(function (d) { var k = id + '|' + d.genre + '|' + d.o.ref; if (!dits[k]) { dits[k] = 1; dire(PHRASES[d.genre] + nomDe(d.o) + ' (' + d.o.f.nom + ').'); } });
-      }
-      return _vu.l.filter(function (d) { return (d.genre === 'titre') === (quoi === 'titre'); }).slice(0, 3).map(htmlDoublon).join('');
-    } catch (e) { console.warn('[TM]', e); return ''; }
+  function ou(o) { return [o.c.num, o.f.nom].filter(Boolean).join(' · '); }   // point 681 : « P26 · promo JZ »
+  function nomDe(o) { return '« ' + o.c.titre + ' » (' + ou(o) + ')'; }
+  function lien(o, texte) {
+    if (o.off) return TMProches.lien(o.off, texte || '« ' + o.c.titre + ' »');
+    return '<a href="#" class="tm-carte-off tm-carte-fan" data-fan="' + esc(o.ref) + '" title="' + (/^s:/.test(o.ref) ? 'Voir cette carte' : 'Voir cette carte (carte théorique, sans illustration)') + '">' + esc(texte || '« ' + o.c.titre + ' »') + '</a>';
   }
-  // Doublons d'une série analysée : contre les fichiers cochés et entre ses propres cartes. ids : cartes de « Mes cartes ».
+  var PHRASES = { titre: 'Titre déjà pris par ', effet: 'Effet identique à ' };
+  // id : la carte en doublon, quand on peut voir les deux côte à côte (point 682).
+  function htmlDoublon(d, id) {
+    return '<div class="xl-dbl"><span>' + PHRASES[d.genre] + lien(d.o) + ' (' + esc(ou(d.o)) + ').</span>' + (typeof id === 'string' && id ? ' <button type="button" class="xl-deux" data-xl-deux="' + esc(id) + '" data-xl-avec="' + esc(d.o.ref) + '" title="Voir les deux cartes côte à côte">Voir les deux cartes</button>' : '') + '</div>';
+  }
+  // Alertes de la carte affichée (onglets Équilibrage et Écriture). quoi : 'titre' ou 'effet'.
+  var _vu = { cle: '', l: [], dit: '' }, dits = {};
+  function verifier() {
+    var t = TMErgo.cardTexts(), e = TMNum.etat(), id = TMCartes.courante() || '', cle = JSON.stringify([version, vSite, id, e.serie, e.num, t.title, t.effects, t.description]);
+    if (cle !== _vu.cle) _vu = { cle: cle, id: id, dit: '', l: doublons({ id: id, num: e.serie ? TMNum.codePour(e.serie, e.num) : '', titre: t.title, effets: t.effects, description: t.description }) };
+    return _vu;
+  }
+  function alertes(quoi) {
+    if (!window.TMErgo || !window.TMCartes) return '';
+    try { return verifier().l.filter(function (d) { return (d.genre === 'titre') === (quoi === 'titre'); }).slice(0, 3).map(function (d) { return htmlDoublon(d); }).join(''); }
+    catch (e) { console.warn('[TM]', e); return ''; }
+  }
+  // Point 687 : un nouveau doublon est aussi annoncé en bas de l'écran, une fois, quel que soit l'onglet ouvert ; jamais au milieu d'un mot (le texte n'a
+  // pas bougé depuis le passage précédent).
+  function annoncer() {
+    try {
+      var v = verifier(); if (v.dit === 'oui') return; if (!v.dit) { v.dit = 'vu'; return; } v.dit = 'oui';
+      var l = v.l.filter(function (d) { var k = v.id + '|' + d.genre + '|' + d.o.ref; return dits[k] ? false : (dits[k] = true); }).sort(function (a, b) { return (a.genre === 'titre' ? 0 : 1) - (b.genre === 'titre' ? 0 : 1); });
+      if (l.length) dire(PHRASES[l[0].genre] + nomDe(l[0].o) + '.' + (l.length > 1 ? ' Et ' + pl(l.length - 1, 'autre') + ' doublon' + (l.length > 2 ? 's' : '') + '.' : ''));
+    } catch (e) { console.warn('[TM]', e); }
+  }
+  // Doublons d'une série analysée : contre toutes les séries du site, les fichiers Excel cochés, les cartes officielles, et entre ses propres cartes. ids :
+  // cartes de « Mes cartes ». Une paire n'est dite qu'une fois.
   function doublonsDeSerie(ids) {
     return lireSite().then(function (L) {
-      var P = L.filter(function (c) { return ids.indexOf(c.id) >= 0; }), entre = P.map(function (c) { var j = jeu(c), m = mots(j); return { c: c, titre: titreNet(c.titre), jeu: j, mots: m, n: total(m) }; }), out = [];
-      P.forEach(function (c, i) { var l = doublons(c).concat(doublons(c, entre.slice(i + 1))); if (l.length) out.push({ c: c, l: l }); });
+      SITE = L.filter(function (c) { return c.serie; }).map(entreeSite); vSite++;
+      var veut = {}; ids.forEach(function (i) { veut[i] = 1; });
+      var P = L.filter(function (c) { return veut[c.id]; }), entre = P.map(entreeSite), autres = tout().filter(function (o) { return !veut[o.c.id]; }), out = [];
+      P.forEach(function (c, i) { var l = doublons(c, autres.concat(entre.slice(i + 1))); if (l.length) out.push({ c: c, ou: ou(entre[i]), l: l }); });
       return out;
     });
   }
@@ -227,25 +286,25 @@
   }
 
   // ---------- Cartes proches et générateur ----------
-  // Les cartes des fichiers cochés, écrites comme celles de la base officielle (equilibrage/cartes_officielles.js) ; fan : leur adresse ici.
+  // Point 680 : les cartes de toutes les séries du site et celles des fichiers cochés, écrites comme celles de la base officielle (equilibrage/cartes_officielles.js) ; fan : leur adresse ici.
   function commeOfficielles() {
-    return index().map(function (o) { return o.off || (o.off = { n: o.c.titre, f: o.c.titre, k: CODE[o.c.ev.kind] || 'P', m: o.f.nom, c: o.c.cout, q: '', d: [o.c.effets, o.c.description].filter(Boolean).join('. '), x: o.c.x || [], fan: o.ref, id: o.c.id || '' }); });
+    return tout().map(function (o) { return o.comme || (o.comme = { n: o.c.titre, f: o.c.titre, k: CODE[o.c.ev.kind] || 'P', m: o.f.nom, c: o.c.cout, q: '', d: [o.c.effets, o.c.description].filter(Boolean).join('. '), x: o.c.x || [], fan: o.ref, id: o.c.id || '' }); });
   }
   function lienCarte(c, texte) { return lien({ ref: c.fan, c: { titre: c.f } }, texte || c.f); }
   var MAX_TITRES = 300, MAX_EFFETS = 60;
   // Pour le générateur : ni ces titres, ni ces effets. badges : ceux demandés (leurs cartes d'abord).
   function consigneEviter(badges) {
-    var l = index(); if (!l.length) return '';
+    var l = tout(); if (!l.length) return '';
     var b = badges || [], tri = l.map(function (o, i) { return { o: o, i: i, n: b.filter(function (t) { return (o.c.ev.tags || []).indexOf(t) >= 0; }).length }; }).sort(function (x, y) { return y.n - x.n || x.i - y.i; }).map(function (z) { return z.o; });
     return 'Séries déjà créées par l’auteur, à ne PAS refaire.\nTitres pris : ' + tri.slice(0, MAX_TITRES).map(function (o) { return o.c.titre; }).join(' ; ') + '\nEffets pris (n’en propose ni un identique, ni un presque identique) :\n' +
       tri.filter(function (o) { return o.n >= MOTS_MIN; }).slice(0, MAX_EFFETS).map(function (o) { return '- ' + String([o.c.effets, o.c.description].filter(Boolean).join(' ')).replace(/\s+/g, ' ').slice(0, 160); }).join('\n');
   }
   // La carte inventée (réponse du générateur) refait-elle une carte des fichiers ? → phrase, ou ''.
   function doublonDe(fiche, clarte) {
-    if (!index().length || !fiche) return '';
+    if (!fiche) return '';
     var t = fiche.title && (fiche.title.short || fiche.title.fr) || '', plein = clarte && clarte.texteComplet;
     var d = doublons({ titre: t, effets: plein ? clarte.effets : [], description: plein ? clarte.description : fiche.description && fiche.description.fr || '' })[0];
-    return d ? PHRASES[d.genre] + nomDe(d.o) + (d.genre === 'titre' ? '' : ' (' + String([d.o.c.effets, d.o.c.description].filter(Boolean).join(' ')).replace(/\s+/g, ' ').slice(0, 200) + ')') : '';
+    return d ? PHRASES[d.genre] + nomDe(d.o) + (d.genre === 'titre' ? '' : ' : ' + String([d.o.c.effets, d.o.c.description].filter(Boolean).join(' ')).replace(/\s+/g, ' ').slice(0, 200)) : '';
   }
 
   // ---------- Carte théorique ----------
@@ -257,18 +316,44 @@
   }
   function fermer() { var v = el('xl-voir'); if (v) v.remove(); document.removeEventListener('keydown', clavier, true); }
   function clavier(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fermer(); } }
-  function montrer(ref) {
-    var o = index().filter(function (x) { return x.ref === ref; })[0]; if (!o) return;
-    fermer();
-    var v = document.createElement('div'); v.id = 'xl-voir'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Carte ' + o.c.titre);
-    v.innerHTML = '<div class="xl-boite">' + htmlCarte(o.c) + '<div class="xl-pied"><span>' + esc((o.c.num ? o.c.num + ', ' : '') + o.f.nom) + '</span><button type="button" class="btn btn-g">Fermer</button></div></div>';
-    v.onclick = function (e) { if (e.target === v || e.target.closest('button')) fermer(); };
-    document.body.appendChild(v); document.addEventListener('keydown', clavier, true); v.querySelector('button').focus();
+  // ref : « s:… » carte du site, « o:… » carte officielle, sinon carte d'un fichier Excel.
+  function trouver(ref) {
+    ref = String(ref || '');
+    if (/^o:/.test(ref)) { var n = ref.slice(2), c = (window.TM_OFFICIAL_CARDS || []).filter(function (x) { return x.n === n; })[0]; return c ? officielle(c.f || c.n) : null; }
+    if (/^s:/.test(ref) && LUES[ref.slice(2)]) return entreeSite(LUES[ref.slice(2)].c);
+    return tout().concat(index()).filter(function (x) { return x.ref === ref; })[0] || null;
   }
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-fan]'); if (a) { e.preventDefault(); montrer(a.getAttribute('data-fan')); } });
+  function boite(o) {
+    var site = /^s:/.test(o.ref);
+    return '<div class="xl-boite" data-xl-boite="' + esc(o.ref) + '">' + (o.off || site ? '<div class="xl-place"></div>' : htmlCarte(o.c)) + '<div class="xl-pied"><span>' + (o.off || site ? '<b>' + esc(o.c.titre) + '</b><br>' : '') + esc(o.off || site ? ou(o) : (o.c.num ? o.c.num + ', ' : '') + o.f.nom) + '</span>' +
+      (site ? '<button type="button" class="btn btn-p" data-xl-ouvrir="' + esc(o.c.id) + '" title="Ouvrir cette carte dans l’éditeur">Ouvrir cette carte</button>' : '') + '</div></div>';
+  }
+  // Une carte, ou deux côte à côte (point 682). Carte du site : son image ; carte officielle : la même que partout ailleurs ; carte d'un fichier Excel : carte théorique.
+  function afficher(l) {
+    l = l.filter(Boolean); if (!l.length) return;
+    fermer();
+    var v = document.createElement('div'); v.id = 'xl-voir'; if (l.length > 1) v.className = 'deux'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', (l.length > 1 ? 'Cartes ' : 'Carte ') + l.map(function (o) { return o.c.titre; }).join(' et '));
+    v.innerHTML = '<div class="xl-rang">' + l.map(boite).join('') + '</div>'; var f = document.createElement('button'); f.type = 'button'; f.className = 'btn btn-g xl-fermer'; f.textContent = 'Fermer';
+    (l.length > 1 ? v : v.querySelector('.xl-pied')).appendChild(f);
+    v.onclick = function (e) {
+      var b = e.target.closest('[data-xl-ouvrir]'); if (b) { fermer(); TMSerie.ouvrirCarte(b.getAttribute('data-xl-ouvrir')); return; }
+      if (e.target === v || e.target.classList.contains('xl-rang') || e.target.closest('.xl-fermer')) fermer();
+    };
+    document.body.appendChild(v); document.addEventListener('keydown', clavier, true); f.focus();
+    v.querySelectorAll('[data-xl-boite]').forEach(function (b, i) {
+      var o = l[i], z = b.querySelector('.xl-place'); if (!z) return;
+      if (o.off) { TMProches.montrerDans(z, o.off); return; }
+      TMCartes.lire(o.c.id).then(function (r) {
+        if (r && r.vignette) { var im = new Image(); im.className = 'xl-img'; im.alt = 'Carte ' + o.c.titre; im.src = r.vignette; z.appendChild(im); } else z.innerHTML = htmlCarte(o.c);
+      }).catch(function (e) { console.warn('[TM]', e); z.innerHTML = htmlCarte(o.c); });
+    });
+  }
+  function montrer(ref) { afficher([trouver(ref)]); }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-fan]'); if (a) { e.preventDefault(); montrer(a.getAttribute('data-fan')); return; }
+    var d = e.target.closest && e.target.closest('[data-xl-deux]'); if (d) { e.preventDefault(); afficher([trouver('s:' + d.getAttribute('data-xl-deux')), trouver(d.getAttribute('data-xl-avec'))]); } });
 
   // Référence de l'analyse : les fichiers cochés, cartes projet seulement.
   function branchees() { return F.filter(function (f) { return f.coche; }).map(function (f) { return { id: f.id, nom: f.nom, cartes: f.cartes.map(function (c) { return c.ev; }).filter(function (v) { return v.kind !== 'prelude' && v.kind !== 'corporation'; }) }; }).filter(function (f) { return f.cartes.length; }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', charger); else charger();
-  window.TMSeriesExcel = { exporter: exporter, ajouter: ajouter, cocher: cocher, retirer: retirer, fichiers: fichiers, branchees: branchees, version: function () { return version; }, charger: charger, alertes: alertes, doublons: doublons, doublonsDeSerie: doublonsDeSerie, htmlDoublon: htmlDoublon, chercher: chercher, commeOfficielles: commeOfficielles, lien: lien, lienCarte: lienCarte, consigneEviter: consigneEviter, doublonDe: doublonDe };
+  window.TMSeriesExcel = { exporter: exporter, ajouter: ajouter, cocher: cocher, retirer: retirer, siteLu: siteLu, fichiers: fichiers, branchees: branchees, version: function () { return version; }, charger: charger, alertes: alertes, doublons: doublons, doublonsDeSerie: doublonsDeSerie, htmlDoublon: htmlDoublon, chercher: chercher, commeOfficielles: commeOfficielles, lien: lien, lienCarte: lienCarte, consigneEviter: consigneEviter, doublonDe: doublonDe };
 })();

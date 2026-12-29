@@ -577,7 +577,9 @@ function sanitize(r) {
     }),
     requirement: (function (q) {
       q = q && typeof q === 'object' ? q : {};
-      return { kind: REQ[q.kind] ? q.kind : 'none', label: String(q.label || ''), amount: finite(q.amount), tag: TAGS.indexOf(q.tag) >= 0 ? q.tag : null };
+      var o = { kind: REQ[q.kind] ? q.kind : 'none', label: String(q.label || ''), amount: finite(q.amount), tag: TAGS.indexOf(q.tag) >= 0 ? q.tag : null };
+      if (q.tuile) o.tuile = true;   // point 693
+      return o;
     })(r.requirement),
     scaling: (function (sc) {
       if (!sc || typeof sc !== 'object' || finite(sc.perUnit) === null) return null;

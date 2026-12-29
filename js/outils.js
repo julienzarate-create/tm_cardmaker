@@ -26,12 +26,15 @@ var TITRE_ICONIQUE = 'TITRE ICONIQUE À RÉFÉRENCE : un jeu de mots ou une réf
 var IMAGE_VRAIS_NOMS = 'VRAIS NOMS : une marque, un produit, un logo, un lieu ou une personne RÉELS, cités par l’auteur ou par le titre, ou choisis par toi pour une idée à référence, gardent leur vrai nom, en français dans l’idée et en anglais ' +
   'dans la description de la scène (ex. « Elon Musk standing on a Tesla Cybertruck, SpaceX logo on the door »), sans les remplacer par « un dirigeant » ou « une marque » : si le générateur d’images refuse, le site relance seul une version sans nom. ' +
   'Une personne réelle est montrée avec respect, jamais ridiculisée ni dans une situation dégradante. ';
-// k idées à référence sur nb ; nb = 1 : seulement si la référence s'impose.
+// Point 692 (29 décembre 2026) : plus de quota pour les images : au plus une idée à référence sur quatre, souvent aucune, et des références variées
+// (les marques revenaient à chaque fois). nb = 1 : seulement si la référence s'impose.
 function melangeImages(nb, mot) {
-  var k = Math.floor(nb / 2);
-  return (nb > 1 ? 'MÉLANGE : exactement ' + k + ' des ' + nb + ' ' + mot + ' sont ICONIQUES À RÉFÉRENCE : l’image montre une référence connue (marque, produit, personnalité, scène culte évoquée) qui fait comprendre l’effet. ' +
-    'Si le titre de la carte fait déjà une référence, l’image colle exactement à celle-là. Les autres restent SOBRES : ni marque, ni célébrité, ni clin d’œil. '
-    : 'Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cet effet, ou bien une scène sobre. ') + REFERENCES_FR;
+  var k = Math.max(1, Math.floor(nb / 4));
+  return (nb > 1 ? 'RÉFÉRENCES, AVEC RETENUE : AU PLUS ' + k + ' des ' + nb + ' ' + mot + ' montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cet effet, jamais pour remplir un quota. ' +
+    'VARIE le genre de référence : mème, scène de film ou de série évoquée, expression prise au pied de la lettre, personnalité, figure historique ou marque ; une marque n’est qu’un cas parmi les autres, jamais le choix par défaut. ' +
+    'Les autres ' + mot + ' sont LIBRES : la meilleure scène pour cet effet, réaliste, poétique, drôle ou spectaculaire, sans marque ni célébrité. ' +
+    'Si le titre de la carte fait déjà une référence, une image peut coller exactement à celle-là. '
+    : 'Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cet effet, ou bien une scène libre. ') + REFERENCES_FR;
 }
 function sansArticle(titre, reference) {
   var t = String(titre || '').trim(); if (reference) return t;
@@ -193,8 +196,13 @@ var TMCost = {
 function lumFiltre(r) {
   if (!r || typeof r !== "object") return "";
   var l = Math.max(-100, Math.min(100, Number(r.l) || 0)), c = Math.max(-100, Math.min(100, Number(r.c) || 0));
-  if (!l && !c) return "";
-  return "brightness(" + Math.round(100 + l) + "%) contrast(" + Math.round(100 + c) + "%)";
+  var s = Math.max(-100, Math.min(100, Number(r.s) || 0));   // point 695 : saturation des couleurs (champ facultatif _lum.s ; -100 = noir et blanc)
+  return [l || c ? "brightness(" + Math.round(100 + l) + "%) contrast(" + Math.round(100 + c) + "%)" : "", s ? "saturate(" + Math.round(100 + s) + "%)" : ""].filter(Boolean).join(" ");
+}
+// Réglages d'une image tels qu'ils sont rangés dans la carte : { l, c }, v (vignettage) et s (saturation) seulement s'ils servent ; null = rien.
+function lumPropre(r) {
+  if (!r || typeof r !== "object" || !(r.l || r.c || r.v || r.s)) return null;
+  var o = { l: r.l || 0, c: r.c || 0 }; if (r.v) o.v = r.v; if (r.s) o.s = r.s; return o;
 }
 // Point 160 (habillage 10) : vignettage d'une illustration (champ facultatif _lum.v, 0 à 100 ; 0 ou absent = rien).
 // Sombre sur les bords, clair au centre : ellipse qui SUIT l'image (centrée sur elle, à ses proportions), dessinée par-dessus

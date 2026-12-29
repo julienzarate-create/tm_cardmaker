@@ -318,6 +318,16 @@ const CONSTRUIRE = {
       const lg = document.createElement('canvas'); lg.width = lg.height = 120; lg.getContext('2d').fillStyle = '#d02020'; lg.getContext('2d').fillRect(20, 20, 80, 80); TMErgo.ajouterLogo(lg, 'logo.png', 650, 700);   // point 678
       TMErgo.applyTitle('Vol de brevets'); TMErgo.refreshTexts(); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Points 693 à 695 : zone volcanique (prérequis, fond autres), pièce M€ à 0, illustration saturée.
+  'zone-volcanique-zero-saturation': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal'); const c = document.createElement('canvas'); c.width = 900; c.height = 600; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 900, 600);
+      g.addColorStop(0, '#5f8f9f'); g.addColorStop(1, '#b08a70'); x.fillStyle = g; x.fillRect(0, 0, 900, 600); await TMErgo.useArtCanvas(c, 'essai'); await T.pause(400); TMErgo.artLayer()._lum = { l: 0, c: 0, s: 70 };
+      T.deselectionner(); const q = T.clic('requisites/min_medium'), m = T.centre(q); TMErgo.toggleSm(T.deposer('tiles/volcanic_area', m.x, m.y), 'obg'); T.deselectionner();
+      TMErgo.changeN(T.clic('misc/megacredit'), -1, true); T.deselectionner(); T.clic('resources/heat');
+      TMErgo.applyTitle('Bains volcaniques'); TMErgo.refreshTexts(); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

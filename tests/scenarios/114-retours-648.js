@@ -46,8 +46,8 @@ module.exports = [
   { nom: 'prerequis-me-perdus', image: true, page: async () => {
     await T.demarrer('green_normal'); const q = T.clic('requisites/min_medium'), c = T.centre(q), id = T.deposer('misc/megacredit', c.x, c.y), l = aLayers[id], out = {};
     const dire = () => { TMErgo.refreshTexts(); return [l._sm.n, !!l._sm.perdu, T.textes().description]; };
-    out.un = dire(); TMErgo.changeN(id, -1, true); out.moinsUn = dire(); TMErgo.changeN(id, -1, true); TMErgo.changeN(id, -1, true); out.moinsTrois = dire();
-    for (let i = 0; i < 3; i++) TMErgo.changeN(id, 1, true); out.retour = dire(); TMErgo.changeN(id, 2, true); TMErgo.setSm(id, 'perdu', true); out.bouton = dire();
+    out.un = dire(); TMErgo.changeN(id, -1, true); TMErgo.changeN(id, -1, true); out.moinsUn = dire(); TMErgo.changeN(id, -1, true); TMErgo.changeN(id, -1, true); out.moinsTrois = dire();
+    for (let i = 0; i < 4; i++) TMErgo.changeN(id, 1, true); out.retour = dire(); TMErgo.changeN(id, 2, true); TMErgo.setSm(id, 'perdu', true); out.bouton = dire();
     out.equilibrage = TMErgo.balanceInput().r.requirement; await T.attendreImages(); T.deselectionner(); drawProject(); return out;
   } },
   // 653 : « max 1 [Science] » : le bouton « En chiffre » existe aussi pour 1, dans l'encadré ; 2, puis retour à l'automatique.

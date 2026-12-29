@@ -231,7 +231,11 @@
     if (o.illustration && !une) l.push('"origine.dessin" : juge l’illustration de la carte d’origine. "bon" = true seulement si elle est belle, lisible, et fait comprendre l’effet : le créateur pourra alors la garder. "avis" = une phrase. "titre" et "ambiance" = ceux qui vont le mieux avec CE dessin (mêmes règles que plus bas ; "titreGarde" et "ambianceGardee" = true si ce sont ceux d’origine), "synthese" = pourquoi garder ce dessin.');
     else l.push('"origine.dessin" : "bon" = false et textes vides.');
     // Point 623 : deux propositions sur quatre à référence, les autres sobres.
-    if (!une) l.push('MÉLANGE : exactement 2 des 4 associations sont ICONIQUES À RÉFÉRENCE : le titre et l’ambiance (s’ils changent) et le dessin (s’il change) portent ensemble la même référence connue. Les 2 autres restent SOBRES : ni marque, ni célébrité, ni clin d’œil. ' + (o.titre ? TITRE_ICONIQUE : ''));
+    // Point 692 : titre gardé = le dessin n'a plus de quota de références (outils.js, melangeImages).
+    if (!une && !o.titre) {
+      if (o.ambiance) l.push('MÉLANGE : exactement 2 des 4 textes d’ambiance font un clin d’œil à une référence connue, les 2 autres restent SOBRES.');
+      if (o.illustration) l.push(melangeImages(4, 'dessins'));
+    } else if (!une) l.push('MÉLANGE : exactement 2 des 4 associations sont ICONIQUES À RÉFÉRENCE : le titre et l’ambiance (s’ils changent) et le dessin (s’il change) portent ensemble la même référence connue. Les 2 autres restent SOBRES : ni marque, ni célébrité, ni clin d’œil. ' + TITRE_ICONIQUE);
     if (o.titre) l.push('Titre : si le titre d’origine est déjà excellent (8 ou plus), ' + (une ? 'tu peux le garder' : 'garde-le dans la première association') + ' ("titreGarde" = true) ; ne le remplace que par nettement mieux.');
     else l.push('Titre : l’auteur garde son titre d’origine. Recopie-le dans chaque association ("titreGarde" = true) et construis l’ambiance et le dessin autour de lui.');
     if (o.ambiance) l.push('Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true).');

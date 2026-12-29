@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "deux": "RÉFÉRENCES, AVEC RETENUE : AU PLUS 1 des 2 idées montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cet effet, jamais pour remplir un quota. ",
+  "filtres": [
+   "saturate(140%)",
+   "saturate(0%)",
+   "brightness(105%) contrast(95%) saturate(120%)",
+   "brightness(105%) contrast(100%)",
+   "",
+   ""
+  ],
+  "propre": [
+   {
+    "c": 0,
+    "l": 0,
+    "s": 40
+   },
+   null,
+   {
+    "c": 0,
+    "l": 2,
+    "v": 3
+   }
+  ],
+  "quatre": "RÉFÉRENCES, AVEC RETENUE : AU PLUS 1 des 4 idées montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cet effet, jamais pour remplir un quota. ",
+  "une": "Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cet effet, ou bien une scène libre. "
+ }
+}

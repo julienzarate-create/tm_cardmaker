@@ -1168,6 +1168,13 @@
     ""
    ],
    [
+    "tiles",
+    "a#image:tiles/volcanic_area.sb-icon",
+    "Zone volcanique",
+    "",
+    ""
+   ],
+   [
     "",
     "button.sb-sec-btn.open",
     "Paramètres globaux ▼",
@@ -2322,6 +2329,7 @@
    "+41",
    "Cité ou spéciale",
    "Tuile ?",
+   "Zone volcanique",
    "Paramètres globaux",
    "▼",
    "Oxygène",

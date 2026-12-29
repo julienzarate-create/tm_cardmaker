@@ -110,16 +110,25 @@
   var CARTE_L = 320, CARTE_H = 384;
   function ajuster(cadre, f) { var z = Math.min(cadre.clientWidth / CARTE_L, cadre.clientHeight / CARTE_H); f.style.transform = 'translate(' + Math.round((cadre.clientWidth - CARTE_L * z) / 2) + 'px, 0) scale(' + z + ')'; }
   // Le cadre est fermé à tout le reste du site ; s'il ne répond pas, le lien du bas ouvre la même carte dans un onglet.
+  function image(c) {
+    var i = numero(c), h = !i && HADRO_CARTES[c.n];
+    return i ? '<div class="off-cadre"><p class="off-msg">Chargement de la carte…</p><iframe title="Carte officielle" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" scrolling="no" src="' + esc(url(c)) + '"></iframe></div><p class="off-pied">Carte en anglais. <a href="' + esc(url(c)) + '" target="_blank" rel="noopener">Ouvrir sur ensonc.com</a></p>'
+      : h ? '<div class="off-cadre"><p class="off-msg">Chargement de la carte…</p><img class="off-img" alt="Carte officielle ' + esc(nom(c)) + '" referrerpolicy="no-referrer"></div><p class="off-pied">Carte en anglais. <a href="' + esc(url(c)) + '" target="_blank" rel="noopener">Ouvrir sur hadronikle.com</a></p>'
+      : '<div class="off-fiche">' + fiche(c) + '</div>';
+  }
+  // La carte officielle dans une autre fenêtre du site (point 682 : les deux cartes en doublon côte à côte).
+  function montrerDans(zone, c) { zone.innerHTML = image(c); animer(zone, c); }
   function voir(c) {
-    fermer(); var i = numero(c), h = !i && HADRO_CARTES[c.n], v = document.createElement('div'); v.id = 'off-voir'; v.className = 'tm-cote'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Carte officielle ' + nom(c));
+    fermer(); var v = document.createElement('div'); v.id = 'off-voir'; v.className = 'tm-cote'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Carte officielle ' + nom(c));
     v.innerHTML = '<div class="modal off-boite"><button type="button" class="fen-x" title="Fermer (Échap)" aria-label="Fermer">✕</button><h3>' + esc(nom(c)) + '</h3>' +
-      (i ? '<div class="off-cadre"><p class="off-msg">Chargement de la carte…</p><iframe title="Carte officielle" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" scrolling="no" src="' + esc(url(c)) + '"></iframe></div><p class="off-pied">Carte en anglais. <a href="' + esc(url(c)) + '" target="_blank" rel="noopener">Ouvrir sur ensonc.com</a></p>'
-        : h ? '<div class="off-cadre"><p class="off-msg">Chargement de la carte…</p><img class="off-img" alt="Carte officielle ' + esc(nom(c)) + '" referrerpolicy="no-referrer"></div><p class="off-pied">Carte en anglais. <a href="' + esc(url(c)) + '" target="_blank" rel="noopener">Ouvrir sur hadronikle.com</a></p>'
-        : '<div class="off-fiche">' + fiche(c) + '</div>') + '</div>';
+      image(c) + '</div>';
     v.onclick = function (e) { if (e.target === v || e.target.closest('button')) fermer(); };
     document.body.appendChild(v); document.addEventListener('keydown', clavier, true); v.querySelector('button').focus();
     if (window.TMFenetresAvis) TMFenetresAvis.brancher('off');
-    var g = v.querySelector('.off-img');
+    animer(v, c);
+  }
+  function animer(v, c) {
+    var h = !numero(c) && HADRO_CARTES[c.n], g = v.querySelector('.off-img');
     if (g) {
       // Image lourde (jusqu'à 8 Mo) : elle s'affiche au fur et à mesure. Carte couchée (Prélude, corporation) : fenêtre moins haute.
       g.onload = function () { g.classList.add('la'); if (g.naturalWidth > g.naturalHeight) g.parentNode.style.aspectRatio = g.naturalWidth + ' / ' + g.naturalHeight, g.parentNode.style.height = 'auto'; };
@@ -396,5 +405,5 @@
       var sp = document.createElement('span'); sp.innerHTML = h + esc(brut.slice(i)); n.parentNode.replaceChild(sp, n);
     });
   }
-  window.TMProches = { lireTexte: function (t, devant) { var o = {}; lireTexte(t, o, devant || ''); return o; }, trouver: trouver, citees: citees, liste: liste, noter: noter, lier: lier, lien: lien, trois: trois, consigneProches: consigneProches, completer: completer, encadre: encadre };
+  window.TMProches = { lireTexte: function (t, devant) { var o = {}; lireTexte(t, o, devant || ''); return o; }, trouver: trouver, citees: citees, montrerDans: montrerDans, liste: liste, noter: noter, lier: lier, lien: lien, trois: trois, consigneProches: consigneProches, completer: completer, encadre: encadre };
 })();

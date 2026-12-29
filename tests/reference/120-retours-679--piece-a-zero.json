@@ -1,0 +1,50 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bareme": [
+   {
+    "id": "dragdropdiv9",
+    "key": "megacredits",
+    "label": "0 M€",
+    "qty": 0
+   }
+  ],
+  "boite": [
+   "2 | [2,\"\",false,false,\"\"] | (Augmentez votre production de M€ de 2.)",
+   "1 | [1,\"\",false,false,\"\"] | (Augmentez votre production de M€ de 1.)",
+   "0 | [1,\"0\",false,false,\"\"] | (Augmentez votre production de M€ de 0.)",
+   "−1 | [1,\"\",false,false,\"-\"] | (Diminuez votre production de M€ de 1.)",
+   "−2 | [2,\"\",false,false,\"-\"] | (Diminuez votre production de M€ de 2.)",
+   "−1 | [1,\"\",false,false,\"-\"] | (Diminuez votre production de M€ de 1.)",
+   "0 | [1,\"0\",false,false,\"\"] | (Augmentez votre production de M€ de 0.)",
+   "1 | [1,\"\",false,false,\"\"] | (Augmentez votre production de M€ de 1.)"
+  ],
+  "corps": [
+   "2 | [2,\"\",false,false,\"\"] | (Gagnez 2 M€.)",
+   "1 | [1,\"\",false,false,\"\"] | (Gagnez 1 M€.)",
+   "0 | [1,\"0\",false,false,\"\"] | (Gagnez 0 M€.)",
+   "–1 | [1,\"\",true,false,\"\"] | (Perdez 1 M€.)",
+   "–2 | [2,\"\",true,false,\"\"] | (Perdez 2 M€.)",
+   "–1 | [1,\"\",true,false,\"\"] | (Perdez 1 M€.)",
+   "0 | [1,\"0\",false,false,\"\"] | (Gagnez 0 M€.)",
+   "1 | [1,\"\",false,false,\"\"] | (Gagnez 1 M€.)"
+  ],
+  "planteInchangee": "X",
+  "prerequis": [
+   "2 | [2,\"\",false,false,\"\"] | (Nécessite d’avoir 2 M€ ou moins.)",
+   "1 | [1,\"\",false,false,\"\"] | (Nécessite d’avoir 1 M€ ou moins.)",
+   "0 | [1,\"0\",false,false,\"\"] | (Nécessite d’avoir 0 M€ ou moins.)",
+   "–1 | [1,\"\",false,true,\"\"] | (Nécessite d’avoir perdu 1 M€ ou moins cette génération.)",
+   "–2 | [2,\"\",false,true,\"\"] | (Nécessite d’avoir perdu 2 M€ ou moins cette génération.)",
+   "–1 | [1,\"\",false,true,\"\"] | (Nécessite d’avoir perdu 1 M€ ou moins cette génération.)",
+   "0 | [1,\"0\",false,false,\"\"] | (Nécessite d’avoir 0 M€ ou moins.)",
+   "1 | [1,\"\",false,false,\"\"] | (Nécessite d’avoir 1 M€ ou moins.)"
+  ],
+  "sansX": 0,
+  "touche0": "0",
+  "touche10": [
+   10,
+   ""
+  ]
+ }
+}
