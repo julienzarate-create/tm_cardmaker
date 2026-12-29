@@ -24,9 +24,12 @@
     if (!o || typeof o !== 'object') o = {};
     if (typeof o.serie !== 'string') o.serie = '';
     if (!o.prochain || typeof o.prochain !== 'object') o.prochain = {};
+    // Point 688 : la série choisie est celle de l'onglet ; les numéros suivants, relus à chaque fois, sont communs à tous.
+    var ici = null; try { ici = JSON.parse(TMOnglets.lire(LS) || 'null'); } catch (e) { ici = null; }
+    if (ici && typeof ici.serie === 'string') { o.serie = ici.serie; if (ici.horsSerie) o.horsSerie = true; else delete o.horsSerie; }
     return o;
   }
-  function ecrireCompteurs(o) { lsSet(LS, JSON.stringify(o)); }
+  function ecrireCompteurs(o) { lsSet(LS, JSON.stringify(o)); TMOnglets.noter(LS, JSON.stringify({ serie: o.serie, horsSerie: !!o.horsSerie })); }
 
   // ---------- Carte en cours ----------
   // auto = numéro proposé tout seul (jamais enregistré, jamais tapé à la main, pas lu dans un fichier).

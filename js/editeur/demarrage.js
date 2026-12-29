@@ -20,8 +20,11 @@
     resetProject("attendre");
     document.addEventListener("DOMContentLoaded", function () {
       if (window.TM_FICHIERS_RATES && window.TM_FICHIERS_RATES.length) return;
-      _ecritureSuspendue.demarrage = false;
-      allLoadingDone(true);
+      // Point 688 : chaque onglet reprend SA carte ; elle est d'abord réservée à cet onglet (js/mes-cartes.js).
+      TMCartes.avantReprise(function (sauvegarde) {
+        _ecritureSuspendue.demarrage = false;
+        if (sauvegarde === false) autoSaveImmediately(); else allLoadingDone(true, sauvegarde);
+      });
       // Point 308 : les fonds cachés (boîte de production, « autre joueur ») sont téléchargés d'avance : jamais absents d'un
       // premier dessin, d'une vignette ou d'un « Export image » lancé tout de suite.
       if (!window.TM_COULISSES) setTimeout(function () { blockList.forEach(function (b) { if (b.hidden && !b.obj) new Image().src = b.putUnder + "/" + b.src + ".png"; }); }, 1500);

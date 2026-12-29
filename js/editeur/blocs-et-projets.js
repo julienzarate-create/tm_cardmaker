@@ -120,9 +120,10 @@ function messageOuverture() {
 // 24 décembre 2026 (carte abîmée après Ctrl + F5) : une carte ouverte en partie ne remplace JAMAIS la bonne version gardée. Rien
 // n'est écrit (sauvegarde automatique et « Mes cartes ») tant que la carte en cours n'est pas entièrement de retour :
 //  demarrage : tous les fichiers du site ne sont pas encore là ; images : l'illustration est en cours de lecture ;
-//  erreur : la carte ne s'est pas ouverte en entier (levé par l'ouverture d'une autre carte).
-var _ecritureSuspendue = { demarrage: false, images: false, erreur: false };
-function ecritureSuspendue() { return _ecritureSuspendue.demarrage || _ecritureSuspendue.images || _ecritureSuspendue.erreur; }
+//  erreur : la carte ne s'est pas ouverte en entier (levé par l'ouverture d'une autre carte) ;
+//  ailleurs : la carte est écrite par un autre onglet (point 688, js/onglets.js).
+var _ecritureSuspendue = { demarrage: false, images: false, erreur: false, ailleurs: false };
+function ecritureSuspendue() { return _ecritureSuspendue.demarrage || _ecritureSuspendue.images || _ecritureSuspendue.erreur || _ecritureSuspendue.ailleurs; }
 function autoSave(layers) {
   if (ecritureSuspendue()) return;
   // Insérer un objet sentinelle en tête pour marquer les fichiers de notre fork
@@ -133,7 +134,7 @@ function autoSave(layers) {
   lastAutoSave = projectDataToJson(marked);
   try {
     if (typeof Storage !== "undefined") {
-      localStorage.setItem("autosave", lastAutoSave);
+      if (window.TMCartes) TMCartes.garderAuto(lastAutoSave); else localStorage.setItem("autosave", lastAutoSave);
     }
   } catch(e) {
     console.warn("Autosave échoué :", e);
@@ -382,7 +383,8 @@ function resetProject(loadautosave) {
   allLoadingDone(loadautosave);
 }
 
-function allLoadingDone(loadautosave) {
+// sauvegarde (facultatif, point 688) : la carte de cet onglet, choisie par TMCartes.avantReprise ; null = page vide.
+function allLoadingDone(loadautosave, sauvegarde) {
   document.getElementById("loadprogress").style.display = "none";
   document.getElementById("cmcanvas").style.display = "block";
   if (loadautosave === "attendre") return;
@@ -390,7 +392,7 @@ function allLoadingDone(loadautosave) {
     if (loadautosave) {
       // La sentinelle _jz (fichier de ce site) est reconnue et retirée par loadFrom.
       // Audit A1 : les images (illustration…) ne sont pas dans la sauvegarde automatique ; « Mes cartes » les rend juste après.
-      var sauve = JSON.parse(localStorage.getItem("autosave"));
+      var sauve = sauvegarde !== undefined ? sauvegarde : JSON.parse(localStorage.getItem("autosave"));
       _imagesReprises = !!(window.TMCartes && sauve && TMCartes.reprendreImages(sauve));
       _ecritureSuspendue.images = _imagesReprises;
       loadFrom(sauve, true);

@@ -16,6 +16,7 @@
   function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { console.warn('Mes cartes : mémoire du navigateur pleine', e); } }
   function toast(m) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(m); }
   function E() { return window.TMErgo; }
+  var O = window.TMOnglets;
 
   // ---------- Base du navigateur ----------
   var DB = 'tm_mes_cartes', _db = null;
@@ -49,8 +50,10 @@
   }
   function lire(store, cle) { return tx(store, 'readonly', function (t) { var o = {}; var q = t.objectStore(store).get(cle); q.onsuccess = function () { o.v = q.result; }; return o; }).then(function (o) { return o.v; }); }
   function tout(store) { return tx(store, 'readonly', function (t) { var o = { v: [] }; var q = t.objectStore(store).getAll(); q.onsuccess = function () { o.v = q.result || []; }; return o; }).then(function (o) { return o.v; }); }
-  function ecrire(store, val, cle) { if (window.TM_COULISSES) return Promise.resolve(); return tx(store, 'readwrite', function (t) { if (cle === undefined) t.objectStore(store).put(val); else t.objectStore(store).put(val, cle); }); }
-  function effacer(store, cle) { if (window.TM_COULISSES) return Promise.resolve(); return tx(store, 'readwrite', function (t) { t.objectStore(store).delete(cle); }); }
+  // Point 688 : toute carte ou série écrite ou effacée est signalée aux autres onglets.
+  function signaler(store) { if (store !== 'images') O.change(); }
+  function ecrire(store, val, cle) { if (window.TM_COULISSES) return Promise.resolve(); return tx(store, 'readwrite', function (t) { if (cle === undefined) t.objectStore(store).put(val); else t.objectStore(store).put(val, cle); }).then(function () { signaler(store); }); }
+  function effacer(store, cle) { if (window.TM_COULISSES) return Promise.resolve(); return tx(store, 'readwrite', function (t) { t.objectStore(store).delete(cle); }).then(function () { signaler(store); }); }
 
   // Horloge et hasard propres au module (ne consomment pas Date.now / Math.random : les essais restent reproductibles).
   function maintenant() { return Math.round(performance.timeOrigin + performance.now()); }
@@ -60,7 +63,8 @@
 
   // ---------- Carte en cours ----------
   var LS_COURANTE = 'tm_carte_courante';
-  var courant = lsGet(LS_COURANTE) || null;   // identifiant de la carte en cours dans « Mes cartes »
+  // Point 688 : la carte en cours est celle de CET onglet ; un onglet neuf part de la dernière carte écrite par le site.
+  var courant = O.lire(LS_COURANTE) || lsGet(LS_COURANTE) || null;   // identifiant de la carte en cours dans « Mes cartes »
   var existe = false;        // la carte en cours a déjà une fiche dans la base
   var depart = null;         // non nul : carte à garder même sans action (reprise d'une ancienne sauvegarde, import, générateur)
   var dernier = null;        // empreinte de la dernière version enregistrée
@@ -73,16 +77,20 @@
   // pas encore citée par sa fiche, ou remplacée puis remise (Annuler), était effacée (« une image est introuvable »).
   var clesSession = {};
 
-  if (!courant) { courant = nouvelId(); lsSet(LS_COURANTE, courant); existe = false; depart = 'reprise'; }
+  var _aReprendre = !!courant, _ongletNeuf = !O.lire(LS_COURANTE);   // lus par avantReprise
+  if (!courant) { courant = nouvelId(); lsSet(LS_COURANTE, courant); O.noter(LS_COURANTE, courant); O.neuve(courant); existe = false; depart = 'reprise'; }
   else { existe = true; }    // reprise après F5 : la fiche existe peut-être déjà (vérifiée à la première écriture)
 
   // Une nouvelle carte commence (modèle choisi, carte vide, projet ouvert) : nouvelle fiche, sauf réouverture.
   function nouvelle() {
     if (minuterie) { clearTimeout(minuterie); minuterie = null; enregistrer(); }
+    var avant = courant, rouverte = !!ouverture;
     if (ouverture) { courant = ouverture; ouverture = null; existe = true; depart = null; }
-    else { courant = nouvelId(); existe = false; depart = null; }
-    dernier = null; _seuilVierge = 0; _quand = 0; _ratee = false;
-    lsSet(LS_COURANTE, courant);
+    else { courant = nouvelId(); existe = false; depart = null; O.neuve(courant); }
+    dernier = null; _seuilVierge = 0; _quand = 0; _ratee = false; _vu = null;
+    if (avant !== courant) O.rendre(avant);
+    O.noter(LS_COURANTE, courant); if (avant !== courant) noterLignee(null);
+    ailleurs(rouverte && !O.tient(courant));
     // Point 164 (habillage 10) : les propositions d'écriture de cette carte reviennent (colonne de droite).
     try { if (window.TMAssist && TMAssist.carteChangee) TMAssist.carteChangee(); } catch (e) { console.warn('[TM]', e); }
     if (window.TMOrigine) TMOrigine.charger();
@@ -94,6 +102,111 @@
     if (minuterie) clearTimeout(minuterie);
     minuterie = setTimeout(function () { minuterie = null; enregistrer(); }, 1000);
   }
+  // ---------- Point 688 : une carte, un seul onglet qui l'écrit ----------
+  // La sauvegarde automatique est rangée deux fois : dans l'onglet (F5) et dans la mémoire commune (prochain onglet neuf), toujours
+  // avec l'identifiant de SA carte. « Lignée » : jetons des pages dont cet onglet a déjà la version ; une fiche écrite par un autre
+  // jeton est plus récente que la sauvegarde de l'onglet (Chrome avait endormi celui-ci pendant que la carte avançait ailleurs).
+  var LS_DE = 'tm_autosave_de', LS_LIGNEE = 'tm_lignee';
+  var _lignee = null;
+  function noterLignee(l) {
+    _lignee = l; var v = l ? JSON.stringify({ id: courant, jetons: l }) : null;
+    O.noter(LS_LIGNEE, v); if (lsGet(LS_COURANTE) === courant) lsSet(LS_LIGNEE, v);
+  }
+  function ligneeGardee(id) {
+    var l = null; try { l = JSON.parse((_ongletNeuf ? lsGet(LS_LIGNEE) : O.lire(LS_LIGNEE)) || 'null'); } catch (e) { l = null; }
+    return l && l.id === id && Array.isArray(l.jetons) ? l.jetons : null;
+  }
+  function garderAuto(json) {
+    if (O.noter('autosave', json)) O.noter(LS_DE, courant); else O.noter(LS_DE, null);
+    localStorage.setItem('autosave', json); lsSet(LS_COURANTE, courant);   // pleine : l'erreur est vue par autoSave, l'ancienne paire reste ensemble
+  }
+  // oui : la carte affichée est écrite par un autre onglet. Rien n'est enregistré ici, et un voile couvre l'éditeur.
+  function ailleurs(oui, perdue) {
+    _ecritureSuspendue.ailleurs = !!oui;
+    if (!oui) { O.voile(null); return; }
+    if (minuterie) { clearTimeout(minuterie); minuterie = null; }
+    lastAutoSave = ''; O.noter('autosave', null); O.noter(LS_DE, null); noterLignee(null);   // F5 : la carte sera relue dans « Mes cartes »
+    O.voile(perdue ? 'Tu travailles maintenant sur cette carte dans un autre onglet' : 'Cette carte est déjà ouverte dans un autre onglet',
+      'Pour ne rien écraser, une carte se modifie dans un seul onglet à la fois. « Travailler ici » enregistre la carte dans l’autre onglet, puis l’ouvre ici avec ses derniers changements.', [
+        { texte: 'Travailler ici', fn: travaillerIci },
+        { texte: 'Ouvrir une autre carte', fn: function () { ouvrir(); } },
+        { texte: 'Revenir à l’accueil', fn: function () { if (typeof showStart === 'function') showStart(); } }]);
+  }
+  function travaillerIci() {
+    var id = courant;
+    return O.reprendre(id).then(function (ok) {
+      if (id !== courant) { if (ok) O.rendre(id); return; }
+      if (!ok) { ailleurs(true); toast('L’autre onglet n’a pas rendu la carte : réessaie.'); return; }
+      return lire('cartes', id).then(function (r) {
+        if (r) return ouvrirCarte(id, { garderCourante: true, fiche: r });
+        // Supprimée entre-temps : ce qui est affiché devient une carte neuve.
+        ailleurs(false); O.rendre(id); supprimeeAilleurs();
+      });
+    }).catch(function (e) { console.warn('[TM]', e); ailleurs(true); });
+  }
+  O.sur('ceder', function (id) {
+    if (id !== courant) return;
+    try { if (!ecritureSuspendue() && typeof autoSaveImmediately === 'function') autoSaveImmediately(); } catch (e) { console.warn('[TM]', e); }
+    if (minuterie) { clearTimeout(minuterie); minuterie = null; }
+    return enregistrer();
+  });
+  O.sur('perdue', function (id) { if (id === courant) ailleurs(true, true); });
+  // Une carte ou une série a changé dans un autre onglet : bande, « Mes cartes », numéro de la carte affichée.
+  O.sur('change', function () {
+    var id = courant;
+    return chargerSeries().then(function () { return existe && !ecritureSuspendue() ? lire('cartes', id) : false; }).then(function (r) {
+      if (r === false || id !== courant || ecritureSuspendue()) return;
+      if (!r) { if (existe && _quand) supprimeeAilleurs(); }
+      else if (adopter(r)) autoSaveImmediately();
+    }).catch(function (e) { console.warn('[TM]', e); }).then(function () { notifier(); if (ouverte()) rendre(); });
+  });
+  function supprimeeAilleurs() {
+    oublierCourante();
+    toast('Cette carte a été supprimée dans un autre onglet. Elle reste affichée ici : si tu la modifies, elle sera gardée comme une nouvelle carte.');
+  }
+  // Ce qu'un autre onglet peut changer dans la carte affichée sans l'ouvrir : numéro et série (« Renuméroter la série »), nom, « ne pas
+  // compter ». Repris ici avant toute écriture, sinon l'ancienne valeur reviendrait. _vu : valeurs de la fiche à la dernière lecture.
+  var _vu = null;
+  function resume(json) {
+    var cal = JSON.parse(json), t = cal[0] && cal[0]._jz ? cal[0] : {}, f = cal.filter(function (l) { return l && l.type === 'base'; })[0] || {};
+    return { num: { serie: t.serie || '', num: typeof t.num === 'number' ? t.num : null }, _horsCompte: f._horsCompte, _nomCarte: f._nomCarte };
+  }
+  function noterVu(json) { try { _vu = resume(json); } catch (e) { _vu = null; } }
+  function adopter(rec) {
+    if (!_vu || !rec.json) return false;
+    var n, f = aLayers.dragdropdiv0, change = false; try { n = resume(rec.json); } catch (e) { return false; }
+    function autre(k) { return JSON.stringify(n[k]) !== JSON.stringify(_vu[k]); }
+    if (autre('num') && window.TMNum) { TMNum.depuisSauvegarde(n.num); change = true; }
+    ['_horsCompte', '_nomCarte'].forEach(function (k) { if (f && autre(k)) { if (n[k] === undefined) delete f[k]; else f[k] = n[k]; change = true; } });
+    _vu = n;
+    if (change) drawProject();
+    return change;
+  }
+  // Ouverture du site (js/editeur/demarrage.js) : dit quelle sauvegarde reprendre, puis appelle fin(sauvegarde). Rien n'est écrit d'ici là.
+  // fin() sans valeur : la mémoire commune, comme avant ; fin(null) : page vide ; fin(false) : une autre carte a été ouverte entre-temps.
+  function avantReprise(fin) {
+    var id = courant;
+    if (window.TM_COULISSES || !_aReprendre) { fin(); return; }
+    var neuf = _ongletNeuf, auto = null;
+    try { auto = JSON.parse((neuf ? lsGet('autosave') : O.lire(LS_DE) === id ? O.lire('autosave') : null) || 'null'); } catch (e) { auto = null; }
+    // Après F5, le navigateur peut mettre un instant à rendre le verrou de la page d'avant.
+    O.prendre(id, neuf ? 250 : 1000).then(function (ok) {
+      return lire('cartes', id).catch(function () { return null; }).then(function (r) {
+        if (id !== courant) { if (ok) O.rendre(id); fin(false); return; }
+        if (!ok && (neuf || !r || !r.json)) {   // dernière carte ouverte dans un autre onglet : celui-ci part d'une page vide
+          courant = nouvelId(); existe = false; depart = null; O.noter(LS_COURANTE, courant); O.neuve(courant);
+          fin(neuf ? null : auto); return;
+        }
+        O.noter(LS_COURANTE, id);
+        var l = ligneeGardee(id), depasse = !!(r && r.json && r.onglet && l && l.indexOf(r.onglet) < 0);
+        if (r && r.json && (!ok || !auto || depasse)) auto = JSON.parse(r.json);
+        if (!ok) { ailleurs(true); fin(auto); return; }
+        noterLignee(r && r.onglet ? [r.onglet] : []); if (r && r.json) noterVu(r.json);
+        fin(auto);
+      });
+    }).catch(function (e) { console.warn('[TM] reprise', e); fin(id === courant ? auto : false); });
+  }
+
   function calquesCourants() { try { return JSON.parse(lastAutoSave || 'null'); } catch (e) { return null; } }
   function estImage(l) { return l && (l.type === 'userFile' || l.type === 'embedded'); }
 
@@ -201,13 +314,16 @@
     var id = courant;
     return lire('cartes', id).then(function (ancienne) {
       if (id !== courant) return;   // la carte a changé pendant la lecture
+      // Point 688 : supprimée, ou renumérotée, par un autre onglet depuis la dernière écriture.
+      if (!ancienne && existe && _quand) { supprimeeAilleurs(); return; }
+      if (ancienne && adopter(ancienne)) { autoSaveImmediately(); return enregistrerMaintenant(true); }
       return garderImages(cal.slice(1)).then(function (images) {
-        if (id !== courant) return;
+        if (id !== courant || ecritureSuspendue() || !O.tient(id)) return;
         var num = window.TMNum ? TMNum.etat() : {}, t = {};
         try { t = E().cardTexts(); } catch (e) { console.warn(e); }
         var rec = ancienne || { id: id, cree: maintenant() };
         coche(rec, json, images);
-        rec.modifie = maintenant(); rec.json = json; rec.h = h; rec.images = images;
+        rec.modifie = maintenant(); rec.json = json; rec.h = h; rec.images = images; rec.onglet = O.jeton;
         rec.titre = t.title || (window.TMNum && TMNum.nomDonne()) || ''; rec.modele = t.template || ''; rec.serie = num.serie || ''; rec.num = typeof num.num === 'number' ? num.num : null;
         // Point 83 (habillage 6) : la carte est rattachée à la FICHE de sa série (identifiant), plus seulement à sa lettre :
         // une ancienne carte de même lettre (fiche supprimée puis recréée) ne se mélange plus à la bande d'une nouvelle série.
@@ -217,7 +333,8 @@
         rec.p = pastilles(h, ancienne);
         // Point 44 ter (habillage 4) : icônes encore à confirmer (signal sur la vignette de la bande et de « Mes cartes »).
         try { rec.aConfirmer = window.TMImport && TMImport.pendingUnknowns ? TMImport.pendingUnknowns().length : 0; } catch (e) { rec.aConfirmer = 0; }
-        return ecrire('cartes', rec).then(function () { existe = true; dernier = h; _quand = rec.modifie; _ratee = _imageRatee; if (window.TMMemoire && !_imageRatee) TMMemoire.reussi(); if (ouverte()) rendre(); notifier(); });
+        noterLignee((_lignee || []).filter(function (j) { return j !== O.jeton; }).slice(-1).concat(O.jeton)); noterVu(json);   // avant l'écriture : la page peut se fermer juste après
+        return ecrire('cartes', rec).then(function () { if (id !== courant) { notifier(); return; } existe = true; dernier = h; _quand = rec.modifie; _ratee = _imageRatee; if (window.TMMemoire && !_imageRatee) TMMemoire.reussi(); if (ouverte()) rendre(); notifier(); });
       });
     });
   }
@@ -273,7 +390,7 @@
       fn(fond); var h = empreinte(JSON.stringify(cal));
       if (r.expImage && r.expImage === r.h) r.expImage = h;
       if (r.p) r.p.raw = false;
-      r.json = JSON.stringify(cal); r.h = h; r.modifie = maintenant();
+      r.json = JSON.stringify(cal); r.h = h; r.modifie = maintenant(); r.onglet = O.jeton;
       return ecrire('cartes', r).then(notifier);
     }).catch(function (e) { console.warn('Mes cartes : enregistrement impossible', e); if (window.TMMemoire) TMMemoire.echec(e); });
     _enCours = fin; return fin;
@@ -317,7 +434,7 @@
       if (!rec) { toast('Cette carte n’existe plus.'); return; }
       // Points 42 et 43 (habillage 4) : carte lue par un import de plusieurs cartes, pas encore construite.
       if (rec.attente && window.TMSeries) return TMSeries.construire(id);
-      return imagesDe(rec).then(function (images) {
+      return O.prendre(id).then(function () { return opts.fiche ? rec : lire('cartes', id); }).then(function (r) { rec = r || rec; return imagesDe(rec); }).then(function (images) {
         var cal = JSON.parse(rec.json);
         if (!opts.garderCourante) enregistrer();
         if (id !== courant) delete _touchees[id];
@@ -326,7 +443,7 @@
         resetProject(false);
         if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
         poser(cal, images);
-        dernier = rec.h || null; _quand = rec.modifie || 0;
+        dernier = rec.h || null; _quand = rec.modifie || 0; noterVu(rec.json); if (O.tient(id)) noterLignee(rec.onglet ? [rec.onglet] : []);
         if (window.TMSeries && !opts.fidele) TMSeries.convertirInconnues();   // point 44 bis
         if (typeof saveToHistory === 'function') { saveToHistory(); _depart = undoHistory[undoIndex]; }
       });
@@ -348,7 +465,7 @@
         ouverture = id;
         var back = $('start-back'), etaitActif = back && !back.disabled;
         resetProject(false);
-        poser(JSON.parse(JSON.stringify(calques)), images);
+        poser(JSON.parse(JSON.stringify(calques)), images); noterVu(rec.json); noterLignee(rec.onglet ? [rec.onglet] : []); _quand = rec.modifie || 0;
         if (back && etaitActif) back.disabled = false;
         _depart = undoHistory[undoIndex];
         dernier = null; enregistrer(true);
@@ -403,13 +520,14 @@
     if (rec.serieId) { for (i = 0; i < series.length; i++) if (series[i].id === rec.serieId) return codeDe(series[i].code) === c ? series[i] : null; return null; }
     return ficheDeCode(series, c);
   }
+  // Point 688 : la série active est celle de l'onglet (sinon, la dernière choisie sur le site).
   function ficheDeCode(series, code) {
     var c = codeDe(code); if (!c) return null;
-    var act = lsGet(LS_ACTIVE), i, prem = null;
+    var act = O.lire(LS_ACTIVE), i, prem = null; if (act === null) act = lsGet(LS_ACTIVE);
     for (i = 0; i < series.length; i++) if (codeDe(series[i].code) === c) { if (series[i].id === act) return series[i]; if (!prem) prem = series[i]; }
     return prem;
   }
-  function activerSerie(id) { lsSet(LS_ACTIVE, id || null); }
+  function activerSerie(id) { lsSet(LS_ACTIVE, id || null); O.noter(LS_ACTIVE, id || ''); }
   var _seriesCache = [];
   function chargerSeries() { return tout('series').then(function (l) { _seriesCache = l; return l; }); }
   // Série de la carte en cours (fiche), ou null.
@@ -587,7 +705,8 @@
   // l'éditeur lâche son identifiant puis repart d'une carte vide (même modèle, nouvel identifiant).
   function oublierCourante() {
     if (minuterie) { clearTimeout(minuterie); minuterie = null; }
-    courant = nouvelId(); existe = false; depart = null; ouverture = null;
+    O.rendre(courant); courant = nouvelId(); existe = false; depart = null; ouverture = null; _vu = null; _quand = 0;
+    O.neuve(courant); O.noter(LS_COURANTE, courant); O.noter(LS_DE, courant); noterLignee(null);
     dernier = typeof lastAutoSave === 'string' && lastAutoSave ? empreinte(lastAutoSave) : null;
     lsSet(LS_COURANTE, courant);
   }
@@ -673,7 +792,7 @@
           if (!r) return;
           n++;
           if (r.num === n) return;
-          r.num = n; changees++;
+          r.num = n; r.onglet = O.jeton; changees++;
           if (r.json) { try { var cal = JSON.parse(r.json); if (cal[0] && cal[0]._jz) { cal[0].num = n; r.json = JSON.stringify(cal); } } catch (e) { console.warn('[TM]', e); } }
           if (r.contenu && r.contenu.couches && r.contenu.couches[0] && r.contenu.couches[0]._jz) r.contenu.couches[0].num = n;
           return ecrire('cartes', r);
@@ -792,7 +911,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMCartes = { nouvelle: nouvelle, planifier: planifier, enregistrer: enregistrer, mettreAJour: mettreAJour, exporte: exporte, reprendreImages: reprendreImages, ouvrir: ouvrir, ouvrirCarte: ouvrirCarte,
+  window.TMCartes = { avantReprise: avantReprise, garderAuto: garderAuto, prendre: O.prendre, travaillerIci: travaillerIci, nouvelle: nouvelle, planifier: planifier, enregistrer: enregistrer, mettreAJour: mettreAJour, exporte: exporte, reprendreImages: reprendreImages, ouvrir: ouvrir, ouvrirCarte: ouvrirCarte,
     dupliquer: dupliquerCourante, commencee: commencee, styleSerie: styleSerie, serieCourante: serieCourante, apresNouvelleCarte: apresNouvelleCarte, exporter: exporterCartes, analyser: analyser,
     zip: zip, planchesA4: planchesA4, versOctets: versOctets, attendrePret: attendrePret, imagesPerdues: function () { return _perdues; }, liste: function () { return tout('cartes'); }, series: function () { return tout('series'); }, ajouterSerie: function (s) { s.id = s.id || 's' + maintenant().toString(36); s.cree = s.cree || maintenant(); return ecrire('series', s).then(chargerSeries).then(function () { return s; }); },
     courante: function () { return courant; }, marquer: marquer, sauvegarde: sauvegarde,

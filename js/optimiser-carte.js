@@ -506,8 +506,13 @@
     l = l.slice(0, l[0] && _etats[l[0].id] === 'erreur' ? 2 : 1);
     return l.filter(function (c) { return _etats[c.id] !== 'erreur'; })[0] || null;
   }
+  // Point 688 : un seul onglet prépare à la fois (sinon la même carte serait payée deux fois). L'autre réessaie plus tard.
   function preparer(id, nb) {
     _fond = id;
+    return TMOnglets.unSeul('optimisation', function () { return preparerIci(id, nb); }).then(function () { _fond = null; }, function () { _fond = null; });
+  }
+  function preparerIci(id, nb) {
+    if (memoire[id] === null) delete memoire[id];   // relue : un autre onglet l'a peut-être préparée
     return fiche(id).then(function (s) {
       if (s && (nbPretes(s) >= nb || !s.actif)) return s;   // déjà prête (site rouvert)
       if (!(s && prete(s, 0))) noterFond(id, 'prepa');
