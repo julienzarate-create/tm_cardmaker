@@ -251,3 +251,9 @@ body .opt-place { display: none; } body.opt-vue.zr-sans-place .opt-place { displ
 .crq-el i { flex: 0 0 10px; height: 10px; border-radius: 50%; border: 1px solid #ffffff60; }
 .crq-el button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .crq-lib { flex: 1; min-width: 0; padding: 4px 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .crq-lib.vide { color: var(--muted); font-style: italic; }
 .crq-sup { color: var(--muted); padding: 4px; } .crq-sup:hover { color: var(--rust); }
+/* Point 688 : carte ouverte dans un autre onglet (js/onglets.js). Sous l'accueil, « Mes cartes » et les fenêtres. */
+#onglet-voile { position: fixed; inset: 0; z-index: 950; display: flex; align-items: center; justify-content: center; padding: 20px; background: #000a; }
+#onglet-voile.cache { display: none; }
+#onglet-voile .ov-boite { width: min(560px, 94vw); padding: 24px 26px; border-radius: 10px; background: var(--tm-metal, #2a2f38); box-shadow: 0 0 0 2px #000, 0 14px 44px #000c; color: #E9E4DA; font: 500 15px/1.5 Barlow, sans-serif; }
+#onglet-voile h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; } #onglet-voile p { margin: 0 0 18px; }
+#onglet-voile .mact { display: flex; flex-wrap: wrap; gap: 10px; }

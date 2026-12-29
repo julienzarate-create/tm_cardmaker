@@ -275,8 +275,13 @@
   function attendre(cond, max) {
     return new Promise(function (ok) { var t0 = performance.now(); (function b() { if (cond() || performance.now() - t0 > (max || 6000)) ok(); else setTimeout(b, 40); })(); });
   }
+  // Point 688 : une carte à construire l'est par un seul onglet ; elle est relue une fois réservée (l'autre vient peut-être de la finir).
   function construire(id) {
     return C().lire(id).then(function (rec) {
+      if (!rec || !rec.attente) return rec;
+      return C().prendre(id).then(function (ok) { return ok ? C().lire(id) : false; });
+    }).then(function (rec) {
+      if (rec === false) { toast('Cette carte est en train de s’ouvrir dans un autre onglet.'); return false; }
       if (!rec || !rec.attente) return C().ouvrirCarte(id).then(function (r) { apresOuverture(); return r; });
       _enLot++;
       var c = rec.contenu || {};
@@ -693,7 +698,7 @@
     if (!codeS || !C()) return Promise.resolve(0);
     if (lot && !lot.fini) return Promise.resolve(0);   // la lecture en cours construit elle-même ses cartes
     var retour = null, histo = null, faites = 0;
-    _ouvr = cartesDeLaSerie(codeS).then(function (l) {
+    _ouvr = TMOnglets.unSeul('ouverture', function () { return cartesDeLaSerie(codeS).then(function (l) {
       var att = l.filter(function (c) { return c.attente && !(saufOptim && c.aOptimiser); });
       if (!att.length) return;
       var s = $('start-screen'), surAccueil = !!(s && s.style.display !== 'none');
@@ -717,7 +722,7 @@
           });
         });
       });
-    }).catch(function (e) { console.warn('[TM]', e); }).then(function () {
+    }); }).catch(function (e) { console.warn('[TM]', e); }).then(function () {
       if (_ouvrantes) _ouvrantes--;
       voile(false); _ouvr = null; majBande();
       if (window.TMErgo && TMErgo.deselectAll) { try { TMErgo.deselectAll(); drawProject(); } catch (e) { console.warn('[TM]', e); } }

@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresSuppression": [
+   "AUTRE SÉRIE",
+   "DEUX"
+  ],
+  "bandeA": [
+   "B01UNE",
+   "B02DEUX"
+  ],
+  "bandeFin": [
+   "B01DEUX"
+  ],
+  "deuxLa": true,
+  "fiches": [
+   "B1 DEUX 1",
+   "B2 TROIS BIS 2",
+   "C1 AUTRE SÉRIE 1"
+  ],
+  "numeros": [
+   "B01",
+   "B02"
+  ],
+  "renumerotee": "B02",
+  "suivanteA": "B03",
+  "suivanteB": "C01"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "a": {
+   "images": 1,
+   "titre": "CARTE A RETOUCHÉE"
+  },
+  "b": {
+   "images": 1,
+   "titre": "CARTE B"
+  },
+  "bJusteAvant": "CARTE B JUSTE AVANT F5",
+  "differentes": true,
+  "fiches": [
+   "CARTE A RETOUCHÉE",
+   "CARTE B JUSTE AVANT F5"
+  ],
+  "memeCarteB": true,
+  "ongletNeufVide": {
+   "accueil": true,
+   "revenir": false
+  },
+  "reprise": {
+   "memeFiche": "CARTE B JUSTE AVANT F5",
+   "titre": "CARTE B JUSTE AVANT F5"
+  },
+  "voileNeuf": false,
+  "voiles": [
+   false,
+   false
+  ]
+ }
+}

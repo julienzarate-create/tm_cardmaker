@@ -40,6 +40,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 |---|---|
 | `ajustement-images.js` | rangement des images de l'utilisateur dans un projet exporté |
 | `traductions.js` | tous les textes de l’interface (le site est uniquement en français) |
+| `onglets.js` | point 688 : plusieurs onglets du site à la fois : mémoire propre à l'onglet, une carte écrite par un seul onglet (verrou du navigateur), voile « Travailler ici », messages entre onglets (`TMOnglets`) |
 | `outils.js` | petites fonctions communes (`$`, `esc`, `lsGet`, `lsSet`), **l'unique appel à Claude** (`TMClaude.appeler`) et les fenêtres du site `TMDialogue.alerte / confirmer / demander` (jamais `alert`, `confirm`, `prompt` du navigateur) |
 | `catalogue.js` | **le catalogue des éléments** : une fiche par élément (voir plus bas) |
 | `editeur/etat.js` | état de l'éditeur, annuler / refaire |
@@ -136,7 +137,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`pouces.js`, `aide-ecriture.js`, `croquis.js`, `chrono.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-dernier.js`, `avis-synthese.js`, `icone-proposee.js`, `serie-conseils.js`, `analyse-serie.js`, `serie-generation.js`, `reconnaissance-image.js`, `numerotation.js`, `icones-inconnues.js`, `series.js`, `clarte-texte.js`, `conversion-28.js`, `finitions-image.js`, `comparaison-carte.js`, `dossier-backup.js`, `optimiser-carte.js`, `memoire-navigateur.js`, `colonnes-repliables.js`, `dictee.js`, `coulisses.js`, `export-serie.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMPouces`, `TMMicro`, `TMCoulisses`, `TMExportSerie`, `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMSerieConseils`, `TMSerieGen`, `TMReco`, `TMNum`, `TMCartes`, `TMIconesInconnues`, `TMSeries`, `TMClarte`, `TMAvisDernier`, `TMConv28`, `TMFinitions`, `TMOptim`, `TMMemoire`, `TMColonnes`.
+`pouces.js`, `aide-ecriture.js`, `croquis.js`, `chrono.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-dernier.js`, `avis-synthese.js`, `icone-proposee.js`, `serie-conseils.js`, `analyse-serie.js`, `serie-generation.js`, `reconnaissance-image.js`, `numerotation.js`, `icones-inconnues.js`, `series.js`, `clarte-texte.js`, `conversion-28.js`, `finitions-image.js`, `comparaison-carte.js`, `dossier-backup.js`, `optimiser-carte.js`, `memoire-navigateur.js`, `colonnes-repliables.js`, `dictee.js`, `coulisses.js`, `export-serie.js`, `onglets.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMPouces`, `TMMicro`, `TMCoulisses`, `TMExportSerie`, `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMSerieConseils`, `TMSerieGen`, `TMReco`, `TMNum`, `TMCartes`, `TMIconesInconnues`, `TMSeries`, `TMClarte`, `TMAvisDernier`, `TMConv28`, `TMFinitions`, `TMOptim`, `TMMemoire`, `TMColonnes`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 
@@ -581,3 +582,8 @@ Points 674 à 678 (28 décembre 2026), `FORMAT_RAW` inchangé (champs facultatif
 **676** : `misc/milestone_plate` (« Plaque Objectif ») : mêmes phrases et même ligne du barème que `misc/milestone` (toute phrase changée pour l'un vaut pour l'autre).
 **677** : `_sm.free` sur `resources/card` (`carteFree`, bouton « FREE » de la barre) = bandeau dessiné par `drawFree` ; phrase dans `carteGratuite` ; lu à l'import (champ `free` d'une icône). Ignoré dans une boîte, l'encadré de prérequis et la pastille PV.
 **678** : image glissée hors de la zone du dessin (carte ou espace autour) = `E.ajouterLogo`, calque marqué `_logo` au-dessus du cadre. `artLayer`, `isArtImage` et l'Atelier l'ignorent : il n'est jamais retiré ni recadré avec l'illustration. Dans la zone du dessin, ou collée (Ctrl+V) : l'illustration, comme avant.
+
+Point 688 (29 décembre 2026), `FORMAT_RAW` inchangé (rien de nouveau dans le RAW).
+**688** : `js/onglets.js`. La carte en cours, sa sauvegarde automatique et la série choisie sont lues dans `sessionStorage` (l'onglet) ; `localStorage` garde la dernière paire « carte + sauvegarde »
+pour un onglet neuf. `TMCartes.avantReprise` décide quoi reprendre à l'ouverture. Fiche de « Mes cartes » : champ facultatif `onglet` = jeton de la page qui l'a écrite ; si ce n'est pas un jeton connu de l'onglet
+(`tm_lignee`), sa sauvegarde est périmée et la fiche gagne. `_ecritureSuspendue.ailleurs` : carte tenue par un autre onglet, rien ne s'écrit ici. **Tout nouveau travail de fond payant passe par `TMOnglets.unSeul`.**

@@ -454,7 +454,7 @@ S.push({ nom: 'reprise-automatique-ancien-format', image: true, noeud: async pag
   const avant = await page.evaluate(() => {
     const neuf = JSON.parse(localStorage.getItem('autosave'));
     const ancien = neuf.map(l => { if (l.type !== 'block') return l; const o = Object.assign({}, l); o.iNum = ANCIENS_NUMEROS.indexOf(o.cle); delete o.cle; return o; });
-    localStorage.setItem('autosave', JSON.stringify(ancien));
+    localStorage.setItem('autosave', JSON.stringify(ancien)); sessionStorage.clear();   // onglet neuf, comme avec un site d'avant le point 688
     return { calques: T.calques(), formatActuel: neuf.filter(l => l.type === 'block').map(l => [l.cle, l.iNum === undefined ? 'sans numéro' : l.iNum]), ancienFormat: ancien.filter(l => l.type === 'block').map(l => l.iNum) };
   });
   await page.reload();

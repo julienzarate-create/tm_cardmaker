@@ -1,0 +1,31 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "a": {
+   "images": 1,
+   "titre": "SUITE DANS LE DEUXIÈME"
+  },
+  "bRelue": {
+   "images": 1,
+   "titre": "PARTAGÉE"
+  },
+  "finale": "SUITE DANS LE DEUXIÈME",
+  "message": [
+   "Cette carte est déjà ouverte dans un autre onglet",
+   "Pour ne rien écraser, une carte se modifie dans un seul onglet à la fois. « Travailler ici » enregistre la carte dans l’autre onglet, puis l’ouvre ici avec ses derniers changements.",
+   "Travailler ici",
+   "Ouvrir une autre carte",
+   "Revenir à l’accueil"
+  ],
+  "modifiable": "ENCORE MODIFIABLE",
+  "protegee": "PARTAGÉE",
+  "reprise": {
+   "images": 1,
+   "titre": "RETOUCHE DU PREMIER ONGLET"
+  },
+  "voileA": false,
+  "voileApresF5": true,
+  "voileDansA": "Tu travailles maintenant sur cette carte dans un autre onglet",
+  "voileFin": false
+ }
+}
