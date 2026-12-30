@@ -190,7 +190,7 @@
    "Titane par carte | OK | ignorer",
    "Plantes par carte | OK | ignorer",
    "Énergie par carte | OK | ignorer",
-   "Chaleur par carte | Pas assez | Il manque 3 de production de chaleur | ignorer",
+   "Chaleur par carte | Pas assez | Il manque 2 de production de chaleur | ignorer",
    "Font piocher des cartes | Pas assez | Créer 1 carte qui fait piocher | ignorer",
    "Cartes à action qui piochent | OK | ignorer",
    "Cartes qui piochent quand on les joue | OK | ignorer",
@@ -207,13 +207,13 @@
    "Espace | Pas assez | Créer 2 cartes avec ce badge | ignorer",
    "Terre | Pas assez | Créer 2 cartes avec ce badge | ignorer",
    "Science | Pas assez | Créer 1 carte avec ce badge | ignorer",
+   "Vénus | Pas assez | Créer 1 carte avec ce badge | ignorer",
    "Microbe | Trop | Retirer ce badge de 1 carte | ignorer",
    "Jovien | OK | ignorer",
    "Énergie | OK | ignorer",
    "Animal | OK | ignorer",
    "Cité | OK | ignorer",
    "Joker | OK | ignorer",
-   "Vénus | OK | ignorer",
    "Sans badge | OK | ignorer",
    "1 badge | Pas assez | Créer 2 cartes | ignorer",
    "2 badges | Trop | Retirer un badge à 3 cartes | ignorer",
@@ -228,6 +228,7 @@
    "end | Fin de partie | OK | ignorer",
    "Prérequis Science | OK | ignorer",
    "Total de PV par carte | Pas assez | Ajouter 13 PV en tout | ignorer",
+   "/ | Cartes à PV par badge Jovien | OK | ignorer",
    "Cartes qui retirent des ressources aux autres | OK | ignorer",
    "Production | OK | ignorer",
    "Paramètres globaux, NT | OK | ignorer",
@@ -237,7 +238,12 @@
    "+ | Mixtes (2 types d’effets ou plus) | Pas assez | Créer 4 cartes | ignorer",
    "Posent une Cité | OK | ignorer",
    "Posent une tuile spéciale | OK | ignorer",
-   "Posent une Forêt | OK | ignorer"
+   "Posent une Forêt | OK | ignorer",
+   "Donnent une Flotte marchande | OK | ignorer",
+   "Font commercer gratuitement | OK | ignorer",
+   "Placent une colonie | OK | ignorer",
+   "Prérequis de parti, de chef de parti ou de président | OK | ignorer",
+   "Agissent sur les partis, les délégués ou l’influence | OK | ignorer"
   ],
   "ordre": [
    "À faire en premier",
@@ -251,7 +257,7 @@
    "sousLaBande": true
   },
   "resume": [
-   "À faire en premier | 33 statistiques sur 59 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Retirer le badge Plante de 10 cartes | Passer 11 cartes de 10-12 à 9 M€"
+   "À faire en premier | 38 statistiques sur 65 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Retirer le badge Plante de 10 cartes | Passer 11 cartes de 10-12 à 9 M€"
   ],
   "solutions": [
    "Ajouter 13 PV fixes en tout, sur 13 cartes | Voir les 13 cartes | Impossible / je ne veux pas",
@@ -268,9 +274,10 @@
    "Créer 7 cartes qui gagnent des ressources | Préparer 7 cartes à compléter (gratuit) | Cartes complètes (7) | ≈ 0,67 € | Impossible / je ne veux pas",
    "Créer 4 cartes à 2 types d’effets | Préparer 4 cartes à compléter (gratuit) | Cartes complètes (4) | ≈ 0,38 € | Impossible / je ne veux pas",
    "Créer 3 cartes qui baissent l’oxygène de 1 cran | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,29 € | Impossible / je ne veux pas",
-   "Créer 2 cartes avec 2 de production de chaleur | Préparer 2 cartes à compléter (gratuit) | Cartes complètes (2) | ≈ 0,19 € | Impossible / je ne veux pas",
    "Créer 3 cartes bleues | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,29 € | Impossible / je ne veux pas",
+   "Créer 1 carte avec 2 de production de chaleur | Préparer 1 carte à compléter (gratuit) | Carte complète (1) | ≈ 0,095 € | Impossible / je ne veux pas",
    "Créer 2 cartes avec un badge Espace | Préparer 2 cartes à compléter (gratuit) | Cartes complètes (2) | ≈ 0,19 € | Impossible / je ne veux pas",
+   "",
    "",
    "",
    "",

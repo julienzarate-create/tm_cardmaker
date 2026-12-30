@@ -498,7 +498,7 @@ larges, dépassent en haut et en bas). Modèle d'image qui refuse : `tailleClass
 **592** : `LARGE` (60) = écart maximum entre deux icônes différentes du corps ; `ECART` pour « Optimiser la place ».
 **593, 595** : `E.writeAllTexts` : un texte sélectionné = lui seul ; `viderExemples()` : jamais de texte d'exemple sur la carte.
 **596** : `tailleLibre` : le titre garde au moins 1 px avec la case du coût (`CASE_COUT`) et les badges (`badgesHaut`), sur les vrais pixels.
-**597** : `note()` de `serie-conseils.js` = couleurs 40 %, badges 30 %, le reste 30 %, et jamais plus que ce que permettent les couleurs, puis les badges.
+**597** : la note de ce point (couleurs 40 %, badges 30 %, reste 30 %) n'existe plus : voir le point 708.
 **Journal** : `memeTexte` ignore espaces insécables et apostrophes ; rien n'est capturé pendant la frappe (`enFrappe`).
 
 Points 598 à 619 (27 décembre 2026), `FORMAT_RAW` inchangé. Champs **facultatifs** nouveaux : `_amb` sur le fond de carte (ambiance placée avec les
@@ -516,7 +516,7 @@ départ). Elle n'hérite ni du cadrage ni de la lumière du brouillon.
 **611** : `bigTier`, `bigPerso` (`equilibrage.js`). **613** : plus de comparaison « proche » avec les cartes d'un fichier Excel : même titre ou même effet.
 **614 à 616, 618** : `serie-conseils.js` : `b:wild`, `rs:offre`, `rs:moy`, bloc `colonies` (`co:*`, seulement avec l'extension Colonies) et solutions `plus:*`
 qui AJOUTENT un badge ou un prérequis. `tests/outils/reference-serie.js` compte aussi les colonies.
-**617** : une statistique ignorée compte comme réussie ; `note(M, true)` = sans rien ignorer. **619** : une seule fenêtre au départ (`#es-fenetre`).
+**617** : remplacé par 708 : une statistique ignorée ne compte plus du tout. **619** : une seule fenêtre au départ (`#es-fenetre`).
 
 Points 620 et 621 (27 décembre 2026), `FORMAT_RAW` inchangé.
 **620** : `IMPORT_ICONS` (`import.js`) = `BODY_ICONS` + Projets standards, Génération, Récompense, Volez, Turmoil, partis, coches… : import d'image et rangées
@@ -609,3 +609,18 @@ celles d'une autre version (série affichée, 20 s sans geste, un seul onglet, a
 **700** : `E.setTagMode(m, true)` = pastille changée par un clic sur la carte, non retenue ; `E.modeChoisi` (nouvelle carte, carte ouverte) remet celle choisie à la main. Clic sur le titre, le coût, l'illustration ou l'ambiance : rien ne change.
 **703** : `oceanRetireForce`. **704, 705** : `misc/eye` et `misc/arrow_black` : dessin seulement (aucune phrase, aucune valeur) ; la flèche noire n'est pas une flèche d'action. **706** : `custom_assets/cube_blanc` garde sa clé, son bouton s'appelle
 « Cube blanc carré » ; `cube_blanc_3d` = « Cube blanc ». **707** : `misc/first_player_marker` a les mêmes phrases que `misc/first_player` (toute phrase changée pour l'un vaut pour l'autre).
+
+Point 708 (30 décembre 2026), `FORMAT_RAW` inchangé (rien de nouveau dans le RAW). La note de « Analyser la série », refaite de zéro (liste validée par Julien : ne changer aucun palier sans lui).
+**Question** : « est-ce que ce paquet passe, avec les extensions qu'on va jouer ? ». `note(M, classer(P, jouees))` (`serie-conseils.js`) part de 10 et retire : `NIVEAUX` = points à 25, 50 et 75 % d'écart relatif,
+`FAMILLES` = quel niveau pour quel groupe. Dans une famille : la pire statistique, plus la moitié de la suivante, plus le quart… jamais plus que le maximum du niveau. `hasard(m)` : ce qu'un simple tirage expliquerait ne
+retire rien (sinon un petit paquet de vraies cartes serait mal noté). 7 et plus = jouable, 5 à 7 = avec réserves, sous 5 = pas jouable. `ignorees` : ignorée ou écart accepté (646) = hors du calcul.
+**Blocage** (`blocages`, note à 4 au plus) : extension jouée, couleur, badge important (8 % ou plus) ou paramètre global à plus de moitié d'écart, au-delà du hasard.
+**Extensions jouées** : les cases de la ligne « Extensions jouées dans la partie » (`jouees()`). `extDe(id)` : ces statistiques ne regardent que les combinaisons qui contiennent l'extension (plus jamais de minimum 0).
+Nouvelles statistiques : `tu:parti`, `tu:politique` (Turmoil), `v:jovien` (PV par badge Jovien). Colonies et Turmoil n'ont de lignes que s'ils sont joués.
+**Cartes mortes et bizarres** : `lireTextes` découpe les textes de la carte en effets et note l'extension dont chacun dépend (`depReq`, `effetsDe`) ; `classer` décide. Un badge Vénus ou une « carte Vénus » n'est pas une dépendance ;
+les badges d'une carte rouge ne la sauvent pas. Une nouvelle tournure de phrase (prérequis, effet) se corrige dans `DEP`, `REQ_PHRASE`, `IMP`.
+**Paquet conseillé** : `paquet` = une série entière + N cartes au hasard des autres, pour retrouver la part « base + cette extension » ; note = milieu de 5 tirages, toujours les mêmes.
+**Bandeau** : `#sr-haut` (collé en haut) = `#sr-note` + `#sr-tete`. `--sr-haut` = sa hauteur, pour « Si tu fais ça ».
+**Référence** : `boitesEre` = coût et production par badge, prérequis Science avec l'Ère des Corporations ; la fourchette couvre avec et sans. Ressources posées : « Ajoutez 2 microbes à une AUTRE carte » compte ; un badge Microbe, Animal ou
+Science ne compte plus comme une ressource posée (`out.pose`).
+**Essais** : `tests/scenarios/122-retours-708.js` : boîtes officielles = 10, tirages au hasard bien notés, paquets déséquilibrés sous 5, exemple validé (20 badges Vénus sur 30 cartes : 137 à ajouter).

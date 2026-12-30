@@ -137,11 +137,11 @@ module.exports = [
     out.solutions = K.solutions(P, R, o).filter(s => /plus:|co:|rs:|wild/.test(s.id)).map(s => [s.id, s.t, s.cartes.length]);
     out.pasDeNombre = M.filter(m => !isFinite(m.serie) || !isFinite(m.ecart)).map(m => m.id); out.sansColonies = K.mesures(P, R, Object.assign({}, o, { colonies: false })).filter(m => m.bloc === 'colonies').length; return out;
   }) },
-  // 617 : ignorer une statistique rouge ne fait jamais baisser la note ; tout ignorer la fait monter.
+  // 617 et 708 : ignorer une statistique rouge ne fait jamais baisser la note ; tout ignorer rend tous les points.
   { nom: 'analyse-statistiques-ignorees', noeud: page => analyse(page, (P, K) => {
-    const R = K.fourchette('VCTDP'), o = { tol: 10, venus: true, colonies: true, simple: false, ignores: {} }, M = K.mesures(P, R, o), n0 = K.note(M).exact, avec = l => { const i = {}; l.forEach(x => { i[x] = true; }); return K.mesures(P, R, Object.assign({}, o, { ignores: i })); };
-    const hors = M.filter(m => m.verdict !== 'ok' && !m.ignoree).map(m => m.id), notes = hors.map(i => K.note(avec([i])).exact), tout = avec(hors);
-    return { depart: n0, baisse: hors.filter((x, i) => notes[i] < n0), monte: notes.filter(n => n > n0).length > 5, toutIgnore: K.note(tout).note, sansRienIgnorer: K.note(tout, true).exact };
+    const R = K.fourchette('VCTDP'), o = { tol: 10, venus: true, colonies: true, simple: false, ignores: {} }, M = K.mesures(P, R, o), perte = m => Math.round(K.note(m).familles.reduce((s, f) => s + f.pts, 0) * 100) / 100, n0 = perte(M), avec = l => { const i = {}; l.forEach(x => { i[x] = true; }); return K.mesures(P, R, Object.assign({}, o, { ignores: i })); };
+    const hors = M.filter(m => m.verdict !== 'ok' && !m.ignoree).map(m => m.id), pertes = hors.map(i => perte(avec([i]))), tout = avec(hors);
+    return { retire: n0, baisse: hors.filter((x, i) => pertes[i] > n0 + 0.01), monte: pertes.filter(n => n < n0 - 0.01).length > 5, toutIgnore: K.note(tout).note, comptees: K.note(tout).ignorees > 10 };
   }) },
   // 619 : tout est demandé d'abord, dans une seule fenêtre ; « Enregistrer » attend les deux dossiers.
   { nom: 'enregistrer-la-serie-une-fenetre', noeud: async page => {

@@ -2,9 +2,9 @@
  "erreursJs": [],
  "resultat": {
   "baisse": [],
-  "depart": 2.89,
+  "comptees": true,
   "monte": true,
-  "sansRienIgnorer": 2.89,
+  "retire": 31.81,
   "toutIgnore": 10
  }
 }

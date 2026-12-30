@@ -12,7 +12,7 @@ module.exports = [
     const R = window.TM_REFERENCE_SERIE, C = window.TM_REFERENCE_COMBOS, K = TMSerieConseils, out = { cartes: {}, combinaisons: Object.keys(C.valeurs).length, faux: [] };
     Object.keys(R).forEach(k => { out.cartes[k] = [R[k].n, R[k].badges.n, R[k].badges.science, R[k].badges.building]; });
     // Mêmes chiffres par les deux chemins (sauf « boîtes », comptées autrement en mode strict).
-    const nu = o => { const x = JSON.parse(JSON.stringify(o)); delete x.boites; delete x.combos; return JSON.stringify(x, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(q => [q, v[q]])) : v); };
+    const nu = o => { const x = JSON.parse(JSON.stringify(o)); delete x.boites; delete x.boitesEre; delete x.lettres; delete x.combos; return JSON.stringify(x, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(q => [q, v[q]])) : v); };
     [['bp', ''], ['bv', 'V'], ['bc', 'C'], ['tous', 'VC']].forEach(q => { const f = K.fourchette(q[1]); if (nu(f) !== nu(R[q[0]])) out.faux.push(q[0]); if (f.combos.length !== 1 << q[1].length) out.faux.push('combos ' + q[1]); });
     if (JSON.stringify(K.fourchette('VCTDP').boites) !== JSON.stringify(R.bp.boites)) out.faux.push('boîtes');
     // Sans Vénus : aucun badge ni cran de Vénus, même sur les cartes des autres boîtes.

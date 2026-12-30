@@ -34,7 +34,7 @@
     10,
     5,
     "bad",
-    "2 à 3,1 badges",
+    "2 à 3,7 badges",
     "Baisser de 1 le prérequis Science de 10 cartes"
    ],
    "rs:offre": [
@@ -48,8 +48,8 @@
     10,
     8.33,
     "warn",
-    "1,6 à 5,7 %",
-    "Retirer ce prérequis de 2 cartes"
+    "1,6 à 6,6 %",
+    "Retirer ce prérequis de 1 carte"
    ]
   },
   "pasDeNombre": [],
@@ -76,14 +76,14 @@
     4
    ],
    [
-    "ote:rs:5",
-    "Passer le prérequis 5 Science ou plus à 2 Science sur 8 cartes",
-    8
-   ],
-   [
     "ote:co:flotte",
     "Retirer le gain de Flotte marchande de 8 cartes",
     8
+   ],
+   [
+    "ote:rs:5",
+    "Passer le prérequis 5 Science ou plus à 2 Science sur 6 cartes",
+    6
    ],
    [
     "plus:r:max",
@@ -91,14 +91,14 @@
     5
    ],
    [
-    "creer:rs:2",
-    "Créer 3 cartes avec un prérequis 2 Science",
-    0
+    "ote:rs:tous",
+    "Retirer le prérequis Science de 1 carte",
+    1
    ],
    [
-    "ote:rs:tous",
-    "Retirer le prérequis Science de 2 cartes",
-    2
+    "creer:rs:2",
+    "Créer 1 carte avec un prérequis 2 Science",
+    0
    ]
   ]
  }

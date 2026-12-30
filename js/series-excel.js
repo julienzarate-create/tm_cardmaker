@@ -353,7 +353,9 @@
     var d = e.target.closest && e.target.closest('[data-xl-deux]'); if (d) { e.preventDefault(); afficher([trouver('s:' + d.getAttribute('data-xl-deux')), trouver(d.getAttribute('data-xl-avec'))]); } });
 
   // Référence de l'analyse : les fichiers cochés, cartes projet seulement.
-  function branchees() { return F.filter(function (f) { return f.coche; }).map(function (f) { return { id: f.id, nom: f.nom, cartes: f.cartes.map(function (c) { return c.ev; }).filter(function (v) { return v.kind !== 'prelude' && v.kind !== 'corporation'; }) }; }).filter(function (f) { return f.cartes.length; }); }
+  // Point 708 : un Excel fait avant ne dit pas ce que la carte demande à Turmoil, ni ses PV par badge Jovien : lu dans ses textes.
+  function completer(c) { if (!c.ev.effetsDe) { TMSerieConseils.lireTextes(c.ev, { effets: c.effets, description: c.description, prerequis: c.prerequis }); c.ev.pvJovien = c.ev.pvPar === 'badge' && /jovien/i.test(c.pv || ''); } return c.ev; }
+  function branchees() { return F.filter(function (f) { return f.coche; }).map(function (f) { return { id: f.id, nom: f.nom, cartes: f.cartes.map(function (c) { return completer(c); }).filter(function (v) { return v.kind !== 'prelude' && v.kind !== 'corporation'; }) }; }).filter(function (f) { return f.cartes.length; }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', charger); else charger();
   window.TMSeriesExcel = { exporter: exporter, ajouter: ajouter, cocher: cocher, retirer: retirer, siteLu: siteLu, fichiers: fichiers, branchees: branchees, version: function () { return version; }, charger: charger, alertes: alertes, doublons: doublons, doublonsDeSerie: doublonsDeSerie, htmlDoublon: htmlDoublon, chercher: chercher, commeOfficielles: commeOfficielles, lien: lien, lienCarte: lienCarte, consigneEviter: consigneEviter, doublonDe: doublonDe };
 })();

@@ -37,13 +37,16 @@
    ]
   },
   "fenetre": [
+   "Badge Plante : trop (20,2 %, officiel 10 %). | Retirer ce badge de 16 cartes | ou créer 140 cartes sans badge Plante (103 pour passer à l’orange) | ou un mélange : en retirer 3 et créer 113 cartes, ou 6 et 86, ou 10 et 50, ou 13 et 23",
+   "Retirer ce badge de 16 cartes",
+   "ou créer 140 cartes sans badge Plante (103 pour passer à l’orange)",
+   "ou un mélange : en retirer 3 et créer 113 cartes, ou 6 et 86, ou 10 et 50, ou 13 et 23",
    "Paramètre Oxygène : trop (18 crans, officiel 5,4 crans). | Retirer 12 crans | ou créer 11 cartes qui baissent l’oxygène de 1 cran | ou créer 344 cartes qui ne montent pas l’oxygène (278 pour passer à l’orange) | ou un mélange : en retirer 2 et créer 286 cartes, ou 5 et 192, ou 7 et 129, ou 10 et 36",
    "Retirer 12 crans",
    "ou créer 11 cartes qui baissent l’oxygène de 1 cran",
    "ou créer 344 cartes qui ne montent pas l’oxygène (278 pour passer à l’orange)",
    "ou un mélange : en retirer 2 et créer 286 cartes, ou 5 et 192, ou 7 et 129, ou 10 et 36",
-   "Total de PV par carte : pas assez (0,25 PV par carte, officiel 0,58 PV par carte). Ajouter 47 PV en tout.",
-   "Production de M€ par carte : pas assez (0,14 par carte, officiel 0,24 par carte). Il manque 14 de production de M€."
+   "Prérequis Science : pas assez (0 %, officiel 4,8 %). Créer 7 cartes avec ce prérequis."
   ]
  }
 }

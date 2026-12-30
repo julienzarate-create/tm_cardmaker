@@ -63,7 +63,7 @@ module.exports = [
     out.expert = await page.evaluate(() => [...document.querySelectorAll('.sr-grille .sr-j')].filter(e => /^(y|h|hb|i|a|cb):/.test(e.querySelector('[data-sr-f]').getAttribute('data-sr-f'))).map(e => e.innerText.replace(/\s*\n\s*/g, ' | ')));
     out.gains = await page.evaluate(() => TMSerie.etat().M.filter(m => m.bloc === 'gain').every(m => m.ignoree));
     // 455 : à écart égal, trop de crans coûte autant que pas assez (plus de poids double).
-    out.asymetrie = await page.evaluate(() => { const K = TMSerieConseils, f = e => ({ id: 'g:ocean', bloc: 'param', unite: 'cran', ecart: e, verdict: 'warn', tol: { vert: 1, orange: 2.5 } }), v = { id: 'k:vert', bloc: 'couleur', ecart: 0, verdict: 'ok', tol: { vert: 1, orange: 2.5 } }; return [K.note([f(1.75), v]).note, K.note([f(-1.75), v]).note]; });
+    out.asymetrie = await page.evaluate(() => { const K = TMSerieConseils, f = e => ({ id: 'g:ocean', bloc: 'param', unite: 'cran', serie: 12 + e, ref: 12, N: 400, cnt: 48, ecart: e, verdict: 'warn', tol: { vert: 1, orange: 2.5 } }), v = { id: 'k:vert', bloc: 'couleur', unite: '%', serie: 50, ref: 50, N: 400, cnt: 200, ecart: 0, verdict: 'ok', tol: { vert: 1, orange: 2.5 } }; return [K.note([f(8), v]).note, K.note([f(-8), v]).note]; });
     return out;
   } },
   // 398 à 404, 422 et 423 : deux listes, détail au survol, tout cocher, toutes les cartes concernées puis les conseillées.

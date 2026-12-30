@@ -19,8 +19,8 @@
    "Créer 4 cartes à 2 types d’effets",
    "Retirer 3 crans d’oxygène sur 3 cartes",
    "Créer 3 cartes qui baissent l’oxygène de 1 cran",
-   "Créer 2 cartes avec 2 de production de chaleur",
    "Créer 3 cartes bleues",
+   "Créer 1 carte avec 2 de production de chaleur",
    "Créer 2 cartes avec un badge Espace",
    "Ajouter 1 badge Espace sur 1 carte",
    "Créer 2 cartes avec une action ou un effet",
@@ -28,6 +28,7 @@
    "Créer 1 carte rouge",
    "Créer 1 carte avec un badge Science",
    "Ajouter 1 badge Science sur 1 carte",
+   "Créer 1 carte avec un badge Vénus",
    "Créer 1 carte qui fait piocher"
   ],
   "dix": [
@@ -43,8 +44,8 @@
    "Créer 4 cartes à 2 types d’effets",
    "Retirer 3 crans d’oxygène sur 3 cartes",
    "Créer 3 cartes qui baissent l’oxygène de 1 cran",
-   "Créer 2 cartes avec 2 de production de chaleur",
    "Créer 3 cartes bleues",
+   "Créer 1 carte avec 2 de production de chaleur",
    "Créer 2 cartes avec un badge Espace",
    "Ajouter 1 badge Espace sur 1 carte",
    "Créer 2 cartes avec une action ou un effet",
@@ -52,6 +53,7 @@
    "Créer 1 carte rouge",
    "Créer 1 carte avec un badge Science",
    "Ajouter 1 badge Science sur 1 carte",
+   "Créer 1 carte avec un badge Vénus",
    "Créer 1 carte qui fait piocher"
   ],
   "fenetreRevenue": true,
@@ -63,19 +65,31 @@
   "preparees": [
    [
     6,
-    "Une action, sans prérequis"
+    "Une action qui fait piocher, sans prérequis"
    ],
    [
     6,
-    "Une action qui fait piocher, prérequis : Température minimum de −28 à −18 °C"
+    "Gain de plantes, en baissant l’oxygène de 1 cran, prérequis : Température minimum de −28 à −18 °C"
    ],
    [
     6,
-    "Une action, sans prérequis"
+    "Gain de M€, en baissant l’oxygène de 1 cran, sans prérequis"
    ],
    [
     6,
-    "Une action, prérequis : Badges"
+    "Une action qui pose des animaux, prérequis : Badges"
+   ],
+   [
+    6,
+    "Une action qui fait piocher, prérequis : Badges"
+   ],
+   [
+    6,
+    "Une action qui pose des animaux, sans prérequis"
+   ],
+   [
+    6,
+    "Une action qui pose des microbes, sans prérequis"
    ],
    [
     6,
@@ -83,23 +97,7 @@
    ],
    [
     6,
-    "Gain de plantes, en baissant l’oxygène de 1 cran, prérequis : Badges"
-   ],
-   [
-    6,
-    "Une action, prérequis : Badges"
-   ],
-   [
-    6,
-    "Gain de M€, en baissant l’oxygène de 1 cran, sans prérequis"
-   ],
-   [
-    6,
-    "Une action qui fait piocher, sans prérequis"
-   ],
-   [
-    6,
-    "Gain de M€, en baissant l’oxygène de 1 cran, sans prérequis"
+    "Gain de M€, en baissant l’oxygène de 1 cran, prérequis : Badges"
    ],
    [
     6,
@@ -107,11 +105,15 @@
    ],
    [
     6,
-    "Seulement des PV par badge, sans prérequis"
+    "Seulement des PV par tuile, sans prérequis"
    ],
    [
     6,
     "Seulement des PV par badge, sans prérequis"
+   ],
+   [
+    6,
+    "Une action qui pose des animaux, sans prérequis"
    ]
   ],
   "projection": {
@@ -119,7 +121,7 @@
    "avant": 15,
    "memesObjets": true
   },
-  "si": "Si tu fais ça | Note de la série : 3,4 → 9,4 / 10 | Encore hors du vert (29) | 33 → 46 statistiques dans le vert sur 59. | 10 cartes à retoucher, 13 cartes à créer. | Badge Plante | ✘ → ✔ | Coût 0 à 9 M€ | ✘ → ≈ | Cartes vertes | ✘ → ✔ | Coût moyen | ≈ → ✔ | 2 badges | ✘ → ✔ | Badge Construction | ✘ → ≈ | Paramètre Oxygène | ✘ → ✔ | 1 badge | ≈ → ✔ | Badge Espace | ≈ → ✔ | Badge Science | ≈ → ✔ | Cartes bleues | ≈ → ✔ | Badge Terre | ≈ → ✔ | Action ou effet | ≈ → ✔ | Cartes rouges | ≈ → ✔ | 3 badges ou plus | ≈ → ✔ | Font piocher des cartes | ≈ → ✔ | Production | ✔ → ≈ | Cartes piochées par carte | ≈ → ✔ | Badge Microbe | ≈ → ✔ | Coût 20 à 29 M€ | ✔ → ≈ | 5 statistiques qui bougent sans changer de couleur | 3 cartes bleues Jovien + Énergie, 0 à 9 M€, une action ou un effet (pioche, action) | 2 cartes rouges Espace + Terre, 0 à 9 M€, gain de M€, en baissant l’oxygène de 1 cran | 1 carte bleue Espace + Science, 0 à 9 M€, une action | 1 carte rouge Science, 0 à 9 M€, piocher 2 cartes | 1 carte rouge Science + Énergie, 0 à 9 M€, gain de plantes, en baissant l’oxygène de 1 cran | 1 carte rouge Science, 0 à 9 M€, gain de M€, en baissant l’oxygène de 1 cran | 1 carte bleue Espace + Terre, 0 à 9 M€, une action | 1 carte verte Espace + Terre, 0 à 9 M€, production de M€, prérequis : température minimum de −28 à −18 °C | 1 carte verte Espace + Science, 0 à 9 M€, production de M€, prérequis : badges | 1 carte bleue Énergie + Animal, 0 à 9 M€, une action | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,24 €",
+  "si": "Si tu fais ça | Note de la série : 0 → 3,6 / 10 | Pourquoi la note reste sous 7 | Ces statistiques sont encore hors du vert, la plus lourde en haut. Corrige-les, ou ignore celles que tu acceptes. | Mixtes (2 types d’effets ou plus) : pas assez | Créer 7 cartes | Créer | Ignorer | Valeur moyenne d’une carte : trop bas | Renforcer 16 cartes d’environ 7 M€ | Ignorer | Prérequis minimum : oxygène : trop | Retirer ce prérequis de 7 cartes | Ignorer | Prérequis minimum : milieu de partie : trop | Retirer ce prérequis de 5 cartes | Retirer | Ignorer | Ressources, cartes : pas assez | Créer 6 cartes | Créer | Ignorer | Coût moyen des cartes Espace : trop bas | Monter de 9 M€ le coût de 8 cartes | Ignorer | Voir les 7 autres | 38 → 50 statistiques dans le vert sur 65. | 10 cartes à retoucher, 13 cartes à créer. | Badge Plante | ✘ → ✔ | Coût 0 à 9 M€ | ✘ → ≈ | Cartes vertes | ✘ → ✔ | Coût moyen | ≈ → ✔ | 2 badges | ✘ → ✔ | Badge Construction | ✘ → ≈ | Paramètre Oxygène | ✘ → ✔ | 1 badge | ≈ → ✔ | Badge Espace | ≈ → ✔ | Badge Science | ≈ → ✔ | Cartes bleues | ≈ → ✔ | Badge Terre | ≈ → ✔ | Badge Vénus | ≈ → ✔ | Action ou effet | ≈ → ✔ | Cartes piochées par carte | ≈ → ✔ | Cartes rouges | ≈ → ✔ | 3 badges ou plus | ≈ → ✔ | Font piocher des cartes | ≈ → ✔ | Production | ✔ → ≈ | Badge Microbe | ≈ → ✔ | Coût 20 à 29 M€ | ✔ → ≈ | 5 statistiques qui bougent sans changer de couleur | 2 cartes bleues Science + Jovien, 0 à 9 M€, une action ou un effet (Animaux, pioche) | 2 cartes rouges Espace + Terre, 0 à 9 M€, un gain (Plantes, M€), en baissant l’oxygène de 1 cran | 1 carte bleue Espace + Vénus, 0 à 9 M€, une action qui pose des animaux | 1 carte rouge Jovien, 0 à 9 M€, piocher 2 cartes | 1 carte rouge Terre, 0 à 9 M€, piocher 2 cartes | 1 carte bleue Espace + Énergie, 0 à 9 M€, une action qui pose des microbes | 1 carte rouge Vénus + Jovien, 0 à 9 M€, gain de M€, en baissant l’oxygène de 1 cran | 1 carte bleue Espace + Terre, 0 à 9 M€, une action qui pose des animaux | 1 carte bleue Espace + Science, 0 à 9 M€, un effet permanent | 1 carte verte Science + Vénus, 0 à 9 M€, production de M€, prérequis : température minimum de −28 à −18 °C | 1 carte verte Science + Vénus, 0 à 9 M€, production de M€, prérequis : badges | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,24 €",
   "siVide": "Si tu fais ça | Coche une ou plusieurs solutions : tu verras ici ta série après.",
   "six": [
    "Ajouter 13 PV fixes en tout, sur 13 cartes",
@@ -134,8 +136,8 @@
    "Créer 4 cartes à 2 types d’effets",
    "Retirer 3 crans d’oxygène sur 3 cartes",
    "Créer 3 cartes qui baissent l’oxygène de 1 cran",
-   "Créer 2 cartes avec 2 de production de chaleur",
    "Créer 3 cartes bleues",
+   "Créer 1 carte avec 2 de production de chaleur",
    "Créer 2 cartes avec un badge Espace",
    "Ajouter 1 badge Espace sur 1 carte",
    "Créer 2 cartes avec une action ou un effet",
@@ -143,6 +145,7 @@
    "Créer 1 carte rouge",
    "Créer 1 carte avec un badge Science",
    "Ajouter 1 badge Science sur 1 carte",
+   "Créer 1 carte avec un badge Vénus",
    "Créer 1 carte qui fait piocher"
   ]
  }

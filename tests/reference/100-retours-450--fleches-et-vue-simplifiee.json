@@ -19,13 +19,14 @@
    "1 | PV fixes par carte | Pas assez : −0,25 PV par carte | encore 0,21 PV par carte pour passer au vert | 0,07 PV par carte, officiel 0,31 (11 PV en tout, il en faudrait 52) | Ajouter 37 PV en tout | ignorer",
    "/ | Cartes à PV par ressource | 13 cartes en trop | encore 12 cartes pour passer au vert | 24 cartes, 14,3 %, officiel 6,4 % | Retirer ces PV de 12 cartes | ignorer",
    "/ | Cartes à PV par badge | Pas assez : il manque 2 cartes | encore 1 carte pour passer au vert | 0 carte, 0 %, officiel 1,4 % | Créer 1 carte | ignorer",
-   "/ | Cartes à PV par tuile | Pas assez : il manque 2 cartes | encore 1 carte pour passer au vert | 0 carte, 0 %, officiel 1,4 % | Créer 1 carte | ignorer"
+   "/ | Cartes à PV par tuile | Pas assez : il manque 2 cartes | encore 1 carte pour passer au vert | 0 carte, 0 %, officiel 1,4 % | Créer 1 carte | ignorer",
+   "/ | Cartes à PV par badge Jovien | Pas assez : il manque 2 cartes | encore 1 carte pour passer au vert | 0 carte, 0 %, officiel 1,4 % | Créer 1 carte avec des PV par badge Jovien | ignorer"
   ],
   "note": [
    [
-    "Note de la série : 3,4 → 3,4 / 10"
+    "Note de la série : 0 → 0 / 10"
    ],
-   "3,4 / 10"
+   "0 / 10"
   ],
   "positionStable": true,
   "remontee": [
