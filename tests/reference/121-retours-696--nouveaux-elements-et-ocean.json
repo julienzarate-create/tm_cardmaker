@@ -1,0 +1,120 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "elements": {
+   "custom_assets/cube_blanc": [
+    "Cube blanc carré",
+    [
+     78,
+     78
+    ],
+    "",
+    []
+   ],
+   "custom_assets/cube_blanc_3d": [
+    "Cube blanc",
+    [
+     100,
+     95
+    ],
+    "",
+    []
+   ],
+   "custom_assets/cube_bleu": [
+    "Cube Bleu",
+    [
+     100,
+     95
+    ],
+    "",
+    []
+   ],
+   "custom_assets/cube_gris": [
+    "Cube gris",
+    [
+     100,
+     95
+    ],
+    "",
+    []
+   ],
+   "custom_assets/cube_multicolore": [
+    "Cube multicolore",
+    [
+     100,
+     95
+    ],
+    "",
+    []
+   ],
+   "misc/arrow": [
+    "Action",
+    [
+     116,
+     55
+    ],
+    "",
+    []
+   ],
+   "misc/arrow_black": [
+    "Flèche noire",
+    [
+     116,
+     55
+    ],
+    "",
+    []
+   ],
+   "misc/eye": [
+    "Œil",
+    [
+     92,
+     56
+    ],
+    "",
+    []
+   ],
+   "misc/first_player": [
+    "Premier joueur",
+    [
+     90,
+     60
+    ],
+    "(Devenez le premier joueur à la génération suivante.)",
+    [
+     {
+      "id": "dragdropdiv9",
+      "key": "other",
+      "label": "1 premier joueur",
+      "nm": "premier joueur",
+      "qty": 0
+     }
+    ]
+   ],
+   "misc/first_player_marker": [
+    "Marqueur premier joueur",
+    [
+     106,
+     106
+    ],
+    "(Devenez le premier joueur à la génération suivante.)",
+    [
+     {
+      "id": "dragdropdiv9",
+      "key": "other",
+      "label": "1 marqueur premier joueur",
+      "nm": "marqueur premier joueur",
+      "qty": 0
+     }
+    ]
+   ]
+  },
+  "ocean": {
+   "1": "(Retirez 1 tuile Océan en jeu. Remettez-la dans la réserve de départ.)",
+   "2": "(Retirez 2 tuiles Océan en jeu. Remettez-les dans la réserve de départ.)"
+  },
+  "oceanAction": [
+   "(Action : Retirez 1 tuile Océan en jeu et remettez-la dans la réserve de départ pour gagner 1 plante.)"
+  ]
+ }
+}

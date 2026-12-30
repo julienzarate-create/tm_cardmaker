@@ -42,7 +42,7 @@ var ICONS = catalog(['tags', 'resources', 'tiles', 'globalparameters']);
 var BODY_ICONS = ICONS.concat(['misc/megacredit', 'misc/plus_minus', 'misc/milestone', 'misc/red_cross', 'misc/swap_arrows']);
 // Point 620 : éléments du site posés dans le corps d'une carte, proposés seulement à l'import d'une image (le générateur garde sa liste).
 var IMPORT_ICONS = BODY_ICONS.concat(['standard_projects', 'purification', 'action', 'opponent_pawn', 'research_phase', 'milestone_plate', 'generation', 'award', 'steal', 'effet_papillon', 'influence', 'delegate', 'chairman', 'party_leader',
-  'checkmark', 'circle_checkmark', 'shield', 'first_player'].map(function (s) { return 'misc/' + s; }), catalog(['parties']), ['custom_assets/cube_blanc']);   // points 674 à 676
+  'checkmark', 'circle_checkmark', 'shield', 'first_player', 'first_player_marker', 'eye', 'arrow_black'].map(function (s) { return 'misc/' + s; }), catalog(['parties']), ['custom_assets/cube_blanc', 'custom_assets/cube_blanc_3d', 'custom_assets/cube_gris', 'custom_assets/cube_multicolore']);   // points 674 à 676
 var SYMBOLS = ['-', '+', '/', ':', '*', '=', 'OR', 'arrow', 'X'];
 
 // ---------- Utilitaires ----------

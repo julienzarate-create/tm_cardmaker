@@ -214,8 +214,9 @@ module.exports = [
     return { nbRequetes: requetes.length, serieChoisie, message, textes, clarteOnglet, numero: await page.evaluate(() => TMNum.etat().carte), mesCartes: fiches };
   } },
   { nom: 'clarte-du-texte-section-de-l-avis', noeud: async (page) => {
-    // Points 555 et 556 : dans l'avis, UNE réécriture complète (effets et description), changements surlignés ; rien à proposer si le texte est clair.
-    const CL = { verdict: 'à revoir', remarques: '« Seules » ne dit pas de quelles tuiles.', effets: [], description: 'Gagnez 3 M€. Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. Piochez une carte.' };
+    // Point 699 : texte actuel, rédactions complètes sans couleur ni mot barré ; « Texte clair » et rien de plus si le texte est clair.
+    const CL = { verdict: 'à revoir', remarques: '« Seules » ne dit pas de quelles tuiles.', redactions: [{ effets: [], description: 'Gagnez 3 M€. Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. Piochez une carte.', note: 'Calquée sur Poste de Recherche.' },
+      { effets: [], description: 'Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, sans autre tuile Cité voisine. Gagnez 3 M€ et piochez une carte.', note: 'La plus courte.' }], questions: [] };
     const requetes = await fausseApi(page, [claude(Object.assign({}, BILAN, { clarity: CL }))]);
     await page.evaluate(async () => {
       await T.demarrer('red_normal'); T.clic('tiles/city'); TMErgo.applyTitle('Duopolis');
@@ -227,13 +228,14 @@ module.exports = [
     await attendreFin(page, '#eq-result');
     if (process.env.VOIR) await (await page.$('#eq-result [data-cl-sec]')).screenshot({ path: '/tmp/clarte.png' });
     const Z = '#eq-result [data-cl-sec="claude"]', desc = () => page.evaluate(() => aLayers[TMErgo.roles().description].data), out = { section: await texte(page, Z) };
-    out.surligne = await page.evaluate(z => [...document.querySelectorAll(z + ' ins, ' + z + ' del')].map(e => e.tagName + ' ' + e.textContent), Z);
-    await page.click(Z + ' [data-cla="poser"]'); await page.waitForTimeout(300); out.posee = await desc(); out.boutons = await page.evaluate(z => [...document.querySelectorAll(z + ' [data-cla]')].map(b => b.textContent + (b.disabled ? ' (éteint)' : '')), Z);
+    out.surligne = await page.evaluate(z => document.querySelectorAll(z + ' ins, ' + z + ' del').length, Z);
+    await page.click(Z + ' [data-cla="poser"][data-i="0"]'); await page.waitForTimeout(300); out.posee = await desc(); out.boutons = await page.evaluate(z => [...document.querySelectorAll(z + ' [data-cla]')].map(b => b.textContent + (b.disabled ? ' (éteint)' : '')), Z);
     const envoi = JSON.stringify(requetes[0]); out.lexiqueEnvoye = /LEXIQUE OFFICIEL/.test(envoi);
     out.lexique = await page.evaluate(() => TMClarte.lexique().split('\n').slice(1, 13));
     // Texte clair : rien à lire. Avis gardés d'avant (298 à 512, et plus ancien) : toujours lisibles.
     const lire = cl => page.evaluate(cl => TMClarte.section(cl, 'claude').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), cl);
-    out.clair = await lire({ verdict: 'clair', remarques: '', effets: [], description: '' });
+    out.clair = await lire({ verdict: 'clair', remarques: '', redactions: [], questions: [] });
+    out.avisDu555 = await lire({ verdict: 'à revoir', remarques: 'Un mot flou.', effets: [], description: 'Placez 2 tuiles Cité.' });
     out.avisDu298 = await lire({ verdict: 'à revoir', remarques: '', phrases: [{ phrase: 'Placez 2 tuiles Cité', probleme: '', formulations: [{ texte: 'Placez 2 tuiles Cité ici.', change: '', source: 'neutre', carte: '' }] }] });
     out.ancienAvis = await lire({ verdict: 'à revoir', remarques: 'Ancien.', description: 'Diminuez l’oxygène de 1.', effets: [], choix: [{ question: 'Jouable au maximum ?', reponse: 'Oui.' }] });
     out.schema = await page.evaluate(() => Object.keys(TMClarte.schemaAvis().properties));

@@ -27,6 +27,11 @@
 // (prérequis compris) et fait partie de chaque avis, sans bouton. Texte clair : c'est dit, rien de plus. Sinon UNE réécriture complète
 // (effets + description), les changements en couleur (vert = nouveau, barré = retiré), « Remplacer le texte de la carte » et « Copier ce texte ».
 // Un avis gardé d'avant (formulations par phrase) devient lui aussi une réécriture complète : reecriture().
+// Point 699 (30 décembre 2026, remplace la présentation des 555 et 556) : ni couleurs ni mots barrés. Texte clair : « Texte clair », rien de plus.
+// Sinon : le texte actuel, puis 2 ou 3 rédactions complètes dans la logique du jeu de base (note : une ligne), chacune avec « Remplacer le texte
+// de la carte ». L'IA se met aussi à la place du joueur : chaque cas que la carte ne tranche pas est une question avec des pistes, et chaque
+// piste porte sa phrase prête à ajouter (« Ajouter à la carte »). C'est Julien qui choisit la règle de sa carte. Une phrase ajoutée reste
+// quand on change de rédaction ; choisir une autre piste de la même question la remplace.
 var TMClarte = (function () {
   'use strict';
   var MOTEURS = { claude: { overlay: 'eq-overlay', nom: 'Claude' }, gpt: { overlay: 'gpt-overlay', nom: 'ChatGPT' } };
@@ -174,7 +179,7 @@ var TMClarte = (function () {
     // Plus de textes d'effet que de cadres : le surplus rejoint le dernier cadre ; aucun cadre : tout va dans la description.
     if (!z.effets.length && effets.length) { desc = effets.join(' ') + (desc ? ' ' + desc : ''); effets = []; }
     else if (effets.length > z.effets.length) effets = effets.slice(0, z.effets.length - 1).concat([effets.slice(z.effets.length - 1).join(' ')]);
-    z.effets.forEach(function (id, i) { if (effets[i] !== undefined && aLayers[id]) poserTexte(aLayers[id], effets[i]); });
+    z.effets.forEach(function (id, i) { if (effets[i] !== undefined && aLayers[id]) poserTexte(aLayers[id], /^\s*\(/.test(aLayers[id].data) ? e.paren(sansParentheses(effets[i])) : effets[i]); });   // les parenthèses déjà là restent
     if (desc) {
       var did = z.desc;
       if (!did && e.addReadyText) { e.addReadyText('description'); did = (e.roles() || {}).description; }
@@ -289,20 +294,26 @@ var TMClarte = (function () {
   var VERDICTS_A = ['clair', 'à revoir'];
   function schemaAvis() {
     var t = { type: 'string' };
-    return { type: 'object', additionalProperties: false, required: ['verdict', 'remarques', 'effets', 'description'],
-      properties: { verdict: { type: 'string', enum: VERDICTS_A }, remarques: t, effets: { type: 'array', items: t }, description: t } };
+    function objet(p) { return { type: 'object', additionalProperties: false, required: Object.keys(p), properties: p }; }
+    return objet({ verdict: { type: 'string', enum: VERDICTS_A }, remarques: t,
+      redactions: { type: 'array', items: objet({ effets: { type: 'array', items: t }, description: t, note: t }) },
+      questions: { type: 'array', items: objet({ question: t, zone: { type: 'string', enum: ZONES }, pistes: { type: 'array', items: objet({ reponse: t, phrase: t }) } }) } });
   }
+  var ZONES = ['description', 'effet'];
   function consigneAvis() {
     return [
-      'CLARTÉ DU TEXTE ("clarity") : relis le texte ENTIER de la carte d’un seul tenant (prérequis, cadres EFFET / ACTION, description) comme si tu étais l’auteur de Terraforming Mars. Ton seul travail : la formulation. Tu ne juges pas l’effet et tu ne le changes pas.',
-      'Le texte est « à revoir » si un joueur peut le lire de deux façons, s’il contredit les icônes, s’il est nettement plus long que nécessaire ou s’il ne parle pas comme les cartes officielles. Ce que le livret de règles tranche déjà ne le rend pas douteux. Dans tous les autres cas il est « clair » : ne cherche pas la petite bête.',
-      'Texte clair : "verdict" = « clair », "remarques" = "", "effets" = [], "description" = "".',
-      'Texte à revoir : "remarques" = pourquoi, une ligne simple ; puis UNE SEULE réécriture COMPLÈTE, la meilleure, prête à imprimer : "effets" = tous les textes des cadres EFFET / ACTION, dans l’ordre de la carte, chacun commençant par « Effet : » ou « Action : » ([] s’il n’y a pas de cadre) ; "description" = toute la description, prérequis compris, sans parenthèses autour. Recopie mot pour mot ce qui était déjà bon : le site montre en couleur ce qui change.',
-      'Reprends d’abord les tournures du LEXIQUE OFFICIEL joint.',
+      'CLARTÉ DU TEXTE ("clarity") : relis le texte ENTIER de la carte d’un seul tenant (prérequis, cadres EFFET / ACTION, description) comme si tu étais l’auteur du jeu de base de Terraforming Mars. Tu ne juges pas la force de l’effet et tu ne le changes pas.',
+      'Fais deux lectures. 1) L’AUTEUR : la phrase est-elle écrite comme sur les cartes officielles, et d’accord avec les icônes ? 2) LE JOUEUR qui a la carte en main : à quel moment, dans quel cas limite, ne saurait-il pas quoi faire ?',
+      'Texte clair (c’est le cas de la plupart des cartes simples) : "verdict" = « clair », "remarques" = "", "redactions" = [], "questions" = []. Ce que le livret de règles tranche déjà ne rend pas un texte douteux : ne cherche pas la petite bête.',
+      'Sinon "verdict" = « à revoir » et "remarques" = pourquoi, une ligne simple.',
+      '"redactions" = 2 ou 3 rédactions COMPLÈTES du texte, prêtes à imprimer, vraiment différentes entre elles (par exemple la plus proche d’une carte officielle, la plus courte, la plus précise), la meilleure en premier. "effets" = tous les textes des cadres EFFET / ACTION, dans l’ordre de la carte, chacun commençant par « Effet : » ou « Action : » ([] s’il n’y a pas de cadre) ; "description" = toute la description, prérequis compris, sans parenthèses autour ; "note" = une ligne simple : ce qui distingue cette rédaction, et la carte officielle qui sert de modèle s’il y en a une. [] seulement si la formulation est déjà bonne et qu’il ne reste qu’un cas à trancher.',
+      'Reprends d’abord les tournures du LEXIQUE OFFICIEL joint, dans la logique d’écriture du jeu de base.',
       'Modèles souvent utiles : Lac Artificiel (« SUR UNE ZONE NON RÉSERVÉE POUR UN OCÉAN »), Noctis Ville (« SUR LA ZONE RÉSERVÉE, en ignorant toute restriction de placement »), Poste de Recherche (« ADJACENTE À AUCUNE AUTRE TUILE »), Zone Urbanisée (« ADJACENTE À AU MOINS DEUX AUTRES TUILES CITÉ »), Droits Miniers (« sur une zone offrant un bonus d’acier ou de titane »).',
       'N’invente aucune tournure hors du lexique officiel : assemble des morceaux de phrases officielles, même quand aucune carte ne fait la même chose. Les précisions de placement s’écrivent en CAPITALES, comme sur les cartes.',
-      'Si une phrase cache un choix de règle que la carte ne permet pas de deviner, prends la lecture la plus probable et dis laquelle dans "remarques".',
-      'Exemples validés par le créateur : « Placez une tuile Cité sur une zone offrant un bonus d’acier, même adjacente à une Cité. » ; « Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. » (calquée sur Poste de Recherche).',
+      '"questions" = les cas que ni la carte ni le livret de règles ne tranchent (0 à 3, les plus gênants en partie d’abord ; [] s’il n’y en a pas). Tu ne tranches pas : c’est le créateur qui fixe la règle de sa carte. "question" = la question qu’un joueur poserait à table. "zone" = où irait la réponse : « effet » (cadre EFFET / ACTION) ou « description ». "pistes" = 2 ou 3 réponses possibles, la plus naturelle en premier : "reponse" = la réponse en quelques mots ; "phrase" = LA phrase courte, complète et prête à ajouter au texte de la carte qui dit cette règle.',
+      'Exemple de question : une carte retire un océan. « Et si la terraformation est déjà achevée ? » ; piste « La partie se termine quand même », phrase : « Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération. » Autres cas à examiner : jouable à tout moment, au maximum ou au minimum d’un paramètre, sans cible, plusieurs fois, sur les tuiles ou les cartes d’un adversaire.',
+      'Une rédaction ne répond pas en douce à une question : ce qui dépend du créateur reste dans "questions".',
+      'Exemples de rédactions validées par le créateur : « Placez une tuile Cité sur une zone offrant un bonus d’acier, même adjacente à une Cité. » ; « Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. » (calquée sur Poste de Recherche).',
       REGLES
     ].join('\n');
   }
@@ -316,8 +327,15 @@ var TMClarte = (function () {
     var phrases = liste(x.phrases).filter(function (p) { return p && sansParentheses(p.phrase); }).map(function (p) {
       return { phrase: sansParentheses(p.phrase), probleme: String(p.probleme || ''), formulations: liste(p.formulations).map(function (f) { return { texte: sansParentheses(f && f.texte) }; }).filter(function (f) { return f.texte; }) };
     }).filter(function (p) { return p.formulations.length; });
-    return { verdict: v, remarques: String(x.remarques || ''), phrases: phrases, description: sansParentheses(x.description),
-      effets: liste(x.effets).map(String).filter(function (t) { return t.trim(); }) };
+    function effetsDe(o) { return liste(o.effets).map(sansParentheses).filter(Boolean); }
+    var o = { verdict: v, remarques: String(x.remarques || ''), phrases: phrases, description: sansParentheses(x.description), effets: effetsDe(x), redactions: [], questions: [] };
+    if (v === 'clair') return o;
+    o.redactions = liste(x.redactions).filter(Boolean).map(function (r) { return { effets: effetsDe(r), description: sansParentheses(r.description), note: String(r.note || '').trim() }; })
+      .filter(function (r) { return r.effets.length || r.description; }).slice(0, 3);
+    o.questions = liste(x.questions).filter(function (q) { return q && String(q.question || '').trim(); }).map(function (q) {
+      return { question: String(q.question).trim(), zone: q.zone === 'effet' ? 'effet' : 'description', pistes: liste(q.pistes).filter(Boolean).map(function (p) { return { reponse: String(p.reponse || '').trim(), phrase: sansParentheses(p.phrase) }; }).filter(function (p) { return p.phrase; }).slice(0, 3) };
+    }).filter(function (q) { return q.pistes.length; }).slice(0, 3);
+    return o;
   }
 
   // ---------- Point 298 : le lexique officiel ----------
@@ -367,13 +385,13 @@ var TMClarte = (function () {
   // ---------- La section « Clarté du texte » d'un avis (points 555 et 556) ----------
   function texteActuel() {
     var z = zonesTexte(), d = z.desc && aLayers[z.desc];
-    return { effets: z.effets.map(function (id) { return String(aLayers[id].data || ''); }), description: d ? sansParentheses(d.data) : '' };
+    return { effets: z.effets.map(function (id) { return sansParentheses(aLayers[id].data); }), description: d ? sansParentheses(d.data) : '' };
   }
   function motif(t) {
     var m = String(t).trim().replace(/[\s.]+$/, '').split(/\s+/).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’`]/g, "['’`]"); });
     return m.length && m[0] ? new RegExp(m.join('\\s+').replace(/\\s\+([:;!?%])/g, '\\s*$1'), 'i') : null;
   }
-  // Le texte complet que l'avis propose ; null : il n'en propose pas d'utilisable.
+  // Avis gardé d'avant le point 699 : le texte complet qu'il propose ; null : il n'en propose pas d'utilisable.
   function reecriture(c, ici) {
     if (c.effets.length || c.description) return { effets: c.effets, description: c.description };
     if (!ici || !c.phrases.length) return null;
@@ -391,39 +409,54 @@ var TMClarte = (function () {
   }
   function plat(t) { return String(t || '').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim().replace(/\.$/, ''); }
   function pareil(a, b) { return plat(a.effets.join(' ')) === plat(b.effets.join(' ')) && plat(a.description) === plat(b.description); }
-  // Les mots nouveaux en vert, les mots retirés barrés (plus longue suite de mots commune).
-  function changements(avant, apres) {
-    var a = String(avant).split(/\s+/).filter(Boolean), b = String(apres).split(/\s+/).filter(Boolean), n = a.length, m = b.length, L = [], i, j;
-    for (i = n; i >= 0; i--) { L[i] = []; for (j = m; j >= 0; j--) L[i][j] = i === n || j === m ? 0 : plat(a[i]) === plat(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); }
-    var out = [], g = null; i = j = 0;
-    function mot(genre, x) { if (g && g.k === genre) g.l.push(x); else out.push(g = { k: genre, l: [x] }); }
-    while (i < n || j < m) {
-      if (i < n && j < m && plat(a[i]) === plat(b[j])) { mot('', b[j]); i++; j++; }
-      else if (i < n && (j === m || L[i + 1][j] >= L[i][j + 1])) mot('del', a[i++]);
-      else mot('ins', b[j++]);
-    }
-    return out.map(function (x) { var t = esc(x.l.join(' ')); return x.k ? '<' + x.k + '>' + t + '</' + x.k + '>' : t; }).join(' ');
+  function contient(t, phrase) { var x = plat(phrase); return !!x && (plat(t.effets.join(' ')) + ' ' + plat(t.description)).indexOf(x) >= 0; }
+  function sansPhrase(t, phrase) {
+    var m = motif(phrase); if (!m) return t;
+    var re = new RegExp('\\s*' + m.source + '\\s*\\.?', 'i');
+    function ote(x) { return x.replace(re, '').trim(); }
+    return { effets: t.effets.map(ote), description: ote(t.description) };
   }
-  // actif : l'avis porte sur la carte affichée (sinon le texte est seulement montré et copiable).
+  function avecPhrase(t, phrase, zone) {
+    function fin(x) { x = String(x || '').trim(); return (!x ? '' : /[.!?…]$/.test(x) ? x + ' ' : x + '. ') + phrase.trim().replace(/([^.!?…])$/, '$1.'); }
+    var o = { effets: t.effets.slice(), description: t.description }, n = o.effets.length;
+    if (n && (zone === 'effet' || !o.description)) o.effets[n - 1] = fin(o.effets[n - 1]); else o.description = fin(o.description);
+    return o;
+  }
+  // Phrases-réponses déjà sur la carte, ajoutées au texte t s'il ne les a pas.
+  function garderReponses(t, e) {
+    e.c.questions.forEach(function (q) { q.pistes.forEach(function (p) { if (contient(e.ici, p.phrase) && !contient(t, p.phrase)) t = avecPhrase(t, p.phrase, q.zone); }); });
+    return t;
+  }
+  // actif : l'avis porte sur la carte affichée (sinon les textes sont seulement montrés et copiables).
   function etatSection(cl, actif) {
     var c = nettoyerAvis(cl); if (!c) return null;
-    var ici = actif && carteEnCours() ? texteActuel() : null, t = c.verdict === 'clair' ? null : reecriture(c, ici);
-    return { c: c, ici: ici, t: t, clair: c.verdict === 'clair' || !!(t && ici && pareil(t, ici)) };
+    var ici = actif && carteEnCours() ? texteActuel() : null, e = { c: c, ici: ici, l: [] };
+    if (c.verdict !== 'clair') { var t = c.redactions.length ? null : reecriture(c, ici); e.l = t ? [{ effets: t.effets, description: t.description, note: '' }] : c.redactions; }
+    e.posee = ici ? e.l.map(function (r) { return pareil(garderReponses(r, e), ici); }) : [];
+    // Une question a sa réponse quand une de ses phrases est sur la carte.
+    e.clair = c.verdict === 'clair' || !!(ici && (e.l.length || c.questions.length) && (!e.l.length || e.posee.indexOf(true) >= 0) && c.questions.every(function (q) { return q.pistes.some(function (p) { return contient(ici, p.phrase); }); }));
+    return e;
   }
+  function htmlTexte(t) { return '<div class="cl-texte">' + t.effets.map(function (x) { return '<p class="cl-eff">' + esc(x) + '</p>'; }).join('') + (t.description ? '<p class="cl-desc">' + esc(t.description) + '</p>' : '') + '</div>'; }
+  function bouton(quoi, i, texte, aide, fait) { return fait ? '<span class="cl-fait">✓ ' + fait + '</span>' : '<button class="btn ' + (quoi === 'copier' ? 'btn-g' : 'btn-p') + '" type="button" data-cla="' + quoi + '" data-i="' + i + '" title="' + aide + '">' + texte + '</button>'; }
   function sectionAvis(cl, qui, actif) {
     var e = etatSection(cl, actif); if (!e) return '';   // avis gardé d'avant le point 214 : rien à montrer
-    var h = '<div class="eq-sec cl-sec" data-cl-sec="' + qui + '"><div class="eq-lab">✍️ Clarté du texte <span class="eq-style ' + (e.clair ? 'good' : 'low') + '">' + (e.clair ? 'Texte clair' : 'À revoir') + '</span></div>';
-    if (e.clair) return h + '</div>';
-    if (!e.t && !e.c.remarques) return '';   // avis gardé d'avant le point 555 : plus rien à en montrer
-    if (e.c.remarques) h += '<p>' + esc(e.c.remarques) + '</p>';
-    if (!e.t) return h + '</div>';
-    function un(avant, apres) { return e.ici ? changements(avant || '', apres) : esc(apres); }
-    h += '<div class="cl-texte">' + e.t.effets.map(function (x, i) { return '<p class="cl-eff">' + un(e.ici && e.ici.effets[i], x) + '</p>'; }).join('') +
-      (e.t.description ? '<p class="cl-desc">' + un(e.ici && e.ici.description, e.t.description) + '</p>' : '') + '</div>' +
-      (e.ici ? '<p class="eq-muted cl-legende"><ins>En vert</ins> : ce qui est nouveau. <del>Barré</del> : ce qui disparaît.</p>' : '') +
-      '<div class="mact" style="justify-content:flex-start">' + (e.ici ? '<button class="btn btn-p" type="button" data-cla="poser" title="Le nouveau texte remplace tout le texte de la carte (Ctrl+Z pour annuler)">Remplacer le texte de la carte</button>' : '') +
-      '<button class="btn btn-g" type="button" data-cla="copier" title="Copie le nouveau texte complet, sans les mots barrés">Copier ce texte</button><span class="cl-ok" aria-live="polite"></span></div>';
-    return h + '</div>';
+    var h = '<div class="eq-sec cl-sec" data-cl-sec="' + qui + '"><div class="eq-lab">✍️ Clarté du texte <span class="eq-style ' + (e.clair ? 'good' : 'low') + '">' + (e.clair ? 'Texte clair' : 'À préciser') + '</span></div>';
+    if (e.c.verdict === 'clair') return h + '</div>';
+    if (!e.l.length && !e.c.questions.length && !e.c.remarques) return '';   // avis gardé d'avant le point 555 : plus rien à en montrer
+    if (e.c.remarques && !e.clair) h += '<p>' + esc(e.c.remarques) + '</p>';
+    if (e.ici && (e.ici.effets.length || e.ici.description)) h += '<div class="cl-titre">Texte actuel</div>' + htmlTexte(e.ici);
+    e.l.forEach(function (r, i) {
+      h += '<div class="cl-red"><div class="cl-titre">' + (e.l.length > 1 ? 'Rédaction ' + (i + 1) : 'Autre rédaction') + '</div>' + htmlTexte(r) + (r.note ? '<p class="cl-note">' + esc(r.note) + '</p>' : '') + '<div class="cl-act">' +
+        (e.ici ? bouton('poser', i, 'Remplacer le texte de la carte', 'Cette rédaction remplace tout le texte de la carte (Ctrl+Z pour annuler)', e.posee[i] ? 'C’est le texte de la carte' : '') : bouton('copier', i, 'Copier ce texte', 'Copie cette rédaction')) + '</div></div>';
+    });
+    if (e.c.questions.length) h += '<div class="cl-titre">Cas à trancher : à toi de choisir la règle de ta carte</div>';
+    e.c.questions.forEach(function (q, i) {
+      h += '<div class="cl-cas"><p class="cl-q-t">' + esc(q.question) + '</p>' + q.pistes.map(function (p, k) {
+        return '<div class="cl-piste"><div><b>' + esc(p.reponse) + '</b><span class="cl-phrase">« ' + esc(p.phrase) + ' »</span></div>' + (e.ici ? bouton('ajouter', i + '-' + k, 'Ajouter à la carte', 'Ajoute cette phrase à la fin du texte de la carte (Ctrl+Z pour annuler)', contient(e.ici, p.phrase) ? 'Sur la carte' : '') : '') + '</div>';
+      }).join('') + '</div>';
+    });
+    return h + '<span class="cl-ok" aria-live="polite"></span></div>';
   }
   // Branche les boutons de la section. cl = champ « clarity » de l'avis affiché.
   function brancherSection(box, qui, cl, actif) {
@@ -431,14 +464,22 @@ var TMClarte = (function () {
     z.querySelectorAll('[data-cla]').forEach(function (b) {
       b.onclick = function (ev) {
         ev.preventDefault();
-        var e = etatSection(cl, actif), ok = z.querySelector('.cl-ok'); if (!e || !e.t) return;
-        if (b.getAttribute('data-cla') === 'copier') {
-          (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(texteComplet(e.t)) : Promise.reject()).then(function () { ok.textContent = 'Copié.'; }, function () { ok.textContent = 'Copie impossible : sélectionne le texte à la main.'; });
-        } else if (carteEnCours() && poserTextes(e.t)) {
-          E().toast('Texte remplacé sur la carte (Ctrl+Z pour annuler).');
-          // L'avis se redessine : son texte est maintenant celui de la carte.
-          document.dispatchEvent(new CustomEvent('tm-avis-applique', { detail: { source: qui, quoi: 'texte', valeur: texteComplet(e.t) } }));
+        var e = etatSection(cl, actif), ok = z.querySelector('.cl-ok'), quoi = b.getAttribute('data-cla'), i = b.getAttribute('data-i').split('-'), t = null; if (!e) return;
+        if (quoi === 'copier') {
+          (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(texteComplet(e.l[i[0]])) : Promise.reject()).then(function () { ok.textContent = 'Copié.'; }, function () { ok.textContent = 'Copie impossible : sélectionne le texte à la main.'; });
+          return;
         }
+        if (!e.ici) return;
+        if (quoi === 'poser') t = garderReponses(e.l[i[0]], e);
+        else {
+          var q = e.c.questions[i[0]], p = q.pistes[i[1]]; t = e.ici;
+          q.pistes.forEach(function (x) { if (x !== p && contient(t, x.phrase)) t = sansPhrase(t, x.phrase); });
+          t = avecPhrase(t, p.phrase, q.zone);
+        }
+        if (!poserTextes(t)) return;
+        E().toast((quoi === 'poser' ? 'Texte remplacé sur la carte' : 'Phrase ajoutée à la carte') + ' (Ctrl+Z pour annuler).');
+        // L'avis se redessine : son texte est maintenant celui de la carte.
+        document.dispatchEvent(new CustomEvent('tm-avis-applique', { detail: { source: qui, quoi: 'texte', valeur: texteComplet(t) } }));
       };
     });
   }

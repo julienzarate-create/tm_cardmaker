@@ -113,7 +113,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reprendre); else reprendre();
 
   // Dessine les cartes l'une après l'autre ; traiter(fichiers, carte) range chaque paire de fichiers. Rend { ok, sures, erreurs, annule }
-  // (sures : enregistrées ET vérifiées). Point 308 : une carte ratée, ou différente de sa vignette de « Mes cartes », est redessinée
+  // (sures : enregistrées ET vérifiées). Point 308 : une carte ratée est redessinée
   // une fois dans une copie toute neuve ; si ça ne suffit pas, elle est signalée.
   // Une erreur marquée « fatale » (dossier supprimé, autorisation retirée) arrête tout ; les autres passent à la carte suivante.
   function dessiner(cartes, traiter) {
@@ -132,9 +132,9 @@
         avancer(i + 1, cartes.length, nomDe(c));
         function dessin(cadre) { return avecDelai(cadre.contentWindow.TMCoulisses.rendre(c.id), CARTE_MS, 'le dessin de la carte est trop long').catch(function (e) { fermer(); throw e; }); }
         function encore() { if (moi.annule) return null; fermer(); avancer(i + 1, cartes.length, nomDe(c) + ' : deuxième dessin…'); return coulisses().then(function (n) { return moi.annule ? null : dessin(n); }); }
-        return dessin(f).then(function (r) { return r.ecart ? encore().catch(function () { return r; }) : r; }, encore).then(function (r) {
+        return dessin(f).catch(encore).then(function (r) {
           if (moi.annule || !r) return;
-          if (r.ecart) r.alertes.push('sa vignette dans la bande montre autre chose ' + r.ecart + ' (vignette peut-être ancienne : ouvre la carte pour vérifier)');
+          if (r.vignette) C().majVignette(c.id, r.h, r.vignette);   // point 696 : la vignette suit toute seule, sans alerte
           return traiter(r, c).then(function () { if (r.alertes.length) return C().devalider(c.id); }).then(function () { res.ok++; if (!r.alertes.length) res.sures++; r.alertes.forEach(function (a) { res.erreurs.push({ id: c.id, nom: nomDe(c), texte: 'enregistrée, mais ' + a }); }); });
         });
       }).catch(function (e) {

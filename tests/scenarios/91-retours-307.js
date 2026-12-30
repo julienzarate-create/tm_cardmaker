@@ -57,7 +57,8 @@ module.exports = [
     const lent = await exporter(page); out.enRetard = lent.bilan; out.retardees = n >= 8; out.memesImages = Object.keys(vite.images).filter(k => vite.images[k] === lent.images[k]).length + ' sur ' + Object.keys(vite.images).length;
     await page.unroute(re); await page.route(/nxn\.png/, r => r.fulfill({ status: 404, body: '' })); const sans = await exporter(page); out.fondIntrouvable = sans; return out;
   } },
-  // 308 : carte différente de sa vignette (fond marron ou fond rouge absent d'un côté) : redessinée puis signalée, jamais « vérifiée ».
+  // 308 : fond marron ou fond rouge absent de la vignette.
+  // 696 : la vignette n'est plus comparée, elle est refaite : aucune alerte, carte vérifiée.
   { nom: 'export-serie-controle-vignette', noeud: async page => {
     await serie(page); await page.evaluate(DISQUE); await page.evaluate(CARTES);
     await page.evaluate(async () => {

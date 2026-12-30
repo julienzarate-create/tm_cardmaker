@@ -1,9 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "ancienAvis": "✍️ Clarté du texte À revoir Ancien. Diminuez l’oxygène de 1. Copier ce texte",
+  "ancienAvis": "✍️ Clarté du texte À préciser Ancien. Autre rédaction Diminuez l’oxygène de 1. Copier ce texte",
   "avisDu298": "",
-  "boutons": [],
+  "avisDu555": "✍️ Clarté du texte À préciser Un mot flou. Autre rédaction Placez 2 tuiles Cité. Copier ce texte",
+  "boutons": [
+   "Remplacer le texte de la carte"
+  ],
   "clair": "✍️ Clarté du texte Texte clair",
   "lexique": [
    "- Placez une tuile Cité ADJACENTE À AUCUNE AUTRE TUILE [Poste de Recherche]",
@@ -24,22 +27,24 @@
   "schema": [
    "verdict",
    "remarques",
-   "effets",
-   "description"
+   "redactions",
+   "questions"
   ],
   "section": [
-   "✍️ Clarté du texte À revoir",
+   "✍️ Clarté du texte À préciser",
    "« Seules » ne dit pas de quelles tuiles.",
-   "Gagnez 3 M€. Placez 2 tuiles Cité côte à côte mais seules. ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. Piochez une carte.",
-   "En vert : ce qui est nouveau. Barré : ce qui disparaît.",
+   "Texte actuel",
+   "Gagnez 3 M€. Placez 2 tuiles Cité côte à côte",
+   "mais seules. Piochez une carte.",
+   "Rédaction 1",
+   "Gagnez 3 M€. Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. Piochez une carte.",
+   "Calquée sur Poste de Recherche.",
    "Remplacer le texte de la carte",
-   "Copier ce texte"
+   "Rédaction 2",
+   "Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, sans autre tuile Cité voisine. Gagnez 3 M€ et piochez une carte.",
+   "La plus courte.",
+   "Remplacer le texte de la carte"
   ],
-  "surligne": [
-   "DEL côte à côte mais seules.",
-   "INS ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ.",
-   "INS En vert",
-   "DEL Barré"
-  ]
+  "surligne": 0
  }
 }

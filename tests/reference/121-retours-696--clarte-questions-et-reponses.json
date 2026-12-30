@@ -1,0 +1,89 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "debut": [
+   [
+    "✍️ Clarté du texte À préciser",
+    "Un cas n’est pas tranché.",
+    "Texte actuel",
+    "Retirez 1 tuile Océan en jeu. Remettez-la dans la réserve de départ. Gagnez 1 M€.",
+    "Rédaction 1",
+    "Retirez 1 tuile Océan. Gagnez 6 M€.",
+    "La plus courte.",
+    "Remplacer le texte de la carte",
+    "Rédaction 2",
+    "Retirez 1 tuile Océan en jeu et gagnez 6 M€.",
+    "Une seule phrase, comme Comète.",
+    "Remplacer le texte de la carte",
+    "Cas à trancher : à toi de choisir la règle de ta carte",
+    "Et si la terraformation est déjà achevée ?",
+    "La partie se termine quand même",
+    "« Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération. »",
+    "Ajouter à la carte",
+    "On ne peut pas",
+    "« Si la terraformation est achevée, ce retrait est impossible. »",
+    "Ajouter à la carte"
+   ],
+   "(Retirez 1 tuile Océan en jeu. Remettez-la dans la réserve de départ. Gagnez 1 M€.)"
+  ],
+  "nettoye": {
+   "description": "",
+   "effets": [],
+   "phrases": [],
+   "questions": [],
+   "redactions": [],
+   "remarques": "",
+   "verdict": "clair"
+  },
+  "redaction": [
+   [
+    "✍️ Clarté du texte Texte clair",
+    "Texte actuel",
+    "Retirez 1 tuile Océan en jeu et gagnez 6 M€. Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération.",
+    "Rédaction 1",
+    "Retirez 1 tuile Océan. Gagnez 6 M€.",
+    "La plus courte.",
+    "Remplacer le texte de la carte",
+    "Rédaction 2",
+    "Retirez 1 tuile Océan en jeu et gagnez 6 M€.",
+    "Une seule phrase, comme Comète.",
+    "✓ C’est le texte de la carte",
+    "Cas à trancher : à toi de choisir la règle de ta carte",
+    "Et si la terraformation est déjà achevée ?",
+    "La partie se termine quand même",
+    "« Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération. »",
+    "✓ Sur la carte",
+    "On ne peut pas",
+    "« Si la terraformation est achevée, ce retrait est impossible. »",
+    "Ajouter à la carte"
+   ],
+   "(Retirez 1 tuile Océan en jeu et gagnez 6 M€. Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération.)"
+  ],
+  "reponseA": [
+   [
+    "✍️ Clarté du texte À préciser",
+    "Un cas n’est pas tranché.",
+    "Texte actuel",
+    "Retirez 1 tuile Océan en jeu. Remettez-la dans la réserve de départ. Gagnez 1 M€. Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération.",
+    "Rédaction 1",
+    "Retirez 1 tuile Océan. Gagnez 6 M€.",
+    "La plus courte.",
+    "Remplacer le texte de la carte",
+    "Rédaction 2",
+    "Retirez 1 tuile Océan en jeu et gagnez 6 M€.",
+    "Une seule phrase, comme Comète.",
+    "Remplacer le texte de la carte",
+    "Cas à trancher : à toi de choisir la règle de ta carte",
+    "Et si la terraformation est déjà achevée ?",
+    "La partie se termine quand même",
+    "« Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération. »",
+    "✓ Sur la carte",
+    "On ne peut pas",
+    "« Si la terraformation est achevée, ce retrait est impossible. »",
+    "Ajouter à la carte"
+   ],
+   "(Retirez 1 tuile Océan en jeu. Remettez-la dans la réserve de départ. Gagnez 1 M€. Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération.)"
+  ],
+  "reponseB": "(Retirez 1 tuile Océan en jeu. Remettez-la dans la réserve de départ. Gagnez 1 M€. Si la terraformation est achevée, ce retrait est impossible.)"
+ }
+}

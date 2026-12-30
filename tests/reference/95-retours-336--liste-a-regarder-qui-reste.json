@@ -3,7 +3,7 @@
  "resultat": {
   "apresF5": {
    "bande": [
-    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
     "-",
     "-"
    ],
@@ -14,7 +14,7 @@
   },
   "autreExport": {
    "bande": [
-    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
     "-",
     "-"
    ],
@@ -23,7 +23,7 @@
     "1 image, 1 RAW dans UNE.zip",
     "Cette carte est enregistrée, mais le site a un doute : elle a perdu sa coche verte. Clique sur son nom et regarde. Rien ne te gêne : clique « Valider la carte », c’est fini. Sinon, corrige, valide et relance l’enregistrement.",
     "À regarder (1)",
-    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
     "« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.",
     "Enregistrer la liste",
     "Réduire",
@@ -33,8 +33,8 @@
   },
   "depart": {
    "bande": [
-    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
-    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
+    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
     "-"
    ],
    "liste": [
@@ -44,8 +44,8 @@
     "3 RAW dans « Projets »",
     "Ces 2 cartes sont enregistrées, mais le site a un doute : elles ont perdu leur coche verte. Clique sur chacune et regarde. Rien ne te gêne : clique « Valider la carte », c’est fini. Sinon, corrige, valide et relance l’enregistrement.",
     "À regarder (2)",
-    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
-    "B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
+    "B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
     "« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.",
     "Enregistrer la liste",
     "Réduire",
@@ -60,8 +60,8 @@
    "3 RAW dans « Projets »",
    "Cette carte est enregistrée, mais le site a un doute : elle a perdu sa coche verte. Clique sur son nom et regarde. Rien ne te gêne : clique « Valider la carte », c’est fini. Sinon, corrige, valide et relance l’enregistrement.",
    "À regarder (1)",
-   "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
-   "B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier) ✓ validée",
+   "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
+   "B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ✓ validée",
    "« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.",
    "Enregistrer la liste",
    "Réduire",
@@ -70,7 +70,7 @@
   "deuxieme": "CARTE 2",
   "deuxiemeValidee": {
    "bande": [
-    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
     "-",
     "-"
    ],
@@ -81,8 +81,8 @@
     "3 RAW dans « Projets »",
     "Cette carte est enregistrée, mais le site a un doute : elle a perdu sa coche verte. Clique sur son nom et regarde. Rien ne te gêne : clique « Valider la carte », c’est fini. Sinon, corrige, valide et relance l’enregistrement.",
     "À regarder (1)",
-    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
-    "B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier) ✓ validée",
+    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
+    "B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ✓ validée",
     "« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.",
     "Enregistrer la liste",
     "Réduire",
@@ -101,13 +101,13 @@
   },
   "fichier": [
    "CARTES_A_REGARDER.txt",
-   "﻿1 carte sur 3 enregistrée et vérifiée\r\n6 fichiers enregistrés :\r\n3 images dans « Images »\r\n3 RAW dans « Projets »\r\n\r\nÀ regarder :\r\n- B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)\r\n- B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)\r\n"
+   "﻿1 carte sur 3 enregistrée et vérifiée\r\n6 fichiers enregistrés :\r\n3 images dans « Images »\r\n3 RAW dans « Projets »\r\n\r\nÀ regarder :\r\n- B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré\r\n- B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré\r\n"
   ],
   "memoire": null,
   "premiere": {
    "bande": [
-    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
-    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
+    "À regarder : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
     "-"
    ],
    "liste": [
@@ -117,8 +117,8 @@
     "3 RAW dans « Projets »",
     "Ces 2 cartes sont enregistrées, mais le site a un doute : elles ont perdu leur coche verte. Clique sur chacune et regarde. Rien ne te gêne : clique « Valider la carte », c’est fini. Sinon, corrige, valide et relance l’enregistrement.",
     "À regarder (2)",
-    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
-    "B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré ; sa vignette dans la bande montre autre chose en haut à gauche (vignette peut-être ancienne : ouvre la carte pour vérifier)",
+    "B01 CARTE 1 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
+    "B02 CARTE 2 : enregistrée, mais un reste de prérequis se voit en haut de la carte, sans son encadré",
     "« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.",
     "Enregistrer la liste",
     "Réduire",

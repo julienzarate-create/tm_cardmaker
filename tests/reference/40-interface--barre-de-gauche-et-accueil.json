@@ -630,6 +630,13 @@
    ],
    [
     "misc",
+    "a#image:misc/arrow_black.sb-icon",
+    "Flèche noire",
+    "",
+    ""
+   ],
+   [
+    "misc",
     "a#image:misc/asterisc.sb-icon",
     "Astérisque",
     "",
@@ -772,6 +779,13 @@
     "misc",
     "a#image:misc/checkmark.sb-icon",
     "Coche",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/eye.sb-icon",
+    "Œil",
     "",
     ""
    ],
@@ -1583,7 +1597,28 @@
    [
     "custom_assets",
     "a#image:custom_assets/cube_blanc.sb-icon",
+    "Cube blanc carré",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_blanc_3d.sb-icon",
     "Cube blanc",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_gris.sb-icon",
+    "Cube gris",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_multicolore.sb-icon",
+    "Cube multicolore",
     "",
     ""
    ],
@@ -1710,6 +1745,13 @@
     "custom_assets",
     "a#image:misc/first_player.sb-icon",
     "Premier joueur",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:misc/first_player_marker.sb-icon",
+    "Marqueur premier joueur",
     "",
     ""
    ],
@@ -2296,6 +2338,7 @@
    "Symboles & divers",
    "▼",
    "Action",
+   "Flèche noire",
    "Astérisque",
    "Slash",
    "Deux-points",
@@ -2316,6 +2359,7 @@
    "Génération",
    "Pion adversaire",
    "Coche",
+   "Œil",
    "Effet papillon",
    "Boîte effet",
    "Tuiles",

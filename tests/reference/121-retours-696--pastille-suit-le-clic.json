@@ -1,0 +1,19 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "badge": "Zone badge",
+  "badgeDansLeTexte": true,
+  "bas": "Dans le texte",
+  "choisieALaMain": [
+   "Prérequis",
+   "req"
+  ],
+  "depart": "Zone badge",
+  "garde": "top",
+  "nouvelleCarte": "Zone badge",
+  "prerequis": "Prérequis",
+  "pv": "Points de victoire",
+  "texte": "Dans le texte",
+  "titre": "Points de victoire"
+ }
+}

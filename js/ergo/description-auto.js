@@ -107,9 +107,9 @@ function payNote(l, may) {
 }
 // Symboles Divers lus par la description sans être des icônes à quantité : récompense, objectif, échange (session 4, point 125).
 // Audit des textes 5.9 et 5.11 (20 décembre) : influence et premier joueur s’écrivent aussi (gain d’action ou corps).
-var MISC_ACT = { award: 1, milestone: 1, milestone_plate: 1, swap_arrows: 1, steal: 1, influence: 1, first_player: 1 };
+var MISC_ACT = { award: 1, milestone: 1, milestone_plate: 1, swap_arrows: 1, steal: 1, influence: 1, first_player: 1, first_player_marker: 1 };
 // Audit des icônes P6b (20 décembre) : croix rouge, bouclier, coches rangés dans les rangées d'action / d'effet (taille 68 avec l'acier à 78).
-var DIVERS_ROW = { red_cross: 1, shield: 1, checkmark: 1, circle_checkmark: 1 };
+var DIVERS_ROW = { red_cross: 1, shield: 1, checkmark: 1, circle_checkmark: 1, arrow_black: 1 };
 function isDiversRow(l) { return !!(l && l.type === "block" && cat(l) === "misc" && DIVERS_ROW[src(l)]); }
 function isMiscAct(l) { return !!(l && l.type === "block" && cat(l) === "misc" && MISC_ACT[src(l)]); }
 // Session 7, point 241 : mot « VOLEZ » posé avant un montant : « Volez 3 M€ à n’importe quel joueur ».
@@ -122,7 +122,7 @@ function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && 
 var PS_FIN = "\u0002";
 var GP_BACK_RULE = "Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte";
 // Session 7, point 225 : symboles sans mot dans une phrase (jamais de nom interne écrit dans le texte).
-var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, research_phase: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
+var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, research_phase: 1, generation: 1, steal: 1, eye: 1, arrow_black: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
 function noWord(l) { return !!(l && l.type === "block" && (cat(l) === "parties" || (cat(l) !== "resources" && cat(l) !== "tiles" && NO_WORD[src(l)]))); }
 function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
 // Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
@@ -154,12 +154,12 @@ function shortTile(l) {
 }
 // Point 478 : une tuile Océan n'appartient à personne : elle ne se retire pas de « vos » tuiles, elle retourne à sa réserve de départ.
 function oceanRetire(n) {
-  return n > 1 ? { imp: "Retirez " + n + " tuiles Océan en jeu et remettez-les dans leur réserve de départ", inf: "retirer " + n + " tuiles Océan en jeu et les remettre dans leur réserve de départ" }
-    : { imp: "Retirez 1 tuile Océan en jeu et remettez-la dans sa réserve de départ", inf: "retirer 1 tuile Océan en jeu et la remettre dans sa réserve de départ" };
+  return n > 1 ? { imp: "Retirez " + n + " tuiles Océan en jeu et remettez-les dans la réserve de départ", inf: "retirer " + n + " tuiles Océan en jeu et les remettre dans la réserve de départ" }
+    : { imp: "Retirez 1 tuile Océan en jeu et remettez-la dans la réserve de départ", inf: "retirer 1 tuile Océan en jeu et la remettre dans la réserve de départ" };
 }
-// Point 664 : retrait imposé par l'effet de la carte (pas un coût d'action, qui reste au choix du joueur).
+// Point 703 (remplace la phrase du 664) : retrait imposé par l'effet de la carte (pas un coût d'action, qui reste au choix du joueur).
 function oceanRetireForce(n) {
-  return { imp: n > 1 ? "Vous devez retirer " + n + " tuiles Océan en jeu, remettez-les dans leur réserve de départ" : "Vous devez retirer 1 tuile Océan en jeu, remettez-la dans sa réserve de départ", inf: oceanRetire(n).inf };
+  return { imp: n > 1 ? "Retirez " + n + " tuiles Océan en jeu. Remettez-les dans la réserve de départ" : "Retirez 1 tuile Océan en jeu. Remettez-la dans la réserve de départ", inf: oceanRetire(n).inf };
 }
 function tilePlural(l) {
   var s = src(l);
@@ -290,7 +290,8 @@ function clauseBase0(l, nOverride) {
   if (c === "misc" && s === "chairman") return { imp: "Devenez Président", inf: "devenir Président" };
   if (c === "misc" && s === "party_leader") return { imp: "Devenez chef d’un parti", inf: "devenir chef d’un parti" };
   if (c === "misc" && s === "influence") { var inf0 = n + (n > 1 ? " influences" : " influence"); return { imp: "Gagnez " + inf0, inf: "gagner " + inf0 }; }
-  if (c === "misc" && s === "first_player") return { imp: "Devenez le premier joueur à la génération suivante", inf: "devenir le premier joueur à la génération suivante" };
+  if (c === "misc" && (s === "first_player" || s === "first_player_marker")) return { imp: "Devenez le premier joueur à la génération suivante", inf: "devenir le premier joueur à la génération suivante" };
+  if (c === "misc" && (s === "eye" || s === "arrow_black")) return null;   // points 704 et 705 : dessin seulement
   // Audit des textes 5.10 : un parti en gain = « placer 1 délégué dans le parti des Rouges ».
   if (c === "parties") { var dp = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dp + " dans " + partiNom(s), inf: "placer " + dp + " dans " + partiNom(s) }; }
   // Colonies (points 119 et 121).

@@ -388,11 +388,45 @@ E.removeVP = function () {
 // texte, "req" = Prérequis, "vp" = Points de victoire (rond « 1 PV par… »).
 var tagMode = "top";
 try { var tm0 = localStorage.getItem("tm_tagmode"); tagMode = tm0 === "body" || tm0 === "req" || tm0 === "vp" ? tm0 : "top"; } catch (e) { console.warn("[TM]", e); }
-E.setTagMode = function (m) {
+// Point 700 (30 décembre 2026) : un clic sur la carte (zone vide ou élément) choisit aussi la pastille : l'icône prise ensuite à gauche va au
+// même endroit. suivi = true : changement automatique, pas retenu ; une nouvelle carte, ou une autre carte ouverte, reprend la pastille
+// choisie à la main (E.modeChoisi).
+var modeMain = tagMode;
+E.setTagMode = function (m, suivi) {
   tagMode = m === "body" || m === "req" || m === "vp" ? m : "top";
-  try { localStorage.setItem("tm_tagmode", tagMode); } catch (e) { console.warn("[TM]", e); }
+  if (!suivi) { modeMain = tagMode; try { localStorage.setItem("tm_tagmode", tagMode); } catch (e) { console.warn("[TM]", e); } }
   document.querySelectorAll(".tag-mode-btn").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === tagMode); });
 };
+E.modeChoisi = function () { if (tagMode !== modeMain) E.setTagMode(modeMain, true); };
+// Pastille d'un élément ; "" = aucune (titre, coût, illustration, cadre, texte d'ambiance, élément libre) : la pastille ne change pas.
+function modeDuCalque(l) {
+  if (!l || l._pvLibre || l._reqLibre) return "";
+  if (isAst(l)) l = astTarget(l) || l;
+  var b = boxOf(l) || l, c = cat(l);
+  if (b._inReq || l.role === "req" || l === reqBoxLayer()) return "req";
+  if (b._inVP || c === "VPs") return "vp";
+  if (l.type === "text") { var r = roles(), id = idOf(l); return id === r.description || id === r.effect || id === r.effect2 || l._hzP ? "body" : ""; }
+  if (c === "tags" && (vertical() ? topTagsExcept(null).indexOf(l) >= 0 : !hzItem(l))) return "top";
+  return b.type === "production" || (l.type === "block" && BODY_CATS[c]) ? "body" : "";
+}
+// Pastille d'un endroit vide de la carte : la zone de texte s'arrête à l'illustration et au titre.
+function modeDuVide(x, y) {
+  if (inTagZone(x, y)) return "top";
+  if (!vertical()) return E.hzZone ? "body" : "";
+  var z = zoneAtPoint(x, y), bt = BLUE_TOP[E.templateName()], base = aLayers.dragdropdiv0;
+  if (z.k === "req" || z.k === "vp") return z.k;
+  return z.k === "row" || (bt && y >= bt[0] - 10 && y <= bt[1]) || (y >= bodyTop() && base && y <= base.height) ? "body" : "";
+}
+(function () {
+  var cv = document.getElementById("cmcanvas"), bas = null; if (!cv) return;
+  cv.addEventListener("mousedown", function (e) { bas = { x: e.clientX, y: e.clientY }; }, true);
+  // « click » arrive après le relâchement : la sélection et la zone active sont à jour. Un glisser ne compte pas.
+  cv.addEventListener("click", function (e) {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || !bas || Math.abs(e.clientX - bas.x) + Math.abs(e.clientY - bas.y) > 4 || groupSelection.length > 1) return;
+    var p = getMousePos(e), l = selectedLayerId ? L(selectedLayerId) : null, m = l ? modeDuCalque(l) : modeDuVide(p.x, p.y);
+    if (m && m !== tagMode) E.setTagMode(m, true);
+  }, false);
+})();
 function freeTagSlot(exceptId) {
   for (var k = 0; k < TAG_SLOTS.length; k++) {
     var s = TAG_SLOTS[k], used = false;
@@ -526,7 +560,7 @@ function reqDefaultText(box, icons) {
   return isMax ? "max" : "";
 }
 // Hauteur des icônes dans la case (proportions du jeu officiel : un badge 30 px, une tuile ou un paramètre 34 px).
-var DIVERS_REQ = { red_cross: 1, shield: 1, checkmark: 1, circle_checkmark: 1, swap_arrows: 1 };
+var DIVERS_REQ = { red_cross: 1, shield: 1, checkmark: 1, circle_checkmark: 1, swap_arrows: 1, eye: 1 };
 function reqHF(l) {
   if (l.type === "production") return 0.85;
   var c = cat(l), s = src(l);
