@@ -407,6 +407,7 @@ E.autoDescription = function (id, silent) {
   // Texte automatique : version complète, et version courte sans les précisions facultatives (point 18).
   var auto = d._autoText !== undefined && d.data === d._autoText, full = auto && d._autoFull ? d._autoFull : d.data;
   var short = auto && d._autoShort && d._autoShort !== full ? d._autoShort : null;
+  if (d._sautsMain) { full = d.data; short = null; }   // point 711 : jamais la version sans ses retours à la ligne
   function setTxt(t) { d.data = t; if (auto) d._autoText = t; }
   var obsIds = obstacleIds([id]);
   var icons = bodyIconIds().filter(function (i) { return L(i).type !== "production"; });

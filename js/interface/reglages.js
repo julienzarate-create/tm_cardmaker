@@ -7,13 +7,14 @@ function openSettings() {
   document.getElementById('settings-overlay').classList.remove('hidden');
   var cb = document.getElementById('cb-expert'); if (cb) cb.checked = modeExpert();
   majBoutonExpertReglages();
+  if (window.TMOptim) TMOptim.majMode();
   rangerReglages();
 }
 // Point 221 : sections toujours dans le même ordre, de la plus utile à la plus rare
 // (certaines sont ajoutées par d'autres fichiers : clés et dépenses par aide-ecriture.js, journal par journal.js).
 function rangerReglages() {
   var host = document.getElementById('stab-params'); if (!host) return;
-  ['reglages-affichage', 'optim-section', 'regles-section', 'polices-section', 'keys-section', 'depenses-section', 'memoire-section', 'reglages-enregistrement', 'journal-section'].forEach(function (id) {
+  ['reglages-affichage', 'regles-section', 'polices-section', 'keys-section', 'depenses-section', 'memoire-section', 'reglages-enregistrement', 'journal-section'].forEach(function (id) {
     var el = document.getElementById(id); if (el) host.appendChild(el);
   });
 }
@@ -27,9 +28,11 @@ document.getElementById('settings-overlay').addEventListener('click', function(e
 
 function switchSettingsTab(tab) {
   document.getElementById('stab-params').style.display = tab === 'params' ? '' : 'none';
+  document.getElementById('stab-optim').style.display = tab === 'optim' ? '' : 'none';   // point 712
   document.getElementById('stab-help').style.display = tab === 'help' ? '' : 'none';
   document.getElementById('stab-tos').style.display = tab === 'tos' ? '' : 'none';
   document.getElementById('tab-params').classList.toggle('active', tab === 'params');
+  document.getElementById('tab-optim').classList.toggle('active', tab === 'optim');
   document.getElementById('tab-help').classList.toggle('active', tab === 'help');
   document.getElementById('tab-tos').classList.toggle('active', tab === 'tos');
 }

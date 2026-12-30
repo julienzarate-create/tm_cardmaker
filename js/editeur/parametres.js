@@ -9,11 +9,17 @@ var arAlt = {
   sheight: ["swidth",  "slar"]
 };
 
-// Point 263 : retours à la ligne tapés à la main (calque._sautsMain, facultatif) : « Optimiser la place » et la remise en place du
-// texte d'ambiance les gardent ; ils n'effacent que ceux qu'ils ont ajoutés eux-mêmes.
+// Points 263 et 711 : retours à la ligne tapés à la main (calque._sautsMain, facultatif) : ils restent quoi qu'il arrive au texte (icône
+// déplacée, cadre redimensionné, « Optimiser la place », enregistrement). Le site n'efface que ceux qu'il a ajoutés lui-même.
+// Un retour ajouté, déplacé ou retiré compte (avant, seul leur NOMBRE était regardé) : la partie du texte qui change en contient un.
 function noterSauts(layer, avant, apres) {
-  function coupes(s) { return String(s == null ? "" : s).split("\n").length; }
-  if (coupes(apres) === 1) delete layer._sautsMain; else if (coupes(apres) !== coupes(avant)) layer._sautsMain = true;
+  avant = String(avant == null ? "" : avant); apres = String(apres == null ? "" : apres);
+  var n = Math.min(avant.length, apres.length), i = 0, j = 0;
+  while (i < n && avant[i] === apres[i]) i++;
+  while (j < n - i && avant[avant.length - 1 - j] === apres[apres.length - 1 - j]) j++;
+  if ((avant.slice(i, avant.length - j) + apres.slice(i, apres.length - j)).indexOf("\n") < 0) return;
+  // Plus aucun retour : si c'étaient les siens, le texte redevient libre ; si c'étaient ceux du site, il ne les remet pas.
+  if (apres.indexOf("\n") < 0 && layer._sautsMain) delete layer._sautsMain; else layer._sautsMain = true;
 }
 function updateValue(th) {
   var layer = th.parentNode.parentNode.parentNode.parentNode;

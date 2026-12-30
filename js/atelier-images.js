@@ -881,6 +881,24 @@
       return editer(a.keyOai(), it, REPARTIR + LISIBLE + (st ? 'Art style: ' + st + '. ' : '') + regles(), { q: q });
     });
   }
+  // ---------- Point 712 : mode « Fidèle à l'original » de l'optimisation ----------
+  // L'illustration d'origine redessinée en mieux, sans rien changer à ce qu'elle montre. cadrage = { regles, taille, fenetre } de SA carte
+  // (elle peut se préparer pendant qu'une autre est affichée). L'image part au format de la fenêtre, coupée autour du sujet s'il est connu.
+  // Les règles habituelles de composition n'y sont pas : elles feraient changer la scène.
+  var EMBELLIR = 'Repaint this exact card illustration as a cleaner, sharper and more beautiful version of itself. Someone who knows the original must recognise it immediately, as if the same artist had been given more time. ' +
+    'Keep the same subject, the same pose, the same viewpoint, the same composition and framing, the same setting, the same colours and the same art style. Do not add, remove, replace or move any element. ' +
+    'Improve only the execution: crisp details on the main subject, clean lines, richer light and depth, natural textures; remove blur, noise, print dots, scan or compression artefacts, and any leftover of a card frame, icon or text along the edges. ' +
+    'Fill the whole image edge to edge: no border, no frame, no added text, letters or numbers.';
+  function embellir(o, cadrage, q) {
+    var t = String(cadrage.taille).split('x'), w = Number(t[0]), h = Number(t[1]);
+    return charger(o.url).then(function (im) {
+      var iw = im.naturalWidth, ih = im.naturalHeight, k = Math.max(w / iw, h / ih), dw = iw * k, dh = ih * k, s = Array.isArray(o.sujet) ? o.sujet : null;
+      function bord(cadre, taille, a, b) { return Math.max(cadre - taille, Math.min(0, cadre / 2 - (s ? (a + b) / 2 : 0.5) * taille)); }
+      var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h; x.imageSmoothingQuality = 'high';
+      x.drawImage(im, bord(w, dw, s && s[0], s && s[2]), bord(h, dh, s && s[1], s && s[3]), dw, dh);
+      return canBlob(c);
+    }).then(function (blob) { return editer(A().keyOai(), o, EMBELLIR, { image: blob, taille: cadrage.taille, q: q }); });
+  }
   // La composition change : ni le cadrage, ni la place du sujet, ni la lumière réglés sur le brouillon ne valent pour la nouvelle image.
   function ficheFinie(base) { return { fr: base.fr || '', prompt: base.prompt, style: base.style, styles: base.styles, nomStyle: base.nomStyle }; }
   function affiner(q) {
@@ -1709,6 +1727,6 @@
   // Point 159 (habillage 10) : « Peaufiner » du calque d'une image de la carte.
   function ouvrirCouche(id) { open({ couche: id }); }
   window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer, croquer: croquer,
-    remplir: remplir, remplirCarte: remplirCarte, retoucherCarte: retoucherCarte, affiner: affiner, affinerCarte: affinerCarte, affinerHtml: affinerHtml, finir: finir, noterCadrage: noterCadrage, agrandirEntiere: agrandirEntiere, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
+    remplir: remplir, remplirCarte: remplirCarte, retoucherCarte: retoucherCarte, affiner: affiner, affinerCarte: affinerCarte, affinerHtml: affinerHtml, finir: finir, noterCadrage: noterCadrage, agrandirEntiere: agrandirEntiere, embellir: embellir, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

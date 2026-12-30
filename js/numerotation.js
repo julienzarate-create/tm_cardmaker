@@ -3,6 +3,8 @@
 //    (dans la sauvegarde automatique et dans le fichier RAW, en tête : { _jz:1, v, serie, num }).
 //  - La petite case en haut à droite de la zone de texte grise affiche le numéro : le numéro seul : série d'UNE lettre → « 07 »,
 //    série en MOT (ou vide) → « 001 ». Gris foncé #353535, police Prototype.
+//    Point 709 (30 décembre 2026) : une lettre tapée devant le numéro (« X71 », cartes promo) s'affiche dans la case, pour cette carte
+//    seulement : champ facultatif numLettre de la tête ; num reste un nombre (tri, anciens RAW). Les noms de fichiers ne changent pas.
 //  - Nom des fichiers (audit D2) : CARTE_ (image) ou RAW_ (projet) + série et numéro + _ + titre en CamelCase sans accents
 //    (CARTE_B07_VapeurDeSousCroute, RAW_B07_VapeurDeSousCroute). Anciens noms (CardB07_…) toujours lus.
 //  - Numéro suivant proposé tout seul pour une nouvelle carte (+1), seulement si un fichier (RAW ou image) a été
@@ -33,7 +35,7 @@
 
   // ---------- Carte en cours ----------
   // auto = numéro proposé tout seul (jamais enregistré, jamais tapé à la main, pas lu dans un fichier).
-  var carte = { serie: '', num: null, auto: false, enregistre: false };
+  var carte = { serie: '', num: null, lettre: '', auto: false, enregistre: false };
 
   function nettoieSerie(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20); }
   function lettre(s) { return /^[A-Za-z]$/.test(s); }
@@ -44,10 +46,16 @@
     while (n.length < w) n = '0' + n;
     return n;
   }
-  // Texte de la petite case : le numéro seul, « 07 » ou « 001 » (point 561 : plus de lettre ; les noms de fichiers la gardent).
+  // Point 709 : « X71 » → X ; « 71 », « AB71 » → rien (une seule lettre).
+  function lettreDe(v) { var m = /^\s*([A-Za-z])[\s_-]*\d/.exec(String(v == null ? '' : v)); return m ? m[1].toUpperCase() : ''; }
+  function lettreTete(v) { return typeof v === 'string' && lettre(v) ? v.toUpperCase() : ''; }
+  function avecLettre(l, num) { return l + numTexte(l, num); }
+  // Numéro montré dans la bande et dans « Mes cartes » : celui de la case quand il a sa lettre, sinon série + numéro.
+  function codeVu(rec) { var l = lettreTete(rec.numLettre); return l && typeof rec.num === 'number' ? avecLettre(l, rec.num) : codePour(rec.serie, rec.num); }
+  // Texte de la petite case : le numéro seul, « 07 » ou « 001 » (point 561 : plus de lettre de série ; les noms de fichiers la gardent).
   function caseTexte() {
     if (carte.num === null) return '';
-    return numTexte(carte.serie, carte.num);
+    return carte.lettre ? avecLettre(carte.lettre, carte.num) : numTexte(carte.serie, carte.num);
   }
 
   // Titre → « VapeurDeSousCroute » (sans accents, espaces ni caractères interdits).
@@ -94,7 +102,7 @@
   // sans nouvelle carte (démarrage, reprise automatique) propose le numéro sans le réserver.
   function nouvelleCarte(reserver) {
     var c = lireCompteurs();
-    carte.serie = c.serie;
+    carte.serie = c.serie; carte.lettre = '';
     carte.enregistre = false;
     // Numérotation active seulement quand une série a été choisie (ou un numéro tapé sans série et enregistré).
     if (c.serie || (c.prochain[''] !== undefined && !c.horsSerie)) { carte.num = c.prochain[c.serie] || 1; carte.auto = true; }
@@ -120,8 +128,8 @@
   // Tête d'une sauvegarde ({_jz:1, v, serie, num}) ; nomFichier = nom du RAW ouvert (sinon reprise automatique).
   function depuisSauvegarde(tete, nomFichierOuvert) {
     tete = tete || {};
-    carte.enregistre = false; carte.auto = false;
-    if (typeof tete.num === 'number' && isFinite(tete.num)) { carte.serie = nettoieSerie(tete.serie); carte.num = tete.num; }
+    carte.enregistre = false; carte.auto = false; carte.lettre = '';
+    if (typeof tete.num === 'number' && isFinite(tete.num)) { carte.serie = nettoieSerie(tete.serie); carte.num = tete.num; carte.lettre = lettreTete(tete.numLettre); }
     else {
       var d = nomFichierOuvert ? depuisNom(nomFichierOuvert) : null;
       if (d) { carte.serie = nettoieSerie(d.serie); carte.num = d.num; }
@@ -135,6 +143,7 @@
     var o = {};
     if (carte.serie) o.serie = carte.serie;
     if (carte.num !== null) o.num = carte.num;
+    if (carte.num !== null && carte.lettre) o.numLettre = carte.lettre;
     return o;
   }
   // Un fichier (RAW ou image) a été enregistré pour la carte en cours : la carte suivante prendra le numéro d'après.
@@ -153,7 +162,7 @@
   function majChamps() {
     var s = $('num-serie'), n = $('num-numero'), v = $('num-verrou'), a = $('num-apercu');
     if (s && document.activeElement !== s) s.value = carte.serie;
-    if (n && document.activeElement !== n) n.value = carte.num === null ? '' : String(carte.num);
+    if (n && document.activeElement !== n) n.value = carte.num === null ? '' : carte.lettre + carte.num;
     if (n) n.readOnly = verrou;
     var nc = $('num-nom'), te = nc ? titreEcrit() : '';
     if (nc && document.activeElement !== nc) {
@@ -174,7 +183,7 @@
     var s = nettoieSerie(v);
     if (s === carte.serie) return;
     var c = lireCompteurs();
-    carte.serie = s;
+    carte.serie = s; carte.lettre = '';
     // Nouvelle série = 001 (ou B01) ; une série déjà utilisée reprend à son numéro suivant.
     carte.num = c.prochain[s] || 1; carte.auto = true; carte.enregistre = false;
     c.serie = s; if (c.prochain[s] === undefined) c.prochain[s] = carte.num;
@@ -195,7 +204,7 @@
   function quitterSerie() {
     var c = lireCompteurs();
     c.serie = ''; c.horsSerie = true; ecrireCompteurs(c);
-    carte.serie = ''; carte.num = null; carte.auto = false; carte.enregistre = false;
+    carte.serie = ''; carte.num = null; carte.lettre = ''; carte.auto = false; carte.enregistre = false;
     redessiner();
   }
   // Points 92 et 113 (habillage 6) : prochain numéro d'une série = dernier numéro + 1 (après une suppression ou une
@@ -214,7 +223,7 @@
   }
   function changeNumero(v) {
     var n = parseInt(String(v).replace(/\D/g, ''), 10);
-    carte.num = isFinite(n) ? n : null; carte.auto = false;
+    carte.num = isFinite(n) ? n : null; carte.lettre = carte.num === null ? '' : lettreDe(v); carte.auto = false;
     if (carte.num !== null) { var c = lireCompteurs(); if (c.prochain[carte.serie] === undefined) { c.prochain[carte.serie] = carte.num; ecrireCompteurs(c); } }
     redessiner();
   }
@@ -222,7 +231,7 @@
     var sf = $('sf'); if (!sf || $('num-bloc')) return;
     var d = document.createElement('div'); d.id = 'num-bloc';
     d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B : numéro à 2 chiffres, « 07 ») ou un mot (3 chiffres, « 001 »). La case de la carte affiche le numéro seul ; la série reste dans le nom des fichiers">' +
-      '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" inputmode="numeric" maxlength="4" readonly autocomplete="off"><button type="button" id="num-verrou">🔒</button></div>' +
+      '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" maxlength="5" readonly autocomplete="off" spellcheck="false" title="Un numéro (210), ou une lettre et un numéro (X71) : la case de la carte affiche ce que tu tapes, pour cette carte seulement"><button type="button" id="num-verrou">🔒</button></div>' +
       '<div class="num-apercu" id="num-apercu"></div>' +
       '<div class="num-ligne-nom"><label for="num-nom">Nom de la carte (bande et fichiers)</label><input id="num-nom" type="text" maxlength="80" placeholder="Titre en image ? Écris le nom ici" autocomplete="off" spellcheck="false"></div>' +
       // Point 134 (habillage 9) : « Valider la carte » est ici, au-dessus des exports (plus dans la bande du haut).
@@ -440,8 +449,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.TMNum = { titre: titre, nomDonne: nomDonne, nouvelleCarte: nouvelleCarte, reserve: reserve, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
-    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie, fixerProchain: fixerProchain, auMoins: auMoins,
-    etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
+    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, codeVu: codeVu, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie, fixerProchain: fixerProchain, auMoins: auMoins,
+    etat: function () { var o = { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; if (carte.lettre) o.numLettre = carte.lettre; return o; },
     disque: { possible: possible, lire: dossierGarde, garder: garderDossier, permission: permission, ecrire: ecrire },
     activerOption: activerOption, majChamps: majChamps, cheminTexte: cheminTexte };
 })();

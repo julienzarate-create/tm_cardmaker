@@ -1,0 +1,13 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "conservee": true,
+  "dit": [
+   "OpenAI n’a pas voulu redessiner cette image : c’est l’originale.",
+   "Image conservée"
+  ],
+  "erreur": null,
+  "fidele": false,
+  "titreGarde": true
+ }
+}

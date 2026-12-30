@@ -165,7 +165,7 @@ var TMClarte = (function () {
       .sort(function (a, b) { return a.l.y - b.l.y; }).map(function (o) { return o.id; });
     return { effets: effets, desc: (e.roles() || {}).description || null };
   }
-  function poserTexte(l, txt) { l.data = txt; delete l._autoText; delete l._autoFull; delete l._autoShort; }
+  function poserTexte(l, txt) { l.data = TMErgo.avecSauts(l, txt); delete l._autoText; delete l._autoFull; delete l._autoShort; }
   function mettreSurCarte(m) {
     var t = ST[m].texte; if (!t || !carteEnCours()) return false;
     if (!poserTextes(t)) return false;
