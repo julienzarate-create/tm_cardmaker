@@ -2,14 +2,14 @@
  "erreursJs": [],
  "resultat": {
   "aggrave": [
-   "✕ | Information | Cette carte a été créée parce qu’il manquait le badge Espace, une carte bleue, un coût de 6 M€, cet effet : une action à la série. | Ton changement éloigne la série de l’équilibre : | • Badge Plante : il y en a trop | Je ne te le conseille pas, mais tu peux le garder (Ctrl+Z pour revenir en arrière). | OK"
+   "✕ | Information | Cette carte a été créée parce qu’il manquait le badge Espace, une carte bleue, un coût de 6 M€, cet effet : une action qui pose des microbes à la série. | Ton changement éloigne la série de l’équilibre : | • Badge Plante : il y en a trop | Je ne te le conseille pas, mais tu peux le garder (Ctrl+Z pour revenir en arrière). | OK"
   ],
   "ancienne": [
    "cache",
    []
   ],
   "bandeau": [
-   "Carte créée pour la série | Il manquait le badge Espace, une carte bleue, un coût de 6 M€, cet effet : une action. | Afficher les messages d’alerte"
+   "Carte créée pour la série | Il manquait le badge Espace, une carte bleue, un coût de 6 M€, cet effet : une action qui pose des microbes. | Afficher les messages d’alerte"
   ],
   "masque": [
    [

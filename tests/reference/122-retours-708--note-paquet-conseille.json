@@ -1,0 +1,31 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "exemple": {
+   "dispo": 334,
+   "n": 137,
+   "note": 6.5,
+   "part": 11.9,
+   "prises": 137,
+   "serie": "V",
+   "taille": 30,
+   "total": 167
+  },
+  "pasAssez": {
+   "dispo": 50,
+   "n": 137,
+   "note": 0,
+   "part": 11.9,
+   "prises": 50,
+   "serie": "V",
+   "taille": 30,
+   "total": 80
+  },
+  "sansSerieVenus": {
+   "manque": 46,
+   "part": 11.9,
+   "serie": "A"
+  },
+  "stable": true
+ }
+}

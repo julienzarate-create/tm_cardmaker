@@ -60,3 +60,4 @@ Règle permanente : **un témoin de plus à chaque lot** qui touche aux sauvegar
 - le CSV : seulement les textes des cartes (production, pioche, attaques, PV), absents du tableur.
 
 L'outil écrit les quatre références (mode strict) et les 32 combinaisons d'extensions (fourchettes). `VOIR=1` et `DETAIL=1` montrent les détails.
+`LUES=tests/fichiers/cartes-officielles-lues.json` refait aussi les cartes officielles qui servent aux essais de la note (scénario 122).

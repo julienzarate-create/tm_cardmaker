@@ -120,6 +120,12 @@ const MAIN = {
 };
 const NOUVELLES = ['Turmoil', 'Prélude 2', 'Promo'];
 function features(r) { const c = lire(r), m = MAIN[cleCarte(r.extension, r['nom EN'])]; if (NOUVELLES.indexOf(r.extension) >= 0) c.pioche = !!(c.pi.jeu || c.pi.action || c.pi.effet); if (m) m(c); return c; }
+// Point 708 : « Ajoutez 2 microbes à une AUTRE carte » compte aussi (Azote importé, Astéroïde d'ammoniac…), comme sur une carte du site : la liste des éléments ne le disait pas.
+function poseDe(x, r) {
+  const p = x.filter((k) => /^res_/.test(k)), t = String(r['effet FR'] || '').toLowerCase();
+  [['microbe', 'microbes?'], ['animal', 'anima(?:l|ux)'], ['floater', 'flotteurs?']].forEach(([k, m]) => { if (p.indexOf('res_' + k) < 0 && new RegExp('ajoute[rz][^.•|]*?(?:\\d|un|x) ' + m + '(?![a-zà-ÿ])').test(t)) p.push('res_' + k); });
+  return p;
+}
 function lire(r) {
   const c = OFF[cle(r['nom EN'])] || null, x = (c && c.x) || [], j = auJeu(r, c);
   const tags = liste(r.badges).map((s) => TAG_FR[s]).filter(Boolean);
@@ -155,12 +161,16 @@ function lire(r) {
   const pvPar = !pvv ? '' : pvv.resourcesHere ? 'ressource' : pvv.tag ? 'badge' : /cities|colonies|oceans|greeneries/.test(r.pvVar) ? 'tuile' : 'autre';
   const taux = pvPar ? (pvv.each || 1) / (pvv.per || 1) : 0, pvFixe = r.pvFixe;
   // Point 616 : Colonies : la carte fait gagner une flotte marchande, commercer gratuitement (corrigé à la main plus haut), placer une colonie.
+  // Point 708 : Turmoil : prérequis de parti, de chef de parti ou de président ; carte qui parle de délégués ou d'influence. PV par badge Jovien.
+  // Comme sur le site (js/serie-conseils.js, texteUtile) : la phrase du prérequis (« … ou que vous ayez 2 délégués dans ce parti ») n'est pas un effet.
+  const tx = (r['effet EN'] + '. ' + r['effet FR']).split(/[.|]\s*/).filter((s) => !/^\(?\s*(requires|nécessite)/i.test(s)).join('. '), tu = { parti: req === 'turmoil' ? 1 : 0, action: /delegate|délégué|influence|\bpart(y|ies)\b|\bpartis?\b|chairman|président/i.test(tx) ? 1 : 0 };
+  const pvJov = !!pvv && /jov/i.test(pvv.tag || '');
   const co = { flotte: /gain \d+ trade fleet/i.test(r['effet EN']) ? 1 : 0, commerce: 0, colonie: /place (a|1) colony/i.test(r['effet EN']) ? 1 : 0 };
-  return { co, tags, reqSci, reqPar, reqMoment, pvPar, pvTotal: pvFixe + (pvPar ? taux * EST[pvPar] : 0), cout: r.cout, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
+  return { co, tu, pvJov, tags, reqSci, reqPar, reqMoment, pvPar, pvTotal: pvFixe + (pvPar ? taux * EST[pvPar] : 0), cout: r.cout, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
     crans: j.temperature + j.oxygene + j.ocean + j.venus,
     prod: ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'].filter((k) => x.indexOf('prod_' + k) >= 0),
     pioche: x.indexOf('card') >= 0 || /\bdraw\b/i.test(String(r['effet EN'] || '')), action: x.indexOf('eng_action') >= 0,
-    pose: x.filter((k) => /^res_/.test(k)), prodAutres: /decrease any [^.]*production|-\d any [^.]*production|and any [^.]*production/i.test(String(r['effet EN'] || '')),
+    pose: poseDe(x, r), prodAutres: /decrease any [^.]*production|-\d any [^.]*production|and any [^.]*production/i.test(String(r['effet EN'] || '')),
     speciale: x.indexOf('special_tile') >= 0, pvFixe, net: prodNette(r), pi: PIOCHE[cle(r['nom EN'])] || {} };
 }
 // Points 391, 393 et 396 : coût moyen par badge et production nette par carte : TOUTES les boîtes de référence de Julien, sans « Ère des corporations »,
@@ -189,7 +199,7 @@ function boites(L) {
   o.energie = { donnee: m3(L.reduce((s, c) => s + Math.max(0, c.net.energy || 0), 0) / n), consommee: m3(L.reduce((s, c) => s + Math.max(0, -(c.net.energy || 0)), 0) / n) };
   return o;
 }
-function calculer(L) {
+function calculer(L, avecT) {
   const n = L.length;
   const couts = L.map((c) => c.cout);
   const cnt = (fn) => L.filter(fn).length;
@@ -223,6 +233,8 @@ function calculer(L) {
     tuiles: { ville: pc(cnt((c) => c.j.ville > 0), n), speciale: pc(cnt((c) => c.speciale), n), foret: pc(cnt((c) => c.j.foret > 0), n) } };
   // Point 616 : null sans l'extension Colonies : ces combinaisons ne disent rien de ces trois statistiques.
   const avecCo = L.some((c) => c.co.colonie); o.colonies = {}; ['flotte', 'commerce', 'colonie'].forEach((k) => { o.colonies[k] = avecCo ? pc(cnt((c) => c.co[k]), n) : null; });
+  // Point 708 : null sans l'extension Turmoil (Prélude 2 a quelques prérequis de parti : seuls, ils ne disent rien d'une partie avec Turmoil).
+  o.turmoil = {}; ['parti', 'action'].forEach((k) => { o.turmoil[k] = avecT ? pc(cnt((c) => c.tu[k]), n) : null; }); o.pvJovien = pc(cnt((c) => c.pvJov), n);
   function reqD(est) { const L1 = ['temperature', 'oxygene', 'ocean', 'venus', 'badge'], o = { par: {}, moment: {} }; L1.forEach((t) => { o.par[t] = pc(cnt((c) => est(c) && c.reqPar === t), n); }); ['debut', 'milieu', 'fin'].forEach((t) => { o.moment[t] = pc(cnt((c) => est(c) && c.reqMoment === t), n); }); return o; }
   function r3(v) { return Math.round(v * 1000) / 1000; }
   function par(k, l) { return r3(l.reduce((s, c) => s + c.j[k], 0) / n); }
@@ -241,8 +253,11 @@ const combos = { cles: [], valeurs: {} };
 function aplatir(o, chemin, fn) { Object.keys(o).forEach((k) => { const c = chemin ? chemin + '/' + k : k; if (o[k] && typeof o[k] === 'object') aplatir(o[k], c, fn); else fn(c, o[k]); }); }
 const MIN_BOITES = 40;   // coût et production par badge : trop peu de cartes sans le jeu de base, il est alors compté quand même
 ['', 'b', 'e', 'be'].forEach((sans) => { for (let m = 0; m < 1 << LETTRES.length; m++) {
-  const l = LETTRES.filter((x, i) => m & (1 << i)), sb = sans.indexOf('b') >= 0, o = calculer(cartesDe(l, sans.indexOf('e') >= 0, sb)), v = [], B = cartesDe(l, true, sb);
+  const l = LETTRES.filter((x, i) => m & (1 << i)), sb = sans.indexOf('b') >= 0, o = calculer(cartesDe(l, sans.indexOf('e') >= 0, sb), l.indexOf('T') >= 0), v = [], B = cartesDe(l, true, sb);
   o.boites = boites(B.length < MIN_BOITES ? cartesDe(l, true) : B);
+  // Point 708 : les mêmes nombres AVEC l'Ère des corporations quand elle est cochée : la fourchette couvre les deux, sinon les boîtes officielles seules
+  // paraîtraient déséquilibrées (4 % de prérequis Science avec l'Ère, 2 % sans).
+  const BE = cartesDe(l, sans.indexOf('e') >= 0, sb); o.boitesEre = boites(BE.length < MIN_BOITES ? cartesDe(l, sans.indexOf('e') >= 0) : BE);
   aplatir(o, '', (c, x) => { if (!combos.valeurs['']) combos.cles.push(c); else if (combos.cles[v.length] !== c) throw new Error('ordre des nombres : ' + c); v.push(x); });
   combos.valeurs[l.join('') + sans] = v;
 } });
@@ -259,3 +274,8 @@ const js = '// FICHIER FABRIQUÉ par tests/outils/reference-serie.js (ne pas mod
 fs.writeFileSync(path.join(__dirname, '../../equilibrage/reference-serie.js'), js);
 console.log('equilibrage/reference-serie.js écrit.');
 Object.keys(out).forEach((k) => console.log(k, out[k].n, JSON.stringify(out[k].cout), JSON.stringify(out[k].badges)));
+// Point 708 : LUES=chemin : les cartes officielles telles que l'analyse lit une carte du site (essais de la note, tests/fichiers/cartes-officielles-lues.json).
+if (process.env.LUES) fs.writeFileSync(process.env.LUES, '[\n' + CARTES.map(({ r, c }) => JSON.stringify({ boite: r.extension, origine: r.origine || undefined, titre: r['nom EN'], kind: { vert: 'automated', bleu: 'active', rouge: 'event' }[c.couleur], tags: c.tags, cout: c.cout, f: c.f,
+  req: c.req, reqPar: c.reqPar, reqMoment: c.reqMoment, reqSci: c.reqSci, params: { temperature: c.j.temperature, oxygene: c.j.oxygene, ocean: c.j.ocean, venus: c.j.venus }, retire: Object.keys(c.j.retire), retireQ: c.j.retire, retireProd: c.prodAutres,
+  prodRes: c.prod, prodNet: c.net, gains: Object.keys(c.j.gains), pioche: !!c.pioche, piocheAction: !!c.pi.action, piocheN: c.pi.jeu || 0, action: !!c.action, pose: c.pose.map((x) => x.replace('res_', '')), pvFixe: c.pvFixe, pvPar: c.pvPar, pvTaux: c.pvPar ? (JSON.parse(r.pvVar).each || 1) / (JSON.parse(r.pvVar).per || 1) : 0, pvK: c.pvK, pvJovien: c.pvJov,
+  ville: c.j.ville > 0, speciale: c.speciale, foret: c.j.foret > 0, flotte: !!c.co.flotte, commerce: !!c.co.commerce, colonie: !!c.co.colonie, parti: !!c.tu.parti, politique: !!c.tu.action, horsBareme: ['carte officielle'], textes: { req: r.req, effet: r['effet FR'] } })).join(',\n') + '\n]\n');

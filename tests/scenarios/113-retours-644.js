@@ -46,8 +46,8 @@ module.exports = [
     await page.evaluate(() => { localStorage.removeItem('tm_serie_ecartees'); TMSerie.etat().coches = {}; TMSerie.choisirFourchette('VCTDP'); }); await page.check('[data-sr-coche="creer:b:space"]'); await page.waitForTimeout(200); const a = await lire();
     const id = await page.evaluate(() => { const b = document.querySelector('.sr-reste-l'); b.querySelector('[data-sr-accepte]').click(); return b.getAttribute('data-sr-reste'); }); await page.waitForTimeout(300); const b = await lire();
     out.ignorer = { id, avant: a.si, apres: b.si, encoreLa: await page.evaluate(i => !!document.querySelector('[data-sr-reste="' + i + '"]'), id), ecartees: await texte(page, '.sr-ecartees summary') };
-    // Sans solution proposée (coût moyen d'un badge) : même bouton, rangé avec les solutions écartées.
-    await page.evaluate(() => document.querySelector('[data-sr-accepte="cb:microbe"]').click()); await page.waitForTimeout(300); out.sansSolution = await page.evaluate(() => [!!document.querySelector('[data-sr-reste="cb:microbe"]'), document.querySelector('.sr-ecartees').textContent]);
+    // Sans solution proposée (708 : la première ligne sans bouton « Corriger » ou « Créer ») : même bouton, rangé avec les solutions écartées.
+    const seule = await page.evaluate(() => { const l = [...document.querySelectorAll('.sr-reste-l')].find(x => !x.querySelector('[data-sr-aussi]')); l.querySelector('[data-sr-accepte]').click(); return l.getAttribute('data-sr-reste'); }); await page.waitForTimeout(300); out.sansSolution = await page.evaluate(i => [i, !!document.querySelector('[data-sr-reste="' + i + '"]'), document.querySelector('.sr-ecartees').textContent], seule);
     await page.evaluate(() => { document.querySelector('.sr-ecartees').open = true; }); await page.waitForTimeout(100); await page.evaluate(() => document.querySelector('[data-sr-oui]').click()); await page.waitForTimeout(200); out.remise = await page.evaluate(i => !!document.querySelector('[data-sr-reste="' + i + '"]'), id);
     return out;
   } },

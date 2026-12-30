@@ -1,0 +1,79 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "boites": {
+   "C": 10,
+   "T": 10,
+   "V": 10,
+   "VC": 10,
+   "VCT": 10,
+   "VCTDP": 10,
+   "base": 10
+  },
+  "desequilibres": {
+   "que des cartes chères": [
+    0,
+    "pas jouable",
+    "Trop de badges Jovien, trop de badges Espace"
+   ],
+   "sans badge Espace": [
+    1.4,
+    "pas jouable",
+    "Pas assez de badges Espace"
+   ],
+   "sans cartes rouges": [
+    2,
+    "pas jouable",
+    "Pas assez de cartes rouges"
+   ],
+   "sans température": [
+    4,
+    "pas jouable",
+    "Pas assez de cartes qui montent la température"
+   ],
+   "trop de Science": [
+    4,
+    "pas jouable",
+    "Trop de badges Science"
+   ]
+  },
+  "tirages": {
+   "V 120": {
+    "mediane": 10,
+    "sousSept": "0 sur 40"
+   },
+   "V 200": {
+    "mediane": 10,
+    "sousSept": "0 sur 40"
+   },
+   "V 72": {
+    "mediane": 9.6,
+    "sousSept": "3 sur 40"
+   },
+   "VCT 120": {
+    "mediane": 9.9,
+    "sousSept": "1 sur 40"
+   },
+   "VCT 200": {
+    "mediane": 10,
+    "sousSept": "0 sur 40"
+   },
+   "VCT 72": {
+    "mediane": 8.9,
+    "sousSept": "8 sur 40"
+   },
+   "base 120": {
+    "mediane": 10,
+    "sousSept": "0 sur 40"
+   },
+   "base 200": {
+    "mediane": 10,
+    "sousSept": "0 sur 40"
+   },
+   "base 72": {
+    "mediane": 9.2,
+    "sousSept": "3 sur 40"
+   }
+  }
+ }
+}

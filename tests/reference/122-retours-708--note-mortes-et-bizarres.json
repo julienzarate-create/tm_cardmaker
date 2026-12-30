@@ -1,0 +1,53 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avecColonies": 3,
+  "bizarres": [
+   "0.27",
+   "0.54",
+   "1.57",
+   "2.00"
+  ],
+  "officielles": {
+   "bizarres": 23,
+   "exemples": [
+    "Interplanetary Colony Ship : Son seul effet ne sert à rien sans Colonies",
+    "Market Manipulation : Son seul effet ne sert à rien sans Colonies",
+    "Productive Outpost : Son seul effet ne sert à rien sans Colonies",
+    "Space Port : Son prérequis (colonies en jeu) est impossible sans Colonies",
+    "Space Port Colony : Son prérequis (colonies en jeu) est impossible sans Colonies",
+    "Urban Decomposers : Son prérequis (colonies en jeu) est impossible sans Colonies"
+   ],
+   "mortes": 49
+  },
+  "rienDeJoue": {
+   "bizarres": [
+    "Commerce et titane : Une partie de son effet ne sert à rien sans Colonies",
+    "Flotte bleue : Son effet ne sert à rien sans Colonies : il ne reste que son badge",
+    "Colonie avec PV : Une partie de son effet ne sert à rien sans Colonies",
+    "Vénus max : Son prérequis (Vénus au maximum) n’a aucun sens sans Vénus",
+    "Une colonie au plus : Son prérequis (colonies au maximum) n’a aucun sens sans Colonies",
+    "Influence : Une partie de son effet ne sert à rien sans Turmoil"
+   ],
+   "mortes": [
+    "Commerce : Son seul effet ne sert à rien sans Colonies",
+    "Vénus min : Son prérequis (Vénus au minimum) est impossible sans Vénus",
+    "Colonies en jeu : Son prérequis (colonies en jeu) est impossible sans Colonies",
+    "Parti : Son prérequis (parti, chef de parti, président ou délégués) est impossible sans Turmoil",
+    "Délégué : Son seul effet ne sert à rien sans Turmoil",
+    "Lorsque : Son seul effet ne sert à rien sans Colonies",
+    "Payer : Son seul effet ne sert à rien sans Colonies"
+   ]
+  },
+  "sansElle": 10,
+  "toutJoue": {
+   "bizarres": [],
+   "mortes": []
+  },
+  "uneMorte": [
+   4,
+   "pas jouable",
+   "1 carte morte"
+  ]
+ }
+}

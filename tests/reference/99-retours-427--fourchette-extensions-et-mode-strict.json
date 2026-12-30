@@ -33,7 +33,7 @@
     "serie": 30.4,
     "verdict": "ok"
    },
-   "base": "Séries à analyser : | aucune série sur le site pour l’instant. | Fourchette : oui | Extensions utilisées par ma série : | Jeu de base | Ère des Corporations | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Prélude toujours compté. Jeu de base seulement : valeur unique, très strict. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée. | Chercher une carte | dans toutes tes séries du site et les fichiers Excel cochés",
+   "base": "Séries à analyser : | aucune série sur le site pour l’instant. | Fourchette : oui | Extensions jouées dans la partie : | Jeu de base | Ère des Corporations | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Prélude toujours compté. Jeu de base seulement : valeur unique, très strict. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée. | Chercher une carte | dans toutes tes séries du site et les fichiers Excel cochés",
    "k:vert": {
     "ecart": 0.9,
     "jauge": "trait",
@@ -45,7 +45,7 @@
     "verdict": "ok"
    }
   },
-  "bandes": 0,
+  "bandes": 9,
   "casesApresF5": [
    true,
    true,
@@ -91,7 +91,7 @@
     "serie": 30.4,
     "verdict": "ok"
    },
-   "base": "Séries à analyser : | aucune série sur le site pour l’instant. | Fourchette : oui | Extensions utilisées par ma série : | Jeu de base | Ère des Corporations | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Prélude toujours compté. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée. | Chercher une carte | dans toutes tes séries du site et les fichiers Excel cochés",
+   "base": "Séries à analyser : | aucune série sur le site pour l’instant. | Fourchette : oui | Extensions jouées dans la partie : | Jeu de base | Ère des Corporations | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Prélude toujours compté. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée. | Chercher une carte | dans toutes tes séries du site et les fichiers Excel cochés",
    "k:vert": {
     "ecart": 0.9,
     "jauge": "bande",
@@ -188,16 +188,16 @@
     "verdict": "ok"
    },
    "b:venus": {
-    "ecart": 0,
+    "ecart": -7.9,
     "jauge": "bande",
     "officiel": [
-     0,
+     7.9,
      14.4
     ],
     "serie": 0,
-    "verdict": "ok"
+    "verdict": "bad"
    },
-   "base": "Séries à analyser : | aucune série sur le site pour l’instant. | Fourchette : oui | Extensions utilisées par ma série : | Jeu de base | Ère des Corporations | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Prélude toujours compté. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée. | Chercher une carte | dans toutes tes séries du site et les fichiers Excel cochés",
+   "base": "Séries à analyser : | aucune série sur le site pour l’instant. | Fourchette : oui | Extensions jouées dans la partie : | Jeu de base | Ère des Corporations | Vénus | Colonies | Turmoil | Prélude 2 | Promo | Prélude toujours compté. | ? Comprendre la fourchette | Tout est calculé ici, gratuitement, sans IA. Tu peux aussi glisser un fichier Excel dans cette fenêtre. La carte en cours n’est pas touchée. | Chercher une carte | dans toutes tes séries du site et les fichiers Excel cochés",
    "k:vert": {
     "ecart": 0.9,
     "jauge": "bande",

@@ -1,0 +1,52 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ignorer": {
+   "apres": true,
+   "avant": 4,
+   "blocage": [
+    true,
+    false
+   ],
+   "comptees": [
+    0,
+    2
+   ]
+  },
+  "presqueSansVenus": [
+   [
+    "V",
+    4,
+    "pas jouable",
+    "Vénus trop diluée"
+   ],
+   [
+    "VC",
+    4,
+    "pas jouable",
+    "Vénus trop diluée"
+   ],
+   [
+    "VCTDP",
+    4,
+    "pas jouable",
+    "Vénus trop diluée"
+   ]
+  ],
+  "sansColonies": [
+   4,
+   "pas jouable",
+   "Aucune carte n’utilise les colonies"
+  ],
+  "sansTurmoil": [
+   4,
+   "pas jouable",
+   "Aucune carte Turmoil (partis, délégués)"
+  ],
+  "venusPasJouee": {
+   "badges": 14,
+   "note": 10,
+   "retraitVenus": false
+  }
+ }
+}

@@ -9,8 +9,9 @@
 //    une carte répond à plusieurs cases à la fois ; chaque case garde au moins le nombre de cartes qu'elle annonce, en abîmant le moins
 //    possible les autres statistiques ; le reste de la carte est choisi pour combler aussi d'autres manques ;
 //  - action(mesure) (360) : quoi faire, en quelques mots, pour qu'une statistique revienne au vert ;
-//  - note(mesures), problemes(...) et risques(...) (390, 392, 394, 426) : note sur 10 de la série, ses 3 plus gros problèmes, ses 3 plus gros risques ;
-//  - accepter(M, G) et freins(M) (646) : écarts acceptés par Julien (solutions refusées), comptés comme réussis ; ce qui retient encore la note ;
+//  - note(mesures, cartes) (708) : part de 10, retire des points par écart, blocage à 4 (carte morte, extension jouée trop diluée) ; détails dans LISEZMOI ;
+//    problemes(...) et risques(...) (390, 392, 394, 426) : les 3 plus gros problèmes, les 3 plus gros risques ;
+//  - accepter(M, G) et freins(M) (646) : écarts acceptés par Julien (solutions refusées), qui ne retirent plus rien à la note (708) ; ce qui retient encore la note ;
 //  - fourchette(lettres) (430 à 436, 444) : référence à fourchettes ; chaque statistique va du plus petit au plus grand chiffre officiel de toutes les
 //    combinaisons des extensions cochées. m.min et m.max = la fourchette ; m.ref = le chiffre officiel LE PLUS PROCHE de la série (la valeur de la
 //    série elle-même quand elle est dans la fourchette) : écart, tolérance, solutions et note visent donc toujours le bord le plus proche.
@@ -51,6 +52,8 @@
   function nomSci(v) { return v + ' Science' + (v === 5 ? ' ou plus' : ''); }
   function sciDe(c) { return Math.min(5, c.reqSci || 0); }
   function aBadgeSci(c) { return (c.tags || []).indexOf('science') >= 0; }
+  // Point 708 : Turmoil. Le prérequis à part ; « partis » = ce que FAIT la carte (délégués, influence, partis), jamais la phrase de son prérequis.
+  var TURMOIL = [['parti', 'Prérequis de parti, de chef de parti ou de président'], ['politique', 'Agissent sur les partis, les délégués ou l’influence']];
   var COLONIES = [['flotte', 'Donnent une Flotte marchande'], ['commerce', 'Font commercer gratuitement'], ['colonie', 'Placent une colonie']];
   // Nombre de cartes qui sert au minimum d'une carte et demie : aucun pour une moyenne ; en badges (614), l'équivalent d'un badge et demi.
   function nTol(m, N) { N = N === undefined ? m.N : N; return m.unite === 'badge' ? 100 * N : m.moyenne ? 0 : N; }
@@ -81,7 +84,7 @@
   var _combos = {}, _fourch = {};
   function combinaison(lettres) {
     if (_combos[lettres]) return _combos[lettres];
-    var C = window.TM_REFERENCE_COMBOS, v = C && C.valeurs[lettres], o = {}; if (!v) return null;
+    var C = window.TM_REFERENCE_COMBOS, v = C && C.valeurs[lettres], o = { lettres: lettres }; if (!v) return null;
     C.cles.forEach(function (c, i) { var l = c.split('/'), x = o; l.slice(0, -1).forEach(function (k, j) { x = x[k] || (x[k] = /^\d+$/.test(l[j + 1]) && k !== 'types' ? [] : {}); }); x[l[l.length - 1]] = v[i]; });
     return (_combos[lettres] = o);
   }
@@ -96,14 +99,18 @@
     n.combos = n.combos.filter(function (c) { return c === R || c.n >= 40; });
     return (_fourch[lettres] = n);
   }
+  // Point 708 : une extension JOUÉE est attendue : sa part officielle est celle de « base + cette extension », avec ou sans les autres boîtes, jamais 0.
+  // Ses statistiques ne regardent donc que les combinaisons qui la contiennent.
+  function extDe(id) { return /venus/.test(id) ? 'V' : /^co:/.test(id) ? 'C' : /^tu:/.test(id) ? 'T' : ''; }
   // { statistique: [min, max] } sur toutes les combinaisons ; celles où la statistique n'a pas de sens (aucune carte de ce genre) sont sautées.
   function bornes(R, o) {
     var k = o && o.venus ? 'venus' : 'sans', B = R._bornes || (R._bornes = {}); if (B[k]) return B[k];
     var b = B[k] = {};
     var L = R.branchees ? melanges(R.branchees) : [[]], tout = L[L.length - 1];
-    R.combos.forEach(function (c) { L.forEach(function (P) {
+    // Coût et production par badge, prérequis Science : avec et sans l'Ère des corporations, quand elle est cochée (708).
+    [].concat.apply([], R.combos.map(function (c) { if (!c.boitesEre) return [c]; var e = {}; for (var i in c) e[i] = c[i]; e.boites = c.boitesEre; return [c, e]; })).forEach(function (c) { L.forEach(function (P) {
       if (tout.length && c.n + P.length < 40 && P !== tout) return;
-      definitions(c, { venus: o && o.venus, toutes: true }).forEach(function (d) { if (P.length) reunir(d, c, P); if (d.nul) return; var x = b[d.id]; if (!x) b[d.id] = [d.ref, d.ref]; else { x[0] = Math.min(x[0], d.ref); x[1] = Math.max(x[1], d.ref); } });
+      definitions(c, { venus: o && o.venus, toutes: true }).forEach(function (d) { var e = extDe(d.id); if (e && String(R.lettres).indexOf(e) >= 0 && String(c.lettres).indexOf(e) < 0) return; if (P.length) reunir(d, c, P); if (d.nul) return; var x = b[d.id]; if (!x) b[d.id] = [d.ref, d.ref]; else { x[0] = Math.min(x[0], d.ref); x[1] = Math.max(x[1], d.ref); } });
     }); });
     return b;
   }
@@ -207,6 +214,8 @@
     add('o:pv', 'pv', 'dont PV fixes par carte', function (c) { return c.pvFixe || 0; }, R.pvMoyen * 100, { unite: 'pv', sous: true, mere: 'pv:total', avance: true });
     [['ressource', 'ressource', R.pv.types.ressource], ['badge', 'badge', (R.pv.par || {}).badge], ['tuile', 'tuile', (R.pv.par || {}).tuile]].forEach(function (t) {
       add('v:' + t[0], 'pv', 'Cartes à PV par ' + t[1], function (c) { return un(c.pvPar === t[0]); }, t[2], { sous: true, mere: 'pv:total', avance: true }); });
+    // 708 : un joueur Jovien vit de ces cartes. Compte à part dans la note, avec les badges Jovien.
+    add('v:jovien', 'pv', 'Cartes à PV par badge Jovien', function (c) { return un(c.pvJovien); }, R.pvJovien, { sur: 'pv:total', note: 'Ce sont elles qui récompensent un joueur qui accumule les badges Jovien.' });
     // 388, 396, 424 et 425 : production NETTE (donnée moins consommée) de toute la série, par carte.
     if (R.boites) RES.forEach(function (r) { add('y:' + r[0], 'production', 'Production ' + de(r[1]) + ' par carte', function (c) { return (c.prodNet && c.prodNet[r[0]]) || 0; }, R.boites.prodNette[r[0]] * 100, { unite: 'prod', court: r[1], note: 'Production nette de toute la série (donnée moins consommée), divisée par le nombre de cartes.' }); });
     add('i:tous', 'gain', 'Ressources gagnées tout de suite', function (c) { return un(c.gains && c.gains.length); }, R.gains.total, { avance: true });
@@ -229,10 +238,14 @@
       add('o:' + t[0], 'pose', 'dont ' + t[1], function (c) { return un(c.pose && c.pose.indexOf(t[0]) >= 0); }, R.pose.types[t[0]], { sous: true, mere: 'o:tous', avance: true }); });
     add('t:ville', 'tuile', 'Posent une Cité', function (c) { return un(c.ville); }, R.tuiles.ville);
     add('t:speciale', 'tuile', 'Posent une tuile spéciale', function (c) { return un(c.speciale); }, R.tuiles.speciale);
-    // 616 : Colonies, seulement si la série en contient (o.colonies). Sans l'extension dans la comparaison : le chiffre de Base + Colonies.
+    // 616 et 708 : Colonies et Turmoil, seulement si l'extension est JOUÉE. Sans elle dans la comparaison (référence unique) : le chiffre de Base + Colonies.
     if (o && (o.colonies || o.toutes)) {
       var CO = R.colonies && R.colonies.colonie !== null ? R.colonies : o.toutes ? {} : ((window.TM_REFERENCE_SERIE || {}).bc || {}).colonies || {};
       COLONIES.forEach(function (t) { add('co:' + t[0], 'colonies', t[1], function (c) { return un(c[t[0]]); }, CO[t[0]]); });
+    }
+    if (o && (o.turmoil || o.toutes)) {
+      var TU = R.turmoil || {};
+      TURMOIL.forEach(function (t) { add('tu:' + t[0], 'turmoil', t[1], function (c) { return un(c[t[0]] || t[0] === 'parti' && c.req === 'turmoil'); }, TU[t[0] === 'parti' ? 'parti' : 'action']); });
     }
     // 489 : tout compte, sauf ce que Julien ignore lui-même. Seule exception : la Forêt, déjà comptée dans l'oxygène (+1 cran), reste une information.
     add('t:foret', 'tuile', 'Posent une Forêt', function (c) { return un(c.foret); }, R.tuiles.foret, { role: 'discret' });
@@ -255,11 +268,12 @@
         // Cartes montrées par un clic : hors du vert, celles qui tirent du mauvais côté.
         var ref = borner(serie, f[0], f[1]), hors = N && verdict(serie, ref, o && o.tol, nTol(d, N)) !== 'ok' ? (serie > ref ? 1 : -1) : 0; val = function (c) { return un(d.compte(c) && !horsDe(c, d.id) && (!hors || (d.moyenne(c) - ref) * hors > 0)); };
       } else { B.forEach(function (c) { s += val(c); }); serie = N ? s * 100 / N : 0; }
-      m = { id: d.id, bloc: d.bloc, nom: d.nom, court: d.court || '', plein: d.plein || '', unite: d.unite, role: d.role, sous: !!d.sous, mere: d.mere || '', sur: d.sur || d.mere || '', parMere: mere, avance: !!d.avance, vide: !!d.vide, note: d.note || '', parmi: d.parmi || '', cnt: s, N: N, serie: serie, min: f[0], max: f[1],
-        ignoree: mere || ignoree(d, o), val: val, compte: d.compte || null, moyenne: d.moyenne || null, quotient: !!d.quotient, med: !!d.med, valeurs: V, hors: P.filter(function (c) { return horsDe(c, d.id); }).length };
+      m = { id: d.id, bloc: d.bloc, nom: d.nom, court: d.court || '', plein: d.plein || '', unite: d.unite, role: d.role, sous: !!d.sous, mere: d.mere || '', sur: d.sur || d.mere || '', parMere: mere, avance: !!d.avance, vide: !!d.vide, note: d.note || '', parmi: d.parmi || '', cnt: s, N: N, serie: serie, ref0: d.ref, dispersion: ecartType(B, d.moyenne || (d.quotient ? null : val)), min: f[0], max: f[1],
+        ignoree: mere || ignoree(d, o), horsNote: !!(o && o.jouees !== undefined && extDe(d.id) && o.jouees.indexOf(extDe(d.id)) < 0), val: val, compte: d.compte || null, moyenne: d.moyenne || null, quotient: !!d.quotient, med: !!d.med, valeurs: V, hors: P.filter(function (c) { return horsDe(c, d.id); }).length };
       return situer(m, o && o.tol, nTol(m));
     }).filter(function (m) { return m.moyenne || m.parmi ? m.N : !m.vide || m.cnt || m.max; });
   }
+  function ecartType(B, val) { if (!val || B.length < 2) return 0; var s = 0, s2 = 0; B.forEach(function (c) { var v = Number(val(c)) || 0; s += v; s2 += v * v; }); return Math.sqrt(Math.max(0, s2 / B.length - Math.pow(s / B.length, 2))); }
   function moyenne(V) { return V.length ? V.reduce(function (a, v) { return a + v; }, 0) / V.length : 0; }
   function mediane(V) { var n = V.length; return n ? (n % 2 ? V[(n - 1) / 2] : (V[n / 2 - 1] + V[n / 2]) / 2) : 0; }
   // La même statistique avec un autre réglage de tolérance (aide du curseur, 408).
@@ -280,7 +294,7 @@
     (op.fam || []).forEach(function (f) {
       c.f[f] = false;
       if (f === 'production') { c.prodRes = []; c.prodNet = {}; } if (f === 'ressources') { c.gains = []; c.piocheN = 0; c.pioche = c.pioche && c.f.moteur; }
-      if (f === 'parametres') { c.params = {}; c.foret = false; } if (f === 'tuiles') { c.ville = false; c.speciale = false; } if (f === 'pv') { c.pvK = ''; c.pvPar = ''; c.pvFixe = 0; }
+      if (f === 'parametres') { c.params = {}; c.foret = false; } if (f === 'tuiles') { c.ville = false; c.speciale = false; } if (f === 'pv') { c.pvK = ''; c.pvPar = ''; c.pvJovien = false; c.pvFixe = 0; }
     });
     if (op.cran) for (var k in op.cran) { c.params[k] = Math.max(0, (c.params[k] || 0) - op.cran[k]); if (!PARAMS.some(function (p) { return c.params[p[0]] > 0; }) && !c.nt) c.f.parametres = false; }
     if (op.retire) { c.retire = []; c.retireQ = {}; }
@@ -291,18 +305,19 @@
     if (op.ote) oter(c, op.ote.split(':')[0], op.ote.split(':')[1]);
   }
   function sansProd(c, k) { c.prodRes = (c.prodRes || []).filter(function (x) { return x !== k; }); if (c.prodNet[k] > 0) c.prodNet[k] = 0; c.f.production = !!c.prodRes.length; }
-  function sansReq(c) { c.req = ''; c.reqPar = ''; c.reqMoment = ''; c.reqSci = 0; }
+  function sansReq(c) { c.req = ''; c.reqPar = ''; c.reqMoment = ''; c.reqSci = 0; c.parti = false; c.depReq = []; }
   function oter(c, g, k) {
     if (g === 'r' || g === 'm' || g === 'rs') sansReq(c);
     function moins(l) { return (l || []).filter(function (x) { return x !== k; }); }
     if (g === 'co') { c[k] = false; if (k === 'colonie' && !c.ville && !c.speciale) c.f.tuiles = false; }
+    if (g === 'tu') { c[k] = false; if (k === 'parti') sansReq(c); }
     if (g === 't') { c[k] = false; if (!c.ville && !c.speciale) c.f.tuiles = false; }
     if (g === 'p' && k === 'tuiles') { c.ville = c.speciale = false; c.f.tuiles = false; }
     if (g === 'h' || g === 'hb' || (g === 'i' && k === 'pioche')) { if (k !== 'action') c.piocheN = 0; if (k !== 'effet' && k !== 'total') c.piocheAction = false; c.pioche = g === 'h' && (k === 'action' ? c.piocheN > 0 : !!c.piocheAction); }
     if (g === 'i') { if (k !== 'pioche') c.gains = k === 'tous' ? [] : moins(c.gains); if (!c.gains.length && !c.pioche) c.f.ressources = false; }
     if (g === 'o') { if (k === 'action') { c.action = false; c.f.moteur = false; } else c.pose = k === 'tous' ? [] : moins(c.pose); }
     if (g === 'x') { if (k === 'prod') c.retireProd = false; else { c.retire = moins(c.retire); delete c.retireQ[k]; } }
-    if (g === 'v') { c.pvPar = ''; c.pvK = ''; c.f.pv = !!c.pvFixe; }
+    if (g === 'v') { c.pvPar = ''; c.pvJovien = false; c.pvK = ''; c.f.pv = !!c.pvFixe; }
   }
   function appliquer(P, L) {
     var ops = []; (L || []).forEach(function (s) { ops = ops.concat(s.ops || []); });
@@ -336,14 +351,14 @@
     if (g === 'q') return 'En retirer ' + (trop ? n + ' de moins' : ajout(m) + ' de plus');
     if (m.id === 'b:event') return trop ? 'Enlever ' + pl(enlever(m), 'carte') + ' rouge' + (enlever(m) > 1 ? 's' : '') : 'Créer ' + sur + ' rouge' + (n > 1 ? 's' : '');
     if (g === 'rs') return trop ? (m.sous ? 'Changer la valeur du prérequis sur ' : 'Retirer ce prérequis de ') + sur : 'Créer ' + sur + ' avec ce prérequis';
-    if (!trop) return 'Créer ' + sur + (g === 'b' ? ' avec ce badge' : g === 'h' || g === 'hb' || m.id === 'i:pioche' ? ' qui ' + (n > 1 ? 'font' : 'fait') + ' piocher' : '');
+    if (!trop) return 'Créer ' + sur + (g === 'b' ? ' avec ce badge' : g === 'h' || g === 'hb' || m.id === 'i:pioche' ? ' qui ' + (n > 1 ? 'font' : 'fait') + ' piocher' : m.id === 'tu:parti' ? ' avec un prérequis de parti' : m.id === 'tu:politique' ? ' avec des délégués ou de l’influence' : m.id === 'v:jovien' ? ' avec des PV par badge Jovien' : '');
     if (g === 'k' || g === 'c') return 'Enlever ' + pl(enlever(m), 'carte');
     if (g === 'n') return (k === '0' ? 'Ajouter un badge à ' : k === '1' ? 'Ajouter ou retirer un badge à ' : 'Retirer un badge à ') + sur;
     if (g === 'g') return 'Retirer ' + (k === 'ocean' ? pl(n, 'tuile') + ' Océan' : pl(n, 'cran'));
     if (g === 'h' || g === 'hb' || m.id === 'i:pioche') return 'Ne plus faire piocher sur ' + sur;
     if (m.id === 'o:action') return 'Retirer l’action de ' + sur;
     if (g === 'o') return 'Ne plus en poser sur ' + sur;
-    return 'Retirer ' + ({ b: 'ce badge', r: 'ce prérequis', m: 'ce prérequis', p: k === 'pv' ? 'les PV' : 'cet effet', x: 'cette attaque', i: 'ce gain', v: 'ces PV', t: 'cette tuile' }[g] || 'cet élément') + ' de ' + sur;
+    return 'Retirer ' + ({ b: 'ce badge', r: 'ce prérequis', m: 'ce prérequis', p: k === 'pv' ? 'les PV' : 'cet effet', x: 'cette attaque', i: 'ce gain', v: 'ces PV', t: 'cette tuile', tu: k === 'parti' ? 'ce prérequis' : 'cet effet' }[g] || 'cet élément') + ' de ' + sur;
   }
 
   // 410 et 411 : ce qu'il faut faire quand une moyenne ou une médiane sort du vert. PAS = changement proposé par carte, en M€.
@@ -405,7 +420,8 @@
     if (g === 'g') return { temperature: 'qui ne montent pas la température', oxygene: 'qui ne montent pas l’oxygène', ocean: 'sans tuile Océan', venus: 'qui ne montent pas Vénus' }[k];
     if (g === 'x' || g === 'q') return k === 'tous' ? 'qui ne retirent rien aux autres' : k === 'prod' ? 'qui ne baissent pas la production des autres' : 'qui ne retirent pas ' + de(m.court) + ' aux autres';
     if (g === 'pv' || g === 'o' && k === 'pv') return 'sans PV';
-    if (g === 'v') return 'sans PV par ' + k;
+    if (g === 'v') return 'sans PV par ' + (k === 'jovien' ? 'badge Jovien' : k);
+    if (g === 'tu') return k === 'parti' ? 'sans prérequis de parti' : 'qui ne touchent ni aux partis ni aux délégués';
     if (g === 'y') return 'sans production ' + de(m.court);
     if (g === 'i' && k !== 'pioche') return k === 'tous' ? 'sans gain de ressources' : 'sans gain ' + de(m.nom.replace(/^dont /, ''));
     if (m.id === 'h:action') return 'à action qui ne font pas piocher';
@@ -966,19 +982,10 @@
   function poidsBrut(m) {
     if (/^(k:|g:|i:pioche$|h:|y:megacredits$|pv:total$|a:moy$)/.test(m.id)) return 3;
     if (m.sous) return 1;
-    return /^(b:|c:|r:|rs:|x:|y:|p:|co:|hb:science$)/.test(m.id) ? 2 : 1;
+    return /^(b:|c:|r:|rs:|x:|y:|p:|co:|tu:|v:jovien$|hb:science$)/.test(m.id) ? 2 : 1;
   }
-  // 1 dans le vert, puis de 1 à 0 en traversant l'orange, 0 dans le rouge.
-  function scoreDe(m) { var a = Math.abs(m.ecart); return m.verdict === 'ok' ? 1 : m.verdict === 'bad' ? 0 : 1 - (a - m.tol.vert) / (m.tol.orange - m.tol.vert); }
   // 455 : trop de paramètres globaux compte comme le reste ; le danger est dit dans les risques (« Partie trop courte »).
   function gravite(m) { return m.verdict === 'ok' || m.ignoree || m.acceptee ? 0 : Math.min(4, Math.abs(m.ecart) / m.tol.vert); }
-  // Point 597 : les couleurs des cartes et les badges sont la base d'une série. Trois parts : couleurs, badges, tout le reste.
-  // Chaque badge compte selon sa place (la plus grande des deux parts : la série ou l'officiel) ; le badge Événement, c'est la couleur rouge : une seule fois.
-  var PARTS = [['couleurs', 'Couleurs', 0.4, 0.5], ['badges', 'Badges', 0.3, 2], ['reste', 'Reste', 0.3, 10]];   // [clé, nom, poids dans la moyenne, note maximale quand la part est à zéro]
-  function partDe(m) { return /^k:/.test(m.id) ? 'couleurs' : /^b:/.test(m.id) ? (m.id === 'b:event' ? '' : 'badges') : 'reste'; }
-  // Point 617 : une statistique ignorée compte comme réussie : la note monte, et ne peut jamais baisser. (La sortir du calcul la faisait parfois baisser,
-  // quand elle était moins mauvaise que les autres.) tout : note sans rien ignorer. La Forêt, ignorée d'office, ne compte jamais.
-  function poidsNote(m) { return m.role === 'discret' && m.ignoree ? 0 : poidsBrut(m); }
   // Point 646 : une solution refusée (« Impossible / je ne veux pas ») = un écart ACCEPTÉ, compté comme réussi, avec ses « dont ».
   // G : { statistique: écart au moment du refus }. Un écart qui se réduit reste accepté ; s'il s'aggrave nettement, il compte de nouveau.
   // Couleurs, nombre de badges et tranches de coût font toujours 100 % : quand tout ce qui manque dans le bloc est accepté, l'excès d'en face,
@@ -994,35 +1001,204 @@
     M.forEach(function (m) { if (m.mere && q[m.mere] && q[m.mere].acceptee && m.verdict !== 'ok' && !m.ignoree) m.acceptee = true; });
     return M;
   }
-  // Ce qui empêche encore la note de monter, du plus lourd au plus léger : [{ m, gain }], gain = points gagnés si l'écart disparaissait.
+  // ---------- Cartes mortes et cartes bizarres (point 708) ----------
+  // Extensions dont une carte peut dépendre. Un BADGE Vénus ou une « carte Vénus » n'est pas une dépendance : ces cartes se jouent sans l'extension.
+  var EXT_NOM = { V: 'Vénus', C: 'Colonies', T: 'Turmoil' };
+  var DEP = { C: /coloni(e|es)(?![a-zà-ÿ])|flottes? march|commerce[rz](?![a-zà-ÿ])/, T: /délégué|influence|(^|[^a-zà-ÿ])partis?(?![a-zà-ÿ])|président|parlement|gouvern/, V: /v[ée]nus|projet standard purification/ };
+  var REQ_PHRASE = /^(action|effet)?\s*:?\s*(nécessite|requiert|vous devez (posséder|avoir|être)|il faut )|doit être (à|de)|ait atteint|^prérequis/;
+  var IMP = 'augmentez|montez|placez|posez|gagnez|ajoutez|piochez|retirez|diminuez|baissez|volez|commercez|dépensez|perdez|payez|défaussez|faites|regardez|échangez|copiez|jouez|déplacez|construisez|remplacez|révélez|prenez|doublez|réduisez|utilisez';
+  var COUPE = new RegExp('(?:\\s+(?:et|ou|puis)\\s+|\\s*,\\s*(?:et |ou |puis )?)(?=(?:' + IMP + ')(?![a-zà-ÿ-]))', 'g'), SANS_GAIN = /^(diminuez|baissez votre|perdez|dépensez|payez|défaussez)/;
+  var DECLENCHE = /^(lorsqu|chaque fois|quand |à chaque |après |si |une fois )/;
+  function demande(s) {   // lettres des extensions dont parle un bout de phrase
+    s = s.replace(/(badges?|cartes?|symboles?|icônes?)( ?[a-zà-ÿ]+,?){0,3} v[ée]nus(?![a-zà-ÿ])/g, ' '); return ['V', 'C', 'T'].filter(function (l) { return DEP[l].test(s); });
+  }
+  // Lit les textes de la carte une fois pour toutes. t : { effets: [...], description, prerequis }. Range dans la carte :
+  //  c.depReq = [{ x: extension, max }] ; c.effetsDe = pour chaque chose utile que fait la carte, les lettres des extensions nécessaires (« » = aucune) ;
+  //  c.politique (Turmoil : la carte agit sur les partis, les délégués ou l'influence).
+  function lireTextes(c, t) {
+    var req = [], eff = [], dep = [], vu = {};
+    function plat(s) { return String(s || '').replace(/[’ʼ]/g, '\'').replace(/\s+/g, ' ').toLowerCase().trim(); }
+    [].concat(t.effets || [], t.description || []).forEach(function (bloc) {
+      plat(bloc).split(/[.;|\n]+(?:\s|\)|$)|\)\s*\(/).forEach(function (s) {
+        s = s.replace(/^[\s([]+|[\s)\]]+$/g, ''); if (!s) return;
+        if (REQ_PHRASE.test(s)) { req.push(s); return; }
+        s = s.replace(/^(action|effet)\s*:\s*/, ''); if (/^(max|maximum)(?![a-zà-ÿ])/.test(s)) return;
+        // Sa condition tombe : toute la phrase tombe.
+        var v = s.indexOf(','), si = DECLENCHE.test(s) ? demande(v > 0 ? s.slice(0, v) : s) : [];
+        s.split(COUPE).forEach(function (b) { b = b.trim(); var d = si.concat(demande(b)).filter(function (x, i, l) { return l.indexOf(x) === i; }); if (b && !(SANS_GAIN.test(b) && !d.length) && !/^-\s*\d+ pv/.test(b)) eff.push(d.join('')); });
+      });
+    });
+    req.push(plat(t.prerequis)); c.reqVenus = 0;
+    req.forEach(function (s) { var v = /ou moins|au maximum/.test(s) ? null : /(\d+|une?) badges? v[ée]nus/.exec(s); if (v) c.reqVenus = Number(v[1]) || 1; });
+    req.forEach(function (s) { demande(s).forEach(function (x) { if (!vu[x]) { vu[x] = 1; dep.push({ x: x, max: /au maximum|ou moins|au plus|pas plus|inférieur/.test(s) }); } }); });
+    if (c.reqPar === 'venus' && !vu.V) dep.push({ x: 'V', max: c.req === 'maximum' });
+    if (c.req === 'turmoil' && !vu.T) dep.push({ x: 'T', max: false });
+    if (c.pvFixe > 0) eff.push('');   // des PV servent toujours
+    // Les icônes ne mentent pas : elles complètent une carte sans texte.
+    if (!eff.length) { if (c.colonie || c.commerce || c.flotte) eff.push('C'); if (c.params && c.params.venus > 0) eff.push('V'); }
+    c.depReq = dep; c.effetsDe = eff; c.parti = dep.some(function (d) { return d.x === 'T'; }); c.politique = eff.some(function (e) { return e.indexOf('T') >= 0; });
+    return c;
+  }
+  // jouees : lettres des extensions jouées (V, C, T). Rend { mortes, bizarres } : [{ c, raison }]. Seulement les cartes projet.
+  function classer(P, jouees) {
+    var j = String(jouees || ''), out = { mortes: [], bizarres: [] }, venus = P.filter(function (c) { return /(^|,)(venus|wild)(,|$)/.test((c.tags || []).join(',')); }).length;
+    function sans(x) { return j.indexOf(x) < 0; }
+    function noms(l) { return liste(l.split('').filter(sans).map(function (x) { return EXT_NOM[x]; })); }
+    // Une carte rouge ne garde pas ses badges en jeu : ils ne la sauvent pas.
+    P.forEach(function (c) {
+      var req = (c.depReq || (c.req === 'turmoil' ? [{ x: 'T' }] : c.reqPar === 'venus' ? [{ x: 'V', max: c.req === 'maximum' }] : [])).filter(function (d) { return sans(d.x); }), dur = req.filter(function (d) { return !d.max; })[0], eff = c.effetsDe || [];
+      var perdus = eff.filter(function (e) { return e.split('').some(sans); }), badge = c.kind !== 'event' && (c.tags || []).some(function (t) { return t !== 'event'; }), x = perdus.join('').split('').filter(function (l, i, t) { return t.indexOf(l) === i; }).join('');
+      if (dur) out.mortes.push({ c: c, raison: { T: 'Son prérequis (parti, chef de parti, président ou délégués) est impossible sans Turmoil', C: 'Son prérequis (colonies en jeu) est impossible sans Colonies', V: 'Son prérequis (Vénus au minimum) est impossible sans Vénus' }[dur.x] });
+      else if (sans('V') && c.reqVenus && venus < c.reqVenus) out.mortes.push({ c: c, raison: 'Son prérequis (' + pl(c.reqVenus, 'badge') + ' Vénus) est impossible : ces séries n’ont pas assez de badges Vénus' });
+      else if (perdus.length && perdus.length === eff.length && !badge) out.mortes.push({ c: c, raison: 'Son seul effet ne sert à rien sans ' + noms(x) });
+      else if (req.length) out.bizarres.push({ c: c, raison: { V: 'Son prérequis (Vénus au maximum) n’a aucun sens sans Vénus', C: 'Son prérequis (colonies au maximum) n’a aucun sens sans Colonies', T: 'Son prérequis n’a aucun sens sans Turmoil' }[req[0].x] });
+      else if (perdus.length) out.bizarres.push({ c: c, raison: (perdus.length === eff.length ? 'Son effet' : 'Une partie de son effet') + ' ne sert à rien sans ' + noms(x) + (perdus.length === eff.length ? ' : il ne reste que son badge' : '') });
+    });
+    return out;
+  }
+
+  // ---------- Note sur 10 (point 708, 30 décembre 2026 : refaite de zéro) ----------
+  // La question : « est-ce que ce paquet passe, avec les extensions qu'on va jouer ? », comme le sentirait un joueur habitué au jeu officiel.
+  // On part de 10 ; chaque écart retire des points, d'autant plus qu'il est grand (repères : 25 %, 50 % puis 75 % d'écart à l'officiel). Aucune part n'est
+  // protégée. Une statistique ignorée, ou un écart accepté (646), ne compte pas du tout. [points retirés à 25, 50 et 75 % d'écart]
+  var NIVEAUX = { haut: [1, 2, 4], moyen: [0.5, 1.5, 3], bas: [0.25, 0.75, 2] };
+  var FAMILLES = [['V', 'Vénus', 'haut'], ['C', 'Colonies', 'haut'], ['T', 'Turmoil', 'haut'], ['couleurs', 'Couleurs des cartes', 'haut'], ['badges', 'Badges', 'haut'], ['globaux', 'Paramètres globaux', 'haut'], ['science', 'Science', 'haut'], ['jovien', 'Jovien', 'haut'],
+    ['couts', 'Coûts', 'moyen'], ['economie', 'Économie', 'moyen'], ['pioche', 'Pioche', 'moyen'], ['attaques', 'Attaques', 'bas'], ['prerequis', 'Prérequis', 'bas'], ['pv', 'Points de victoire', 'bas'], ['reste', 'Autres effets', 'bas']];
+  function familleDe(m) {
+    var id = m.id, g = id.split(':')[0], e = extDe(id); if (e) return e;
+    if (id === 'b:event' || m.role === 'discret') return '';   // déjà comptés : les cartes rouges, l'oxygène
+    if (id === 'b:science' || id === 'rs:tous' || id === 'rs:offre') return 'science';
+    if (id === 'b:jovian' || id === 'v:jovien') return 'jovien';
+    if (g === 'p') return { production: 'economie', ressources: 'economie', pv: 'pv' }[id.slice(2)] || 'reste';
+    if (id === 'o:pv') return 'pv'; if (id === 'i:pioche') return 'pioche';
+    return { k: 'couleurs', b: 'badges', n: 'badges', g: 'globaux', c: 'couts', a: 'couts', cb: 'couts', y: 'economie', i: 'economie', h: 'pioche', hb: 'pioche', x: 'attaques', q: 'attaques', r: 'prerequis', m: 'prerequis', rs: 'prerequis', pv: 'pv', v: 'pv' }[g] || 'reste';
+  }
+  // Importance d'une statistique dans sa famille : un petit badge ou un détail pèse moins qu'une grande part du jeu.
+  function importance(m) {
+    var g = m.id.split(':')[0];
+    if (g === 'b' && !/science|jovian|venus/.test(m.id)) return Math.min(1, Math.max(m.serie, m.ref) / 10);
+    if (m.id === 'v:jovien') return 0.5;
+    if (g === 'c' || g === 'co' || g === 'tu') return Math.min(1, Math.max(m.serie, m.ref) / (g === 'c' ? 20 : 4));
+    if (g === 'cb') return Math.min(0.4, m.N / 50);
+    if (g === 'n' || m.sous || m.avance || extDe(m.id) && !/^[bg]:/.test(m.id)) return 0.4;
+    return 1;
+  }
+  // Hasard d'un tirage : un petit paquet tiré dans les vraies cartes s'écarte tout seul de l'officiel. Ce que ce hasard explique ne retire rien.
+  function hasard(m) {
+    var n = Math.max(1, m.N);
+    if (m.quotient) return m.ref * Math.sqrt(1 / Math.max(1, m.cnt) + 1 / n);
+    if (m.moyenne) return Math.max(m.dispersion || 0, m.unite === 'mc' ? 7 : 1) * (m.med ? 1.25 : 1) / Math.sqrt(n);
+    if (m.unite === '%') { var p = borner(Math.max(Math.abs(m.ref), 1) / 100, 0.01, 0.99); return 100 * Math.sqrt(p * (1 - p) / n); }
+    return 100 * Math.max(m.dispersion || 0, Math.sqrt(2 * Math.abs(m.ref) / 100)) / Math.sqrt(n);
+  }
+  // Écart relatif (0,5 = moitié de trop ou moitié en moins). Plancher : une part minuscule du jeu officiel ne donne pas un écart énorme pour une carte.
+  var PLANCHER = { '%': 5, cran: 5, res: 20, pv: 30, prod: 25, carte: 10, mc: 1, badge: 0.5 };
+  function relatif(m) { return Math.abs(m.ecart) / Math.max(Math.abs(m.ref), PLANCHER[m.unite] || 1) * (m.unite === 'mc' ? 2 : 1); }   // des M€ : une moyenne bouge deux fois moins
+  // horsNote : extension pas jouée, mais ses cartes ou un Excel donnent la ligne.
+  function compteNote(m) { return !m.ignoree && !m.acceptee && !m.horsNote; }
+  function pointsDe(m) {
+    var f = familleDe(m), d = Math.abs(m.ecart); if (!f || !compteNote(m) || m.verdict === 'ok') return 0;
+    var b = Math.max(m.tol.vert, 1.6 * hasard(m)), rampe = borner(d / b - 1, 0, 1), x = relatif(m), T = NIVEAUX[FAMILLES.filter(function (F) { return F[0] === f; })[0][2]];
+    var p = x <= 0.25 ? x / 0.25 * T[0] : x <= 0.5 ? T[0] + (x - 0.25) / 0.25 * (T[1] - T[0]) : T[1] + Math.min(1, (x - 0.5) / 0.25) * (T[2] - T[1]);
+    return p * rampe * importance(m);
+  }
+  // Part d'une extension jouée dans le paquet, et part officielle (base + cette extension) : { n, attendu, N }, en cartes ou en crans.
+  var PART_EXT = { V: ['b:venus'], C: ['co:flotte', 'co:commerce', 'co:colonie'], T: ['tu:parti', 'tu:politique'] };
+  function partExt(q, x) {
+    var l = PART_EXT[x].map(function (i) { return q[i]; }).filter(Boolean); if (!l.length || !l.every(compteNote)) return null;
+    return { serie: l.reduce(function (s, m) { return s + m.serie; }, 0), min: l.reduce(function (s, m) { return s + m.min; }, 0), max: l.reduce(function (s, m) { return s + m.max; }, 0), N: l[0].N };
+  }
+  function nomBas(m) { return m.nom.charAt(0).toLowerCase() + m.nom.slice(1); }
+  // Ce qui rend le paquet pas jouable à lui seul : plus de moitié d'écart sur une extension jouée, une couleur, un badge important ou un paramètre global.
+  // [{ id, famille, t }], la phrase est celle du bandeau. Un écart que le seul hasard expliquerait (petit paquet) ne bloque pas.
+  function blocages(M) {
+    var q = parId(M), out = [];
+    ['V', 'C', 'T'].forEach(function (x) {
+      var p = partExt(q, x); if (!p) return;
+      var peu = p.serie < p.min * 0.5 && p.serie < p.min, trop = p.serie > p.max * 1.5, sd = 100 * Math.sqrt(p.min / 100 / Math.max(1, p.N)), vide = !p.serie && p.min * p.N >= 150;
+      if (peu && (vide || p.min - p.serie > 2.5 * sd)) out.push({ id: x, famille: x, manque: true, t: x === 'V' ? (p.serie ? 'Vénus trop diluée' : 'aucun badge Vénus') : p.serie ? (x === 'C' ? 'trop peu de cartes qui utilisent les colonies' : 'trop peu de cartes Turmoil (partis, délégués)') : x === 'C' ? 'aucune carte n’utilise les colonies' : 'aucune carte Turmoil (partis, délégués)' });
+      else if (trop && p.serie - p.max > 2.5 * sd) out.push({ id: x, famille: x, t: 'trop de cartes ' + EXT_NOM[x] });
+    });
+    M.forEach(function (m) {
+      var g = m.id.split(':')[0]; if (!compteNote(m) || m.verdict === 'ok' || relatif(m) <= 0.5 || Math.abs(m.ecart) <= 2.5 * hasard(m)) return;
+      var trop = m.ecart > 0, u = trop ? 'trop de ' : 'pas assez de ', d = null;
+      if (g === 'k') d = u + nomBas(m);
+      else if (g === 'b' && m.id !== 'b:event' && m.id !== 'b:venus' && Math.max(m.serie, m.ref) >= 8) d = u + 'badges ' + m.nom;
+      else if (g === 'g') { if (m.id === 'g:venus' && out.some(function (o) { return o.id === 'V'; })) return; d = u + { temperature: 'cartes qui montent la température', oxygene: 'cartes qui montent l’oxygène', ocean: 'tuiles Océan', venus: 'cartes qui montent Vénus' }[m.id.slice(2)]; }
+      if (d) out.push({ id: m.id, famille: familleDe(m), t: d, manque: !trop, force: relatif(m) });
+    });
+    return out.sort(function (a, b) { return (a.force ? 1 : 0) - (b.force ? 1 : 0) || b.force - a.force; });
+  }
+  // La note. cartes (facultatif) : { mortes, bizarres } de classer().
+  // Rend { note, exact, verdict, raison, raisons, brut, sansMortes, blocages, points: [{ id, famille, pts }], familles: [{ id, nom, pts, max, pire }], ignorees }.
+  var PLAFOND = 4;
+  function note(M, cartes) {
+    var pts = M.map(function (m) { return { id: m.id, m: m, famille: familleDe(m), pts: pointsDe(m) }; }).filter(function (x) { return x.pts > 0.005; }).sort(function (a, b) { return b.pts - a.pts; }), q = parId(M);
+    var F = FAMILLES.map(function (f) {
+      // La pire statistique compte en entier, la suivante pour la moitié, puis le quart : plusieurs écarts de la même famille disent en partie la même chose.
+      var l = pts.filter(function (x) { return x.famille === f[0]; }), max = NIVEAUX[f[2]][2], s = 0; l.forEach(function (x, i) { s += x.pts / Math.pow(2, i); });
+      return { id: f[0], nom: f[1], max: max, pts: Math.min(max, s), pire: l[0] ? l[0].m : null, present: M.some(function (m) { return familleDe(m) === f[0]; }), compte: M.some(function (m) { return familleDe(m) === f[0] && compteNote(m); }) };
+    }).filter(function (f) { return f.present; });
+    var bl = blocages(M), mortes = cartes ? cartes.mortes.length : 0, biz = cartes ? cartes.bizarres.length : 0, N = Math.max(1, (q['k:vert'] || M[0] || {}).N || 1);
+    var moinsBiz = biz ? Math.min(2, 0.2 + 15 * biz / N) : 0, brut = Math.max(0, 10 - F.reduce(function (s, f) { return s + f.pts; }, 0) - moinsBiz), sansMortes = bl.length ? Math.min(PLAFOND, brut) : brut, n = mortes ? Math.min(PLAFOND, sansMortes) : sansMortes;
+    var rs = []; if (mortes) rs.push(pl(mortes, 'carte') + ' morte' + (mortes > 1 ? 's' : '')); bl.forEach(function (b) { rs.push(b.t); });
+    if (!rs.length) { rs = F.filter(function (f) { return f.pts >= 0.3 && f.pire; }).sort(function (a, b) { return b.pts - a.pts; }).slice(0, 3).map(function (f) { return raisonDe(f); }); if (biz && moinsBiz >= 0.3) rs.push(pl(biz, 'carte') + ' bizarre' + (biz > 1 ? 's' : '')); }
+    function a1(x) { return Math.round(x * 10 + 1e-6) / 10; }
+    var v = a1(n), r = rs.slice(0, 2).join(', ');
+    return { note: v, exact: Math.round(n * 1000) / 1000, brut: a1(brut), sansMortes: a1(sansMortes), verdict: v >= 7 ? 'ok' : v >= 5 ? 'warn' : 'bad', raison: r ? r.charAt(0).toUpperCase() + r.slice(1) + (rs.length > 2 ? '…' : '') : '', raisons: rs, blocages: bl, mortes: mortes, bizarres: biz, moinsBizarres: moinsBiz, points: pts, familles: F, ignorees: ignorees(M) };
+  }
+  function raisonDe(f) {
+    var m = f.pire, u = m.ecart > 0, g = m.id.split(':')[0];
+    if (g === 'k') return (u ? 'trop de ' : 'pas assez de ') + nomBas(m); if (g === 'b') return (u ? 'trop de badges ' : 'pas assez de badges ') + m.nom;
+    if (f.id === 'couts' && g === 'a') return u ? 'cartes trop chères' : 'cartes trop bon marché';
+    return { V: 'Vénus', C: 'Colonies', T: 'Turmoil', couleurs: 'couleurs des cartes', badges: 'nombre de badges par carte', globaux: (u ? 'trop' : 'pas assez') + ' de paramètres globaux', science: 'prérequis Science', jovien: 'cartes à PV par badge Jovien', couts: 'coûts', economie: 'économie', pioche: 'pioche', attaques: u ? 'trop d’attaques' : 'pas assez d’attaques', prerequis: 'prérequis', pv: u ? 'trop de PV' : 'pas assez de PV', reste: 'autres effets' }[f.id] + (/^[VCT]$/.test(f.id) || /^(coûts|économie|pioche|prérequis)$/.test(f.id) ? ' loin de l’officiel' : '');
+  }
+  // Ce que Julien a sorti de la note : statistiques ignorées par lui (un « dont » suit sa ligne : il ne compte pas deux fois) et écarts acceptés.
+  function ignorees(M) { return M.filter(function (m) { return m.acceptee && !m.mere || m.ignoree && !m.parMere && m.role !== 'discret'; }).length; }
+  // Ce qui empêche encore la note de monter, du plus lourd au plus léger : [{ m, gain }], gain = points rendus si l'écart disparaissait (sans le plafond de 4).
   function freins(M) {
-    var n = note(M).exact;
-    return M.filter(function (m) { return m.verdict !== 'ok' && poidsDe(m); }).map(function (m) { m.acceptee = true; var g = note(M).exact - n; m.acceptee = false; return { m: m, gain: g, force: poidsDe(m) * gravite(m) }; })
+    var n = note(M).points; function total() { return note(M).familles.reduce(function (s, f) { return s + f.pts; }, 0); }
+    var t = total();
+    return n.map(function (x) { x.m.acceptee = true; var g = t - total(); x.m.acceptee = false; return { m: x.m, gain: g, force: x.pts }; })
       .sort(function (a, b) { return b.gain - a.gain || b.force - a.force; });
   }
-  // sens : −1 (surtout des manques) à +1 (surtout des excès). parts : { couleurs, badges, reste } sur 10 (absente si tout y est ignoré).
-  function note(M, tout) {
-    var q = {}, perte = 0, sens = 0, parts = {}, moy = 0, pt = 0, plafond = 10;
-    M.forEach(function (m) {
-      var k = partDe(m), w = poidsNote(m), sc = (m.ignoree || m.acceptee) && !tout ? 1 : scoreDe(m), x = w * (1 - sc); perte += x; sens += m.ecart > 0 ? x : -x; if (!k || !w) return;
-      if (k === 'badges') w = Math.max(m.serie, m.ref);
-      var o = q[k] = q[k] || { p: 0, s: 0 }; o.p += w; o.s += w * sc;
-    });
-    PARTS.forEach(function (P) {
-      var o = q[P[0]]; if (!o || !o.p) return;
-      var s = o.s / o.p; parts[P[0]] = Math.round(s * 100) / 10; moy += P[2] * s; pt += P[2];
-      plafond = Math.min(plafond, P[3] + (10 - P[3]) * s);   // une base ratée n'est pas rattrapée par le reste
-    });
-    var n = pt ? Math.max(0, Math.min(plafond, 10 * moy / pt)) : 10, exact = Math.round(n * 100) / 100; n = Math.round(n * 10) / 10;
-    return { note: n, exact: exact, bloquee: !!pt && plafond < 10 * moy / pt, sens: perte ? sens / perte : 0, parts: parts, verdict: n >= 7.5 ? 'ok' : n >= 5 ? 'warn' : 'bad' };
+
+  // ---------- Quel paquet jouer ? (point 708) ----------
+  // Julien mélange des séries entières et ne trie jamais carte par carte : on lui propose UNE série en entier, plus N cartes tirées au hasard dans les autres.
+  // P : les cartes ; x : lettre d'une extension jouée, ou une statistique (mesure) ; o : réglages ; jouees : extensions jouées ; serieDe(carte) → code ;
+  // accepte(M) : écarts acceptés. Rend { serie, taille, n, prises, dispo, total, note } ; { manque } = cartes qu'il faudrait en plus quand aucune série
+  // n'est assez riche ; ou null.
+  function aExt(c, x) { return x === 'V' ? (c.tags || []).indexOf('venus') >= 0 : x === 'C' ? !!(c.flotte || c.commerce || c.colonie) : !!(c.parti || c.politique || c.req === 'turmoil'); }
+  // Part officielle de « base + cette extension » (Vénus : 12 % des cartes).
+  function partOfficielle(R, x) {
+    var sans = String(R.lettres || '').replace(/[A-Z]/g, ''), c = combinaison(x + sans); if (!c || c.n < 40) c = combinaison(x); if (!c) return 0;
+    return definitions(c, { venus: x === 'V', colonies: x === 'C', turmoil: x === 'T' }).filter(function (d) { return PART_EXT[x].indexOf(d.id) >= 0; }).reduce(function (s, d) { return s + d.ref; }, 0) / 100;
+  }
+  // Toujours le même tirage pour la même graine : la note proposée ne change pas d'un affichage à l'autre.
+  function tirage(l, n, graine) { l = l.slice(); var s = graine; for (var i = l.length - 1; i > 0; i--) { s = (s * 16807) % 2147483647; var j = s % (i + 1), z = l[i]; l[i] = l[j]; l[j] = z; } return l.slice(0, n); }
+  function paquet(P, R, o, jouees, x, serieDe, accepte) {
+    var ext = typeof x === 'string', p = ext ? partOfficielle(R, x) : x.ref / 100, val = ext ? function (c) { return un(aExt(c, x)); } : function (c) { return Number(x.val(c)) || 0; }; if (!(p > 0)) return null;
+    var morte = classer(P, jouees).mortes.map(function (m) { return m.c; }), vives = P.filter(function (c) { return morte.indexOf(c) < 0; }), S = {}, tot = 0, n = vives.length; if (!n) return null;
+    vives.forEach(function (c) { var k = serieDe(c), s = S[k] || (S[k] = { k: k, l: [], a: 0 }), v = val(c); s.l.push(c); s.a += v; tot += v; });
+    var L = Object.keys(S).map(function (k) { return S[k]; }).sort(function (a, b) { return b.a / b.l.length - a.a / a.l.length; }), riche = L[0];
+    if (riche.a / riche.l.length <= p && tot / n < p) return { serie: riche.k, manque: Math.max(1, Math.ceil((p * n - tot) / (1 - p) - 1e-9)), part: p };
+    function essai(s) {
+      var autres = vives.filter(function (c) { return serieDe(c) !== s.k; }), q = autres.length ? (tot - s.a) / autres.length : 0, e = s.a / s.l.length - p; if (Math.abs(p - q) < 0.05 * p) return null;
+      // Mélange (s.l + N cartes à la part q) = p. N ≤ 0 : les autres séries penchent du même côté, elles n'y changeront rien.
+      var N = Math.floor((s.a - p * s.l.length) / (p - q) + 1e-9); if (ext && e > 0 && N <= 0) N = Math.floor(s.a / p) - s.l.length; if (N <= 0) return null;
+      var pris = Math.min(N, autres.length), notes = [11, 23, 47, 91, 137].map(function (g) { var D = s.l.concat(tirage(autres, pris, g)), M = mesures(D, R, o); if (accepte) accepte(M); return note(M, classer(D, jouees)).note; }).sort(function (a, b) { return a - b; });
+      return { serie: s.k, taille: s.l.length, n: N, prises: pris, dispo: autres.length, total: s.l.length + pris, note: notes[2], part: p };
+    }
+    var E = (ext ? [riche] : L).map(essai).filter(Boolean); if (!ext) E = E.filter(function (e) { return e.n <= e.dispo; });
+    return E.sort(function (a, b) { return b.note - a.note; })[0] || null;
   }
   function problemes(M, n) {
     var vus = {}, l = M.filter(function (m) { return poidsDe(m) && m.verdict !== 'ok'; });
-    function force(m) { return poidsDe(m) * gravite(m); }
+    var pts = {}; note(M).points.forEach(function (x) { pts[x.id] = x.pts; });
+    function force(m) { return (pts[m.id] || 0) * 100 + poidsDe(m) * gravite(m); }   // 708 : d'abord ce qui coûte le plus de points
     // Un détail ne répète pas sa ligne mère ; une seule ligne pour la pioche et une seule pour les coûts par badge.
     return l.sort(function (a, b) { return force(b) - force(a); }).filter(function (m) { var k = m.mere || (/^(pioche|coutbadge)$/.test(m.bloc) ? m.bloc : m.id); if (vus[k]) return false; vus[k] = 1; return true; }).slice(0, n || 3);
   }
-  function nomBas(m) { return m.nom.charAt(0).toLowerCase() + m.nom.slice(1); }
   function liste(l) { return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]; }
   // Les onze risques validés par Julien (392, 397), plus les cartes mortes (452, 455). { id, titre, texte, stats: [identifiants], force }
   function risques(M, tol, n) {
@@ -1090,5 +1266,5 @@
     return pl(n, 'carte') + ' ' + { vert: 'verte', bleu: 'bleue', rouge: 'rouge' }[s.couleur] + (n > 1 ? 's' : '') + (b.length ? ' ' + b.join(' + ') : s.couleur === 'rouge' ? '' : ' sans badge') + ', ' + TRANCHES[s.tranche][2] + ', ' + eff + (s.pv && s.genre !== 'pv' ? ' + ' + s.pvNom : '') + (s.reqNom ? ', prérequis : ' + (/^(V|\d)/.test(s.reqNom) ? s.reqNom : s.reqNom.charAt(0).toLowerCase() + s.reqNom.slice(1)) : '');
   }
 
-  window.TMSerieConseils = { nTol: nTol, brancher: brancher, choix: choixExces, diluer: diluer, combinaison: combinaison, TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, idees: idees, differente: differente, effetDe: effetDe, note: note, accepter: accepter, freins: freins, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };
+  window.TMSerieConseils = { nTol: nTol, brancher: brancher, choix: choixExces, diluer: diluer, combinaison: combinaison, TOL: TOL, fourchette: fourchette, officiel: officiel, tolerance: tolerance, verdict: verdict, mesures: mesures, parId: parId, solutions: solutions, priorites: priorites, action: action, appliquer: appliquer, creations: creations, idees: idees, differente: differente, effetDe: effetDe, note: note, lireTextes: lireTextes, classer: classer, paquet: paquet, familleDe: familleDe, EXT_NOM: EXT_NOM, accepter: accepter, freins: freins, poidsDe: poidsDe, problemes: problemes, risques: risques, avecTolerance: avecTolerance, enUnite: valeurFr, evaluee: evaluee, bienLue: bienLue, ECART_LU: ECART_LU, PV_ESTIME: PV_ESTIME, pvTotal: pvTotal, moment: moment, badgesDe: badgesDe, mixte: mixte, BADGES: BADGES, TRANCHES: TRANCHES };
 })();
