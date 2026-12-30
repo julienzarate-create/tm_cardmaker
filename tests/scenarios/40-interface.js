@@ -273,7 +273,7 @@ const S = [
   { nom: 'parametres-et-selection', page: async () => {
     const out = {};
     openSettings(); await T.pause(50);
-    for (const t of ['params', 'help', 'tos']) { switchSettingsTab(t); await T.pause(30); out['reglages-' + t] = T.lignes('#settings-overlay'); }
+    for (const t of ['params', 'optim', 'help', 'tos']) { switchSettingsTab(t); await T.pause(30); out['reglages-' + t] = T.lignes('#settings-overlay'); }
     closeSettings();
     await T.demarrer('green_normal');
     const p = T.clic('resources/plant');

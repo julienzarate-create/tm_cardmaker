@@ -29,10 +29,15 @@
   function el(id) { return document.getElementById(id); }
 
   // ---------- Réglages ----------
-  var LS_CASES = 'tm_optim_cases', LS_AVANCE = 'tm_optim_avance_490', LS_FOND = 'tm_optim_fond_490', LS_SUIVANTE = 'tm_coche_suivante';
+  var LS_CASES = 'tm_optim_cases', LS_AVANCE = 'tm_optim_avance_490', LS_FOND = 'tm_optim_fond_490', LS_SUIVANTE = 'tm_coche_suivante', LS_MODE = 'tm_optim_mode';
+  // Point 712 : « Fidèle à l'original » (cartes reprises d'originaux) : le titre ne change jamais ; la 1re proposition est l'illustration
+  // d'origine en mieux, les suivantes sont libres dans l'esprit du titre ; rien n'est posé sur la carte sans un clic sur ▶.
+  function fidele() { return lsGet(LS_MODE) === 'fidele'; }
   function cases() {
     var c = null; try { c = JSON.parse(lsGet(LS_CASES) || 'null'); } catch (e) { c = null; }
-    c = c || {}; return { titre: c.titre !== false, ambiance: c.ambiance !== false, illustration: c.illustration !== false };
+    c = c || {}; var o = { titre: c.titre !== false, ambiance: c.ambiance !== false, illustration: c.illustration !== false };
+    if (fidele()) { o.titre = false; o.fidele = true; }
+    return o;
   }
   function avance() { var v = Number(lsGet(LS_AVANCE)); return lsGet(LS_AVANCE) !== null && [0, 1, 2, 4].indexOf(v) >= 0 ? v : 1; }   // point 490 : 1 d'office (nouvelle clé : l'ancien choix, fait quand la règle était autre, ne compte plus)
   function fond() { return lsGet(LS_FOND) === '1'; }   // point 490 : préparer aussi la carte suivante de la bande, jamais d'office
@@ -230,7 +235,9 @@
     if (une) l.push('Si ton association part d’un organisme, d’une technique, d’un phénomène, d’un lieu ou d’un projet qui existe vraiment : "ancree" = true et "reel" = une ou deux phrases simples et exactes qui disent ce qui est vrai. Sinon "ancree" = false et "reel" vide. "ancrage" : "possible" = true, "explication" vide.');
     else l.push('UNE des 4 associations (une seule, à la place que tu veux) est ANCRÉE DANS LA RÉALITÉ : elle part d’un organisme, d’une technique, d’un phénomène, d’un lieu ou d’un projet qui existe vraiment et qui colle à l’effet ("ancree" = true ; "reel" = une ou deux phrases simples et exactes qui disent ce qui est vrai). Les trois autres ont "ancree" = false et "reel" vide. "ancrage" : "possible" = false si rien de réel ne colle vraiment à cet effet (ne force jamais, n’invente jamais un fait) ; "explication" dit alors pourquoi en une phrase, et les 4 associations sont libres.');
     if (!une) l.push('Les 4 associations sont RADICALEMENT différentes : ni le même angle, ni le même sujet dessiné, ni la même construction de titre.');
-    if (o.illustration && !une) l.push('"origine.dessin" : juge l’illustration de la carte d’origine. "bon" = true seulement si elle est belle, lisible, et fait comprendre l’effet : le créateur pourra alors la garder. "avis" = une phrase. "titre" et "ambiance" = ceux qui vont le mieux avec CE dessin (mêmes règles que plus bas ; "titreGarde" et "ambianceGardee" = true si ce sont ceux d’origine), "synthese" = pourquoi garder ce dessin.');
+    if (o.fidele) l.push('CARTE REPRISE D’UN ORIGINAL : son titre est définitif, c’est lui qui donne l’esprit de tout le reste. Chaque dessin illustre ce TITRE et la règle de la carte ; il peut être radicalement différent de celui d’origine (autre scène, autre cadrage, autre style), jamais hors sujet par rapport au titre.');
+    if (o.fidele && o.illustration && !une && s.original.illustration) l.push('"origine.dessin" : l’illustration d’origine est gardée et embellie, c’est la première proposition du créateur. "bon" = true. "avis" = une phrase. "titre" = le titre d’origine ("titreGarde" = true). "ambiance" = celle qui va le mieux avec CE dessin et ce titre (mêmes règles que plus bas ; "ambianceGardee" = true si c’est celle d’origine), "synthese" = ce que ce dessin raconte de la carte. Tes 4 associations, elles, ont un dessin nouveau.');
+    else if (o.illustration && !une) l.push('"origine.dessin" : juge l’illustration de la carte d’origine. "bon" = true seulement si elle est belle, lisible, et fait comprendre l’effet : le créateur pourra alors la garder. "avis" = une phrase. "titre" et "ambiance" = ceux qui vont le mieux avec CE dessin (mêmes règles que plus bas ; "titreGarde" et "ambianceGardee" = true si ce sont ceux d’origine), "synthese" = pourquoi garder ce dessin.');
     else l.push('"origine.dessin" : "bon" = false et textes vides.');
     // Point 697 (remplace le quota du 623) : une référence seulement si elle sert la règle de la carte, au plus 2 sur 4.
     // Point 692 : titre gardé = le dessin n'a plus de quota de références (outils.js, melangeImages).
@@ -304,7 +311,10 @@
         }).filter(function (a) { var n = normal(a.titre); if (a.titreGarde) return true; if (!n || pris[n] || off[n]) return false; pris[n] = 1; return true; });
         // Point 256 : l'illustration d'origine est bonne : la garder (résolution améliorée) est la PREMIÈRE proposition.
         var o0 = r.origine && r.origine.dessin, garde = null;
-        if (o0 && o0.bon && s.options.illustration && s.original.illustration && !s.associations.length) {
+        if (s.options.fidele && s.options.illustration && s.original.illustration && !s.associations.length) {   // point 712
+          var i0 = s.original.illustration;
+          garde = asso(o0 && String(o0.ambiance || '').trim() ? o0 : { ambianceGardee: true, synthese: (o0 && o0.synthese) || '' }, { fidele: true, fr: i0.idee || 'Illustration d’origine, embellie', prompt: i0.prompt || '', style: { nom: 'Comme l’original', consigne: '' } });
+        } else if (o0 && o0.bon && s.options.illustration && s.original.illustration && !s.associations.length) {
           garde = asso(o0, { conservee: true, fr: 'Illustration d’origine', prompt: '', style: { nom: 'Image conservée', consigne: '' } });
           if (!garde.titreGarde && (off[normal(garde.titre)] || serie.some(function (t) { return normal(t) === normal(garde.titre); }))) { garde.titre = s.original.titre; garde.titreGarde = true; }
         }
@@ -342,17 +352,23 @@
   }
 
   // ---------- Préparation, une proposition après l'autre ----------
+  var QUALITE_FIDELE = 'medium';   // point 712 : en brouillon, l'image serait moins belle que l'original
   function dessiner(s, a) {
     if (!s.options.illustration) { a.etat = 'prete'; return Promise.resolve(); }
     a.etat = 'dessin'; rendre();
     if (a.image.conservee) return conserver(s, a);
-    var im = a.image, prompt = im.prompt + '. Art style: ' + im.style.consigne + '. ' + s.cadrage.regles;
-    return A().drawOne(A().keyOai(), prompt, s.cadrage.taille).then(function (url) {
-      im.q = 'low';   // point 491 : un brouillon ; « Améliorer cette image » (à droite de la carte) en fait une version finie
+    var im = a.image, prompt = im.prompt + '. Art style: ' + im.style.consigne + '. ' + s.cadrage.regles, q = im.fidele ? QUALITE_FIDELE : 'low';
+    return (im.fidele ? TMAtelier.embellir(s.original.illustration, s.cadrage, q) : A().drawOne(A().keyOai(), prompt, s.cadrage.taille)).then(function (url) {
+      im.q = q;   // point 491 : un brouillon ; « Améliorer cette image » (à droite de la carte) en fait une version finie
       if (s.id === courante()) A().galAdd({ url: url, fr: im.fr, prompt: im.prompt, style: im.style, q: im.q });
       else im.galerie = true;   // carte préparée en coulisses : rangée dans l'Atelier à son ouverture
       return Promise.all([TMFinitions.chargerImage(url).then(function (x) { im.url = enJpeg(x, 0.93); }), TMFinitions.localiser(url).then(function (b) { if (b) im.sujet = b; })]);
-    }).then(function () { a.etat = 'prete'; });
+    }).then(function () { a.etat = 'prete'; }, function (e) {
+      if (!im.fidele || !e || !e.safety) throw e;
+      // OpenAI refuse de redessiner cette image : l'illustration d'origine elle-même, agrandie par le navigateur (gratuit).
+      delete im.fidele; im.conservee = true; im.refusee = true; im.style = { nom: 'Image conservée', consigne: '' };
+      return conserver(s, a);
+    });
   }
   // Combien de propositions doivent être prêtes : celle affichée + les propositions d'avance (4 = les 4 premières d'emblée).
   // Point 290 : jamais plus de 4 toutes seules ; la suite se demande (▶ sur la dernière, « Autre proposition », « Variante »).
@@ -427,14 +443,14 @@
     TMFinitions.chargerImage(it.url).then(function (im) {
       a.image.url = enJpeg(im, 0.93); a.image.fr = it.fr || a.image.fr; a.image.prompt = it.prompt || a.image.prompt; a.image.retouchee = true; a.image.q = it.q;
       if (it.style != null) a.image.style = { nom: A().styleName(it.style), consigne: A().styleText(it.style) };   // point 538 : le nom affiché suit l'image
-      delete a.image.conservee; delete a.image.agr; if (it.sujet) a.image.sujet = it.sujet; else if (!it.cad) delete a.image.sujet;
+      delete a.image.conservee; delete a.image.fidele; delete a.image.agr; if (it.sujet) a.image.sujet = it.sujet; else if (!it.cad) delete a.image.sujet;
       garder(s); rendre();
     }).catch(function (e) { console.warn('[TM]', e); });
   }
 
   // ---------- Démarrer ----------
   function cadrageIci() { return { regles: A().artRules(), taille: A().artSize(), fenetre: A().artFrameRect() }; }
-  function nouvelle(id, opt, orig) { return { id: id, options: opt, original: orig, associations: [], pos: -1, attendue: 0, erreur: null, validee: false, surOriginal: false }; }
+  function nouvelle(id, opt, orig) { return { id: id, options: opt, original: orig, associations: [], pos: -1, attendue: 0, erreur: null, validee: false, surOriginal: !!opt.fidele }; }
   function demarrer() {
     var id = courante(); if (!id || !Object.keys(aLayers).length) { toast('Ouvre d’abord une carte.'); return Promise.resolve(); }
     return fiche(id).then(function (av) {
@@ -464,7 +480,7 @@
         if (pas) { s.erreur = 'Place optimisée. Pour les propositions de titre, d’ambiance et d’illustration, ajoute ta clé API OpenAI dans Paramètres.'; rendre(); return; }
         rendre();
         if (!utile) return;
-        if (prete(s, 0) && s.pos < 0) return aller(s, 0);
+        if (prete(s, 0) && s.pos < 0 && !s.surOriginal) return aller(s, 0);
         avancer(s);
       }, function (e) { s._installe = false; throw e; });
   }
@@ -543,7 +559,7 @@
     s.associations = garde ? [garde] : []; s.pos = garde ? 0 : -1; s.attendue = 0; s.erreur = null;
     delete s.memoAmbiance;
     if (garde) delete garde.commentaire;   // point 272 : les commentaires servent jusqu'à la coche verte
-    if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet, conservee: garde.image.conservee, agr: garde.image.agr, q: garde.image.q };   // l'image choisie est déjà dans la carte
+    if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet, conservee: garde.image.conservee, fidele: garde.image.fidele, agr: garde.image.agr, q: garde.image.q };   // l'image choisie est déjà dans la carte
     return s;
   }
   // Valider = coche verte : ce qui n'est pas commencé est annulé, les colonnes reviennent.
@@ -659,7 +675,7 @@
     if (s._applique) return '<div class="opt-prep"><span class="as-spin"></span>Mise en forme de la carte…</div>';
     if (!s._occupe) return '';
     var a = s._cherche ? null : s.associations[s._rang];
-    return '<div class="opt-prep"><span class="as-spin"></span>Proposition ' + (s._rang + 1) + ' en préparation… <small>' + (a ? (a.image.conservee ? 'amélioration de la résolution de l’image d’origine' : 'dessin de l’illustration') : 'recherche du titre, de l’ambiance et de l’idée du dessin') + '</small></div>';
+    return '<div class="opt-prep"><span class="as-spin"></span>Proposition ' + (s._rang + 1) + ' en préparation… <small>' + (a ? (a.image.conservee ? 'amélioration de la résolution de l’image d’origine' : a.image.fidele ? 'l’image d’origine, en mieux' : 'dessin de l’illustration') : 'recherche du titre, de l’ambiance et de l’idée du dessin') + '</small></div>';
   }
   TMCost.CALCULS.proposition = function () { return TMCost.CALCULS.image() + TMCost.moyenne('cadrage') + TMCost.moyenne('associations') / 2; };
   function prixProposition() { return TMCost.indice('associations', 1, ['proposition']); }
@@ -705,13 +721,16 @@
       h += '<div class="opt-nav"><button type="button" class="as-btn alt" data-o="prec" title="' + (s.pos > 0 ? 'Proposition précédente' : 'Carte d’origine') + '"' + (s.pos < 0 || s._applique ? ' disabled' : '') + '>◀</button>' +
         '<span class="opt-pos">' + (s.pos < 0 ? (s.surOriginal ? 'Contenu d’origine' : 'En attente de la 1<sup>re</sup> proposition') : 'Proposition <b>' + (s.pos + 1) + '/' + Math.max(nbPretes(s), avance() === 4 ? AUTO_MAX : 0) + '</b>') + '</span>' +
         '<button type="button" class="as-btn alt" data-o="suiv" title="' + (suiv ? 'Proposition suivante' : neuve ? 'Demande une nouvelle proposition, ajoutée à la suite' : 'La proposition suivante n’est pas encore prête') + '"' + ((suiv || neuve) && !s._applique ? '' : ' disabled') + '>▶</button></div>' +
+        (suiv && s.options.fidele && s.pos < 0 ? '<div class="opt-neuve">Proposition 1 prête (l’image d’origine en mieux) : ▶ la pose sur la carte</div>' : '') +
         (neuve ? '<div class="opt-neuve">▶ demande une nouvelle proposition' + prixProposition() + '</div>' : '');
     }
     h += etatTexte(s) + listeTitres(s);
     if (a && s.actif) h += styleProposition(s, a);
     // Point 273 : titre, ambiance et dessin se voient déjà sur la carte : le panneau dit seulement « pourquoi ça colle ».
-    if (a && (a.pourquoi || a.reel || a.image.conservee)) {
+    if (a && (a.pourquoi || a.reel || a.image.conservee || a.image.fidele)) {
       h += '<div class="opt-asso">' + (a.pourquoi ? '<p>' + esc(a.pourquoi) + '</p>' : '') + (a.reel ? '<div class="opt-reel"><b>Ancrée dans la réalité</b> : ' + esc(a.reel) + '</div>' : '') +
+        (s.options.illustration && a.image.fidele ? '<div class="opt-img"><b class="opt-conservee">Image d’origine, en mieux</b></div>' : '') +
+        (s.options.illustration && a.image.refusee ? '<div class="opt-img">OpenAI n’a pas voulu redessiner cette image : c’est l’originale.</div>' : '') +
         (s.options.illustration && a.image.conservee ? '<div class="opt-img"><b class="opt-conservee">Image conservée</b>' + (a.image.agr ? ' <small>résolution améliorée (400 dpi visés)</small>' : a.image.sansAgr ? ' <small>résolution inchangée : l’IA d’agrandissement n’a pas répondu</small>' : '') + '</div>' : '') + '</div>';
     }
     var aff = window.TMZone && s.options.illustration ? TMZone.affinerBloc() : ''; if (aff) h += '<div class="zr-affiner">' + aff + '</div>';
@@ -751,19 +770,24 @@
   // Une demande à ChatGPT, le classement de Claude, puis les illustrations préparées. lire : la carte est d'abord lue par Claude (import).
   TMCost.CALCULS.optimiser = function (lire) {
     var c = cases(), p = lire ? TMCost.moyenne('import') : 0;
-    if (c.titre || c.ambiance || c.illustration) p += TMCost.moyenne('associations') + TMCost.moyenne('classement') + (c.illustration ? parCarte() * (TMCost.CALCULS.image() + TMCost.moyenne('cadrage')) : 0);
+    if (c.titre || c.ambiance || c.illustration) p += TMCost.moyenne('associations') + TMCost.moyenne('classement') + (c.illustration ? parCarte() * (TMCost.CALCULS.image() + TMCost.moyenne('cadrage')) + (c.fidele ? TMCost.CALCULS.image(QUALITE_FIDELE) - TMCost.CALCULS.image() : 0) : 0);
     return p;
   };
   function bandeauHtml(carteOuverte) {
     var c = cases();
     return '<button type="button" class="sb-b opt-b" data-a="optimiser-ajout" title="Tu choisis une ou plusieurs cartes (image ou RAW) ; le site les lit, range la place, puis propose un titre, une ambiance et une nouvelle illustration. Les avis d’équilibrage se demandent ensuite avec leurs boutons.">Ajouter une carte et l’optimiser' + TMCost.indice('associations', 1, ['optimiser', true]) + '</button>' +
-      (carteOuverte ? '<button type="button" class="sb-b opt-b" data-a="optimiser" title="Même chose sur la carte affichée">Optimiser cette carte' + TMCost.indice('associations', 1, ['optimiser']) + '</button>' : '') +
+      // Mode et cases l'un sur l'autre : la bande du haut garde sa largeur.
+      '<span class="opt-choix">' +
+      '<button type="button" class="opt-mode' + (c.fidele ? ' on' : '') + '" data-a="optimiser-mode" title="' + (c.fidele ? 'Le titre ne change jamais. 1re proposition : l’image d’origine en mieux ; les suivantes sont créatives, dans l’esprit du titre.' : 'Titre, ambiance et illustration nouveaux.') + ' Clic : changer de mode dans Paramètres">Mode : ' + (c.fidele ? 'fidèle à l’original' : 'créatif') + '</button>' +
       '<span class="opt-cases" title="Ce que l’optimisation a le droit de changer (choix gardé)">' + [['titre', 'Titre'], ['ambiance', 'Ambiance'], ['illustration', 'Illustration']].map(function (x) {
-        return '<label><input type="checkbox" data-opt-case="' + x[0] + '"' + (c[x[0]] ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</span>';
+        var bloque = x[0] === 'titre' && c.fidele;
+        return '<label' + (bloque ? ' title="Mode fidèle à l’original : le titre ne change jamais"' : '') + '><input type="checkbox" data-opt-case="' + x[0] + '"' + (c[x[0]] ? ' checked' : '') + (bloque ? ' disabled' : '') + '>' + x[1] + '</label>'; }).join('') + '</span>' + '</span>' +
+      (carteOuverte ? '<button type="button" class="sb-b opt-b" data-a="optimiser" title="Même chose sur la carte affichée">Optimiser cette carte' + TMCost.indice('associations', 1, ['optimiser']) + '</button>' : '');
   }
   document.addEventListener('change', function (ev) {
     var k = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-opt-case'); if (!k) return;
-    var c = cases(); c[k] = ev.target.checked; lsSet(LS_CASES, JSON.stringify(c)); if (window.TMSeries) TMSeries.majBande();
+    var c = {}; try { c = JSON.parse(lsGet(LS_CASES) || 'null') || {}; } catch (e) { c = {}; }
+    c[k] = ev.target.checked; lsSet(LS_CASES, JSON.stringify(c)); if (window.TMSeries) TMSeries.majBande();
   });
   function ajouter() {
     var fi = document.createElement('input'); fi.type = 'file'; fi.id = 'opt-fichier'; fi.multiple = true; fi.accept = 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp'; fi.style.display = 'none';
@@ -789,7 +813,14 @@
 
   // ---------- Paramètres ----------
   function reglages() {
-    var host = el('stab-params'); if (!host || el('optim-section')) return;
+    var host = el('stab-optim'); if (!host || el('optim-section')) return;
+    var m = document.createElement('div'); m.className = 'smod-section'; m.id = 'optim-mode';
+    m.innerHTML = '<div class="smod-section-title">Mode</div>' + [['creatif', 'Créatif', 'le site propose un nouveau titre, un nouveau texte d’ambiance et une nouvelle illustration ; la première proposition se pose toute seule sur la carte.'],
+      ['fidele', 'Fidèle à l’original', 'pour les cartes reprises d’un original. Le titre ne change jamais. Première proposition : l’image d’origine, presque identique mais plus belle (qualité normale, plus chère qu’un brouillon). Les suivantes sont créatives, dans l’esprit du titre. Le texte d’ambiance peut changer. Rien n’est posé sur la carte sans ton clic sur ▶.']].map(function (x) {
+        return '<label class="smod-label opt-regl"><input type="radio" name="optim-mode" value="' + x[0] + '"> <span><b>' + x[1] + '</b> : ' + x[2] + '</span></label>'; }).join('') +
+      '<div class="smod-label opt-regl">Le mode vaut pour toutes les cartes dont les propositions ne sont pas encore commencées, jusqu’à ce que tu le changes. Choisis-le avant d’ajouter tes cartes.</div>';
+    host.appendChild(m);
+    m.querySelectorAll('input').forEach(function (r) { r.onchange = function () { lsSet(LS_MODE, r.value === 'fidele' ? 'fidele' : null); if (window.TMSeries) TMSeries.majBande(); }; }); majMode();
     var d = document.createElement('div'); d.className = 'smod-section'; d.id = 'optim-section';
     d.innerHTML = '<div class="smod-section-title">Optimisation des cartes</div>' +
       '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[0, '0 : seulement la première (le moins cher)'], [1, '1 : la suivante se prépare pendant que tu regardes'], [2, '2 d’avance'], [4, 'Les quatre d’emblée (le plus cher)']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
@@ -806,10 +837,11 @@
     el('optim-suivante').checked = cocheSuivante();
     el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? null : '0'); };
   }
+  function majMode() { document.querySelectorAll('#optim-mode input').forEach(function (r) { r.checked = (r.value === 'fidele') === fidele(); }); }   // aussi à l'ouverture de Paramètres (autre onglet du navigateur)
   ['tm-affiner', 'tm-image-origine'].forEach(function (n) { document.addEventListener(n, function () { if (memoire[courante()]) rendre(); }); });
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMOptim = { montres: montres, valideVue: valideVue, estValidee: estValidee, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, pouces: pouces, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
+  window.TMOptim = { fidele: fidele, majMode: majMode, montres: montres, valideVue: valideVue, estValidee: estValidee, lireIci: lireIci, etatFond: etatFond, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, pouces: pouces, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
     cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
 })();

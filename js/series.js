@@ -174,7 +174,7 @@
       // Point 82 (habillage 6) : bouton orange (payant), prix en euros en bas à droite du bouton.
       if (opts.optimiser) txt = lot.items.length + ' cartes à ajouter' + (code ? ' à la série « ' + (serie.nom || code) + ' »' : '') + ' et à optimiser, dans cet ordre :\n' +
         lot.items.slice(0, 12).map(function (it, k) { return (k + 1) + '. ' + it.nom; }).join('\n') + (lot.items.length > 12 ? '\n… et ' + (lot.items.length - 12) + ' de plus' : '') +
-        '\nToutes les cartes sont lues d’abord. Les propositions se préparent ensuite ' + (opts.optimiser.fond ? 'une carte après l’autre : ' + (opts.optimiser.parCarte > 1 ? 'les ' + opts.optimiser.parCarte + ' propositions' : 'la proposition') + ' de la carte que tu regardes, puis ' + (opts.optimiser.parCarte > 1 ? 'celles' : 'celle') + ' de la carte suivante.' : 'quand tu ouvres une carte.') + ' Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.';
+        '\nToutes les cartes sont lues d’abord. Les propositions se préparent ensuite ' + (opts.optimiser.fond ? 'une carte après l’autre : ' + (opts.optimiser.parCarte > 1 ? 'les ' + opts.optimiser.parCarte + ' propositions' : 'la proposition') + ' de la carte que tu regardes, puis ' + (opts.optimiser.parCarte > 1 ? 'celles' : 'celle') + ' de la carte suivante.' : 'quand tu ouvres une carte.') + (window.TMOptim && TMOptim.fidele() ? '\nMode : fidèle à l’original (titres gardés, première image proche de l’originale).' : '') + ' Le prix du bouton est celui de toutes les cartes, payé au fur et à mesure.';
       var go = opts.optimiser ? TMDialogue.confirmer(txt, { oui: 'Ajouter et optimiser', non: 'Annuler', prix: window.TMCost ? prix * claude + TMCost.CALCULS.optimiser() * aLire.length : null }) :
         claude && !opts.sansQuestion ? TMDialogue.confirmer(txt, { oui: 'Lancer la lecture', non: 'Annuler', prix: window.TMCost ? prix * claude : null }) : Promise.resolve(true);
       return go.then(function (ok) {
@@ -310,7 +310,7 @@
       }
       return fait.then(function () {
         // Série et numéro repris du nom du fichier (sinon ceux du fichier du site).
-        if (window.TMNum && rec.serie && typeof rec.num === 'number') { TMNum.depuisSauvegarde({ serie: rec.serie, num: rec.num }); TMNum.reserve(); }
+        if (window.TMNum && rec.serie && typeof rec.num === 'number') { TMNum.depuisSauvegarde({ serie: rec.serie, num: rec.num, numLettre: rec.numLettre !== undefined ? rec.numLettre : TMNum.tete().numLettre }); TMNum.reserve(); }   // point 709 : la lettre d'un RAW reste
         // Point 168 : « Hors série » : la carte ne garde pas la série qui était ouverte (un RAW de cette série compris).
         if (window.TMNum && rec.horsSerie && String(TMNum.etat().serie || '').toUpperCase() === String(rec.horsSerie).toUpperCase()) TMNum.quitterSerie();
         convertirInconnues();
@@ -442,7 +442,7 @@
       vue.cartes = liste;
       majFichier(rec);
       // Bandeau.
-      var nCarte = window.TMNum && typeof num.num === 'number' ? TMNum.codePour(num.serie, num.num) : '';
+      var nCarte = window.TMNum && typeof num.num === 'number' ? TMNum.codeVu(num) : '';
       var aConf = window.TMImport && TMImport.pendingUnknowns ? TMImport.pendingUnknowns().length : 0;
       var valide = !!(rec && rec.valide);
       var dansSerie = !!(fiche && rec && liste.some(function (c) { return c.id === rec.id; }));
@@ -513,7 +513,7 @@
     var t = trous(liste); if (!t.length) return '';
     return t.length === 1 ? 'Attention : la carte n° ' + t[0] + ' n’existe pas' : 'Attention : les cartes n° ' + plages(t) + ' n’existent pas';
   }
-  function code(rec) { return window.TMNum && typeof rec.num === 'number' ? TMNum.codePour(rec.serie, rec.num) : ''; }
+  function code(rec) { return window.TMNum && typeof rec.num === 'number' ? TMNum.codeVu(rec) : ''; }
   function optim(rec) { return window.TMOptim ? TMOptim.etatFond(rec.id) : ''; }
   function vignetteHtml(rec) {
     var en = rec.id === vue.courant, al = window.TMExportSerie ? TMExportSerie.alerte(rec.id) : '';   // point 336 : signalée par le dernier enregistrement de la série
@@ -600,6 +600,7 @@
     else if (a === 'ajouter') ajouterUneCarte();
     else if (a === 'optimiser-ajout') TMOptim.ajouter();
     else if (a === 'optimiser') TMOptim.demarrer();
+    else if (a === 'optimiser-mode') { openSettings(); switchSettingsTab('optim'); }
     else if (a === 'supprimer') supprimerCarte();
     else if (a === 'recharger') choisirRechargement();
     else if (a === 'generer') { if (window.TMSerieGen && vue.serie) TMSerieGen.fenetreUne(vue.serie); }
@@ -757,7 +758,7 @@
         if (!rec) { toast('Cette carte n’existe plus.'); return; }
         return TMDialogue.confirmer('Remplacer le contenu de la carte ' + (code(rec) ? code(rec) + ' ' : '') + '« ' + (rec.titre || 'Sans titre') + ' » par celui de « ' + f.name + ' » ?\nElle garde son numéro et sa place dans la série.', { titre: 'Recharger depuis un RAW', oui: 'Remplacer' }).then(function (ok) {
           if (!ok || id !== C().courante()) return;
-          var neuve = Object.assign({}, rec, { attente: true, contenu: { genre: 'raw' }, src: c.src, fichier: f.name });
+          var neuve = Object.assign({}, rec, { attente: true, contenu: { genre: 'raw' }, src: c.src, fichier: f.name, numLettre: rec.numLettre || '' });
           ['valide', 'valideSig', 'aVerifier', 'aOptimiser'].forEach(function (k) { delete neuve[k]; });
           if (lot) lot.dernierAuto = null;
           return C().ecrireCarte(neuve).then(function () { return construire(id); }).then(function (r) {

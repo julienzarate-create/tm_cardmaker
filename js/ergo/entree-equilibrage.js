@@ -558,6 +558,32 @@ var DESC_PLACEHOLDERS = ["Description de carte (effet immédiat éventuel)."];
 var EFFECT_PLACEHOLDERS = ["Effet : lorsque… (texte de l’effet)", "Action : … (texte de l’action)", "Effet : … (texte de l’effet)", "Action : … OU … (texte de l’action)"];
 // Points 234 et 251 : les retours à la ligne posés par « Optimiser la place » (une action par ligne) ne changent pas le texte.
 function aPlat(t) { return String(t || "").replace(/\s*\n\s*/g, " ").trim(); }
+// Point 711 : le site réécrit un texte où Julien a mis des retours à la ligne : ils sont reportés entre les mêmes mots du nouveau texte.
+// Un retour dont tous les mots proches ont disparu n'a plus de place : lui seul est perdu.
+function reporterSauts(vieux, neuf) {
+  vieux = String(vieux || ""); neuf = String(neuf || ""); if (vieux.indexOf("\n") < 0 || !neuf) return neuf;
+  function mots(t) { return t.trim().split(/([^\S\u00a0]+)/); }   // mots aux rangs pairs, blancs aux rangs impairs
+  function cle(m) { return m.replace(/[()\u00a0]/g, "").toLowerCase(); }
+  var a = mots(vieux), b = mots(neuf), A = [], B = [], i, j, T = [], paire = {};
+  for (i = 0; i < a.length; i += 2) A.push(cle(a[i])); for (j = 0; j < b.length; j += 2) B.push(cle(b[j]));
+  for (i = A.length; i >= 0; i--) { T[i] = []; for (j = B.length; j >= 0; j--) T[i][j] = i === A.length || j === B.length ? 0 : A[i] === B[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]); }
+  for (i = 0, j = 0; i < A.length && j < B.length;) { if (A[i] === B[j]) paire[i++] = j++; else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++; }
+  for (i = 1; i < A.length; i++) {
+    var blanc = a[2 * i - 1]; if (blanc.indexOf("\n") < 0) continue;
+    var ou = paire[i] !== undefined ? paire[i] : paire[i - 1] !== undefined ? paire[i - 1] + 1 : 0;
+    // Les deux voisins ont changé (« 1 plante » devient « 3 plantes ») : même rang après le dernier mot commun, ou avant le suivant.
+    for (var k = 2; !ou && k <= 4; k++) { if (paire[i - k] !== undefined) ou = paire[i - k] + k; else if (paire[i + k - 1] !== undefined) ou = paire[i + k - 1] - k + 1; }
+    if (ou > 0 && ou < B.length) b[2 * ou - 1] = blanc;
+  }
+  return b.join("");
+}
+// Texte réécrit par le site, avec les retours tapés à la main s'il y en a.
+function avecSauts(l, neuf) {
+  if (!l._sautsMain) return neuf;
+  var t2 = reporterSauts(l.data, neuf); if (t2.indexOf("\n") < 0) delete l._sautsMain;
+  return t2;
+}
+E.avecSauts = avecSauts;
 function isAutoable(t2, kind) {
   if (!t2 || t2.type !== "text") return false;
   if (t2._autoText !== undefined && aPlat(t2.data) === aPlat(t2._autoText)) return true;
@@ -568,7 +594,7 @@ function isAutoable(t2, kind) {
 // Les textes tapés à la main ne sont jamais touchés ; le texte d'ambiance n'en a jamais.
 E.paren = function (txt) { txt = String(txt || "").trim(); if (!txt || /^\(.*\)$/.test(txt)) return txt; return "(" + txt + ")"; };
 function kindPlat(t2) { return t2.role === "effect" || t2.role === "effect2"; }
-function setAuto(t2, txt) { if (!txt || (kindPlat(t2) ? aPlat(t2.data) === aPlat(txt) : t2.data === txt)) return false; t2.data = txt; t2._autoText = txt; return true; }
+function setAuto(t2, txt) { if (!txt || (kindPlat(t2) ? aPlat(t2.data) === aPlat(txt) : t2.data === txt)) return false; t2.data = avecSauts(t2, txt); t2._autoText = txt; return true; }
 // Textes d'effet / d'action : un par rangée (les deux actions « OU » partagent un seul texte).
 // Textes déjà rangés sous une rangée d'action / d'effet (voir layoutTopRows).
 // Marque non enregistrée (propriété non énumérable : absente des sauvegardes).
@@ -614,14 +640,14 @@ function phrasesRangees(rows) {
 E.majTexte = function (id, neuf) {
   var l = L(id), r = roles(), txt = "", d = id === r.description; if (!l || l.type !== "text") return false;
   var auto = !neuf || isAutoable(l, d ? "description" : "effect");
-  if (neuf) txt = neuf.replace(/([^.)\s])[^\S\n]*\n[^\S\n]*/g, "$1 ");   // les lignes sont recoupées ; un retour après une phrase reste
+  if (neuf) txt = l._sautsMain ? neuf : neuf.replace(/([^.)\s])[^\S\n]*\n[^\S\n]*/g, "$1 ");   // les lignes sont recoupées ; un retour après une phrase reste
   else if (d) txt = E.paren(E.generateDescription());
   else if (vertical()) { var g = phrasesRangees(topRows())[effectTexts().indexOf(l)]; txt = g && g.txt ? E.paren(g.txt + ".") : ""; }
   else txt = E.hzPhrase(l);
   if (!txt) return false;
   var suivi = !!E.flowLines(l), y = l.y, x = l.x, w = l.width, h = l.height, ls = l.lineSpace;
-  l.data = txt; if (auto) { l._autoText = txt; if (d) { l._autoFull = txt; delete l._autoShort; } }
-  delete l._fmt; delete l._sautsMain; delete l._flow;
+  var main = !!l._sautsMain; l.data = main && !neuf ? avecSauts(l, txt) : txt; if (auto) { l._autoText = txt; if (d) { l._autoFull = txt; delete l._autoShort; } }
+  delete l._fmt; delete l._flow; if (String(l.data).indexOf("\n") < 0 || !main) delete l._sautsMain;   // point 711
   if (l._frame) fitFrame(l, id);
   else if (suivi && d && vertical() && !flowDesc(l, bodyZone(), id)) { l.x = x; l.y = y; l.width = w; l.height = h; l.lineSpace = ls; delete l._flow; }
   return true;
@@ -634,9 +660,12 @@ E.refreshTexts = function (force) {
     var full = E.paren(E.generateDescription()); SHORT = true; var sh = E.paren(E.generateDescription()); SHORT = false;
     var was = d._autoFull;
     d._autoShort = sh !== full ? sh : undefined;
-    if (full && (was !== full || d.data !== d._autoText)) { d.data = full; d._autoText = full; d._autoFull = full; changed = true; E.autoDescription(r.description, true); }
+    // Point 711 : seuls des retours à la ligne ont été ajoutés à la main : le texte est déjà le bon.
+    var bon = d._sautsMain && was === full && aPlat(d.data) === aPlat(d._autoText);
+    if (full && !bon && (was !== full || d.data !== d._autoText)) { d.data = avecSauts(d, full); d._autoText = d.data; d._autoFull = full; changed = true; E.autoDescription(r.description, true); }
     else if (full && !was) d._autoFull = full;
-    else if (!full && was && d.data === d._autoText) {
+    else if (!full && was && aPlat(d.data) === aPlat(d._autoText)) {
+      delete d._sautsMain;
       // Plus aucune icône : on revient au texte d'exemple (toujours remplacé automatiquement ensuite).
       d.data = DESC_PLACEHOLDERS[0]; d._autoText = d.data; d._autoFull = undefined; d._autoShort = undefined; changed = true; E.autoDescription(r.description, true);
     }

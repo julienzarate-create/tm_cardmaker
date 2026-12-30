@@ -624,3 +624,12 @@ les badges d'une carte rouge ne la sauvent pas. Une nouvelle tournure de phrase 
 **Référence** : `boitesEre` = coût et production par badge, prérequis Science avec l'Ère des Corporations ; la fourchette couvre avec et sans. Ressources posées : « Ajoutez 2 microbes à une AUTRE carte » compte ; un badge Microbe, Animal ou
 Science ne compte plus comme une ressource posée (`out.pose`).
 **Essais** : `tests/scenarios/122-retours-708.js` : boîtes officielles = 10, tirages au hasard bien notés, paquets déséquilibrés sous 5, exemple validé (20 badges Vénus sur 30 cartes : 137 à ajouter).
+
+Points 709, 711 et 712 (30 décembre 2026 ; le 710 est abandonné), `FORMAT_RAW` inchangé (un champ facultatif en tête : `numLettre`).
+**709** : « X71 » tapé dans « Numéro de la carte » : `num` reste le nombre 71 (tri, anciens RAW), `numLettre` = « X », propre à la carte. `caseTexte` (case de la carte) et `codeVu` (bande, « Mes cartes ») l'affichent ; `codePour` (noms de
+fichiers, Excel) reste série + numéro. La lettre suit « Renuméroter la série » ; une nouvelle carte ou un changement de série n'en a pas.
+**711** : `noterSauts` (`parametres.js`) marque tout retour ajouté, déplacé ou retiré à la main (`_sautsMain`), plus seulement un changement du nombre de lignes. **Tout code qui réécrit un texte de la carte passe par `E.avecSauts(calque, neuf)`**
+(`entree-equilibrage.js`) : les retours sont reportés entre les mêmes mots. `_sautsMain` sans aucun retour dans le texte = Julien a enlevé ceux du site, qui ne les remet pas. Un nouveau texte choisi (ambiance proposée) repart de zéro.
+**712** : onglet `#stab-optim` de Paramètres (il contient aussi les réglages « Optimisation des cartes »), mode dans `tm_optim_mode` (`fidele`, absent = créatif), lu par `cases()` au début de chaque préparation, donc avant tout préchargement.
+Mode fidèle : `options.titre` = false, `options.fidele` ; 1re association `image.fidele` = `TMAtelier.embellir` (images/edits, qualité `QUALITE_FIDELE`, au format de la carte préparée, même en coulisses) ; `surOriginal` = vrai au départ : rien n'est posé
+sans ▶. Image refusée par OpenAI : l'originale agrandie (`conserver`).

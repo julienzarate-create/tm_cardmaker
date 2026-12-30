@@ -169,7 +169,7 @@
   var _vu = null;
   function resume(json) {
     var cal = JSON.parse(json), t = cal[0] && cal[0]._jz ? cal[0] : {}, f = cal.filter(function (l) { return l && l.type === 'base'; })[0] || {};
-    return { num: { serie: t.serie || '', num: typeof t.num === 'number' ? t.num : null }, _horsCompte: f._horsCompte, _nomCarte: f._nomCarte };
+    return { num: { serie: t.serie || '', num: typeof t.num === 'number' ? t.num : null, numLettre: t.numLettre }, _horsCompte: f._horsCompte, _nomCarte: f._nomCarte };
   }
   function noterVu(json) { try { _vu = resume(json); } catch (e) { _vu = null; } }
   function adopter(rec) {
@@ -338,6 +338,7 @@
         coche(rec, json, images);
         rec.modifie = maintenant(); rec.json = json; rec.h = h; rec.images = images; rec.onglet = O.jeton;
         rec.titre = t.title || (window.TMNum && TMNum.nomDonne()) || ''; rec.modele = t.template || ''; rec.serie = num.serie || ''; rec.num = typeof num.num === 'number' ? num.num : null;
+        if (num.numLettre) rec.numLettre = num.numLettre; else delete rec.numLettre;   // point 709
         // Point 83 (habillage 6) : la carte est rattachée à la FICHE de sa série (identifiant), plus seulement à sa lettre :
         // une ancienne carte de même lettre (fiche supprimée puis recréée) ne se mélange plus à la bande d'une nouvelle série.
         var sc = serieCourante();
@@ -601,7 +602,7 @@
       return '<span class="mc-p ' + c + '" title="' + esc(n[1]) + (v === true ? ' : oui' : v === false ? ' : non' : ' : sans objet') + '">' + esc(n[1]) + '</span>';
     }).join('') + '</div>';
   }
-  function code(rec) { return window.TMNum && rec.num !== null && rec.num !== undefined ? TMNum.codePour(rec.serie, rec.num) : ''; }
+  function code(rec) { return window.TMNum && rec.num !== null && rec.num !== undefined ? TMNum.codeVu(rec) : ''; }
   function date(t) { try { return new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
   function tuile(rec) {
     var en = rec.id === courant;

@@ -1,0 +1,35 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "depart": {
+   "ambiance": "Rien ne se perd et tout pousse encore",
+   "description": "(Gagnez 1 plante et 1 acier.)",
+   "effet": "(Action : Dépensez 1 énergie pour piocher 1 carte.)"
+  },
+  "enleves": "(Gagnez 3 plantes et 1 acier.)",
+  "enregistrée et rouverte": "identique",
+  "iconeChangee": {
+   "ambiance": "Rien ne se perd et tout\npousse encore",
+   "description": "(Gagnez 3\nplantes et 1 acier.)",
+   "effet": "(Action : Dépensez 1 énergie\npour piocher 1 carte.)"
+  },
+  "icône déplacée": "identique",
+  "miseAJour": "(Gagnez 3\nplantes et 1 acier.)",
+  "optimiser la place": "identique",
+  "optimiser la place, 2e fois": "identique",
+  "reports": [
+   "Gagnez 3 plantes.\nPiochez 1 carte.",
+   "Gagnez 3\nplantes.",
+   "Gagnez 2 plantes\net 3 titanes.",
+   "Tout autre texte."
+  ],
+  "retour déplacé puis optimisé": "identique",
+  "tapes": {
+   "ambiance": "Rien ne se perd et tout\npousse encore",
+   "description": "(Gagnez 1\nplante et 1 acier.)",
+   "effet": "(Action : Dépensez 1 énergie\npour piocher 1 carte.)"
+  },
+  "texte redimensionné": "identique",
+  "textes relus": "identique"
+ }
+}

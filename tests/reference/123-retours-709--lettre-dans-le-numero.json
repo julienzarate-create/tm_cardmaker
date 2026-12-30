@@ -1,0 +1,74 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "3": {
+   "case": "03",
+   "champ": "3",
+   "fichier": "RAW_B03_Mare",
+   "tete": {
+    "num": 3,
+    "serie": "B"
+   }
+  },
+  "210": {
+   "case": "210",
+   "champ": "210",
+   "fichier": "RAW_B210_Digue",
+   "tete": {
+    "num": 210,
+    "serie": "B"
+   }
+  },
+  "X71": {
+   "case": "X71",
+   "champ": "X71",
+   "fichier": "RAW_B71_Parc",
+   "tete": {
+    "num": 71,
+    "numLettre": "X",
+    "serie": "B"
+   }
+  },
+  "bande": [
+   "B03 · MARE",
+   "X71 · PARC",
+   "B210 · DIGUE"
+  ],
+  "bandeApres": [
+   "B01 · MARE",
+   "X02 · PARC",
+   "B03 · DIGUE"
+  ],
+  "nouvelle": "07",
+  "raw": [
+   "X02",
+   "02"
+  ],
+  "renumerotee": {
+   "case": "X02",
+   "champ": "X2",
+   "fichier": "RAW_B02_Parc",
+   "tete": {
+    "num": 2,
+    "numLettre": "X",
+    "serie": "B"
+   }
+  },
+  "rouverte": {
+   "case": "X71",
+   "champ": "X71",
+   "fichier": "RAW_B71_Parc",
+   "tete": {
+    "num": 71,
+    "numLettre": "X",
+    "serie": "B"
+   }
+  },
+  "saisies": {
+   "": "",
+   "AB71": "71",
+   "X 12": "X12",
+   "x7": "X07"
+  }
+ }
+}

@@ -653,11 +653,11 @@ function hzTexts(force) {
   var changed = false, r = roles(), d = r.description ? L(r.description) : null;
   if (d && (force || isAutoable(d, "description"))) {
     var full = E.paren(E.generateDescription());
-    if (full && d.data !== full) { d.data = full; d._autoText = full; d._autoFull = full; changed = true; }
+    if (full && (d._sautsMain ? aPlat(d.data) !== aPlat(full) : d.data !== full)) { d.data = avecSauts(d, full); d._autoText = d.data; d._autoFull = full; changed = true; }
     else if (!full && (d.data === d._autoText || isAutoable(d, "description") || d.data === E.paren(t("default_description")))) {
       // Carte encore vide : texte d'attente propre à la famille (au lieu du texte d'exemple des cartes verticales).
       var ph = hzFam() === "corporation" ? "(Vous commencez avec … M€.)" : "(Effet immédiat du Prélude.)";
-      if (d.data !== ph) { d.data = ph; d._autoText = ph; d._autoFull = undefined; changed = true; }
+      if (d.data !== ph) { d.data = ph; delete d._sautsMain; d._autoText = ph; d._autoFull = undefined; changed = true; }
     }
   }
   var rows = hzRows();
@@ -665,7 +665,7 @@ function hzTexts(force) {
     var u = uidOf(p), t2 = textOfZone(u); if (!t2) return;
     if (!(force || isAutoable(t2, "effect") || t2.data === t2._autoText)) return;
     var txt = hzPhraseCadre(p, rows);
-    if (t2.data !== txt) { t2.data = txt; t2._autoText = txt; changed = true; }
+    if (t2._sautsMain ? aPlat(t2.data) !== aPlat(txt) : t2.data !== txt) { t2.data = avecSauts(t2, txt); t2._autoText = t2.data; changed = true; }
   });
   return changed;
 }

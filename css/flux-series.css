@@ -6,6 +6,11 @@
 body #serie-bandeau .opt-cases { display: inline-flex; align-items: center; gap: 9px; font: 600 12px Barlow, sans-serif; color: #D9D4CA; }
 body #serie-bandeau .opt-cases label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 body #serie-bandeau .opt-cases input { margin: 0; accent-color: #e07b2a; }
+/* 712 : mode au-dessus des trois cases. */
+body #serie-bandeau .opt-choix { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+body #serie-bandeau .opt-mode { padding: 0; border: 0; background: none; box-shadow: none; font: 700 12.5px/16px Barlow, sans-serif; color: #EEE8DC; text-decoration: underline; cursor: pointer; }
+body #serie-bandeau .opt-mode:hover { color: #fff; } body #serie-bandeau .opt-mode.on { color: #ffb36b; }
+body .opt-regl input[type=radio] { flex: 0 0 auto; margin: 2px 0 0; accent-color: #e07b2a; }
 body .lb-optim { position: absolute; left: 0; right: 0; bottom: 0; font: 700 10px/14px Barlow, sans-serif; background: #2b4a63; color: #fff; border-radius: 0 0 3px 3px; text-align: center; }
 body .lb-verif { position: absolute; left: 0; right: 0; bottom: 0; font: 700 10px/14px Barlow, sans-serif; background: #e07020; color: #1a0d00; border-radius: 0 0 3px 3px; text-align: center; }
 

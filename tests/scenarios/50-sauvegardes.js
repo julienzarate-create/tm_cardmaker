@@ -328,6 +328,15 @@ const CONSTRUIRE = {
       TMErgo.changeN(T.clic('misc/megacredit'), -1, true); T.deselectionner(); T.clic('resources/heat');
       TMErgo.applyTitle('Bains volcaniques'); TMErgo.refreshTexts(); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Points 709 et 711 (30 décembre) : numéro avec sa lettre (numLettre en tête), retour à la ligne dans un texte écrit par le site.
+  'numero-avec-lettre-retour-garde': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal'); T.clic('resources/plant'); T.deselectionner(); T.clic('resources/steel'); T.deselectionner(); T.habiller(8, 'Parc', 'Un banc, un arbre');
+      const d = TMErgo.roles().description; T.selectionner(d); const i = document.getElementById('inputdata'); i.value = i.value.replace(' et ', '\net '); updateValue(i);
+      TMNum.changeSerie('S'); TMNum.changeNumero('X71'); T.deselectionner(); TMErgo.refreshTexts(); drawProject(); saveToHistory(); autoSaveImmediately();
+      if (!/\n/.test(aLayers[d].data) || !aLayers[d]._sautsMain || TMNum.tete().numLettre !== 'X') throw new Error('lettre ou retour absents du témoin');
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

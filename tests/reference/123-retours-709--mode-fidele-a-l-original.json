@@ -1,0 +1,109 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avant": {
+   "ambiance": "En mimant la génétique environnante, elles augmentent leurs chances d’adaptation",
+   "brouillon": false,
+   "idee": "",
+   "origine": false,
+   "position": -1,
+   "titre": "BACTÉRIES MIMÉTIQUES"
+  },
+  "choisi": [
+   "Mode : fidèle à l’original",
+   [
+    false,
+    true,
+    null
+   ]
+  ],
+  "consigne": [
+   true,
+   true
+  ],
+  "creatif": [
+   "Mode : créatif",
+   [
+    true,
+    false
+   ]
+  ],
+  "depart": "Mode : créatif",
+  "deuxieme": {
+   "ambiance": "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
+   "brouillon": true,
+   "idee": "colonie qui change de peau",
+   "origine": false,
+   "position": 1,
+   "titre": "BACTÉRIES MIMÉTIQUES"
+  },
+  "dit": "Proposition 1 prête (l’image d’origine en mieux) : ▶ la pose sur la carte",
+  "imagesDessinees": true,
+  "onglet": [
+   "smod-tab active",
+   true,
+   0
+  ],
+  "original": {
+   "ambiance": "En mimant la génétique environnante, elles augmentent leurs chances d’adaptation",
+   "brouillon": false,
+   "idee": "",
+   "origine": false,
+   "position": -1,
+   "titre": "BACTÉRIES MIMÉTIQUES"
+  },
+  "premiere": {
+   "ambiance": "Le dessin d’origine raconte déjà tout",
+   "brouillon": false,
+   "idee": "Illustration d’origine, embellie",
+   "origine": false,
+   "position": 0,
+   "titre": "BACTÉRIES MIMÉTIQUES"
+  },
+  "propositions": [
+   [
+    "BACTÉRIES MIMÉTIQUES",
+    true,
+    true,
+    "medium",
+    "prete"
+   ],
+   [
+    "BACTÉRIES MIMÉTIQUES",
+    true,
+    false,
+    "low",
+    "prete"
+   ],
+   [
+    "BACTÉRIES MIMÉTIQUES",
+    true,
+    false,
+    "low",
+    "prete"
+   ],
+   [
+    "BACTÉRIES MIMÉTIQUES",
+    true,
+    false,
+    "low",
+    "prete"
+   ],
+   [
+    "BACTÉRIES MIMÉTIQUES",
+    true,
+    false,
+    "",
+    "idee"
+   ]
+  ],
+  "retouches": [
+   [
+    "medium",
+    "1792x880",
+    true,
+    "gpt-image-2.6-flare"
+   ]
+  ]
+ }
+}

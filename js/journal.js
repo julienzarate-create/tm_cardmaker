@@ -225,7 +225,7 @@ function installUI() {
   var chip = document.createElement('button');
   chip.id = 'journal-chip'; chip.type = 'button';
   chip.title = 'Journal des imports et de tes actions : clique pour le télécharger ou le vider (⚙️ Paramètres)';
-  chip.onclick = function () { if (typeof openSettings === 'function') openSettings(); var s = document.getElementById('journal-section'); if (s) s.scrollIntoView({ block: 'center' }); };
+  chip.onclick = function () { if (typeof openSettings === 'function') { openSettings(); switchSettingsTab('params'); } var s = document.getElementById('journal-section'); if (s) s.scrollIntoView({ block: 'center' }); };
   // Audit C5 : la pastille se range dans l'en-tête de la barre de gauche au lieu de flotter par-dessus ses rubriques.
   var tete = document.querySelector('#mySidebar .sb-head');
   (tete || document.body).appendChild(chip);
