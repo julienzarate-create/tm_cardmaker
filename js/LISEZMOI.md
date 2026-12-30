@@ -633,3 +633,7 @@ fichiers, Excel) reste série + numéro. La lettre suit « Renuméroter la séri
 **712** : onglet `#stab-optim` de Paramètres (il contient aussi les réglages « Optimisation des cartes »), mode dans `tm_optim_mode` (`fidele`, absent = créatif), lu par `cases()` au début de chaque préparation, donc avant tout préchargement.
 Mode fidèle : `options.titre` = false, `options.fidele` ; 1re association `image.fidele` = `TMAtelier.embellir` (images/edits, qualité `QUALITE_FIDELE`, au format de la carte préparée, même en coulisses) ; `surOriginal` = vrai au départ : rien n'est posé
 sans ▶. Image refusée par OpenAI : l'originale agrandie (`conserver`).
+
+### Mise en ligne bloquée sur « Queued »
+
+Après une fusion, GitHub met le site en ligne tout seul (onglet Actions, « pages build and deployment »), en 1 à 2 minutes. Si une mise en ligne reste sur « Queued » et que GitHub refuse de l'annuler, une nouvelle fusion sur `master` en lance une autre, qui contient aussi les changements en attente.
