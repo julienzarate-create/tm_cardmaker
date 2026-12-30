@@ -254,6 +254,19 @@
       return out.toDataURL('image/jpeg', 0.82);
     } catch (e) { console.warn('Mes cartes : vignette impossible', e); return ''; }
   }
+  // Point 696 : vignette redessinée en coulisses. h = empreinte de la carte dessinée : si la carte a changé entre-temps, sa propre écriture a
+  // déjà refait la vignette. vd (champ facultatif de la fiche, jamais dans le RAW) = version du site qui a dessiné la vignette.
+  // Rend vrai si l'image a changé ; sans = true : la bande est prévenue plus tard par l'appelant.
+  var VERSION_SITE = (function () { var s = document.querySelector('script[src*="js/coulisses.js"]'); return s ? (s.getAttribute('src').split('?v=')[1] || '') : ''; })();
+  function majVignette(id, h, image, sans) {
+    var fin = _enCours.then(function () { return lire('cartes', id); }).then(function (r) {
+      if (!r || r.attente || r.h !== h || !image) return false;
+      var autre = r.vignette !== image; if (!autre && r.vd === VERSION_SITE) return false;
+      r.vignette = image; r.vd = VERSION_SITE;
+      return ecrire('cartes', r).then(function () { if (autre && !sans) notifier(); return autre; });
+    }).catch(function (e) { console.warn('[TM] vignette', e); return false; });
+    _enCours = fin; return fin;
+  }
   // Pastilles : true = vert, false = rouge, null = sans objet.
   function pastilles(h, ancienne) {
     var p = { image: !!(ancienne && ancienne.expImage === h), raw: !!(ancienne && ancienne.expRaw === h), titre: false, illustration: false, description: false, ambiance: false, equilibrage: null };
@@ -329,7 +342,7 @@
         // une ancienne carte de même lettre (fiche supprimée puis recréée) ne se mélange plus à la bande d'une nouvelle série.
         var sc = serieCourante();
         if (sc && codeDe(sc.code) === codeDe(rec.serie)) rec.serieId = sc.id; else if (!rec.serie) delete rec.serieId;
-        rec.vignette = vignette();
+        rec.vignette = vignette(); rec.vd = VERSION_SITE;
         rec.p = pastilles(h, ancienne);
         // Point 44 ter (habillage 4) : icônes encore à confirmer (signal sur la vignette de la bande et de « Mes cartes »).
         try { rec.aConfirmer = window.TMImport && TMImport.pendingUnknowns ? TMImport.pendingUnknowns().length : 0; } catch (e) { rec.aConfirmer = 0; }
@@ -761,7 +774,7 @@
           return p.then(function () {
             voile('Vignettes : carte ' + (k + 1) + ' sur ' + l.length + '…');
             return ouvrirCarte(c.id).then(function () { return new Promise(function (ok2) { setTimeout(ok2, 250); }); }).then(function () {
-              return lire('cartes', c.id).then(function (r) { if (!r) return; r.vignette = vignette(); return ecrire('cartes', r); });
+              return lire('cartes', c.id).then(function (r) { if (!r) return; r.vignette = vignette(); r.vd = VERSION_SITE; return ecrire('cartes', r); });
             }).catch(function (e) { console.warn('[TM] vignette', e); });
           });
         }, Promise.resolve()).then(function () {
@@ -921,6 +934,6 @@
     preparer: function (id) { ouverture = id; _perdues = 0; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
     ecrireSerie: function (s) { return ecrire('series', s).then(chargerSeries); }, effacerSerie: function (id) { return effacer('series', id).then(chargerSeries); },
     serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, effacerCartes: effacerCartes, nettoyerImages: nettoyerImages, renumeroter: renumeroter, dernierNumero: dernierNumero,
-    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee, signer: signer, devalider: devalider, modifierFond: modifierFond,
+    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); }, vientDEtreValidee: vientDEtreValidee, signer: signer, devalider: devalider, vignette: vignette, majVignette: majVignette, versionSite: VERSION_SITE, notifier: notifier, modifierFond: modifierFond,
     pastillesHtml: pastillesHtml, NOMS_P: NOMS_P };
 })();

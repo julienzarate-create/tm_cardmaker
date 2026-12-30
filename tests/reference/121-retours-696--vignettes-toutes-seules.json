@@ -1,0 +1,21 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": [
+   [
+    1,
+    true,
+    true
+   ],
+   [
+    2,
+    true,
+    true
+   ]
+  ],
+  "cadre": false,
+  "changees": 2,
+  "encore": 0,
+  "resteIdentique": true
+ }
+}

@@ -205,6 +205,7 @@ function startTemplate(name) {
   hideStart();
   if (!megaTemplates || !megaTemplates[name]) return;
   currentTemplateName = name;
+  if (window.TMErgo && TMErgo.modeChoisi) TMErgo.modeChoisi();   // point 700
   document.getElementById("layerlist").innerHTML = "";
   ddcount = 0; aLayers = {}; tagCount = 0; undoHistory = []; undoIndex = -1;
   antiOverlapCounters = {}; wrapPositions = {}; // Reset des compteurs

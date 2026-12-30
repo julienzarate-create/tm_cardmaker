@@ -22,6 +22,14 @@ var REFERENCES_FR = 'RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconn
   'La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait. ';
 var TITRE_ICONIQUE = 'TITRE ICONIQUE À RÉFÉRENCE : un jeu de mots ou une référence connue, avec le VRAI nom de la marque, de l’œuvre ou de la personne si c’est plus fort (exemples du ton voulu, à ne pas recopier : « Dyson Atmos’Air », ' +
   '« Uber Eats Bio », « Projet Oppenheimer », « Concession Tesla », « Parasite Xénomorphe »). 1 à 4 mots, 22 caractères au plus si possible, espaces compris. ' + REFERENCES_FR;
+// Point 697 (30 décembre 2026) : titres et dessins partent de la RÈGLE de la carte, jamais d'un thème voisin (ex. P25 « Quatrième objectif »).
+var REGLE_D_ABORD = 'LA RÈGLE D’ABORD : avant toute idée, dis-toi en une phrase simple ce que la règle de la carte change pour le joueur (ce qu’elle permet, donne, retire ou interdit, et ce qu’elle a de particulier). ' +
+  'Le titre et le dessin racontent CETTE règle, pas un thème voisin ni un simple mot de la carte. Exemple validé : une carte permet de réclamer un QUATRIÈME objectif alors que la partie n’en prévoit que trois ; bon dessin : un podium à trois marches et un quatrième qui fait la fête à côté ; mauvais dessin : une fusée ou un trophée, qui iraient à n’importe quelle carte. ' +
+  'L’humour, le jeu de mots, la marque ou la référence sont permis seulement s’ils servent la règle, jamais gratuits. ';
+// Point 698 : images lisibles sur une petite carte imprimée. Une aide pour bien composer, avec des compositions variées, pas une recette.
+var IMAGE_PETITE = 'PETITE CARTE IMPRIMÉE : l’image est vue en 6 cm de large et comprise d’un coup d’œil : une seule idée, un sujet assez grand, peu de détails, peu d’objets et de personnages. ' +
+  'Le sujet se détache souvent nettement du fond (contraste, lumière, fond calme), mais VARIE la composition d’une image à l’autre : ce n’est pas une recette. ' +
+  'Un mot ou une marque écrits dans l’image sont permis s’ils restent discrets, ou s’ils sont la blague elle-même (ex. le mème « This is fine ») ; donne alors le mot exact entre guillemets dans la description de la scène. Sinon, pas de texte. ';
 // Images, plan A : le vrai nom part tel quel à OpenAI. S'il est refusé, drawOne (aide-ecriture.js) passe seul au plan B, sans aucun nom.
 var IMAGE_VRAIS_NOMS = 'VRAIS NOMS : une marque, un produit, un logo, un lieu ou une personne RÉELS, cités par l’auteur ou par le titre, ou choisis par toi pour une idée à référence, gardent leur vrai nom, en français dans l’idée et en anglais ' +
   'dans la description de la scène (ex. « Elon Musk standing on a Tesla Cybertruck, SpaceX logo on the door »), sans les remplacer par « un dirigeant » ou « une marque » : si le générateur d’images refuse, le site relance seul une version sans nom. ' +

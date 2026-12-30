@@ -847,7 +847,7 @@
   var DECRIRE = 'Tu regardes le brouillon d’une illustration de carte de jeu de société. Décris-le pour qu’un illustrateur en peigne une NOUVELLE version, plus belle, sans voir le brouillon. ' +
     '"scene" : EN ANGLAIS, 40 à 80 mots : le sujet principal (ce que c’est, ce qu’il fait, ses traits distinctifs), le décor en quelques mots seulement, la lumière et les 3 ou 4 couleurs dominantes. ' +
     'Garde l’idée, pas les défauts : ne parle ni des maladresses du dessin, ni des petits objets sans importance, ni des détails de l’arrière-plan. "style" : EN ANGLAIS, le style de dessin en 3 à 10 mots (technique, trait, rendu). ' +
-    'Aucun nom de jeu, d’artiste ni de personnage de fiction ; une marque ou une personne réelle seulement si l’idée de départ la nomme. Aucun texte écrit dans l’image, sauf le logo de cette marque.';
+    'Aucun nom de jeu, d’artiste ni de personnage de fiction ; une marque ou une personne réelle seulement si l’idée de départ la nomme. Aucun texte écrit dans l’image, sauf le logo de cette marque ou un mot bien lisible dans le brouillon qui fait partie de l’idée (donne-le entre guillemets).';
   var DECRIRE_SCHEMA = { type: 'object', additionalProperties: false, required: ['scene', 'style'], properties: { scene: { type: 'string' }, style: { type: 'string' } } };
   // Rend { scene, style }, ou null si Claude n'est pas joignable.
   function decrire(it) {

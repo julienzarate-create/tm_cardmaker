@@ -1,0 +1,12 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "idees": [
+   true,
+   true
+  ],
+  "noms": "sans nom de jeu, d’auteur ni d’artiste (une vraie marque ou une personne réelle seulement pour une idée à référence ou demandée par l’auteur), sans texte écrit dans l’image, sauf un mot discret, le mot qui fait la blague ou le logo d’une marque nommée",
+  "petite": "PETITE CARTE IMPRIMÉE : l’image est vue en 6 cm de large et comprise d’un coup d’œil : une seule idée, un sujet assez grand, peu de détails, peu d’objets et de personnages. Le sujet se détache souvent nettement du fond (contraste, lumière, fond calme), mais VARIE la composition d’une image à l’autre : ce n’est pas une recette. Un mot ou une marque écrits dans l’image sont permis s’ils restent discrets, ou s’ils sont la blague elle-même (ex. le mème « This is fine ») ; donne alors le mot exact entre guillemets dans la description de la scène. Sinon, pas de texte. ",
+  "regle": "LA RÈGLE D’ABORD : avant toute idée, dis-toi en une phrase simple ce que la règle de la carte change pour le joueur (ce qu’elle permet, donne, retire ou interdit, et ce qu’elle a de particulier). Le titre et le dessin racontent CETTE règle, pas un thème voisin ni un simple mot de la carte. Exemple validé : une carte permet de réclamer un QUATRIÈME objectif alors que la partie n’en prévoit que trois ; bon dessin : un podium à trois marches et un quatrième qui fait la fête à côté ; mauvais dessin : une fusée ou un trophée, qui iraient à n’importe quelle carte. L’humour, le jeu de mots, la marque ou la référence sont permis seulement s’ils servent la règle, jamais gratuits. "
+ }
+}

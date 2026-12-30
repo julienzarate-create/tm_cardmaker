@@ -835,10 +835,11 @@ function cardBrief(ct, kind) {
 // Point 657 (28 décembre 2026) : NB_PROPS propositions par demande (10 avant) : 1 proche, 2 à référence (même mélange moitié-moitié que les images),
 // puis un des quatre autres angles, à tour de rôle d'une demande à l'autre.
 var NB_PROPS = 4;
+// Point 697 (30 décembre 2026) : le titre part de la règle : 1 proche, 1 sur ce que fait la carte, 1 à référence, 1 autre à tour de rôle.
 var TITLE_ANGLES = [
-  [1, 'proche', 'PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, du thème principal de la carte) : synonyme fort, variante, mot forgé sur la même racine'],
-  [2, 'reference', TITRE_ICONIQUE + 'Deux références de domaines différents'],
+  [1, 'proche', 'PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, de la règle de la carte) : synonyme fort, variante, mot forgé sur la même racine'],
   [1, 'effet', 'CE QUE FAIT LA CARTE : le titre dit l’effet principal (ex. 3 Cités groupées → « Triple Cité », « Mains jointes »)'],
+  [1, 'reference', TITRE_ICONIQUE + 'Si aucune référence ne sert vraiment la règle de la carte, donne à la place un deuxième titre qui dit ce que fait la carte'],
   [1, 'image', 'IMAGÉS : une métaphore ou une image forte (ex. « Essaim », « Éclosion »)'],
   [1, 'invente', 'INVENTÉS / FUTURISTES : un mot inventé ou une évocation de Mars et du futur (ex. « Néo-Tharsis », « Marsopole »)'],
   [1, 'decale', 'DÉCALÉ : un ton humoristique sobre et concret (ex. « Embouteillage martien »)']
@@ -860,7 +861,7 @@ function corpName(t) {
   return true;
 }
 function titleAngles() {
-  var l = isCorp() ? CORP_ANGLES : TITLE_ANGLES, fixes = isCorp() ? 3 : 2, tour = l.slice(fixes);
+  var l = isCorp() ? CORP_ANGLES : TITLE_ANGLES, fixes = 3, tour = l.slice(fixes);
   return l.slice(0, fixes).concat([tour[Math.floor(dejaVus('t').length / NB_PROPS) % tour.length]]);
 }
 // Point 121 : une référence à un personnage, une créature ou une œuvre protégée devient une créature ORIGINALE détaillée.
@@ -870,7 +871,7 @@ var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur ou le titre cite un 
   'Invente à la place une créature ou un personnage ORIGINAL qui en garde l’esprit, décrit en détail : animal réel d’inspiration (ex. écureuil, chinchilla), morphologie, ' +
   'couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor. ' +
   IMAGE_VRAIS_NOMS + 'Si l’idée de l’auteur nomme une personne réelle, son nom est dans CHAQUE idée. Un personnage de fiction ou une mascotte n’est jamais nommé.';
-var NOMS_IMAGE = 'sans nom de jeu, d’auteur ni d’artiste (une vraie marque ou une personne réelle seulement pour une idée à référence ou demandée par l’auteur), sans texte écrit dans l’image, sauf le logo d’une marque nommée';
+var NOMS_IMAGE = 'sans nom de jeu, d’auteur ni d’artiste (une vraie marque ou une personne réelle seulement pour une idée à référence ou demandée par l’auteur), sans texte écrit dans l’image, sauf un mot discret, le mot qui fait la blague ou le logo d’une marque nommée';
 var SYS = [
   'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
   '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars.',
@@ -878,7 +879,7 @@ var SYS = [
   'technique ou obscur, jamais une référence que personne ne reconnaît) ; un titre à référence peut aller jusqu’à quatre mots courts. Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration',
   'et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan).',
   'Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les titres d’une série sont TOUS différents',
-  '(pas des variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_ARTICLE, REGLE_COULEUR,
+  '(pas des variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_ARTICLE, REGLE_COULEUR, REGLE_D_ABORD,
   'CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline,',
   'Credicor, Guilde minière), jamais un titre de carte projet.',
   'TEXTES D’AMBIANCE (point 147) : chaque texte se rattache à un élément CONCRET de la carte (un effet, une ressource, une tuile, l’illustration, le titre) ;',
@@ -1930,18 +1931,18 @@ var ART_RULES = 'Card illustration, iconic: one clear main subject with a readab
   'Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); ' +
   'nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
   'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, ' +
-  'never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no card frame, no border; no logo either, except the logo of a real brand explicitly named in the description. ' +
+  'never a plain white, empty or transparent background. No card frame, no border. No text, letters, numbers or logo, except a word quoted in the description or the logo of a real brand named in it. ' +
   'A real person named in the description is painted as a dignified, stylised illustration, never as a realistic photograph. ' +
   'No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. ' +
   // Point 149 (Julien) : contraste fort, lumière dirigée, fond simple mais souple (pas de « peu de détails » ni de « cadrage serré »).
-  'Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. ' +
+  'The picture is printed about 6 cm wide: understood at a glance, few details, few objects. Good contrast around the main subject. Directed lighting from one clear light source that gives volume. ' +
   'Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it).';
-// Point 14 : consigne commune des idées d'images (Claude).
+// Point 14 (697 et 698 : la règle d'abord, lisible en petit) : consigne commune des idées d'images (Claude).
 // sansMelange : l'auteur a écrit lui-même ce qu'il veut voir, aucune référence n'est ajoutée d'office.
 function iconicRule(nb, sansMelange) {
   return 'Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) ' +
     'et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). ' +
-    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit. Jamais de texte ni de chiffre dans l’image (sauf le logo d’une marque nommée). ' +
+    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. ' + REGLE_D_ABORD + IMAGE_PETITE +
     (sansMelange ? '' : melangeImages(nb, 'idées')) +
     (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
       : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +

@@ -154,9 +154,18 @@
 .cl-texte { background: rgba(255,255,255,0.05); border: 1px solid rgba(213,218,224,0.2); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
 .cl-texte p { margin: 4px 0; white-space: pre-wrap; }
 .cl-desc { font-family: Pagella, Georgia, serif; }
-/* Point 555 : les changements d'une réécriture : vert = nouveau, barré = retiré. */
-.cl-sec ins { color: #8fe39a; background: #2e7d3a59; text-decoration: none; border-radius: 3px; padding: 0 2px; } .cl-sec del { color: #e08a80; opacity: .75; }
-.modal .cl-legende { font-size: 12px; margin: 0 0 6px; }
+/* Point 699 : texte actuel, rédactions et cas à trancher, sans couleur ni mot barré. */
+.cl-sec .cl-titre { font-weight: 600; margin: 12px 0 4px; }
+.cl-sec .cl-texte { margin: 4px 0 6px; }
+.modal .cl-sec .cl-note { margin: 0 0 6px; font-size: 13px; }
+.cl-act { display: flex; }
+.cl-red { margin-bottom: 14px; }
+.cl-cas { border-top: 1px solid rgba(213,218,224,0.2); padding: 8px 0 2px; }
+.modal .cl-cas .cl-q-t { margin: 0 0 6px; color: #eef1f4; font-size: 14px; }
+.cl-piste { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.cl-piste > div { flex: 1; min-width: 0; } .cl-piste b { display: block; font-size: 13px; }
+.cl-piste .cl-phrase { font-family: Pagella, Georgia, serif; font-size: 15px; }
+.cl-piste .btn, .cl-fait { flex: none; } .cl-fait { font-size: 13px; }
 /* Point 492 : partie d’un avis à demander (nom à gauche, bouton et prix à droite) */
 .ad-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
 .ad-ligne .eq-lab { margin: 0; }

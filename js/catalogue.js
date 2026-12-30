@@ -234,6 +234,7 @@ var CATALOGUE = [
   // ---------- DIVERS (symboles, Turmoil, jalons…) ----------
   {putUnder:"misc", src:"other_player_background", text:"mc_otherbg", hidden:true},
   {putUnder:"misc", src:"arrow", fr:"Action"},
+  {putUnder:"misc", src:"arrow_black", fr:"Flèche noire", ia:"flèche noire à bord clair, même forme que la flèche rouge d’action (qui, elle, est un symbole « arrow »)", defW:116, defH:55},   // point 705 : dessin seulement, ce n'est pas la flèche d'action
   {putUnder:"misc", src:"asterisc", fr:"Astérisque"},
   {putUnder:"misc", src:"bar", text:"Slash"},
   {putUnder:"misc", src:"chairman", fr:"Président", ia:"personnage blanc à cravate noire sur un fond noir arrondi en haut (Président)", req:1, qte:1, folder:"turmoil"},
@@ -261,6 +262,7 @@ var CATALOGUE = [
   // Session 8, point 248 : symboles du jeu en ligne officiel (bouclier, premier joueur en français, coches).
   {putUnder:"misc", src:"opponent_pawn", fr:"Pion adversaire", ia:"pion d’un adversaire : silhouette noire (tête ronde, corps carré) à contour rouge ; souvent après un « / » ou un « + » : par adversaire (à ne pas confondre avec le Délégué, blanc)", qte:1, defW:105, defH:137},   // point 656
   {putUnder:"misc", src:"checkmark", fr:"Coche", req:1, ia:"coche noire « ✓ »", defW:70, defH:56},
+  {putUnder:"misc", src:"eye", fr:"Œil", ia:"œil blanc à contour noir, pupille noire (révéler, montrer aux autres joueurs)", seul:1, defW:92, defH:56},   // point 704 : aussi large que la pièce M€
   {putUnder:"misc", src:"effet_papillon", fr:"Effet papillon", ia:"bande orange de prérequis avec des tuiles Danger (flèches circulaires, plaques argentées) suivie de « : ±1 » (Effet papillon : déplacer chaque marqueur Danger d’un palier)", defW:680, defH:118},   // point 200
   {putUnder:"misc", src:"req_diagonal", text:"req_diagonal", hidden:true},
 
@@ -293,7 +295,11 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"cube_bronze", text:"Cube Bronze", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_or", text:"Cube Or", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_argent_metal", text:"Cube Argent", caW:100, caH:95},
-  {putUnder:"custom_assets", src:"cube_blanc", text:"Cube blanc", ia:"carré blanc en relief à bord gris foncé, sans symbole (cube marqueur d’un joueur)", caW:78, caH:78},   // point 675
+  {putUnder:"custom_assets", src:"cube_blanc", text:"Cube blanc carré", ia:"carré blanc plat vu de face, en relief, à bord gris foncé, sans symbole (cube marqueur d’un joueur)", caW:78, caH:78},   // point 675 ; nom du bouton changé au point 706, clé inchangée
+  // Point 706 : trois vrais cubes, à la taille des autres cubes de couleur.
+  {putUnder:"custom_assets", src:"cube_blanc_3d", text:"Cube blanc", ia:"cube blanc en volume (trois faces visibles)", caW:100, caH:95},
+  {putUnder:"custom_assets", src:"cube_gris", text:"Cube gris", ia:"cube gris en volume (trois faces visibles)", caW:100, caH:95},
+  {putUnder:"custom_assets", src:"cube_multicolore", text:"Cube multicolore", ia:"cube en volume aux faces de plusieurs couleurs", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_argent", text:"Cube transparent", caW:100, caH:100},
   // Habillage 14 (point 193) : remplacé par la tuile « Dôme » (tiles/sp_dome) des Tuiles spéciales, pas de doublon. Clé gardée, cachée.
   {putUnder:"custom_assets", src:"dome1", text:"Dôme", caW:130, caH:130, hidden:true},
@@ -323,6 +329,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"swap_arrows", fr:"Échange", req:1, bareme:"card_swap", ia:"deux flèches rouges courbes d’échange", defW:96, defH:80, menuSection:"custom_assets"},
   {putUnder:"misc", src:"shield", fr:"Bouclier", req:1, ia:"bouclier noir (protection)", defW:64, defH:70, menuSection:"custom_assets"},
   {putUnder:"misc", src:"first_player", fr:"Premier joueur", ia:"onglet gris « 1er » (premier joueur)", defW:90, defH:60, menuSection:"custom_assets"},
+  {putUnder:"misc", src:"first_player_marker", fr:"Marqueur premier joueur", ia:"rond avec la planète Mars et un grand « 1 » blanc (marqueur premier joueur)", defW:106, defH:106, menuSection:"custom_assets"},   // point 707 : mêmes phrases que « Premier joueur »
   {putUnder:"misc", src:"circle_checkmark", fr:"Coche cerclée", req:1, ia:"coche bleue dans un cercle bleu", defW:64, defH:64, menuSection:"custom_assets"},
 
   // ---------- ICÔNES D’EXTENSION ----------

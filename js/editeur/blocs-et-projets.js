@@ -362,6 +362,7 @@ function onBlockLoad() {
 // ============================================================
 // loadautosave : true = reprendre la carte en cours ; "attendre" = page vide, la carte sera reprise par js/editeur/demarrage.js.
 function resetProject(loadautosave) {
+  if (window.TMErgo && TMErgo.modeChoisi) TMErgo.modeChoisi();   // point 700
   document.getElementById("layerlist").innerHTML = "";
   ddcount = 0; aLayers = {}; tagCount = 0;
   undoHistory = []; undoIndex = -1;
