@@ -104,7 +104,7 @@ module.exports = [
     for (const n of ['eco', 'max']) { await page.evaluate(v => { TMNiveaux.choisir('claude', v); TMNiveaux.choisir('chatgpt', v); T.clic('resources/plant'); drawProject(); saveToHistory(); }, n); await page.waitForTimeout(700); await optim.demanderAvis(page); }
     out.envoyes = demandes.slice();
     // Un appel noté avec un modèle sert à estimer les autres : mêmes jetons, autre tarif ; le cache lu coûte dix à vingt fois moins.
-    out.conversion = await page.evaluate(() => { TMCost.vider(); TMCost.appel('titres', 'claude-opus-5-6', { input_tokens: 1000, output_tokens: 1000, cache_read_input_tokens: 10000 }); TMCost.appel('avis_chatgpt', 'gpt-6.2-sol', { prompt_tokens: 11000, completion_tokens: 1000, prompt_tokens_details: { cached_tokens: 10000 } });
+    out.conversion = await page.evaluate(() => { TMCost.vider(); TMCost.appel('titres', 'claude-opus-5-6', { input_tokens: 1000, output_tokens: 1000, cache_read_input_tokens: 10000 }, 10); TMCost.appel('avis_chatgpt', 'gpt-6.2-sol', { prompt_tokens: 11000, completion_tokens: 1000, prompt_tokens_details: { cached_tokens: 10000 } });
       const r = v => Math.round(v * 1e5) / 1e5; return ['titres', 'avis_chatgpt'].map(g => (g === 'titres' ? ['claude-opus-5-6', 'claude-sonnet-5-6'] : ['gpt-6.1-terra', 'gpt-6.2-sol', 'chat-latest']).map(m => m + ' ' + r(TMCost.prixPour(g, m)))); });
     // Paramètres : un clic sur une colonne change le niveau.
     await page.evaluate(() => { TMCost.vider(); TMNiveaux.choisir('claude', 'conseille'); TMAssist.img.openKeys(); }); await page.click('[data-niveau-f="claude"][data-niveau="eco"]');

@@ -1,0 +1,72 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ambiances": [
+   "Propose exactement 10 textes d’ambiance de longueurs variées",
+   "TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : humour économique (l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde) ; humour décalé (l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu) ; humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout) ; sérieux (sobre, évocateur, scientifique ou épique, sans aucune blague ni ironie). MÉLANGE ces tons d’un texte à l’autre."
+  ],
+  "apres": [
+   "10 autres titres ≈ 0,022 €",
+   "1 titre ≈ 0,018 €",
+   "10 autres textes d’ambiance ≈ 0,022 €",
+   "1 texte d’ambiance ≈ 0,011 €"
+  ],
+  "avant": [
+   "10 titres ≈ 0,034 €",
+   "1 titre ≈ 0,018 €",
+   "10 textes d’ambiance ≈ 0,018 €",
+   "1 texte d’ambiance ≈ 0,011 €"
+  ],
+  "avisEtGenerateur": [
+   true,
+   true
+  ],
+  "consigne": [
+   "Propose exactement 10 textes d’ambiance qui respectent TOUS cette consigne",
+   "TON IMPOSÉ PAR L’AUTEUR : CHAQUE texte d’ambiance que tu écris est dans ce ton et aucun autre : humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout). Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre."
+  ],
+  "dOffice": "",
+  "forceAmbiances": [
+   "Propose exactement 10 textes d’ambiance de longueurs variées",
+   "TON IMPOSÉ PAR L’AUTEUR : CHAQUE texte d’ambiance que tu écris est dans ce ton et aucun autre : humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout). Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre."
+  ],
+  "forceTitres": [
+   "Propose exactement 10 titres",
+   "TON IMPOSÉ PAR L’AUTEUR : CHAQUE texte d’ambiance que tu écris est dans ce ton et aucun autre : humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout). Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre."
+  ],
+  "forceUn": [
+   "Propose exactement 1 texte d’ambiance qui tient sur 1 à 3 lignes",
+   "TON IMPOSÉ PAR L’AUTEUR : le texte d’ambiance que tu écris est dans ce ton et aucun autre : humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout). Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre."
+  ],
+  "garde": "cynique",
+  "liste": [
+   10,
+   10
+  ],
+  "melangeEncore": false,
+  "repartition": [
+   "- 2 ×",
+   "- 3 ×",
+   "- 2 ×",
+   "- 1 ×",
+   "- 1 ×",
+   "- 1 ×"
+  ],
+  "retour": [
+   null,
+   false
+  ],
+  "titres": [
+   "Propose exactement 10 titres",
+   "TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : humour économique (l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde) ; humour décalé (l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu) ; humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout) ; sérieux (sobre, évocateur, scientifique ou épique, sans aucune blague ni ironie). MÉLANGE ces tons d’un texte à l’autre."
+  ],
+  "unTitre": [
+   "Propose exactement 1 titre",
+   "aucun ton"
+  ],
+  "variantes": [
+   "Propose exactement 3 VARIANTES autour de cette proposition ",
+   "TON IMPOSÉ PAR L’AUTEUR : CHAQUE texte d’ambiance que tu écris est dans ce ton et aucun autre : humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout). Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre."
+  ]
+ }
+}

@@ -57,6 +57,6 @@ module.exports = [
   // 657 : un titre déjà montré ne revient pas.
   { nom: 'titres-deja-vus', noeud: async page => aides(page).then(() => page.evaluate(async () => {
     await T.demarrer('green_normal'); const a0 = TMOptim.montres; TMOptim.montres = k => k === 't' ? ['Déjà Là'] : [];
-    try { return { vus: TMAssist.vus('t'), bouton: document.body.textContent.indexOf('10 titres') < 0 }; } finally { TMOptim.montres = a0; }
+    try { return { vus: TMAssist.vus('t'), bouton: document.body.textContent.indexOf('4 titres') < 0 }; } finally { TMOptim.montres = a0; }
   })) }
 ];
