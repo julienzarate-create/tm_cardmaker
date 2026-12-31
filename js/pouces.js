@@ -85,9 +85,15 @@
   function melanger(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
   // Un lot de trois styles par image. Une image aimée : le premier lot reste dans sa famille. Une image refusée : son style ne revient pas,
   // et sa famille passe en dernier.
+  // Point 727 : jamais tirés au sort, parce qu'enfantins, façon jouet ou façon jeu vidéo. Ils restent tous au choix à la main (Atelier, « Modifier l'image »),
+  // et un pouce vert sur l'un d'eux le fait revenir pour cette carte.
+  var FAMILLES_HORS = { jv2d: 1, jv3d: 1, jouet: 1 };
+  var STYLES_HORS = {}; ('pixar kawaii voxel lowpoly pate naive crayons cahier trottoir bdhumour shojo chibi rubber anim60 samedi marionnettes simpsons mobile ps1 iso infographie caisse carton origami pointcroix patchwork feutre')
+    .split(' ').forEach(function (k) { STYLES_HORS[k] = 1; });
+  function auHasard(s) { return !FAMILLES_HORS[s[5]] && !STYLES_HORS[s[2]]; }
   function tirage(nb, id) {
     if (!IMG()) return null;
-    var fam = IMG().stylesParFamille(), vus = recents(), l = de(id).filter(function (x) { return x.k === 'i'; }), pris = {}, lots = [], codes = [];
+    var fam = IMG().stylesParFamille().map(function (f) { return { id: f.id, nom: f.nom, styles: f.styles.filter(auHasard) }; }).filter(function (f) { return f.styles.length; }), vus = recents(), l = de(id).filter(function (x) { return x.k === 'i'; }), pris = {}, lots = [], codes = [];
     function deV(v) { return l.filter(function (x) { return x.v === v; }).map(function (x) { return parNom(x.s); }).filter(Boolean); }
     var aimes = deV(1), refuses = deV(-1), famRefusees = refuses.map(function (s) { return s[5]; }).filter(function (f) { return !aimes.some(function (s) { return s[5] === f; }); });
     refuses.forEach(function (s) { pris[s[2]] = 1; });
@@ -126,5 +132,5 @@
     };
   }
 
-  window.TMPouces = { html: html, image: image, valeur: valeur, poser: poser, liste: de, consigne: consigne, tirage: tirage, stylePourIA: stylePourIA };
+  window.TMPouces = { auHasard: auHasard, html: html, image: image, valeur: valeur, poser: poser, liste: de, consigne: consigne, tirage: tirage, stylePourIA: stylePourIA };
 })();

@@ -1,0 +1,17 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": [
+   "on",
+   "(Piochez jusqu’à 2 cartes.)"
+  ],
+  "avant": [
+   null,
+   "(Piochez X cartes.)"
+  ],
+  "retour": [
+   null,
+   "(Piochez X cartes.)"
+  ]
+ }
+}

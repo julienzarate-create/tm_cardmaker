@@ -46,7 +46,7 @@ function relayoutAuto() {
   var units = [], i = 0;
   while (i < autos.length) {
     var u = [autos[i]]; i++;
-    while (i + 1 < autos.length && isBarL(L(autos[i])) && !isBarL(L(u[u.length - 1]))) {
+    while (i + 1 < autos.length && (isBarL(L(autos[i])) || flecheRang(L(autos[i]))) && !isBarL(L(u[u.length - 1])) && !flecheRang(L(u[u.length - 1]))) {
       u.push(autos[i], autos[i + 1]); i += 2;
       // Plusieurs badges après le « / » (« 1 M€ / 3 badges Radioactif ») : ils restent dans le même bloc (session 2, point 81).
       while (i < autos.length && cat(L(autos[i])) === "tags" && cat(L(u[u.length - 1])) === "tags") { u.push(autos[i]); i++; }
@@ -112,7 +112,7 @@ function relayoutAuto() {
   // en largeur (le réglage que Julien faisait à la main). Rien ne change autour d'un « / », d'une flèche, d'un « = », d'un « : », entre tuiles collées ou superposées
   // et entre deux icônes identiques. E._ecartAvant : ce qui a été ajouté devant chaque icône (js/ergo/optimiser-place.js le retire s'il manque de place).
   var LARGE = Math.round(60 * gF), centre = HMo.align !== "left" && HMo.align !== "right" && !HMo.single && !HMo.col; E._ecartAvant = {};
-  function serre(l) { return isBarL(l) || (l.type === "block" && cat(l) === "misc" && /^(arrow|colon|equals|plus_minus|steal)$/.test(src(l))); }
+  function serre(l) { return isBarL(l) || flecheRang(l) || (l.type === "block" && cat(l) === "misc" && /^(arrow|colon|equals|plus_minus|steal)$/.test(src(l))); }
   if (centre) rows.forEach(function (rw) {
     var l = rw.ids.map(L), sp = span(rw.y, rw.h), lib = [];
     for (var k = 1; k < l.length; k++) {

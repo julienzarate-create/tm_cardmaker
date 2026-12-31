@@ -87,7 +87,7 @@ function orderBody(list) {
     out = out.concat(run); run = [];
   }
   ls.forEach(function (l) {
-    var brk = isOrL(l) || (l.type === "block" && cat(l) === "misc" && src(l) === "bar") || l.type === "production";
+    var brk = isOrL(l) || (l.type === "block" && cat(l) === "misc" && src(l) === "bar") || flecheRang(l) || l.type === "production";
     if (brk) { flush(); out.push(l); } else run.push(l);
   });
   flush();
@@ -385,7 +385,7 @@ E.zoomImage = zoomImage; E.fitImage = fitImage;
     c.addEventListener("wheel", function (ev) {
       var img = selectedImage(); if (!img || !ev.deltaY) return;
       var r = c.getBoundingClientRect(), px = (ev.clientX - r.left) * c.width / r.width, py = (ev.clientY - r.top) * c.height / r.height;
-      if (px < img.x || px > img.x + img.width || py < img.y || py > img.y + img.height) return;
+      if (px < img.x || px > img.x + img.width || py < img.y || py > img.y + img.height || E.imageCachee(img, px, py)) return;
       ev.preventDefault();
       var f = ev.deltaY < 0 ? 1.05 : 1 / 1.05;
       var w = Math.max(20, Math.round(img.width * f)), h = Math.max(20, Math.round(img.height * f));

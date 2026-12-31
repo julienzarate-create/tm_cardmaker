@@ -125,6 +125,9 @@ function afterSlash(l) {
   var cy = l.y + (Number(l.height) || 0) / 2;
   return ids().map(L).some(function (b) { return b && b !== l && b.type === "block" && cat(b) === "misc" && src(b) === "bar" && !boxOf(b) && Math.abs(b.y + b.height / 2 - cy) < (Number(l.height) || 60) * 0.6 && b.x + b.width <= l.x + 4 && l.x - (b.x + b.width) < 400; });
 }
+// Point 735 : « MAX 2 » écrit devant l'icône à la place du « X » (_sm.maxDit, champ facultatif, seulement avec _sm.x = "X" et une limite) : la règle
+// est une limite, pas une quantité. Une ancienne version du site montre « X » et la limite en petit.
+function maxDit(l) { return !!(l && l._sm && l._sm.maxDit && l._sm.x === "X" && maxOf(l) && smKind(l) === "icon" && !boxOf(l)); }
 function maxOk(l) {
   if (!l || l.type !== "block" || !canSmart(l) || l._inReq || l._inVP || !vertical()) return false;
   var k = smKind(l); if (k !== "mc" && k !== "icon") return false;
@@ -324,7 +327,7 @@ function drawGenPill(ctx, x, y, w, h, label, fsF) {
 }
 function smParts(l, h) {
   var P = vertOn(l) ? smPartsVert(l, h) : smParts0(l, h), mx = maxOf(l);
-  if (!mx) return P;
+  if (!mx || maxDit(l)) return P;
   // Point 304 (18 décembre) : « MAX 5 » en petit EXPOSANT, en haut à droite de l'icône comptée (badge, ressource, tuile…),
   // et plus au milieu de la ligne : on comprend que le plafond porte sur l'élément compté, pas sur le gain total.
   // (Point 298 : « (5 MAX) » à côté de l'icône, au milieu de la ligne.) Même donnée _sm.max, rien ne change dans le RAW.
@@ -405,8 +408,8 @@ function smParts0(l, h) {
   }
   // Valeur X (2X, X+2…) sur n'importe quelle icône : « X » puis une seule icône, comme un chiffre (session 2, point 44).
   if (sm.x && !l._inReq && k === "icon") {
-    var xs0 = chiffreRef(l, h) * 0.7, xw = protoW(sm.x.replace("-", "−"), xs0);
-    parts.push({ k: "txt", s: sm.x.replace("-", "−"), x: x, w: xw, size: xs0 }); x += xw + gap * 0.7;
+    var xt = maxDit(l) ? "MAX " + maxOf(l) : sm.x.replace("-", "−"), xs0 = chiffreRef(l, h) * (maxDit(l) ? 0.5 : 0.7), xw = protoW(xt, xs0);
+    parts.push({ k: "txt", s: xt, x: x, w: xw, size: xs0 }); x += xw + gap * 0.7;
     parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
   } else if (affChiffre(l, n)) {
     // Point 159 (14 décembre) : des CARTES EN MAIN après le « / » s'écrivent toujours « 3 [carte] » (chiffre + UNE carte),
@@ -1523,7 +1526,7 @@ E.updateStepper = function () {
   var smartOk = l && canSmart(l) && !(smKind(l) === "one" && !(blockList[l.iNum] && blockList[l.iNum].otherbg) && !astBtnOk(l));
   var pvL = !!(l && l._pvLibre && E.pvLibreBarre);   // point 120 : petite barre de l'icône PV libre
   var barL = l && !l._inReq && estPvInconnu(l);   // point 716 : « PV −? », bouton « Barrer »
-  if (!l || topTag || dragging || (!pvL && !barL && !smartOk && !astBtnOk(l)) || (!pvL && !barL && !vertical() && !l._sm)) { if (el) el.style.display = "none"; return; }
+  if (!l || l._verrou || topTag || dragging || (!pvL && !barL && !smartOk && !astBtnOk(l)) || (!pvL && !barL && !vertical() && !l._sm)) { if (el) el.style.display = "none"; return; }
   el = stepperEl(); el.classList.remove("sm-cost");
   var isBox = l.type === "production";
   if (el._subFor !== id) el._subOpen = false;
@@ -1573,6 +1576,7 @@ E.updateStepper = function () {
         btn("◀", "Limite plus basse", function () { E.setSm(id, "max", Math.max(MAX_MIN, maxOf(l) - 1)); });
         var mlab = document.createElement("span"); mlab.className = "sm-n sm-max"; mlab.textContent = maxOf(l) + " MAX"; el.appendChild(mlab);
         btn("▶", "Limite plus haute", function () { E.setSm(id, "max", Math.min(MAX_MAX, maxOf(l) + 1)); });
+        if (k === "icon" && !boxOf(l) && l._sm.x === "X") { var mdOn = maxDit(l); btn("MAX à la place du X", mdOn ? "Remettre « X » devant l’icône, la limite en petit à droite" : "Écrire « MAX " + maxOf(l) + " » devant l’icône, à la place du « X »", function () { E.setSm(id, "maxDit", mdOn ? 0 : 1); }, mdOn); }
       }
     }
     // Point 195 (habillage 15) : bouton à 3 états, propre à cette icône : Automatique (règle officielle : de 1 à 3 icônes

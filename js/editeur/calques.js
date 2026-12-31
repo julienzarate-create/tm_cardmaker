@@ -373,6 +373,7 @@ function createLockIcon(layer) {
   lk.onclick = function(e) {
     e.stopPropagation();
     var divId = this.parentNode.parentNode.id;
+    if (window.TMErgo && TMErgo.verrouPossible && TMErgo.verrouPossible(aLayers[divId])) { TMErgo.basculerVerrou(divId); return; }   // point 738
     aLayers[divId].locked = !aLayers[divId].locked;
     this.innerText = aLayers[divId].locked ? "🔒" : "🔓";
     this.title = aLayers[divId].locked ? t("lock_unlock") : t("lock_lock");

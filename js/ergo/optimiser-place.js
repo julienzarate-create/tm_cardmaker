@@ -106,11 +106,25 @@
   // Point 229 : le moins de lignes possible, puis des lignes de longueurs proches (plus de dernier mot tout seul). Si une ligne de
   // moins tient en s'approchant un peu plus du rond des PV, on s'en approche.
   function placerAmbiance() {
-    var y = placerAmbianceA(80, 8), r = roles(), fl = r.flavor ? L(r.flavor) : null;
+    var y = placerAmbianceB(80), x = bordLogo(); if (!x) return y;
+    return placerAmbianceB(x);   // point 733 : le texte ne passe plus sous un logo d'extension posé sur le bord gauche
+  }
+  // Bord droit du logo d'extension que touche une ligne d'ambiance (0 : aucun).
+  function bordLogo() {
+    var id = roles().flavor, l = id && L(id); if (!l || !String(l.data || "").trim()) return 0;
+    var h = Number(l.height) || FLAVOR_H, pas = h + (Number(l.lineSpace) || 0), out = 0, er = edgeRects(6);
+    if (er.length) wrapLines(l).forEach(function (t, i) {
+      setFont(l); var w = _mctx.measureText(t).width, b = Number(l.y) + i * pas, x = l.justify === "left" ? l.x : l.justify === "right" ? l.x - w : l.x - w / 2, q = { x: x, y: b - h * 0.7, w: w, h: h * 0.9 };
+      er.forEach(function (e) { if (inter(q, e)) out = Math.max(out, Math.ceil(e.x + e.w)); });
+    });
+    return out;
+  }
+  function placerAmbianceB(bord) {
+    var y = placerAmbianceA(bord, 8), r = roles(), fl = r.flavor ? L(r.flavor) : null;
     if (!fl || !String(fl.data || "").trim()) return y;
     var n = countLines(fl); if (n < 2) return y;
-    var y2 = placerAmbianceA(80, 3);
-    return countLines(fl) < n ? y2 : placerAmbianceA(80, 8);
+    var y2 = placerAmbianceA(bord, 3);
+    return countLines(fl) < n ? y2 : placerAmbianceA(bord, 8);
   }
   var AMB_H = FLAVOR_H;   // point 291 : taille essayée (une proposition trop longue est réduite), 28 partout ailleurs
   function placerAmbianceA(bord, marge) {
@@ -143,7 +157,7 @@
       }
     }
     // Une seule ligne : centrée sur la largeur libre, comme les cartes officielles sans PV.
-    if (best.n === 1 && best.x1 > 735) { fl.width = TEXT_W; fl.x = 413; }
+    if (best.n === 1 && best.x1 > 735 && bord <= 80) { fl.width = TEXT_W; fl.x = 413; }
     var nb = countLines(fl), haut = (nb - 1) * pas + h;
     fl.y = flavorY() - (nb - 1) * pas;
     var tb = E.textBounds(fl), y1 = Math.round(tb.y + tb.h + 3), y0 = Math.round(tb.y - 3);
@@ -174,6 +188,30 @@
     return ok;
   };
 
+  // Point 733 : combien de lignes d'ambiance la carte peut porter (1, 2 ou 3), d'après la place réellement libre dans le bas : la hauteur de la
+  // zone grise, moins les icônes et la description avec leurs marges. Trois lignes seulement s'il reste vraiment beaucoup de place, une seule
+  // si la carte est chargée. Le rond des PV compte par la largeur d'une ligne (E.flavorInfo).
+  E.lignesAmbiance = function () {
+    var r = roles(), d = r.description ? L(r.description) : null, pas = FLAVOR_H + 4, y0 = 1e9, y1 = -1e9, vert = vertical(), fl = r.flavor ? L(r.flavor) : null;
+    function compte(q) { if (!q || !(q.w > 0)) return; y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y + q.h); }
+    if (d && String(d.data || "").trim()) compte(E.textBounds(d));
+    if (!vert) {   // Prélude, corporation : le vide entre l'ambiance et ce qui est au-dessus d'elle
+      if (!fl) return 2;
+      var bas = Number(fl.y) + (countLines(fl) - 1) * ((Number(fl.height) || FLAVOR_H) + (Number(fl.lineSpace) || 0)), fb = E.textBounds(fl);
+      y1 = -1e9; ids().forEach(function (id) {
+        var l = L(id); if (!l || id === r.flavor || l.type === "base" || l.type === "line" || l.type === "effect" || isImage(l) || isGradient(l) || isFrame(l)) return;
+        if (l.type === "text" && !String(l.data || "").trim()) return;
+        var q = l.type === "text" ? E.textBounds(l) : rectOf(l); if (q && q.y + q.h < bas && q.x < fb.x + fb.w && q.x + q.w > fb.x) y1 = Math.max(y1, q.y + q.h);
+      });
+      var vide = bas - FLAVOR_H - y1; return vide >= 2 * pas + 60 ? 3 : vide >= pas + 8 ? 2 : 1;
+    }
+    bodyIconIds().forEach(function (id) { compte(rectOf(L(id))); });
+    if (y1 < 0) return 3;
+    var fin = ligneY() - MARGE, tpl = E.templateName(), haut = bodyTop(E.placeOptimisee() && BAS[famille()] ? famille() + "_normal" : tpl) + MARGE;
+    var libre = magnetOff() ? fin - y1 : fin - haut - (y1 - y0);   // aimant coupé : rien ne bougera, seul le vide sous les éléments compte
+    return libre >= 2 * pas + 110 ? 3 : libre >= pas + MARGE ? 2 : 1;
+  };
+
   E.replacerAmbiance = function () {
     var f = base(), av = Number(f._placeAmb) || 0, id = roles().flavor, n;
     E._explicit++; try { E.garderLigneMain(placerAmbiance); } finally { E._explicit--; if (E.oublierPositions) E.oublierPositions(); }
@@ -188,7 +226,7 @@
   // la place la moins gênante et l'appelant le signale (rien d'autre n'est décalé).
   // memo : { avant, apres } rendu par l'appel précédent (l'ambiance rangée autrement reprend sa place d'avant à l'appel suivant).
   var AMB = ["x", "y", "width", "height", "lineSpace", "justify", "_frame", "_overflow"];
-  E.changerAmbiance = function (txt, memo) {
+  E.changerAmbiance = function (txt, memo, max) {   // max (point 733) : lignes permises à la taille normale, 2 d'habitude
     var r = roles(), id = r.flavor, l = id && L(id), ln = r.line ? L(r.line) : null; if (!l) return null;
     function etat() { var o = {}; AMB.forEach(function (k) { if (l[k] !== undefined) o[k] = l[k]; }); return JSON.parse(JSON.stringify({ t: o, l: ln ? [ln.x, ln.y] : null, d: String(l.data || "") })); }
     function remettre(e) { AMB.forEach(function (k) { if (e.t[k] === undefined) delete l[k]; else l[k] = e.t[k]; }); if (ln && e.l) { ln.x = e.l[0]; ln.y = e.l[1]; } }
@@ -214,19 +252,20 @@
     // descendait sous la carte (point 291).
     if (memo && memo.apres === JSON.stringify(etat())) { remettre(memo.avant); if (memo.avant.d !== undefined) l.data = memo.avant.d; }
     var avant = etat(), deja = touches(), suit = vertical() && E.ligneSuit(l), h0 = Number(l.height) || FLAVOR_H, pas0 = h0 + (Number(l.lineSpace) || 0), n0 = countLines(l), f0 = l._frame ? E.frameRect(l, true) : null;
-    delete deja.hors;
+    delete deja.hors; delete deja.pv; Object.keys(deja).forEach(function (k) { if (L(k) && cat(L(k)) === "icons_extensions") delete deja[k]; });   // point 733 : jamais sur un logo ni sur les PV, même si l'ancien texte y était
     function genent() { var t = touches(); return Object.keys(t).filter(function (k) { return !deja[k]; }).length; }
     l.data = String(txt || "").replace(/\.\s*$/, ""); delete l._sautsMain; delete l._fmt; delete l._flow;
     var dn = String(l.data).trim() ? countLines(l) - n0 : 0;
     l.y = Number(l.y) - dn * pas0; if (ln && (suit || !vertical())) ln.y -= dn * pas0;
     if (f0) { var haut = Math.min(f0.y, l.y - h0 * 0.8); l._frame = { h: f0.y + f0.h - haut, ty: haut - l.y }; delete l._overflow; }
-    if (!genent() && countLines(l) <= 2) return { tropLongue: false, memo: null };
+    if (!genent() && countLines(l) <= Math.max(2, max || 2)) return { tropLongue: false, memo: null };
     function rendre(gene) { return { tropLongue: !!gene, memo: { avant: avant, apres: JSON.stringify(etat()) } }; }
     if (!vertical()) {   // Prélude, corporation : le calcul habituel (le bloc monte, puis l'interligne, puis la taille)
       E._explicit++; try { l._hzH0 = l._hzH0 || h0; E.hzFlavorFit(); } finally { E._explicit--; }
       return rendre(genent());
     }
     var essais = [], moins = null;
+    if (max === 3) essais.push([28, 3]);
     [28, 27, 26, 25, 24].forEach(function (h) { essais.push([h, 2]); });
     [28, 27, 26, 25, 24, 23, 22].forEach(function (h) { essais.push([h, 3]); });
     [23, 22, 21, 20].forEach(function (h) { essais.push([h, 2]); });
@@ -354,7 +393,7 @@
     out.forEach(function (rw) { rw.ids.sort(function (a, b) { return L(a).x - L(b).x; }); });
     return out.map(function (rw) { return rw.ids; });
   }
-  function lien(l) { return (cat(l) === "misc" && src(l) === "bar") || isOrL(l) || hasPlus(l); }
+  function lien(l) { return (cat(l) === "misc" && src(l) === "bar") || flecheRang(l) || isOrL(l) || hasPlus(l); }
   function photo() { return bodyIconIds().map(function (id) { var l = L(id); return { id: id, x: l.x, y: l.y, w: l.width, h: l.height, vert: l._sm && l._sm.vert, vk: l._sm && l._sm.vk, vp: l._vertPlace }; }); }
   function remettrePhoto(ph) {
     ph.forEach(function (p) {
@@ -551,7 +590,7 @@
   function unites(ids0) {
     var out = [];
     ids0.forEach(function (id, i) {
-      var l = L(id), p = i ? L(ids0[i - 1]) : null, barre = function (o) { return cat(o) === "misc" && src(o) === "bar"; };
+      var l = L(id), p = i ? L(ids0[i - 1]) : null, barre = function (o) { return cat(o) === "misc" && src(o) === "bar" || flecheRang(o); };
       if (p && (barre(l) || barre(p) || (l._sm && l._sm.ov) || (cat(l) === "tiles" && l._sm && l._sm.adj))) out[out.length - 1].push(id); else out.push([id]);
     });
     return out;

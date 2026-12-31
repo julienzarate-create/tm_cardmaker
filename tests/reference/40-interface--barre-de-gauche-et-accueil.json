@@ -682,6 +682,13 @@
     "a#image:misc/effect.sb-icon",
     "Effet (fond)",
     "",
+    "caché"
+   ],
+   [
+    "misc",
+    "a#image:misc/action_banner.sb-icon",
+    "Bandeau Action",
+    "",
     ""
    ],
    [
@@ -1715,6 +1722,20 @@
    ],
    [
     "custom_assets",
+    "a#image:tiles/nid_19_foret.sb-icon",
+    "19 cases, Forêt au centre",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:tiles/nid_19_ville.sb-icon",
+    "19 cases, Cité au centre",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
     "a#image:misc/red_cross.sb-icon",
     "Croix rouge",
     "",
@@ -2358,7 +2379,7 @@
    "Deux-points",
    "Carte Corporation",
    "Carte Prélude",
-   "Effet (fond)",
+   "Bandeau Action",
    "Plus ou moins",
    "Objectif",
    "Plaque Objectif",

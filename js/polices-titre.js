@@ -38,7 +38,7 @@
   function vides(famille) {
     var c = document.createElement('canvas'), o = {}; c.width = 90; c.height = 80;
     var g = c.getContext('2d', { willReadFrequently: true }); g.font = '40px ' + famille; g.textBaseline = 'alphabetic';
-    Object.keys(LETTRES).concat('Æ', 'Œ', '«', '»', '…').forEach(function (l) {
+    Object.keys(LETTRES).concat('Æ', 'Œ', '«', '»', '…', 'à', 'â', 'ä', 'ç', 'é', 'è', 'ê', 'ë', 'î', 'ï', 'ô', 'ö', 'ù', 'û', 'ü', 'ÿ', 'æ', 'œ', '’').forEach(function (l) {
       g.clearRect(0, 0, 90, 80); g.fillText(l, 12, 55);
       var d = g.getImageData(0, 0, 90, 80).data; for (var i = 3; i < d.length; i += 4) if (d[i]) return;
       o[l] = 1;
@@ -93,6 +93,7 @@
   function calque() { var id = TMErgo.roles().title; return id ? aLayers[id] : null; }
   function choisir(cle, l) {
     l = l || calque(); if (!l || (cle !== OFFICIELLE && !POLICES[cle])) return false;
+    if (!TMErgo.isTitle(l) && l !== calque()) { choisirPolice(l, cle); drawProject(); saveToHistory(); return true; }   // point 737 : un autre texte de la carte
     l.role = 'title';   // le titre est aussi reconnu à sa police officielle : avec une autre, il faut le dire
     l.font = cle; delete l.filename;
     if (!l._autoOff && !l._tailleForcee) l._ajustCadre = true;   // une police plus large tient dans le bandeau
@@ -106,6 +107,8 @@
     var l = cles(false); if (l.indexOf(cle) < 0) l.push(cle);
     return l.map(function (k) { return '<option value="' + esc(k) + '"' + (k === cle ? ' selected' : '') + '>' + esc(nom(k)) + '</option>'; }).join('') + '<option value="+">Ajouter une police…</option>';
   }
+  // Point 737 : polices ajoutées, pour tous les textes ; cle : celle du texte, montrée même retirée de la liste.
+  function ajoutees(cle) { return Object.keys(POLICES).filter(function (k) { return k === cle || (!SITE[k] && !POLICES[k].retiree); }).map(function (k) { return [k, POLICES[k].nom]; }); }
   function choix(v, l) { if (v === '+') { ajouter(l); return; } if (choisir(v, l)) dire(v === OFFICIELLE ? 'Titre dans la police officielle.' : 'Titre en « ' + nom(v) + ' ». Elle part avec la carte dans le fichier RAW.'); }
 
   // ---------- Ajouter, retirer ----------
@@ -179,5 +182,5 @@
   }
   var _pret = charger();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reglages); else reglages();
-  window.TMPolices = { connue: function (cle) { return !!POLICES[cle]; }, pretes: function () { return _pret; }, lisible: lisible, accents: accents, choisir: choisir, choix: choix, options: options, nom: nom, tete: tete, depuisRaw: depuisRaw, recevoir: recevoir, retirer: retirer, cles: cles };
+  window.TMPolices = { connue: function (cle) { return !!POLICES[cle]; }, pretes: function () { return _pret; }, lisible: lisible, accents: accents, choisir: choisir, choix: choix, options: options, ajoutees: ajoutees, nom: nom, tete: tete, depuisRaw: depuisRaw, recevoir: recevoir, retirer: retirer, cles: cles };
 })();

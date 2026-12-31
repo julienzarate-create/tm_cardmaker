@@ -73,7 +73,7 @@ function balItems0(l, ctx, opt) {
     return out;
   }
   if (c === "tiles") {
-    if (s === "mars_space" || s === "mars_space_group3" || s === "volcanic_area") return out;
+    if (s === "mars_space" || s === "mars_space_group3" || /^nid_19_/.test(s) || s === "volcanic_area") return out;
     if (neg) { push("zero", 0, lab + " retirée (0)"); return out; }
     var tk = BAL_TILE[s] || (/^sp_/.test(s) ? "special_tile" : null);
     if (tk === "city" && subList(l).indexOf("space") >= 0) tk = "space_city";
@@ -90,7 +90,7 @@ function balItems0(l, ctx, opt) {
   }
   if (c === "globalparameters") { push(s, sgn * n, lab); return out; }
   if (c === "misc" && s === "delegate") { push("delegate", n, lab); return out; }
-  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|arrow_black|eye|colon|equals|generation|standard_projects|purification|action|opponent_pawn|research_phase|red_cross|vp_negatif_inconnu|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
+  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|arrow_black|eye|colon|equals|generation|standard_projects|purification|action|opponent_pawn|research_phase|red_cross|action_banner|vp_negatif_inconnu|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
   push("other", 0, lab);
   return out;
 }

@@ -38,11 +38,12 @@ function blockIndex(id) {
   return -1;
 }
 var TAGS = catalog(['tags']).map(function (s) { return s.split('/')[1]; }).filter(function (s) { return s !== 'no_tag'; });   // point 638 : jamais un badge de la carte
-var ICONS = catalog(['tags', 'resources', 'tiles', 'globalparameters']);
+var NIDS = ['tiles/nid_19_foret', 'tiles/nid_19_ville'];   // point 726 : reconnus à l'import, jamais proposés par le générateur
+var ICONS = catalog(['tags', 'resources', 'tiles', 'globalparameters']).filter(function (s) { return NIDS.indexOf(s) < 0; });
 var BODY_ICONS = ICONS.concat(['misc/megacredit', 'misc/plus_minus', 'misc/milestone', 'misc/red_cross', 'misc/swap_arrows']);
 // Point 620 : éléments du site posés dans le corps d'une carte, proposés seulement à l'import d'une image (le générateur garde sa liste).
 var IMPORT_ICONS = BODY_ICONS.concat(['standard_projects', 'purification', 'action', 'opponent_pawn', 'research_phase', 'milestone_plate', 'generation', 'award', 'steal', 'effet_papillon', 'influence', 'delegate', 'chairman', 'party_leader',
-  'checkmark', 'circle_checkmark', 'shield', 'first_player', 'first_player_marker', 'eye', 'arrow_black', 'vp_negatif_inconnu'].map(function (s) { return 'misc/' + s; }), catalog(['parties']), ['custom_assets/cube_blanc', 'custom_assets/cube_or_carre', 'custom_assets/cube_blanc_3d', 'custom_assets/cube_gris', 'custom_assets/cube_multicolore']);   // points 674 à 676
+  'checkmark', 'circle_checkmark', 'shield', 'first_player', 'first_player_marker', 'eye', 'arrow_black', 'vp_negatif_inconnu', 'action_banner'].map(function (s) { return 'misc/' + s; }), NIDS, catalog(['parties']), ['custom_assets/cube_blanc', 'custom_assets/cube_or_carre', 'custom_assets/cube_blanc_3d', 'custom_assets/cube_gris', 'custom_assets/cube_multicolore']);   // points 674 à 676
 var SYMBOLS = ['-', '+', '/', ':', '*', '=', 'OR', 'arrow', 'X'];
 
 // ---------- Utilitaires ----------
@@ -163,7 +164,7 @@ function basePromptLines() {
     '- flavor: the italic lore text. Fix obvious source typos in the French. Like on the printed cards, the flavor text never ends with a final period (keep ! ? or … if present). The French flavor must fit in 2 short lines on the card: keep it under 85 characters (under 100 if the card has no VP). Rephrase freely and naturally to reach that length while keeping the meaning and tone; never leave a single word alone on a last line.',
     '- artBox: the rectangle of the ILLUSTRATION (the picture only, inside its frame, without the title banner, text boxes or borders), in thousandths of the image width/height (0 = left/top edge of the image, 1000 = right/bottom edge). Be tight rather than loose. null if the card has no illustration.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
-    '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""; a minus sign printed INSIDE the M€ square stays in its value: "-1", never a separate "-" symbol), "number" (a number or X printed next to an icon, value "2", "-1", "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). A row such as "icon / icon / icon : gain" is ONE row: keep every icon and exactly one "/" between two icons, in the printed order. Icons of an effect row are never tags (tags are only the round icons at the very top right) and never a requirement. Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
+    '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""; a minus sign printed INSIDE the M€ square stays in its value: "-1", never a separate "-" symbol), "number" (a number or X printed next to an icon, value "2", "-1", "X"; a printed LIMIT such as "MAX 2" is ONE number item, value "MAX 2", never "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). A row such as "icon / icon / icon : gain" is ONE row: keep every icon and exactly one "/" between two icons, in the printed order. Icons of an effect row are never tags (tags are only the round icons at the very top right) and never a requirement. Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
     '- body, tiles: a brown hexagon with a radio tower/antenna (arcs around it) is tiles/special_antenna; a plain brown hexagon is tiles/special. Other special tiles (brown, blue, red or white hexagons with an icon, and the red hazard tiles) have their own ids tiles/sp_*: pick the one whose description matches the icon. Never use the special-tile ids for the ordinary city, greenery or ocean tiles. A small resource square attached under a tile is its adjacency bonus: put it in the same row, right after the tile. When a tile or a resource is surrounded by a YELLOW outline/border, set yellowOutline true on that item (else false).',
     '- ignored: everything visible you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", unknown icons), each with a short reason in French.',
     '- uncertain: fields you could not read with confidence.',
@@ -536,6 +537,38 @@ function barresPropres(items) {
   items.forEach(function (it) { if (sy(it, '/') && sy(out[out.length - 1], '/')) return; out.push(it); });
   return out.filter(function (it, i) { return !(sy(it, '/') && !it.production && (borne(out[i - 1]) || borne(out[i + 1]))); });
 }
+// Point 735 (31 décembre 2026) : les icônes disent exactement la règle. Deux rangées qui se suivent et donnent le MÊME gain (« acier → 2 M€ » et
+// « titane → 2 M€ ») n'en font qu'une : « acier / titane → 2 M€ ». Seulement une icône seule à gauche, le même signe au milieu, le même côté droit.
+function grouperGains(rangees) {
+  function coupe(r) {
+    var k = -1, n = 0; r.items.forEach(function (it, i) { if (it.type === 'symbol' && (it.value === 'arrow' || it.value === ':')) { k = i; n++; } });
+    if (n !== 1) return null;
+    var g = r.items.slice(0, k), d = r.items.slice(k + 1);
+    if (!d.length || r.items.some(function (it) { return it.type === 'symbol' && it.value === '*'; })) return null;
+    // À gauche : « icône », ou « icône / icône » (déjà groupées).
+    if (!g.length || g.length % 2 === 0 || g.some(function (it, i) { return i % 2 ? !(it.type === 'symbol' && it.value === '/') : it.type !== 'icon' || it.production || it.value; })) return null;
+    return { g: g, s: r.items[k], d: d };
+  }
+  function nu(l) { return JSON.stringify(l.map(function (it) { var o = {}; Object.keys(it).sort().forEach(function (c) { if (c !== 'box' && c !== 'boite') o[c] = it[c]; }); return o; })); }
+  var out = [];
+  rangees.forEach(function (r) {
+    var p = out[out.length - 1], a = p && p.zone === r.zone ? coupe(p) : null, b = a && coupe(r);
+    if (b && a.s.value === b.s.value && nu(a.d) === nu(b.d) && nu(a.g) !== nu(b.g)) {
+      p.items = a.g.concat([{ type: 'symbol', icon: '', value: '/', otherPlayer: false, marker: '', production: false, yellowOutline: false }], b.g, [a.s], a.d);
+      if (b.g[0].box && a.g[0].box) p.boxes = (p.boxes || []).concat(r.items.map(function (it) { return it.box; }).filter(Boolean));   // la rangée reste centrée entre les deux lignes d'origine
+    } else out.push(r);
+  });
+  return out;
+}
+// Une seule quantité « X » sur la carte, et une règle qui dit « 2 cartes au maximum » : la limite est écrite d'emblée (« MAX 2 » au lieu de « X »).
+function limiteDite(f) {
+  var xs = []; f.body.forEach(function (r) { r.items.forEach(function (it) { if (it.type !== 'symbol' && /x/i.test(it.value)) xs.push(it); }); });
+  if (xs.length !== 1 || !/^\s*X\s*$/i.test(xs[0].value)) return;
+  var t = [f.effectAction && f.effectAction.fr, f.description && f.description.fr].filter(Boolean).join(' . '); if (/\bX\b/.test(t)) return;
+  var re = /(\d+)\s+[^\s.,;:()]+(?:\s+[^\s.,;:()]+)?\s+(?:au\s+)?maximum|(?:maximum|au plus|jusqu[’']à)\s+(?:de\s+)?(\d+)/gi, l = [], m;
+  while ((m = re.exec(t))) l.push(m[1] || m[2]);
+  if (l.length === 1) xs[0].value = 'MAX ' + l[0];
+}
 function sanitize(f, opts) {
   f = f && typeof f === 'object' ? f : {};
   var imp = !!(opts && opts.import);
@@ -633,6 +666,7 @@ function sanitize(f, opts) {
     if (items.length) out.body.push({ zone: row.zone === 'effect' ? 'effect' : 'body', items: items });
   });
   if (opts && opts.import) out.body = unirBoites(out.body);
+  out.body = grouperGains(out.body); limiteDite(out);   // point 735
   // Points 276 et 278 : sur une carte bleue, la rangée qui porte les deux-points d'un effet est TOUJOURS celle du haut, même
   // si la lecture l'a rangée dans le bas de la carte (ses badges partaient alors dans les cases du haut).
   if (out.cardType === 'blue' && !out.body.some(function (r) { return r.zone === 'effect'; }))
@@ -863,6 +897,7 @@ function placeRows(rows, f) {
       }
       o = union(o, c);
     });
+    (r.row.boxes || []).forEach(function (b) { o = union(o, toCard(b, f, size)); });   // point 735
     if (!o) return;
     if (!idsR.length) return;
     var bb = null;

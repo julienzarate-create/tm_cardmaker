@@ -96,6 +96,7 @@ function xOf(l) { return l && l.type === "block" && l._sm && l._sm.x && !l._inRe
 function qtyL(l, n) {
   var x = xOf(l); if (!x) return qty(n, src(l), cat(l));
   var s0 = src(l), f = motRes(s0, cat(l)), mx = maxOf(l);
+  if (maxDit(l)) return qty(mx, s0, cat(l)) + " au maximum";   // point 735
   return x + " " + (s0 === "megacredit" ? "M€" : f[1]) + (mx ? ", " + mx + " au maximum" : "");
 }
 // M€ payable avec de l'acier / du titane (point 26) ; « may » : tournure de Neptunian Power Consultants.
@@ -122,7 +123,7 @@ function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && 
 var PS_FIN = "\u0002";
 var GP_BACK_RULE = "Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte";
 // Session 7, point 225 : symboles sans mot dans une phrase (jamais de nom interne écrit dans le texte).
-var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, research_phase: 1, generation: 1, steal: 1, eye: 1, arrow_black: 1, vp_negatif_inconnu: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
+var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, research_phase: 1, generation: 1, steal: 1, eye: 1, arrow_black: 1, vp_negatif_inconnu: 1, action_banner: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
 function noWord(l) { return !!(l && l.type === "block" && (cat(l) === "parties" || (cat(l) !== "resources" && cat(l) !== "tiles" && NO_WORD[src(l)]))); }
 function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
 // Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
@@ -265,6 +266,10 @@ function clauseFor(l, nOverride) { return applyAst(l, clauseBase(l, nOverride));
 function clauseBase(l, nOverride) {
   // Valeur X : la phrase est écrite au pluriel puis le nombre est remplacé par X (point 44).
   var xs = xOf(l);
+  if (maxDit(l)) {   // point 735 : « MAX 2 [carte] » = « Piochez jusqu’à 2 cartes »
+    var mx1 = maxOf(l), cm = clauseBase0(l, mx1), av = function (t) { return t.replace(new RegExp("(^|\\s)" + mx1 + "(?=\\s)"), "$1jusqu’à " + mx1); };
+    return cm ? { imp: av(cm.imp), inf: av(cm.inf) } : null;
+  }
   if (xs && smKind(l) !== "mc") {
     var cx0 = clauseBase0(l, 7777);
     return cx0 ? { imp: cx0.imp.replace(/7777/g, xs), inf: cx0.inf.replace(/7777/g, xs) } : null;
@@ -291,7 +296,7 @@ function clauseBase0(l, nOverride) {
   if (c === "misc" && s === "party_leader") return { imp: "Devenez chef d’un parti", inf: "devenir chef d’un parti" };
   if (c === "misc" && s === "influence") { var inf0 = n + (n > 1 ? " influences" : " influence"); return { imp: "Gagnez " + inf0, inf: "gagner " + inf0 }; }
   if (c === "misc" && (s === "first_player" || s === "first_player_marker")) return { imp: "Devenez le premier joueur à la génération suivante", inf: "devenir le premier joueur à la génération suivante" };
-  if (c === "misc" && (s === "eye" || s === "arrow_black" || s === "vp_negatif_inconnu")) return null;   // points 704, 705 et 716 : dessin seulement
+  if (c === "misc" && (s === "eye" || s === "arrow_black" || s === "vp_negatif_inconnu" || s === "action_banner")) return null;   // points 704, 705, 716 et 725 : dessin seulement
   // Audit des textes 5.10 : un parti en gain = « placer 1 délégué dans le parti des Rouges ».
   if (c === "parties") { var dp = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dp + " dans " + partiNom(s), inf: "placer " + dp + " dans " + partiNom(s) }; }
   // Colonies (points 119 et 121).
@@ -341,7 +346,7 @@ function clauseBase0(l, nOverride) {
     var t2;
     // Commerce (extension Colonies) : ce n'est pas une tuile, c'est l'action de commercer (point 20).
     if (s === "trade") return n > 1 ? { imp: "Commercez avec " + n + " colonies", inf: "commercer avec " + n + " colonies" } : { imp: "Commercez avec une colonie", inf: "commercer avec une colonie" };
-    if (s === "mars_space" || s === "mars_space_group3" || s === "volcanic_area") return null;   // point 693 : un emplacement, pas un gain
+    if (s === "mars_space" || s === "mars_space_group3" || /^nid_19_/.test(s) || s === "volcanic_area") return null;   // points 693 et 726 : un emplacement, pas un gain
     if ((s === "empty" || s === "any_tile") && neg) return { imp: "Retirez " + n + " de vos tuiles", inf: "retirer " + n + " de vos tuiles" };
     // Tuile retirée (signe moins, Kaguya Tech, point 22) : « Retirez 1 de vos tuiles Forêt ».
     if (neg && s === "ocean") return oceanRetireForce(n);

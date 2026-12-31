@@ -474,6 +474,9 @@ function vpLayer() {
 }
 function vpBox() { var v = vpLayer(); return v ? { left: v.x - 12, top: v.y + 15, x: v.x, w: v.width } : null; }
 // Zone où vont les icônes et la description (zone grise du bas).
+// Point 735 : flèche noire posée par la construction d'une carte entre deux icônes du corps (« acier / titane → 2 M€ ») : _rang, champ facultatif.
+// Elle suit sa rangée comme un « / ». Une flèche noire posée à la main reste un dessin libre.
+function flecheRang(l) { return !!(l && l._rang && l.type === "block" && cat(l) === "misc" && src(l) === "arrow_black"); }
 function bodyZone() {
   var r = roles(), bt = bodyTop();
   var ln = r.line ? L(r.line) : null, fl = r.flavor ? L(r.flavor) : null;

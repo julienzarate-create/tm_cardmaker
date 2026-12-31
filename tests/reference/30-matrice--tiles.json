@@ -11819,6 +11819,1782 @@
     "prerequisTexte": null
    }
   },
+  "tiles/nid_19_foret": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ese97nbmm",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ese97nbmm",
+      "s": "L"
+     },
+     "height": 228,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 246,
+     "x": 188,
+     "y": 293
+    },
+    "description": "",
+    "effets": [
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 7.6,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eseuxcnaq",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eseuxcnaq",
+      "s": "R"
+     },
+     "height": 228,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 246,
+     "x": 395,
+     "y": 293
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 88,
+     "_ay": 733,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 291,
+     "_tileSrc": "nid_19_foret",
+     "height": 229,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 291,
+     "x": 88,
+     "y": 733
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 220,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 247,
+     "_tileSrc": "nid_19_foret",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 247,
+     "x": 220,
+     "y": 679
+    },
+    "description": "(Gagnez 1 acier.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 304,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 247,
+     "_tileSrc": "nid_19_foret",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 247,
+     "x": 304,
+     "y": 679
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 247,
+     "_tileSrc": "nid_19_foret",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 247,
+     "x": 82,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3esffatzr9",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3esffatzr9",
+      "s": "L"
+     },
+     "height": 228,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 246,
+     "x": 230,
+     "y": 293
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous placez cette tuile, gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3esg0bgo6b",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3esg0bgo6b",
+      "s": "R"
+     },
+     "height": 228,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 246,
+     "x": 354,
+     "y": 293
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 247,
+     "_tileSrc": "nid_19_foret",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 247,
+     "x": 82,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "height": 137,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 148,
+     "x": 489,
+     "y": 528
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 291,
+     "_tileSrc": "nid_19_foret",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 291,
+     "x": 82,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "_vpSig": "1_for",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 89,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 96,
+     "x": 642,
+     "y": 901
+    },
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par tuile spéciale que vous possédez",
+      "perUnit": 5,
+      "unit": "tuiles",
+      "vp": true,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 14.25,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "height": 60,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 65,
+     "x": 280,
+     "y": 92
+    },
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "height": 60,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 65,
+     "x": 202,
+     "y": 92
+    },
+    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 57,
+     "_ry": 6,
+     "_sm": {
+      "g": "pbmxj3esc4a9sf",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "",
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_foret",
+     "height": 90,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 97,
+     "x": 384,
+     "y": 709
+    },
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv10"
+      ],
+      "label": "production pour chaque tuile spéciale que vous possédez",
+      "perUnit": 0,
+      "unit": "tuiles",
+      "vp": false,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 101,
+     "_ry": 6,
+     "_sm": {
+      "g": "pbmxj3escpsgn1",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "-",
+      "row": "neg"
+     },
+     "_tileSrc": "nid_19_foret",
+     "height": 90,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 97,
+     "x": 407,
+     "y": 709
+    },
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv10"
+      ],
+      "label": "production pour chaque tuile spéciale que vous possédez",
+      "perUnit": 0,
+      "unit": "tuiles",
+      "vp": false,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": null,
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 9,
+    "prerequisTexte": null
+   }
+  },
+  "tiles/nid_19_ville": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eskvsbc0h",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eskvsbc0h",
+      "s": "L"
+     },
+     "height": 228,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 246,
+     "x": 188,
+     "y": 293
+    },
+    "description": "",
+    "effets": [
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 7.6,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eslgap4x2",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eslgap4x2",
+      "s": "R"
+     },
+     "height": 228,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 246,
+     "x": 395,
+     "y": 293
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 88,
+     "_ay": 733,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 291,
+     "_tileSrc": "nid_19_ville",
+     "height": 229,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 291,
+     "x": 88,
+     "y": 733
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 220,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 247,
+     "_tileSrc": "nid_19_ville",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 247,
+     "x": 220,
+     "y": 679
+    },
+    "description": "(Gagnez 1 acier.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 304,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 247,
+     "_tileSrc": "nid_19_ville",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 247,
+     "x": 304,
+     "y": 679
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 247,
+     "_tileSrc": "nid_19_ville",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 247,
+     "x": 82,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3esm1npkfb",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3esm1npkfb",
+      "s": "L"
+     },
+     "height": 228,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 246,
+     "x": 230,
+     "y": 293
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous placez cette tuile, gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3esmmdcdzm",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3esmmdcdzm",
+      "s": "R"
+     },
+     "height": 228,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 246,
+     "x": 354,
+     "y": 293
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 247,
+     "_tileSrc": "nid_19_ville",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 247,
+     "x": 82,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "height": 137,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 148,
+     "x": 489,
+     "y": 528
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_defH": 229,
+     "_defW": 247,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 291,
+     "_tileSrc": "nid_19_ville",
+     "height": 229,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 291,
+     "x": 82,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "_vpSig": "1_for",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 89,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 96,
+     "x": 642,
+     "y": 901
+    },
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par tuile spéciale que vous possédez",
+      "perUnit": 5,
+      "unit": "tuiles",
+      "vp": true,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 14.25,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "height": 60,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 65,
+     "x": 280,
+     "y": 92
+    },
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "height": 60,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 65,
+     "x": 202,
+     "y": 92
+    },
+    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 57,
+     "_ry": 6,
+     "_sm": {
+      "g": "pbmxj3esiqaccj",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "",
+      "row": "pos"
+     },
+     "_tileSrc": "nid_19_ville",
+     "height": 90,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 97,
+     "x": 384,
+     "y": 709
+    },
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv10"
+      ],
+      "label": "production pour chaque tuile spéciale que vous possédez",
+      "perUnit": 0,
+      "unit": "tuiles",
+      "vp": false,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.078125,
+     "_auto": false,
+     "_bodyHeight": 269,
+     "_bodyWidth": 290,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 101,
+     "_ry": 6,
+     "_sm": {
+      "g": "pbmxj3esjbvhpi",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "-",
+      "row": "neg"
+     },
+     "_tileSrc": "nid_19_ville",
+     "height": 90,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 97,
+     "x": 407,
+     "y": 709
+    },
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv10"
+      ],
+      "label": "production pour chaque tuile spéciale que vous possédez",
+      "perUnit": 0,
+      "unit": "tuiles",
+      "vp": false,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": null,
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 9,
+    "prerequisTexte": null
+   }
+  },
   "tiles/ocean": {
    "actionCout": {
     "badges": [],

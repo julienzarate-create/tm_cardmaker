@@ -28,6 +28,7 @@ function updateValue(th) {
 
   if (th.type === "number") {
     var newValue = Number(th.value);
+    if (aLayers[layerName]._verrou && /^(x|y|width|height)$/.test(fieldName)) { th.value = aLayers[layerName][fieldName]; TMErgo.montrerVerrou(aLayers[layerName]); return; }   // point 738
     // Point 5 : effacer le preset mémorisé dès qu'une valeur est modifiée manuellement
     if (aLayers[layerName]._appliedPreset !== undefined) {
       aLayers[layerName]._appliedPreset = null;
@@ -779,12 +780,17 @@ function syncCapsBtn(layer) {
   var w = document.getElementById("inputweight"); if (w) w.value = layer.weight;
 }
 // Point 295 : change la police d'un texte ; taille, couleur, place et casse ne changent pas.
+// Point 737 : tous les textes. Un texte est aussi reconnu à sa police (prix, ambiance, description…) : son rôle est écrit avant d'en changer.
 function choisirPolice(layer, nom) {
-  if (!layer || layer.type !== "text" || !(nom in fontList)) return;
-  layer.font = nom; layer.filename = fontList[nom]; if (layer._capsPrev) layer._capsPrev.font = nom;
+  if (nom === "+" && window.TMPolices) { TMPolices.choix(nom, layer); return; }
+  var ajoutee = !(nom in fontList) && window.TMPolices && TMPolices.connue(nom);
+  if (!layer || layer.type !== "text" || !(nom in fontList || ajoutee)) return;
+  if (window.TMErgo && TMErgo.fixerRole) TMErgo.fixerRole(layer);
+  layer.font = nom; if (ajoutee) delete layer.filename; else layer.filename = fontList[nom]; if (layer._capsPrev) layer._capsPrev.font = nom;
+  if (window.TMErgo && TMErgo.apresPolice) TMErgo.apresPolice(layer);
   syncCapsBtn(layer);
   // Police pas encore chargée par le navigateur : la carte est redessinée dès qu'elle arrive.
-  if (document.fonts && document.fonts.load) document.fonts.load((layer.style || "normal") + " " + (layer.weight || "normal") + " 28px \"" + nom + "\"").then(function (l) { if (l.length) drawProject(); }).catch(function (e) { console.warn("[TM]", e); });
+  if (document.fonts && document.fonts.load) document.fonts.load((layer.style || "normal") + " " + (layer.weight || "normal") + " 28px \"" + nom + "\"").then(function (l) { if (l.length) { if (window.TMErgo && TMErgo.apresPolice) TMErgo.apresPolice(layer); drawProject(); } }).catch(function (e) { console.warn("[TM]", e); });
 }
 function toggleCaps(btn) {
   var id = selectedLayerId, layer = id ? aLayers[id] : null; if (!layer || layer.type !== "text") return;

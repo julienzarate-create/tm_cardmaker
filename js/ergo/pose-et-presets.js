@@ -392,8 +392,8 @@ function iconZone() {
   var r = roles(), ln = r.line ? L(r.line) : null;
   return { x0: SIDE_L - 30, x1: SIDE_R + 50, y0: ICON_ZONE_TOP, y1: (ln ? ln.y : ligneY()) - 8 };
 }
-function settleable(l) {
-  if (!l || (l.type !== "block" && l.type !== "production") || l.locked || l._inReq || l._inVP || l._vpOne || isAst(l)) return false;
+function settleable(l, obstacle) {   // obstacle : une icône verrouillée (point 738) ne bouge pas, mais les autres l'évitent
+  if (!l || (l.type !== "block" && l.type !== "production") || (l.locked && !(obstacle && l._verrou)) || l._inReq || l._inVP || l._vpOne || isAst(l)) return false;
   if (l.type === "block" && (l._sm && l._sm.g)) return false;
   var c = cat(l);
   if (l.type === "block" && (c === "templates" || c === "requisites" || c === "icons_extensions" || c === "VPs" || isGradient(l) || isImage(l))) return false;
@@ -402,7 +402,7 @@ function settleable(l) {
 }
 function iconObstacles(l) {
   var mine = astsOf(l);
-  return ids().map(L).filter(function (o) { return o && o !== l && settleable(o) && mine.indexOf(o) < 0 && !(c0(o) === "tags" && o.y < 200); });
+  return ids().map(L).filter(function (o) { return o && o !== l && settleable(o, true) && mine.indexOf(o) < 0 && !(c0(o) === "tags" && o.y < 200); });
   function c0(o) { return o.type === "block" ? cat(o) : ""; }
 }
 function settleIcon(id) {
@@ -494,6 +494,38 @@ E.afterPreset = function (id, dName, preset) {
     fl.y = flavorY() - (two ? fl.height + (fl.lineSpace || 0) : 0); l.y = Number(l.y) + ligneY() - LINE_Y;
   }
 };
+// ---------- Point 737 : police de tous les textes ----------
+var POLICES_TEXTE = [["Prototype", "Prototype"], ["Pagella", "Palatino"], ["times", "Times New Roman"], ["RobotoCondensed", "Gras sans empattement (texte officiel)"]];
+// Le rôle du texte (prix, ambiance, description…), écrit dans le calque : il ne se devine plus à la police. Texte sans rôle : « libre ».
+E.fixerRole = function (l) {
+  if (l.role) return;
+  var id = idOf(l), r = roles(), k = Object.keys(r).filter(function (x) { return r[x] === id; })[0];
+  l.role = guessRole(l) || k || "libre";
+};
+E.policeOrigine = function (l) {
+  var g = l.role || guessRole(l);
+  return /^(cost|fanmade|req|title)$/.test(g || "") ? "Prototype" : l.caps ? "RobotoCondensed" : "Pagella";
+};
+// Options de la liste « Police » : celles du site, puis celles ajoutées avec « Ajouter une police ».
+E.policesTexte = function (l) {
+  var o = E.policeOrigine(l), liste = POLICES_TEXTE.concat(window.TMPolices ? TMPolices.ajoutees(l.font) : []);
+  if (!liste.some(function (p) { return p[0] === l.font; })) liste.push([l.font, l.font]);
+  return liste.map(function (p) { return '<option value="' + esc(p[0]) + '"' + (p[0] === l.font ? " selected" : "") + ">" + esc(p[1]) + (p[0] === o ? " (d’origine)" : "") + "</option>"; }).join("") + '<option value="+">Ajouter une police…</option>';
+};
+// La nouvelle police est plus large ou plus étroite : le texte est remis en page là où il est.
+E.apresPolice = function (l) {
+  var id = idOf(l); if (!id) return;
+  delete l._flow; if (magnetOff() || E.quiet) return;
+  try {
+    var g = l.role;
+    if (l._frame) { if (g === "flavor") E.layoutFlavor(); else fitFrame(l, id); }
+    else if (g === "req") arrangeReq();
+    else if (!vertical()) { if (hzFam()) E.hzLayoutAll(); }
+    else if (g === "flavor") E.layoutFlavor();
+    else if (g === "description") E.autoDescription(id, true);
+    else if (/^effect/.test(g || "")) E.layoutTopRows();
+  } catch (e) { console.warn("[TM]", e); }
+};
 // Évitement des icônes, ou des bords de carte (bord) : panneau du calque (points 106 et 193) et zone rapide (point 607).
 E.evitement = function (id, bord) {
   var l = L(id), cle = bord ? "_evitBord" : "_evit", v = l && l[cle] !== undefined && isFinite(Number(l[cle])) ? Number(l[cle]) : bord ? EVIT_BORD_DEF : EVIT_DEF;
@@ -523,8 +555,10 @@ function lignePanel(id, layer) {
 }
 E.onSelect = function (id, layer) {
   var old = $("ergo-auto-btns"); if (old) old.remove();
-  // Point 295 : la police se choisit aussi dans le panneau d'une zone de texte libre (ailleurs, seulement en mode expert).
-  var pol = $("pr-police"); if (pol) pol.classList.toggle("expert-only", !(layer && E.textHasHandles(layer) && !(layer.role || guessRole(layer))));
+  // Points 295 et 737 : la police se choisit dans le panneau de tous les textes (le titre a sa propre ligne).
+  var pol = $("pr-police"), sel = $("inputfont"), texte = !!layer && layer.type === "text";
+  if (pol) { pol.classList.toggle("expert-only", !texte); pol.style.display = texte && E.isTitle(layer) ? "none" : ""; }
+  if (sel && texte) sel.innerHTML = E.policesTexte(layer);
   if (layer && layer.type === "production") { prodPanel(id, layer); return; }
   if (layer && E.hzPanelButtons && E.hzPanelButtons(id, layer)) return;   // lot B : cadre EFFET / ACTION
   if (layer && layer.type === "line" && vertical() && roles().line === id && roles().flavor) { lignePanel(id, layer); return; }   // point 606

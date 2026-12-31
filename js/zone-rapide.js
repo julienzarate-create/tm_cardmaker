@@ -98,10 +98,10 @@
   }
 
   // ---------- Réglages rapides du texte sélectionné (277) ----------
-  var AMBIANCE_H = 28, NOMS_TEXTE = { titre: 'Titre', ambiance: 'Texte d’ambiance', effet: 'Texte d’effet', description: 'Description', libre: 'Zone de texte', prod: 'Boîte de production', ligne: 'Ligne d’ambiance' };
+  var AMBIANCE_H = 28, NOMS_TEXTE = { titre: 'Titre', ambiance: 'Texte d’ambiance', effet: 'Texte d’effet', description: 'Description', libre: 'Zone de texte', prod: 'Boîte de production', ligne: 'Ligne d’ambiance', cost: 'Prix', req: 'Prérequis', fanmade: 'FAN MADE' };
   var TITRE_MAX = 70;
   var ALIGNER = { left: 'Aligné à gauche', center: 'Centré', right: 'Aligné à droite' };
-  // { id, l, genre } du texte sélectionné, ou null (coût, FAN MADE, prérequis : rien à régler ici). Plusieurs éléments sélectionnés
+  // { id, l, genre } du texte sélectionné, ou null (rien à régler ici). Plusieurs éléments sélectionnés
   // (point 289) : { genre: 'groupe', liste }.
   function texteChoisi() {
     if (groupActive() && groupMembers().length > 1) { var gm = groupMembers(); return { genre: 'groupe', liste: groupSelection.filter(function (i) { return gm.indexOf(aLayers[i]) >= 0; }) }; }
@@ -111,8 +111,8 @@
     if (l.type === 'line') return vertical() && roles().line === id && roles().flavor ? { id: id, l: l, genre: 'ligne' } : null;   // point 607
     if (l.type !== 'text') return null;
     if (E.isTitle(l)) return { id: id, l: l, genre: 'titre' };
-    if (!E.textHasHandles(l)) return null;
     var g = l.role || guessRole(l);
+    if (!E.textHasHandles(l)) return { id: id, l: l, genre: g };   // point 737 : prix, prérequis, FAN MADE : la police seulement
     return { id: id, l: l, genre: g === 'flavor' ? 'ambiance' : g === 'effect' || g === 'effect2' ? 'effet' : g === 'description' ? 'description' : 'libre' };
   }
   // Tailles : r = réglée, v = celle qu'on voit (un texte trop long est réduit pour tenir), d = par défaut.
@@ -198,7 +198,8 @@
       h += '<div class="zr-tx-taille">' + bt('moins', '−', 'Plus petit') + '<span title="' + (force ? 'Taille forcée : le titre dépasse du bandeau' : reduit ? 'Réglé à ' + px(n.r) + ' px, réduit pour tenir sur la carte' : 'Taille du texte') + '">' + px(n.v) + ' px' + (force ? '<small>forcée (dépasse)</small>' : reduit ? '<small>réduit pour tenir</small>' : '') + '</span>' +
         bt('plus', '+', g === 'titre' ? (bute ? 'Taille maximale : ' + TITRE_MAX + ' px' : reduit ? 'Agrandir quand même : le titre dépassera du bandeau' : 'Plus grand') : reduit ? 'Le texte touche déjà les bords : raccourcis-le pour l’agrandir' : 'Plus grand', bute) + '</div>' + bt('defaut', 'Taille par défaut (' + n.d + ')', g === 'titre' ? 'Remet le titre à sa taille normale, réduite toute seule s’il dépasse du bandeau' : 'Remet le texte à sa taille normale', n.r === n.d && !force);
     }
-    if (libre) h += '<label class="zr-tx-police"><span>Police</span><select class="as-in" data-zr-police>' + [].map.call(el('inputfont').options, function (o) { return '<option value="' + esc(o.value) + '"' + (o.value === t.l.font ? ' selected' : '') + '>' + esc(o.textContent) + '</option>'; }).join('') + '</select></label>';
+    if (g !== 'titre') h += '<label class="zr-tx-police"><span>Police</span><select class="as-in" data-zr-police>' + E.policesTexte(t.l) + '</select></label>';   // point 737
+    if (/^(cost|req|fanmade)$/.test(g)) { ecrire(b, h); return; }
     if (g === 'titre') h += '<label class="zr-tx-police"><span>Police du titre</span><select class="as-in" data-zr-police-titre>' + TMPolices.options(t.l.font) + '</select></label>';
     if (g === 'titre') h += bt('centrer', 'Centrer le titre', 'Remet le titre au milieu de la carte. Sa taille et sa hauteur ne changent pas');
     else {

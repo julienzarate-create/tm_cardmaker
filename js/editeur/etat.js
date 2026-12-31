@@ -155,6 +155,7 @@ function restoreHistory(idx) {
       lk.onclick = function(e) {
         e.stopPropagation();
         var divId = this.parentNode.parentNode.id;
+        if (window.TMErgo && TMErgo.verrouPossible && TMErgo.verrouPossible(aLayers[divId])) { TMErgo.basculerVerrou(divId); return; }   // point 738
         aLayers[divId].locked = !aLayers[divId].locked;
         this.innerText = aLayers[divId].locked ? "🔒" : "🔓";
         this.title = aLayers[divId].locked ? t("lock_unlock") : t("lock_lock");
@@ -271,7 +272,7 @@ document.addEventListener("keydown", function(e) {
       var layerToDelete = document.getElementById(selectedLayerId);
       if (layerToDelete) {
         var layer = aLayers[selectedLayerId];
-        if (layer && layer.locked && !layer._supprOk) {
+        if (layer && layer.locked && !layer._verrou && !layer._supprOk) {   // point 738 : un élément verrouillé d’un double-clic se supprime directement
           // Audit B : fenêtre du site au lieu de la boîte du navigateur ; Suppr est relancé après « Supprimer ».
           var id0 = selectedLayerId;
           TMDialogue.confirmer(t("confirm_locked"), { oui: "Supprimer", non: "Garder" }).then(function (ok) {

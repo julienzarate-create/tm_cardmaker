@@ -246,7 +246,8 @@ var CATALOGUE = [
   // Point 77 (14 décembre) : cartes Corporation et Prélude rangées dans Divers (le sous-dossier « Carte » de Ressources disparaît).
   {putUnder:"resources", src:"card_corp", fr:"Carte Corporation", mot:["carte Corporation", "cartes Corporation"], fem:1, bareme:"corp_card", ia:"carte Corporation (mini-carte avec Mars et la Terre)", otherbg:"res_otherbg", menuSection:"misc", defW:125, defH:92},
   {putUnder:"resources", src:"card_prelude", fr:"Carte Prélude", mot:["carte Prélude", "cartes Prélude"], fem:1, bareme:"prelude_card", ia:"carte Prélude (mini-carte avec un dôme sur Mars)", otherbg:"res_otherbg", menuSection:"misc", defW:126, defH:92},
-  {putUnder:"misc", src:"effect", fr:"Effet (fond)"},
+  {putUnder:"misc", src:"effect", fr:"Effet (fond)", noMenu:true},   // point 725 : plus de bouton (remplacé par « Bandeau Action ») ; reste dessiné par les cadres EFFET / ACTION et par les anciennes cartes
+  {putUnder:"misc", src:"action_banner", fr:"Bandeau Action", ia:"bandeau bleu brillant, bas légèrement bombé, avec le mot « ACTION » en lettres noires espacées (l’action d’une carte active ; à ne pas confondre avec la pastille orange « Action » ni avec la flèche rouge)", seul:1, defW:234, defH:50},   // point 725
   {putUnder:"misc", src:"plus_minus", fr:"Plus ou moins", ia:"symbole ± (plus ou moins), suivi de son chiffre", qte:1, defW:44, defH:55},
   {putUnder:"misc", src:"milestone", fr:"Objectif", bareme:"milestone", ia:"Objectif (médaille dorée sur une barre, avec « TM »)", defW:230, defH:93},
   {putUnder:"misc", src:"milestone_plate", fr:"Plaque Objectif", bareme:"milestone", ia:"plaque rectangulaire orange à bord rouge « MILESTONE » / « OBJECTIF » (valider un objectif)", defW:209, defH:46},   // point 676 : mêmes textes que « Objectif »
@@ -325,6 +326,8 @@ var CATALOGUE = [
   // Points 210 et 211 (16 décembre) : éléments rangés dans « Assets perso » (clés inchangées : même dossier d’image).
   {putUnder:"tiles", src:"mars_space", fr:"Case de Mars", ia:"case de Mars vide (hexagone au contour noir épais, intérieur transparent)", otherbg:"tiles_otherbg", menuSection:"custom_assets"},
   {putUnder:"tiles", src:"mars_space_group3", fr:"Groupe de 3 cases", ia:"groupe de 3 cases de Mars en nid d’abeille (contours noirs)", menuSection:"custom_assets", defW:230, defH:206},
+  {putUnder:"tiles", src:"nid_19_foret", fr:"19 cases, Forêt au centre", ia:"grand nid d’abeille de 19 cases hexagonales brunes avec une tuile Forêt au centre", menuSection:"custom_assets", seul:1, defW:290, defH:269},   // point 726 : dessin seulement (aucune phrase, aucune valeur)
+  {putUnder:"tiles", src:"nid_19_ville", fr:"19 cases, Cité au centre", ia:"grand nid d’abeille de 19 cases hexagonales brunes avec une tuile Cité au centre", menuSection:"custom_assets", seul:1, defW:290, defH:269},
   {putUnder:"misc", src:"red_cross", fr:"Croix rouge", req:1, ia:"grande croix rouge posée sur une icône (retirer / annuler) : mettre juste après l’icône barrée", defW:80, defH:80, menuSection:"custom_assets"},
   // Point 650 (28 décembre 2026) : les icônes « carte verte / bleue / rouge » des statistiques d'une série (js/analyse-serie.js lit ces mêmes images).
   {putUnder:"misc", src:"card_green", fr:"Icône carte verte", ia:"petite carte au large bord vert (une carte verte)", mot:["carte verte","cartes vertes"], fem:1, req:1, qte:1, defW:72, defH:92, menuSection:"custom_assets"},

@@ -1,0 +1,102 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cost": {
+   "apres": [
+    "times",
+    "cost"
+   ],
+   "avant": [
+    "Prototype",
+    "cost"
+   ],
+   "panneau": "Prototype",
+   "zone": [
+    "Prototype (d’origine) *",
+    "Palatino",
+    "Times New Roman",
+    "Gras sans empattement (texte officiel)",
+    "Ajouter une police…"
+   ]
+  },
+  "description": {
+   "apres": [
+    "times",
+    "description"
+   ],
+   "avant": [
+    "Pagella",
+    "description"
+   ],
+   "panneau": "Pagella",
+   "zone": [
+    "Prototype",
+    "Palatino (d’origine) *",
+    "Times New Roman",
+    "Gras sans empattement (texte officiel)",
+    "Ajouter une police…"
+   ]
+  },
+  "effect": {
+   "apres": [
+    "times",
+    "effect"
+   ],
+   "avant": [
+    "Pagella",
+    "effect"
+   ],
+   "panneau": "Pagella",
+   "zone": [
+    "Prototype",
+    "Palatino (d’origine) *",
+    "Times New Roman",
+    "Gras sans empattement (texte officiel)",
+    "Ajouter une police…"
+   ]
+  },
+  "fanmade": {
+   "apres": [
+    "times",
+    "fanmade"
+   ],
+   "avant": [
+    "Prototype",
+    "fanmade"
+   ],
+   "panneau": "Prototype",
+   "zone": [
+    "Prototype (d’origine) *",
+    "Palatino",
+    "Times New Roman",
+    "Gras sans empattement (texte officiel)",
+    "Ajouter une police…"
+   ]
+  },
+  "flavor": {
+   "apres": [
+    "times",
+    "flavor"
+   ],
+   "avant": [
+    "Pagella",
+    "flavor"
+   ],
+   "panneau": "Pagella",
+   "zone": [
+    "Prototype",
+    "Palatino (d’origine) *",
+    "Times New Roman",
+    "Gras sans empattement (texte officiel)",
+    "Ajouter une police…"
+   ]
+  },
+  "memesRoles": true,
+  "titre": [
+   "Titre−45 pxréduit pour tenir+Taille par défaut (50)Police du",
+   false,
+   true,
+   "none"
+  ]
+ }
+}

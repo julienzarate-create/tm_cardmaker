@@ -351,7 +351,12 @@
     return true;
   };
   function fermer(garder) {
-    if (!editId) return;
+    var id = editId, l = id && aLayers[id]; if (!id) return;
+    fermer0(garder);
+    // Point 736 : texte créé d'un double-clic et laissé vide : rien ne reste sur la carte.
+    if (E.texteNeuf === id) { E.texteNeuf = null; if (l && !String(l.data || "").trim()) { E.removeLayer(id); drawProject(); saveToHistory(); } else if (l && E.nommerTexte) E.nommerTexte(id); }
+  }
+  function fermer0(garder) {
     var id = editId, l = aLayers[id];
     editId = null; clearTimeout(_vivT);
     ed.style.display = "none"; barre.style.display = "none";
