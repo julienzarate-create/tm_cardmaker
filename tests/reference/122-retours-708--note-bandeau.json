@@ -6,14 +6,14 @@
    "bizarres"
   ],
   "casse": false,
-  "depart": "4 / 10 | Pas jouable | 23 cartes mortes, Vénus trop diluée. Sans elles : 4/10. | 23 cartes mortes ▼ | 10 cartes bizarres ▼ | Joue toute la série V (11 cartes) et ajoute 81 cartes tirées au hasard dans tes autres séries : ce paquet de 92 cartes aurait 7,9/10, une fois les cartes mortes retirées.",
+  "depart": "4 / 10 | Pas jouable | Vénus trop diluée. Note calculée sans les 23 cartes mortes. | ⚠ Attention : 23 cartes mortes ▼ | 10 cartes bizarres ▼ | Joue toute la série V (11 cartes) et ajoute 81 cartes tirées au hasard dans tes autres séries : ce paquet de 92 cartes aurait 7,9/10.",
   "detail": "Détail de la note | On part de 10. Plus un chiffre est loin des cartes officielles, plus il retire de points. | Vénus | −4 | Rien retiré : couleurs des cartes, badges, paramètres globaux, science, jovien, coûts, économie, pioche, attaques, prérequis, points de victoire, autres effets. | Reste 6/10, mais la note s’arrête à 4 : aucun badge Vénus.",
   "enHaut": true,
   "ignorees": "8,6 / 10 | Jouable | Vénus loin de l’officiel. | 2 statistiques ignorées",
   "listes": 0,
   "mortes": [
    23,
-   "Aerial Lenses A269 | série A | Son prérequis (parti, chef de parti, président ou délégués) est impossible sans Turmoil.",
+   "Aerial Lenses A269 | série A | Son prérequis (parti, chef de parti, président ou délégués) est impossible sans Turmoil. | Ignorer",
    true
   ],
   "recomptee": "4 / 10 | Pas jouable | Aucun badge Vénus. | 1 statistique ig",

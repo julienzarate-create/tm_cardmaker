@@ -15,7 +15,7 @@ Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : 
 | Tuile Forêt | 19 | |
 | Tuile Cité | 16 | |
 | Cité dans l'espace | 3 | |
-| Tuile spéciale | 4 | |
+| Tuile spéciale | 3 | 4 jusqu'au 31 décembre 2026 (point 762). Avec un astérisque : départ à 3, à régler à la main selon la contrainte |
 | Colonie | 13 | projet standard 17 moins 4 |
 | Flotte marchande | 3 | |
 | Commercez gratuitement (colonies) | 5 | |
@@ -58,7 +58,7 @@ Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : 
 | Carte Prélude | 23 | valeur visée d'un prélude |
 | Carte Corporation | 65 | Merger : prélude 23 + 42 payés |
 | Colonie +1 (par cran) | 2,75 | Early Colonization |
-| Tuile « ? » (n'importe laquelle) | 4 | comme une tuile spéciale |
+| Tuile « ? » (n'importe laquelle) | 3 | comme une tuile spéciale |
 | Tuile retirée | 0 | |
 | Flotte marchande | 3 | |
 | Objectif | 8 | |

@@ -9,7 +9,7 @@
 //    une carte répond à plusieurs cases à la fois ; chaque case garde au moins le nombre de cartes qu'elle annonce, en abîmant le moins
 //    possible les autres statistiques ; le reste de la carte est choisi pour combler aussi d'autres manques ;
 //  - action(mesure) (360) : quoi faire, en quelques mots, pour qu'une statistique revienne au vert ;
-//  - note(mesures, cartes) (708) : part de 10, retire des points par écart, blocage à 4 (carte morte, extension jouée trop diluée) ; détails dans LISEZMOI ;
+//  - note(mesures, cartes) (708) : part de 10, retire des points par écart, blocage à 4 (extension jouée trop diluée ; plus les cartes mortes depuis le point 756) ; détails dans LISEZMOI ;
 //    problemes(...) et risques(...) (390, 392, 394, 426) : les 3 plus gros problèmes, les 3 plus gros risques ;
 //  - accepter(M, G) et freins(M) (646) : écarts acceptés par Julien (solutions refusées), qui ne retirent plus rien à la note (708) ; ce qui retient encore la note ;
 //  - fourchette(lettres) (430 à 436, 444) : référence à fourchettes ; chaque statistique va du plus petit au plus grand chiffre officiel de toutes les
@@ -1140,8 +1140,10 @@
       return { id: f[0], nom: f[1], max: max, pts: Math.min(max, s), pire: l[0] ? l[0].m : null, present: M.some(function (m) { return familleDe(m) === f[0]; }), compte: M.some(function (m) { return familleDe(m) === f[0] && compteNote(m); }) };
     }).filter(function (f) { return f.present; });
     var bl = blocages(M), mortes = cartes ? cartes.mortes.length : 0, biz = cartes ? cartes.bizarres.length : 0, N = Math.max(1, (q['k:vert'] || M[0] || {}).N || 1);
-    var moinsBiz = biz ? Math.min(2, 0.2 + 15 * biz / N) : 0, brut = Math.max(0, 10 - F.reduce(function (s, f) { return s + f.pts; }, 0) - moinsBiz), sansMortes = bl.length ? Math.min(PLAFOND, brut) : brut, n = mortes ? Math.min(PLAFOND, sansMortes) : sansMortes;
-    var rs = []; if (mortes) rs.push(pl(mortes, 'carte') + ' morte' + (mortes > 1 ? 's' : '')); bl.forEach(function (b) { rs.push(b.t); });
+    var moinsBiz = biz ? Math.min(2, 0.2 + 15 * biz / N) : 0, brut = Math.max(0, 10 - F.reduce(function (s, f) { return s + f.pts; }, 0) - moinsBiz), sansMortes = bl.length ? Math.min(PLAFOND, brut) : brut, n = sansMortes;
+    // Point 756 (remplace la règle du 30 décembre) : une carte morte ne plafonne plus la note. Elle est signalée à part (alerte orange du bandeau,
+    // avec « Ignorer ») et la note est calculée sur les cartes jouables (preparerBandeau, js/analyse-serie.js). Seule une extension jouée trop diluée bloque encore à 4.
+    var rs = []; bl.forEach(function (b) { rs.push(b.t); });
     if (!rs.length) { rs = F.filter(function (f) { return f.pts >= 0.3 && f.pire; }).sort(function (a, b) { return b.pts - a.pts; }).slice(0, 3).map(function (f) { return raisonDe(f); }); if (biz && moinsBiz >= 0.3) rs.push(pl(biz, 'carte') + ' bizarre' + (biz > 1 ? 's' : '')); }
     function a1(x) { return Math.round(x * 10 + 1e-6) / 10; }
     var v = a1(n), r = rs.slice(0, 2).join(', ');

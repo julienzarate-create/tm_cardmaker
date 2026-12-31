@@ -357,9 +357,9 @@ Promo	rouge	Protected Growth	X73	2	Plante, Événement	oxygen ≤ 7	0		0
 Promo	bleue	Vermin	X75	8	Microbe, Animal		0	"special"	0
 Promo	rouge	Public Plans	X77	7	Événement		1		0
 Promo	verte	Static Harvesting	X74	5	Énergie	oceans ≤ 3	0		0
-Promo	bleue	Weather Balloons	033	11	Science		0		0
+Promo	bleue	Weather Balloons	X76	11	Science		0		0
 Promo	verte	Sterling Vents	X79	5	Énergie, Construction		1		0
-Promo	rouge	Shipment to Earth	X87	17	Espace, Événement		0		0
+Promo	rouge	Shipment to Earth	X81	17	Espace, Événement		0		0
 Turmoil	verte	Aerial Lenses	T01	2		party ≥ PartyName.KELVINISTS	-1		0
 Turmoil	rouge	Banned Delegate	T02	0	Événement	chairman ≥ True	0		0
 Turmoil	verte	Cultural Metropolis	T03	20	Cité, Construction	party ≥ PartyName.UNITY	0		0

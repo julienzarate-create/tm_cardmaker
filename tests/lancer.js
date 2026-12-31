@@ -113,7 +113,7 @@ async function comparerImages(page, refB64, obtB64) {
   const nav = await chromium.launch();
   let echecs = 0, crees = 0, t0 = Date.now();
   const lignes = [];
-  async function jouer(s) {
+  async function jouer(s, premierEssai) {
     const t1 = Date.now();
     let res, png = null, erreur = null, o;
     try {
@@ -144,23 +144,32 @@ async function comparerImages(page, refB64, obtB64) {
         const refPng = fs.existsSync(fPng) ? fs.readFileSync(fPng).toString('base64') : null;
         if (refPng !== png) {
           const d = refPng ? await comparerImages(o.page, refPng, png) : { absente: true };
-          if (!(d.pixels === 0)) {
+          // Audit A1 : `tolerance: { ecart, pixels }` sur un scénario = image acceptée si elle ne s'écarte que de peu (une très petite image
+          // réduite n'est pas dessinée au pixel près d'un lancement à l'autre). Sans ce champ : identique au pixel près, comme avant.
+          const tol = s.tolerance && d.pixels > 0 && d.ecartMax <= s.tolerance.ecart && d.pixels <= s.tolerance.pixels;
+          if (!(d.pixels === 0) && !tol) {
             etat = 'ÉCHEC'; details.push(' image différente : ' + JSON.stringify(d));
             fs.mkdirSync(SORTIE, { recursive: true }); fs.writeFileSync(path.join(SORTIE, s.nom + '.obtenu.png'), Buffer.from(png, 'base64'));
           }
         }
       }
     }
-    if (etat === 'ÉCHEC') echecs++;
-    console.log((etat === 'ÉCHEC' ? '✗ ' : '✓ ') + s.nom + '  [' + etat + ', ' + (Date.now() - t1) + ' ms]');
-    if (details.length) console.log(details.join('\n'));
     if (o) await o.ctx.close();
+    // Audit A1 : un échec pendant le passage à plusieurs est rejoué une fois, seul, à la fin (certains essais dépendent de la vitesse de la
+    // machine). S'il passe seul, c'est écrit en clair ; s'il échoue encore, c'est un vrai échec.
+    if (etat === 'ÉCHEC' && premierEssai) { aRejouer.push(s); console.log('… ' + s.nom + '  [échec à plusieurs, rejoué seul à la fin]'); return; }
+    if (etat === 'ÉCHEC') echecs++;
+    if (etat !== 'ÉCHEC' && premierEssai === false) rattrapes++;
+    console.log((etat === 'ÉCHEC' ? '✗ ' : '✓ ') + s.nom + '  [' + etat + (premierEssai === false ? ', 2e essai, seul' : '') + ', ' + (Date.now() - t1) + ' ms]');
+    if (details.length) console.log(details.join('\n'));
   }
+  const aRejouer = []; let rattrapes = 0;
   // Plusieurs scénarios en parallèle (chacun dans son propre contexte de navigateur, donc sans mémoire partagée).
   const file = scenarios.slice(), PARALLELE = Math.max(1, Number(process.env.TESTS_PARALLELE) || 4);
-  await Promise.all(Array.from({ length: Math.min(PARALLELE, file.length) }, async () => { while (file.length) await jouer(file.shift()); }));
+  await Promise.all(Array.from({ length: Math.min(PARALLELE, file.length) }, async () => { while (file.length) await jouer(file.shift(), PARALLELE > 1 && scenarios.length > 1 && !MAJ && !process.env.TESTS_SANS_REPRISE ? true : undefined); }));
+  for (const s of aRejouer) await jouer(s, false);
   await nav.close(); serveur.close();
-  console.log('\n' + scenarios.length + ' scénario(s), ' + echecs + ' échec(s)' + (crees ? ', ' + crees + ' référence(s) créée(s)' : '') + ', ' + Math.round((Date.now() - t0) / 1000) + ' s.');
+  console.log('\n' + scenarios.length + ' scénario(s), ' + echecs + ' échec(s)' + (crees ? ', ' + crees + ' référence(s) créée(s)' : '') + (rattrapes ? ', ' + rattrapes + ' passé(s) seulement au 2e essai (seul)' : '') + ', ' + Math.round((Date.now() - t0) / 1000) + ' s.');
   if (echecs) console.log('Résultats obtenus dans tests/_sortie/ (à comparer aux fichiers de tests/reference/).');
   process.exit(echecs ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

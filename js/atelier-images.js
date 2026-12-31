@@ -1168,6 +1168,8 @@
     var txt = 'Propose 4 idées d’image TRÈS différentes pour cette carte : 4 « messages » à faire passer, chacun avec une scène différente et, si possible, une façon différente de la charte (action, conséquence, métaphore, objet symbole). ' + a.iconicRule(4) +
       '"fr" = le message en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
       '' + a.NOMS_IMAGE + '.';
+    // Point 753 : l'Atelier suit les pouces (images aimées et refusées de cette carte).
+    var pouces = window.TMPouces ? TMPouces.consigne(['i']) : ''; if (pouces) txt += '\n' + pouces;
     return a.callClaude('i', a.ask('i', ct, txt)).then(function (o) {
       var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; }).slice(0, 4);
       if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
@@ -1250,6 +1252,8 @@
       (eviter ? 'Surtout PAS cette scène déjà dessinée (ni son sujet, ni sa composition) : « ' + eviter + ' ». ' : '') +
       a.iconicRule(nb, !!base) + '"fr" = l’idée en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés, cadrage), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
       '' + a.NOMS_IMAGE + '.';
+    // Point 753 : l'Atelier suit les pouces (images aimées et refusées de cette carte).
+    var pouces = window.TMPouces ? TMPouces.consigne(['i']) : ''; if (pouces) txt += '\n' + pouces;
     return a.callClaude('i', a.ask('i', ct, txt)).then(function (o) {
       var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; }).slice(0, nb);
       if (!l.length) throw new Error('vide');
@@ -1435,7 +1439,18 @@
     }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
   // Point 264 : les trois « Surprends-moi ».
-  function styleAuHasard(sauf) { var l = A().STYLES.filter(function (st) { return (sauf || []).indexOf(st[2]) < 0; }); return rnd(l)[2]; }
+  // Point 753 : le hasard suit les pouces, comme les propositions (TMPouces.tirage) : jamais un style enfantin, jouet ou jeu vidéo 3D
+  // (TMPouces.auHasard) ; une fois sur deux un style aimé s'il y en a ; un style « rare » une fois sur huit seulement. Le choix à la main reste entier.
+  function styleAuHasard(sauf) {
+    var P = window.TMPouces, l = A().STYLES.filter(function (st) { return (sauf || []).indexOf(st[2]) < 0 && (!P || P.auHasard(st)); });
+    if (!l.length) l = A().STYLES.filter(function (st) { return !P || P.auHasard(st); });
+    if (!P) return rnd(l)[2];
+    var aimes = l.filter(function (st) { return P.etatStyle(st[2]) === 'aime'; }), rares = l.filter(function (st) { return P.etatStyle(st[2]) === 'rare'; }),
+      autres = l.filter(function (st) { var e = P.etatStyle(st[2]); return e !== 'aime' && e !== 'rare'; });
+    if (aimes.length && (Math.random() < 0.5 || !autres.length)) return rnd(aimes)[2];
+    if (rares.length && (Math.random() < 1 / 8 || !autres.length)) return rnd(rares)[2];
+    return rnd(autres.length ? autres : l)[2];
+  }
   function surprendre(quoi) {
     var a = A(); if (ST.busy) return Promise.resolve(false);
     var key = cle(); if (!key) return Promise.resolve(false);
@@ -1727,6 +1742,6 @@
   // Point 159 (habillage 10) : « Peaufiner » du calque d'une image de la carte.
   function ouvrirCouche(id) { open({ couche: id }); }
   window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer, croquer: croquer,
-    remplir: remplir, remplirCarte: remplirCarte, retoucherCarte: retoucherCarte, affiner: affiner, affinerCarte: affinerCarte, affinerHtml: affinerHtml, finir: finir, noterCadrage: noterCadrage, agrandirEntiere: agrandirEntiere, embellir: embellir, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
+    remplir: remplir, remplirCarte: remplirCarte, retoucherCarte: retoucherCarte, affiner: affiner, affinerCarte: affinerCarte, affinerHtml: affinerHtml, prixImage: prix, finir: finir, noterCadrage: noterCadrage, agrandirEntiere: agrandirEntiere, embellir: embellir, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

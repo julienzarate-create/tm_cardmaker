@@ -255,7 +255,30 @@
     ['flotte', 'trade_fleet', 'commerce', 'free_trade', 'colonie', 'colony'].forEach(function (k, i, l) { if (i % 2) return; out[k] = gk.indexOf(l[i + 1]) >= 0 || (r.items || []).some(function (it) { return it.key === l[i + 1] && Number(it.qty) > 0; }); });   // 616
     var gc = gk.some(function (k) { return /^card/.test(k); }); out.piocheAction = out.action && gc; out.pioche = !!out.pioche || gc;
     // 708 : un BADGE Science, Microbe ou Animal porte le même nom que la ressource : il ne pose rien. Le prérequis non plus.
-    out.pose = (r.cardRes || []).filter(function (k) { return Object.keys(aLayers).some(function (id) { var l = aLayers[id]; return l && l.type === 'block' && !l._inReq && src(l) === k && cat(l) === 'resources'; }); });
+    out.pose = (r.cardRes || []).filter(function (k) { return Object.keys(aLayers).some(function (id) { var l = aLayers[id]; return l && l.type === 'block' && !l._inReq && !l.obg && !(l._sm && l._sm.neg) && src(l) === k && cat(l) === 'resources'; }); });   // point 760 : une ressource retirée (à un autre joueur ou dépensée) n'est pas une ressource posée (Virus)
+  }
+  // Point 759 : « ressources » et « pioche » lues comme dans la base officielle (tests/outils/reference-serie.js, lire()) : MÊME définition des deux côtés.
+  //  - ressources : la carte fait gagner des ressources, piocher, ou poser une ressource sur une carte, À LA POSE, dans une ACTION ou dans un EFFET,
+  //    y compris sur elle-même (Surf sur Saturne, Comètes visées, Hôpitaux…). Avant : seulement les gains à la pose.
+  //  - pioche : une icône Carte dont le texte dit autre chose qu'une pioche (« RÉVÉLER ET DÉFAUSSER », « REPRENEZ EN MAIN », carte « de votre main »)
+  //    n'en est pas une ; un texte « Piochez N cartes » sans icône Carte en est une.
+  var PAS_RESSOURCE = { vp: 1, other: 1, zero: 1, trade_fleet: 1, free_trade: 1, colony: 1 };
+  var NON_PIOCHE = /r[ée]v[ée]le[rz]\s+et\s+d[ée]fausse|reprene[zr]\s+en\s+main|de\s+votre\s+main|dans\s+votre\s+main/i, VERBE_PIOCHE = /pioche[zr]\b/i;
+  function ressourcesEtPioche(out, r, tx, resHorsPioche) {
+    var eng = r.engine || {}, gk = (eng.keys || []).concat(eng.gains || []), f = out.f;
+    var effets = tx ? (tx.effects || []).join(' . ') : '', desc = tx ? String(tx.description || '') : '', tout = aPlat(desc + ' . ' + effets);
+    if (out.pioche && tout && NON_PIOCHE.test(tout) && !VERBE_PIOCHE.test(tout)) { out.pioche = false; out.piocheAction = false; out.piocheN = 0; }
+    else if (!out.pioche && VERBE_PIOCHE.test(tout)) {
+      var m = /pioche[zr]\s+(\d+|une?|deux|trois)\s+cartes?/i.exec(aPlat(desc)), ma = /pioche[zr]\s+(\d+|une?|deux|trois)\s+cartes?/i.test(effets);
+      if (m || ma) { out.pioche = true; out.piocheN = m ? ({ un: 1, une: 1, deux: 2, trois: 3 }[m[1].toLowerCase()] || Number(m[1]) || 1) : 0; out.piocheAction = !!ma && out.action; }
+    }
+    var dansAction = gk.some(function (k) { return !/^prod_/.test(k) && !/^card/.test(k) && !PARAM[k] && !TUILE[k] && !MOTEUR[k] && !PAS_RESSOURCE[k]; });
+    f.ressources = !!(resHorsPioche || dansAction || (out.pose || []).length || out.pioche);
+    // Point 760 : un paramètre, le NT ou une tuile gagnés par une action ou un effet comptent aussi dans leur case, comme dans la base
+    // officielle (Aquifer Pumping, Ironworks, Caretaker Contract…) : trouvé par l'essai des cartes officielles construites sur le site.
+    if (gk.some(function (k) { return PARAM[k]; })) f.parametres = true;
+    if (gk.some(function (k) { return TUILE[k]; })) f.tuiles = true;
+    if (f.parametres || f.tuiles) out.famille = 'accelere';
   }
   function evaluer(couches) {
     return dansBacASable(couches, function () {
@@ -270,7 +293,7 @@
       out.kind = r.kind; out.cout = typeof r.cost === 'number' ? r.cost : null;
       out.tags = (r.tags || []).slice();
       if (r.kind === 'event' && out.tags.indexOf('event') < 0) out.tags.push('event');
-      var f = { production: false, pv: false, parametres: false, ressources: false, tuiles: false, moteur: !!r.engine }, pvFixe = 0;
+      var f = { production: false, pv: false, parametres: false, ressources: false, tuiles: false, moteur: !!r.engine }, pvFixe = 0, resHorsPioche = false;
       (r.items || []).forEach(function (it) {
         var k = it.key, q = Number(it.qty) || 0;
         if (k === 'other' || k === 'zero') return;
@@ -279,7 +302,7 @@
         if (PARAM[k]) { if (q > 0) f.parametres = true; return; }
         if (TUILE[k]) { if (q > 0) f.tuiles = true; return; }
         if (MOTEUR[k]) { f.moteur = true; return; }
-        if (q > 0) f.ressources = true;
+        if (q > 0) { f.ressources = true; if (!/^card/.test(k)) resHorsPioche = true; }
       });
       if (r.scaling && /production/i.test(r.scaling.label || '')) f.production = true;
       var pvRes = !!r.vpPerRes, pvEch = !!(r.scaling && r.scaling.vp);
@@ -291,7 +314,9 @@
       out.famille = (f.parametres || f.tuiles || pvFixe > 0) ? 'accelere' : (f.production || f.moteur || pvRes) ? 'investit' : 'neutre';
       out.req = (r.requirement || {}).tuile ? 'tuiles' : REQ_TYPE[(r.requirement || {}).kind] || '';
       // 708 : ce que la carte demande et ce qu'elle fait, lu dans ses textes : cartes mortes et bizarres sans telle extension, Turmoil.
-      try { var tx = E.cardTexts(); K().lireTextes(out, { effets: tx.effects, description: tx.description, prerequis: (r.requirement || {}).label }); } catch (e) { console.warn('[TM]', e); }
+      var tx = null; try { tx = E.cardTexts(); K().lireTextes(out, { effets: tx.effects, description: tx.description, prerequis: (r.requirement || {}).label }); } catch (e) { console.warn('[TM]', e); }
+      try { ressourcesEtPioche(out, r, tx, resHorsPioche); } catch (e) { console.warn('[TM]', e); }
+      try { out.alertesIT = E.iconesTexte ? E.iconesTexte() : []; } catch (e) { console.warn('[TM]', e); out.alertesIT = []; }   // point 761
       out.horsBareme = (c.unknown || []).concat(c.uncounted || []);
       (r.items || []).forEach(function (it) { if (it.key === 'other' && !it.manual && !(it.estimate > 0) && out.horsBareme.indexOf(it.label) < 0) out.horsBareme.push(it.label || 'élément inconnu'); });
       out.valeur = typeof c.value === 'number' ? c.value : null;
@@ -406,7 +431,6 @@
   function tolerance(ref) { return K().tolerance(ref, tolPct()); }
   function verdictTol(serie, ref) { return K().verdict(serie, ref, tolPct(), S.N); }
   function badgesDe(c) { return (c.tags || []).filter(function (t) { return t !== 'wild'; }); }
-  function aBadge(c, b) { var t = c.tags || []; return b === 'none' ? !t.length : t.indexOf(b) >= 0; }
   function stats() {
     var R = rienCoche() ? null : REF(), P = S.cartes.filter(function (c) { return groupe(c) === 'projet'; }), N = P.length, o = { N: N, P: P, R: R };
     if (!R) return o;
@@ -778,29 +802,65 @@
       if (!e && x.note < n.brut + 0.5) return '';
       var s = '<b>' + (x.taille > 1 ? 'Joue toute ' : 'Joue ') + esc(nomSerie(x.serie)) + '</b> (' + pl(x.taille, 'carte') + ') et ajoute <b>' + pl(x.n, 'carte') + '</b> tirée' + (x.n > 1 ? 's' : '') + ' au hasard dans tes autres séries';
       if (x.n > x.dispo) return s + '. ' + (x.dispo ? 'Tu n’en as que ' + x.dispo + ' : avec toutes, ce paquet de ' + x.total + ' cartes aurait ' : 'Coche d’autres séries pour les avoir. Seule, elle a ') + fr1(x.note) + '/10.';
-      return s + ' : ce paquet de ' + x.total + ' cartes aurait ' + fr1(x.note) + '/10' + (n.mortes ? ', une fois les cartes mortes retirées' : '') + '.';
+      return s + ' : ce paquet de ' + x.total + ' cartes aurait ' + fr1(x.note) + '/10.';
     }).filter(Boolean);
   }
   // Une liste dépliable (mortes ou bizarres) : nom, série, raison ; un clic ouvre la carte.
-  function listeCartes(l) { return trier(l.map(function (x) { x.c._raison = x.raison; return x.c; })).map(function (c) { return '<div class="sr-cl"><span>' + lienCarte(c) + '</span><span class="sr-muted">' + esc(c.serie ? 'série ' + c.serie : 'sans série') + '</span><span>' + esc(c._raison) + '.</span></div>'; }).join(''); }
+  // Point 756 : chaque carte morte a son bouton « Ignorer » (et « Tout ignorer » au-dessus) : ignorée, elle n'est plus signalée et compte comme une carte normale,
+  // tant que la raison ne change pas (TMIgnore, js/alertes-ignorees.js).
+  function cleIgnore(c) { return TMIgnore.cle(c.serie, c.num, c.titre || c.fichier); }
+  function sigMorte(x) { return 'morte:' + TMIgnore.empreinte(x.raison); }
+  function listeCartes(l, ignorable) {
+    var par = {}; l.forEach(function (x) { x.c._raison = x.raison; par[cleDe(x.c)] = x; });
+    return (ignorable && l.length > 1 ? '<div class="sr-cl-tout"><button type="button" class="btn btn-g sr-mini" data-sr-ignorer-tout="1" title="Ne plus signaler ces ' + l.length + ' cartes : elles comptent alors comme des cartes normales.">Tout ignorer</button></div>' : '') +
+      trier(l.map(function (x) { return x.c; })).map(function (c) {
+        return '<div class="sr-cl' + (ignorable ? ' avec-ignorer' : '') + '"><span>' + lienCarte(c) + '</span><span class="sr-muted">' + esc(c.serie ? 'série ' + c.serie : 'sans série') + '</span><span>' + esc(c._raison) + '.</span>' +
+          (ignorable ? '<button type="button" class="btn btn-g sr-mini" data-sr-ignorer="' + esc(cleDe(c)) + '" title="Ne plus signaler cette carte : elle compte alors comme une carte normale. L’alerte revient si la raison change.">Ignorer</button>' : '') + '</div>';
+      }).join('');
+  }
   function majBandeau() {
     var z = $('sr-note'), b = S.bandeau; if (!z) return;
     if (!b) { z.innerHTML = ''; hauteur(); return; }
     var n = b.n, m = n.mortes, i = n.ignorees;
     function bouton(cle, nb, nom, aide) { return nb ? '<button type="button" class="as-btn alt sr-nb ' + cle + (S.ouverts[cle] ? ' on' : '') + '" data-sr-liste="' + cle + '" aria-expanded="' + !!S.ouverts[cle] + '" title="' + aide + '">' + pl(nb, 'carte') + ' ' + nom + (nb > 1 ? 's' : '') + ' ' + (S.ouverts[cle] ? '▲' : '▼') + '</button>' : ''; }
-    z.innerHTML = '<div class="sr-n-l"><div class="sr-note-n ' + VCL[n.verdict] + 'txt"><b>' + fr1(n.note) + '</b> / 10</div><div class="sr-n-t"><b class="' + VCL[n.verdict] + 'txt">' + JOUABLE[n.verdict] + '</b>' + (n.verdict === 'warn' ? '<span> : les joueurs sentiront la différence</span>' : '') + '<div class="sr-raison">' + (n.raison ? esc(n.raison) + '.' : 'Proche des cartes officielles.') + (m ? ' <span class="sr-sans">Sans ' + (m > 1 ? 'elles' : 'elle') + ' : <b>' + fr1(Math.max(n.note, b.sans.note)) + '/10</b>.</span>' : '') + '</div></div>' +
-      '<div class="sr-n-b">' + bouton('mortes', m, 'morte', 'Impossibles à jouer ou sans aucun effet, avec les extensions cochées. Une seule suffit à bloquer la note à 4.') + bouton('bizarres', n.bizarres, 'bizarre', 'Jouables, mais une partie n’a aucun sens avec les extensions cochées. Elles retirent quelques points.') + (i ? '<span class="sr-muted sr-n-ign" title="Elles ne comptent plus dans la note">' + pl(i, 'statistique') + ' ignorée' + (i > 1 ? 's' : '') + '</span>' : '') + '</div></div>' +
+    z.innerHTML = '<div class="sr-n-l"><div class="sr-note-n ' + VCL[n.verdict] + 'txt"><b>' + fr1(n.note) + '</b> / 10</div><div class="sr-n-t"><b class="' + VCL[n.verdict] + 'txt">' + JOUABLE[n.verdict] + '</b>' + (n.verdict === 'warn' ? '<span> : les joueurs sentiront la différence</span>' : '') + '<div class="sr-raison">' + (n.raison ? esc(n.raison) + '.' : 'Proche des cartes officielles.') + (m ? ' <span class="sr-sans">Note calculée sans ' + (m > 1 ? 'les ' + m + ' cartes mortes' : 'la carte morte') + '.</span>' : '') + '</div></div>' +
+      '<div class="sr-n-b">' + (m ? '<button type="button" class="as-btn alt sr-nb mortes sr-alerte' + (S.ouverts.mortes ? ' on' : '') + '" data-sr-liste="mortes" aria-expanded="' + !!S.ouverts.mortes + '" title="Impossibles à jouer ou sans aucun effet, avec les extensions cochées. Elles ne comptent pas dans la note. Clique pour voir lesquelles, et pourquoi.">⚠ Attention : ' + pl(m, 'carte') + ' morte' + (m > 1 ? 's' : '') + ' ' + (S.ouverts.mortes ? '▲' : '▼') + '</button>' : '') +
+      (b.it.length ? '<button type="button" class="as-btn alt sr-nb textes sr-alerte' + (S.ouverts.textes ? ' on' : '') + '" data-sr-liste="textes" aria-expanded="' + !!S.ouverts.textes + '" title="Cartes dont une icône et le texte de description ne disent pas le même chiffre. Rien n’est bloqué et la note ne change pas. Clique pour les voir.">⚠ Icônes et texte différents : ' + pl(b.it.length, 'carte') + ' ' + (S.ouverts.textes ? '▲' : '▼') + '</button>' : '') +
+      (b.mortesIgnorees ? '<button type="button" class="sr-lien sr-n-ign" data-sr-retablir="1" title="Signaler de nouveau les cartes mortes que tu as ignorées">' + pl(b.mortesIgnorees, 'carte') + ' morte' + (b.mortesIgnorees > 1 ? 's' : '') + ' ignorée' + (b.mortesIgnorees > 1 ? 's' : '') + ' · Rétablir</button>' : '') + bouton('bizarres', n.bizarres, 'bizarre', 'Jouables, mais une partie n’a aucun sens avec les extensions cochées. Elles retirent quelques points.') + (i ? '<span class="sr-muted sr-n-ign" title="Elles ne comptent plus dans la note">' + pl(i, 'statistique') + ' ignorée' + (i > 1 ? 's' : '') + '</span>' : '') + '</div></div>' +
       b.conseils.map(function (c) { return '<p class="sr-paquet">' + c + '</p>'; }).join('') +
-      [['mortes', b.cl.mortes], ['bizarres', b.cl.bizarres]].map(function (x) { return S.ouverts[x[0]] && x[1].length ? '<div class="sr-n-liste" data-sr-l="' + x[0] + '">' + listeCartes(x[1]) + '</div>' : ''; }).join('');
-    z.querySelectorAll('[data-sr-liste]').forEach(function (e) { e.onclick = function () { var c = e.getAttribute('data-sr-liste'), o = !S.ouverts[c]; S.ouverts.mortes = S.ouverts.bizarres = false; S.ouverts[c] = o; majBandeau(); }; });
+      [['mortes', b.cl.mortes], ['bizarres', b.cl.bizarres]].map(function (x) { return S.ouverts[x[0]] && x[1].length ? '<div class="sr-n-liste" data-sr-l="' + x[0] + '">' + listeCartes(x[1], x[0] === 'mortes') + '</div>' : ''; }).join('') +
+      (S.ouverts.textes && b.it.length ? '<div class="sr-n-liste" data-sr-l="textes">' + (b.it.length > 1 || b.it[0].l.length > 1 ? '<div class="sr-cl-tout"><button type="button" class="btn btn-g sr-mini" data-sr-it-tout="1" title="Ne plus montrer ces alertes, tant que les icônes ou le texte de ces cartes ne changent pas.">Tout ignorer</button></div>' : '') +
+        b.it.map(function (x, i) { return x.l.map(function (a, j) { return '<div class="sr-cl avec-ignorer"><span>' + lienCarte(x.c) + '</span><span class="sr-muted">' + esc(x.c.serie ? 'série ' + x.c.serie : 'sans série') + '</span><span>' + esc(a.texte) + '.</span><button type="button" class="btn btn-g sr-mini" data-sr-it="' + i + ':' + j + '" title="Ne plus montrer cette alerte pour cette carte, tant que ses icônes et son texte ne changent pas.">Ignorer</button></div>'; }).join(''); }).join('') + '</div>' : '');
+    z.querySelectorAll('[data-sr-liste]').forEach(function (e) { e.onclick = function () { var c = e.getAttribute('data-sr-liste'), o = !S.ouverts[c]; S.ouverts.mortes = S.ouverts.bizarres = S.ouverts.textes = false; S.ouverts[c] = o; majBandeau(); }; });
+    function ignorerMortes(l) { l.forEach(function (x) { TMIgnore.ignorer(cleIgnore(x.c), sigMorte(x)); }); S.ouverts.mortes = false; rendre(); }
+    z.querySelectorAll('[data-sr-ignorer]').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); var k = e.getAttribute('data-sr-ignorer'); ignorerMortes(b.cl.mortes.filter(function (x) { return cleDe(x.c) === k; })); }; });
+    z.querySelectorAll('[data-sr-ignorer-tout]').forEach(function (e) { e.onclick = function () { ignorerMortes(b.cl.mortes); }; });
+    function ignorerIT(l) { l.forEach(function (y) { TMIgnore.ignorer(cleIgnore(y[0]), y[1].sig); }); b.it = alertesIT(S.bandeauP || []); if (!b.it.length) S.ouverts.textes = false; majBandeau(); }
+    z.querySelectorAll('[data-sr-it]').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); var q = e.getAttribute('data-sr-it').split(':'), x = b.it[Number(q[0])]; ignorerIT([[x.c, x.l[Number(q[1])]]]); }; });
+    z.querySelectorAll('[data-sr-it-tout]').forEach(function (e) { e.onclick = function () { var l = []; b.it.forEach(function (x) { x.l.forEach(function (a) { l.push([x.c, a]); }); }); ignorerIT(l); }; });
+    z.querySelectorAll('[data-sr-retablir]').forEach(function (e) { e.onclick = function () { b.ignorees.forEach(function (x) { TMIgnore.retablir(cleIgnore(x.c), sigMorte(x)); }); rendre(); }; });
     ouvrables(z); hauteur();
   }
   // « Si tu fais ça » reste sous le bandeau, quelle que soit sa hauteur.
   function hauteur() { var h = $('sr-haut'); if (h) $('sr-body').style.setProperty('--sr-haut', h.offsetHeight + 'px'); }
+  // Point 761 : cartes dont une icône et le texte se contredisent (lu carte par carte dans evaluer), sans les alertes ignorées : [{ c, l: [alertes] }].
+  function alertesIT(P) { return trier(P.filter(function (c) { return (c.alertesIT || []).length; })).map(function (c) { return { c: c, l: c.alertesIT.filter(function (a) { return !TMIgnore.est(cleIgnore(c), a.sig); }) }; }).filter(function (x) { return x.l.length; }); }
+  // Point 756 : la note est celle des cartes JOUABLES. Les cartes mortes (non ignorées) sont retirées du calcul et signalées par l'alerte orange.
+  // Cartes mortes signalées (non ignorées) et ignorées d'un paquet.
+  function mortesDe(P) {
+    var cl = classees(P), ign = cl.mortes.filter(function (x) { return TMIgnore.est(cleIgnore(x.c), sigMorte(x)); });
+    return { cl: { mortes: cl.mortes.filter(function (x) { return ign.indexOf(x) < 0; }), bizarres: cl.bizarres }, ign: ign };
+  }
+  // La note d'un paquet, cartes mortes retirées. tous (facultatif) : ses mesures déjà calculées, quand aucune carte n'est morte.
+  function noteJouable(P, R, cl, tous) {
+    var rg = reglages(); rg.simple = false;
+    var V = P.filter(function (c) { return !cl.mortes.some(function (x) { return x.c === c; }); });
+    if (!cl.mortes.length || !V.length) return K().note(tous || K().accepter(K().mesures(P, R, rg), acceptes()), cl);
+    var n = K().note(K().accepter(K().mesures(V, R, rg), acceptes()), { mortes: [], bizarres: cl.bizarres }); n.mortes = cl.mortes.length; return n;
+  }
   function preparerBandeau(o, tous) {
-    var cl = classees(o.P), n = K().note(tous, cl), sans = n;
-    if (n.mortes) { var P = o.P.filter(function (c) { return !cl.mortes.some(function (x) { return x.c === c; }); }), rg = reglages(); rg.simple = false; sans = P.length ? K().note(K().accepter(K().mesures(P, o.R, rg), acceptes()), { mortes: [], bizarres: cl.bizarres }) : n; }
-    S.bandeau = { n: n, cl: cl, sans: sans, conseils: conseils(o, tous, n) };
+    var x = mortesDe(o.P), n = noteJouable(o.P, o.R, x.cl, tous);
+    S.bandeauP = o.P; S.bandeau = { n: n, cl: x.cl, sans: n, ignorees: x.ign, mortesIgnorees: x.ign.length, it: alertesIT(o.P), conseils: conseils(o, tous, n) };
   }
   // Où partent les points, famille par famille.
   function htmlDetail(n) {
@@ -808,7 +868,7 @@
     return '<div class="sr-bloc sr-note"><div class="sr-h">Détail de la note</div><p class="sr-muted">On part de 10. Plus un chiffre est loin des cartes officielles, plus il retire de points.</p>' +
       (l.length || n.moinsBizarres ? '<div class="sr-note-parts">' + l.map(function (f) { return '<div data-sr-fam="' + f.id + '"><span>' + esc(f.nom) + '</span><b>−' + fr1(f.pts) + '</b></div>'; }).join('') + (n.moinsBizarres ? '<div><span>Cartes bizarres</span><b>−' + fr1(n.moinsBizarres) + '</b></div>' : '') + '</div>' : '<p>Aucun point retiré.</p>') +
       (ok.length ? '<p class="sr-muted">Rien retiré : ' + ok.map(function (f) { return esc(f.nom.charAt(0).toLowerCase() === 'v' || /^(C|T)$/.test(f.id) ? f.nom : f.nom.charAt(0).toLowerCase() + f.nom.slice(1)); }).join(', ') + '.</p>' : '') +
-      (n.note < brut ? '<p class="sr-muted">Reste ' + fr1(brut) + '/10, mais la note s’arrête à 4 : ' + esc(n.raisons.slice(0, n.blocages.length + (n.mortes ? 1 : 0)).join(', ')) + '.</p>' : '') + '</div>';
+      (n.note < brut ? '<p class="sr-muted">Reste ' + fr1(brut) + '/10, mais la note s’arrête à 4 : ' + esc(n.raisons.slice(0, n.blocages.length).join(', ')) + '.</p>' : '') + (n.mortes ? '<p class="sr-muted">' + (n.mortes > 1 ? 'Les ' + n.mortes + ' cartes mortes ne comptent' : 'La carte morte ne compte') + ' pas dans cette note (voir l’alerte du bandeau).</p>' : '') + '</div>';
   }
   function htmlNote(M) {
     var n = S.bandeau.n, p = K().problemes(M, 3), q = K().risques(M, tolPct(), 3);
@@ -945,7 +1005,7 @@
     }
     var corps = l.slice(0, haut).map(ligne).join('') + (l.length > haut ? '<details class="sr-autres" data-sr-d="freins2"' + (S.ouverts.freins2 ? ' open' : '') + '><summary>Voir ' + (l.length - haut > 1 ? 'les ' + (l.length - haut) + ' autres' : 'l’autre') + '</summary>' + l.slice(haut).map(ligne).join('') + '</details>' : '');
     if (n.note >= 7) return '<details class="sr-autres sr-reste" data-sr-d="freins"' + (S.ouverts.freins ? ' open' : '') + '><summary>Encore hors du vert (' + l.length + ')</summary>' + corps + '</details>';
-    return '<div class="sr-reste"><b>Pourquoi la note reste sous 7</b>' + (n.mortes ? '<div>' + pl(n.mortes, 'carte') + ' morte' + (n.mortes > 1 ? 's' : '') + ' : la note ne peut pas dépasser 4 (voir le bandeau en haut).</div>' : '') + '<div class="sr-muted">Ces statistiques sont encore hors du vert, la plus lourde en haut. Corrige-les, ou ignore celles que tu acceptes.</div>' + corps + '</div>';
+    return '<div class="sr-reste"><b>Pourquoi la note reste sous 7</b>' + '<div class="sr-muted">Ces statistiques sont encore hors du vert, la plus lourde en haut. Corrige-les, ou ignore celles que tu acceptes.</div>' + corps + '</div>';
   }
   function htmlSi(o, L) {
     var x = projection(o, L), M = S.M, rg = reglages(), ex = expert(), h = '<div class="sr-si"><div class="sr-h">Si tu fais ça</div>';
@@ -956,7 +1016,7 @@
     var n0 = av.filter(function (m) { return m.verdict === 'ok'; }).length, n1 = av.filter(function (m) { return ap[m.id].verdict === 'ok'; }).length, tou = [];
     x.ret.forEach(function (s) { s.cartes.forEach(function (c) { if (tou.indexOf(c) < 0) tou.push(c); }); });
     function l(m) { var a = ap[m.id]; return '<div class="sr-si-l' + (ex ? '' : ' simple') + '"><span>' + esc(nomSeul(m)) + '</span><span class="sr-si-r">' + rond(m.verdict) + ' → ' + rond(a.verdict) + '</span>' + (ex ? barre(a, m) + '<span>' + valSi(m) + ' → ' + valSi(a) + (m.unite === '%' ? ' %' : '') + '</span>' : '') + '</div>'; }
-    var rt = reglages(); rt.simple = false; var ga = acceptes(), m1 = K().accepter(K().mesures(x.cartes, o.R, rt), ga), a0 = K().note(K().accepter(K().mesures(o.P, o.R, rt), ga), classees(o.P)), a1 = K().note(m1, classees(x.cartes));   // 468 : la même note qu'en haut de la fenêtre ; 646 : écarts acceptés
+    var rt = reglages(); rt.simple = false; var ga = acceptes(), m1 = K().accepter(K().mesures(x.cartes, o.R, rt), ga), a0 = noteJouable(o.P, o.R, mortesDe(o.P).cl), a1 = noteJouable(x.cartes, o.R, mortesDe(x.cartes).cl, m1);   // 468 : la même note qu'en haut de la fenêtre ; 646 : écarts acceptés
     function nt(n) { return '<b class="' + VCL[n.verdict] + 'txt">' + fr1(n.note) + '</b>'; }
     h += '<p class="sr-si-note">Note de la série : ' + nt(a0) + ' → ' + nt(a1) + ' / 10</p>' + htmlFreins(m1, a1, L);
     h += '<p><b>' + n0 + ' → ' + n1 + '</b> statistiques dans le vert sur ' + av.length + '.<br>' + [tou.length ? pl(tou.length, 'carte') + ' à retoucher' : '', x.p.n ? pl(x.p.n, 'carte') + ' à créer' + (x.p.n < x.p.demandees ? ' au lieu de ' + x.p.demandees : '') : ''].filter(Boolean).join(', ') + '.</p>' + (x.p.n && x.p.n < x.p.demandees ? '<p class="sr-muted">Une même carte répond à plusieurs cases cochées à la fois.</p>' : '');

@@ -232,7 +232,7 @@
    "Cartes qui retirent des ressources aux autres | OK | ignorer",
    "Production | OK | ignorer",
    "Paramètres globaux, NT | OK | ignorer",
-   "Ressources, cartes | Pas assez | Créer 7 cartes | ignorer",
+   "Ressources, cartes | Pas assez | Créer 8 cartes | ignorer",
    "Action ou effet | Pas assez | Créer 2 cartes | ignorer",
    "Donnent des PV | Pas assez | Créer 13 cartes | ignorer",
    "+ | Mixtes (2 types d’effets ou plus) | Pas assez | Créer 4 cartes | ignorer",
@@ -271,7 +271,7 @@
    "",
    "Créer 13 cartes avec des PV | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,24 € | Impossible / je ne veux pas",
    "Créer 13 cartes à 0-9 M€ | Préparer 13 cartes à compléter (gratuit) | Cartes complètes (13) | ≈ 1,24 € | Impossible / je ne veux pas",
-   "Créer 7 cartes qui gagnent des ressources | Préparer 7 cartes à compléter (gratuit) | Cartes complètes (7) | ≈ 0,67 € | Impossible / je ne veux pas",
+   "Créer 8 cartes qui gagnent des ressources | Préparer 8 cartes à compléter (gratuit) | Cartes complètes (8) | ≈ 0,76 € | Impossible / je ne veux pas",
    "Créer 4 cartes à 2 types d’effets | Préparer 4 cartes à compléter (gratuit) | Cartes complètes (4) | ≈ 0,38 € | Impossible / je ne veux pas",
    "Créer 3 cartes qui baissent l’oxygène de 1 cran | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,29 € | Impossible / je ne veux pas",
    "Créer 3 cartes bleues | Préparer 3 cartes à compléter (gratuit) | Cartes complètes (3) | ≈ 0,29 € | Impossible / je ne veux pas",
@@ -285,7 +285,7 @@
    ""
   ],
   "valeur": [
-   "Valeur au barème du site | Valeur moyenne d’une carte | Pas assez : −7,4 M€ | encore 5,9 M€ pour passer au vert | 8,4 M€, pour un prix moyen de 15,9 M€ (−46,9 %) | Renforcer 16 cartes d’environ 6 M€ | ignorer | Le prix d’une carte = son coût + 3 M€ pour l’acheter. 16 cartes comptées. 10 cartes laissées de côté : le site lit mal leur effet, ça ne veut pas dire qu’elles sont déséquilibrées."
+   "Valeur au barème du site | Valeur moyenne d’une carte | Pas assez : −7,5 M€ | encore 5,9 M€ pour passer au vert | 8,4 M€, pour un prix moyen de 15,9 M€ (−47,3 %) | Renforcer 16 cartes d’environ 6 M€ | ignorer | Le prix d’une carte = son coût + 3 M€ pour l’acheter. 16 cartes comptées. 10 cartes laissées de côté : le site lit mal leur effet, ça ne veut pas dire qu’elles sont déséquilibrées."
   ]
  }
 }

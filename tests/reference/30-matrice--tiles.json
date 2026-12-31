@@ -43,7 +43,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -108,7 +108,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "any_tile"
       ],
@@ -124,7 +124,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -245,7 +245,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -311,7 +311,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -367,7 +367,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -477,7 +477,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "any_tile"
       ],
@@ -493,7 +493,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -549,7 +549,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -604,7 +604,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -994,7 +994,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -2043,7 +2043,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -2108,7 +2108,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -2124,7 +2124,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2245,7 +2245,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -2311,7 +2311,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2367,7 +2367,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -2477,7 +2477,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -2493,7 +2493,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2549,7 +2549,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -2604,7 +2604,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -2994,7 +2994,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -14638,7 +14638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -14703,7 +14703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -14719,7 +14719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -14840,7 +14840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -14906,7 +14906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -14962,7 +14962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -15072,7 +15072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -15088,7 +15088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -15144,7 +15144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -15199,7 +15199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -15589,7 +15589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -15638,7 +15638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -15703,7 +15703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -15719,7 +15719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -15840,7 +15840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -15906,7 +15906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -15962,7 +15962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -16072,7 +16072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -16088,7 +16088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16144,7 +16144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -16199,7 +16199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -16589,7 +16589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -16638,7 +16638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -16703,7 +16703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -16719,7 +16719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16840,7 +16840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -16906,7 +16906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -16962,7 +16962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -17072,7 +17072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -17088,7 +17088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17144,7 +17144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -17199,7 +17199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -17589,7 +17589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -17638,7 +17638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -17703,7 +17703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -17719,7 +17719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17840,7 +17840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -17906,7 +17906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -17962,7 +17962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -18072,7 +18072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -18088,7 +18088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -18144,7 +18144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -18199,7 +18199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -18589,7 +18589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -18638,7 +18638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -18703,7 +18703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -18719,7 +18719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -18840,7 +18840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -18906,7 +18906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -18962,7 +18962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -19072,7 +19072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -19088,7 +19088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -19144,7 +19144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -19199,7 +19199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -19589,7 +19589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -19638,7 +19638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -19703,7 +19703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -19719,7 +19719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -19840,7 +19840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -19906,7 +19906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -19962,7 +19962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -20072,7 +20072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -20088,7 +20088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -20144,7 +20144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -20199,7 +20199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -20589,7 +20589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -20638,7 +20638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -20703,7 +20703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -20719,7 +20719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -20840,7 +20840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -20906,7 +20906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -20962,7 +20962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -21072,7 +21072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -21088,7 +21088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -21144,7 +21144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -21199,7 +21199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -21589,7 +21589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -21638,7 +21638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -21703,7 +21703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -21719,7 +21719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -21840,7 +21840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -21906,7 +21906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -21962,7 +21962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -22072,7 +22072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -22088,7 +22088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -22144,7 +22144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -22199,7 +22199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -22589,7 +22589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -22638,7 +22638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -22703,7 +22703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -22719,7 +22719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -22840,7 +22840,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -22906,7 +22906,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -22962,7 +22962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -23072,7 +23072,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -23088,7 +23088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23144,7 +23144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -23199,7 +23199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -23589,7 +23589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -23638,7 +23638,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -23703,7 +23703,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -23719,7 +23719,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23844,7 +23844,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -23912,7 +23912,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23970,7 +23970,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -24080,7 +24080,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -24096,7 +24096,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -24154,7 +24154,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -24209,7 +24209,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -24603,7 +24603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -24652,7 +24652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -24717,7 +24717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -24733,7 +24733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -24854,7 +24854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -24920,7 +24920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -24976,7 +24976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -25086,7 +25086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -25102,7 +25102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -25158,7 +25158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -25213,7 +25213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -25603,7 +25603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -25652,7 +25652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -25717,7 +25717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -25733,7 +25733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -25854,7 +25854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -25920,7 +25920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -25976,7 +25976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -26086,7 +26086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -26102,7 +26102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -26158,7 +26158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -26213,7 +26213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -26603,7 +26603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -26652,7 +26652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -26717,7 +26717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -26733,7 +26733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -26854,7 +26854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -26920,7 +26920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -26976,7 +26976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -27086,7 +27086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -27102,7 +27102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -27158,7 +27158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -27213,7 +27213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -27603,7 +27603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -27652,7 +27652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -27717,7 +27717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -27733,7 +27733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -27854,7 +27854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -27920,7 +27920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -27976,7 +27976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -28086,7 +28086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -28102,7 +28102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -28158,7 +28158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -28213,7 +28213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -28603,7 +28603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -28652,7 +28652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -28717,7 +28717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -28733,7 +28733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -28854,7 +28854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -28920,7 +28920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -28976,7 +28976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -29086,7 +29086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -29102,7 +29102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -29158,7 +29158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -29213,7 +29213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -29603,7 +29603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -29652,7 +29652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -29717,7 +29717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -29733,7 +29733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -29854,7 +29854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -29920,7 +29920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -29976,7 +29976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -30086,7 +30086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -30102,7 +30102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -30158,7 +30158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -30213,7 +30213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -30603,7 +30603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -30652,7 +30652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -30717,7 +30717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -30733,7 +30733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -30854,7 +30854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -30920,7 +30920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -30976,7 +30976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -31086,7 +31086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -31102,7 +31102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -31158,7 +31158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -31213,7 +31213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -31603,7 +31603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -31652,7 +31652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -31717,7 +31717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -31733,7 +31733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -31854,7 +31854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -31920,7 +31920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -31976,7 +31976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -32086,7 +32086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -32102,7 +32102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -32158,7 +32158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -32213,7 +32213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -32603,7 +32603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -32652,7 +32652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -32717,7 +32717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -32733,7 +32733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -32854,7 +32854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -32920,7 +32920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -32976,7 +32976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -33086,7 +33086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -33102,7 +33102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -33158,7 +33158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -33213,7 +33213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -33603,7 +33603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -33652,7 +33652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -33717,7 +33717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -33733,7 +33733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -33854,7 +33854,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -33920,7 +33920,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -33976,7 +33976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -34086,7 +34086,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -34102,7 +34102,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -34158,7 +34158,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -34213,7 +34213,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -34603,7 +34603,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -34652,7 +34652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -34717,7 +34717,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -34733,7 +34733,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -34858,7 +34858,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -34926,7 +34926,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -34984,7 +34984,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -35094,7 +35094,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -35110,7 +35110,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -35168,7 +35168,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -35223,7 +35223,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -35617,7 +35617,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -35666,7 +35666,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -35731,7 +35731,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -35747,7 +35747,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -35868,7 +35868,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -35934,7 +35934,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -35990,7 +35990,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -36100,7 +36100,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -36116,7 +36116,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -36172,7 +36172,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -36227,7 +36227,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -36617,7 +36617,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -36666,7 +36666,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -36731,7 +36731,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -36747,7 +36747,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -36868,7 +36868,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -36934,7 +36934,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -36990,7 +36990,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -37100,7 +37100,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -37116,7 +37116,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -37172,7 +37172,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -37227,7 +37227,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -37617,7 +37617,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -37666,7 +37666,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -37731,7 +37731,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -37747,7 +37747,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -37872,7 +37872,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -37940,7 +37940,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -37998,7 +37998,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -38108,7 +38108,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -38124,7 +38124,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -38182,7 +38182,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -38237,7 +38237,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -38631,7 +38631,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -38680,7 +38680,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -38745,7 +38745,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -38761,7 +38761,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -38882,7 +38882,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -38948,7 +38948,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -39004,7 +39004,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -39114,7 +39114,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -39130,7 +39130,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -39186,7 +39186,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -39241,7 +39241,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -39631,7 +39631,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -39680,7 +39680,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -39745,7 +39745,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -39761,7 +39761,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -39882,7 +39882,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -39948,7 +39948,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -40004,7 +40004,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -40114,7 +40114,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -40130,7 +40130,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -40186,7 +40186,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -40241,7 +40241,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -40631,7 +40631,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -40680,7 +40680,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -40745,7 +40745,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -40761,7 +40761,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -40882,7 +40882,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -40948,7 +40948,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -41004,7 +41004,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -41114,7 +41114,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -41130,7 +41130,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -41186,7 +41186,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -41241,7 +41241,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -41631,7 +41631,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -41680,7 +41680,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -41745,7 +41745,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -41761,7 +41761,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -41886,7 +41886,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -41954,7 +41954,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -42012,7 +42012,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -42122,7 +42122,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -42138,7 +42138,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -42196,7 +42196,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -42251,7 +42251,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -42645,7 +42645,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -42694,7 +42694,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -42759,7 +42759,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -42775,7 +42775,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -42896,7 +42896,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -42962,7 +42962,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -43018,7 +43018,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -43128,7 +43128,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -43144,7 +43144,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -43200,7 +43200,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -43255,7 +43255,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -43645,7 +43645,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -43694,7 +43694,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -43759,7 +43759,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -43775,7 +43775,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -43900,7 +43900,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -43968,7 +43968,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -44026,7 +44026,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -44136,7 +44136,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -44152,7 +44152,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -44210,7 +44210,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -44265,7 +44265,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -44659,7 +44659,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -44708,7 +44708,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -44773,7 +44773,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -44789,7 +44789,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -44914,7 +44914,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -44982,7 +44982,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -45040,7 +45040,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -45150,7 +45150,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -45166,7 +45166,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -45224,7 +45224,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -45279,7 +45279,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -45673,7 +45673,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -45722,7 +45722,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -45787,7 +45787,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -45803,7 +45803,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -45924,7 +45924,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -45990,7 +45990,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -46046,7 +46046,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -46156,7 +46156,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -46172,7 +46172,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -46228,7 +46228,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -46283,7 +46283,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -46673,7 +46673,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -46722,7 +46722,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -46787,7 +46787,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -46803,7 +46803,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -46924,7 +46924,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -46990,7 +46990,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -47046,7 +47046,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -47156,7 +47156,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -47172,7 +47172,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -47228,7 +47228,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -47283,7 +47283,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -47673,7 +47673,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -47722,7 +47722,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -47787,7 +47787,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -47803,7 +47803,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -47928,7 +47928,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -47996,7 +47996,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -48054,7 +48054,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -48164,7 +48164,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -48180,7 +48180,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -48238,7 +48238,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -48293,7 +48293,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -48687,7 +48687,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -48736,7 +48736,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -48801,7 +48801,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -48817,7 +48817,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -48942,7 +48942,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -49010,7 +49010,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -49068,7 +49068,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -49178,7 +49178,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -49194,7 +49194,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -49252,7 +49252,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -49307,7 +49307,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -49701,7 +49701,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -49750,7 +49750,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -49815,7 +49815,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -49831,7 +49831,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -49956,7 +49956,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -50024,7 +50024,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 13,
@@ -50082,7 +50082,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 11,
@@ -50192,7 +50192,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -50208,7 +50208,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -50266,7 +50266,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -50321,7 +50321,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -50715,7 +50715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 11,
@@ -50764,7 +50764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -50829,7 +50829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -50845,7 +50845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -50966,7 +50966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -51032,7 +51032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -51088,7 +51088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -51198,7 +51198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -51214,7 +51214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -51270,7 +51270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -51325,7 +51325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -51715,7 +51715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -51764,7 +51764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -51829,7 +51829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -51845,7 +51845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -51966,7 +51966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -52032,7 +52032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -52088,7 +52088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -52198,7 +52198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -52214,7 +52214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -52270,7 +52270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -52325,7 +52325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -52715,7 +52715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -52764,7 +52764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -52829,7 +52829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -52845,7 +52845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -52966,7 +52966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -53032,7 +53032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -53088,7 +53088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -53198,7 +53198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -53214,7 +53214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -53270,7 +53270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -53325,7 +53325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -53715,7 +53715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -53764,7 +53764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -53829,7 +53829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -53845,7 +53845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -53966,7 +53966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -54032,7 +54032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -54088,7 +54088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -54198,7 +54198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -54214,7 +54214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -54270,7 +54270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -54325,7 +54325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -54715,7 +54715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -54764,7 +54764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -54829,7 +54829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -54845,7 +54845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -54966,7 +54966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -55032,7 +55032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -55088,7 +55088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -55198,7 +55198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -55214,7 +55214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -55270,7 +55270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -55325,7 +55325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -55715,7 +55715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -55764,7 +55764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -55829,7 +55829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -55845,7 +55845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -55966,7 +55966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -56032,7 +56032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -56088,7 +56088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -56198,7 +56198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -56214,7 +56214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -56270,7 +56270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -56325,7 +56325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -56715,7 +56715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -56764,7 +56764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -56829,7 +56829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -56845,7 +56845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -56966,7 +56966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -57032,7 +57032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -57088,7 +57088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -57198,7 +57198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -57214,7 +57214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -57270,7 +57270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -57325,7 +57325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -57715,7 +57715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -57764,7 +57764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -57829,7 +57829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -57845,7 +57845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -57966,7 +57966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -58032,7 +58032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -58088,7 +58088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -58198,7 +58198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -58214,7 +58214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -58270,7 +58270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -58325,7 +58325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -58715,7 +58715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -58764,7 +58764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -58829,7 +58829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -58845,7 +58845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -58966,7 +58966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -59032,7 +59032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -59088,7 +59088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -59198,7 +59198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -59214,7 +59214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -59270,7 +59270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -59325,7 +59325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -59715,7 +59715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -59764,7 +59764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -59829,7 +59829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -59845,7 +59845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -59966,7 +59966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -60032,7 +60032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -60088,7 +60088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -60198,7 +60198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -60214,7 +60214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -60270,7 +60270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -60325,7 +60325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -60715,7 +60715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -60764,7 +60764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -60829,7 +60829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -60845,7 +60845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -60966,7 +60966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -61032,7 +61032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -61088,7 +61088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -61198,7 +61198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -61214,7 +61214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -61270,7 +61270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -61325,7 +61325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -61715,7 +61715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -61764,7 +61764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -61829,7 +61829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -61845,7 +61845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -61966,7 +61966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -62032,7 +62032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -62088,7 +62088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -62198,7 +62198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -62214,7 +62214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -62270,7 +62270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -62325,7 +62325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -62715,7 +62715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -62764,7 +62764,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -2,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -62829,7 +62829,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3,
+      "gain": 2,
       "keys": [
        "special_tile"
       ],
@@ -62845,7 +62845,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11.399999999999999,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -62966,7 +62966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 11,
@@ -63032,7 +63032,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.256249999999998,
+     "valeur": 20.30625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -63088,7 +63088,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 10,
@@ -63198,7 +63198,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 4,
+      "gain": 3,
       "keys": [
        "special_tile"
       ],
@@ -63214,7 +63214,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15.2,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -63270,7 +63270,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,
@@ -63325,7 +63325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -63715,7 +63715,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 10,

@@ -336,11 +336,6 @@ function supportsYellowOutline(layer) {
   return b.putUnder === "resources" || (b.putUnder === "misc" && b.src === "megacredit");
 }
 function defaultYobSize(layer) { return 5; }
-function yellowOutlineReach(layer) {
-  var sz = layer.yobSize !== undefined ? Number(layer.yobSize) : defaultYobSize(layer);
-  var gap = blockList[layer.iNum].putUnder === "tiles" ? Math.max(3, sz * 0.8) : 0;
-  return gap + sz;
-}
 function drawYellowOutline(ctx, layer) {
   var b = blockList[layer.iNum];
   var sz = layer.yobSize !== undefined ? Number(layer.yobSize) : defaultYobSize(layer);

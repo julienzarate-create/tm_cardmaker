@@ -1159,31 +1159,31 @@
        "_evitBord": -4,
        "_evitPlace": -12,
        "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|460|0",
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|485|0",
         "lines": [
          {
-          "by": 772,
-          "cx": 487,
+          "by": 792,
+          "cx": 462,
           "t": "(Augmentez la température de 1."
          },
          {
-          "by": 804,
-          "cx": 475,
-          "t": "Placez une tuile Océan. Retirez"
+          "by": 824,
+          "cx": 498,
+          "t": "Placez une tuile Océan. Retirez jusqu’à"
          },
          {
-          "by": 836,
-          "cx": 398,
-          "t": "jusqu’à 3 plantes à"
+          "by": 856,
+          "cx": 419,
+          "t": "3 plantes à n’importe quel"
          },
          {
-          "by": 868,
-          "cx": 426,
-          "t": "n’importe quel joueur.)"
+          "by": 888,
+          "cx": 306,
+          "t": "joueur.)"
          }
         ],
-        "x0": 286,
-        "y0": 772
+        "x0": 261,
+        "y0": 792
        },
        "_frame": {
         "dy": -3,
@@ -1204,9 +1204,9 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 460,
-       "x": 286,
-       "y": 759
+       "width": 485,
+       "x": 261,
+       "y": 779
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1389,7 +1389,7 @@
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 170,
+       "width": 145,
        "x": 90,
        "y": 900
       },
@@ -2014,31 +2014,31 @@
        "_evitBord": -4,
        "_evitPlace": -12,
        "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|460|0",
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|485|0",
         "lines": [
          {
-          "by": 772,
-          "cx": 487,
+          "by": 792,
+          "cx": 462,
           "t": "(Augmentez la température de 1."
          },
          {
-          "by": 804,
-          "cx": 475,
-          "t": "Placez une tuile Océan. Retirez"
+          "by": 824,
+          "cx": 498,
+          "t": "Placez une tuile Océan. Retirez jusqu’à"
          },
          {
-          "by": 836,
-          "cx": 398,
-          "t": "jusqu’à 3 plantes à"
+          "by": 856,
+          "cx": 419,
+          "t": "3 plantes à n’importe quel"
          },
          {
-          "by": 868,
-          "cx": 426,
-          "t": "n’importe quel joueur.)"
+          "by": 888,
+          "cx": 306,
+          "t": "joueur.)"
          }
         ],
-        "x0": 286,
-        "y0": 772
+        "x0": 261,
+        "y0": 792
        },
        "_frame": {
         "dy": -3,
@@ -2059,9 +2059,9 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 460,
-       "x": 286,
-       "y": 759
+       "width": 485,
+       "x": 261,
+       "y": 779
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -2244,7 +2244,7 @@
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 170,
+       "width": 145,
        "x": 90,
        "y": 900
       },

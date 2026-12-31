@@ -278,3 +278,11 @@ body .charte-puce button { border: 0; background: transparent; color: #ffb3a0; c
 body .charte-puce button:hover { color: #fff; }
 body .charte-ajout { justify-content: flex-start; }
 body .charte-ajout select.as-in { width: auto; max-width: 320px; padding: 8px 10px; font-size: 14px; }
+/* Point 763 : bouton « Améliorer » (ou « Revenir au brouillon ») sous chaque image de la liste « Illustrations ». */
+body #zone-rapide .zr-case { flex-direction: column; gap: 3px; } body #zone-rapide .zr-case .zr-img { min-height: 0; }
+body #zone-rapide .zr-amel { flex: 0 0 auto; display: flex; flex-direction: column; } body #zone-rapide .zr-amel .as-btn { width: 100%; margin: 0; padding: 3px 6px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body #zone-rapide .zr-amel .zr-alv, body #zone-rapide .zr-amel .zr-err { font-size: 11px; margin: 0; }
+/* Point 766 : boutons micro du croquis (nom d'un élément), du thème d'une série et de « Ma charte ». */
+#crq-nom-mic { position: absolute; width: 30px; height: 28px; padding: 0; z-index: 2; }
+body .sg-mic, body .charte-mic { display: flex; gap: 6px; align-items: flex-start; } body .sg-mic > textarea, body .charte-mic > textarea { flex: 1; min-width: 0; }
+body .charte-mic > .as-mic { margin-top: 6px; min-height: 34px; }

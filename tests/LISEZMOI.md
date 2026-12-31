@@ -9,7 +9,7 @@ Ils servent à une seule chose : **être sûr qu'une modification du code n'a ri
 ## Lancer
 
 ```
-node tests/lancer.js                 # tout vérifier (environ 1 min 45)
+node tests/lancer.js                 # tout vérifier (418 essais : un bon quart d'heure sur 4 cœurs, 4 essais à la fois)
 node tests/lancer.js matrice         # seulement les scénarios dont le nom contient « matrice »
 node tests/lancer.js --liste         # lister les scénarios
 node tests/lancer.js --maj [noms]    # enregistrer le résultat actuel comme nouvelle référence
@@ -61,3 +61,16 @@ Règle permanente : **un témoin de plus à chaque lot** qui touche aux sauvegar
 
 L'outil écrit les quatre références (mode strict) et les 32 combinaisons d'extensions (fourchettes). `VOIR=1` et `DETAIL=1` montrent les détails.
 `LUES=tests/fichiers/cartes-officielles-lues.json` refait aussi les cartes officielles qui servent aux essais de la note (scénario 122).
+
+## Essais qui dépendent de la machine (audit A1 et A8, 31 décembre 2026)
+
+- Un essai qui échoue pendant le passage à plusieurs est **rejoué une fois, seul, à la fin**. S'il passe alors, la dernière ligne le dit
+  (« N passé(s) seulement au 2e essai (seul) ») : la machine était chargée, le site n'a pas de défaut. S'il échoue encore, c'est un vrai échec.
+  `TESTS_SANS_REPRISE=1` retire cette reprise ; `TESTS_PARALLELE=2` joue moins d'essais à la fois.
+- `tolerance: { ecart, pixels }` sur un scénario à image : l'image est acceptée si elle ne s'écarte que de peu de la référence (très petite image
+  réduite, pas dessinée au pixel près d'un lancement à l'autre). Un seul scénario s'en sert : `50-sauvegardes / ancien-format-sliceofbread`.
+- Un résultat ne doit pas dépendre d'un compteur ou d'un veilleur à intervalle (numéro d'image du journal, veilleur de textes toutes les
+  secondes) : le scénario neutralise ces valeurs avant de rendre son résultat (`125`, `103`).
+- Vitesse : le serveur des essais garde les fichiers du site en mémoire. Mesuré : le chargement du site ne prend qu'environ 2 s par essai ;
+  le reste est l'essai lui-même. Pour aller vraiment plus vite, il faudrait raccourcir les scénarios les plus longs (`30-matrice`), pas le chargement.
+- La zone à droite de la carte n'apparaît que dans une fenêtre large : `page.setViewportSize({ width: 2400, height: 1000 })`.

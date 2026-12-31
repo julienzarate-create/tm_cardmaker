@@ -15,7 +15,8 @@ var B_DEFAULT = {
   card_targeted: [2.5, 'carte piochée avec un badge ou un type imposé'], card_choice: [4, 'carte piochée avec un badge au choix (Joker)'],
   temperature: [10, 'cran de température'], oxygen: [10, 'cran d’oxygène'], venus: [10, 'cran de Vénus'], tr: [10, 'NT'],
   ocean: [14, 'tuile Océan'], greenery: [19, 'tuile Forêt'], city: [16, 'tuile Cité'], space_city: [3, 'Cité dans l’espace'],
-  special_tile: [4, 'tuile spéciale'], vp: [5, 'PV'],
+  special_tile: [3, 'tuile spéciale'],   // point 762 : 3 M€ (4 avant), mesuré sur Grand barrage, Générateurs de champ magnétique, Zone nucléaire
+  vp: [5, 'PV'],
   animal: [5, 'animal ajouté sur une autre carte'], microbe: [2, 'microbe ajouté sur une autre carte'], floater: [2, 'flotteur ajouté sur une autre carte'],
   colony: [13, 'colonie'], trade_fleet: [3, 'flotte marchande'], free_trade: [5, 'commerce gratuit'], delegate: [4, 'délégué'],
   vp_per_jovian: [15, '1 PV par badge Jovien'],
@@ -31,7 +32,7 @@ var B_DEFAULT = {
   disease: [4, 'maladie (Hospitals)'], wild_res: [3, 'ressource standard au choix (le titane)'], data: [3, 'donnée (aucune carte officielle)'],
   ore: [3, 'minerai (aucune carte officielle)'], radiation: [3, 'radiation (aucune carte officielle)'], cathedral: [5, 'Cathédrale (aucune carte officielle)'],
   prelude_card: [23, 'carte Prélude jouée'], corp_card: [65, 'carte Corporation jouée (Merger : 23 + 42)'],
-  colony_track: [2.75, 'cran sur toutes les pistes de colonie (Early Colonization)'], any_tile: [4, 'tuile au choix (comme une tuile spéciale)'],
+  colony_track: [2.75, 'cran sur toutes les pistes de colonie (Early Colonization)'], any_tile: [3, 'tuile au choix (comme une tuile spéciale)'],
   milestone: [8, 'Objectif'], award: [20, 'Récompense'], card_swap: [1, 'échange de carte']
 };
 var TAGS = ['building', 'space', 'science', 'power', 'earth', 'jovian', 'venus', 'plant', 'microbe', 'animal', 'city', 'event', 'wild', 'moon', 'mars', 'clone', 'crime'];
@@ -1365,10 +1366,6 @@ function tagReqTableHtml() {
     h += '</tr>';
   });
   return h + '</table><p class="eq-muted">Règle : 10 % + 1,15 % par carte à jouer pour avoir ces badges, au plus 60 %.</p>';
-}
-function baremeChanged() {
-  loadBareme(); renderBareme();
-  if (st.result && $('eq-step-result').style.display !== 'none') { st.calc = compute(st.result, st.uses, st.count, st.adj); renderResult(st.result, st.calc); }
 }
 
 // Analyse de la carte en cours (fenêtre ouverte ou non : elle continue en arrière-plan si on la ferme).

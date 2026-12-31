@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "tiles/any_tile": [
+   [
+    "1 tuile any tile",
+    3
+   ]
+  ],
+  "tiles/city": [
+   [
+    "1 tuile Cité",
+    16
+   ]
+  ],
+  "tiles/special": [
+   [
+    "1 tuile special",
+    3
+   ]
+  ]
+ }
+}

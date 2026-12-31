@@ -31,12 +31,15 @@
   // Même pouce recliqué : il est retiré. Rend la nouvelle valeur.
   function poser(x, v, id) {
     id = id || courante();
-    var tout = lire(LS, {}), l = de(id).filter(function (y) { return !meme(x, y); }), n = valeur(x, id) === v ? 0 : v;
-    if (n) l.push({ k: x.k, c: x.c, s: x.s || '', v: n });
+    var tout = lire(LS, {}), avant = de(id).filter(function (y) { return meme(x, y); })[0], l = de(id).filter(function (y) { return !meme(x, y); }), n = valeur(x, id) === v ? 0 : v;
+    // Point 754 : un pouce d'image garde l'état du style juste AVANT lui (p), pour le rendre tel quel si le pouce est retiré.
+    // Vert changé en rouge sur la même image : on garde l'état d'avant le premier des deux.
+    var st = x.k === 'i' && x.s ? parNom(x.s) : null, photo = !st ? undefined : avant && avant.p !== undefined ? avant.p : avant ? undefined : (appris()[st[2]] ? JSON.parse(JSON.stringify(appris()[st[2]])) : 0);
+    if (n) { var np = { k: x.k, c: x.c, s: x.s || '', v: n }; if (photo !== undefined) np.p = photo; l.push(np); }
     if (l.length) tout[id] = { l: l.slice(-PAR_CARTE), d: Date.now() }; else delete tout[id];
     var ks = Object.keys(tout); if (ks.length > CARTES_MAX) ks.sort(function (a, b) { return tout[a].d - tout[b].d; }).slice(0, ks.length - CARTES_MAX).forEach(function (k) { delete tout[k]; });
     lsSet(LS, JSON.stringify(tout));
-    if (x.k === 'i' && x.s) apprendre(x.s, n);   // point 745 : le style, pour toutes les cartes
+    if (st) { if (n) apprendre(x.s, n); else oublier(x.s, avant); }   // point 745 : le style, pour toutes les cartes ; point 754 : pouce retiré
     return n;
   }
   function image(fr, style) { return { k: 'i', c: String(fr || ''), s: String(style || '') }; }
@@ -80,11 +83,31 @@
         out.push('- ' + NOMS[k] + (v > 0 ? ' AIMÉ' : ' REFUSÉ') + (k === 'i' ? 'ES' : 'S') + (v > 0 ? ' (pouce vert) : ' : ' (pouce rouge) : ') + m.map(function (x) { return '« ' + x.c + ' »' + (x.s ? ' (style : ' + stylePourIA(x.s) + ')' : ''); }).join(' ; ') + '.');
       });
     });
-    if (!out.length) return '';
+    var ailleurs = gouts(quoi, id);
+    if (!out.length) return ailleurs;
     var im = quoi.indexOf('i') >= 0 && l.some(function (x) { return x.k === 'i'; });
     return 'POUCES DU CRÉATEUR sur les propositions déjà faites pour cette carte, à suivre en priorité :\n' + out.join('\n') +
       '\nRapproche-toi nettement de ce qui est aimé (même esprit, même registre, même genre d’idée) sans le recopier, et éloigne-toi nettement de ce qui est refusé.' +
-      (im ? ' Image aimée : son style, son genre d’image, ou les deux, sont la bonne direction. Image refusée : ni son style, ni ce genre d’image ; relis la carte, elle était peut-être hors sujet.' : '') + '\n';
+      (im ? ' Image aimée : son style, son genre d’image, ou les deux, sont la bonne direction. Image refusée : ni son style, ni ce genre d’image ; relis la carte, elle était peut-être hors sujet.' : '') + '\n' + ailleurs;
+  }
+  // Point 752 : les pouces des TITRES et des TEXTES D'AMBIANCE valent pour TOUTES les cartes. Ceux des AUTRES cartes partent comme exemples du goût
+  // de l'auteur (les plus récents : GOUTS_MAX aimés et GOUTS_MAX refusés par genre), jamais comme modèles à recopier : leur sujet n'est pas celui de la carte.
+  var GOUTS_MAX = 10;
+  function gouts(quoi, id) {
+    id = id || courante();
+    var tout = lire(LS, {}), cartes = Object.keys(tout).filter(function (c) { return c !== id; }).sort(function (a, b) { return (tout[a].d || 0) - (tout[b].d || 0); }), out = [];
+    quoi.forEach(function (k) {
+      if (k !== 't' && k !== 'f') return;
+      [1, -1].forEach(function (v) {
+        var m = [], vus = {};
+        cartes.forEach(function (c) { (tout[c].l || []).forEach(function (x) { if (x.k === k && x.v === v && x.c && !vus[x.c]) { vus[x.c] = 1; m.push(x.c); } }); });
+        m = m.slice(-GOUTS_MAX); if (!m.length) return;
+        out.push('- ' + NOMS[k] + (v > 0 ? ' qu’il a AIMÉS' : ' qu’il a REFUSÉS') + ' : ' + m.map(function (c) { return '« ' + c + ' »'; }).join(' ; ') + '.');
+      });
+    });
+    if (!out.length) return '';
+    return 'GOÛTS DU CRÉATEUR, appris sur ses AUTRES cartes (pouces verts et rouges) :\n' + out.join('\n') +
+      '\nCe sont des exemples de son goût : retrouve l’esprit, le registre et le genre d’idée de ce qu’il aime, évite ceux de ce qu’il refuse. Ils parlent d’autres cartes : ne les recopie jamais, ne les adapte pas mot pour mot, et ne reprends pas leur sujet.\n';
   }
 
   // ---------- Point 745 : styles appris sur toutes les cartes ----------
@@ -96,12 +119,33 @@
   function etat(id) { var f = appris()[id]; if (!f) return ''; if (f.a) return 'aime'; var r = f.r || []; return r.length >= 2 ? 'rare' : r.length ? 'autre' : ''; }
   // Version de consigne à servir : l'autre que celle qui a été refusée ; sinon la 1.
   function version(id) { var f = appris()[id], r = (f && f.r) || []; return r.length === 1 ? (r[0] === 1 ? 2 : 1) : (f && f.a && f.v) || 1; }
-  // v : 1 = pouce vert, -1 = pouce rouge, 0 = pouce retiré (rien n'est oublié : les listes se corrigent dans Paramètres).
+  // v : 1 = pouce vert, -1 = pouce rouge. Un pouce retiré passe par oublier().
   function apprendre(nom, v) {
     var st = parNom(nom); if (!st || !v) return;
     var o = appris(), f = ficheStyle(o, st[2]), ver = f.v || 1; f.d = Date.now();
     if (v > 0) { f.a = 1; f.r = []; f.v = ver; }
     else { delete f.a; if (f.r.indexOf(ver) < 0) f.r.push(ver); }
+    ecrireAppris(o);
+  }
+  // Point 754 : pouce d'image retiré → le style revient EXACTEMENT à son état d'avant ce pouce (retire.p, gardé par poser). Un style encore
+  // aimé par le pouce vert d'une autre image (de cette carte ou d'une autre) reste aimé. Pouce posé avant ce point (pas d'état gardé) : un vert
+  // retiré ne laisse le style aimé que si un autre vert existe ; un rouge retiré enlève le dernier refus.
+  function oublier(nom, retire) {
+    var st = parNom(nom); if (!st) return;
+    var o = appris(), id = st[2], p = retire ? retire.p : undefined;
+    if (p !== undefined) { if (p) o[id] = JSON.parse(JSON.stringify(p)); else delete o[id]; }
+    else if (o[id] && retire) { if (retire.v > 0) delete o[id].a; else if (o[id].r && o[id].r.length) o[id].r.pop(); if (!o[id].a && !(o[id].r || []).length) delete o[id]; }
+    var tout = lire(LS, {}), vert = Object.keys(tout).some(function (c) { return (tout[c].l || []).some(function (y) { return y.k === 'i' && y.s === nom && y.v > 0; }); });
+    if (vert) { var f = ficheStyle(o, id); f.a = 1; f.r = []; f.v = f.v || 1; f.d = f.d || Date.now(); }
+    // Les pouces qui restent sur ce style héritent de l'état « d'avant » du pouce retiré quand celui-ci était vierge : sinon, retirés à leur
+    // tour dans un autre ordre, ils rendraient un état qui contenait encore le pouce déjà retiré.
+    if (p === 0) {
+      var touche = false;
+      Object.keys(tout).forEach(function (c) { (tout[c].l || []).forEach(function (y) { if (y.k === 'i' && y.s === nom && y.p) { y.p = 0; touche = true; } }); });
+      if (touche) lsSet(LS, JSON.stringify(tout));
+      var rouge = !vert && Object.keys(tout).some(function (c) { return (tout[c].l || []).some(function (y) { return y.k === 'i' && y.s === nom && y.v < 0; }); });
+      if (rouge) { var g = ficheStyle(o, id); if (!g.r.length) g.r.push(g.v || 1); g.d = g.d || Date.now(); }
+    }
     ecrireAppris(o);
   }
   // Listes de Paramètres : ranger(id, 'aime' | 'autre' | 'rare' | '') à la main.
@@ -189,5 +233,5 @@
     };
   }
 
-  window.TMPouces = { apprendre: apprendre, etatStyle: etat, versionStyle: version, rangerStyle: ranger, listesStyles: listes, consigneStyle: consigneStyle, auHasard: auHasard, html: html, image: image, valeur: valeur, poser: poser, liste: de, consigne: consigne, tirage: tirage, stylePourIA: stylePourIA };
+  window.TMPouces = { apprendre: apprendre, gouts: gouts, etatStyle: etat, versionStyle: version, rangerStyle: ranger, listesStyles: listes, consigneStyle: consigneStyle, auHasard: auHasard, html: html, image: image, valeur: valeur, poser: poser, liste: de, consigne: consigne, tirage: tirage, stylePourIA: stylePourIA };
 })();

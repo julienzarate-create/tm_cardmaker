@@ -272,7 +272,7 @@
     return '<div class="sg-form"><h4>Générer des cartes pour cette série</h4>' +
       '<p class="lot-aide">Le site crée toutes les cartes d’un coup, en arrière-plan, sans rien te demander : ensemble, elles suivent les proportions des cartes officielles (couleurs, badges, nombre de badges, prérequis, PV, coût). Illustrations comprises. Tu les retouches ensuite une par une.</p>' +
       '<label class="gen-lab sg-l" for="sg-n">Nombre de cartes</label><input type="number" id="sg-n" class="sg-n" min="1" max="' + MAX_N + '" value="30">' +
-      '<label class="gen-lab sg-l" for="sg-theme">Thème (facultatif)</label><textarea id="sg-theme" rows="3" placeholder="Ex. : personnages politiques français ; chaque carte = un personnage avec un effet qui lui ressemble"></textarea>' +
+      '<label class="gen-lab sg-l" for="sg-theme">Thème (facultatif)</label><div class="sg-mic"><textarea id="sg-theme" rows="3" placeholder="Ex. : personnages politiques français ; chaque carte = un personnage avec un effet qui lui ressemble"></textarea>' + (window.TMMicro && TMMicro.possible() ? '<button type="button" class="as-mic" id="sg-theme-mic" title="Dicter le thème : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : '') + '</div>' +
       '<p class="lot-aide">Personnes réelles : leur nom et des effets inspirés de leur rôle sont possibles ; l’illustration ne reproduit jamais un visage. Jamais de personnage de film, de BD ou de jeu protégé.</p>' +
       '<div class="lot-boutons"><button type="button" class="btn tm-paye" id="sg-go">Générer <span id="sg-n2">30</span> cartes<span id="sg-prix">' + prixHtml(30) + '</span></button></div></div>';
   }
@@ -280,6 +280,7 @@
     var n = corps.querySelector('#sg-n'), go = corps.querySelector('#sg-go'), th = corps.querySelector('#sg-theme');
     if (!n || !go) return;
     if (th && fiche && fiche.theme) th.value = fiche.theme;
+    var mt = corps.querySelector('#sg-theme-mic'); if (mt && th) mt.onclick = function () { TMAssist.dicter(mt, function (t) { TMMicro.ajouter(th, t); }); };   // point 766
     function majPrix() { var v = Math.max(1, Math.min(MAX_N, parseInt(n.value, 10) || 1)); corps.querySelector('#sg-n2').textContent = v; corps.querySelector('#sg-prix').innerHTML = prixHtml(v); }
     n.oninput = majPrix; majPrix();
     go.onclick = function () {

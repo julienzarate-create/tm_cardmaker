@@ -84,3 +84,4 @@ module.exports = [
     out.detail = await page.evaluate(() => document.querySelector('.sr-tete4 > .sr-note').innerText.replace(/\s*\n\s*/g, ' | ')); out.casse = await page.evaluate(() => /NaN|undefined|Infinity/.test(document.getElementById('sr-body').innerText)); return out;
   } }
 ];
+module.exports.outils = { preparer, poser, bandeau, LUES };

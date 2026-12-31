@@ -1,0 +1,25 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "accord": [],
+  "groupe": [
+   "Acier : les icônes disent 3, le texte dit « Gagnez 2 aciers et 1 titane »"
+  ],
+  "ignoree": [
+   1,
+   0
+  ],
+  "majuscules": [],
+  "plusieurs": [
+   "Acier : les icônes disent 3, le texte dit « Gagnez 4 aciers »",
+   "Pioche : les icônes disent 2, le texte dit « Piochez 3 cartes »",
+   "Température : les icônes disent 1, le texte dit « Augmentez la température de 2 »",
+   "Tuiles Océan : les icônes disent 1, le texte dit « Placez 2 tuiles Océan »",
+   "NT : les icônes disent +1, le texte dit « Augmentez votre NT de 2 »"
+  ],
+  "production": [
+   "Production d’énergie : les icônes disent −2, le texte dit « Diminuez votre production d'énergie de 3 »"
+  ],
+  "revientSiLeTexteChange": 1
+ }
+}

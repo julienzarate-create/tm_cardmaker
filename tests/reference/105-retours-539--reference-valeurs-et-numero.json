@@ -19,23 +19,23 @@
   "remis": {
    "base": 14,
    "ere": 23,
-   "total": 69
+   "total": 70
   },
   "sansBase": {
    "base": 0,
    "ere": 0,
-   "total": 32
+   "total": 33
   },
   "sansEre": {
    "base": 14,
    "ere": 0,
-   "total": 46
+   "total": 47
   },
   "texte": "(Gagnez 1 flotte marchande.)",
   "tout": {
    "base": 14,
    "ere": 23,
-   "total": 69
+   "total": 70
   },
   "une": [
    "01",

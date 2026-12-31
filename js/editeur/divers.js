@@ -158,36 +158,6 @@ function updateTemplateList() {
 // ============================================================
 // NOM DE FICHIER = CARD NAME
 // ============================================================
-function getCardName() {
-  var layerDivs = document.getElementsByClassName("divRec");
-  for (var i = 0; i < layerDivs.length; i++) {
-    var lyr = aLayers[layerDivs[i].id];
-    if (!lyr || lyr.type !== "text") continue;
-    if (lyr.data && lyr.data !== "CARD NAME" && lyr.data !== "Card description" &&
-        lyr.data !== "FAN MADE" && lyr.data.indexOf("Flavor") !== 0 &&
-        lyr.data.indexOf("P R E L") !== 0 && lyr.data.indexOf("C O R P") !== 0 &&
-        lyr.data.indexOf("E F F E") !== 0) continue;
-    // Chercher le calque dont le label contient "CARD NAME" ou "Card Name"
-  }
-  // Parcourir à nouveau pour trouver le calque Card Name par son label dans le DOM
-  for (var j = 0; j < layerDivs.length; j++) {
-    var nameEl = layerDivs[j].querySelector("input[type=text]");
-    if (!nameEl) continue;
-    var label = nameEl.value || "";
-    if (label.toLowerCase().indexOf("card name") !== -1 || label.indexOf("CARD NAME") !== -1) {
-      var lyr2 = aLayers[layerDivs[j].id];
-      if (lyr2 && lyr2.data && lyr2.data !== "CARD NAME") return lyr2.data;
-    }
-  }
-  // Fallback : chercher le calque texte dont data contient "CARD NAME" puis utiliser son contenu actuel
-  for (var k = 0; k < layerDivs.length; k++) {
-    var lyrk = aLayers[layerDivs[k].id];
-    if (!lyrk || lyrk.type !== "text") continue;
-    if (lyrk.data === "CARD NAME") return "cardMaker";
-    // S'il y a un layer avec data non-générique et font Prototype, c'est probablement le nom
-  }
-  return "cardMaker";
-}
 
 function getCardFileName() {
   // Chercher le calque dont le label DOM contient "CARD" ou le data a été modifié depuis "CARD NAME"

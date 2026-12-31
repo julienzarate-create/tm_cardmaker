@@ -1084,7 +1084,6 @@
     if (!Array.isArray(s.icones)) s.icones = [];
     return s;
   }
-  function serieParCode(series, c) { return C().ficheDeCode(series, c); }
   function rendreFenetre() {
     var corps = $('lot-corps');
     Promise.all([fichesSeries(), C().liste()]).then(function (r) {

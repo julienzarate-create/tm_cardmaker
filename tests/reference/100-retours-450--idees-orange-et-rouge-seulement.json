@@ -28,7 +28,7 @@
   "sansMaximum": {
    "cause": [],
    "maximums": 0,
-   "minimums": 10,
+   "minimums": 7,
    "n": true,
    "stats": [
     "r:min 61 ok",

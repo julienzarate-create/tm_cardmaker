@@ -43,7 +43,7 @@
    "position": -1,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Chant des mimes : prete"
+    "Le Chant des mimes : prete"
    ],
    "titre": "BACTÉRIES MIMÉTIQUES",
    "validee": false
@@ -59,7 +59,7 @@
    "Titres proposés (un clic pose le titre et son ambiance, l’illustration reste)",
    "Caméléons moléculaires",
    "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
-   "Chant des mimes",
+   "Le Chant des mimes",
    "Elles ont appris à chanter comme les autres",
    "Style graphique : Gravure ancienne",
    "Chaque badge joué devient un costume.",
@@ -100,7 +100,7 @@
    "position": 0,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Chant des mimes : prete"
+    "Le Chant des mimes : prete"
    ],
    "titre": "CAMÉLÉONS MOLÉCULAIRES",
    "validee": false
@@ -138,9 +138,9 @@
    "position": 1,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Chant des mimes : prete"
+    "Le Chant des mimes : prete"
    ],
-   "titre": "CHANT DES MIMES",
+   "titre": "LE CHANT DES MIMES",
    "validee": false
   },
   "uneSeuleAnnulation": 1,

@@ -167,3 +167,10 @@ body .as-avis-duo .as-btn.as-revoir { width: 100% !important; max-width: none; m
 .atl-th > .atl-neuf ~ .tm-brouillon { top: 21px; }
 body .atl-barre .tm-paye .tm-cout { position: static; margin-left: 5px; font-size: 9px; }
 body .atl-prev .tm-cout { margin: 0; font-size: inherit; color: inherit; }
+/* Point 761 : panneau « Icônes et texte différents », montré à la validation de la carte (jamais bloquant). */
+#it-alerte { position: fixed; right: 18px; bottom: 18px; z-index: 4000; width: min(460px, calc(100vw - 36px)); padding: 12px 14px; border-radius: 10px; background: #2b221a; color: #f4ece2; border: 2px solid #ff9d2e; box-shadow: 0 8px 28px #000a; font-size: 14px; line-height: 1.4; }
+#it-alerte .it-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #ffb658; font-size: 15px; }
+#it-alerte .it-x { border: 0; background: none; color: inherit; font-size: 16px; cursor: pointer; padding: 2px 6px; }
+#it-alerte .it-aide { margin: 2px 0 8px; opacity: .8; font-size: 13px; }
+#it-alerte .it-l { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid #ffffff1f; }
+#it-alerte .it-pied { display: flex; justify-content: flex-end; padding-top: 8px; border-top: 1px solid #ffffff1f; }

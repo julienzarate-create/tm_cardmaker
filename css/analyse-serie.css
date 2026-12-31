@@ -175,3 +175,7 @@ body #sr-retour.sr-accueil { height: 34px; padding: 0 18px; font: 600 14px Barlo
 #sr-body .sr-paquet { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid #ffffff1f; font-size: 14px; }
 #sr-body .sr-n-liste { max-height: 34vh; margin: 8px 0 2px; overflow-y: auto; overscroll-behavior: contain; } #sr-body .sr-n-liste .sr-cl { display: grid; grid-template-columns: minmax(200px, 340px) 110px minmax(0, 1fr); }
 #sr-body .sr-note-parts > div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; border-top: 1px solid #ffffff14; }
+/* Point 756 : alerte orange « Attention : N carte(s) morte(s) », bouton « Ignorer » par carte et « Tout ignorer ». */
+#sr-body .sr-nb.sr-alerte { border-color: #ff9d2e; color: #ffb658; font-weight: 700; } #sr-body .sr-nb.sr-alerte:hover, #sr-body .sr-nb.sr-alerte.on { background: #ff9d2e26; color: #ffd08f; }
+#sr-body .sr-n-liste .sr-cl.avec-ignorer { grid-template-columns: minmax(200px, 340px) 110px minmax(0, 1fr) auto; align-items: center; }
+#sr-body .sr-cl-tout { display: flex; justify-content: flex-end; padding: 0 6px 6px; } #sr-body button.sr-n-ign { font-size: 12px; }

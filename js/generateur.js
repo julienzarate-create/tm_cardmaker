@@ -82,6 +82,7 @@ function buildSystemPrompt() {
     '- Comme il n’y a pas d’image : dans "fiche", language = "fr", title.source = title.fr = ton titre, title.coherent = true, title.short = ton titre, title.reason = "", title.shortFlavor = texte d’ambiance ;',
     '  description.source = description.fr et flavor.source = flavor.fr (en français) ; artBox = null ; ignored = [] ; uncertain = [] ; cardFound = true.',
     '- "artPrompt" : un prompt en anglais pour l’illustration (point 193) : UNE scène précise, qui suit la partie IMAGE de la charte : elle colle au titre puis à l’esprit de l’effet, sujet principal au centre (environ 70 % de l’image), bords occupés seulement par le décor, fond plein, pas de texte sauf le mot qui fait la blague. ' + IMAGE_REFERENCES,
+    '- ' + TMCouleurs.consigne(1),   // point 765
     '- Mets un coût cohérent avec le barème (le site le recalculera de toute façon) et le même coût dans fiche.cost et balance.cost (null pour un Prélude).',
     '- Respecte strictement les contraintes données (type, badges, coût maximum, extension, description).',
     // Point 109 (habillage 6) : règle copyright et personnes réelles.

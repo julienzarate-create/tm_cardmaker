@@ -88,7 +88,7 @@
     "animal ajouté sur une autre carte"
    ],
    "any_tile": [
-    4,
+    3,
     "tuile au choix (comme une tuile spéciale)"
    ],
    "asteroid": [
@@ -272,7 +272,7 @@
     "Cité dans l’espace"
    ],
    "special_tile": [
-    4,
+    3,
     "tuile spéciale"
    ],
    "steel": [

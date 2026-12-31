@@ -1,0 +1,45 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "moins1": [
+   [
+    "signe",
+    24,
+    "fin"
+   ]
+  ],
+  "moins5": [
+   [
+    "signe",
+    12.1,
+    5.1
+   ],
+   [
+    "chiffre",
+    14.8
+   ]
+  ],
+  "moinsX": [
+   [
+    "signe",
+    12.1,
+    5.1
+   ],
+   [
+    "chiffre",
+    14.8
+   ]
+  ],
+  "plus5": [
+   [
+    "signe",
+    24,
+    "fin"
+   ],
+   [
+    "chiffre",
+    33.6
+   ]
+  ]
+ }
+}

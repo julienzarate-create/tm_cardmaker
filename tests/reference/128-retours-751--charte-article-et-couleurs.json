@@ -1,0 +1,48 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "article": true,
+  "articleGarde": [
+   "Le Monolithe",
+   "Les dunes",
+   "Moulin à carbone"
+  ],
+  "consigneCouleurs": [
+   "COULEURS (voir la charte) : les 4 images ont 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge. Écris la couleur dominante voulue et la lumière dans la description de chaque scène (ex. « deep blue night », « pale green dawn », « cold white ice »). Jamais de voile orangé sur toute l’image. ",
+   "COULEURS (voir la charte) : les 4 images ont 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge. Couleurs dominantes des dernières images dessinées sur ce site, de la plus ancienne à la plus récente : orange ou rouge, orange ou rouge, bleu. L’orange et le rouge viennent de servir : aucune de ces images n’a de dominante orange ou rouge, sauf si la carte l’exige vraiment (lave, incendie). Écris la couleur dominante voulue et la lumière dans la description de chaque scène (ex. « deep blue night », « pale green dawn », « cold white ice »). Jamais de voile orangé sur toute l’image. ",
+   "COULEURS (voir la charte) : la couleur dominante change d’une image à l’autre. Couleurs dominantes des dernières images dessinées sur ce site, de la plus ancienne à la plus récente : orange ou rouge, orange ou rouge, bleu. L’orange et le rouge viennent de servir : pas de dominante orange ou rouge cette fois, sauf si la carte l’exige vraiment (lave, incendie). Écris la couleur dominante voulue et la lumière dans la description de chaque scène (ex. « deep blue night », « pale green dawn », « cold white ice »). Jamais de voile orangé sur toute l’image. "
+  ],
+  "couleurs": true,
+  "debut": true,
+  "envoyee": [
+   true,
+   true
+  ],
+  "familles": [
+   "orange ou rouge",
+   "orange ou rouge",
+   "jaune",
+   "vert",
+   "turquoise",
+   "bleu",
+   "violet ou rose",
+   "orange ou rouge"
+  ],
+  "migree": {
+   "image": [
+    "- Ma règle à moi.",
+    "Début de partie : Mars n’est pas encore transf",
+    "- Autre règle.",
+    "- Les couleurs varient d’une image à l’autre :"
+   ],
+   "titre": [
+    "- Titres courts.",
+    "- Un article au début (Le, La, Les) seulement "
+   ],
+   "version": "1"
+  },
+  "plusDeSolRouge": true,
+  "regleHorsCharte": "undefined",
+  "uneSeuleFois": true
+ }
+}
