@@ -49,6 +49,30 @@ function sansArticle(titre, reference) {
   var r = t.replace(/^(?:(?:les?|la|une?|des)\s+|l\s*['’]\s*)(?=\S)/i, '');
   return r === t || !r ? t : r.charAt(0).toLocaleUpperCase('fr') + r.slice(1);
 }
+// Point 713 (31 décembre 2026) : « Ton des textes d'ambiance » (Paramètres, « Ajouter une carte et l'optimiser »), relu à chaque demande.
+// Absent = « Au hasard » : tons mélangés, selon la carte. Un ton choisi est imposé à TOUT texte d'ambiance proposé par une IA (Écriture, optimisation
+// et préchargement, avis, générateur) ; seule une consigne écrite pour la carte y fait exception.
+var TMTon = {
+  LS: 'tm_ton_ambiance',
+  // [clé, nom affiché, explication, consigne pour l'IA, étiquette d'une proposition]
+  CHOIX: [
+    ['', 'Au hasard', 'les tons sont mélangés, selon la carte.'],
+    ['economique', 'Humour économique', 'l’argent, les coûts, les budgets, la rentabilité.', 'l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde', 'humour économique'],
+    ['decale', 'Humour décalé', 'l’absurde, le quotidien au milieu de la conquête spatiale.', 'l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu', 'humour décalé'],
+    ['cynique', 'Humour cynique et corporatiste', 'la langue de bois et la mauvaise foi des corporations.', 'la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout', 'humour cynique'],
+    ['serieux', 'Sérieux', 'sobre, sans humour, comme beaucoup de cartes officielles.', 'sobre, évocateur, scientifique ou épique, sans aucune blague ni ironie', 'sérieux']
+  ],
+  lire: function () { var v = lsGet(TMTon.LS); return v && TMTon.CHOIX.some(function (c) { return c[0] === v; }) ? v : ''; },
+  choisir: function (v) { lsSet(TMTon.LS, v || null); },
+  // nb : nombre de textes demandés d'un coup.
+  consigne: function (nb) {
+    var v = TMTon.lire(), c = TMTon.CHOIX.filter(function (x) { return x[0] === v; })[0];
+    function dit(x) { return x[4] + ' (' + x[3] + ')'; }
+    if (v) return 'TON IMPOSÉ PAR L’AUTEUR : ' + (nb > 1 ? 'CHAQUE texte d’ambiance que tu écris est' : 'le texte d’ambiance que tu écris est') + ' dans ce ton et aucun autre : ' + dit(c) + '. Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre.';
+    return 'TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : ' + TMTon.CHOIX.slice(1).map(dit).join(' ; ') + '.' + (nb > 1 ? ' MÉLANGE ces tons d’un texte à l’autre.' : ' Prends celui qui va le mieux à cette carte.');
+  }
+};
+TMTon.NOMS = TMTon.CHOIX.slice(1).map(function (c) { return c[4]; });
 // Textes par défaut connus pour un rôle (« description », « flavor », « card_name », « effect_action »), en français et en anglais.
 function knownTexts(key) {
   var out = [];
@@ -137,43 +161,48 @@ var TMCost = {
   NOMS: { import: 'Import d’une carte', equilibrage: 'Avis Claude (équilibrage)', avis_chatgpt: 'Avis ChatGPT (OpenAI)', generateur: 'Générateur de cartes', titres: 'Titres', ambiance: 'Textes d’ambiance',
     verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', serie: 'Analyse de série (pistes de Claude)', images: 'Illustrations (OpenAI)', clarte: 'Clarté du texte', composition: 'Avis sur la composition', associations: 'Propositions titre + ambiance + illustration', icones: 'Icônes proposées', classement: 'Classement des propositions (Claude)', cadrage: 'Centrage du sujet d’une illustration', autre: 'Autre' },
   // Jetons d'un clic (entrée, sortie), utilisés tant qu'il n'y a pas d'appel noté pour ce bouton ; le prix suit le modèle du moment (point 490).
-  JETONS: { import: [11000, 1800], equilibrage: [10000, 1250], avis_chatgpt: [6500, 1350], generateur: [9000, 3200], titres: [3700, 500], ambiance: [2500, 250], verification: [2500, 500], idees: [2500, 500], serie: [6000, 1800],
+  JETONS: { import: [11000, 1800], equilibrage: [10000, 1250], avis_chatgpt: [6500, 1350], generateur: [9000, 3200], titres: [3700, 1150], ambiance: [2500, 500], verification: [2500, 500], idees: [2500, 500], serie: [6000, 1800],
     clarte: [5000, 1500], icones: [3500, 700], associations: [4500, 1200], classement: [2500, 300], cadrage: [1200, 300], autre: [5000, 1500] },
+  // Point 714 : prix qui dépend du nombre de propositions demandées ; les jetons ci-dessus et un prix sans nombre valent pour celui-ci.
+  PAR_NOMBRE: { titres: 10, ambiance: 10 },
   DEFAUT: { images: 0.006 },
   // Qui répond pour chaque genre de dépense ; « clarté » et « icônes » dépendent de l'avis d'où part la demande.
   CHATGPT: { avis_chatgpt: 1, associations: 1 },
   // Avant le point 492, un avis était bien plus long : ces anciennes dépenses ne servent plus d'estimation.
   AVIS: { equilibrage: 1, avis_chatgpt: 1, clarte: 1, associations: 1 },
   liste: function () { try { var l = JSON.parse(localStorage.getItem(TMCost.LS) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } },
-  // info : { m: modèle, j: [entrée, sortie, écrits en cache, lus en cache] }, notés par TMCost.appel.
+  // info : { m: modèle, j: [entrée, sortie, écrits en cache, lus en cache], p: nombre de propositions demandées }, notés par TMCost.appel.
   noter: function (genre, usd, n, info) {
     if (!(usd >= 0)) return;
-    var e = { t: Date.now(), k: TMCost.NOMS[genre] ? genre : 'autre', usd: usd, n: n || 1 }; if (info) { e.m = info.m; e.j = info.j; }
+    var e = { t: Date.now(), k: TMCost.NOMS[genre] ? genre : 'autre', usd: usd, n: n || 1 }; if (info) { e.m = info.m; e.j = info.j; if (info.p) e.p = info.p; }
     var l = TMCost.liste(); l.unshift(e);
     try { localStorage.setItem(TMCost.LS, JSON.stringify(l.slice(0, TMCost.MAX))); } catch (e2) { console.warn("[TM]", e2); }
     try { document.dispatchEvent(new CustomEvent('tm-depense')); } catch (e3) { console.warn("[TM]", e3); }
   },
   // Note un appel à Claude ou à ChatGPT avec son modèle ; rend son prix en $. usage : tel que renvoyé par l'API.
-  appel: function (genre, modele, usage) {
+  appel: function (genre, modele, usage, nb) {
     var j = TMNiveaux.jetons(usage), usd = TMNiveaux.prix(modele, j);
-    TMCost.noter(genre, usd, 1, { m: modele, j: j }); return usd;
+    TMCost.noter(genre, usd, 1, { m: modele, j: j, p: nb }); return usd;
   },
   vider: function () { try { localStorage.removeItem(TMCost.LS); } catch (e) { console.warn("[TM]", e); } },
   // Prix attendu d'un clic avec CE modèle (point 490) : les 10 derniers appels faits avec lui ; sinon les jetons des appels d'un autre modèle de
   // la même IA, au tarif de celui-ci ; sinon les anciennes dépenses (sans modèle noté) ramenées à son tarif ; sinon l'estimation de départ.
-  prixPour: function (genre, modele) {
-    var M = TMNiveaux.MODELES, l = TMCost.liste().filter(function (e) { return e.k === genre; }), m = M[modele];
+  // Titres et textes d'ambiance : seulement les demandes du même nombre de propositions (une dépense sans nombre date des demandes de 4).
+  prixPour: function (genre, modele, nb) {
+    var base = TMCost.PAR_NOMBRE[genre]; nb = nb || base;
+    var M = TMNiveaux.MODELES, l = TMCost.liste().filter(function (e) { return e.k === genre && (!base || e.p === nb); }), m = M[modele];
     var notes = l.filter(function (e) { return e.j && M[e.m] && M[e.m].f === m.f; }), exacts = notes.filter(function (e) { return e.m === modele; });
     function moy(x, f) { x = x.slice(0, 10); return x.reduce(function (s, e) { return s + f(e) / (e.n || 1); }, 0) / x.length; }
     if (notes.length) return moy(exacts.length ? exacts : notes, function (e) { return TMNiveaux.prix(modele, e.j); });
     var vieux = l.filter(function (e) { return !e.m; });
     if (vieux.length && !TMCost.AVIS[genre] && m.f === 'claude') return moy(vieux, function (e) { return e.usd; }) * m.sortie / M['claude-opus-5-6'].sortie;
-    return TMNiveaux.prix(modele, TMCost.JETONS[genre] || TMCost.JETONS.autre);
+    var j = TMCost.JETONS[genre] || TMCost.JETONS.autre;
+    return TMNiveaux.prix(modele, base ? [j[0], j[1] * (0.15 + 0.85 * nb / base)] : j);
   },
   // Prix d'un clic sur ce bouton, avec le niveau de modèle choisi. qui : 'gpt' pour une demande à ChatGPT (d'office selon le genre).
-  moyenne: function (genre, qui) {
+  moyenne: function (genre, qui, nb) {
     if (genre === 'images') { var l = TMCost.liste().filter(function (e) { return e.k === genre; }).slice(0, 10); return l.length ? l.reduce(function (s, e) { return s + e.usd / (e.n || 1); }, 0) / l.length : TMCost.DEFAUT.images; }
-    return TMCost.prixPour(genre, TMNiveaux.modele(qui || (TMCost.CHATGPT[genre] ? 'chatgpt' : 'claude'), genre));
+    return TMCost.prixPour(genre, TMNiveaux.modele(qui || (TMCost.CHATGPT[genre] ? 'chatgpt' : 'claude'), genre), nb);
   },
   // Point 36 (habillage 3) : prix affichés en EUROS. Les montants restent notés en dollars (prix des API) et sont convertis
   // à l'affichage avec un taux fixe approximatif (le même que pour les vignettes de l'Atelier).

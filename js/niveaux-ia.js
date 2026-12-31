@@ -26,7 +26,7 @@ var TMNiveaux = (function () {
       max: 'Le modèle de l’application ChatGPT, le plus cher.' }
   };
   // Actions courantes montrées dans Paramètres : [genre de dépense, nom].
-  var ACTIONS = { claude: [['equilibrage', 'Avis Claude'], ['import', 'Importer une carte'], ['generateur', 'Générer une carte'], ['titres', '4 titres']], chatgpt: [['avis_chatgpt', 'Avis ChatGPT'], ['associations', 'Propositions titre, ambiance et dessin']] };
+  var ACTIONS = { claude: [['equilibrage', 'Avis Claude'], ['import', 'Importer une carte'], ['generateur', 'Générer une carte'], ['titres', '10 titres']], chatgpt: [['avis_chatgpt', 'Avis ChatGPT'], ['associations', 'Propositions titre, ambiance et dessin']] };
 
   function four(f) { return f === 'gpt' || f === 'openai' || f === 'chatgpt' ? 'chatgpt' : 'claude'; }
   function niveau(f) { var v = lsGet(CLES[four(f)]); return v === 'eco' || v === 'max' ? v : 'conseille'; }

@@ -247,7 +247,7 @@
     } else if (!une) l.push('RÉFÉRENCES : AU PLUS 2 des 4 associations ont un titre ou une ambiance à référence, et seulement si cette référence aide à comprendre la règle de la carte ; aucune est très bien aussi. Les autres restent SOBRES : ni marque, ni célébrité, ni clin d’œil. ' + TITRE_ICONIQUE + (o.illustration ? melangeImages(4, 'dessins') : ''));
     if (o.titre) l.push('Titre : si le titre d’origine est déjà clair et raconte la règle, ' + (une ? 'tu peux le garder' : 'garde-le dans la première association') + ' ("titreGarde" = true) ; ne le remplace que par nettement mieux.');
     else l.push('Titre : l’auteur garde son titre d’origine. Recopie-le dans chaque association ("titreGarde" = true) et construis l’ambiance et le dessin autour de lui.');
-    if (o.ambiance) l.push('Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true).');
+    if (o.ambiance) l.push('Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true)' + (TMTon.lire() ? ', mais seulement si elle est déjà dans le ton imposé' : '') + '. ' + TMTon.consigne(une ? 1 : 4));   // point 713
     else l.push('Ambiance : l’auteur garde son texte d’origine. Recopie-le dans chaque association ("ambianceGardee" = true).');
     if (o.illustration) l.push('Dessin : TOUJOURS nouveau, jamais celui de la carte d’origine. "idee" = l’idée en 6 à 12 mots en français. "description" = la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans parler du style. "style" = nom du style en français (2 à 5 mots). "styleConsigne" = consigne de style EN ANGLAIS (15 à 35 mots : technique, matière, trait, lumière, palette).');
     if (o.illustration && styles) l.push(styles.consigne('style', 'dessin'));
@@ -821,6 +821,13 @@
       '<div class="smod-label opt-regl">Le mode vaut pour toutes les cartes dont les propositions ne sont pas encore commencées, jusqu’à ce que tu le changes. Choisis-le avant d’ajouter tes cartes.</div>';
     host.appendChild(m);
     m.querySelectorAll('input').forEach(function (r) { r.onchange = function () { lsSet(LS_MODE, r.value === 'fidele' ? 'fidele' : null); if (window.TMSeries) TMSeries.majBande(); }; }); majMode();
+    // Point 713 : ton imposé à tous les textes d'ambiance proposés (TMTon, js/outils.js).
+    var t = document.createElement('div'); t.className = 'smod-section'; t.id = 'optim-ton';
+    t.innerHTML = '<div class="smod-section-title">Ton des textes d’ambiance</div>' + TMTon.CHOIX.map(function (x) {
+        return '<label class="smod-label opt-regl"><input type="radio" name="optim-ton" value="' + x[0] + '"> <span><b>' + x[1] + '</b> : ' + x[2] + '</span></label>'; }).join('') +
+      '<div class="smod-label opt-regl">Vaut pour tous les textes d’ambiance proposés à partir de maintenant (cartes ajoutées, onglet Écriture, avis, générateur), jusqu’à ce que tu le changes. Les propositions déjà prêtes ne changent pas. Une consigne écrite sur une carte peut demander un autre ton.</div>';
+    host.appendChild(t);
+    t.querySelectorAll('input').forEach(function (r) { r.onchange = function () { TMTon.choisir(r.value); }; }); majMode();
     var d = document.createElement('div'); d.className = 'smod-section'; d.id = 'optim-section';
     d.innerHTML = '<div class="smod-section-title">Optimisation des cartes</div>' +
       '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[0, '0 : seulement la première (le moins cher)'], [1, '1 : la suivante se prépare pendant que tu regardes'], [2, '2 d’avance'], [4, 'Les quatre d’emblée (le plus cher)']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
@@ -837,7 +844,8 @@
     el('optim-suivante').checked = cocheSuivante();
     el('optim-suivante').onchange = function () { lsSet(LS_SUIVANTE, this.checked ? null : '0'); };
   }
-  function majMode() { document.querySelectorAll('#optim-mode input').forEach(function (r) { r.checked = (r.value === 'fidele') === fidele(); }); }   // aussi à l'ouverture de Paramètres (autre onglet du navigateur)
+  function majMode() { document.querySelectorAll('#optim-mode input').forEach(function (r) { r.checked = (r.value === 'fidele') === fidele(); });
+    document.querySelectorAll('#optim-ton input').forEach(function (r) { r.checked = r.value === TMTon.lire(); }); }   // aussi à l'ouverture de Paramètres (autre onglet du navigateur)
   ['tm-affiner', 'tm-image-origine'].forEach(function (n) { document.addEventListener(n, function () { if (memoire[courante()]) rendre(); }); });
   function init() { panneau(); reglages(); setInterval(suivre, 700); setInterval(suivante, 1000); setTimeout(nettoyer, 8000); window.addEventListener('resize', ajuster); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

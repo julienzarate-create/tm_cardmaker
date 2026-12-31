@@ -571,7 +571,7 @@ Points 655 et 656 (28 décembre 2026), `FORMAT_RAW` inchangé.
 **655** : `misc/action` (« Pastille Action », actions supplémentaires pendant ce tour) ; à ne pas confondre avec `misc/arrow` (« Action », la flèche). **656** : `misc/opponent_pawn` (« Pion adversaire », « pour chaque adversaire »). Les deux : rubrique Divers, sans valeur au barème, reconnus à l'import (`IMPORT_ICONS`).
 
 Points 657 à 673 (28 décembre 2026), `FORMAT_RAW` inchangé (champs facultatifs).
-**657** : `NB_PROPS` (4, `aide-ecriture.js`) titres ou textes d'ambiance par demande, 3 variantes ; un angle sobre change à chaque demande (`titleAngles`). `dejaVus` = tout ce qui a été montré pour la
+**657** : `NB_PROPS` (4, puis 10 depuis le point 714, `aide-ecriture.js`) titres ou textes d'ambiance par demande, 3 variantes ; un angle sobre change à chaque demande (`titleAngles`). `dejaVus` = tout ce qui a été montré pour la
 carte, propositions de l'optimisation comprises (`TMOptim.montres`) : filtré sur place, plus seulement dit à l'IA. Panneau d'optimisation : `listeTitres` (clic = titre + ambiance, l'illustration reste).
 **658** : `_larg { w, nat }` sur l'encadré de prérequis = largeur tirée à la main, valable tant que la largeur automatique (`nat`) est la même. `_manSig` sur une boîte de production réglée à la main = son
 contenu à ce moment-là ; s'il change, la boîte redevient automatique. **659** : `E.reqLargeur`, `poigneeLargeur`, poignée « e » ; double-clic dans le prérequis = encadré sélectionné ; simple clic = écriture, après 260 ms.
@@ -633,6 +633,12 @@ fichiers, Excel) reste série + numéro. La lettre suit « Renuméroter la séri
 **712** : onglet `#stab-optim` de Paramètres (il contient aussi les réglages « Optimisation des cartes »), mode dans `tm_optim_mode` (`fidele`, absent = créatif), lu par `cases()` au début de chaque préparation, donc avant tout préchargement.
 Mode fidèle : `options.titre` = false, `options.fidele` ; 1re association `image.fidele` = `TMAtelier.embellir` (images/edits, qualité `QUALITE_FIDELE`, au format de la carte préparée, même en coulisses) ; `surOriginal` = vrai au départ : rien n'est posé
 sans ▶. Image refusée par OpenAI : l'originale agrandie (`conserver`).
+
+Points 713 et 714 (31 décembre 2026), `FORMAT_RAW` inchangé (rien de nouveau dans le RAW).
+**713** : `TMTon` (`outils.js`), `tm_ton_ambiance` (absent = « Au hasard »), relu à chaque demande. **Toute nouvelle demande qui fait écrire un texte d'ambiance à une IA ajoute `TMTon.consigne(nombre de textes)`** ; déjà là : `ask`, `regleAmbiance`,
+`askConsigne` (`aide-ecriture.js`), `demande` (`optimiser-carte.js`), la proposition des avis et le générateur (ces deux-là seulement quand un ton est choisi). L'import n'est pas concerné : il traduit.
+**714** : `NB_PROPS` = 10 (Écriture et zone à droite de la carte, qui partagent la même liste), `NB_VARIANTES` = 3 ; l'optimisation garde ses 4 associations. Dépenses : champ `p` = nombre de propositions demandées ; le prix d'un bouton de titres ou
+d'ambiances ne compte que les demandes du même nombre (`TMCost.PAR_NOMBRE`).
 
 ### Mise en ligne bloquée sur « Queued »
 
