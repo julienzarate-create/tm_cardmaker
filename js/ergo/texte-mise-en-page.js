@@ -24,7 +24,7 @@ function putDesc(d, x0, x1, top, side) {
 function bodyIconIds() {
   return ids().filter(function (id) {
     var l = L(id); if (!l || l._inReq || l._inVP || (l._sm && l._sm.g) || isAst(l) || topRowOf(l) || l.role === "req") return false;
-    var isBar = l.type === "block" && cat(l) === "misc" && src(l) === "bar";
+    var isBar = l.type === "block" && cat(l) === "misc" && src(l) === "bar" || flecheRang(l);
     if (!(isIcon(l) || l.type === "production" || isBar || isOrL(l))) return false;
     var c = cat(l); if (c === "VPs" || c === "requisites" || c === "templates" || c === "icons_extensions") return false;
     if (c === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;

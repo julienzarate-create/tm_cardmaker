@@ -623,6 +623,15 @@ function charsPerLine() {
   var sample = 'Chaque découverte publiée fait germer une nouvelle récolte sur Mars';
   return Math.max(20, Math.floor(fb.width / (c.measureText(sample).width / sample.length)));
 }
+// Point 733 : place libre pour le texte d'ambiance sur la carte affichée : { lignes: 1 à 3, car: caractères par ligne }, et la phrase dite à l'IA.
+function placeAmbiance() { var n = 2; try { n = E.lignesAmbiance(); } catch (e) { console.warn('[TM]', e); } return { lignes: n, car: charsPerLine() }; }
+function placeTexte(p) {
+  p = p || placeAmbiance(); var n = p.lignes;
+  return 'PLACE LIBRE pour l’ambiance sur cette carte, mesurée par le site : ' + n + ' ligne' + (n > 1 ? 's' : '') + ' AU MAXIMUM, soit ' + Math.floor(p.car * n * 0.92) + ' caractères au plus, espaces compris' +
+    (n === 1 ? ' (la carte est chargée : phrase très courte).' : n === 2 ? '. C’est un maximum : une seule ligne percutante est souvent meilleure.' : '. C’est un maximum, pas une longueur à remplir : la plupart des bons textes tiennent sur une ou deux lignes.');
+}
+// Longueur demandée dans l'onglet Écriture : le choix de l'auteur, jamais plus que la place libre pour « Mélange ».
+function lignesMax() { return W.flen === 'mix' ? placeAmbiance().lignes : Number(W.flen); }
 // Point 300 : un champ d'idée grandit tout seul quand le texte est long (jamais plus petit que la taille choisie à la poignée).
 function grandir(el) {
   if (!el || el.tagName !== 'TEXTAREA') return;
@@ -664,7 +673,8 @@ function renderWriting() {
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : NB_PROPS + (W.flavors.length ? ' autres textes d’ambiance' : ' textes d’ambiance')) + (busy.f ? '' : cout('ambiance')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, ['unSeul', 'ambiance'])) + '</button></div>';
-  h += revoirHtml('f') + propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); }) + consigneHtml('f');
+  var nMax = lignesMax();
+  h += revoirHtml('f') + propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = n > nMax; return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); }) + consigneHtml('f');
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Point 183 (habillage 13) : le bouton « Cohérence » est retiré (les avis Claude et ChatGPT vérifient déjà la cohérence).
   // Lot B, point 62 : Créateur de logo (corporations). Point 88 : le bloc « Textes par zone » est supprimé (doublon de la carte).
@@ -878,22 +888,20 @@ var SYS = [
   '(pas des variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_ARTICLE, REGLE_COULEUR, REGLE_D_ABORD,
   'CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline,',
   'Credicor, Guilde minière), jamais un titre de carte projet.',
-  'TEXTES D’AMBIANCE (point 147) : chaque texte se rattache à un élément CONCRET de la carte (un effet, une ressource, une tuile, l’illustration, le titre) ;',
-  'jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur.',
-  'Exemples validés pour 3 Cités collées, −2 énergie, +3 M€ : « Trois villes, un seul réseau électrique, et un seul embouteillage » ;',
-  '« Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ».',
-  'Un texte d’ambiance écrit pour un titre à référence prolonge cette référence. Dans une série de textes d’ambiance, un ou deux font un clin d’œil à une référence connue qui colle à un élément concret de la carte, les autres restent sobres.',
+  REGLE_AMBIANCE,
+  'TEXTES D’AMBIANCE : jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur.',
+  'Exemples validés, pour une carte qui pose des Cités collées : « Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ».',
+  'Un texte d’ambiance écrit pour un titre à référence prolonge cette référence. Dans une série de textes d’ambiance, un ou deux font un clin d’œil à une référence connue qui va avec l’idée de la carte, les autres restent sobres.',
   REFERENCES_FR,
   'Respecte le lexique des ressources donné avec la fiche.',
   'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
   '(nombre de caractères maximum donné dans la demande) et le ton demandé. Jamais de point final. Pas de guillemets autour du texte.',
   'Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.'
 ].join(' ');
-// Point 122 : pour les idées d'images, aucune notion de « Terraforming Mars » : le décor et la palette suivent le SUJET.
+// Point 729 : les images restent dans l'univers du jeu (conquête spatiale, terraformation), sauf une image poétique.
 var SYS_IMG = [
   'Tu aides un auteur de cartes de jeu de société à imaginer les illustrations de ses cartes, en français.',
-  'Le décor, la lumière et la palette suivent le SUJET de la carte (Terre, campagne, mer, ville, laboratoire, usine, espace, autre planète, intérieur…) :',
-  'une planète rouge ou un sol martien seulement si le sujet l’appelle vraiment, jamais par défaut.',
+  IMAGE_UNIVERS,
   'Ne reprends jamais un nom de jeu, d’auteur ni d’artiste.',
   REF_RULE_FR
 ].join(' ');
@@ -911,9 +919,9 @@ var IDEA_RULE = '"idea" = chaîne vide. "angle" = le code de l’angle suivi.';
 // Point 582 : chaque titre arrive avec son texte d'ambiance. seul : un titre posé directement, il garde l'ambiance de la carte.
 function regleAmbiance(ct, seul) {
   if (isCorp() || seul) return '"flavor" = chaîne vide.' + (ct.flavor && !isCorp() ? '\nLe titre doit coller au texte d’ambiance actuel.' : '');
-  var n = W.flen === 'mix' ? 2 : Number(W.flen);
+  var n = W.flen === 'mix' ? Math.min(2, lignesMax()) : lignesMax();
   return '"flavor" = le texte d’ambiance écrit POUR ce titre : les deux racontent la même idée et se complètent (l’ambiance ne répète pas le titre). ' + n + ' ligne' + (n > 1 ? 's' : '') + ' au maximum, soit ' + Math.floor(charsPerLine() * n * 0.95) + ' caractères au plus. ' +
-    'Les règles des textes d’ambiance s’appliquent (élément concret de la carte, pas de point final) ; aucun ne ressemble à un autre. Ne tiens pas compte du texte d’ambiance actuel : il sera remplacé.\n' + TMTon.consigne(NB_PROPS);
+    'Les règles des textes d’ambiance s’appliquent (raconter sans répéter la carte, pas de point final) ; aucun ne ressemble à un autre. Ne tiens pas compte du texte d’ambiance actuel : il sera remplacé.\n' + TMTon.consigne(NB_PROPS);
 }
 // Session 5, point 180 : des variantes autour d'une proposition aimée (pas des synonymes).
 function variantRule(kind, base) {
@@ -942,15 +950,16 @@ function ask(kind, ct, extra, around, one) {
   } else if (kind === 'f') {
     var cpl = charsPerLine(), nb = around ? NB_VARIANTES : NB_PROPS;
     if (around) b += variantRule('f', around) + '\n';
-    if (one) b += 'Propose exactement 1 texte d’ambiance qui tient sur ' + (W.flen === 'mix' ? '1 à 3 lignes' : W.flen + ' ligne' + (W.flen === '1' ? '' : 's') + ' AU MAXIMUM') + ', soit au plus ' + Math.floor(cpl * (W.flen === 'mix' ? 3 : Number(W.flen)) * 0.95) + ' caractères (une ligne ≈ ' + cpl + ' caractères).';
-    else if (W.flen === 'mix') b += 'Propose exactement ' + nb + ' textes d’ambiance de longueurs variées, d’une à trois lignes (une ligne ≈ ' + cpl + ' caractères).';
+    var nl = lignesMax(), auMax = nl + ' ligne' + (nl > 1 ? 's' : '') + ' AU MAXIMUM, soit au plus ' + Math.floor(cpl * nl * 0.92) + ' caractères (une ligne ≈ ' + cpl + ' caractères)';
+    if (one) b += 'Propose exactement 1 texte d’ambiance qui tient sur ' + auMax + '.';
+    else if (W.flen === 'mix') b += 'Propose exactement ' + nb + ' textes d’ambiance' + (nl > 1 ? ' de longueurs variées' : ' très courts') + '. ' + placeTexte({ lignes: nl, car: cpl });
     else b += 'Propose exactement ' + nb + ' textes d’ambiance qui tiennent chacun sur ' + W.flen + ' ligne' + (W.flen === '1' ? '' : 's') + ' AU MAXIMUM, soit au plus ' + Math.floor(cpl * Number(W.flen) * 0.95) + ' caractères (une ligne ≈ ' + cpl + ' caractères). ' +
       'C’est un maximum, pas une longueur à remplir : varie les longueurs, et ose parfois des textes très courts et percutants (1 à 3 mots).';
     if (!around || TMTon.lire()) b += '\n' + TMTon.consigne(one ? 1 : nb);   // point 713
     if (ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
     if (W.lockF.length) b += '\nTextes que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockF.join(' | ');
-    b += '\nPoint 147 : chaque texte s’appuie sur un élément CONCRET de cette carte (un effet, une ressource, une tuile, l’illustration ou le titre), aucun texte passe-partout ; des textes très différents (élément choisi, construction' + (TMTon.lire() ? '' : ', ton') + ').';
-    if (!around) b += '\n"angle" = l’élément de la carte auquel le texte se rattache, en 2 à 5 mots (ex. « les trois Cités », « −2 énergie »).';
+    b += '\n' + REGLE_AMBIANCE + 'Aucun texte passe-partout ; des textes très différents (situation choisie, construction' + (TMTon.lire() ? '' : ', ton') + ').';
+    if (!around) b += '\n"angle" = la petite histoire racontée, en 2 à 5 mots (ex. « le conseil municipal », « le facteur perdu »).';
     var seenF = dejaVus('f'); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
     b += '\n"effectIdeas" : ' + (ct.description || ct.effects.length ? 'laisse la liste vide.' : '3 pistes d’effets courtes qui iraient avec ce titre (lexique officiel).');
   } else if (kind === 'c') {
@@ -1019,6 +1028,7 @@ function generate(kind, around, one, encore) {
       var freshF = (o.j.flavors || []).map(function (x) { return { t: ambiancePropre(x.text), tone: x.tone || '', angle: String(x.angle || ''), variant: !!around }; })
         .filter(function (x) { return x.t && !dejaVu(connus, x.t); }).slice(0, around ? NB_VARIANTES : NB_PROPS);
       if (!freshF.length) { renderWritingKeep(); wst(TOUS_VUS, true); return; }
+      var nM = lignesMax(); freshF = freshF.filter(function (x) { return flavorLines(x.t) <= nM; }).concat(freshF.filter(function (x) { return flavorLines(x.t) > nM; }));   // point 733 : trop longs pour la place libre = à la fin
       if (W.flavors.length) W.prevF = W.flavors.slice();   // point 164
       W.flavors = lockedF.concat(freshF); noterVus('f', freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; })); annoncer('f', freshF, W.hint.f, around ? 'variantes de « ' + around.t + ' »' : '');
     } else W.check = { ok: !!o.j.ok, comment: String(o.j.comment || '') };
@@ -1077,9 +1087,9 @@ function askConsigne(k, ct, txt, lv, nb, rates) {
   var pouces = TMPouces.consigne([k]); if (pouces) b += '\n' + pouces;
   b += '\nDéjà proposés (refusés par l’auteur) : n’en reprends aucun, sauf si la consigne demande de repartir de l’un d’eux : ' + dejaVus(k).concat(rates).join(k === 't' ? ' ; ' : ' | ');
   if (k === 't') b += '\n' + regleAmbiance(ct);
-  if (k === 'f') b += '\n' + TMTon.consigne(nb);
+  if (k === 'f') b += '\n' + REGLE_AMBIANCE + '\n' + TMTon.consigne(nb) + (lv ? '' : '\n' + placeTexte());
   if (k === 'f' && ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
-  return b + (k === 't' ? '\n"idea" et "angle" = chaînes vides.' : '\n"angle" = l’élément de la carte auquel le texte se rattache, en 2 à 5 mots. "effectIdeas" : laisse la liste vide.');
+  return b + (k === 't' ? '\n"idea" et "angle" = chaînes vides.' : '\n"angle" = la petite histoire racontée, en 2 à 5 mots. "effectIdeas" : laisse la liste vide.');
 }
 // Les propositions affichées restent jusqu'à l'arrivée des nouvelles. Un nombre de lignes demandé est vérifié sur la carte ; s'il manque
 // des textes à la bonne longueur, le site redemande tout seul (3 demandes au plus).
@@ -1945,13 +1955,12 @@ function iconicRule(nb, sansMelange) {
     (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
       : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +
     'Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
-    // Point 122 : le décor et la palette suivent le sujet (ex. du bétail = une vache dans un pré sur Terre).
-    'Le DÉCOR et la PALETTE suivent le sujet de la carte (Terre, campagne, mer, ville, intérieur, espace, lune…) : la planète Mars et ses tons rouille seulement si le sujet l’appelle. ' +
+    IMAGE_UNIVERS +   // point 729 (remplace le 122 : le décor ne suivait que le sujet)
     REF_RULE_FR + ' ';
 }
 // Idées ET styles libres (E2, E3). garder = scènes déjà trouvées, à redessiner dans d'autres styles.
 var STYLE_LIBRE = '"style" = le nom du style en français (2 à 5 mots). "styleConsigne" = la consigne de style EN ANGLAIS pour le générateur d’images (15 à 35 mots : technique, matière, trait, lumière, palette). ' +
-  'Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). ' +
+  STYLES_ADULTES + 'Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). ' +
   'Jamais le nom d’un artiste, d’un studio, d’une marque ou d’une œuvre dans la consigne de style. ';
 function ideesStyles(ct, nb, idees, styles, garder, consigne) {
   var dejI = (idees || []).filter(Boolean).slice(-16), dejS = (styles || []).filter(Boolean).slice(-24);
@@ -2107,7 +2116,7 @@ function centrerApres(it, l, lumAuto) {
     if (!s) return;
     it.sujet = s;
     var id = Object.keys(aLayers).filter(function (k) { return aLayers[k] === l || (l._atlId && aLayers[k] && aLayers[k]._atlId === l._atlId); })[0], q = id && aLayers[id];
-    if (!q || [q.x, q.y, q.width, q.height].join() !== av) return;
+    if (!q || q._verrou || [q.x, q.y, q.width, q.height].join() !== av) return;
     q._sujet = s;
     // La lumière n'est recalculée que si c'est encore celle du réglage automatique.
     if (TMFinitions.cadrer(q, true)) { if (lumAuto && JSON.stringify(q._lum || 0) === lum0) TMFinitions.reglageAuto(q); drawProject(); saveToHistory(); }
@@ -2317,7 +2326,7 @@ var RAPIDE = {
   cle: function (k) { return !!lsGet(k === 'i' ? LS_OAI : S().lsKey); },
   message: function () { return _wst; },
   consigne: function (k, v) { if (v !== undefined) W.cons[k] = v; return W.cons[k]; }, exemple: function (k) { return CONSIGNE_EX[k]; },   // point 297
-  regenerer: regenerer, precedentes: precedentes, revoir: revoirAvant, lignesVoulues: lignesVoulues, tientLignes: tientLignes, longueurRegle: longueurRegle,
+  placeAmbiance: placeAmbiance, placeTexte: placeTexte, regenerer: regenerer, precedentes: precedentes, revoir: revoirAvant, lignesVoulues: lignesVoulues, tientLignes: tientLignes, longueurRegle: longueurRegle,
   styleName: styleName, lignes: flavorLines, titreTient: function (t) { return /native/.test(fitLabel(t)); },
   idee: function (v) { if (v === undefined) return ideeAuteur(); W.hint = { t: v, f: '', i: '' }; saveW(); return v; }
 };

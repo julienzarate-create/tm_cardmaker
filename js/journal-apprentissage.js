@@ -181,7 +181,7 @@
     var o = { icones: {}, moins: {}, boites: 0, fleches: 0 };
     d.calques.forEach(function (c) {
       if (c.genre === 'production') o.boites++;
-      if (c.cle === 'misc/arrow') o.fleches++;
+      if (c.cle === 'misc/arrow' || c.cle === 'misc/arrow_black') o.fleches++;
       if (!c.cle || c.prerequis || c.pv || /^(templates|requisites|VPs|expansions?|icons_extensions|parties)$/.test(c.genre) || (c.genre === 'tags' && c.y < 200) || (c.genre === 'misc' && c.cle !== 'misc/megacredit')) return;
       var q = Number(c.quantite) || 1; o.icones[c.cle] = (o.icones[c.cle] || 0) + q; if (c.moins) o.moins[c.cle] = (o.moins[c.cle] || 0) + q;
     });

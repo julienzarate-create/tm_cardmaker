@@ -1,0 +1,51 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "carte": [
+   "research_phase",
+   "card X max 2 1",
+   "steel",
+   "titanium",
+   "megacredit",
+   "microbe"
+  ],
+  "differents": [
+   "resources/steel arrow misc/megacredit",
+   "resources/titanium arrow misc/megacredit"
+  ],
+  "groupe": [
+   "resources/steel / resources/titanium arrow misc/megacredit"
+  ],
+  "jetons": [
+   [
+    "card x=X max 2 dit"
+   ],
+   [
+    "card x=X max 3 dit"
+   ],
+   [
+    "card x=X max 2 dit"
+   ],
+   [
+    "card x=X max 5"
+   ],
+   [
+    "card x=X max 2 dit"
+   ],
+   [
+    "card x=X"
+   ],
+   [
+    "card 3"
+   ],
+   [
+    "card x=X max 2 dit",
+    "/",
+    "plant 1"
+   ]
+  ],
+  "trois": [
+   "resources/steel / resources/titanium / resources/heat arrow misc/megacredit"
+  ]
+ }
+}

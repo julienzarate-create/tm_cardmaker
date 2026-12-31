@@ -1,0 +1,21 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "annulerUnSeulPas": true,
+  "prix": {
+   "arrete": true,
+   "clic": 1,
+   "defile": true
+  },
+  "prixEquilibrage": {
+   "arrete": true,
+   "clic": 1,
+   "defile": true
+  },
+  "titre": {
+   "arrete": true,
+   "clic": 6,
+   "defile": true
+  }
+ }
+}

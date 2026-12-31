@@ -1,0 +1,26 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "boutons": [
+   null,
+   "misc : Bandeau Action",
+   "custom_assets : 19 cases, Forêt au centre",
+   "custom_assets : 19 cases, Cité au centre"
+  ],
+  "sansEffet": true,
+  "tailles": [
+   [
+    145,
+    31
+   ],
+   [
+    180,
+    167
+   ],
+   [
+    180,
+    167
+   ]
+  ]
+ }
+}

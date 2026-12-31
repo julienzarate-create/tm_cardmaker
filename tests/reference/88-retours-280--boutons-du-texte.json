@@ -153,7 +153,7 @@
     "Aligné à droite"
    ],
    "centrer": {
-    "text": "cadre x"
+    "libre": "cadre x"
    },
    "defaut": 28,
    "moins": 23,
@@ -169,18 +169,18 @@
    ],
    "police": [
     {
-     "text": "cadre filename font"
+     "libre": "cadre filename font role"
     },
     "times"
    ],
    "right": [
     {
-     "text": "justify x"
+     "libre": "justify x"
     },
     true
    ]
   },
-  "policeAilleurs": false,
+  "policeAilleurs": true,
   "titre": {
    "boutons": [
     "−",

@@ -8,7 +8,7 @@
      "_appliedPreset": null,
      "_ar": 4.030534351145038,
      "_auto": false,
-     "_rowA": "umxj3ekikpykbl",
+     "_rowA": "umxj3eklvpykbl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16,7 +16,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekikpykbl",
+      "k": "umxj3eklvpykbl",
       "s": "L"
      },
      "height": 59,
@@ -65,7 +65,7 @@
      "_appliedPreset": null,
      "_ar": 4.030534351145038,
      "_auto": false,
-     "_rowA": "umxj3ekj5i7vbx",
+     "_rowA": "umxj3ekmgi7vbx",
      "_sm": {
       "g": "",
       "n": 1,
@@ -73,7 +73,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekj5i7vbx",
+      "k": "umxj3ekmgi7vbx",
       "s": "R"
      },
      "height": 59,
@@ -319,7 +319,7 @@
      "_appliedPreset": null,
      "_ar": 4.030534351145038,
      "_auto": false,
-     "_rowA": "umxj3ekjq18etr",
+     "_rowA": "umxj3ekn118etr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -327,7 +327,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekjq18etr",
+      "k": "umxj3ekn118etr",
       "s": "L"
      },
      "height": 54,
@@ -376,7 +376,7 @@
      "_appliedPreset": null,
      "_ar": 4.030534351145038,
      "_auto": false,
-     "_rowA": "umxj3ekkbuefgc",
+     "_rowA": "umxj3eknmuefgc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -384,7 +384,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekkbuefgc",
+      "k": "umxj3eknmuefgc",
       "s": "R"
      },
      "height": 59,
@@ -820,6 +820,797 @@
      "zeros": []
     },
     "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
+  "misc/action_banner": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": false,
+     "_rowA": "umxj3ejh1p3j4l",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ejh1p3j4l",
+      "s": "L"
+     },
+     "height": 42,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 197,
+     "x": 213,
+     "y": 307
+    },
+    "description": "",
+    "effets": [
+     "(Action : Piochez 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 7.6,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": false,
+     "_rowA": "umxj3ejhmu7ymp",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ejhmu7ymp",
+      "s": "R"
+     },
+     "height": 39,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 183,
+     "x": 420,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": true,
+     "_ax": 292,
+     "_ay": 733,
+     "_defH": 43,
+     "_defW": 199,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 43,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 245,
+     "x": 292,
+     "y": 733
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": true,
+     "_ax": 220,
+     "_ay": 697,
+     "_defH": 43,
+     "_defW": 199,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 201,
+     "height": 43,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 201,
+     "x": 220,
+     "y": 697
+    },
+    "description": "(Gagnez 1 acier.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": true,
+     "_ax": 327,
+     "_ay": 718,
+     "_defH": 43,
+     "_defW": 199,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 201,
+     "height": 43,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 201,
+     "x": 327,
+     "y": 718
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": true,
+     "_ax": 314,
+     "_ay": 679,
+     "_defH": 43,
+     "_defW": 199,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 43,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 201,
+     "x": 314,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": false,
+     "_rowA": "umxj3eji7egiy2",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eji7egiy2",
+      "s": "L"
+     },
+     "height": 39,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 183,
+     "x": 266,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": false,
+     "_rowA": "umxj3ejis5ihp6",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ejis5ihp6",
+      "s": "R"
+     },
+     "height": 42,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 197,
+     "x": 379,
+     "y": 306
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": true,
+     "_ax": 314,
+     "_ay": 679,
+     "_defH": 43,
+     "_defW": 199,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "height": 43,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 201,
+     "x": 314,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": false,
+     "_defH": 43,
+     "_defW": 199,
+     "_hz": "body",
+     "_hzo": 10,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 43,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 201,
+     "x": 463,
+     "y": 571
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": true,
+     "_ax": 292,
+     "_ay": 679,
+     "_defH": 43,
+     "_defW": 199,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 43,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 245,
+     "x": 292,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_auto": false,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpSig": "1_for",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 24,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 112,
+     "x": 634,
+     "y": 933
+    },
+    "description": "(1 PV par bandeau Action en votre possession.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par bandeau Action en votre possession",
+      "perUnit": 5,
+      "unit": "action_banner",
+      "vp": true,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 14.25,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 50,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 234,
+     "x": 116,
+     "y": 97
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "height": 50,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 234,
+     "x": 137,
+     "y": 97
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_ax": 295,
+     "_ay": 821,
+     "_defH": 50,
+     "_defW": 234,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 234,
+     "height": 50,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 234,
+     "x": 295,
+     "y": 821
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.68,
+     "_ax": 285,
+     "_ay": 647,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 50,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 285,
+     "x": 260,
+     "y": 647
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": null,
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 9,
     "prerequisTexte": null
    }
   },
@@ -2830,7 +3621,7 @@
      "_appliedPreset": null,
      "_ar": 4.133333333333334,
      "_auto": false,
-     "_rowA": "umxj3ek2fz9z4f",
+     "_rowA": "umxj3ek5qz9z4f",
      "_top": true,
      "height": 39,
      "name": "",
@@ -2880,7 +3671,7 @@
      "_appliedPreset": null,
      "_ar": 4.133333333333334,
      "_auto": false,
-     "_rowA": "umxj3ek30ph2n8",
+     "_rowA": "umxj3ek6bph2n8",
      "_top": true,
      "height": 39,
      "name": "",
@@ -3115,7 +3906,7 @@
      "_appliedPreset": null,
      "_ar": 4.133333333333334,
      "_auto": false,
-     "_rowA": "umxj3ek37tdnmq",
+     "_rowA": "umxj3ek6itdnmq",
      "_top": true,
      "height": 39,
      "name": "",
@@ -3163,7 +3954,7 @@
      "_appliedPreset": null,
      "_ar": 4.133333333333334,
      "_auto": false,
-     "_rowA": "umxj3ek3sb47sk",
+     "_rowA": "umxj3ek73b47sk",
      "_top": true,
      "height": 39,
      "name": "",
@@ -4232,7 +5023,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3els2r4prl",
+     "_rowA": "umxj3elvdr4prl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4240,7 +5031,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3els2r4prl",
+      "k": "umxj3elvdr4prl",
       "s": "L"
      },
      "height": 78,
@@ -4289,7 +5080,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elsnon2fb",
+     "_rowA": "umxj3elvyon2fb",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4297,7 +5088,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elsnon2fb",
+      "k": "umxj3elvyon2fb",
       "s": "R"
      },
      "height": 72,
@@ -4569,7 +5360,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elt89u808",
+     "_rowA": "umxj3elwj9u808",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4577,7 +5368,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elt89u808",
+      "k": "umxj3elwj9u808",
       "s": "L"
      },
      "height": 78,
@@ -4626,7 +5417,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elttsweih",
+     "_rowA": "umxj3elx4sweih",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4634,7 +5425,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elttsweih",
+      "k": "umxj3elx4sweih",
       "s": "R"
      },
      "height": 78,
@@ -5118,7 +5909,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elm8ahziu",
+     "_rowA": "umxj3elpjahziu",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5126,7 +5917,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elm8ahziu",
+      "k": "umxj3elpjahziu",
       "s": "L"
      },
      "height": 78,
@@ -5175,7 +5966,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elmtoxm7a",
+     "_rowA": "umxj3elq4oxm7a",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5183,7 +5974,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elmtoxm7a",
+      "k": "umxj3elq4oxm7a",
       "s": "R"
      },
      "height": 72,
@@ -5455,7 +6246,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elnefch09",
+     "_rowA": "umxj3elqpfch09",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5463,7 +6254,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elnefch09",
+      "k": "umxj3elqpfch09",
       "s": "L"
      },
      "height": 78,
@@ -5512,7 +6303,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elnzcr1cn",
+     "_rowA": "umxj3elracr1cn",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5520,7 +6311,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elnzcr1cn",
+      "k": "umxj3elracr1cn",
       "s": "R"
      },
      "height": 78,
@@ -6004,7 +6795,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elxwvppkb",
+     "_rowA": "umxj3em17vppkb",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6012,7 +6803,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elxwvppkb",
+      "k": "umxj3em17vppkb",
       "s": "L"
      },
      "height": 78,
@@ -6061,7 +6852,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elyh5tvub",
+     "_rowA": "umxj3em1s5tvub",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6069,7 +6860,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elyh5tvub",
+      "k": "umxj3em1s5tvub",
       "s": "R"
      },
      "height": 72,
@@ -6341,7 +7132,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elz2l6ey2",
+     "_rowA": "umxj3em2dl6ey2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6349,7 +7140,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elz2l6ey2",
+      "k": "umxj3em2dl6ey2",
       "s": "L"
      },
      "height": 78,
@@ -6398,7 +7189,7 @@
      "_appliedPreset": null,
      "_ar": 0.7870967741935484,
      "_auto": false,
-     "_rowA": "umxj3elznilalx",
+     "_rowA": "umxj3em2yilalx",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6406,7 +7197,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elznilalx",
+      "k": "umxj3em2yilalx",
       "s": "R"
      },
      "height": 78,
@@ -7774,7 +8565,7 @@
      "_appliedPreset": null,
      "_ar": 1.3264248704663213,
      "_auto": false,
-     "_rowA": "umxj3el4ceo4r2",
+     "_rowA": "umxj3el7neo4r2",
      "_top": true,
      "height": 47,
      "name": "",
@@ -7822,7 +8613,7 @@
      "_appliedPreset": null,
      "_ar": 1.3264248704663213,
      "_auto": false,
-     "_rowA": "umxj3el4xl83j7",
+     "_rowA": "umxj3el88l83j7",
      "_top": true,
      "height": 44,
      "name": "",
@@ -8063,7 +8854,7 @@
      "_appliedPreset": null,
      "_ar": 1.3264248704663213,
      "_auto": false,
-     "_rowA": "umxj3el542i52j",
+     "_rowA": "umxj3el8f2i52j",
      "_top": true,
      "height": 44,
      "name": "",
@@ -8111,7 +8902,7 @@
      "_appliedPreset": null,
      "_ar": 1.3264248704663213,
      "_auto": false,
-     "_rowA": "umxj3el5p524dj",
+     "_rowA": "umxj3el90524dj",
      "_top": true,
      "height": 47,
      "name": "",
@@ -8530,7 +9321,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3embwogvvz",
+     "_rowA": "umxj3emf7ogvvz",
      "_top": true,
      "height": 54,
      "name": "",
@@ -8578,7 +9369,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3emchxhx2g",
+     "_rowA": "umxj3emfsxhx2g",
      "_top": true,
      "height": 50,
      "name": "",
@@ -8819,7 +9610,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3emcomdppb",
+     "_rowA": "umxj3emfzmdppb",
      "_top": true,
      "height": 54,
      "name": "",
@@ -8867,7 +9658,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3emd9kqlob",
+     "_rowA": "umxj3emgkkqlob",
      "_top": true,
      "height": 54,
      "name": "",
@@ -11455,627 +12246,6 @@
     "prerequisTexte": null
    }
   },
-  "misc/effect": {
-   "actionCout": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 112,
-     "y": 275
-    },
-    "description": "",
-    "effets": [
-     "(Action : Piochez 1 carte.)"
-    ],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": 2,
-      "keys": [
-       "card"
-      ],
-      "kind": "action",
-      "label": "action : 1 carte",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 7.6,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "actionGain": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 392,
-     "y": 275
-    },
-    "description": "",
-    "effets": [
-     "(Action : Dépensez 1 M€.)"
-    ],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": -1,
-      "keys": [],
-      "kind": "action",
-      "label": "action : 1 M€ → ",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "adversaire": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 240,
-     "y": 545
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   },
-   "apresRessource": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 240,
-     "y": 545
-    },
-    "description": "(Gagnez 1 acier.)",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [
-      [
-       "steel",
-       1,
-       "1 acier"
-      ]
-     ],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 2,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": null
-   },
-   "apresTuile": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 240,
-     "y": 545
-    },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [
-      [
-       "city",
-       1,
-       "1 tuile Cité"
-      ],
-      [
-       "plants",
-       1,
-       "1 plante"
-      ]
-     ],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 17.45625,
-     "zeros": []
-    },
-    "nbCalques": 12,
-    "prerequisTexte": null
-   },
-   "corps": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 240,
-     "y": 545
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   },
-   "effetDeclencheur": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 163,
-     "y": 275
-    },
-    "description": "",
-    "effets": [
-     "(Effet : Gagnez 1 M€.)"
-    ],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": 1,
-      "keys": [
-       "megacredits"
-      ],
-      "kind": "effect",
-      "label": "effet : 1 M€",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 3.8,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "effetGain": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 357,
-     "y": 309
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": 0,
-      "keys": [],
-      "kind": "effect",
-      "label": "effet : ",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "fois3": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 240,
-     "y": 545
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   },
-   "horizontale": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 80,
-     "y": 300
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 8,
-    "prerequisTexte": null
-   },
-   "negatif": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 240,
-     "y": 545
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   },
-   "pastillePV": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "_ax": 450,
-     "_ay": 928,
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 450,
-     "y": 928
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 5,
-     "zeros": []
-    },
-    "nbCalques": 12,
-    "prerequisTexte": null
-   },
-   "prerequisMax": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 60,
-     "y": 104
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "max",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": "max"
-   },
-   "prerequisMin": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 81,
-     "y": 104
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": ""
-   },
-   "production": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "_ax": 249,
-     "_ay": 819,
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 249,
-     "y": 819
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": null
-   },
-   "productionBaisse": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "_ax": 239,
-     "_ay": 661,
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 239,
-     "y": 661
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 11,
-    "prerequisTexte": null
-   },
-   "x": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "height": 36,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 240,
-     "y": 545
-    },
-    "description": "",
-    "effets": [],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": null,
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 0,
-     "zeros": []
-    },
-    "nbCalques": 10,
-    "prerequisTexte": null
-   }
-  },
   "misc/effet_papillon": {
    "actionCout": {
     "badges": [],
@@ -12806,7 +12976,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": false,
-     "_rowA": "umxj3ejsij2x9r",
+     "_rowA": "umxj3ejvtj2x9r",
      "_top": true,
      "height": 25,
      "name": "",
@@ -12853,7 +13023,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": false,
-     "_rowA": "umxj3ejt39i9mm",
+     "_rowA": "umxj3ejwe9i9mm",
      "_top": true,
      "height": 23,
      "name": "",
@@ -13057,7 +13227,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": false,
-     "_rowA": "umxj3ejtaejemg",
+     "_rowA": "umxj3ejwlejemg",
      "_top": true,
      "height": 23,
      "name": "",
@@ -13104,7 +13274,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": false,
-     "_rowA": "umxj3ejtv0g3wz",
+     "_rowA": "umxj3ejx60g3wz",
      "_top": true,
      "height": 25,
      "name": "",
@@ -13458,7 +13628,7 @@
      "_appliedPreset": null,
      "_ar": 1.639344262295082,
      "_auto": false,
-     "_rowA": "umxj3el8ta624t",
+     "_rowA": "umxj3elc4a624t",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13466,7 +13636,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el8ta624t",
+      "k": "umxj3elc4a624t",
       "s": "L"
      },
      "height": 47,
@@ -13515,7 +13685,7 @@
      "_appliedPreset": null,
      "_ar": 1.639344262295082,
      "_auto": false,
-     "_rowA": "umxj3el9ek6i0s",
+     "_rowA": "umxj3elcpk6i0s",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13523,7 +13693,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el9ek6i0s",
+      "k": "umxj3elcpk6i0s",
       "s": "R"
      },
      "height": 44,
@@ -13767,7 +13937,7 @@
      "_appliedPreset": null,
      "_ar": 1.639344262295082,
      "_auto": false,
-     "_rowA": "umxj3el9zfhf9j",
+     "_rowA": "umxj3eldafhf9j",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13775,7 +13945,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el9zfhf9j",
+      "k": "umxj3eldafhf9j",
       "s": "L"
      },
      "height": 44,
@@ -13824,7 +13994,7 @@
      "_appliedPreset": null,
      "_ar": 1.639344262295082,
      "_auto": false,
-     "_rowA": "umxj3elakz3cpa",
+     "_rowA": "umxj3eldvz3cpa",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13832,7 +14002,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elakz3cpa",
+      "k": "umxj3eldvz3cpa",
       "s": "R"
      },
      "height": 47,
@@ -14249,7 +14419,7 @@
      "_appliedPreset": null,
      "_ar": 1.5,
      "_auto": false,
-     "_rowA": "umxj3em6u57r46",
+     "_rowA": "umxj3ema557r46",
      "_top": true,
      "height": 51,
      "name": "",
@@ -14297,7 +14467,7 @@
      "_appliedPreset": null,
      "_ar": 1.5,
      "_auto": false,
-     "_rowA": "umxj3em7f5iy46",
+     "_rowA": "umxj3emaq5iy46",
      "_top": true,
      "height": 51,
      "name": "",
@@ -14538,7 +14708,7 @@
      "_appliedPreset": null,
      "_ar": 1.5,
      "_auto": false,
-     "_rowA": "umxj3em7mte43p",
+     "_rowA": "umxj3emaxte43p",
      "_top": true,
      "height": 51,
      "name": "",
@@ -14586,7 +14756,7 @@
      "_appliedPreset": null,
      "_ar": 1.5,
      "_auto": false,
-     "_rowA": "umxj3em87yu6gk",
+     "_rowA": "umxj3embiyu6gk",
      "_top": true,
      "height": 51,
      "name": "",
@@ -15001,7 +15171,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3em9d825b3",
+     "_rowA": "umxj3emco825b3",
      "_top": true,
      "height": 90,
      "name": "",
@@ -15049,7 +15219,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3em9ysacnm",
+     "_rowA": "umxj3emd9sacnm",
      "_top": true,
      "height": 90,
      "name": "",
@@ -15290,7 +15460,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3ema5vasqe",
+     "_rowA": "umxj3emdgvasqe",
      "_top": true,
      "height": 90,
      "name": "",
@@ -15338,7 +15508,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3emaqvg8yu",
+     "_rowA": "umxj3eme1vg8yu",
      "_top": true,
      "height": 90,
      "name": "",
@@ -15753,7 +15923,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ekum1yqjz",
+     "_rowA": "umxj3ekxx1yqjz",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15762,7 +15932,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekum1yqjz",
+      "k": "umxj3ekxx1yqjz",
       "s": "L"
      },
      "height": 59,
@@ -15811,7 +15981,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ekv7jkiew",
+     "_rowA": "umxj3ekyijkiew",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15820,7 +15990,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekv7jkiew",
+      "k": "umxj3ekyijkiew",
       "s": "R"
      },
      "height": 55,
@@ -16068,7 +16238,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ekvsm659v",
+     "_rowA": "umxj3ekz3m659v",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16077,7 +16247,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekvsm659v",
+      "k": "umxj3ekz3m659v",
       "s": "L"
      },
      "height": 55,
@@ -16126,7 +16296,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ekwd8zdv3",
+     "_rowA": "umxj3ekzo8zdv3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16135,7 +16305,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekwd8zdv3",
+      "k": "umxj3ekzo8zdv3",
       "s": "R"
      },
      "height": 59,
@@ -16456,7 +16626,7 @@
      "_rx": 57,
      "_ry": 20,
      "_sm": {
-      "g": "pbmxj3eksvmctn",
+      "g": "pbmxj3ekw6mctn",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -16512,7 +16682,7 @@
      "_rx": 101,
      "_ry": 20,
      "_sm": {
-      "g": "pbmxj3ektgs963",
+      "g": "pbmxj3ekwrs963",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -18461,7 +18631,7 @@
      "_appliedPreset": null,
      "_ar": 2.4615384615384617,
      "_auto": false,
-     "_rowA": "umxj3ejng2s4ae",
+     "_rowA": "umxj3ejqr2s4ae",
      "_top": true,
      "height": 79,
      "name": "",
@@ -18511,7 +18681,7 @@
      "_appliedPreset": null,
      "_ar": 2.4615384615384617,
      "_auto": false,
-     "_rowA": "umxj3ejo1tq50r",
+     "_rowA": "umxj3ejrctq50r",
      "_top": true,
      "height": 73,
      "name": "",
@@ -18746,7 +18916,7 @@
      "_appliedPreset": null,
      "_ar": 2.4615384615384617,
      "_auto": false,
-     "_rowA": "umxj3ejo8z8fol",
+     "_rowA": "umxj3ejrjz8fol",
      "_top": true,
      "height": 73,
      "name": "",
@@ -18794,7 +18964,7 @@
      "_appliedPreset": null,
      "_ar": 2.4615384615384617,
      "_auto": false,
-     "_rowA": "umxj3ejotssew8",
+     "_rowA": "umxj3ejs4ssew8",
      "_top": true,
      "height": 79,
      "name": "",
@@ -19203,7 +19373,7 @@
      "_appliedPreset": null,
      "_ar": 4.551724137931035,
      "_auto": false,
-     "_rowA": "umxj3ejpza6zol",
+     "_rowA": "umxj3ejtaa6zol",
      "_top": true,
      "height": 39,
      "name": "",
@@ -19253,7 +19423,7 @@
      "_appliedPreset": null,
      "_ar": 4.551724137931035,
      "_auto": false,
-     "_rowA": "umxj3ejqkhmw9i",
+     "_rowA": "umxj3ejtvhmw9i",
      "_top": true,
      "height": 36,
      "name": "",
@@ -19488,7 +19658,7 @@
      "_appliedPreset": null,
      "_ar": 4.551724137931035,
      "_auto": false,
-     "_rowA": "umxj3ejqru9vwm",
+     "_rowA": "umxj3eju2u9vwm",
      "_top": true,
      "height": 36,
      "name": "",
@@ -19536,7 +19706,7 @@
      "_appliedPreset": null,
      "_ar": 4.551724137931035,
      "_auto": false,
-     "_rowA": "umxj3ejrcww8rm",
+     "_rowA": "umxj3ejunww8rm",
      "_top": true,
      "height": 39,
      "name": "",
@@ -19945,7 +20115,7 @@
      "_appliedPreset": null,
      "_ar": 0.7670454545454546,
      "_auto": false,
-     "_rowA": "umxj3el0gxuvj5",
+     "_rowA": "umxj3el3rxuvj5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19953,7 +20123,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el0gxuvj5",
+      "k": "umxj3el3rxuvj5",
       "s": "L"
      },
      "height": 116,
@@ -20002,7 +20172,7 @@
      "_appliedPreset": null,
      "_ar": 0.7670454545454546,
      "_auto": false,
-     "_rowA": "umxj3el11g4p5y",
+     "_rowA": "umxj3el4cg4p5y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20010,7 +20180,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el11g4p5y",
+      "k": "umxj3el4cg4p5y",
       "s": "R"
      },
      "height": 116,
@@ -20255,7 +20425,7 @@
      "_appliedPreset": null,
      "_ar": 0.7670454545454546,
      "_auto": false,
-     "_rowA": "umxj3el1mcp165",
+     "_rowA": "umxj3el4xcp165",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20263,7 +20433,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el1mcp165",
+      "k": "umxj3el4xcp165",
       "s": "L"
      },
      "height": 116,
@@ -20312,7 +20482,7 @@
      "_appliedPreset": null,
      "_ar": 0.7670454545454546,
      "_auto": false,
-     "_rowA": "umxj3el27kpkw3",
+     "_rowA": "umxj3el5ikpkw3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20320,7 +20490,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el27kpkw3",
+      "k": "umxj3el5ikpkw3",
       "s": "R"
      },
      "height": 116,
@@ -20758,7 +20928,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejwslq7la",
+     "_rowA": "umxj3ek03lq7la",
      "_top": true,
      "height": 39,
      "name": "",
@@ -20806,7 +20976,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejxd8chp5",
+     "_rowA": "umxj3ek0o8chp5",
      "_top": true,
      "height": 36,
      "name": "",
@@ -20857,7 +21027,7 @@
      "_ay": 733,
      "_defH": 39,
      "_defW": 62,
-     "_uid": "umxj3ejvfld5qs",
+     "_uid": "umxj3ejyqld5qs",
      "height": 39,
      "name": "",
      "params": "allimages allpreset",
@@ -20896,7 +21066,7 @@
      "_defH": 39,
      "_defW": 62,
      "_sw": 62,
-     "_uid": "umxj3ejyq8h3lc",
+     "_uid": "umxj3ek218h3lc",
      "height": 39,
      "name": "",
      "params": "allimages allpreset",
@@ -20941,7 +21111,7 @@
      "_defH": 39,
      "_defW": 62,
      "_sw": 62,
-     "_uid": "umxj3ejz4x5e4x",
+     "_uid": "umxj3ek2fx5e4x",
      "height": 39,
      "name": "",
      "params": "allimages allpreset",
@@ -20987,7 +21157,7 @@
      "_ay": 679,
      "_defH": 39,
      "_defW": 62,
-     "_uid": "umxj3ejunnbs5s",
+     "_uid": "umxj3ejxynbs5s",
      "height": 39,
      "name": "",
      "params": "allimages allpreset",
@@ -21022,7 +21192,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejxkdo9g8",
+     "_rowA": "umxj3ek0vdo9g8",
      "_top": true,
      "height": 36,
      "name": "",
@@ -21070,7 +21240,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejy5f257l",
+     "_rowA": "umxj3ek1gf257l",
      "_top": true,
      "height": 39,
      "name": "",
@@ -21119,7 +21289,7 @@
      "_ay": 679,
      "_defH": 39,
      "_defW": 62,
-     "_uid": "umxj3ejuud77vt",
+     "_uid": "umxj3ejy5d77vt",
      "height": 39,
      "name": "",
      "params": "allimages allpreset",
@@ -21194,7 +21364,7 @@
      "_ay": 679,
      "_defH": 39,
      "_defW": 62,
-     "_uid": "umxj3ejv89697y",
+     "_uid": "umxj3ejyj9697y",
      "height": 39,
      "name": "",
      "params": "allimages allpreset",
@@ -21227,7 +21397,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejycxp1p2",
+     "_uid": "umxj3ek1nxp1p2",
      "height": 46,
      "name": "",
      "params": "allimages allpreset",
@@ -21336,7 +21506,7 @@
      "_rx": 16,
      "_ry": 34,
      "_sm": {
-      "g": "pbmxj3ejvmp859",
+      "g": "pbmxj3ejyxp859",
       "n": 1,
       "neg": false,
       "psg": "",
@@ -21380,7 +21550,7 @@
      "_rx": 16,
      "_ry": 34,
      "_sm": {
-      "g": "pbmxj3ejw7jwez",
+      "g": "pbmxj3ejzijwez",
       "n": 1,
       "neg": false,
       "psg": "-",
@@ -21423,7 +21593,7 @@
      "_ay": 679,
      "_defH": 39,
      "_defW": 62,
-     "_uid": "umxj3ejv1h2tt9",
+     "_uid": "umxj3ejych2tt9",
      "height": 39,
      "name": "",
      "params": "allimages allpreset",
@@ -22373,7 +22543,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejjkngkf4",
+     "_rowA": "umxj3ejmvngkf4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22381,7 +22551,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejjkngkf4",
+      "k": "umxj3ejmvngkf4",
       "s": "L"
      },
      "height": 47,
@@ -22430,7 +22600,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejk5zk7re",
+     "_rowA": "umxj3ejngzk7re",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22438,7 +22608,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejk5zk7re",
+      "k": "umxj3ejngzk7re",
       "s": "R"
      },
      "height": 43,
@@ -22682,7 +22852,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejkqfc1pp",
+     "_rowA": "umxj3ejo1fc1pp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22690,7 +22860,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejkqfc1pp",
+      "k": "umxj3ejo1fc1pp",
       "s": "L"
      },
      "height": 43,
@@ -22739,7 +22909,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejlbqw5rq",
+     "_rowA": "umxj3ejomqw5rq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22747,7 +22917,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejlbqw5rq",
+      "k": "umxj3ejomqw5rq",
       "s": "R"
      },
      "height": 47,
@@ -23187,7 +23357,7 @@
      "_appliedPreset": null,
      "_ar": 2.933333333333333,
      "_auto": false,
-     "_rowA": "umxj3ekcqkq2tm",
+     "_rowA": "umxj3ekg1kq2tm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -23195,7 +23365,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekcqkq2tm",
+      "k": "umxj3ekg1kq2tm",
       "s": "L"
      },
      "height": 51,
@@ -23244,7 +23414,7 @@
      "_appliedPreset": null,
      "_ar": 2.933333333333333,
      "_auto": false,
-     "_rowA": "umxj3ekdbawzpi",
+     "_rowA": "umxj3ekgmawzpi",
      "_sm": {
       "g": "",
       "n": 1,
@@ -23252,7 +23422,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekdbawzpi",
+      "k": "umxj3ekgmawzpi",
       "s": "R"
      },
      "height": 51,
@@ -23498,7 +23668,7 @@
      "_appliedPreset": null,
      "_ar": 2.933333333333333,
      "_auto": false,
-     "_rowA": "umxj3ekdwn80ub",
+     "_rowA": "umxj3ekh7n80ub",
      "_sm": {
       "g": "",
       "n": 1,
@@ -23506,7 +23676,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekdwn80ub",
+      "k": "umxj3ekh7n80ub",
       "s": "L"
      },
      "height": 51,
@@ -23555,7 +23725,7 @@
      "_appliedPreset": null,
      "_ar": 2.933333333333333,
      "_auto": false,
-     "_rowA": "umxj3ekeho1nza",
+     "_rowA": "umxj3ekhso1nza",
      "_sm": {
       "g": "",
       "n": 1,
@@ -23563,7 +23733,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekeho1nza",
+      "k": "umxj3ekhso1nza",
       "s": "R"
      },
      "height": 51,
@@ -23987,7 +24157,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3elhr3ptkc",
+     "_rowA": "umxj3ell23ptkc",
      "_top": true,
      "height": 68,
      "name": "",
@@ -24035,7 +24205,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3eliccbq63",
+     "_rowA": "umxj3ellncbq63",
      "_top": true,
      "height": 63,
      "name": "",
@@ -24248,7 +24418,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3elijfvypn",
+     "_rowA": "umxj3ellufvypn",
      "_top": true,
      "height": 68,
      "name": "",
@@ -24296,7 +24466,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": false,
-     "_rowA": "umxj3elj4s0rep",
+     "_rowA": "umxj3elmfs0rep",
      "_top": true,
      "height": 68,
      "name": "",
@@ -24668,7 +24838,7 @@
      "_appliedPreset": null,
      "_ar": 3.0697674418604652,
      "_auto": false,
-     "_rowA": "umxj3ekoeql8no",
+     "_rowA": "umxj3ekrpql8no",
      "_sm": {
       "g": "",
       "n": 1,
@@ -24676,7 +24846,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekoeql8no",
+      "k": "umxj3ekrpql8no",
       "s": "L"
      },
      "height": 70,
@@ -24725,7 +24895,7 @@
      "_appliedPreset": null,
      "_ar": 3.0697674418604652,
      "_auto": false,
-     "_rowA": "umxj3ekozjbuqh",
+     "_rowA": "umxj3eksajbuqh",
      "_sm": {
       "g": "",
       "n": 1,
@@ -24733,7 +24903,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekozjbuqh",
+      "k": "umxj3eksajbuqh",
       "s": "R"
      },
      "height": 64,
@@ -24977,7 +25147,7 @@
      "_appliedPreset": null,
      "_ar": 3.0697674418604652,
      "_auto": false,
-     "_rowA": "umxj3ekpkzvgfu",
+     "_rowA": "umxj3eksvzvgfu",
      "_sm": {
       "g": "",
       "n": 1,
@@ -24985,7 +25155,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekpkzvgfu",
+      "k": "umxj3eksvzvgfu",
       "s": "L"
      },
      "height": 64,
@@ -25034,7 +25204,7 @@
      "_appliedPreset": null,
      "_ar": 3.0697674418604652,
      "_auto": false,
-     "_rowA": "umxj3ekq5zdplu",
+     "_rowA": "umxj3ektgzdplu",
      "_sm": {
       "g": "",
       "n": 1,
@@ -25042,7 +25212,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekq5zdplu",
+      "k": "umxj3ektgzdplu",
       "s": "R"
      },
      "height": 70,
@@ -25459,7 +25629,7 @@
      "_appliedPreset": null,
      "_ar": 0.9090909090909091,
      "_auto": false,
-     "_rowA": "umxj3em4bo548m",
+     "_rowA": "umxj3em7mo548m",
      "_top": true,
      "height": 59,
      "name": "",
@@ -25507,7 +25677,7 @@
      "_appliedPreset": null,
      "_ar": 0.9090909090909091,
      "_auto": false,
-     "_rowA": "umxj3em4wlsbps",
+     "_rowA": "umxj3em87lsbps",
      "_top": true,
      "height": 55,
      "name": "",
@@ -25748,7 +25918,7 @@
      "_appliedPreset": null,
      "_ar": 0.9090909090909091,
      "_auto": false,
-     "_rowA": "umxj3em5349s5y",
+     "_rowA": "umxj3em8e49s5y",
      "_top": true,
      "height": 59,
      "name": "",
@@ -25796,7 +25966,7 @@
      "_appliedPreset": null,
      "_ar": 0.9090909090909091,
      "_auto": false,
-     "_rowA": "umxj3em5ohzmli",
+     "_rowA": "umxj3em8zhzmli",
      "_top": true,
      "height": 59,
      "name": "",
@@ -26215,7 +26385,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek6w1sei1",
+     "_rowA": "umxj3eka71sei1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -26223,7 +26393,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek6w1sei1",
+      "k": "umxj3eka71sei1",
       "s": "L"
      },
      "height": 70,
@@ -26272,7 +26442,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek7hc7ogz",
+     "_rowA": "umxj3ekasc7ogz",
      "_sm": {
       "g": "",
       "n": 1,
@@ -26280,7 +26450,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek7hc7ogz",
+      "k": "umxj3ekasc7ogz",
       "s": "R"
      },
      "height": 70,
@@ -26526,7 +26696,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek82gjix0",
+     "_rowA": "umxj3ekbdgjix0",
      "_sm": {
       "g": "",
       "n": 1,
@@ -26534,7 +26704,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek82gjix0",
+      "k": "umxj3ekbdgjix0",
       "s": "L"
      },
      "height": 70,
@@ -26583,7 +26753,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek8nrl6no",
+     "_rowA": "umxj3ekbyrl6no",
      "_sm": {
       "g": "",
       "n": 1,
@@ -26591,7 +26761,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek8nrl6no",
+      "k": "umxj3ekbyrl6no",
       "s": "R"
      },
      "height": 70,
@@ -27015,7 +27185,7 @@
      "_appliedPreset": null,
      "_ar": 3.8012048192771086,
      "_auto": false,
-     "_rowA": "umxj3ejzwxaltp",
+     "_rowA": "umxj3ek37xaltp",
      "_top": true,
      "height": 61,
      "name": "",
@@ -27063,7 +27233,7 @@
      "_appliedPreset": null,
      "_ar": 3.8012048192771086,
      "_auto": false,
-     "_rowA": "umxj3ek0h0wv4p",
+     "_rowA": "umxj3ek3s0wv4p",
      "_top": true,
      "height": 56,
      "name": "",
@@ -27304,7 +27474,7 @@
      "_appliedPreset": null,
      "_ar": 3.8012048192771086,
      "_auto": false,
-     "_rowA": "umxj3ek0o96r1o",
+     "_rowA": "umxj3ek3z96r1o",
      "_top": true,
      "height": 56,
      "name": "",
@@ -27352,7 +27522,7 @@
      "_appliedPreset": null,
      "_ar": 3.8012048192771086,
      "_auto": false,
-     "_rowA": "umxj3ek19jh7fb",
+     "_rowA": "umxj3ek4kjh7fb",
      "_top": true,
      "height": 61,
      "name": "",
@@ -27765,7 +27935,7 @@
      "_appliedPreset": null,
      "_ar": 1.2,
      "_auto": false,
-     "_rowA": "umxj3em1sfqvoq",
+     "_rowA": "umxj3em53fqvoq",
      "_top": true,
      "height": 68,
      "name": "",
@@ -27813,7 +27983,7 @@
      "_appliedPreset": null,
      "_ar": 1.2,
      "_auto": false,
-     "_rowA": "umxj3em2d1vztc",
+     "_rowA": "umxj3em5o1vztc",
      "_top": true,
      "height": 68,
      "name": "",
@@ -28050,7 +28220,7 @@
      "_appliedPreset": null,
      "_ar": 1.2,
      "_auto": false,
-     "_rowA": "umxj3em2ktt6kf",
+     "_rowA": "umxj3em5vtt6kf",
      "_top": true,
      "height": 68,
      "name": "",
@@ -28098,7 +28268,7 @@
      "_appliedPreset": null,
      "_ar": 1.2,
      "_auto": false,
-     "_rowA": "umxj3em3586w6z",
+     "_rowA": "umxj3em6g86w6z",
      "_top": true,
      "height": 68,
      "name": "",

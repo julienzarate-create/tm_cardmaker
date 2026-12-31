@@ -1,0 +1,30 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avis": [
+   true,
+   false
+  ],
+  "charge": {
+   "lignes": 1,
+   "phrase": "PLACE LIBRE pour l’ambiance sur cette carte, mesurée par le site : 1 ligne AU MAXIMUM, soit 47 caractères au plus, espaces compris (la carte est chargée : phrase très courte)."
+  },
+  "generateur": [
+   true,
+   true
+  ],
+  "idees": [
+   false,
+   true
+  ],
+  "moyen": {
+   "lignes": 2,
+   "phrase": "PLACE LIBRE pour l’ambiance sur cette carte, mesurée par le site : 2 lignes AU MAXIMUM, soit 95 caractères au plus, espaces compris. C’est un maximum : une seule ligne percutante est souvent meilleure."
+  },
+  "peu": {
+   "lignes": 3,
+   "phrase": "PLACE LIBRE pour l’ambiance sur cette carte, mesurée par le site : 3 lignes AU MAXIMUM, soit 143 caractères au plus, espaces compris. C’est un maximum, pas une longueur à remplir : la plupart des bons textes tiennent sur une ou deux lignes."
+  },
+  "plusDeMarsInterdit": false
+ }
+}

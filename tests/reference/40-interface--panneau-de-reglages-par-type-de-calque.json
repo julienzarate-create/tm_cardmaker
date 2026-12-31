@@ -127,6 +127,12 @@
     ""
    ],
    [
+    "inputfont",
+    "Police",
+    "Prototype",
+    "Prototype (d’origine) | Palatino | Times New Roman | Gras sans empattement (texte officiel) | Ajouter une police…"
+   ],
+   [
     "inputcolor",
     "Couleur",
     "#000000",
@@ -163,6 +169,12 @@
     "Contenu",
     "Description de carte (effet immédiat éventuel).",
     ""
+   ],
+   [
+    "inputfont",
+    "Police",
+    "Pagella",
+    "Prototype | Palatino (d’origine) | Times New Roman | Gras sans empattement (texte officiel) | Ajouter une police…"
    ],
    [
     "inputcolor",
@@ -384,7 +396,7 @@
     "inputfont",
     "Police",
     "RobotoCondensed",
-    "Prototype | Palatino | Times New Roman | Gras sans empattement (texte officiel)"
+    "Prototype | Palatino | Times New Roman | Gras sans empattement (texte officiel) (d’origine) | Ajouter une police…"
    ],
    [
     "inputcolor",

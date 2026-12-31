@@ -174,6 +174,8 @@ function drawProject() {
   if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawZones) { try { TMErgo.drawZones(ctx); } catch (e) { console.warn("[TM]", e); } }
   // Points 128 et 138 : pastille dpi de l'illustration, zone du dessin allumée pendant le glisser d'une image.
   if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawArtInfo) { try { TMErgo.drawArtInfo(ctx); } catch (e) { console.warn("[TM]", e); } }
+  // Point 738 : cadenas d'un élément verrouillé (1 seconde, ou au survol).
+  if (!window.TM_CLEAN && window.TMErgo && TMErgo.dessinerVerrou) { try { TMErgo.dessinerVerrou(ctx); } catch (e) { console.warn("[TM]", e); } }
   // Dessiner le contour de sélection sur l'élément sélectionné
   if (!window.TM_CLEAN && selectedLayerId && aLayers[selectedLayerId]) {
     var selLayer = aLayers[selectedLayerId];
@@ -218,7 +220,9 @@ function drawProject() {
       ctx.restore();
 
       // Dessiner les poignées de redimensionnement aux 4 coins (blocs, et encadrés de texte : session 2, point 1)
-      if (selLayer.type !== "line" && (selLayer.type !== "text" || (window.TMErgo && TMErgo.textHasHandles(selLayer)))) {
+      var _vis = window.TMErgo && TMErgo.imageVisible ? TMErgo.imageVisible(selLayer) : null;   // point 739 : aux coins de la partie visible de l'image
+      if (_vis) { sx = _vis.x; sy = _vis.y; sw = _vis.w; sh = _vis.h; }
+      if (!selLayer._verrou && selLayer.type !== "line" && (selLayer.type !== "text" || (window.TMErgo && TMErgo.textHasHandles(selLayer)))) {
         var hx = [sx - 4, sx + sw + 4 - HANDLE_SIZE];
         var hy = [sy - 4, sy + sh + 4 - HANDLE_SIZE];
         ctx.save();

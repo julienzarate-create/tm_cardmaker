@@ -33,7 +33,7 @@ module.exports = [
   { nom: 'tirage-des-styles', noeud: async page => page.evaluate(() => {
     const S = TMAssist.img.STYLES, sortis = {}, out = {}; let doublon = 0;
     for (let i = 0; i < 100; i++) { const t = TMPouces.tirage(4, 'x'), l = [].concat(...t.lots).map(s => s[2]); if (new Set(l).size !== 12) doublon++; l.forEach(x => { sortis[x] = 1; }); t.lire('S' + (1 + i % 12), ''); }
-    out.doublons = doublon; out.sortis = Object.keys(sortis).length === S.length; const s = S[5]; TMPouces.poser(TMPouces.image('un phare', s[0]), 1, 'y');
+    out.doublons = doublon; out.sortis = Object.keys(sortis).length === S.filter(TMPouces.auHasard).length; const s = S[5]; TMPouces.poser(TMPouces.image('un phare', s[0]), 1, 'y');
     out.aime = TMPouces.tirage(4, 'y').lots[0].every(x => x[5] === s[5]); TMPouces.poser(TMPouces.image('un phare', s[0]), -1, 'y'); out.refuse = [...Array(60)].every(() => ![].concat(...TMPouces.tirage(4, 'y').lots).includes(s));
     out.libre = TMPouces.tirage(1, 'z').lire('Papier découpé', 'cut paper'); return out;
   }) },

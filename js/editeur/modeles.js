@@ -248,7 +248,7 @@ function applyTemplateLocks(templateName, keepUser) {
     var lid = layerDivs[i].id;
     var lyr = aLayers[lid];
     if (!lyr) continue;
-    if (lid === "dragdropdiv0") continue; // Base toujours libre
+    if (lid === "dragdropdiv0" || lyr._verrou) continue; // Base toujours libre ; point 738 : verrou posé par l'utilisateur gardé
     if (keepUser) {
       // Changement de modèle : seuls le cadre du modèle (verrouillé) et ses textes à déverrouiller changent ;
       // les icônes et textes ajoutés gardent leur état (session 2, point 50).

@@ -1,7 +1,10 @@
 {
  "erreursJs": [],
  "resultat": {
-  "cout": "absente",
+  "cout": {
+   "boutons": [],
+   "sousLesAvis": true
+  },
   "description": {
    "avant": {
     "aligne": "left",

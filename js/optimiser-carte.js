@@ -105,6 +105,7 @@
     // L'image elle-même (JPEG), pas une copie : « Mes cartes » la garde une seule fois, sans la regonfler en PNG.
     var idN = TMImport.placeArt(im, tpl, it.nom || 'illustration générée', 'entiere'), l = idN && aLayers[idN];
     if (!l) return null;
+    if (it.posee) { Object.keys(it.posee).forEach(function (k) { l[k] = JSON.parse(JSON.stringify(it.posee[k])); }); return l; }   // point 732 : telle qu'il l'avait laissée
     if (it.fr) l._artIdea = it.fr;
     if (it.prompt) l._artPrompt = it.prompt;
     if (it.style && it.style.nom && !it.conservee) l._artStyle = it.style.nom;   // point 538 : nom du style, champ facultatif du RAW
@@ -121,7 +122,28 @@
   var _images = {};
   function imageDe(url) {
     var k = url.length + ':' + url.slice(-60), s = _images[k];
-    return s || (_images[k] = TMFinitions.chargerImage(url).catch(function (e) { delete _images[k]; throw e; }));
+    return s || (_images[k] = TMFinitions.chargerImage(url).then(function (im) { _adresses.set(im, url); return im; }).catch(function (e) { delete _images[k]; throw e; }));
+  }
+  // ---------- Point 732 : chaque proposition se souvient de l'image qu'il y a mise ----------
+  // En quittant une proposition (ou la carte d'origine), l'illustration posée est notée avec son cadrage, sa lumière et son verrou :
+  // posee = { url, calque } ; url absente = l'image de la proposition elle-même. Elle revient telle quelle avec ◀ ▶. Rien n'est noté si l'image
+  // n'a pas changé depuis l'affichage. Gardé dans la fiche de la carte (IndexedDB), jamais dans le RAW.
+  var _adresses = new WeakMap();   // image chargée → son adresse
+  function signeArt() { var l = E.artLayer(); return l ? JSON.stringify(l) : ''; }
+  function noterImage(s) {
+    if (!s.options.illustration || s.validee || !carteStable(s.id) || s._signeArt === signeArt()) return;
+    var hote = s.surOriginal || s.pos < 0 ? s.original : s.associations[s.pos], sienne = hote && (hote === s.original ? '' : hote.image.url), l = E.artLayer(), im = l && userImageList[l.iNum];
+    if (!hote || (hote === s.original && s._signeArt === undefined)) return;
+    if (!im) { delete hote.posee; return; }
+    try {
+      var url = _adresses.get(im); if (!url) { url = enJpeg(im, 0.93); _adresses.set(im, url); }
+      var c = JSON.parse(JSON.stringify(l)); ['type', 'iNum', 'params'].forEach(function (k) { delete c[k]; });
+      hote.posee = { calque: c }; if (url !== sienne) hote.posee.url = url;
+    } catch (e) { console.warn('[TM] image de la proposition non notée', e); }
+  }
+  function avecPosee(hote, image) {
+    var q = hote.posee, url = q && (q.url || (image && image.url)); if (!url) return image;
+    return { url: url, nom: q.calque.filename || (image && image.nom), posee: q.calque };
   }
   // p = { titre, ambiance, image: { url, fr, prompt, sujet, nom, lum } } ; champ absent = élément laissé tel quel.
   // Un seul « Annuler » revient à la carte d'avant.
@@ -151,17 +173,17 @@
           if (p.ambiance != null && p.ambiance !== E.cardTexts().flavor) {
             if (!r.flavor && p.ambiance) E.addReadyText('flavor');
             if (ranger) E.applyFlavor(p.ambiance);
-            else { var am = E.changerAmbiance(p.ambiance, s.memoAmbiance); if (am) { s.memoAmbiance = am.memo; s.ambianceLongue = am.tropLongue; } }
+            else { var am = E.changerAmbiance(p.ambiance, s.memoAmbiance, lignesPermises(s)); if (am) { s.memoAmbiance = am.memo; s.ambianceLongue = am.tropLongue; } }
           }
           if (im) l = poserIllustration(im, p.image);
           E.deselectAll();
           if (ranger) {
             E.optimiserPlace(true);
             // Point 291 : trois lignes ou plus à la taille normale : deux lignes un peu plus petites, comme l'original.
-            if (r.flavor && p.ambiance && E.countLines(aLayers[r.flavor]) > 2) { var am2 = E.changerAmbiance(p.ambiance, null); if (am2) { s.memoAmbiance = am2.memo; s.ambianceLongue = am2.tropLongue; } }
+            if (r.flavor && p.ambiance && E.countLines(aLayers[r.flavor]) > Math.max(2, lignesPermises(s))) { var am2 = E.changerAmbiance(p.ambiance, null, lignesPermises(s)); if (am2) { s.memoAmbiance = am2.memo; s.ambianceLongue = am2.tropLongue; } }
           }
           else { remettrePlace(fixe); if (titre0) { var ti = aLayers[r.title]; ti.x = titre0[0]; ti.y = titre0[1]; ti.height = titre0[2]; } }
-          if (l ? !p.image.lum : p.lumiere) TMFinitions.reglageAuto(l || E.artLayer());   // point 322 : exactement le bouton « Réglage auto »
+          if (l ? !p.image.lum && !p.image.posee : p.lumiere) TMFinitions.reglageAuto(l || E.artLayer());   // point 322 : exactement le bouton « Réglage auto »
         } finally { undoHistory = hist; undoIndex = i; }
         if (s.ambianceLongue) toast('Texte d’ambiance trop long : même réduit, il touche un autre élément. Rien d’autre n’a été décalé, à toi de l’ajuster.');
         E.deselectAll(); drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory();
@@ -205,9 +227,9 @@
     'Un titre est CLAIR : on le comprend tout de suite. Une fois la règle comprise, tu es libre : expression détournée, lieu, œuvre, mot savant, mot forgé, image forte, humour, tant que cela raconte la règle.',
     'Ton seul critère sévère : la SPÉCIFICITÉ. Relis chaque titre en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon titre : continue à chercher.',
     REGLE_ARTICLE, REGLE_COULEUR,
-    'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (90 caractères au plus en général : deux lignes sur la carte), qui a une voix, liée au titre et au dessin, sans point final.',
+    'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (la longueur permise par la place libre est donnée avec la carte), qui a une voix, liée au titre et au dessin, sans point final.',
     'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
-    'Pour le dessin, tu es aussi directeur artistique : un style graphique choisi pour CETTE carte. ' + IMAGE_PETITE + IMAGE_QUI_RACONTE + 'Le dessin ne montre jamais un personnage, une créature ou un vaisseau de FICTION protégés, et sa description ne cite aucune œuvre, studio ni artiste : si le titre y fait référence, le dessin invente un sujet original qui en garde l’esprit. Pas d’icône de jeu dans le dessin.',
+    'Pour le dessin, tu es aussi directeur artistique : un style graphique choisi pour CETTE carte. ' + IMAGE_UNIVERS + IMAGE_PETITE + IMAGE_QUI_RACONTE + 'Le dessin ne montre jamais un personnage, une créature ou un vaisseau de FICTION protégés, et sa description ne cite aucune œuvre, studio ni artiste : si le titre y fait référence, le dessin invente un sujet original qui en garde l’esprit. Pas d’icône de jeu dans le dessin.',
     IMAGE_VRAIS_NOMS, REFERENCES_FR
   ].join('\n');
   function ch() { return { type: 'string' }; }
@@ -247,7 +269,7 @@
     } else if (!une) l.push('RÉFÉRENCES : AU PLUS 2 des 4 associations ont un titre ou une ambiance à référence, et seulement si cette référence aide à comprendre la règle de la carte ; aucune est très bien aussi. Les autres restent SOBRES : ni marque, ni célébrité, ni clin d’œil. ' + TITRE_ICONIQUE + (o.illustration ? melangeImages(4, 'dessins') : ''));
     if (o.titre) l.push('Titre : si le titre d’origine est déjà clair et raconte la règle, ' + (une ? 'tu peux le garder' : 'garde-le dans la première association') + ' ("titreGarde" = true) ; ne le remplace que par nettement mieux.');
     else l.push('Titre : l’auteur garde son titre d’origine. Recopie-le dans chaque association ("titreGarde" = true) et construis l’ambiance et le dessin autour de lui.');
-    if (o.ambiance) l.push('Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true)' + (TMTon.lire() ? ', mais seulement si elle est déjà dans le ton imposé' : '') + '. ' + TMTon.consigne(une ? 1 : 4));   // point 713
+    if (o.ambiance) l.push(REGLE_AMBIANCE + 'Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true)' + (TMTon.lire() ? ', mais seulement si elle est déjà dans le ton imposé' : '') + '. ' + TMTon.consigne(une ? 1 : 4) + (lignesDe(d) ? '' : '\n' + R().placeTexte((s.cadrage || {}).ambiance)));   // points 713, 733
     else l.push('Ambiance : l’auteur garde son texte d’origine. Recopie-le dans chaque association ("ambianceGardee" = true).');
     if (o.illustration) l.push('Dessin : TOUJOURS nouveau, jamais celui de la carte d’origine. "idee" = l’idée en 6 à 12 mots en français. "description" = la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans parler du style. "style" = nom du style en français (2 à 5 mots). "styleConsigne" = consigne de style EN ANGLAIS (15 à 35 mots : technique, matière, trait, lumière, palette).');
     // Point 720 : les deux belles images de la carte (genresVoulus) ; deux idées de chaque, la relecture garde la meilleure.
@@ -321,7 +343,7 @@
           var tg = !s.options.titre || !!a.titreGarde || !a.titre, ag = !s.options.ambiance || !!a.ambianceGardee;
           var o = { titre: tg ? s.original.titre || a.titre : sansArticle(a.titre, a.reference), titreGarde: tg, ambiance: ag ? s.original.ambiance : String(a.ambiance || '').trim().replace(/\.$/, ''), ambianceGardee: ag, pourquoi: String(a.synthese || ''), image: image, etat: 'idee' };
           // La consigne ne vise que les textes : le dessin déjà fait est repris (rien à redessiner, rien à payer).
-          if (a.dessinGarde && consigneDe(d) && d.de.image && d.de.image.url) { o.image = JSON.parse(JSON.stringify(d.de.image)); o.etat = 'prete'; }
+          if (a.dessinGarde && consigneDe(d) && d.de.image && d.de.image.url) { if (s.associations[s.pos] === d.de) noterImage(s); if (d.de.posee) o.posee = JSON.parse(JSON.stringify(d.de.posee)); o.image = JSON.parse(JSON.stringify(d.de.image)); o.etat = 'prete'; }
           if (a.ancree && String(a.reel || '').trim()) o.reel = String(a.reel).trim();
           return o;
         }
@@ -439,6 +461,7 @@
     });
   }
   function aller(s, i) {
+    noterImage(s);
     var o = s.original, p;
     if (i < 0) p = { titre: o.titre, ambiance: o.ambiance, image: o.illustration && s.options.illustration ? { url: o.illustration.url, nom: o.illustration.nom, fr: o.illustration.idee, prompt: o.illustration.prompt, sujet: o.illustration.sujet, lum: o.illustration.lum, q: o.illustration.brouillon ? 'low' : undefined } : null };
     else {
@@ -447,6 +470,7 @@
       if (s.options.titre) p.titre = a.titre;
       if (s.options.ambiance) p.ambiance = a.ambiance;
     }
+    if (s.options.illustration) p.image = avecPosee(i < 0 ? o : s.associations[i], p.image);   // point 732
     // La toute première proposition arrive seule : la carte est rangée avec elle, sauf si elle a été retouchée entre-temps.
     var ranger = i >= 0 && s.pos < 0 && !s.surOriginal && !!s._place && s._place === signePlace();
     s._applique = true; rendre();
@@ -454,6 +478,7 @@
       s._applique = false;
       if (ok) {
         document.dispatchEvent(new CustomEvent('tm-proposition-affichee', { detail: { carte: s.id, rang: i, titre: i < 0 ? '' : s.associations[i].titre, ambiance: i < 0 ? '' : s.associations[i].ambiance, idee: i < 0 || !s.options.illustration ? '' : s.associations[i].image.fr } }));   // point 723
+        s._signeArt = signeArt();
         s.pos = i; s.surOriginal = i < 0; if (s.attendue && s.attendue <= i + 1) { s.attendue = 0; delete s._depuis; }
         garder(s);
         if (i >= 0) C().marquer({ aVerifier: true });
@@ -468,13 +493,15 @@
     TMFinitions.chargerImage(it.url).then(function (im) {
       a.image.url = enJpeg(im, 0.93); a.image.fr = it.fr || a.image.fr; a.image.prompt = it.prompt || a.image.prompt; a.image.retouchee = true; a.image.q = it.q;
       if (it.style != null) a.image.style = { nom: A().styleName(it.style), consigne: A().styleText(it.style) };   // point 538 : le nom affiché suit l'image
+      delete a.posee; s._signeArt = undefined;   // point 732 : son nouveau cadrage sera noté en partant
       delete a.image.conservee; delete a.image.fidele; delete a.image.agr; if (it.sujet) a.image.sujet = it.sujet; else if (!it.cad) delete a.image.sujet;
       garder(s); rendre();
     }).catch(function (e) { console.warn('[TM]', e); });
   }
 
   // ---------- Démarrer ----------
-  function cadrageIci() { return { regles: A().artRules(), taille: A().artSize(), fenetre: A().artFrameRect() }; }
+  function cadrageIci() { return { regles: A().artRules(), taille: A().artSize(), fenetre: A().artFrameRect(), ambiance: R().placeAmbiance() }; }
+  function lignesPermises(s) { var a = (s.cadrage || {}).ambiance; return a ? a.lignes : 2; }   // point 733 (fiche d'avant : deux lignes)
   function nouvelle(id, opt, orig) { return { id: id, options: opt, original: orig, associations: [], pos: -1, attendue: 0, erreur: null, validee: false, surOriginal: !!opt.fidele }; }
   function demarrer() {
     var id = courante(); if (!id || !Object.keys(aLayers).length) { toast('Ouvre d’abord une carte.'); return Promise.resolve(); }
@@ -497,7 +524,7 @@
       return appliquer(s, { lumiere: true }, true).then(function (ok) {
         s._installe = false;
         if (!ok) { s.aInstaller = true; if (_vu === s.id) _vu = null; return; }   // carte quittée entre-temps : reprise à sa prochaine ouverture
-        s._place = signePlace();
+        s._place = signePlace(); s._signeArt = signeArt();
         s.cadrage = cadrageIci();
         s.associations.forEach(function (a) { var im = a.image; if (im.galerie && im.url) { A().galAdd({ url: im.url, fr: im.fr, prompt: im.prompt, style: im.style, q: im.q }, true); delete im.galerie; } });
         C().marquer({ aVerifier: true, aOptimiser: null });
@@ -582,7 +609,7 @@
   function purger(s) {
     var garde = s.associations[s.pos];
     s.associations = garde ? [garde] : []; s.pos = garde ? 0 : -1; s.attendue = 0; s.erreur = null;
-    delete s.memoAmbiance;
+    delete s.memoAmbiance; delete s.original.posee; if (garde) delete garde.posee;
     if (garde) delete garde.commentaire;   // point 272 : les commentaires servent jusqu'à la coche verte
     if (garde) garde.image = { fr: garde.image.fr, prompt: garde.image.prompt, style: garde.image.style, sujet: garde.image.sujet, conservee: garde.image.conservee, fidele: garde.image.fidele, agr: garde.image.agr, q: garde.image.q };   // l'image choisie est déjà dans la carte
     return s;

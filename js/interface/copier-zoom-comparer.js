@@ -26,7 +26,7 @@ function detacherCopie(l, uids) {
     if (role) l.role = "libre";
   }
   LIENS_COPIE.forEach(function (k) { delete l[k]; });
-  l._auto = false; l.locked = false;
+  l._auto = false; l.locked = false; delete l._verrou;
   if (l.putUnder === "requisites" || /^requisites\//.test(l.cle || "") || (l.type === "block" && blockList[l.iNum] && blockList[l.iNum].putUnder === "requisites")) l._reqLibre = true;
   if (l._ast && l._ast.t) { if (uids[l._ast.t]) l._ast.t = uids[l._ast.t]; else delete l._ast; }
   if (l._uid) l._uid = uids[l._uid];

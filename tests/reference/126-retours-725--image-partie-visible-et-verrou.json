@@ -1,0 +1,19 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bordNeBougePas": true,
+  "grisChoisieNeBougePas": true,
+  "grisNeBougePas": true,
+  "grisNeChoisitPas": "dragdropdiv6",
+  "libreBouge": true,
+  "molette": true,
+  "poignees": [
+   "nw",
+   "se",
+   null
+  ],
+  "verrou": 1,
+  "verrouilleeNeBougePas": true,
+  "visibleBouge": "-11,161,900,900"
+ }
+}

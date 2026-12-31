@@ -1,0 +1,35 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresUneSeconde": "",
+  "barre": true,
+  "bougeEncore": true,
+  "export": true,
+  "immobile": {
+   "champs": true,
+   "clavier": true,
+   "harmoniser": true,
+   "poignee": true,
+   "souris": true,
+   "version": true
+  },
+  "json": [
+   1,
+   true,
+   true
+  ],
+  "libre": [
+   false,
+   true
+  ],
+  "montre": "ferme",
+  "supprime": true,
+  "survol": "ferme",
+  "tire": "ferme",
+  "verrouille": [
+   true,
+   1,
+   "🔒"
+  ]
+ }
+}

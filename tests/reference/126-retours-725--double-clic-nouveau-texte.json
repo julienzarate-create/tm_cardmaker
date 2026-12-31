@@ -1,0 +1,19 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ailleursRien": 1,
+  "cree": 1,
+  "ouvert": true,
+  "pasDeDouble": 1,
+  "reecrire": true,
+  "texte": [
+   "MON TEXTE",
+   419,
+   890,
+   600,
+   "center",
+   "RobotoCondensed"
+  ],
+  "videRetire": 1
+ }
+}

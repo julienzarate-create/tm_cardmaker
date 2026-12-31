@@ -1,0 +1,32 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "Affaire conc": {
+   "basDansLaCarte": true,
+   "droite": 423,
+   "gauche": 219,
+   "lignes": 1,
+   "logo": 98,
+   "pv": 542,
+   "touche": false
+  },
+  "Les économie": {
+   "basDansLaCarte": true,
+   "droite": 507,
+   "gauche": 153,
+   "lignes": 4,
+   "logo": 98,
+   "pv": 542,
+   "touche": false
+  },
+  "Western Unio": {
+   "basDansLaCarte": true,
+   "droite": 547,
+   "gauche": 83,
+   "lignes": 2,
+   "logo": 98,
+   "pv": 542,
+   "touche": false
+  }
+ }
+}

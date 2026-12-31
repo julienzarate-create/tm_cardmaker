@@ -225,10 +225,12 @@ function endGroupResize() {
 function poigneeLargeur(layer) { return [Number(layer.x) + Number(layer.width), Number(layer.y) + Number(layer.height) / 2]; }
 function getResizeHandle(layer, mx, my) {
   if (layer.type === "line" || layer.type === "base") return null;
+  if (layer._verrou) return null;   // point 738
   if (layer.type === "text" && !(window.TMErgo && TMErgo.textHasHandles(layer))) return null;
   // No Requirement : pas de redimensionnement
   if (layer.type === "block" && blockList[layer.iNum] && blockList[layer.iNum].src === "normal") return null;
-  var r = getLayerDisplayRect(layer);
+  var r = getLayerDisplayRect(layer), vis = window.TMErgo && TMErgo.imageVisible ? TMErgo.imageVisible(layer) : null;
+  if (vis) r = { sx: vis.x - 4, sy: vis.y - 4, sw: vis.w + 8, sh: vis.h + 8 };   // point 739 : poignées aux coins de la partie visible
   // Point 24 (13 décembre) : la poignée se saisit dans une zone bien plus grande que le carré dessiné
   // (centre du carré dessiné ± HANDLE_GRAB), le coin le plus proche l'emporte.
   var hc = HANDLE_SIZE / 2 - 4;
@@ -323,6 +325,13 @@ function dragStart(event) {
 
   for (var i = layerDivs.length - 1; i >= 0; i--) {
     var layer = aLayers[layerDivs[i].id];
+    if (layer._verrou && window.TMErgo && clickIsWithinLayer(layer, mouse.x, mouse.y)) {   // point 738 : choisi, mais il ne se tire pas
+      var vDiv = layerDivs[i].querySelector(".inside");
+      if (vDiv && !layerDivs[i].classList.contains("selected")) vDiv.onclick.call(vDiv);
+      layerToDrag = null; layerToDragId = null;
+      TMErgo.clicVerrou(layerDivs[i].id, mouse); TMErgo.updateStepper(); drawProject();
+      return;
+    }
     if (layer.locked) continue;
     if (clickIsWithinLayer(layer, mouse.x, mouse.y)) {
       // Un texte posé par-dessus une icône de la case de prérequis ou un astérisque ne doit pas « voler » le clic
@@ -551,6 +560,8 @@ function clickIsWithinLayer(layer, x, y) {
   }
   if (y < layer.y || y > layer.y + layer.height || x < layer.x || x > layer.x + layer.width) return false;
   if (clickIsWithinTransparentArea(layer, x - layer.x, y - layer.y)) return false;
+  // Point 739 : la partie d'une image cachée par le cadre de la carte est inactive.
+  if (window.TMErgo && TMErgo.imageCachee && /^(userFile|webFile|embedded)$/.test(layer.type) && TMErgo.imageCachee(layer, x, y)) return false;
   return true;
 }
 
@@ -618,6 +629,7 @@ function moveLayerWithKey(event) {
   var aspectRatio = keyFocusLayer.height / keyFocusLayer.width;
   var delta = getMoveDeltas(event, aspectRatio);
   if (!delta.x && !delta.y && !delta.w && !delta.h) return;
+  if (keyFocusLayer._verrou) { event.preventDefault(); TMErgo.montrerVerrou(keyFocusLayer); return; }   // point 738
   if (keyFocusLayer.type === "text" && event.altKey) {
     delta.x = 0; delta.y = 0;
     if (event.key === "ArrowUp" || event.key === "ArrowDown") {
@@ -782,34 +794,25 @@ function sortable(section, onUpdate) {
 }
 
 // ============================================================
-// DOUBLE-CLIC — SÉLECTIONNE LE CALQUE ET FOCUS SUR "CONTENU"
+// DOUBLE-CLIC — ÉCRIRE, VERROUILLER, NOUVEAU TEXTE
 // ============================================================
+// Points 736 et 738 : sur une icône ou une image, verrouille ou déverrouille ; sur un endroit vide de la zone grise du bas, nouveau texte.
 elem.addEventListener("dblclick", function(event) {
-  var mouse = getMousePos(event);
-  var layerDivs = document.getElementsByClassName("divRec");
-  for (var i = layerDivs.length - 1; i >= 0; i--) {
-    var layer = aLayers[layerDivs[i].id];
-    if (layer.type !== "text") continue;
-    if (clickIsWithinLayer(layer, mouse.x, mouse.y)) {
-      // Sélectionner le calque via son .inside
-      var insideDiv = layerDivs[i].querySelector(".inside");
-      if (insideDiv) {
-        // Désélectionner si pas déjà sélectionné
-        if (!layerDivs[i].classList.contains("selected")) {
-          insideDiv.onclick.call(insideDiv);
-        }
-        // Point 290 (18 décembre) : le texte se modifie directement sur la carte (curseur à l'endroit cliqué), comme dans
-        // Word. Le champ « Contenu » du panneau reste disponible.
-        var _lid = layerDivs[i].id, _cx = event.clientX, _cy = event.clientY;
-        setTimeout(function() {
-          if (window.TMErgo && TMErgo.ouvrirTexteSurCarte && TMErgo.ouvrirTexteSurCarte(_lid, _cx, _cy)) return;
-          var ta = document.getElementById("inputdata");
-          if (ta) { focusInLayerPanel(ta); ta.select(); }
-        }, 50);
-      }
-      return;
-    }
-  }
+  if (event.ctrlKey || !window.TMErgo) return;
+  var mouse = getMousePos(event), cible = TMErgo.cibleDoubleClic(mouse.x, mouse.y);
+  if (!cible) return;
+  if (cible.verrou) { TMErgo.basculerVerrou(cible.verrou); return; }
+  if (cible.neuf) { TMErgo.nouveauTexteIci(mouse.x, mouse.y); return; }
+  var div = document.getElementById(cible.texte), insideDiv = div && div.querySelector(".inside");
+  if (!insideDiv) return;
+  if (!div.classList.contains("selected")) insideDiv.onclick.call(insideDiv);
+  // Point 290 (18 décembre) : le texte se modifie directement sur la carte (curseur à l'endroit cliqué), comme dans
+  // Word. Le champ « Contenu » du panneau reste disponible.
+  setTimeout(function() {
+    if (TMErgo.ouvrirTexteSurCarte && TMErgo.ouvrirTexteSurCarte(cible.texte, event.clientX, event.clientY)) return;
+    var ta = document.getElementById("inputdata");
+    if (ta) { focusInLayerPanel(ta); ta.select(); }
+  }, 50);
 }, false);
 
 // ============================================================

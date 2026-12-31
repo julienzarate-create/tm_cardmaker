@@ -29,6 +29,7 @@ function decorate(id, t) {
   var l = aLayers[id];
   if (t.x) E().setSm(id, 'x', t.x);
   else setN(id, t.n);
+  if (t.max && exists(id)) { E().setSm(id, 'max', t.max); if (t.maxDit) E().setSm(id, 'maxDit', 1); }   // point 735
   if (t.obg && l.type === 'block' && blockList[l.iNum] && blockList[l.iNum].otherbg && !l.obg) E().toggleSm(id, 'obg');
   if (t.dedans && _import && exists(id)) E().mcMettreNegIn(id);   // point 279 : « −1 » écrit dans la pièce M€
   if (t.marker && exists(id)) E().setSubs(id, [t.marker]);
@@ -42,18 +43,23 @@ function decorate(id, t) {
 }
 // Une ligne d'icônes de la fiche -> suite de jetons : icône (avec son nombre, son signe, son badge en coin) ou symbole.
 // Deux icônes identiques à la suite deviennent une seule icône avec le compteur 2 (comme dans l'éditeur).
+// Point 735 : « MAX 2 », « max. 2 », « 2 max » → 2 ; 0 si ce n'est pas une limite écrite (« MAX » était lu comme un X).
+function limite(v) { var m = /max(?:imum)?\.?\s*:?\s*(\d+)/i.exec(v) || /(\d+)\s*max/i.exec(v); return m ? Number(m[1]) : 0; }
 function tokens(items) {
-  var out = [], num = null, sign = '';
+  var out = [], num = null, sign = '', max = 0, maxSeul = false;
   (items || []).forEach(function (it) {
     if (it.type === 'number') {
       var v = String(it.value || '').trim().replace(/^[−–]\s*/, '-');
+      var li = limite(v); if (li) { max = li; if (num !== 'X') num = null; maxSeul = !/x/i.test(v.replace(/max(imum)?/ig, '')); return; }
+      if (/^max(imum)?\.?$/i.test(v)) { maxSeul = true; return; }
+      if (maxSeul && !max && /^\d+$/.test(v)) { max = Number(v); return; }
       if (/^[+-]?\d+$/.test(v)) { num = Math.abs(parseInt(v, 10)); if (v.charAt(0) === '-') sign = '-'; }
       else if (/x/i.test(v)) num = 'X';
       return;
     }
     if (it.type === 'symbol') {
       if (it.value === '-' || it.value === '+') { sign = it.value; return; }
-      out.push({ k: 'sym', v: it.value, prod: !!it.production, boite: it.boite || 0 }); num = null; sign = ''; return;
+      out.push({ k: 'sym', v: it.value, prod: !!it.production, boite: it.boite || 0 }); num = null; sign = ''; max = 0; maxSeul = false; return;
     }
     if (it.type !== 'icon' || !it.icon) return;
     // Point 716 : une croix rouge lue juste après la pastille « PV −? » = la pastille est barrée.
@@ -65,11 +71,13 @@ function tokens(items) {
       var rk = it.icon === 'misc/megacredit' ? 'megacredit:' + (parseInt(it.value, 10) || 1) : it.icon.replace('resources/', '');
       (pt.adj = pt.adj || []).push(rk); num = null; sign = ''; return;
     }
-    var v2 = String(it.value || '').trim().replace(/^[−–]\s*/, '-');
+    var v2 = String(it.value || '').trim().replace(/^[−–]\s*/, '-'), l2 = limite(v2);
+    if (l2) { max = l2; maxSeul = !/x/i.test(v2.replace(/max(imum)?/ig, '')); v2 = ''; }
     if (/^[+-]?\d+$/.test(v2)) { t.n = Math.abs(parseInt(v2, 10)) || 1; if (v2.charAt(0) === '-') { t.sign = '-'; if (t.key === 'misc/megacredit' && !t.prod) t.dedans = true; } }
     else if (/x/i.test(v2)) t.x = 'X';
     if (t.key === 'misc/megacredit' && (v2 === '0' || num === 0)) t.x = '0';   // point 694 : pièce « 0 »
     if (num === 'X') t.x = 'X'; else if (num) t.n = num;
+    if (max) { t.max = max; if (num === null) { t.x = 'X'; t.maxDit = maxSeul; } t.explicit = true; max = 0; maxSeul = false; }
     var p = out[out.length - 1];
     if (num === null && !v2 && p && p.k === 'icon' && p.key === t.key && p.prod === t.prod && p.boite === t.boite && p.obg === t.obg && p.marker === t.marker && p.free === t.free && p.sign === t.sign && !p.x && !p.explicit) p.n++;
     else { if (num !== null || v2) t.explicit = true; out.push(t); }
@@ -110,6 +118,7 @@ function buildBodyRow(items, report, perdu) {
       if (t.v === 'OR') add('misc/or', lastIcon);
       else if (t.v === '*') add('misc/asterisc', lastIcon);
       else if (t.v === '/') add('misc/bar', null);
+      else if (t.v === 'arrow' && lastIcon && vertical()) { var fl = add('misc/arrow_black', null); if (fl) { aLayers[fl]._rang = 1; placeInBody(fl); } }   // point 735 : « acier / titane → 2 M€ », la flèche se perdait
       return;
     }
     var id2 = add(t.key, null);
