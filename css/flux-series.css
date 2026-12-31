@@ -264,3 +264,17 @@ body .opt-place { display: none; } body.opt-vue.zr-sans-place .opt-place { displ
 #onglet-voile .ov-boite { width: min(560px, 94vw); padding: 24px 26px; border-radius: 10px; background: var(--tm-metal, #2a2f38); box-shadow: 0 0 0 2px #000, 0 14px 44px #000c; color: #E9E4DA; font: 500 15px/1.5 Barlow, sans-serif; }
 #onglet-voile h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; } #onglet-voile p { margin: 0 0 18px; }
 #onglet-voile .mact { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Points 745 et 750 : onglet « Ma charte » de Paramètres (js/charte-page.js). */
+body .charte-partie { margin-top: 14px; }
+body .charte-nom { font-weight: 700; font-size: 15px; color: #f1e6d2; }
+body textarea.charte-texte { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 9px 10px; font-size: 14px; line-height: 1.45; resize: vertical; min-height: 120px; }
+body .charte-pied { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+body .charte-etat.modif { color: #8fd08f; }
+body .charte-etat.vide, body .charte-etat.long { color: #ffb347; font-weight: 600; }
+body .charte-puces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+body .charte-puce { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 14px; background: #00000055; border: 1px solid #ffffff22; font-size: 13px; color: #f1e6d2; }
+body .charte-puce button { border: 0; background: transparent; color: #ffb3a0; cursor: pointer; font-size: 13px; padding: 2px 4px; }
+body .charte-puce button:hover { color: #fff; }
+body .charte-ajout { justify-content: flex-start; }
+body .charte-ajout select.as-in { width: auto; max-width: 320px; padding: 8px 10px; font-size: 14px; }

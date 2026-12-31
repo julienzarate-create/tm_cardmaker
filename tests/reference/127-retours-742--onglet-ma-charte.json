@@ -1,0 +1,42 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "gardee": [
+   "Toujours une chute.",
+   "Modifiée par toi · 19 caractères sur 6000 au plus",
+   true
+  ],
+  "oublie": "",
+  "range": [
+   "aime",
+   true
+  ],
+  "remise": [
+   false,
+   true,
+   "Version d’origine · 2770 caractères sur 6000 au plus"
+  ],
+  "zones": [
+   [
+    "charte-texte-image",
+    true
+   ],
+   [
+    "charte-texte-titre",
+    true
+   ],
+   [
+    "charte-texte-ambiance",
+    true
+   ],
+   [
+    "charte-texte-regle",
+    true
+   ],
+   [
+    "charte-texte-references",
+    true
+   ]
+  ]
+ }
+}

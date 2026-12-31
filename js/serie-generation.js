@@ -12,7 +12,7 @@
 // Points 378 et 379 (24 décembre) : l'alerte ne vient que si le changement ÉLOIGNE la série des cartes officielles (TMSerie.aggrave), pour les cartes
 // créées par l'analyse (générées ou préparées, champ « protege »), jamais pour les autres. Case « Afficher les messages d'alerte » du bandeau,
 // carte par carte : champ facultatif « sansAlerte » de la fiche de Mes cartes.
-// Personnes réelles : nom et effets possibles, illustration jamais ressemblante ; jamais de personnage protégé (règle du site).
+// Personnes réelles : nom et effets possibles, illustration jamais ressemblante ; personnage protégé seulement en parodie (charte, point 749).
 // Fichier fermé : n'expose que TMSerieGen.
 (function () {
   'use strict';
@@ -110,7 +110,7 @@
     var style = A.STYLES && A.STYLES[0] ? A.styleText(A.STYLES[0][2]) : '';
     var idee = item.fiche.artPrompt || ((item.fiche.title && item.fiche.title.fr) || 'science-fiction scene on Mars');
     var prompt = idee + '. Art style: ' + style + '. ' + (A.artRules ? A.artRules(tpl) : A.ART_RULES) +
-      ' Never draw the face or the likeness of a real person, never a protected character: anonymous figures, symbolic scenes or objects only.';
+      ' Never draw the face or the likeness of a real person. A well-known fictional character may only appear as an obvious parody redrawn in our own style, in a funny offbeat situation, never as an exact copy.';
     return A.drawOne(key, prompt, A.artSize ? A.artSize(tpl) : undefined);
   }
   // Rangée à la fin de la bande (dernier numéro + 1), « à ouvrir ». Les enregistrements passent un par un (numéros uniques).

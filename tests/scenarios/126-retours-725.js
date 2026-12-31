@@ -132,7 +132,7 @@ module.exports = [
     await page.evaluate(() => { TMErgo.artLayer().x += 15; drawProject(); }); const p2b = await art(); await va('prec', 0); await va('suiv', 1); out.cadrageGarde = await art() === p2b;
     return out;
   } },
-  // 727 : styles tirés au sort sans styles enfantins, jouets ni jeux vidéo ; tous restent au choix à la main, un pouce vert en fait revenir un.
+  // 727, revu au 748 : styles tirés au sort sans styles enfantins, jouets ni jeux vidéo en 3D (les jeux en 2D sont de retour) ; tous restent au choix à la main, un pouce vert en fait revenir un.
   { nom: 'styles-tires-au-sort', noeud: async page => { await avecZone(page); return page.evaluate(() => {
     const out = {}, img = TMAssist.img, vus = {}; for (let i = 0; i < 150; i++) TMPouces.tirage(4, 'x').lots.forEach(l => l.forEach(s => { vus[s[2]] = 1; TMPouces.tirage(1, 'x').lire('S1', ''); }));
     out.tires = Object.keys(vus).sort(); out.jamais = img.STYLES.filter(s => !vus[s[2]]).map(s => s[0]);
@@ -145,9 +145,9 @@ module.exports = [
     const mesure = () => { const r = E.roles(); return { lignes: E.lignesAmbiance(), phrase: TMAssist.rapide.placeTexte() }; };
     await T.demarrer('green_normal'); hideStart(); T.clic('resources/plant'); T.deselectionner(); out.peu = mesure();
     ['resources/steel', 'resources/titanium', 'globalparameters/temperature', 'tiles/ocean', 'tiles/city', 'resources/heat', 'tiles/greenery'].forEach((k, i) => { T.clic(k); T.deselectionner(); if (i === 2) out.moyen = mesure(); }); out.charge = mesure();
-    const a = TMAssist.img, contexte = E.cardTexts(), i = a.iconicRule(4), regle = t => [t.includes(REGLE_AMBIANCE), t.includes(IMAGE_UNIVERS)];
-    out.idees = regle(i); out.avis = regle(TMSynthese.consigne()); out.generateur = regle(TMGenerator.buildSystemPrompt());
-    out.plusDeMarsInterdit = /seulement si le sujet l’appelle/.test(i);
+    const a = TMAssist.img, contexte = E.cardTexts(), i = a.iconicRule(4), regle = t => [/CHARTE DE CRÉATION DE L’AUTEUR/.test(t), t.includes(REGLE_D_ABORD)];
+    out.idees = regle(a.sysImages() + i); out.avis = regle(TMSynthese.consigne()); out.generateur = regle(TMGenerator.buildSystemPrompt());
+    out.marsPasObligatoire = /ne montre pas Mars si l’idée ne le demande pas/.test(i);
     return out;
   }) },
   // 735 : « MAX 2 » imprimé, ou dit par la règle, écrit d'emblée devant l'icône ; deux rangées au même gain groupées avec « / ».

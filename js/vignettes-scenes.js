@@ -110,6 +110,7 @@ var TM_VIGNETTES = {
     fallout: 'A cheerful retro diner with chrome and neon, a ruined wasteland visible through the window',
     borderlands: 'A scavenger facing a strange desert creature among scrap and rocks',
     mario: 'A round cheerful original creature bouncing across floating grassy islands and giant flowers',
+    mario2d: 'A small original creature jumping between floating blocks and green tubes over rounded hills, seen from the side',
     skyrim: 'A cold mountain pass with a lone warrior and a distant dragon in grey-blue haze',
     fortnite: 'A squad of original characters dancing on a floating island under a swirling storm',
     overwatch: 'A team of original futuristic heroes walking through a sunny futuristic city',

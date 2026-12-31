@@ -414,6 +414,7 @@
   function reglages(fond) {
     var o = { prixAuto: !!fond._autoCost, aimant: !fond._magOff, tolerance: Number(lsGet('tm_serie_tolerance')) || null };
     REGLAGES.forEach(function (k) { var v = lsGet(k); if (v !== null) o[k] = v; });
+    var ch = window.TMCharte ? Object.keys(TMCharte.tout()) : []; if (ch.length) o.charteModifiee = ch;   // point 750 : parties de la charte modifiées par l'auteur
     return o;
   }
   function normal(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }

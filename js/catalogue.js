@@ -159,10 +159,13 @@ var CATALOGUE = [
   // Habillage 14 (points 191 et 193) : tuiles des fans (Arès et autres) ; clés jamais renommées. Mini icône (ville, forêt,
   // océan) = option du calque (_sm.mi), pas d’élément séparé.
   {putUnder:"tiles", src:"sp_imperative", fr:"Colonie impérative", ia:"tuile spéciale GRIS FONCÉ : ville sous un dôme en noir (Colonie impérative, Imperative Settlement), sans bonus", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Point 742 (31 décembre 2026) : 7 tuiles spéciales des fans ; clés jamais renommées.
+  {putUnder:"tiles", src:"sp_suburbs", adj:"megacredit:1", fr:"Banlieue", ia:"tuile spéciale VERTE : maisons au bord d’une route qui serpente (Banlieue, Suburbs)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Grises (une seule teinte de gris)
   {putUnder:"tiles", src:"sp_dome", fr:"Dôme", ia:"tuile spéciale grise : dôme géodésique en traits fins (Dôme)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_neutronia", adj:"power", fr:"Neutronia", ia:"tuile spéciale grise : gratte-ciel autour d’un éclair dans un cercle (Neutronia)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_evacuation", adj:"-microbe+-plant", fr:"Zone d’évacuation", ia:"tuile spéciale grise : bonhomme qui court (Zone d’évacuation), malus d’adjacence", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_industrial_metropolis", adj:"steel", fr:"Métropole industrielle", ia:"tuile spéciale grise : usine et cheminées dans une roue dentée (Métropole industrielle, Industrial Metropolis)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Verte
   {putUnder:"tiles", src:"sp_wilderness", fr:"Nature sauvage", ia:"tuile spéciale VERTE : forêt de sapins devant des montagnes (Nature sauvage, Wilderness)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Bleues
@@ -182,6 +185,7 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"sp_deimos_down", adj:"asteroid+steel", fr:"Destruction de Deimos", ia:"tuile spéciale brune : disque sombre avec 8 rayons clairs (Destruction de Deimos)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Marron, bonus de placement
   {putUnder:"tiles", src:"special_antenna", adj:"plant+microbe", fr:"Antenne", ia:"tuile spéciale brune avec une antenne/tour émettrice (ondes en arcs)", bareme:"special_tile", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_dish", adj:"plant+microbe", fr:"Parabole", ia:"tuile spéciale brune : antenne parabolique sur son pied, sans ondes (Parabole), différente de l’Antenne", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_bio_fertilizer", adj:"plant+microbe", fr:"Usine de bio-engrais", ia:"tuile spéciale brune : pousse de plante dans la terre (Bio-Fertilizer Facility)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_commercial_district", adj:"megacredit:2", fr:"Quartier commercial", ia:"tuile spéciale brune : symbole € (Quartier commercial)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_ecological_zone", adj:"animal", fr:"Zone écologique", ia:"tuile spéciale brune : patte d’animal avec halo vert (Zone écologique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
@@ -193,6 +197,10 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"sp_ghg_factory", adj:"heat*2", fr:"Quartier des usines à GES", ia:"tuile spéciale brune : deux tours d’usine qui fument (Quartier des usines à GES, GHG Factory District)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_great_harbor", adj:"megacredit:3", fr:"Grand port", ia:"tuile spéciale brune : ancre de bateau (Grand port, Great Harbor)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_esoteric", adj:"megacredit:2", fr:"Communauté ésotérique", ia:"tuile spéciale brune : yin-yang (Communauté ésotérique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_paradise_city", adj:"megacredit:1", fr:"Cité paradisiaque", ia:"tuile spéciale brune : deux palmiers (Cité paradisiaque, Paradise City)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_pumping_hub", adj:"power*2", fr:"Station de pompage de Tharsis", ia:"tuile spéciale brune : robinet (Station de pompage de Tharsis, Tharsis Pumping Hub)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_mobile_biodome", adj:"plant", fr:"Biodôme mobile", ia:"tuile spéciale brune : arbre sous un dôme géodésique en traits fins (Biodôme mobile, Mobile Biodome)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_sedimentary_rocks", adj:"titanium", fr:"Roches sédimentaires", ia:"tuile spéciale brune : pioche et cailloux (Roches sédimentaires, Sedimentary Rocks)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Marron, zones et sites
   {putUnder:"tiles", src:"sp_lava_flows", adj:"heat*2", fr:"Fleuves de lave", ia:"tuile spéciale brune : volcan (Fleuves de lave)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_natural_preserve", adj:"megacredit:1", fr:"Préservation de la nature", ia:"tuile spéciale brune : symbole de Mars ♂ (Préservation de la nature)", otherbg:"tiles_otherbg", folder:"special_tiles"},

@@ -1,0 +1,45 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "aimeRevient": true,
+  "depart": [
+   "",
+   1
+  ],
+  "deuxVersions": true,
+  "horsHasard": [
+   true,
+   0
+  ],
+  "listes": [
+   "aime",
+   "autre",
+   "rare",
+   "libres"
+  ],
+  "mario2d": [
+   "Façon Mario 2D (plateformes vues de côté)",
+   "jv2d",
+   true,
+   true
+  ],
+  "moitie": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "rareMaisPasBloque": [
+   true,
+   true
+  ],
+  "rouge1": [
+   "autre",
+   2,
+   true
+  ],
+  "rouge2": "rare",
+  "sansPersonnageNiLogo": [],
+  "vert": "aime"
+ }
+}

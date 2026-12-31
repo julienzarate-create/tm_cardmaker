@@ -8,57 +8,146 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 // Mémoire du navigateur (localStorage) sans jamais planter : lsSet(k, null) efface ; renvoie false si l'écriture échoue (mémoire pleine).
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { if (v !== null && window.TMMemoire && /quota/i.test(e && e.name)) TMMemoire.echec(e); return false; } }
+// ============================================================
+// CHARTE DE CRÉATION (points 743, 746, 747, 749 et 750, 31 décembre 2026) : LA source commune de tout ce que les IA du site reçoivent pour proposer
+// un titre, un texte d'ambiance, une image ou un texte de règle. Elle remplace les anciennes consignes éparpillées (tableau avant / après :
+// notes/consignes-avant-apres.md). L'auteur la lit et la modifie dans ⚙️ Paramètres → « Ma charte » ; elle est relue à CHAQUE demande, donc aucune
+// consigne ne doit être assemblée une fois pour toutes au chargement : passer par TMCharte.pour([...]).
+// Mémoire : ce navigateur (`tm_charte` = { section: texte } pour les seules sections modifiées), jamais le RAW.
+// Une section vidée n'est simplement plus envoyée ; une section trop longue est coupée à MAX caractères : aucune demande ne casse.
+// ============================================================
+var TMCharte = {
+  LS: 'tm_charte', MAX: 6000,
+  SECTIONS: [['image', 'Image'], ['titre', 'Titre'], ['ambiance', 'Texte d’ambiance'], ['regle', 'Texte de règle'], ['references', 'Références']],
+  // Version d'origine : la charte validée par Julien le 31 décembre 2026 (document « Charte de création des cartes »), exemples aimés et refusés compris.
+  ORIGINE: {
+    image: [
+      '- L’image est ICONIQUE : en la voyant, on se dit « bah oui, le titre correspond parfaitement », puis on retrouve l’esprit des effets de la carte. Une seule scène réunit les deux. Le titre d’abord ; si la carte a plusieurs effets, un mélange de leur esprit.',
+      '- Quatre façons marchent aussi bien : l’ACTION (quelque chose se passe), la CONSÉQUENCE (ce qui reste après), la MÉTAPHORE (le diable pour un forage très profond), l’OBJET SYMBOLE (un seul objet qui dit tout). Varie-les d’une image à l’autre.',
+      '- Le contraire d’iconique est le « slop IA » : une image générique, sans idée, qui irait aussi bien à dix autres cartes.',
+      '- Chaque objet a une raison d’être liée au titre ou à l’effet. S’il faut expliquer sa présence, l’idée est hors sujet.',
+      '- La scène reste logique dans la vraie vie : une broyeuse ne recrache pas de pièces d’or. Une exagération passe si elle représente un élément de la carte et se comprend tout de suite : des nuages derrière les vitres d’un vaisseau pour l’oxygène, le diable pour les enfers.',
+      '- Elle suggère la règle sans la paraphraser : elle ne redessine ni les icônes ni les quantités de la carte.',
+      '- L’idée de la carte choisit la scène : un objet, un intérieur, l’espace ou un paysage. Mars n’a pas à apparaître.',
+      '- Si la scène est dehors sur Mars, le climat est celui du moment où un joueur expert poserait la carte. Début de partie : sol rouge et dômes. Milieu : premières plantes et premiers lacs. Fin de partie (le cas le plus fréquent) : verdure, océans, villes ouvertes. Un prérequis utile donne le climat : « −10 °C au maximum » veut dire une Mars encore froide, avec du gel ou de la neige. Une carte jouable à tout moment laisse le choix.',
+      '- Un prérequis purement technique ne compte pas pour le décor : « 8 océans au maximum » sur une carte qui retire un océan évite seulement une situation impossible.',
+      '- L’univers reste celui de Terraforming Mars (conquête et transformation de Mars, espace, corporations, science-fiction crédible), sauf pour une image poétique.',
+      '- Un personnage a toujours un rôle dans l’idée. Si l’image marche aussi bien sans lui, il disparaît.',
+      '- Peu de détails en général, davantage quand la carte le demande.',
+      '- Des couleurs vives et un sujet bien détaché du fond, lisible sur une petite carte imprimée. Une image figée ou terne est toujours refusée.',
+      '- Les styles varient : des styles déjà aimés, et toujours une part de surprise. Un style mal noté devient rare sans être banni. Les styles enfantins (jouets, briques, peluches, figurines, 3D ronde et brillante) ne viennent jamais d’eux-mêmes : seulement si l’auteur les demande.',
+      'CONTRÔLE AVANT DE DESSINER. Écarte et remplace toute idée qui : irait aussi bien à dix autres cartes ; montre un objet sans lien évident avec le titre ou l’effet ; contient un personnage sans rôle ; serait illogique dans la vraie vie ; ne fait que redessiner les icônes.',
+      'Exemples pour une carte « Économie de budget » (s’en inspirer, ne jamais les recopier). BONS : des ciseaux qui coupent le plan d’une fusée ; un feutre rouge qui barre le plan d’une base ; un chantier arrêté avec le panneau « Budget épuisé ». MAUVAIS : une montgolfière-tirelire (sans lien), un laboratoire éteint (générique), une broyeuse qui recrache de l’or (illogique).'
+    ].join('\n'),
+    titre: [
+      '- Il est iconique et dit ce que fait la carte : « Chaleur marine » plutôt que « Capture thermique océanique ».',
+      '- Il nomme une chose, un lieu ou un événement, avec un mot qui frappe : un nom + un mot fort.',
+      '- Un jeu de mots est bon s’il aide à comprendre : « Triopolis » pour trois cités, « Forage des enfers » pour creuser profond.',
+      '- Une référence est connue de tous et colle directement à la carte ; jamais une référence qu’il faudrait expliquer, ni une marque plaquée.',
+      '- Le titre colle aussi au décor de la carte : un titre de banque est hors sujet pour des pirates de l’espace.',
+      '- Pas d’expression toute faite.',
+      '- Les longueurs varient : beaucoup de titres courts, quelques longs.',
+      'EXEMPLES (s’en inspirer, ne jamais les recopier), avec entre parenthèses la carte d’origine.',
+      'Aimés : Tchernobyl-sur-Mars, Voisinage toxique, Périmètre irradié (Zone contaminée) ; Marée très basse, Évaporation massive (Sécheresse) ; Cités siamoises, Double agglomération (Mégalopole) ; Coupe budgétaire, Régime sec, Plan de rigueur (Économie de budget) ; Racket orbital, Abordage orbital, Flibustiers stellaires, Corsaires de Mars, Embuscade en orbite (Pirates de l’espace) ; Louvre martien, Cabinet de curiosités, Collection universelle (Musée planétaire) ; Robots hors la loi, Allergie au progrès, Terminator, Panique technologique (Technophobie) ; Taxe balnéaire, Front de mer (Pipeline).',
+      'Refusés : Pas dans mon jardin, Se serrer la ceinture, Voisins de palier, Le grand plongeon annulé, La bourse ou le vide (expressions toutes faites) ; Mer d’Aral, Budapest martienne, Riviera martienne, Barberousse (référence inconnue ou faible) ; Prélèvement automatique (oublie le décor de pirates) ; Saint-Tropez-sur-Mars, Une nuit au musée ; Airbnb forcé, Butagaz martien (marque plaquée).'
+    ].join('\n'),
+    ambiance: [
+      '- Il ne répète JAMAIS la carte, même en d’autres mots ou avec humour : ni prérequis, ni montant, ni prix, ni nombre de tuiles, ni ce que la carte donne, retire ou produit. Le joueur lit déjà tout cela sur la carte.',
+      '- Sa longueur varie, sans point final : une ligne si la carte est chargée, deux ou trois quand il y a de la place.',
+      '- Il part du sens exact du titre et reste crédible : une forêt synthétique est en plastique, on n’y entend pas de moteur.',
+      '- Il provoque une réaction : un sourire, une image, une pique. Une phrase mystérieuse qui irait à n’importe quelle carte est du « slop IA », même bien écrite. Pas de faux profond.',
+      '- Une seule idée, avec une chute claire : une chute, une référence ou un détail absurde.',
+      '- Le ton varie d’une carte à l’autre : blague, cynisme, sérieux, poésie, petite histoire. Les blagues de budget, de service après-vente et de pot-de-vin restent rares.',
+      '- Une référence garde sa forme la plus connue, même en anglais : « I’ll be back ».',
+      'EXEMPLES (s’en inspirer, ne jamais les recopier), avec entre parenthèses la carte.',
+      'Très aimés : « La dernière fois, ce sont des singes qui l’ont touché. Regardez où on en est » ; « Prière de ne pas toucher. Le dernier stagiaire corrige maintenant Einstein » (Le Monolithe) ; « On les a chassés de toutes les cités. Alors ils en ont bâti une, et ils ont gardé la clé » ; « Ici, personne ne demande ce que vous avez fait. C’est la seule règle, et la seule politesse » ; « Voleurs, menteurs, tricheurs : enfin un maire qui ressemble à ses électeurs » (Cité des bannis).',
+      'Aimés : « Jamais deux sans toit » (Triopolis) ; « Sortie obligatoire par la boutique » (Musée planétaire) ; « Allô la Terre ? Non mais allô, quoi » (Réseaux sociaux) ; « Ctrl+C, Ctrl+Usine » (Systèmes Cyberia) ; « Purée, ça rapporte » (Patates) ; « Personne ne vous entendra crier au voleur » ; « Rendez l’argent, gardez l’oxygène » ; « Merci de ne pas nourrir les fossiles » ; « Indiana Jones est prié de tout reposer » ; « Avez-vous essayé de l’éteindre, puis de le brûler ? » ; « Ils ont eu peur du futur, alors ils l’ont débranché » ; « Baignade autorisée, sortie de l’eau déconseillée » ; « Les anciens racontent qu’ici, on entendait les vagues. Les enfants croient à une légende » ; « Zéro entretien, zéro feuille morte. Merci de ne pas fumer à proximité ».',
+      'Refusés : « Dans le vide, même la loi finit par flotter » ; « Le silence est tombé sur la vallée, et il brille la nuit » (flou) ; « Il était là avant nous, et rien n’indique qu’il nous attendait » (faux profond) ; « Un enfant a collé son oreille contre l’écorce. Il n’a entendu qu’un moteur » (contresens : la forêt est en plastique) ; « Zéro oxygène » (paraphrase) ; « Au printemps, on passe l’aspirateur » ; « Le capitaine a un crochet, un perroquet et un casier ».'
+    ].join('\n'),
+    regle: [
+      '- Les mots des cartes officielles françaises, toujours les mêmes d’une carte à l’autre.',
+      '- Les pictogrammes et la phrase disent exactement la même chose, limites comprises (« MAX 2 »).',
+      '- « Lorsque… » introduit un effet déclenché.',
+      '- Ordre : le prérequis d’abord, puis les icônes de gauche à droite et de haut en bas, dans le sens de lecture.',
+      '- Verbes : « Augmentez » et « Diminuez » pour une production, « Gagnez » et « Perdez » pour vos ressources, « Ajoutez » pour une ressource posée sur une carte, « Retirez » pour les ressources d’un joueur.',
+      '- Nombres : en chiffres (« 1 microbe », « 2 titanes »). Seule exception : « une tuile », comme dans « Placez une tuile Océan ».',
+      '- Astérisque et MAJUSCULES vont ensemble : l’astérisque dit que l’icône ne suffit pas, et le texte en majuscules donne ce qui manque (« ajoutez 4 animaux à une AUTRE carte »). Toute icône avec astérisque a son complément en majuscules dans la phrase, et inversement.',
+      '- Majuscules sans astérisque : rares, seulement quand le texte remplace une icône ou annonce une permission inhabituelle.',
+      '- Qui est concerné : vous, un adversaire ou tous les joueurs, sans doute possible. Un comptage de badges précise « y compris celui-ci » quand la carte se compte elle-même.',
+      '- « Action : » pour ce qu’on active une fois par génération, « Effet : » pour ce qui est permanent.',
+      '- Clarté : le plus d’informations possible dans le texte le plus court possible, sans aucune ambiguïté.'
+    ].join('\n'),
+    references: [
+      '- Oui : clin d’œil, parodie, ambiance d’un film ou d’un jeu vidéo. Les références sont directes et assumées : on reconnaît l’œuvre au premier regard, par sa situation, son décor, ses couleurs et ses objets.',
+      '- Familles bienvenues : mèmes Internet, pubs et slogans, répliques de films et de séries, moments d’histoire, conquête spatiale réelle, mythes et religions, informatique, administration et vie quotidienne, sport, jeux de société, théories du complot. Varie les familles d’une proposition à l’autre.',
+      '- Romans et tableaux : seulement les plus célèbres, comme Frankenstein, La Joconde ou Le Cri. Chansons : à éviter.',
+      '- Une référence est connue de tous, sert l’idée de la carte et se comprend sans explication. Toutes les cartes n’en ont pas besoin.',
+      '- Un mème est redessiné : on reprend la situation avec des personnages originaux, jamais la photo ou le dessin d’origine.',
+      '- Quatre voies pour une image à référence : 1) la PARODIE d’un personnage connu, reconnaissable, dans une situation drôle et décalée, dessinée à notre façon (la créature d’Alien au guichet de l’immigration martienne, son ticket à la main) ; 2) la SCÈNE CULTE sans le personnage (couloir suintant, trou d’acide dans le sol, détecteur de mouvement, queue qui disparaît dans un conduit) ; 3) les personnages du DOMAINE PUBLIC (Dracula, le monstre de Frankenstein, les Martiens de La Guerre des mondes), sans copier la version d’un film récent ; 4) les MARQUES en clin d’œil ou en détournement, sans air de produit officiel.',
+      '- Limite : jamais la copie exacte, trait pour trait, d’un personnage protégé ou d’une image existante.'
+    ].join('\n')
+  },
+  tout: function () { try { var o = JSON.parse(lsGet(TMCharte.LS) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } },
+  modifiee: function (k) { return typeof TMCharte.tout()[k] === 'string'; },
+  // Texte d'une section tel que l'auteur le voit (le sien s'il l'a modifiée, sinon celui d'origine).
+  lire: function (k) { var t = TMCharte.tout()[k]; return typeof t === 'string' ? t : (TMCharte.ORIGINE[k] || ''); },
+  // texte === null : retour à la version d'origine de cette section.
+  ecrire: function (k, texte) {
+    if (!TMCharte.ORIGINE[k]) return;
+    var o = TMCharte.tout(); texte = texte == null ? null : String(texte).replace(/\r\n?/g, '\n');
+    if (texte === null || texte.trim() === TMCharte.ORIGINE[k].trim()) delete o[k]; else o[k] = texte;
+    lsSet(TMCharte.LS, Object.keys(o).length ? JSON.stringify(o) : null);
+  },
+  origine: function () { lsSet(TMCharte.LS, null); },
+  // Ce qui part vraiment à l'IA pour une section : sans espaces inutiles, coupé à MAX caractères.
+  envoyee: function (k) { var t = TMCharte.lire(k).replace(/[ \t]+\n/g, '\n').trim(); return t.length > TMCharte.MAX ? t.slice(0, TMCharte.MAX) : t; },
+  // sections : liste de clés. Le bloc donné aux IA ; chaîne vide si toutes les sections demandées sont vides.
+  pour: function (sections) {
+    var l = [];
+    TMCharte.SECTIONS.forEach(function (s) { if (sections.indexOf(s[0]) < 0) return; var t = TMCharte.envoyee(s[0]); if (t) l.push('[' + s[1].toUpperCase() + ']\n' + t); });
+    if (!l.length) return '';
+    return 'CHARTE DE CRÉATION DE L’AUTEUR. Ce sont SES règles : elles passent avant tes habitudes, et seule une consigne qu’il écrit pour cette carte passe avant elles. Les exemples montrent l’esprit voulu : inspire-t’en, ne les recopie jamais.\n' + l.join('\n') + '\nFIN DE LA CHARTE.\n';
+  },
+  // Point 747 : le contrôle se fait dans la même demande, sans appel payant de plus. quoi : 'textes' ou 'images'.
+  controle: function (quoi) {
+    return 'CONTRÔLE AVANT DE RÉPONDRE : relis chaque proposition contre la charte, et REMPLACE avant de répondre ' + (quoi === 'images'
+      ? 'toute image qui irait aussi bien à dix autres cartes, qui montre un objet sans lien évident avec le titre ou l’effet, un personnage sans rôle, une scène illogique dans la vraie vie, ou qui ne fait que redessiner les icônes. '
+      : 'tout titre qui irait aussi bien à dix autres cartes, qui est une expression toute faite, une référence à expliquer ou qui oublie le décor de la carte ; et tout texte d’ambiance qui redit la carte, qui est flou ou faussement profond, ou qui contredit le sens exact du titre. ');
+  }
+};
 // Point 342 : un titre PROPOSÉ par l'IA ne commence pas par un article (« Moulin à carbone », pas « Le moulin à carbone »), sauf s'il est
 // une référence ou une expression figée (« Les bronzés font du ski », « Le Caire »). Les titres déjà posés sur une carte n'y passent jamais.
 // Point 545 : la couleur de la carte décide du genre de titre (titres, associations, avis, générateur).
+// Ces deux règles de Julien ne sont pas dans la charte et ne la contredisent pas : elles restent (tableau avant / après).
 var REGLE_COULEUR = 'COULEUR ET TITRE : une carte VERTE ou BLEUE reste en jeu ; son titre nomme quelque chose qui DURE : une entité, un métier, un lieu, une machine, une technologie (« Ferrailleur », « Fonderie orbitale »), jamais une action faite une seule fois (« Ferraille à vendre »). ' +
   'Une carte ROUGE (événement) se joue une fois : son titre nomme un événement ou une action ponctuelle (« Ferraille à vendre », « Pluie de comètes »).';
 var REGLE_ARTICLE = 'ARTICLE : un titre ne commence PAS par un article (Le, La, Les, L’, Un, Une, Des) : « Moulin à carbone », « Dunes », « Orage », et non « Le moulin à carbone », « Les dunes », « L’orage ». ' +
   'Seule exception : le titre reprend tel quel le nom d’une œuvre ou d’un lieu, ou une expression figée, qui perdrait son sens sans son article (« Les bronzés font du ski », « Le Caire ») : alors "reference" = true. Dans tous les autres cas "reference" = false.';
-// Point 623 (27 décembre) : propositions « iconiques » : références connues d'un joueur français, vrais noms permis. Une partie seulement
-// des propositions : le reste garde le style sobre.
-var REFERENCES_FR = 'RÉFÉRENCES : seulement ce qu’un joueur FRANÇAIS reconnaît tout de suite : marques françaises ou très présentes en France, films, séries, chansons, publicités et expressions connus en France, mèmes Internet, ' +
-  'personnalités et figures historiques, grands projets scientifiques. Jamais une référence obscure, ni une marque ou une célébrité étrangère peu connue en France ; dans le doute, prends plus connu. ' +
-  'La référence colle à ce que la carte FAIT (elle aide à deviner l’effet), elle n’est jamais plaquée. Une personne réelle est évoquée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait. ';
-var TITRE_ICONIQUE = 'TITRE ICONIQUE À RÉFÉRENCE : un jeu de mots ou une référence connue, avec le VRAI nom de la marque, de l’œuvre ou de la personne si c’est plus fort (exemples du ton voulu, à ne pas recopier : « Dyson Atmos’Air », ' +
-  '« Uber Eats Bio », « Projet Oppenheimer », « Concession Tesla », « Parasite Xénomorphe »). 1 à 4 mots, 22 caractères au plus si possible, espaces compris. ' + REFERENCES_FR;
-// Point 697 (30 décembre 2026) : titres et dessins partent de la RÈGLE de la carte, jamais d'un thème voisin (ex. P25 « Quatrième objectif »).
-var REGLE_D_ABORD = 'LA RÈGLE D’ABORD : avant toute idée, dis-toi en une phrase simple ce que la règle de la carte change pour le joueur (ce qu’elle permet, donne, retire ou interdit, et ce qu’elle a de particulier). ' +
-  'Le titre et le dessin racontent CETTE règle, pas un thème voisin ni un simple mot de la carte. Exemple validé : une carte permet de réclamer un QUATRIÈME objectif alors que la partie n’en prévoit que trois ; bon dessin : un podium à trois marches et un quatrième qui fait la fête à côté ; mauvais dessin : une fusée ou un trophée, qui iraient à n’importe quelle carte. ' +
-  'L’humour, le jeu de mots, la marque ou la référence sont permis seulement s’ils servent la règle, jamais gratuits. ';
-// Point 728 (31 décembre 2026) : le texte d'ambiance ne répète JAMAIS la carte. Il remplace la règle « chaque texte nomme un élément concret » (147),
-// qui poussait l'IA à redire le prérequis, le prix ou ce que la carte donne.
-var REGLE_AMBIANCE = 'TEXTE D’AMBIANCE, RÈGLE ABSOLUE : il ne PARAPHRASE JAMAIS la carte. Interdit d’y redire, même en d’autres mots ou avec humour : le prérequis (« deux océans »), les M€, le prix ou le coût, ce que la carte donne, retire ou produit, ses nombres, ' +
-  'ni le nom de ses ressources, badges et tuiles quand il ne fait que les énumérer. Le joueur lit déjà tout cela sur la carte. Le texte apporte AUTRE CHOSE : une voix, un témoin, une conséquence inattendue, un détail de la vie sur Mars, une réplique, un clin d’œil qui va avec le titre et la scène. ' +
-  'Le lien avec la carte se sent, il ne se récite pas. Test avant de répondre : si une partie du texte redit une icône, un chiffre ou une phrase de la carte, réécris-le. ';
-// Point 729 : univers du jeu par défaut. Point 727 : pas de style enfantin sans que l'auteur le demande.
-var IMAGE_UNIVERS = 'UNIVERS : par défaut, l’image se passe dans l’univers de Terraforming Mars : colonisation et transformation de Mars, espace, bases et dômes, machines, corporations, science-fiction crédible ; un sujet terrestre (animal, métier, objet, ville) y est transposé (ex. du bétail = des vaches sous un dôme martien). ' +
-  'Mars change au fil du jeu : désert rouge, premières mousses, lacs, forêts, villes ; varie donc le décor et la palette, jamais tout orange. SEULE EXCEPTION : une image POÉTIQUE (rêve, métaphore, sensation) peut quitter cet univers, ou une demande de l’auteur. N’écris pas le nom du jeu dans la description. ';
-var STYLES_ADULTES = 'STYLE ADULTE : jamais de style enfantin, de jouet ni de jeu vidéo (briques, figurines, jouets en bois ou en plastique, peluches, pâte à modeler, chibi, mascotte, dessin d’enfant ou griffonnage, cubes, pixels, 3D ronde et brillante de jeu), sauf si l’auteur le demande ou l’a approuvé. ';
-// Point 698 : images lisibles sur une petite carte imprimée. Une aide pour bien composer, avec des compositions variées, pas une recette.
-var IMAGE_PETITE = 'PETITE CARTE IMPRIMÉE : l’image est vue en 6 cm de large et comprise d’un coup d’œil : une seule idée, un sujet assez grand, peu de détails, peu d’objets et de personnages. ' +
-  'Le sujet se détache souvent nettement du fond (contraste, lumière, fond calme), mais VARIE la composition d’une image à l’autre : ce n’est pas une recette. ' +
-  'Un mot ou une marque écrits dans l’image sont permis s’ils restent discrets, ou s’ils sont la blague elle-même (ex. le mème « This is fine ») ; donne alors le mot exact entre guillemets dans la description de la scène. Sinon, pas de texte. ';
-// Point 720 (31 décembre 2026) : ce qui distingue les images que Julien met lui-même sur ses cartes : couleurs vives, une action claire qui raconte la règle,
-// souvent un personnage drôle. Celles du site étaient statiques et ternes.
-var IMAGE_QUI_RACONTE = 'IMAGE QUI RACONTE : quelque chose SE PASSE. Une seule action, à son moment le plus fort, que l’on comprend sans lire la carte (quelqu’un ou quelque chose FAIT ce que la règle dit), jamais un décor vide, un portrait figé ni une machine posée là. ' +
-  'COULEURS VIVES et contrastées, lumière franche ; jamais terne, grisâtre ni tout orange. ';
-// La même chose, en anglais, ajoutée à la demande de dessin des deux belles images.
-var IMAGE_BELLE = { action: ' One single dynamic action caught at its peak, instantly readable at a glance even in small print. Vivid, saturated, contrasting colours, strong clear lighting, clean uncluttered background.',
-  personnage: ' One original, expressive character (not based on any existing character) in a funny situation, clear body language and facial expression, grown-up illustration (not childish, not toy-like), instantly readable at a glance even in small print. Vivid, saturated, contrasting colours, strong clear lighting, clean uncluttered background.' };
-// Images, plan A : le vrai nom part tel quel à OpenAI. S'il est refusé, drawOne (aide-ecriture.js) passe seul au plan B, sans aucun nom.
-var IMAGE_VRAIS_NOMS = 'VRAIS NOMS : une marque, un produit, un logo, un lieu ou une personne RÉELS, cités par l’auteur ou par le titre, ou choisis par toi pour une idée à référence, gardent leur vrai nom, en français dans l’idée et en anglais ' +
-  'dans la description de la scène (ex. « Elon Musk standing on a Tesla Cybertruck, SpaceX logo on the door »), sans les remplacer par « un dirigeant » ou « une marque » : si le générateur d’images refuse, le site relance seul une version sans nom. ' +
-  'Une personne réelle est montrée avec respect, jamais ridiculisée ni dans une situation dégradante. ';
-// Point 692 (29 décembre 2026) : plus de quota pour les images : au plus une idée à référence sur quatre, souvent aucune, et des références variées
-// (les marques revenaient à chaque fois). nb = 1 : seulement si la référence s'impose.
+// Point 697 (30 décembre 2026), réécrit pour la charte : la méthode. On part de la règle de la carte ; le titre la dit, l'image colle d'abord au titre.
+var REGLE_D_ABORD = 'MÉTHODE : avant toute idée, dis-toi en une phrase simple ce que la règle de la carte change pour le joueur (ce qu’elle permet, donne, retire ou interdit, et ce qu’elle a de particulier). ' +
+  'Le TITRE dit cette règle. L’IMAGE colle d’abord au titre, puis à l’esprit de la règle, sans jamais redessiner les icônes. Rien ne part d’un thème voisin ni d’un simple mot de la carte. ' +
+  'Exemple validé : une carte permet de réclamer un QUATRIÈME objectif alors que la partie n’en prévoit que trois ; bon dessin : un podium à trois marches et un quatrième qui fait la fête à côté ; mauvais dessin : une fusée ou un trophée, qui iraient à n’importe quelle carte. ';
+// Personnes réelles : règle inchangée par la charte (point 749).
+var PERSONNES_REELLES = 'PERSONNE RÉELLE : elle garde son vrai nom et elle est évoquée ou montrée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait, jamais ridiculisée ni dans une situation dégradante. ';
+// Point 698 : images lisibles sur une petite carte imprimée (réglage technique : taille d'impression, mots écrits dans l'image).
+var IMAGE_PETITE = 'PETITE CARTE IMPRIMÉE : l’image est vue en 6 cm de large et comprise d’un coup d’œil : une seule idée, un sujet assez grand. VARIE la composition d’une image à l’autre : ce n’est pas une recette. ' +
+  'Un mot ou une marque écrits dans l’image sont permis s’ils restent discrets, ou s’ils sont la blague elle-même (ex. un panneau « Budget épuisé ») ; donne alors le mot exact entre guillemets dans la description de la scène. Sinon, pas de texte. ';
+// Les deux belles images (point 720), réécrites pour la charte : une action ou une idée forte ; un personnage seulement s'il a un rôle.
+var IMAGE_BELLE = { action: ' One single clear idea caught at its strongest moment, instantly readable at a glance even in small print. Vivid, saturated, contrasting colours, strong clear lighting, clean uncluttered background.',
+  personnage: ' One expressive character who plays a real part in the idea, in a funny situation, clear body language and facial expression, grown-up illustration (not childish, not toy-like), instantly readable at a glance even in small print. Vivid, saturated, contrasting colours, strong clear lighting, clean uncluttered background.' };
+// Point 749 (remplace « vrais noms » du 623 et « personnage de fiction jamais nommé » du 121) : comment écrire la description d'une image à référence.
+// Si OpenAI refuse, drawOne (aide-ecriture.js) relance seul la même scène avec une créature originale, une seule fois.
+var IMAGE_REFERENCES = 'IMAGE À RÉFÉRENCE (voir la charte) : dans la description de la scène, en anglais, NOMME ce qui doit être reconnu : l’œuvre, le personnage parodié, le personnage du domaine public, la marque détournée, le lieu ou la personne réelle (ex. « a parody of the Alien xenomorph, redrawn in our own style, queuing at a Martian immigration desk, holding a paper ticket »). ' +
+  'Un personnage protégé n’apparaît QUE en parodie : situation drôle et décalée, dessin à notre façon ; n’écris jamais « exact », « faithful », « identical », « movie still », « official » ni « in the style of » l’œuvre. Sinon, prends la scène culte sans le personnage. ' +
+  'Un mème : la situation, rejouée par des personnages originaux. Une marque : un clin d’œil ou un détournement, jamais une publicité ni un produit officiel. Si le générateur d’images refuse, le site relance seul la même scène avec une créature originale. ' + PERSONNES_REELLES;
+// Point 692, réécrit pour la charte : pas de quota de références ; les familles permises sont dans la charte.
+// nb = 1 : seulement si la référence s'impose.
 function melangeImages(nb, mot) {
   var k = Math.max(1, Math.floor(nb / 4));
-  return (nb > 1 ? 'RÉFÉRENCES, AVEC RETENUE : AU PLUS ' + k + ' des ' + nb + ' ' + mot + ' montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cet effet, jamais pour remplir un quota. ' +
-    'VARIE le genre de référence : mème, scène de film ou de série évoquée, expression prise au pied de la lettre, personnalité, figure historique ou marque ; une marque n’est qu’un cas parmi les autres, jamais le choix par défaut. ' +
-    'Les autres ' + mot + ' sont LIBRES : la meilleure scène pour cet effet, réaliste, poétique, drôle ou spectaculaire, sans marque ni célébrité. ' +
+  return nb > 1 ? 'RÉFÉRENCES, AVEC RETENUE : AU PLUS ' + k + ' des ' + nb + ' ' + mot + ' montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cette carte, jamais pour remplir un quota. ' +
+    'Prends-la dans les familles de la charte, en changeant de famille d’une fois à l’autre. Les autres ' + mot + ' sont LIBRES : la meilleure scène pour cette carte. ' +
     'Si le titre de la carte fait déjà une référence, une image peut coller exactement à celle-là. '
-    : 'Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cet effet, ou bien une scène libre. ') + REFERENCES_FR;
+    : 'Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cette carte, ou bien une scène libre. ';
 }
 function sansArticle(titre, reference) {
   var t = String(titre || '').trim(); if (reference) return t;
@@ -107,9 +196,10 @@ var TMTon = {
     function dit(x) { return x[1] + ' (' + x[2] + ')'; }
     var tete = 'TON IMPOSÉ PAR L’AUTEUR : ' + (nb > 1 ? 'CHAQUE texte d’ambiance que tu écris est' : 'le texte d’ambiance que tu écris est') + ' dans ce ton et aucun autre : ';
     var fin = '. Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre.';
-    if (v === 'humour') return tete + 'humour. ' + (nb > 1 ? 'VARIE l’humour d’un texte à l’autre' : 'Choisis l’humour qui va le mieux à cette carte') + ' : ' + TMTon.TONS.slice(0, 3).map(dit).join(' ; ') + ', ou tout autre humour qui colle à la carte' + fin + TMTon.sien(nb);
+    if (v === 'humour') return tete + 'humour. ' + (nb > 1 ? 'VARIE l’humour d’un texte à l’autre' : 'Choisis l’humour qui va le mieux à cette carte') + ' : ' + TMTon.TONS.slice(1, 3).map(dit).join(' ; ') + ', ou tout autre humour qui colle à la carte ; l’humour d’argent (budgets, factures, pots-de-vin) reste rare' + fin + TMTon.sien(nb);
     if (v) return tete + dit(c) + fin + (TMTon.categorie() === 'humour' ? TMTon.sien(nb) : '');
-    return 'TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : ' + TMTon.TONS.map(dit).join(' ; ') + '.' + (nb > 1 ? ' MÉLANGE ces tons d’un texte à l’autre.' : ' Prends celui qui va le mieux à cette carte.') + TMTon.sien(nb);
+    // Réécrit pour la charte : l'humour d'argent n'est plus un ton à part entière du mélange, la petite histoire entre dans chaque ton.
+    return 'TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : ' + TMTon.TONS.slice(1).map(dit).join(' ; ') + '. Une petite histoire avec une chute va avec chacun de ces tons.' + (nb > 1 ? ' MÉLANGE ces tons d’un texte à l’autre ; l’humour d’argent (' + TMTon.TONS[0][2] + ') reste rare : un texte au plus, classé « ' + TMTon.TONS[0][1] + ' ».' : ' Prends celui qui va le mieux à cette carte ; l’humour d’argent (budgets, factures) reste rare.') + TMTon.sien(nb);
   },
   // ---------- Point 722 : l'humour de l'auteur, sans enfermer ----------
   // Textes d'ambiance écrits à la main sur des cartes validées (rangés par js/journal-apprentissage.js, restent dans ce navigateur). Au plus 3 textes sur 10

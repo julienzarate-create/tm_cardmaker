@@ -1,0 +1,54 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "anciennesRetirees": [],
+  "controle": [
+   true,
+   true,
+   true
+  ],
+  "gardees": [
+   "string",
+   "string"
+  ],
+  "modifiee": [
+   true,
+   true,
+   false
+  ],
+  "origine": [
+   false,
+   true,
+   null
+  ],
+  "partout": {
+   "ambiances": true,
+   "avis": true,
+   "clarte": true,
+   "generateur": true,
+   "images": true,
+   "optimiser": true,
+   "titres": true
+  },
+  "sections": [
+   "image",
+   "titre",
+   "ambiance",
+   "regle",
+   "references"
+  ],
+  "toutVide": [
+   "",
+   "string",
+   true
+  ],
+  "tropLongue": [
+   true,
+   20000
+  ],
+  "videe": [
+   true,
+   true
+  ]
+ }
+}

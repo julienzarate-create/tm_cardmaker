@@ -89,9 +89,9 @@ module.exports = [
   { nom: 'deux-meilleures-images', noeud: async page => {
     const { CARTE_TEST, poserIA, serie, pretes } = require('./80-optimiser.js').outils, out = {}, dessins = []; let consigne = '';
     await poserIA(page, { genres: ['personnage', 'libre', 'libre', 'action'] }); await serie(page);
-    page.on('request', r => { const t = r.postData() || ''; if (/images\/generations/.test(r.url()) && t) { const c = JSON.parse(t); dessins.push([c.quality, /colony ([^.]*)/.exec(c.prompt)[1], /single dynamic action/.test(c.prompt) ? 'action' : /expressive character/.test(c.prompt) ? 'personnage' : '']); } else if (/associations/.test(t) && /openai/.test(r.url())) consigne = consigne || t; });
+    page.on('request', r => { const t = r.postData() || ''; if (/images\/generations/.test(r.url()) && t) { const c = JSON.parse(t); dessins.push([c.quality, /colony ([^.]*)/.exec(c.prompt)[1], /One single clear idea/.test(c.prompt) ? 'action' : /expressive character/.test(c.prompt) ? 'personnage' : '']); } else if (/associations/.test(t) && /openai/.test(r.url())) consigne = consigne || t; });
     const [choix] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-a="optimiser-ajout"]')]); await choix.setFiles(CARTE_TEST); await pretes(page, 2);
-    out.deux = dessins.slice(); out.position = await page.evaluate(() => document.querySelector('.opt-pos').textContent); out.consigne = [/LES DEUX MEILLEURES IMAGES/, /COULEURS VIVES/, /personnage existant/].map(x => x.test(consigne));
+    out.deux = dessins.slice(); out.position = await page.evaluate(() => document.querySelector('.opt-pos').textContent); out.consigne = [/LES DEUX MEILLEURES IMAGES/, /couleurs vives/, /SEULEMENT si un personnage a un vrai rôle/].map(x => x.test(consigne));
     await page.click('[data-o="suiv"]'); await page.waitForTimeout(1200); out.brouillonApres = await page.evaluate(() => document.querySelector('.opt-neuve') && document.querySelector('.opt-neuve').textContent.replace(/≈.*/, '').trim());
     await page.click('[data-o="suiv"]'); await pretes(page, 3); out.trois = dessins.slice(2); return out;
   } },

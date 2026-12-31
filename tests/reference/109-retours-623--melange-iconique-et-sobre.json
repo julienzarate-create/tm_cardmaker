@@ -1,22 +1,27 @@
 {
  "erreursJs": [],
  "resultat": {
-  "fictionToujoursOriginale": true,
+  "charteEnvoyee": true,
   "images": [
    "RÉFÉRENCES, AVEC RETENUE : AU PLUS 1 des 4 idées montre une référence connue",
    "RÉFÉRENCES, AVEC RETENUE : AU PLUS 1 des 2 idées montre une référence connue",
    ""
   ],
-  "logoPermis": true,
+  "logoDetourne": true,
   "messageDeLAuteur": "",
+  "parodiePermise": true,
   "titres": [
+   [
+    3,
+    "effet"
+   ],
    [
     2,
     "proche"
    ],
    [
-    3,
-    "effet"
+    2,
+    "jeu"
    ],
    [
     2,
@@ -25,14 +30,6 @@
    [
     1,
     "image"
-   ],
-   [
-    1,
-    "invente"
-   ],
-   [
-    1,
-    "decale"
    ]
   ],
   "total": 10
