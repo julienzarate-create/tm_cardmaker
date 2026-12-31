@@ -56,16 +56,16 @@ module.exports = [
   } },
   // 338 (remplace 326) : cinq cartes envoyées d'un coup : les 4 propositions de la carte affichée, puis les 4 de la suivante, et on
   // s'arrête là ; la suite quand on avance. La suivante commence sans attendre un choix (la proposition 1 est toujours affichée).
-  { nom: 'quatre-propositions-puis-carte-suivante', noeud: async page => {
+  { nom: 'deux-propositions-puis-carte-suivante', noeud: async page => {
     const { journal, attente } = await poserIA(page), out = {}, images = () => journal.filter(x => /^image/.test(x)).length; await serie(page); attente.image = 250;
     await choisir(page, ['a.jpg', 'b.jpg', 'c.jpg', 'd.jpg', 'e.jpg']); out.question = await page.waitForSelector('.tm-dialogue').then(d => d.innerText()).then(t => t.split('\n').filter(x => /propositions/.test(x))); await oui(page); await pretes(page, 1);
-    out.ordre = []; for (let i = 0; i < 400; i++) { const p = await pretesParCarte(page); if (out.ordre[out.ordre.length - 1] !== p) out.ordre.push(p); if (p === '4 4 0 0 0') break; await page.waitForTimeout(60); }
+    out.ordre = []; for (let i = 0; i < 400; i++) { const p = await pretesParCarte(page); if (out.ordre[out.ordre.length - 1] !== p) out.ordre.push(p); if (p === '2 2 0 0 0') break; await page.waitForTimeout(60); }
     // L'ordre seul compte (une étape peut passer entre deux regards) : jamais la carte 2 avant que la carte 1 soit complète.
-    out.ordre = { respecte: out.ordre.every(p => { const [a, b, ...x] = p.split(' ').map(Number); return (b === 0 || a === 4) && x.every(n => !n); }), fin: out.ordre.pop() };
-    out.depart = await attendre(page, '4 4 0 0 0'); out.images = images(); out.position = await page.evaluate(() => TMOptim.etat().pos);
-    await page.click('[data-o="suiv"]'); out.proposition2 = await attendre(page, '4 4 0 0 0');
-    await ouvrir(page, 1); await pretes(page, 4); out.carte2 = await page.evaluate(() => ({ position: TMOptim.etat().pos, texte: document.querySelector('.opt-pos').textContent })); out.bandeCarte2 = await attendre(page, '4 4 4 0 0');
-    await ouvrir(page, 4); out.derniereCarte = await attendre(page, '4 4 4 0 4'); out.imagesEnTout = images(); return out;
+    out.ordre = { respecte: out.ordre.every(p => { const [a, b, ...x] = p.split(' ').map(Number); return (b === 0 || a === 2) && x.every(n => !n); }), fin: out.ordre.pop() };
+    out.depart = await attendre(page, '2 2 0 0 0'); out.images = images(); out.position = await page.evaluate(() => TMOptim.etat().pos);
+    await page.click('[data-o="suiv"]'); out.proposition2 = await attendre(page, '2 2 0 0 0');
+    await ouvrir(page, 1); await pretes(page, 2); out.carte2 = await page.evaluate(() => ({ position: TMOptim.etat().pos, texte: document.querySelector('.opt-pos').textContent })); out.bandeCarte2 = await attendre(page, '2 2 2 0 0');
+    await ouvrir(page, 4); out.derniereCarte = await attendre(page, '2 2 2 0 2'); out.imagesEnTout = images(); return out;
   } },
   // 326 : image refusée : relancée une fois sans rien dire, puis proposition suivante ; clé refusée : message, aucune relance.
   { nom: 'echec-relance-puis-suivante', noeud: async page => {
@@ -76,7 +76,7 @@ module.exports = [
     });
     await serie(page); await page.evaluate(() => localStorage.setItem('tm_optim_avance_490', '1')); const lire = () => page.evaluate(() => { const s = TMOptim.etat(); return { titres: s.associations.map(a => a.titre + ' : ' + a.etat), erreur: s.erreur }; });
     await choisir(page, ['a.jpg']); await pretes(page, 2); out.passeALaSuivante = await lire(); out.demandes = vus.splice(0);
-    panne = () => 401; await page.click('[data-o="suiv"]'); await page.waitForFunction(() => TMOptim.etat().erreur, null, { timeout: 15000 }); out.cleRefusee = await lire(); out.demandesCle = vus.splice(0); out.recherches = journal.filter(x => /associations/.test(x)).length;
+    await page.click('[data-o="suiv"]'); await page.waitForTimeout(1200); panne = () => 401; await page.click('[data-o="suiv"]'); await page.waitForFunction(() => TMOptim.etat().erreur, null, { timeout: 15000 }); out.cleRefusee = await lire(); out.demandesCle = vus.splice(0); out.recherches = journal.filter(x => /associations/.test(x)).length;
     return out;
   } },
   // 325 et 339 : les mêmes cartes officielles, avec leurs vraies données, envoyées à Claude et à ChatGPT ; trois affichées dans les deux

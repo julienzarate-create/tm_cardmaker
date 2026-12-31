@@ -1,0 +1,71 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancien": [
+   "Humour",
+   "Décalé",
+   "Décalé : l’absurde, le quotidien au milieu de la conquête spatiale.",
+   "decale",
+   "Humour (décalé)"
+  ],
+  "cynique": [
+   "Humour",
+   "Cynique et corporatiste",
+   "Cynique et corporatiste : la langue de bois et la mauvaise foi des corporations.",
+   "cynique",
+   "Humour (cynique et corporatiste)"
+  ],
+  "hasard": [
+   "Au hasard",
+   "caché",
+   "Au hasard : les tons sont mélangés, selon la carte.",
+   null,
+   "Au hasard"
+  ],
+  "humour": [
+   "Humour",
+   "Tous les humours",
+   "Tous les humours : les humours sont mélangés, sans toujours revenir au même.",
+   "humour",
+   "Humour (tous les humours)"
+  ],
+  "listes": [
+   [
+    "Au hasard",
+    "Humour",
+    "Sérieux",
+    "Poétique",
+    "Épique"
+   ],
+   [
+    "Tous les humours",
+    "Économique",
+    "Décalé",
+    "Cynique et corporatiste"
+   ]
+  ],
+  "poetique": [
+   "Poétique",
+   "caché",
+   "Poétique : des images et des sensations, un peu de rêve.",
+   "poetique",
+   "Poétique"
+  ],
+  "siens": {
+   "cynique": "3 sur 10",
+   "epique": "",
+   "exemplesChangent": true,
+   "gardes": 20,
+   "humour": "3 sur 10",
+   "nombreExemples": 6,
+   "nombres": [
+    "3 sur 10",
+    "1 sur 4",
+    ""
+   ],
+   "poetique": "",
+   "sansTexte": "",
+   "serieux": ""
+  }
+ }
+}

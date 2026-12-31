@@ -8,8 +8,8 @@
    "Claude : classement",
    "Claude : lecture de la carte",
    "Claude : sujet",
-   "image : a colony Caméléons moléculaires. Art style: old engraving. C",
-   "image : a colony Le Chant des mimes. Art style: old engraving. Card "
+   "image : a colony Caméléons moléculaires. Art style: old engraving. O",
+   "image : a colony Le Chant des mimes. Art style: old engraving. One o"
   ],
   "coteACote": {
    "aGauche": true,
@@ -43,9 +43,7 @@
    "position": -1,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Chant des mimes : prete",
-    "Caméléons moléculaires 2 : prete",
-    "Chant des mimes 2 : prete"
+    "Chant des mimes : prete"
    ],
    "titre": "BACTÉRIES MIMÉTIQUES",
    "validee": false
@@ -56,24 +54,15 @@
    "Masquer la carte initiale",
    "Les boutons de droite (titres, illustration, avis) n’ont pas la place de s’afficher : masque la carte initiale ou replie une colonne.",
    "◀",
-   "Proposition 1/4",
+   "Proposition 1/2",
    "▶",
    "Titres proposés (un clic pose le titre et son ambiance, l’illustration reste)",
    "Caméléons moléculaires",
    "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
    "Chant des mimes",
    "Elles ont appris à chanter comme les autres",
-   "Caméléons moléculaires 2",
-   "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
-   "Chant des mimes 2",
-   "Elles ont appris à chanter comme les autres",
    "Style graphique : Gravure ancienne",
    "Chaque badge joué devient un costume.",
-   "Brouillon Elle te plaît ?",
-   "Améliorer cette image",
-   "≈ 0,018 €",
-   "En haute qualité",
-   "≈ 0,054 €",
    "🎤",
    "Variante de celle-ci",
    "≈ 0,006 €",
@@ -111,9 +100,7 @@
    "position": 0,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Chant des mimes : prete",
-    "Caméléons moléculaires 2 : prete",
-    "Chant des mimes 2 : prete"
+    "Chant des mimes : prete"
    ],
    "titre": "CAMÉLÉONS MOLÉCULAIRES",
    "validee": false
@@ -151,9 +138,7 @@
    "position": 1,
    "propositions": [
     "Caméléons moléculaires : prete",
-    "Chant des mimes : prete",
-    "Caméléons moléculaires 2 : prete",
-    "Chant des mimes 2 : prete"
+    "Chant des mimes : prete"
    ],
    "titre": "CHANT DES MIMES",
    "validee": false

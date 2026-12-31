@@ -728,7 +728,8 @@ function prodLineDrop(id, box, x, y, sign) {
   l = L(id); if (!l || !l._sm) { arrangeProd(box); return true; }   // fusionnée avec une icône identique de la ligne
   l._sm.lnMan = true;
   if (t.kind === "line") {
-    var oa = t.after ? (t.after._sm.o || 0) : null, ob = t.before ? (t.before._sm.o || 0) : null;
+    // Erreur du journal (31 décembre) : une voisine sans réglages (« OU » posé seul) ou partie avec l'icône fusionnée n'a pas d'ordre.
+    var ordre = function (m) { return m && m._sm ? (m._sm.o || 0) : null; }, oa = ordre(t.after), ob = ordre(t.before);
     l._sm.o = oa != null && ob != null ? (oa + ob) / 2 : ob != null ? ob - 1 : oa != null ? oa + 1 : l._sm.o;
   }
   arrangeProd(box); if (box._inReq) arrangeReq();
@@ -1521,11 +1522,12 @@ E.updateStepper = function () {
   var topTag = l && cat(l) === "tags" && !l._inReq && !boxOf(l) && inTagZone(l.x + l.width / 2, l.y + l.height / 2);
   var smartOk = l && canSmart(l) && !(smKind(l) === "one" && !(blockList[l.iNum] && blockList[l.iNum].otherbg) && !astBtnOk(l));
   var pvL = !!(l && l._pvLibre && E.pvLibreBarre);   // point 120 : petite barre de l'icône PV libre
-  if (!l || topTag || dragging || (!pvL && !smartOk && !astBtnOk(l)) || (!pvL && !vertical() && !l._sm)) { if (el) el.style.display = "none"; return; }
+  var barL = l && !l._inReq && estPvInconnu(l);   // point 716 : « PV −? », bouton « Barrer »
+  if (!l || topTag || dragging || (!pvL && !barL && !smartOk && !astBtnOk(l)) || (!pvL && !barL && !vertical() && !l._sm)) { if (el) el.style.display = "none"; return; }
   el = stepperEl(); el.classList.remove("sm-cost");
   var isBox = l.type === "production";
   if (el._subFor !== id) el._subOpen = false;
-  var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + JSON.stringify(l._pvLibre || 0) + "|" + !!l.obg + "|" + !!l._inReq + "|" + astsOf(l).length + "|" + (l._sign || "") + "|" + !!el._subOpen;
+  var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + JSON.stringify(l._pvLibre || 0) + "|" + !!l.obg + "|" + !!l._inReq + "|" + !!l.barre + "|" + astsOf(l).length + "|" + (l._sign || "") + "|" + !!el._subOpen;
   if (el._key !== key) {
     el._key = key; el.innerHTML = ""; el._subFor = id;
     var host = el;
@@ -1544,6 +1546,7 @@ E.updateStepper = function () {
       host.appendChild(s2); return s2;
     }
     if (pvL) E.pvLibreBarre(el, id, l, btn);
+    if (barL) btn("Barrer", l.barre ? "Retirer la croix rouge de la pastille" : "Barrer la pastille d’une croix rouge fine", function () { basculerBarre(id); E.updateStepper(); }, !!l.barre);
     var k = isBox ? "box" : canSmart(l) ? smKind(l) : "plain";
     if (pvL) k = "pvlibre";
     var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";

@@ -127,6 +127,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `sauvegarde-page.js` | point 499 : bloc « Sauvegarde de la page » de l'onglet « Fichier » : bouton, heure du dernier enregistrement, avertissement à la fermeture |
 | `polices-titre.js` | point 502 : polices du titre (`TMPolices`) : SpaceX et celles ajoutées par Julien (IndexedDB `tm_polices_titre`), accents dessinés quand la police n'en a pas, place dans le RAW |
 | `journal-apprentissage.js` | point 500 : journal d'apprentissage automatique (`TMApprentissage`) : trois états par carte, différences en français, gestes, temps, fichier ZIP |
+| `journal-histoire.js` | point 723 : l'histoire de chaque carte (`TMHistoire`) : propositions et images du site, pouces, consignes, conseils, réglages, sort de chaque proposition |
 | `regles-apprises.js` | point 501 : règles apprises en local (`TMRegles`) : recherche d'une cause mesurable, proposition, application, suivi et recalage |
 | `touches-cartes.js` | point 501 : touches Alt + P, H, V, N, S |
 | `fiche-officielle.js` | point 649 : fiche simplifiée d'une carte officielle absente des deux sites (`TMFiche`) ; `FICHES` = effets écrits à la main |
@@ -639,6 +640,19 @@ Points 713 et 714 (31 décembre 2026), `FORMAT_RAW` inchangé (rien de nouveau d
 `askConsigne` (`aide-ecriture.js`), `demande` (`optimiser-carte.js`), la proposition des avis et le générateur (ces deux-là seulement quand un ton est choisi). L'import n'est pas concerné : il traduit.
 **714** : `NB_PROPS` = 10 (Écriture et zone à droite de la carte, qui partagent la même liste), `NB_VARIANTES` = 3 ; l'optimisation garde ses 4 associations. Dépenses : champ `p` = nombre de propositions demandées ; le prix d'un bouton de titres ou
 d'ambiances ne compte que les demandes du même nombre (`TMCost.PAR_NOMBRE`).
+
+Points 715 à 724 (31 décembre 2026 ; 717, 718 et 721 non validés), `FORMAT_RAW` inchangé (seul champ utilisé : `barre`, qui existait déjà).
+**715** : `custom_assets/cube_or_carre`. **716** : `misc/vp_negatif_inconnu`, rangé dans « Points de victoire » (`menuSection`, `VP_RANGEES`) : dessin seulement (aucune phrase, aucune valeur). « Barrer » (petite barre) et « Barré » (panneau) écrivent le même
+champ `barre` ; pour cette pastille, `drawBarreRouge` remplace la croix noire. À l'import, une croix rouge lue juste après la pastille la barre.
+**719** : `optimiserPlace` note d'abord les icônes du corps (`E._corps`) : une disposition en colonne les montait au-dessus de la zone du corps avant la réécriture de la description, qui perdait leur phrase.
+**Images ratées** : `imageLisible(num)` (`blocs-et-projets.js`) rend l'image prête à dessiner ou null ; **ne jamais dessiner `blockList[…].obj` sans elle** (une image « complete » mais cassée arrête tout le dessin). `relancerImage` la redemande.
+**720** : associations de l'optimisation : champ `genre` ; `ordonner` met une scène d'action puis un personnage en tête (`image.belle`), dessinés en `QUALITE_BELLE` ; `autoMax` = 2, plus l'image d'origine si elle est gardée ou embellie. Les suivantes sont
+des brouillons. `IMAGE_QUI_RACONTE` et `IMAGE_BELLE` (`outils.js`). Sans la case « Illustration » : 4 associations, comme avant.
+**722** : `TMTon.retenir` / `TMTon.sien` : textes d'ambiance écrits à la main sur des cartes validées (`tm_ambiances_main`), au plus 3 textes sur 10 s'en inspirent, jamais pour un ton sans humour.
+**723** : `js/journal-histoire.js`, fiche `histoire`, limites relevées. **Toute nouvelle façon de proposer un titre, un texte ou une image envoie `tm-propositions` ou `tm-image-proposee`** (`galAdd` le fait pour les images). ZIP : `histoire.txt`, `images/`,
+`demandes-ia.json` ; `journal.json` a `sortDesPropositions` et `consignesEtSuites`. Jamais de clé (`masquer`).
+**724** : `TMTon.MENU`, `HUMOURS`, `TONS` ; les valeurs gardées du 713 restent lues, `humour` = tous les humours.
+**Essais** : `tests/scenarios/125-retours-715.js`.
 
 ### Mise en ligne bloquée sur « Queued »
 

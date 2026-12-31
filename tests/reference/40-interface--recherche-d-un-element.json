@@ -56,6 +56,7 @@
     "custom_assets/cube_or = Cube Or",
     "custom_assets/cube_argent_metal = Cube Argent",
     "custom_assets/cube_blanc = Cube blanc carré",
+    "custom_assets/cube_or_carre = Cube or carré",
     "custom_assets/cube_blanc_3d = Cube blanc",
     "custom_assets/cube_gris = Cube gris",
     "custom_assets/cube_multicolore = Cube multicolore",
@@ -82,6 +83,7 @@
    ],
    "pv": [
     "VPs/VPnegative = −PV",
+    "misc/vp_negatif_inconnu = PV −?",
     "VPs/1_for = 1 PV par…",
     "VPs/1 = 1 PV",
     "VPs/2_for = 2 PV par…",

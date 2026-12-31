@@ -595,14 +595,14 @@ var _syncPV = E.sync;
 E.sync = function () { var r = _syncPV ? _syncPV.apply(this, arguments) : undefined; majBoutonPV(); return r; };
 // Point 150 (habillage 9, audit E22) : Points de victoire en rangées nommées : « PV fixes » (1 à 5 PV), « PV par élément »
 // (1 PV par…, 2 PV par…), puis « Fond PV » et « −PV ». Affichage seulement (ordre des boutons, titres de rangée).
-var VP_RANGEES = [["PV fixes", ["1", "2", "3", "4", "5"]], ["PV par élément", ["1_for", "2_for"]], ["Fond et PV négatifs", ["blank", "VPnegative"]]];
+var VP_RANGEES = [["PV fixes", ["1", "2", "3", "4", "5"]], ["PV par élément", ["1_for", "2_for"]], ["Fond et PV négatifs", ["blank", "VPnegative", "misc/vp_negatif_inconnu"]]];
 function sortVPs() {
   var host = $("VPs"); if (!host) return;
   VP_RANGEES.forEach(function (r, k) {
     var t = $("vp-rangee-" + k);
     if (!t) { t = document.createElement("div"); t.id = "vp-rangee-" + k; t.className = "sb-rangee-titre"; t.textContent = r[0]; }
     host.appendChild(t);
-    r[1].forEach(function (sv) { var i = idxOf("VPs", sv), el = i >= 0 ? $("image" + i) : null; if (el) host.appendChild(el); });
+    r[1].forEach(function (sv) { var k2 = sv.split("/"), i = k2[1] ? idxOf(k2[0], k2[1]) : idxOf("VPs", sv), el = i >= 0 ? $("image" + i) : null; if (el) host.appendChild(el); });
   });
 }
 function setupVPs() {

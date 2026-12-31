@@ -33,6 +33,7 @@ function decorate(id, t) {
   if (t.dedans && _import && exists(id)) E().mcMettreNegIn(id);   // point 279 : « −1 » écrit dans la pièce M€
   if (t.marker && exists(id)) E().setSubs(id, [t.marker]);
   if (t.free && exists(id)) E().setSm(id, 'free', true);   // point 677
+  if (t.barre && exists(id)) aLayers[id].barre = true;   // point 716
   // Point 197 : tuile spéciale entourée de jaune = Fond jaune ; les ressources entourées de jaune juste après = son bonus d'adjacence.
   if (t.yob && exists(id) && typeof isTuileSpeciale === 'function' && isTuileSpeciale(aLayers[id])) {
     E().setFondJaune(id, true);
@@ -55,7 +56,8 @@ function tokens(items) {
       out.push({ k: 'sym', v: it.value, prod: !!it.production, boite: it.boite || 0 }); num = null; sign = ''; return;
     }
     if (it.type !== 'icon' || !it.icon) return;
-    if (it.icon === 'misc/red_cross') return;
+    // Point 716 : une croix rouge lue juste après la pastille « PV −? » = la pastille est barrée.
+    if (it.icon === 'misc/red_cross') { var pv = out[out.length - 1]; if (pv && pv.key === 'misc/vp_negatif_inconnu') pv.barre = true; return; }
     var t = { k: 'icon', key: it.icon, n: 1, x: '', sign: sign, obg: !!it.otherPlayer, marker: it.marker || '', free: !!it.free, prod: !!it.production, boite: it.boite || 0, yob: !!it.yellowOutline };
     // Point 197 : bonus d'adjacence (ressource ou M€ entourés de jaune) collé à une tuile spéciale entourée de jaune.
     var pt = out[out.length - 1], ptN = pt && pt.k === 'icon' ? Catalogue.numero(pt.key) : -1;

@@ -36,8 +36,8 @@ module.exports = [
   // 336, d'où viennent les messages : une série ajoutée et optimisée, enregistrée pendant que la suite se prépare encore : rien à signaler.
   { nom: 'serie-optimisee-enregistree', noeud: async page => {
     const { attente } = await poserIA(page), out = {}; attente.image = 400; await serie(page); await page.evaluate(DISQUE);
-    await choisir(page, ['a.jpg', 'b.jpg', 'c.jpg']); await page.waitForSelector('.tm-dialogue'); await page.click('.tm-dialogue .btn-o, .tm-dialogue .tm-paye, .tm-dialogue .btn-p'); await pretes(page, 2);
-    out.pendant = (await exporter(page)).bilan; await pretes(page, 4); await page.click('[data-o="suiv"]'); await page.waitForTimeout(1500); out.apres = (await exporter(page)).bilan; return out;
+    await choisir(page, ['a.jpg', 'b.jpg', 'c.jpg']); await page.waitForSelector('.tm-dialogue'); await page.click('.tm-dialogue .btn-o, .tm-dialogue .tm-paye, .tm-dialogue .btn-p'); await pretes(page, 1);
+    out.pendant = (await exporter(page)).bilan; await pretes(page, 2); await page.click('[data-o="suiv"]'); await page.waitForTimeout(1500); out.apres = (await exporter(page)).bilan; return out;
   } },
   // 336, vraie perte trouvée : proposition 1, puis 2, ménage des images inutiles (8 s après l'ouverture du site, ou carte supprimée), Annuler
   // (Ctrl+Z) : l'illustration revenue sur la carte avait été effacée de « Mes cartes ». Même chose si un autre onglet fait le ménage : l'image est réécrite.

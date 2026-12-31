@@ -31,7 +31,7 @@
   "depart": "Mode : créatif",
   "deuxieme": {
    "ambiance": "Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
-   "brouillon": true,
+   "brouillon": false,
    "idee": "colonie qui change de peau",
    "origine": false,
    "position": 1,
@@ -72,22 +72,22 @@
     "BACTÉRIES MIMÉTIQUES",
     true,
     false,
-    "low",
+    "high",
     "prete"
    ],
    [
     "BACTÉRIES MIMÉTIQUES",
     true,
     false,
-    "low",
+    "high",
     "prete"
    ],
    [
     "BACTÉRIES MIMÉTIQUES",
     true,
     false,
-    "low",
-    "prete"
+    "",
+    "idee"
    ],
    [
     "BACTÉRIES MIMÉTIQUES",

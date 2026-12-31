@@ -48,9 +48,7 @@ function drawProject() {
         if (layer.obg && !(window.TMErgo && TMErgo.ownsObg(layer))) drawOtherBg(ctx, layer, layer.x, layer.y, layer.width, layer.height);
         if (layer.yob) drawYellowOutline(ctx, layer);
         if (fondJauneActif(layer)) drawFondJaune(ctx, layer);   // point 197
-        if (!blockList[layer.iNum].obj) {
-          fetchBlock(layer.iNum);
-        } else if (blockList[layer.iNum].obj.complete) {   // point 202 : imageTuile = logo blanc éventuel
+        if (imageLisible(layer.iNum)) {   // point 202 : imageTuile = logo blanc éventuel
           var _bimg = imageTuile(layer, blockList[layer.iNum].obj), _bsrc = blockList[layer.iNum].src;
           if (window.TMErgo && TMErgo.drawTemplate && TMErgo.drawTemplate(ctx, layer, _bimg)) {
             // Point 284 : modèle redessiné en tranches (hauteur de l'image réglée à la main).
@@ -122,14 +120,15 @@ function drawProject() {
       case "embedded":
       case "webFile":
         // Point 172 (habillage 12) : la carte d'origine (« Avant / après ») n'est jamais dans l'export ni les vignettes.
-        if (layer.iNum !== -1 && !(layer._isReference && window.TM_CLEAN)) {
+        var _uim = layer.iNum !== -1 ? userImageList[layer.iNum] : null;
+        if (_uim && _uim.naturalWidth !== 0 && !(layer._isReference && window.TM_CLEAN)) {
           if (layer.alpha === undefined) layer.alpha = 100;
           ctx.globalAlpha = Number(layer.alpha) / 100;
           // Point 312 : luminosité et contraste réglés dans l'Atelier (champ facultatif _lum = { l, c }, -100 à +100) :
           // appliqués au dessin seulement, l'image d'origine reste intacte.
           var _lf = typeof lumFiltre === "function" ? lumFiltre(layer._lum) : "";
           if (_lf) ctx.filter = _lf;
-          ctx.drawImage(userImageList[layer.iNum], layer.sx, layer.sy, layer.swidth, layer.sheight, layer.x, layer.y, layer.width, layer.height);
+          ctx.drawImage(_uim, layer.sx, layer.sy, layer.swidth, layer.sheight, layer.x, layer.y, layer.width, layer.height);
           if (_lf) ctx.filter = "none";
           // Point 160 (habillage 10) : vignettage réglé dans Peaufiner (_lum.v), il suit l'image.
           if (typeof vignetteDessin === "function") vignetteDessin(ctx, layer.x, layer.y, layer.width, layer.height, layer._lum);
@@ -330,7 +329,7 @@ function drawOtherBg(ctx, layer, bx, by, bw, bh) {
         for (var j = 0; j < blockList.length; j++) {
           if (blockList[j].text === bgKey) { fetchBlock(j); break; }
         }
-      } else if (bgImg.complete) {
+      } else if (bgImg.complete && bgImg.naturalWidth) {
         var brdr = layer.obgSize !== undefined ? Number(layer.obgSize) : 6;
         // Correction offset intrinsèque pour vp_bg (blank) : l'image a une marge intégrée trop large
         if (blockList[layer.iNum] && blockList[layer.iNum].src === "blank") brdr = brdr - 8;
@@ -356,11 +355,12 @@ function drawProduction(ctx, layer) {
   var border = 3;
   var xpos   = Number(layer.x),   ypos   = Number(layer.y);
   var width  = Number(layer.width), height = Number(layer.height);
-  var img    = blockList[hiddenImage["prod_nxn"]].obj;
+  var img    = imageLisible(hiddenImage["prod_nxn"]);
+  if (!img) { ctx.fillStyle = "#8a6a4c"; ctx.fillRect(xpos, ypos, width, height); }   // fond uni en attendant l'image
   var w = width  % sz;
   var h = height % sz;
 
-  for (var x = xpos; x <= xpos + width; x += sz) {
+  if (img) for (var x = xpos; x <= xpos + width; x += sz) {
     for (var y = ypos; y <= ypos + height; y += sz) {
       var isLastX = x > xpos + width  - sz;
       var isLastY = y > ypos + height - sz;

@@ -3,7 +3,7 @@
  "resultat": {
   "ambiances": [
    "Propose exactement 10 textes d’ambiance de longueurs variées",
-   "TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : humour économique (l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde) ; humour décalé (l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu) ; humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout) ; sérieux (sobre, évocateur, scientifique ou épique, sans aucune blague ni ironie). MÉLANGE ces tons d’un texte à l’autre."
+   "TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : humour économique (l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde) ; humour décalé (l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu) ; humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout) ; sérieux (sobre, évocateur, scientifique, sans aucune blague ni ironie) ; poétique (une image ou une sensation, de la douceur ou de la mélancolie, un rythme soigné, sans blague) ; épique (le souffle de la conquête, l’exploit, la légende qu’on racontera plus tard, sans blague). MÉLANGE ces tons d’un texte à l’autre."
   ],
   "apres": [
    "10 autres titres ≈ 0,022 €",
@@ -58,7 +58,7 @@
   ],
   "titres": [
    "Propose exactement 10 titres",
-   "TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : humour économique (l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde) ; humour décalé (l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu) ; humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout) ; sérieux (sobre, évocateur, scientifique ou épique, sans aucune blague ni ironie). MÉLANGE ces tons d’un texte à l’autre."
+   "TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : humour économique (l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde) ; humour décalé (l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu) ; humour cynique (la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout) ; sérieux (sobre, évocateur, scientifique, sans aucune blague ni ironie) ; poétique (une image ou une sensation, de la douceur ou de la mélancolie, un rythme soigné, sans blague) ; épique (le souffle de la conquête, l’exploit, la légende qu’on racontera plus tard, sans blague). MÉLANGE ces tons d’un texte à l’autre."
   ],
   "unTitre": [
    "Propose exactement 1 titre",

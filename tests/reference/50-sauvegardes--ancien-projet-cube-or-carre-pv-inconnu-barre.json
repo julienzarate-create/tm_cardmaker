@@ -1,0 +1,368 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": "identique",
+  "numero": {
+   "caseDuNumero": "",
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_Corruption"
+  },
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "_t28": 1,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv2",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv3",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_ajustCadre": true,
+      "_titleH": 50,
+      "color": "#000000",
+      "data": "CORRUPTION",
+      "font": "Prototype",
+      "height": 50,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 221
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Gagnez 1 plante.)",
+      "_autoText": "(Gagnez 1 plante.)",
+      "_evit": -12,
+      "_evitBord": -4,
+      "color": "#000000",
+      "data": "(Gagnez 1 plante.)",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 414,
+      "y": 885
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1007
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1035
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 92,
+      "element": "resources/plant",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 173,
+      "y": 733
+     },
+     "id": "dragdropdiv9",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "barre": true,
+      "element": "misc/vp_negatif_inconnu",
+      "height": 120,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 120,
+      "x": 339,
+      "y": 730
+     },
+     "id": "dragdropdiv10",
+     "nom": "PV −?"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "element": "misc/vp_negatif_inconnu",
+      "height": 120,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 120,
+      "x": 499,
+      "y": 730
+     },
+     "id": "dragdropdiv11",
+     "nom": "PV −?"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "element": "custom_assets/cube_or_carre",
+      "height": 78,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 78,
+      "x": 660,
+      "y": 751
+     },
+     "id": "dragdropdiv12",
+     "nom": "Cube or carré"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 2.375,
+     "big": 0,
+     "bigPerso": false,
+     "bigTier": "",
+     "cost": 0,
+     "count": 0,
+     "delta": 10,
+     "ecart": -11,
+     "exact": -0.625,
+     "gain": 2.375,
+     "gained": 2.375,
+     "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 2,38 M€",
+       "id": "dragdropdiv9",
+       "key": "plants",
+       "label": "1 plante",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -10.625,
+     "paid": 13,
+     "price": 13,
+     "redBig": 0,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 2.375,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv3",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "(Gagnez 1 plante.)",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "CORRUPTION",
+    "titleId": "dragdropdiv4"
+   }
+  }
+ }
+}

@@ -6,7 +6,6 @@
    "titres": [
     "Chant des mimes : prete",
     "Chant des mimes 2 : prete",
-    "Caméléons moléculaires 3 : idee",
     "Chant des mimes 3 : idee"
    ]
   },
@@ -19,7 +18,7 @@
    "a colony Le Chant des "
   ],
   "demandesCle": [
-   "a colony Caméléons mol : 401"
+   "a colony Le Chant des  : 401"
   ],
   "passeALaSuivante": {
    "erreur": null,

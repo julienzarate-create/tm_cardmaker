@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "barre": true,
+  "croix": false,
+  "cube": true,
+  "inconnues": 0,
+  "textes": {
+   "cost": "13",
+   "description": "",
+   "effects": [
+    "(Effet : test.)"
+   ],
+   "flavor": "",
+   "flavorId": null,
+   "kind": "active",
+   "tags": [],
+   "template": "blue_xl_art",
+   "title": "ESSAI DE CORRUPTION",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

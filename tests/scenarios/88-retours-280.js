@@ -92,18 +92,18 @@ module.exports = [
     return out;
   }, [FICHES.mimetiques, AMBIANCE]) },
   // 287, 290 et 291 : quatre propositions, puis ▶ en demande une ; l'ambiance tient à chaque fois ; titres de la bande en majuscules.
-  { nom: 'propositions-arretees-a-quatre', image: true, noeud: async page => {
+  { nom: 'propositions-arretees-a-deux', image: true, noeud: async page => {
     // (La 3e association est écartée : titre officiel. La 4e passe en dernier.)
     const AMB = ['Chaque dôme est un morceau de printemps arraché au désert', 'Sous le verre, les fougères poussent plus vite que la peur, plus vite que la poussière, plus vite que nous', 'Ici, la rosée du matin est brevetée', 'Un printemps loué à la journée, livré sous cloche, avec garantie contre le gel et contre la nostalgie de la Terre, renouvelable chaque année', 'Court'];
     const { journal } = await poserIA(page, { ambiances: AMB }), out = {}; await serie(page);
     await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, DOMES); await page.waitForTimeout(700); await page.evaluate(() => localStorage.setItem('tm_optim_avance_490', '4'));
     const pretes = n => page.waitForFunction(k => { const s = TMOptim.etat(); return s && !s._occupe && !s._applique && s.pos >= 0 && s.associations.filter(a => a.etat === 'prete').length >= k; }, n, { timeout: 40000 }).then(() => page.waitForTimeout(500));
     const nav = () => page.evaluate(() => { const p = document.getElementById('opt-panneau'), b = p.querySelector('[data-o="suiv"]'); return [p.querySelector('.opt-pos').textContent, b.disabled ? '▶ gris' : '▶', (p.querySelector('.opt-neuve') || { textContent: '' }).textContent.replace(/≈.*/, '').trim()]; });
-    await page.click('[data-a="optimiser"]'); await pretes(4); out.debut = await nav();
+    await page.click('[data-a="optimiser"]'); await pretes(2); out.debut = await nav();
     const dessins = () => journal.filter(x => /^image/.test(x)).length; out.vues = [];
     for (let i = 0; i < 4; i++) {
       out.vues.push([await page.evaluate(() => TMErgo.cardTexts().flavor), await page.evaluate(AMBIANCE), await page.evaluate(() => !!TMOptim.etat().ambianceLongue)]);
-      if (i < 3) { await page.click('[data-o="suiv"]'); await page.waitForTimeout(900); }
+      if (i < 3) { await page.click('[data-o="suiv"]'); await page.waitForTimeout(150); await pretes(i + 2); await page.waitForTimeout(700); }   // point 720 : deux arrivent seules, les suivantes se demandent
     }
     await page.waitForTimeout(800); out.quatrieme = await nav(); out.dessins = dessins();
     await page.click('[data-o="prec"]'); await page.waitForTimeout(700); out.retour = await nav(); await page.click('[data-o="suiv"]'); await page.waitForTimeout(700);

@@ -118,13 +118,15 @@ module.exports = [
     for (const k of ['comete', 'mimetiques']) { await page.evaluate(f => { TMImport.creer(f); return TMCartes.enregistrer(true); }, optim.FICHES[k]); await page.waitForTimeout(500); }
     await page.click('[data-a="optimiser"]'); await optim.pretes(page, 2); await page.waitForTimeout(2500);
     out.demandes = demandes.slice(); out.avis = journal.filter(x => /avis/i.test(x)); out.suivante = await page.evaluate(() => TMOptim.etat().associations.filter(a => a.etat === 'prete').length);
+    // Point 720 : les deux premières images sont finies ; les suivantes, demandées avec ▶, sont des brouillons.
+    out.finies = await page.evaluate(() => TMOptim.etat().associations.map(a => a.image.q || null)); for (const n of [1, 2]) { await page.click('[data-o="suiv"]'); await page.waitForFunction(k => { const s = TMOptim.etat(); return s.pos === k && !s._occupe && !s._applique; }, n); await page.waitForTimeout(500); }
     const etat = () => page.evaluate(() => { const l = TMErgo.artLayer(), z = [...document.querySelectorAll('.zr-affiner')].find(e => e.offsetParent); return { brouillon: !!l._brouillon, place: [l.x, l.y, l.width, l.height].map(Math.round).join(), lum: l._lum || null, zone: z.innerText.split('\n').map(x => x.trim()).filter(Boolean), oublis: TMNum.oublis().filter(x => /brouillon/.test(x)).length }; });
     await page.evaluate(() => { const l = TMErgo.artLayer(); l.x -= 25; l.y -= 10; l._lum = { l: 12, c: 5 }; drawProject(); saveToHistory(); TMZone.maj(); });
     out.avant = await etat(); await photo(page, 'brouillon'); await page.click('#opt-panneau [data-q="medium"]'); await page.waitForFunction(() => !TMErgo.artLayer()._brouillon, null, { timeout: 15000 }); await page.waitForTimeout(500); out.apres = await etat();
     out.retouche = retouches.map(r => [r.model, r.quality, r.size, r.prompt.slice(0, 90)]);
     await page.click('#opt-panneau [data-zr="brouillon"]'); await page.waitForFunction(() => TMErgo.artLayer()._brouillon, null, { timeout: 8000 }); await page.waitForTimeout(400); out.revenu = await etat();
     // La carte gardée se souvient du brouillon (champ facultatif), et ◀ ▶ aussi.
-    await page.click('[data-o="suiv"]'); await page.waitForFunction(() => TMOptim.etat().pos === 1); await page.waitForTimeout(700); out.fleches = [(await etat()).brouillon]; await page.click('[data-o="prec"]'); await page.waitForTimeout(900); out.fleches.push((await etat()).brouillon);
+    await page.click('[data-o="suiv"]'); await page.waitForFunction(() => TMOptim.etat().pos === 3 && !TMOptim.etat()._applique); await page.waitForTimeout(700); out.fleches = [(await etat()).brouillon]; await page.click('[data-o="prec"]'); await page.waitForTimeout(900); out.fleches.push((await etat()).brouillon);
     out.gardee = await page.evaluate(async () => { autoSaveImmediately(); await TMCartes.enregistrer(true); const r = await TMCartes.lire(TMCartes.courante()); return [/"_brouillon":true/.test(r.json), JSON.parse(r.json)[0].formatRaw || null]; });
     out.depenses = await page.evaluate(() => TMCost.liste().filter(e => e.k === 'images').map(e => e.usd)); return out;
   } },

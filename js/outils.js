@@ -30,6 +30,13 @@ var REGLE_D_ABORD = 'LA RÈGLE D’ABORD : avant toute idée, dis-toi en une phr
 var IMAGE_PETITE = 'PETITE CARTE IMPRIMÉE : l’image est vue en 6 cm de large et comprise d’un coup d’œil : une seule idée, un sujet assez grand, peu de détails, peu d’objets et de personnages. ' +
   'Le sujet se détache souvent nettement du fond (contraste, lumière, fond calme), mais VARIE la composition d’une image à l’autre : ce n’est pas une recette. ' +
   'Un mot ou une marque écrits dans l’image sont permis s’ils restent discrets, ou s’ils sont la blague elle-même (ex. le mème « This is fine ») ; donne alors le mot exact entre guillemets dans la description de la scène. Sinon, pas de texte. ';
+// Point 720 (31 décembre 2026) : ce qui distingue les images que Julien met lui-même sur ses cartes : couleurs vives, une action claire qui raconte la règle,
+// souvent un personnage drôle. Celles du site étaient statiques et ternes.
+var IMAGE_QUI_RACONTE = 'IMAGE QUI RACONTE : quelque chose SE PASSE. Une seule action, à son moment le plus fort, que l’on comprend sans lire la carte (quelqu’un ou quelque chose FAIT ce que la règle dit), jamais un décor vide, un portrait figé ni une machine posée là. ' +
+  'COULEURS VIVES et contrastées, lumière franche ; jamais terne, grisâtre ni tout orange. ';
+// La même chose, en anglais, ajoutée à la demande de dessin des deux belles images.
+var IMAGE_BELLE = { action: ' One single dynamic action caught at its peak, instantly readable at a glance even in small print. Vivid, saturated, contrasting colours, strong clear lighting, clean uncluttered background.',
+  personnage: ' One original, expressive character (not based on any existing character) in a funny situation, clear body language and facial expression, instantly readable at a glance even in small print. Vivid, saturated, contrasting colours, strong clear lighting, clean uncluttered background.' };
 // Images, plan A : le vrai nom part tel quel à OpenAI. S'il est refusé, drawOne (aide-ecriture.js) passe seul au plan B, sans aucun nom.
 var IMAGE_VRAIS_NOMS = 'VRAIS NOMS : une marque, un produit, un logo, un lieu ou une personne RÉELS, cités par l’auteur ou par le titre, ou choisis par toi pour une idée à référence, gardent leur vrai nom, en français dans l’idée et en anglais ' +
   'dans la description de la scène (ex. « Elon Musk standing on a Tesla Cybertruck, SpaceX logo on the door »), sans les remplacer par « un dirigeant » ou « une marque » : si le générateur d’images refuse, le site relance seul une version sans nom. ' +
@@ -49,30 +56,72 @@ function sansArticle(titre, reference) {
   var r = t.replace(/^(?:(?:les?|la|une?|des)\s+|l\s*['’]\s*)(?=\S)/i, '');
   return r === t || !r ? t : r.charAt(0).toLocaleUpperCase('fr') + r.slice(1);
 }
-// Point 713 (31 décembre 2026) : « Ton des textes d'ambiance » (Paramètres, « Ajouter une carte et l'optimiser »), relu à chaque demande.
+// Points 713 et 724 (31 décembre 2026) : « Ton des textes d'ambiance » (Paramètres, « Ajouter une carte et l'optimiser »), relu à chaque demande.
 // Absent = « Au hasard » : tons mélangés, selon la carte. Un ton choisi est imposé à TOUT texte d'ambiance proposé par une IA (Écriture, optimisation
 // et préchargement, avis, générateur) ; seule une consigne écrite pour la carte y fait exception.
 var TMTon = {
   LS: 'tm_ton_ambiance',
-  // [clé, nom affiché, explication, consigne pour l'IA, étiquette d'une proposition]
-  CHOIX: [
+  // Menu principal, puis second menu sous « Humour » : [clé, nom affiché, explication].
+  MENU: [
     ['', 'Au hasard', 'les tons sont mélangés, selon la carte.'],
-    ['economique', 'Humour économique', 'l’argent, les coûts, les budgets, la rentabilité.', 'l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde', 'humour économique'],
-    ['decale', 'Humour décalé', 'l’absurde, le quotidien au milieu de la conquête spatiale.', 'l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu', 'humour décalé'],
-    ['cynique', 'Humour cynique et corporatiste', 'la langue de bois et la mauvaise foi des corporations.', 'la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout', 'humour cynique'],
-    ['serieux', 'Sérieux', 'sobre, sans humour, comme beaucoup de cartes officielles.', 'sobre, évocateur, scientifique ou épique, sans aucune blague ni ironie', 'sérieux']
+    ['humour', 'Humour', 'des textes drôles ; le second menu précise quel humour.'],
+    ['serieux', 'Sérieux', 'sobre, sans humour, comme beaucoup de cartes officielles.'],
+    ['poetique', 'Poétique', 'des images et des sensations, un peu de rêve.'],
+    ['epique', 'Épique', 'la grandeur de la conquête de Mars, l’exploit, la légende.']
   ],
-  lire: function () { var v = lsGet(TMTon.LS); return v && TMTon.CHOIX.some(function (c) { return c[0] === v; }) ? v : ''; },
+  HUMOURS: [
+    ['humour', 'Tous les humours', 'les humours sont mélangés, sans toujours revenir au même.'],
+    ['economique', 'Économique', 'l’argent, les coûts, les budgets, la rentabilité.'],
+    ['decale', 'Décalé', 'l’absurde, le quotidien au milieu de la conquête spatiale.'],
+    ['cynique', 'Cynique et corporatiste', 'la langue de bois et la mauvaise foi des corporations.']
+  ],
+  // [clé, étiquette d'une proposition, consigne pour l'IA]. Les clés economique, decale, cynique, serieux datent du point 713 : elles restent lues.
+  TONS: [
+    ['economique', 'humour économique', 'l’argent, les coûts, les budgets, les factures, les subventions, la rentabilité absurde'],
+    ['decale', 'humour décalé', 'l’absurde pince-sans-rire, un détail du quotidien au milieu de la conquête spatiale, un point de vue inattendu'],
+    ['cynique', 'humour cynique', 'la voix d’une corporation sans scrupule : langue de bois, communiqué officiel, mauvaise foi, profit avant tout'],
+    ['serieux', 'sérieux', 'sobre, évocateur, scientifique, sans aucune blague ni ironie'],
+    ['poetique', 'poétique', 'une image ou une sensation, de la douceur ou de la mélancolie, un rythme soigné, sans blague'],
+    ['epique', 'épique', 'le souffle de la conquête, l’exploit, la légende qu’on racontera plus tard, sans blague']
+  ],
+  lire: function () { var v = lsGet(TMTon.LS); return v === 'humour' || TMTon.TONS.some(function (c) { return c[0] === v; }) ? v : ''; },
+  // Choix du menu principal pour la valeur gardée (un humour précis = « Humour »).
+  categorie: function () { var v = TMTon.lire(); return TMTon.HUMOURS.some(function (h) { return h[0] === v; }) ? 'humour' : v; },
+  nom: function () {
+    var v = TMTon.lire(), c = TMTon.categorie(), n = function (l, k) { return l.filter(function (x) { return x[0] === k; })[0][1]; };
+    return n(TMTon.MENU, c) + (c === 'humour' ? ' (' + n(TMTon.HUMOURS, v).toLowerCase() + ')' : '');
+  },
   choisir: function (v) { lsSet(TMTon.LS, v || null); },
   // nb : nombre de textes demandés d'un coup.
   consigne: function (nb) {
-    var v = TMTon.lire(), c = TMTon.CHOIX.filter(function (x) { return x[0] === v; })[0];
-    function dit(x) { return x[4] + ' (' + x[3] + ')'; }
-    if (v) return 'TON IMPOSÉ PAR L’AUTEUR : ' + (nb > 1 ? 'CHAQUE texte d’ambiance que tu écris est' : 'le texte d’ambiance que tu écris est') + ' dans ce ton et aucun autre : ' + dit(c) + '. Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre.';
-    return 'TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : ' + TMTon.CHOIX.slice(1).map(dit).join(' ; ') + '.' + (nb > 1 ? ' MÉLANGE ces tons d’un texte à l’autre.' : ' Prends celui qui va le mieux à cette carte.');
+    var v = TMTon.lire(), c = TMTon.TONS.filter(function (x) { return x[0] === v; })[0];
+    function dit(x) { return x[1] + ' (' + x[2] + ')'; }
+    var tete = 'TON IMPOSÉ PAR L’AUTEUR : ' + (nb > 1 ? 'CHAQUE texte d’ambiance que tu écris est' : 'le texte d’ambiance que tu écris est') + ' dans ce ton et aucun autre : ';
+    var fin = '. Ce ton passe avant toute autre règle de style ; seule une idée ou une consigne de l’auteur écrite pour cette carte peut en demander un autre.';
+    if (v === 'humour') return tete + 'humour. ' + (nb > 1 ? 'VARIE l’humour d’un texte à l’autre' : 'Choisis l’humour qui va le mieux à cette carte') + ' : ' + TMTon.TONS.slice(0, 3).map(dit).join(' ; ') + ', ou tout autre humour qui colle à la carte' + fin + TMTon.sien(nb);
+    if (v) return tete + dit(c) + fin + (TMTon.categorie() === 'humour' ? TMTon.sien(nb) : '');
+    return 'TON DES TEXTES D’AMBIANCE : choisis selon la carte parmi : ' + TMTon.TONS.map(dit).join(' ; ') + '.' + (nb > 1 ? ' MÉLANGE ces tons d’un texte à l’autre.' : ' Prends celui qui va le mieux à cette carte.') + TMTon.sien(nb);
+  },
+  // ---------- Point 722 : l'humour de l'auteur, sans enfermer ----------
+  // Textes d'ambiance écrits à la main sur des cartes validées (rangés par js/journal-apprentissage.js, restent dans ce navigateur). Au plus 3 textes sur 10
+  // s'en inspirent, jamais recopiés ; les autres sont libres. Rien pour un ton sans humour, ni pour un texte demandé tout seul.
+  LS_SIENS: 'tm_ambiances_main', SIENS_MAX: 150, _tour: null,
+  siens: function () { try { var l = JSON.parse(lsGet(TMTon.LS_SIENS) || '[]'); return Array.isArray(l) ? l.filter(function (t) { return typeof t === 'string' && t; }) : []; } catch (e) { return []; } },
+  retenir: function (textes) {
+    var l = TMTon.siens();
+    [].concat(textes || []).forEach(function (t) { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length < 8 || t.length > 220) return; l = l.filter(function (x) { return x !== t; }); l.push(t); });
+    lsSet(TMTon.LS_SIENS, JSON.stringify(l.slice(-TMTon.SIENS_MAX)));
+  },
+  sien: function (nb) {
+    var k = Math.floor((nb || 1) * 0.3), l = TMTon.siens(), n = Math.min(6, l.length), ex = []; if (!k || l.length < 3) return '';
+    // Exemples différents à chaque demande : un pas premier avec la liste parcourt tout avant de revenir.
+    if (TMTon._tour === null) TMTon._tour = Math.floor(Date.now() / 60000) % 1000;
+    var t = TMTon._tour++; for (var i = 0; i < n; i++) ex.push(l[(t * n + i) % l.length]);
+    return ' HUMOUR DE L’AUTEUR, AVEC RETENUE : voici des textes qu’il a écrits lui-même : ' + ex.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. AU PLUS ' + k + ' des ' + nb + ' textes s’inspire' + (k > 1 ? 'nt' : '') + ' de leur ESPRIT (l’angle, le rythme, la chute), sans jamais recopier ni ces phrases, ni leurs mots, ni leur construction. ' +
+      'Les ' + (nb - k) + ' autres sont LIBRES et ne leur ressemblent pas : d’autres idées, d’autres constructions, d’autres sortes d’humour ; ne reviens pas toujours à la même blague.';
   }
 };
-TMTon.NOMS = TMTon.CHOIX.slice(1).map(function (c) { return c[4]; });
+TMTon.NOMS = TMTon.TONS.map(function (c) { return c[1]; });
 // Textes par défaut connus pour un rôle (« description », « flavor », « card_name », « effect_action »), en français et en anglais.
 function knownTexts(key) {
   var out = [];
