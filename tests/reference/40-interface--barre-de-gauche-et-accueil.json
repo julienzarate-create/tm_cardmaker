@@ -862,21 +862,21 @@
    [
     "tiles",
     "a#image:tiles/special.sb-icon",
-    "Spéciale +41",
+    "Spéciale +48",
     "",
     ""
    ],
    [
     "tiles",
     "span#sbsub-special_tiles.sb-sub-btn",
-    "+41",
+    "+48",
     "Tuiles spéciales",
     ""
    ],
    [
     "tiles",
     "div#sbfolder-special_tiles.sb-folder",
-    "Tuiles spécialesCapitaleCité océaniqueCité d’InvakColonie impérativeDômeNeutroni",
+    "Tuiles spécialesCapitaleCité océaniqueCité d’InvakColonie impérativeBanlieueDôme",
     "",
     "caché"
    ],
@@ -917,6 +917,13 @@
    ],
    [
     "sbfolder-special_tiles",
+    "a#image:tiles/sp_suburbs.sb-icon",
+    "Banlieue",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
     "a#image:tiles/sp_dome.sb-icon",
     "Dôme",
     "",
@@ -933,6 +940,13 @@
     "sbfolder-special_tiles",
     "a#image:tiles/sp_evacuation.sb-icon",
     "Zone d’évacuation",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_industrial_metropolis.sb-icon",
+    "Métropole industrielle",
     "",
     ""
    ],
@@ -1022,6 +1036,13 @@
    ],
    [
     "sbfolder-special_tiles",
+    "a#image:tiles/sp_dish.sb-icon",
+    "Parabole",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
     "a#image:tiles/sp_bio_fertilizer.sb-icon",
     "Usine de bio-engrais",
     "",
@@ -1094,6 +1115,34 @@
     "sbfolder-special_tiles",
     "a#image:tiles/sp_esoteric.sb-icon",
     "Communauté ésotérique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_paradise_city.sb-icon",
+    "Cité paradisiaque",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_pumping_hub.sb-icon",
+    "Station de pompage de Tharsis",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mobile_biodome.sb-icon",
+    "Biodôme mobile",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_sedimentary_rocks.sb-icon",
+    "Roches sédimentaires",
     "",
     ""
    ],
@@ -2405,7 +2454,7 @@
    "Forêt",
    "Océan",
    "Spéciale",
-   "+41",
+   "+48",
    "Cité ou spéciale",
    "Tuile ?",
    "Zone volcanique",
@@ -2542,7 +2591,7 @@
    "Buissons 10 M€ Base · contient ton effet et plus",
    "Effet très proche, autre prix",
    "Serres 6 M€ Base",
-   "Parcs citadins 7 M€ Promo · contient ton effet et plus",
+   "Parcs Urbains 7 M€ Promo · contient ton effet et plus",
    "Nutriments Importés 14 M€ Promo · contient ton effet et plus",
    "Bruyère 6 M€ Base · contient ton effet et plus",
    "Herbe 11 M€ Base · contient ton effet et plus",

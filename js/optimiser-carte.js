@@ -219,19 +219,25 @@
     if (!code || !C()) return Promise.resolve([]);
     return C().liste().then(function (l) { return l.filter(function (c) { return c.id !== id && String(c.serie || '').toUpperCase() === code && c.titre; }).map(function (c) { return c.titre; }); });
   }
-  var AUTEUR = [
-    'Tu es un auteur. Tu écris des romans de science-fiction et tu crées des jeux de société. Tu connais Terraforming Mars par cœur, et tout autant les autres univers : romans, films et séries de science-fiction, jeux vidéo, mythes, histoire des sciences, exploration spatiale, villes réelles ou inventées.',
-    'On pose devant toi une carte créée par un joueur pour Terraforming Mars. Tu la regardes en entier, comme un lecteur : son coût, son prérequis, ses badges, ses points de victoire, ses effets, toutes ses icônes, son titre, son texte d’ambiance, son dessin. C’est l’ensemble qui compte, pas un seul élément. L’effet de jeu ne change pas. Tu vas donner à cette carte la forme qu’elle aurait dû avoir : un titre, une phrase d’ambiance et un dessin nés de la même idée, qui racontent l’effet.',
-    'Une carte réussie est ICONIQUE : en lisant seulement le titre, ou en voyant seulement le dessin, on devine ce que fait la carte, et on s’en souvient après la partie. Cherche LE titre, celui qui donne l’impression que la carte a toujours porté ce nom.',
-    REGLE_D_ABORD,
-    'Un titre est CLAIR : on le comprend tout de suite. Une fois la règle comprise, tu es libre : expression détournée, lieu, œuvre, mot savant, mot forgé, image forte, humour, tant que cela raconte la règle.',
-    'Ton seul critère sévère : la SPÉCIFICITÉ. Relis chaque titre en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon titre : continue à chercher.',
-    REGLE_ARTICLE, REGLE_COULEUR,
-    'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance est une phrase courte (la longueur permise par la place libre est donnée avec la carte), qui a une voix, liée au titre et au dessin, sans point final.',
-    'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
-    'Pour le dessin, tu es aussi directeur artistique : un style graphique choisi pour CETTE carte. ' + IMAGE_UNIVERS + IMAGE_PETITE + IMAGE_QUI_RACONTE + 'Le dessin ne montre jamais un personnage, une créature ou un vaisseau de FICTION protégés, et sa description ne cite aucune œuvre, studio ni artiste : si le titre y fait référence, le dessin invente un sujet original qui en garde l’esprit. Pas d’icône de jeu dans le dessin.',
-    IMAGE_VRAIS_NOMS, REFERENCES_FR
-  ].join('\n');
+  // Points 743, 746, 747, 749 (31 décembre 2026) : la consigne de l'auteur est refaite autour de la charte (js/outils.js, TMCharte) et relue à
+  // chaque demande. Retirés : « tu es libre : expression détournée, mot savant, mot forgé », les vraies marques en titre, « bases et dômes »,
+  // le personnage inventé obligatoire.
+  function auteur() {
+    return [
+      'Tu es un auteur. Tu écris des romans de science-fiction et tu crées des jeux de société. Tu connais Terraforming Mars par cœur, et tout autant les autres univers : romans, films et séries de science-fiction, jeux vidéo, mythes, histoire des sciences, exploration spatiale, villes réelles ou inventées.',
+      'On pose devant toi une carte créée par un joueur pour Terraforming Mars. Tu la regardes en entier, comme un lecteur : son coût, son prérequis, ses badges, ses points de victoire, ses effets, toutes ses icônes, son titre, son texte d’ambiance, son dessin. C’est l’ensemble qui compte, pas un seul élément. L’effet de jeu ne change pas. Tu vas donner à cette carte la forme qu’elle aurait dû avoir : un titre, une phrase d’ambiance et un dessin nés de la même idée.',
+      TMCharte.pour(['image', 'titre', 'ambiance', 'references']),
+      'Une carte réussie est ICONIQUE : en lisant seulement le titre, ou en voyant seulement le dessin, on devine ce que fait la carte, et on s’en souvient après la partie. Cherche LE titre, celui qui donne l’impression que la carte a toujours porté ce nom.',
+      REGLE_D_ABORD,
+      'Ton critère le plus sévère : la SPÉCIFICITÉ. Relis chaque titre et chaque dessin en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon : continue à chercher.',
+      REGLE_ARTICLE, REGLE_COULEUR,
+      'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance tient dans la place libre donnée avec la carte.',
+      'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
+      'Pour le dessin, tu es aussi directeur artistique : un style graphique choisi pour CETTE carte. ' + IMAGE_PETITE + 'CLIMAT : le prérequis et le coût disent quand un joueur expert poserait la carte ; une scène en extérieur sur Mars a ce climat (voir la charte). La description ne cite aucun studio ni artiste, et pas le nom du jeu. Pas d’icône de jeu dans le dessin.',
+      IMAGE_REFERENCES,
+      TMCharte.controle('textes') + TMCharte.controle('images')
+    ].filter(Boolean).join('\n');
+  }
   function ch() { return { type: 'string' }; }
   function objet(p) { return { type: 'object', additionalProperties: false, required: Object.keys(p), properties: p }; }
   var SCHEMA = objet({
@@ -264,17 +270,18 @@
     // Point 697 (remplace le quota du 623) : une référence seulement si elle sert la règle de la carte, au plus 2 sur 4.
     // Point 692 : titre gardé = le dessin n'a plus de quota de références (outils.js, melangeImages).
     if (!une && !o.titre) {
-      if (o.ambiance) l.push('RÉFÉRENCES : AU PLUS 2 des 4 textes d’ambiance font un clin d’œil à une référence connue, seulement s’il aide à raconter la règle de la carte ; les autres restent SOBRES.');
+      if (o.ambiance) l.push('RÉFÉRENCES : AU PLUS 2 des 4 textes d’ambiance font un clin d’œil à une référence connue de tous, seulement s’il va vraiment avec la carte ; les autres n’en ont pas.');
       if (o.illustration) l.push(melangeImages(4, 'dessins'));
-    } else if (!une) l.push('RÉFÉRENCES : AU PLUS 2 des 4 associations ont un titre ou une ambiance à référence, et seulement si cette référence aide à comprendre la règle de la carte ; aucune est très bien aussi. Les autres restent SOBRES : ni marque, ni célébrité, ni clin d’œil. ' + TITRE_ICONIQUE + (o.illustration ? melangeImages(4, 'dessins') : ''));
+    } else if (!une) l.push('RÉFÉRENCES : AU PLUS 2 des 4 associations ont un titre ou une ambiance à référence, et seulement si cette référence, connue de tous, colle directement à la carte et à son décor ; aucune est très bien aussi. Jamais de marque plaquée dans un titre. ' + (o.illustration ? melangeImages(4, 'dessins') : ''));
     if (o.titre) l.push('Titre : si le titre d’origine est déjà clair et raconte la règle, ' + (une ? 'tu peux le garder' : 'garde-le dans la première association') + ' ("titreGarde" = true) ; ne le remplace que par nettement mieux.');
     else l.push('Titre : l’auteur garde son titre d’origine. Recopie-le dans chaque association ("titreGarde" = true) et construis l’ambiance et le dessin autour de lui.');
-    if (o.ambiance) l.push(REGLE_AMBIANCE + 'Ambiance : même règle, si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true)' + (TMTon.lire() ? ', mais seulement si elle est déjà dans le ton imposé' : '') + '. ' + TMTon.consigne(une ? 1 : 4) + (lignesDe(d) ? '' : '\n' + R().placeTexte((s.cadrage || {}).ambiance)));   // points 713, 733
+    if (o.ambiance) l.push('Ambiance : si la phrase d’origine est déjà excellente et va avec le titre et le dessin proposés, garde-la ("ambianceGardee" = true)' + (TMTon.lire() ? ', mais seulement si elle est déjà dans le ton imposé' : '') + '. ' + TMTon.consigne(une ? 1 : 4) + (lignesDe(d) ? '' : '\n' + R().placeTexte((s.cadrage || {}).ambiance)));   // points 713, 733
     else l.push('Ambiance : l’auteur garde son texte d’origine. Recopie-le dans chaque association ("ambianceGardee" = true).');
     if (o.illustration) l.push('Dessin : TOUJOURS nouveau, jamais celui de la carte d’origine. "idee" = l’idée en 6 à 12 mots en français. "description" = la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans parler du style. "style" = nom du style en français (2 à 5 mots). "styleConsigne" = consigne de style EN ANGLAIS (15 à 35 mots : technique, matière, trait, lumière, palette).');
     // Point 720 : les deux belles images de la carte (genresVoulus) ; deux idées de chaque, la relecture garde la meilleure.
-    if (o.illustration && !une) l.push('LES DEUX MEILLEURES IMAGES : le créateur recevra DEUX images en haute qualité, elles doivent lui plaire du premier coup. DEUX des 4 associations ont "genre" = "action" : une scène d’action que l’on comprend d’un coup d’œil et qui raconte la règle de la carte. LES DEUX AUTRES ont "genre" = "personnage" : un personnage inventé, expressif, dans une situation drôle qui raconte aussi la règle (l’humour vient de ce qu’il fait, pas d’un texte). ' +
-      'Pour chacune : UNE action, des couleurs vives' + (styles ? ', et parmi les styles permis le plus coloré qui aille à la scène' : '') + '. Un personnage n’est jamais un personnage existant, ni une copie déguisée.');
+    if (o.illustration && !une) l.push('LES DEUX MEILLEURES IMAGES : le créateur recevra DEUX images en haute qualité, elles doivent lui plaire du premier coup. Les 4 dessins prennent des façons DIFFÉRENTES de la charte (action, conséquence, métaphore, objet symbole). DEUX des 4 associations ont "genre" = "action" : il s’y passe quelque chose que l’on comprend d’un coup d’œil. ' +
+      'Les deux autres ont "genre" = "personnage" SEULEMENT si un personnage a un vrai rôle dans l’idée (parodie et personnages du domaine public permis, voir la charte) ; sinon "genre" = "libre" et aucun personnage. ' +
+      'Pour chacune : UNE idée, des couleurs vives' + (styles ? ', et parmi les styles permis le plus coloré qui aille à la scène' : '') + '.');
     else l.push('"genre" : ' + (o.illustration ? '"action" si le dessin est d’abord une action, "personnage" s’il repose sur un personnage, sinon "libre".' : 'toujours "libre".'));
     if (o.illustration && styles) l.push(styles.consigne('style', 'dessin'));
     if (!o.illustration) l.push('Dessin : l’auteur garde l’illustration de sa carte ; décris-la telle quelle dans "image" et tiens-en compte.');
@@ -304,7 +311,7 @@
     var model = TMNiveaux.modele('claude', 'classement');
     var sch = objet({ classement: { type: 'array', items: objet({ numero: { type: 'integer' }, specifique: { type: 'boolean' } }) } });
     var txt = 'Un auteur propose ' + l.length + ' associations titre + ambiance + dessin pour la carte de jeu ci-dessus :\n' + l.map(function (a, i) { return (i + 1) + '. « ' + a.titre + ' » | ' + a.ambiance + ' | dessin : ' + a.image.fr; }).join('\n') +
-      '\nClasse-les de la plus iconique à la moins iconique : on devine l’effet de la carte rien qu’avec le titre, et titre, ambiance et dessin racontent la même idée. "specifique" = false seulement si le titre irait aussi bien à dix autres cartes du jeu. Donne tous les numéros, une seule fois chacun.';
+      '\nClasse-les de la plus iconique à la moins iconique : on devine l’effet de la carte rien qu’avec le titre, le dessin colle au titre, et l’ambiance fait réagir sans redire la carte. "specifique" = false seulement si le titre irait aussi bien à dix autres cartes du jeu, ou s’il n’est qu’une expression toute faite. Donne tous les numéros, une seule fois chacun.';
     return photoReduite(s, 800).then(function (carte) { return TMClaude.appeler({ key: key, model: model, maxTokens: 2000, effort: 'low', system: function () { return 'Tu relis des propositions pour un créateur de cartes Terraforming Mars. Tu juges l’iconicité et la cohérence, sans rien réécrire.'; }, schema: function () { return sch; },
       content: function (avec) { return [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: carte.split(',')[1] } }, { type: 'text', text: txt + (avec ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(sch)) }]; }
     }); }).then(function (r) {
@@ -334,7 +341,7 @@
   function chercher0(s, d, encore) {
     return Promise.all([titresSerie(s.id), photoReduite(s, 1100)]).then(function (x) {
       var serie = x[0], styles = s.options.illustration && !(d && d.type === 'variante') ? TMPouces.tirage(d ? 1 : 4, s.id) : null;
-      return TMAvisGPT.appelerJson(AUTEUR, [{ type: 'text', text: demande(s, serie, d, styles) }, { type: 'image_url', image_url: { url: x[1] } }], SCHEMA, 'associations', 'associations').then(function (r) {
+      return TMAvisGPT.appelerJson(auteur(), [{ type: 'text', text: demande(s, serie, d, styles) }, { type: 'image_url', image_url: { url: x[1] } }], SCHEMA, 'associations', 'associations').then(function (r) {
         if (r.origine && !(d && s.lecture)) s.lecture = r.origine;
         var pris = {}, off = officiels(); serie.forEach(function (t) { pris[normal(t)] = 1; }); s.associations.forEach(function (a) { if (!a.titreGarde && !(d && d.de === a)) pris[normal(a.titre)] = 1; });
         if (s.id === courante() && s.options.titre && window.TMAssist && TMAssist.vus) TMAssist.vus('t').forEach(function (t) { if (!(d && normal(d.de && d.de.titre) === normal(t)) && normal(t) !== normal(s.original.titre)) pris[normal(t)] = 1; });   // point 657
@@ -401,7 +408,7 @@
     if (!s.options.illustration) { a.etat = 'prete'; return Promise.resolve(); }
     a.etat = 'dessin'; rendre();
     if (a.image.conservee) return conserver(s, a);
-    var im = a.image, prompt = im.prompt + '. Art style: ' + im.style.consigne + '.' + (IMAGE_BELLE[im.belle] || '') + ' ' + s.cadrage.regles, q = im.fidele ? QUALITE_FIDELE : im.belle ? QUALITE_BELLE : 'low';
+    var im = a.image, prompt = im.prompt + '. Art style: ' + im.style.consigne + '.' + (im.belle ? IMAGE_BELLE[im.genre === 'personnage' ? 'personnage' : 'action'] : '') + ' ' + s.cadrage.regles, q = im.fidele ? QUALITE_FIDELE : im.belle ? QUALITE_BELLE : 'low';
     return (im.fidele ? TMAtelier.embellir(s.original.illustration, s.cadrage, q) : A().drawOne(A().keyOai(), prompt, s.cadrage.taille, { quality: q })).then(function (url) {
       im.q = q;   // point 491 : un brouillon ; « Améliorer cette image » (à droite de la carte) en fait une version finie
       var g = { url: url, fr: im.fr, prompt: im.prompt, style: im.style, q: im.q, source: 'optimisation de la carte' }; A().annoncerImage(g, s.id);
@@ -886,7 +893,7 @@
     var d = document.createElement('div'); d.className = 'smod-section'; d.id = 'optim-section';
     d.innerHTML = '<div class="smod-section-title">Optimisation des cartes</div>' +
       '<div class="smod-row"><span class="smod-label">Propositions d’avance</span><select id="optim-avance" class="as-in">' + [[0, '0 : seulement la première (le moins cher)'], [1, '1 : la suivante se prépare pendant que tu regardes'], [4, 'Toutes d’emblée (le plus cher)']].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="smod-label">Chaque carte reçoit deux images en haute qualité : une scène d’action, puis un personnage plus drôle (après l’image d’origine en mode « Fidèle à l’original »). Les propositions que tu demandes ensuite sont des brouillons, bien moins chers : « Améliorer cette image » en fait une version finie. Valider la carte annule ce qui n’est pas commencé.</div>' +
+      '<div class="smod-label">Chaque carte reçoit deux images en haute qualité : une scène d’action, puis une autre idée, avec un personnage seulement s’il y joue un rôle (après l’image d’origine en mode « Fidèle à l’original »). Les propositions que tu demandes ensuite sont des brouillons, bien moins chers : « Améliorer cette image » en fait une version finie. Valider la carte annule ce qui n’est pas commencé.</div>' +
       '<label class="smod-label opt-regl"><input type="checkbox" id="optim-fond"> Préparer aussi la carte suivante de la bande en arrière-plan (plus cher : ses propositions sont payées même si tu ne l’ouvres pas)</label>' +
       '<label class="smod-label opt-regl"><input type="checkbox" id="optim-suivante"> « Valider la carte » ouvre tout de suite la carte suivante de la bande (les cartes déjà validées sont sautées)</label>' +
       '<label class="smod-label opt-regl"><input type="checkbox" id="optim-sures"> Cartes sûres d’abord : celles qui ont une alerte ou une lecture à confirmer passent à la fin de la série</label>';   // point 501
@@ -908,5 +915,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.TMOptim = { fidele: fidele, majMode: majMode, montres: montres, valideVue: valideVue, estValidee: estValidee, lireIci: lireIci, etatFond: etatFond, enPreparation: function () { return _fond; }, demarrer: demarrer, imageRetouchee: imageRetouchee, ajouter: ajouter, importer: importer, bandeauHtml: bandeauHtml, validee: validee, pouces: pouces, vue: vue, visible: function () { return _vue; }, ajusterOriginal: ajuster,
-    cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, consigne: AUTEUR };
+    cocheSuivante: cocheSuivante, avance: avance, fiche: fiche, etat: function () { return memoire[courante()] || null; }, get consigne() { return auteur(); } };
 })();

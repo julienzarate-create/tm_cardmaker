@@ -43,6 +43,7 @@ var TMClarte = (function () {
   function sig() { try { return carteEnCours() ? TB().currentCardText() : ''; } catch (e) { return ''; } }
 
   // Règles d'écriture françaises (lexique officiel), partagées avec le générateur.
+  // Point 743 : ce lexique reste (il s'accorde avec la charte) ; les règles d'écriture de l'auteur viennent de la charte, relue à chaque demande (regles()).
   var REGLES = [
     'FRANÇAIS OFFICIEL de Terraforming Mars (règles Intrafin et cartes françaises), jamais une traduction littérale :',
     '- Impératif en « vous » : Augmentez, Diminuez, Gagnez, Perdez, Piochez, Placez, Ajoutez, Retirez, Dépensez, Défaussez, Volez.',
@@ -55,6 +56,7 @@ var TMClarte = (function () {
     '- « Lorsque vous jouez un badge X », « Retirez N ressources de cette carte ». Espace avant « : » (« Effet : », « Action : »).',
     '- Texte le plus COURT possible avec la meilleure clarté, dans le style des cartes officielles ; un effet inédit s’écrit en entier, jamais résumé ni supprimé.'
   ].join('\n');
+  function regles() { return TMCharte.pour(['regle']) + REGLES; }
 
   // ---------- Schémas ----------
   var SCHEMA_Q = { type: 'object', additionalProperties: false, required: ['verdict', 'resume', 'questions'], properties: {
@@ -83,7 +85,7 @@ var TMClarte = (function () {
       'et une liste de questions de règle avec les réponses de son créateur. Écris le texte COMPLET de la carte : tous les textes des cadres EFFET / ACTION ' +
       'et toute la description (y compris les parties déjà claires et ce que montrent les icônes, comme sur les cartes officielles), ' +
       'de façon à trancher chaque question. Quand une réponse du créateur est vide, choisis toi-même la réponse la plus logique et la plus équilibrée, ' +
-      'et dis-le dans « choix » (parIA vrai). Ne mentionne pas ce qui va de soi dans les règles officielles. Ne change pas l’effet de la carte.\n\n' + REGLES;
+      'et dis-le dans « choix » (parIA vrai). Ne mentionne pas ce qui va de soi dans les règles officielles. Ne change pas l’effet de la carte.\n\n' + regles();
   }
 
   // ---------- Appels ----------
@@ -309,12 +311,12 @@ var TMClarte = (function () {
       '"redactions" = 2 ou 3 rédactions COMPLÈTES du texte, prêtes à imprimer, vraiment différentes entre elles (par exemple la plus proche d’une carte officielle, la plus courte, la plus précise), la meilleure en premier. "effets" = tous les textes des cadres EFFET / ACTION, dans l’ordre de la carte, chacun commençant par « Effet : » ou « Action : » ([] s’il n’y a pas de cadre) ; "description" = toute la description, prérequis compris, sans parenthèses autour ; "note" = une ligne simple : ce qui distingue cette rédaction, et la carte officielle qui sert de modèle s’il y en a une. [] seulement si la formulation est déjà bonne et qu’il ne reste qu’un cas à trancher.',
       'Reprends d’abord les tournures du LEXIQUE OFFICIEL joint, dans la logique d’écriture du jeu de base.',
       'Modèles souvent utiles : Lac Artificiel (« SUR UNE ZONE NON RÉSERVÉE POUR UN OCÉAN »), Noctis Ville (« SUR LA ZONE RÉSERVÉE, en ignorant toute restriction de placement »), Poste de Recherche (« ADJACENTE À AUCUNE AUTRE TUILE »), Zone Urbanisée (« ADJACENTE À AU MOINS DEUX AUTRES TUILES CITÉ »), Droits Miniers (« sur une zone offrant un bonus d’acier ou de titane »).',
-      'N’invente aucune tournure hors du lexique officiel : assemble des morceaux de phrases officielles, même quand aucune carte ne fait la même chose. Les précisions de placement s’écrivent en CAPITALES, comme sur les cartes.',
+      'N’invente aucune tournure hors du lexique officiel : assemble des morceaux de phrases officielles, même quand aucune carte ne fait la même chose. Les précisions de placement s’écrivent en CAPITALES, comme sur les cartes, et l’icône concernée porte un astérisque (voir la charte) : dans "remarques", signale une icône à astérisque dont le complément n’est pas en majuscules dans la phrase, et des majuscules sans astérisque qui ne remplacent pas une icône.',
       '"questions" = les cas que ni la carte ni le livret de règles ne tranchent (0 à 3, les plus gênants en partie d’abord ; [] s’il n’y en a pas). Tu ne tranches pas : c’est le créateur qui fixe la règle de sa carte. "question" = la question qu’un joueur poserait à table. "zone" = où irait la réponse : « effet » (cadre EFFET / ACTION) ou « description ». "pistes" = 2 ou 3 réponses possibles, la plus naturelle en premier : "reponse" = la réponse en quelques mots ; "phrase" = LA phrase courte, complète et prête à ajouter au texte de la carte qui dit cette règle.',
       'Exemple de question : une carte retire un océan. « Et si la terraformation est déjà achevée ? » ; piste « La partie se termine quand même », phrase : « Si la terraformation est achevée, ce retrait ne l’annule pas : la partie se termine à la fin de cette génération. » Autres cas à examiner : jouable à tout moment, au maximum ou au minimum d’un paramètre, sans cible, plusieurs fois, sur les tuiles ou les cartes d’un adversaire.',
       'Une rédaction ne répond pas en douce à une question : ce qui dépend du créateur reste dans "questions".',
       'Exemples de rédactions validées par le créateur : « Placez une tuile Cité sur une zone offrant un bonus d’acier, même adjacente à une Cité. » ; « Placez 2 tuiles Cité ADJACENTES ENTRE ELLES, et ADJACENTES À AUCUNE AUTRE TUILE CITÉ. » (calquée sur Poste de Recherche).',
-      REGLES
+      regles()
     ].join('\n');
   }
   function liste(x) { return Array.isArray(x) ? x : []; }
@@ -484,7 +486,7 @@ var TMClarte = (function () {
     });
   }
 
-  return { brancher: brancher, onglet: onglet, ouvrir: ouvrir, ouvrirAvec: ouvrirAvec, REGLES: REGLES,
+  return { brancher: brancher, onglet: onglet, ouvrir: ouvrir, ouvrirAvec: ouvrirAvec, get REGLES() { return regles(); },
     schemaAvis: schemaAvis, consigneAvis: consigneAvis, nettoyerAvis: nettoyerAvis, lexique: lexique, section: sectionAvis, brancherSection: brancherSection, etat: function (m) { return ST[m || 'claude']; },
     mettreSurCarte: mettreSurCarte, poserTextes: poserTextes, zonesTexte: zonesTexte, SCHEMA_Q: SCHEMA_Q, SCHEMA_T: SCHEMA_T };
 })();

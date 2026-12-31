@@ -845,19 +845,20 @@ function cardBrief(ct, kind) {
 // Point 714 (31 décembre 2026) : de nouveau 10 titres et 10 textes d'ambiance par demande (4 depuis le point 657). Les 🎯 variantes restent à 3.
 // Point 697 (30 décembre 2026) : le titre part de la règle : surtout ce que fait la carte, 2 références au plus.
 var NB_PROPS = 10, NB_VARIANTES = 3;
+// Points 743 et 749 (31 décembre 2026) : angles réécrits d'après la charte (nom + mot qui frappe, jeu de mots qui aide, référence connue de tous ;
+// plus de vraie marque plaquée, plus de mot savant inventé pour faire futuriste).
 var TITLE_ANGLES = [
-  [2, 'proche', 'PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, de la règle de la carte) : synonyme fort, variante, mot forgé sur la même racine'],
-  [3, 'effet', 'CE QUE FAIT LA CARTE : le titre dit l’effet principal (ex. 3 Cités groupées → « Triple Cité », « Mains jointes »)'],
-  [2, 'reference', TITRE_ICONIQUE + 'Deux références de domaines différents. Si aucune référence ne sert vraiment la règle de la carte, donne à la place un autre titre qui dit ce que fait la carte'],
-  [1, 'image', 'IMAGÉS : une métaphore ou une image forte (ex. « Essaim », « Éclosion »)'],
-  [1, 'invente', 'INVENTÉS / FUTURISTES : un mot inventé ou une évocation de Mars et du futur (ex. « Néo-Tharsis », « Marsopole »)'],
-  [1, 'decale', 'DÉCALÉ : un ton humoristique sobre et concret (ex. « Embouteillage martien »)']
+  [3, 'effet', 'CE QUE FAIT LA CARTE : un nom et un mot qui frappe, qui disent l’effet principal (ex. 3 Cités groupées → « Cités siamoises », « Triple Cité »)'],
+  [2, 'proche', 'PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, de la règle de la carte) : synonyme fort, variante, image voisine'],
+  [2, 'jeu', 'JEU DE MOTS QUI AIDE À COMPRENDRE : un mot forgé ou un double sens qui dit la règle (ex. « Triopolis » pour trois cités), jamais un mot savant qu’il faut déchiffrer'],
+  [2, 'reference', 'RÉFÉRENCE CONNUE DE TOUS, qui colle directement à la carte et à son décor, prise dans deux familles différentes de la charte ; 1 à 4 mots, 22 caractères au plus si possible. Si aucune référence ne s’impose, donne à la place un autre titre qui dit ce que fait la carte'],
+  [1, 'image', 'IMAGÉ : une métaphore ou une image forte, qui se comprend tout de suite (ex. « Essaim », « Éclosion »)']
 ];
 // Point 154 : sur une corporation, les propositions sont des NOMS DE MARQUE ou d'entreprise (mélange libre).
 var CORP_ANGLES = [
-  [2, 'invente', 'NOMS DE MARQUE INVENTÉS, courts et sonores (ex. « Aquanova », « Hydrion », « Ferrolux », « Titanor »)'],
+  [3, 'invente', 'NOMS DE MARQUE INVENTÉS, courts et sonores (ex. « Aquanova », « Hydrion », « Ferrolux », « Titanor »)'],
   [2, 'realiste', 'NOMS D’ENTREPRISE RÉALISTES (ex. « Source Mars », « Ondine Industries », « Consortium des Eaux »)'],
-  [3, 'reference', 'NOMS À RÉFÉRENCE : une vraie marque ou entreprise connue en France, telle quelle ou détournée pour Mars (ex. du ton voulu, à ne pas recopier : « Le Crédit Agricole », « Uber Eats Bio »). ' + REFERENCES_FR],
+  [2, 'reference', 'NOMS EN CLIN D’ŒIL : le détournement d’une marque ou d’une entreprise connue de tous, adapté à Mars et à ce que fait la corporation, jamais la vraie marque telle quelle ni un air de produit officiel'],
   [1, 'guilde', 'NOMS D’ORGANISATION OU D’INDUSTRIE (guilde, consortium, république, coopérative… ex. « Guilde des Forgerons »)'],
   [1, 'serieux', 'NOMS SÉRIEUX DE GROUPE INDUSTRIEL (ex. « Bluecore », style Teractor, Helion, Credicor)'],
   [1, 'fun', 'UN NOM PLUS FUN, qui fait sourire tout en sonnant comme une vraie marque']
@@ -870,41 +871,36 @@ function corpName(t) {
   return true;
 }
 function titleAngles() { return isCorp() ? CORP_ANGLES : TITLE_ANGLES; }
-// Point 121 : une référence à un personnage, une créature ou une œuvre protégée devient une créature ORIGINALE détaillée.
-// Point 623 : marques, produits, logos et personnes réels gardent leur nom (plan A) ; un refus d'OpenAI mène au plan B (drawOne).
-var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur ou le titre cite un personnage de FICTION, une créature, une mascotte ou une œuvre protégée (ex. un Pokémon, un héros de dessin animé, un monstre de film), ' +
-  'ne la nomme JAMAIS dans "prompt" et ne reproduis pas son apparence exacte ni ses signes distinctifs (couleurs exactes, marques sur les joues, forme de queue, costume). ' +
-  'Invente à la place une créature ou un personnage ORIGINAL qui en garde l’esprit, décrit en détail : animal réel d’inspiration (ex. écureuil, chinchilla), morphologie, ' +
-  'couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor. ' +
-  IMAGE_VRAIS_NOMS + 'Si l’idée de l’auteur nomme une personne réelle, son nom est dans CHAQUE idée. Un personnage de fiction ou une mascotte n’est jamais nommé.';
-var NOMS_IMAGE = 'sans nom de jeu, d’auteur ni d’artiste (une vraie marque ou une personne réelle seulement pour une idée à référence ou demandée par l’auteur), sans texte écrit dans l’image, sauf un mot discret, le mot qui fait la blague ou le logo d’une marque nommée';
-var SYS = [
-  'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
-  '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars.',
-  'TITRES : des titres ICONIQUES, faciles à retenir et compréhensibles tout de suite : UN mot fort, ou DEUX au maximum (jamais un assemblage',
-  'technique ou obscur, jamais une référence que personne ne reconnaît) ; un titre à référence peut aller jusqu’à quatre mots courts. Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration',
-  'et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan).',
-  'Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les titres d’une série sont TOUS différents',
-  '(pas des variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_ARTICLE, REGLE_COULEUR, REGLE_D_ABORD,
-  'CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline,',
-  'Credicor, Guilde minière), jamais un titre de carte projet.',
-  REGLE_AMBIANCE,
-  'TEXTES D’AMBIANCE : jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur.',
-  'Exemples validés, pour une carte qui pose des Cités collées : « Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ».',
-  'Un texte d’ambiance écrit pour un titre à référence prolonge cette référence. Dans une série de textes d’ambiance, un ou deux font un clin d’œil à une référence connue qui va avec l’idée de la carte, les autres restent sobres.',
-  REFERENCES_FR,
-  'Respecte le lexique des ressources donné avec la fiche.',
-  'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
-  '(nombre de caractères maximum donné dans la demande) et le ton demandé. Jamais de point final. Pas de guillemets autour du texte.',
-  'Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.'
-].join(' ');
-// Point 729 : les images restent dans l'univers du jeu (conquête spatiale, terraformation), sauf une image poétique.
-var SYS_IMG = [
-  'Tu aides un auteur de cartes de jeu de société à imaginer les illustrations de ses cartes, en français.',
-  IMAGE_UNIVERS,
-  'Ne reprends jamais un nom de jeu, d’auteur ni d’artiste.',
-  REF_RULE_FR
-].join(' ');
+// Point 749 (31 décembre 2026) : références directes et assumées. La règle commune est IMAGE_REFERENCES (js/outils.js) ; elle remplace
+// « créature originale à la place de tout personnage de fiction » (121) et « vrais noms » (623).
+var NOMS_IMAGE = 'sans nom de jeu, d’auteur ni d’artiste, sans texte écrit dans l’image, sauf un mot discret, le mot qui fait la blague ou le logo détourné d’une marque nommée';
+// Consignes relues à chaque demande : la charte peut avoir changé (⚙️ Paramètres → « Ma charte »).
+function sysTextes(kind) {
+  return [
+    'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
+    '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars.',
+    TMCharte.pour(kind === 'f' ? ['ambiance', 'references'] : ['titre', 'ambiance', 'references']),
+    'TITRES : le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration et de l’idée de l’auteur.',
+    'Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan).',
+    'Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les titres d’une série sont TOUS différents',
+    '(pas des variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_ARTICLE, REGLE_COULEUR, REGLE_D_ABORD,
+    'CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline,',
+    'Credicor, Guilde minière), jamais un titre de carte projet.',
+    'TEXTES D’AMBIANCE : un texte écrit pour un titre à référence prolonge cette référence. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande) et le ton demandé. Pas de guillemets autour du texte.',
+    PERSONNES_REELLES,
+    'Respecte le lexique des ressources donné avec la fiche.',
+    'Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.',
+    TMCharte.controle('textes')
+  ].join(' ');
+}
+function sysImages() {
+  return [
+    'Tu aides un auteur de cartes de jeu de société à imaginer les illustrations de ses cartes, en français.',
+    TMCharte.pour(['image', 'references']),
+    'Ne reprends jamais un nom d’auteur ni d’artiste, et n’écris pas le nom du jeu dans une description.',
+    IMAGE_REFERENCES
+  ].join(' ');
+}
 var SCHEMAS = {
   t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'reference', 'flavor', 'idea', 'angle'], properties: { title: { type: 'string' }, flavor: { type: 'string' }, reference: { type: 'boolean' }, idea: { type: 'string' }, angle: { type: 'string' } } } } } },
   f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone', 'angle'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: TMTon.NOMS }, angle: { type: 'string' } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
@@ -921,14 +917,14 @@ function regleAmbiance(ct, seul) {
   if (isCorp() || seul) return '"flavor" = chaîne vide.' + (ct.flavor && !isCorp() ? '\nLe titre doit coller au texte d’ambiance actuel.' : '');
   var n = W.flen === 'mix' ? Math.min(2, lignesMax()) : lignesMax();
   return '"flavor" = le texte d’ambiance écrit POUR ce titre : les deux racontent la même idée et se complètent (l’ambiance ne répète pas le titre). ' + n + ' ligne' + (n > 1 ? 's' : '') + ' au maximum, soit ' + Math.floor(charsPerLine() * n * 0.95) + ' caractères au plus. ' +
-    'Les règles des textes d’ambiance s’appliquent (raconter sans répéter la carte, pas de point final) ; aucun ne ressemble à un autre. Ne tiens pas compte du texte d’ambiance actuel : il sera remplacé.\n' + TMTon.consigne(NB_PROPS);
+    'Les règles des textes d’ambiance s’appliquent (voir la charte) ; aucun ne ressemble à un autre. Ne tiens pas compte du texte d’ambiance actuel : il sera remplacé.\n' + TMTon.consigne(NB_PROPS);
 }
 // Session 5, point 180 : des variantes autour d'une proposition aimée (pas des synonymes).
 function variantRule(kind, base) {
   var what = kind === 't' ? 'le titre' : 'le texte d’ambiance';
   if (kind === 't') return 'L’auteur aime ' + (isCorp() ? 'le nom de corporation' : 'le titre') + ' « ' + base.t + ' ». Propose exactement ' + NB_VARIANTES + ' VARIANTES autour de lui, toutes différentes : ' +
     'même esprit, mais d’autres mots (mot proche, mot forgé sur la même racine, mot ajouté, image voisine, version plus futuriste, version décalée), ' +
-    'un mot fort ou deux au maximum, jamais en contradiction avec la carte. "idea" = chaîne vide, "angle" = 2 à 5 mots.';
+    'le plus souvent courtes, jamais en contradiction avec la carte. "idea" = chaîne vide, "angle" = 2 à 5 mots.';
   return 'L’auteur aime ' + what + ' « ' + base.t + ' »' + (base.idea ? ' (idée : ' + base.idea + ')' : '') + '. Propose exactement ' + NB_VARIANTES + ' VARIANTES autour de cette proposition : ' +
     'même esprit et même histoire, mais PAS des synonymes ni la même phrase reformulée. Chaque variante prend un angle différent ' +
     '(autre construction, autre référence, autre point de vue, ' + (TMTon.lire() ? '' : 'autre ton, ') + 'autre longueur' + (kind === 't' ? ', jeu de mots, titre en un seul mot' : ', texte très court et percutant') + '…), ' +
@@ -958,7 +954,7 @@ function ask(kind, ct, extra, around, one) {
     if (!around || TMTon.lire()) b += '\n' + TMTon.consigne(one ? 1 : nb);   // point 713
     if (ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
     if (W.lockF.length) b += '\nTextes que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockF.join(' | ');
-    b += '\n' + REGLE_AMBIANCE + 'Aucun texte passe-partout ; des textes très différents (situation choisie, construction' + (TMTon.lire() ? '' : ', ton') + ').';
+    b += '\n' + 'Des textes très différents les uns des autres (situation choisie, construction' + (TMTon.lire() ? '' : ', ton') + ').';
     if (!around) b += '\n"angle" = la petite histoire racontée, en 2 à 5 mots (ex. « le conseil municipal », « le facteur perdu »).';
     var seenF = dejaVus('f'); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
     b += '\n"effectIdeas" : ' + (ct.description || ct.effects.length ? 'laisse la liste vide.' : '3 pistes d’effets courtes qui iraient avec ce titre (lexique officiel).');
@@ -976,7 +972,7 @@ function callClaude(kind, text, nb) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
   var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
   var genre = { t: 'titres', f: 'ambiance', c: 'verification', i: 'idees', is: 'idees', lc: 'idees' }[kind] || 'autre', model = TMNiveaux.modele('claude', genre);
-  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' || kind === 'is' || kind === 'lc' ? SYS_IMG : SYS; }, schema: function () { return SCHEMAS[kind]; },
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' || kind === 'is' || kind === 'lc' ? sysImages() : sysTextes(kind); }, schema: function () { return SCHEMAS[kind]; },
     content: function (schema) { return [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }]; }
   }).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
@@ -1087,7 +1083,7 @@ function askConsigne(k, ct, txt, lv, nb, rates) {
   var pouces = TMPouces.consigne([k]); if (pouces) b += '\n' + pouces;
   b += '\nDéjà proposés (refusés par l’auteur) : n’en reprends aucun, sauf si la consigne demande de repartir de l’un d’eux : ' + dejaVus(k).concat(rates).join(k === 't' ? ' ; ' : ' | ');
   if (k === 't') b += '\n' + regleAmbiance(ct);
-  if (k === 'f') b += '\n' + REGLE_AMBIANCE + '\n' + TMTon.consigne(nb) + (lv ? '' : '\n' + placeTexte());
+  if (k === 'f') b += '\n' + TMTon.consigne(nb) + (lv ? '' : '\n' + placeTexte());
   if (k === 'f' && ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
   return b + (k === 't' ? '\n"idea" et "angle" = chaînes vides.' : '\n"angle" = la petite histoire racontée, en 2 à 5 mots. "effectIdeas" : laisse la liste vide.');
 }
@@ -1143,6 +1139,9 @@ function regenerer(k, txt) {
 // Points 261 à 263 (16 décembre) : environ 140 styles, tous différents ; 6e champ = famille (classement automatique de la grille).
 // Les noms peuvent citer un jeu (« Façon Zelda… »), la consigne décrit seulement le style visuel (jamais de nom de jeu,
 // d'artiste ni de personnage). Ne jamais renommer ni retirer un identifiant (il est rangé dans les images et les séries).
+// Point 748 (31 décembre 2026) : un 7e champ facultatif = DEUXIÈME version de la consigne (autre vue, autre décor du même jeu). Les styles de jeux
+// vidéo en ont tous une : on doit reconnaître le jeu par sa vue, son décor, son dessin et ses couleurs, jamais par un personnage, un nom ni un logo.
+// Elle sert au point 745 (js/pouces.js) : un style mal noté revient plus tard avec son autre version. Identifiants jamais renommés.
 var STYLES = [
   ['Charte officielle (photo réaliste)', 'realistic photograph, like a real photo, natural light, true-to-life colors', 'charte', '📷', '#6b7f8f,#c9b28a', 'photo'],
   ['Style carte Magic (fantasy peinte)', 'painted fantasy trading card illustration, rich oil and acrylic look, dramatic lighting, heroic composition, detailed painterly scenery', 'magic', '🐉', '#3b2a5a,#c2873a', 'peinture'],
@@ -1156,8 +1155,8 @@ var STYLES = [
   ['Cyberpunk néon façon Blade Runner', 'cyberpunk night scene, neon lights, rain reflections, magenta and cyan glow, high contrast, dense futuristic atmosphere', 'cyberpunk', '🌃', '#ff00a8,#00e5ff', 'epoque'],
   ['BD SF années 70 façon Métal hurlant', '1970s European science-fiction comic art, fine ink hatching, surreal vast desert landscapes, flat airbrushed pastel colors', 'bdsf70', '🪐', '#f4a261,#2a9d8f', 'bd'],
   ['Affiche rétro spatiale années 50', '1950s retro space-age poster, bold limited colors, heroic optimistic composition, screen-print texture', 'retro50', '🛸', '#e76f51,#264653', 'affiche'],
-  ['Pixel art 16 bits façon Super Nintendo', 'detailed 16-bit pixel art, limited palette, crisp visible pixels, retro video game look', 'pixel', '👾', '#5f0f40,#0f4c5c', 'jv2d'],
-  ['Monde en cubes façon Minecraft', 'voxel art made of small cubic blocks, blocky cube-built objects and landscape, bright colors, simple 3D look', 'voxel', '🧊', '#55a630,#8d5524', 'jv3d'],
+  ['Pixel art 16 bits façon Super Nintendo', '16-bit console role-playing game screen, detailed pixel art with crisp visible pixels, three-quarter top-down view of a small town and its surroundings, tiled ground, tiny houses with coloured roofs, rich but limited palette, soft dithered shading', 'pixel', '👾', '#5f0f40,#0f4c5c', 'jv2d', '16-bit console action game screen seen from the side, detailed pixel art with crisp visible pixels, large layered parallax background, big expressive sprites, bold dark outlines, limited saturated palette'],
+  ['Monde en cubes façon Minecraft', 'world built entirely from large cubes, first-person view: grass-topped dirt cubes, blocky trees with cubic leaves, square sun and square clouds, low-resolution pixelated textures on every cube face, bright daylight', 'voxel', '🧊', '#55a630,#8d5524', 'jv3d', 'isometric cut-out diorama of a world made of large cubes: stacked stone, dirt and water cubes showing their layers, blocky buildings, pixelated cube textures, bright simple colours, soft even light'],
   ['Pâte à modeler façon Wallace et Gromit', 'claymation stop-motion diorama, handmade modeling clay props and figures, visible fingerprints, miniature set, soft studio lighting', 'pate', '🧱', '#d4a373,#e9edc9', 'anim'],
   ['Estampe japonaise façon Hokusai', 'Japanese woodblock print style, flat color areas, fine carved outlines, wood grain texture, stylized waves, clouds or mountains', 'estampe', '🌊', '#1d3557,#f1e3c6', 'dessin'],
   ['Aquarelle naturaliste', 'naturalist watercolor illustration, delicate washes, paper texture, field-notebook feel', 'aquarelle', '🖌️', '#a8dadc,#f6eac2', 'peinture'],
@@ -1204,24 +1203,26 @@ var STYLES = [
   ['Dessin animé du samedi matin', '1980s Saturday morning TV cartoon, bold outlines, flat bright colors, simple painted backgrounds, action poses', 'samedi', '🥣', '#f4d03f,#e74c3c', 'anim'],
   ['Marionnettes en papier découpé', 'cut-out paper puppet animation, flat colored construction-paper pieces with visible joints and fasteners, simple shapes, handmade stop-motion feel', 'marionnettes', '✂️', '#82e0aa,#f5b041', 'anim'],
   ['Anime de science-fiction années 80', '1980s science-fiction anime cel, hand-painted cels, detailed machinery, glossy highlights, film grain, retro VHS colors', 'anime80', '🤖', '#2e4053,#ec7063', 'anim'],
-  ['Jeu vidéo 8 bits', '8-bit retro video game graphics, very limited color palette, large chunky pixels, simple sprites', 'bits8', '🕹️', '#212f3d,#58d68d', 'jv2d'],
-  ['Façon Zelda 2D (vue de dessus)', 'top-down 2D adventure video game, bright 16-bit pixel art, tile-based overworld seen from above, chunky dark outlines, cheerful palette', 'zelda2d', '🗡️', '#58d68d,#f4d03f', 'jv2d'],
-  ['Façon Sonic (années 90)', '1990s 16-bit fast-paced platform game, saturated blues and greens, checkered ground patterns, loops and speed lines, bright pixel art', 'sonic', '💨', '#2e86c1,#58d68d', 'jv2d'],
-  ['Façon Stardew Valley (pixel champêtre)', 'cozy countryside farming pixel art game, warm soft palette, detailed small pixel tiles, three-quarter top-down view', 'stardew', '🌾', '#7dcea0,#f8c471', 'jv2d'],
-  ['Façon Cuphead (cartoon années 30 en couleur)', '1930s hand-drawn cartoon in color, rubber-hose animation, watercolor painted backgrounds, vintage film grain, muted retro colors', 'cuphead', '☕', '#d35400,#f9e79f', 'jv2d'],
-  ['Façon Hollow Knight (gravure sombre 2D)', 'dark hand-drawn 2D game art, inky silhouettes, muted blue-grey palette, soft glowing accents, melancholic underground mood', 'hollow', '🦋', '#1b2631,#85c1e9', 'jv2d'],
-  ['Façon GTA (illustration de couverture)', 'video game cover illustration, bold painted digital art, thick outlines, sunny saturated colors, stylized realistic figures, urban glamour', 'gtacouv', '🌴', '#f39c12,#8e44ad', 'jv2d'],
-  ['Façon Zelda 3D cel-shading', 'toon-shaded 3D adventure game, cel-shading with bold flat shadows, bright saturated sea and sky, cartoon proportions, expressive simple shapes', 'zeldacel', '⛵', '#3498db,#f7dc6f', 'jv3d'],
-  ['Façon Zelda 3D réaliste sombre', 'dark realistic 3D fantasy adventure game, twilight lighting, desaturated sepia and teal tones, soft bloom, moody', 'zeldasombre', '🌒', '#4d5656,#a9cce3', 'jv3d'],
-  ['Façon Zelda monde ouvert aquarellé', 'open-world 3D game with soft painterly cel shading, watercolor-like pastel textures, wide grassy vistas, gentle light', 'zeldaouvert', '⛰️', '#a9dfbf,#aed6f1', 'jv3d'],
-  ['Façon GTA (rendu des années 2000)', 'early 2000s 3D video game graphics, blocky models, low-resolution textures, hazy bloom, sunset sky, urban', 'gta2000', '🚗', '#e67e22,#5d6d7e', 'jv3d'],
-  ['Façon Fallout (rétro-futurisme post-apo)', '1950s retro-futuristic post-apocalyptic world, atomic-age design, rusty ruins, cheerful vintage advertising look clashing with the wasteland, muted greens and browns', 'fallout', '☢️', '#6e7c3a,#d4ac0d', 'jv3d'],
-  ['Façon Borderlands (cel-shading BD)', '3D game with comic book cel-shading, thick black ink outlines, hand-drawn hatching textures, gritty desert palette', 'borderlands', '🔫', '#ca6f1e,#1c1c1c', 'jv3d'],
-  ['Façon Mario 3D (colorée et ronde)', 'colorful 3D platform game world, round toy-like shapes, glossy plastic look, bright primary colors, cheerful bouncy mood', 'mario', '🍄', '#e74c3c,#3498db', 'jv3d'],
-  ['Façon Skyrim (fantasy réaliste froide)', 'realistic cold Nordic fantasy video game, snowy mountains, misty pine forests, ancient stone ruins, cold blue-grey light', 'skyrim', '🏔️', '#5d6d7e,#d6eaf8', 'jv3d'],
-  ['Façon Fortnite (3D cartoon)', 'vibrant stylized 3D cartoon game look, exaggerated proportions, saturated colors, painterly textures, sunny', 'fortnite', '🪂', '#8e44ad,#f4d03f', 'jv3d'],
-  ['Façon Overwatch (3D stylisé héroïque)', 'stylized heroic 3D game art, clean painterly textures, bright optimistic future, dynamic heroic poses, polished rim lighting', 'overwatch', '🛡️', '#f39c12,#2e86c1', 'jv3d'],
-  ['Façon Portal (laboratoire blanc)', 'clean sterile white science laboratory look, white panels and grey metal, cool lighting, minimalist futuristic test chamber, subtle orange and blue glows', 'portal', '🔵', '#f2f3f4,#f39c12', 'jv3d'],
+  ['Jeu vidéo 8 bits', '8-bit home console game screen, very limited palette of about four flat colours per object, large chunky square pixels, tiny simple sprites, black background, side view with a flat ground line', 'bits8', '🕹️', '#212f3d,#58d68d', 'jv2d', '8-bit home console game screen seen from above, very limited flat palette, large chunky square pixels, repeating tile patterns for ground, water and walls, tiny simple sprites'],
+  ['Façon Zelda 2D (vue de dessus)', 'top-down 2D action-adventure game screen, bright 16-bit pixel art, tile-based countryside seen from above: square bushes, round-topped trees, cliffs with stairs, a small lake, stone ruins, chunky dark outlines, cheerful green and sand palette', 'zelda2d', '🗡️', '#58d68d,#f4d03f', 'jv2d', 'top-down 2D action-adventure game screen, 16-bit pixel art, one stone dungeon room seen from above: tiled floor, thick walls with a doorway on each side, pots, torches and a treasure chest, chunky dark outlines, cool blue-grey palette with warm torch light'],
+  ['Façon Sonic (années 90)', '16-bit side-scrolling speed platform game screen: checkered brown-and-orange earth topped with bright green grass, huge loops and corkscrew ramps, palm trees and sunflowers, blue sea and waterfalls in the background, saturated blue sky, motion streaks', 'sonic', '💨', '#2e86c1,#58d68d', 'jv2d', '16-bit side-scrolling speed platform game screen in an industrial night zone: neon-lit city skyline, metal girders, tubes and bumpers, checkered floor panels, steep ramps and loops, saturated blues, purples and yellows, motion streaks'],
+  ['Façon Stardew Valley (pixel champêtre)', 'cosy farming game screen in soft pixel art, three-quarter top-down view of a small farm: tilled soil squares with crops, wooden fences, a little barn, fruit trees, a pond, warm soft palette, tiny detailed pixel tiles', 'stardew', '🌾', '#7dcea0,#f8c471', 'jv2d', 'cosy village game screen in soft pixel art, three-quarter top-down view of a small town square in autumn: cobbled paths, little shops with wooden signs, lamp posts, orange trees, warm evening light, tiny detailed pixel tiles'],
+  ['Façon Cuphead (cartoon années 30 en couleur)', '1930s hand-drawn rubber-hose cartoon in colour, run-and-gun game screen seen from the side, bouncy pie-eyed objects with white gloves, thick ink outlines, watercolour painted background, vintage film grain and scratches, muted retro colours', 'cuphead', '☕', '#d35400,#f9e79f', 'jv2d', '1930s hand-drawn rubber-hose cartoon in colour, big boss encounter seen from the side: one huge grinning living object fills half the frame, thick ink outlines, watercolour painted background, vintage film grain, muted retro colours'],
+  ['Façon Hollow Knight (gravure sombre 2D)', 'dark hand-drawn 2D exploration game screen seen from the side, vast underground cavern in layered depth, inky black silhouettes in the foreground, small pale horned figure shapes, muted blue-grey palette, soft glowing lamps and drifting particles, melancholic mood', 'hollow', '🦋', '#1b2631,#85c1e9', 'jv2d', 'dark hand-drawn 2D exploration game screen seen from the side, overgrown underground garden: tangled vines and giant leaves in black silhouette, pale glowing mist, muted green-teal palette, soft bloom, delicate thin ink lines, quiet melancholic mood'],
+  ['Façon GTA (illustration de couverture)', 'open-world crime game cover art: bold painted digital illustration with thick black outlines, sunny saturated colours, stylised realistic figures in confident poses, palm trees, sports cars and a city skyline at sunset', 'gtacouv', '🌴', '#f39c12,#8e44ad', 'jv2d', 'open-world crime game cover art laid out as a collage of tilted comic-style panels, each panel a different scene: a car, a helicopter, a street corner, a portrait; thick black outlines, sunny saturated colours, high contrast'],
+  ['Façon Zelda 3D cel-shading', 'toon-shaded 3D adventure game, cel-shading with bold flat shadows, endless bright blue sea with stylised curly white waves and puffs of cartoon smoke, small islands, cartoon proportions, simple expressive shapes, saturated sky', 'zeldacel', '⛵', '#3498db,#f7dc6f', 'jv3d', 'toon-shaded 3D adventure game, cel-shading with bold flat shadows, a colourful seaside village on a small island: crooked houses, wooden bridges, a lighthouse, curly stylised clouds and wind swirls, saturated cheerful colours'],
+  ['Façon Zelda 3D réaliste sombre', 'dark realistic 3D fantasy adventure game, perpetual twilight: desaturated sepia and teal tones, soft bloom, drifting black square particles in the air, ancient stone bridge and castle in the mist, moody low light', 'zeldasombre', '🌒', '#4d5656,#a9cce3', 'jv3d', 'dark realistic 3D fantasy adventure game, gloomy forest temple interior: mossy carved stone, twisted roots, shafts of pale light, desaturated green-brown palette, soft bloom, heavy shadows, solemn mood'],
+  ['Façon Zelda monde ouvert aquarellé', 'open-world 3D adventure game with soft painterly cel shading, wide view from a cliff over grassy plains, scattered ancient ruins, a distant volcano and a floating haze, watercolour-like pastel textures, gentle morning light', 'zeldaouvert', '⛰️', '#a9dfbf,#aed6f1', 'jv3d', 'open-world 3D adventure game with soft painterly cel shading, close view in tall wind-blown grass with wild flowers, mushrooms and a small stone shrine glowing blue, pastel watercolour-like textures, gentle golden light'],
+  ['Façon GTA (rendu des années 2000)', 'early 2000s 3D open-world city game graphics: blocky low-polygon cars and buildings, low-resolution textures, hazy orange sunset bloom, palm-lined boulevard seen from behind a car, slightly washed-out colours', 'gta2000', '🚗', '#e67e22,#5d6d7e', 'jv3d', 'early 2000s 3D open-world city game graphics: blocky low-polygon models, low-resolution textures, grey overcast downtown street with fire escapes and yellow cabs, short draw distance fading into fog'],
+  ['Façon Fallout (rétro-futurisme post-apo)', '1950s retro-futuristic post-apocalyptic wasteland seen in first person: rusty ruins, bulbous atomic-age cars and robots, cheerful vintage advertising billboards peeling in the dust, muted greens and browns, hazy sky', 'fallout', '☢️', '#6e7c3a,#d4ac0d', 'jv3d', '1950s retro-futuristic underground shelter interior: riveted steel walls, a giant gear-shaped door, vacuum-tube computers with green monochrome screens, cheerful vintage safety posters, warm yellow lamps, worn metal'],
+  ['Façon Borderlands (cel-shading BD)', '3D game with comic-book cel shading, thick black ink outlines around everything, hand-drawn hatching on textures, lawless desert planet with scrap-metal shacks, junk vehicles and oversized gadgets, gritty orange and teal palette', 'borderlands', '🔫', '#ca6f1e,#1c1c1c', 'jv3d', '3D game with comic-book cel shading, thick black ink outlines around everything, hand-drawn hatching on textures, close-up of an absurd oversized contraption covered in stickers, warning stripes and bolts, gritty saturated palette'],
+  ['Façon Mario 3D (colorée et ronde)', 'colourful 3D platform game world seen from slightly above: small round floating planetoids and grassy islands, checkered hills, giant mushrooms and flowers with simple faces, smooth rounded shapes, bright primary colours, cheerful sunny light', 'mario', '🍄', '#e74c3c,#3498db', 'jv3d', 'colourful 3D platform game level seen from above like a playground: wide green lawns, brick paths, wooden bridges, a castle with red-roofed towers, coloured blocks floating in the air, smooth rounded shapes, bright primary colours'],
+  // Point 748 : la version 2D manquait (seul « Façon Mario 3D » existait, avec un rendu de jouet en plastique).
+  ['Façon Mario 2D (plateformes vues de côté)', '2D side-scrolling platform game screen, flat side view: floating brick and question-mark-like blocks, green pipes rising from the ground, rounded green hills, fluffy white clouds with simple shapes, a flagpole and a small castle, bright sky blue, chunky clean pixel art in primary colours', 'mario2d', '🧱', '#5dade2,#e74c3c', 'jv2d', '2D side-scrolling platform game screen in hand-painted cartoon style, flat side view: grassy platforms at several heights, wooden bridges, green pipes, climbing vines, an underground cave section with glowing crystals, layered parallax hills, bright cheerful colours, thick clean outlines'],
+  ['Façon Skyrim (fantasy réaliste froide)', 'realistic cold Nordic fantasy role-playing game, first-person view of a snowy mountain trail: misty pine forests, ancient carved stone ruins, a wooden longhouse town below, aurora in a pale sky, cold blue-grey light', 'skyrim', '🏔️', '#5d6d7e,#d6eaf8', 'jv3d', 'realistic cold Nordic fantasy role-playing game, inside a timber great hall: long fire pit, carved wooden pillars, fur and iron, shields on the walls, warm firelight against cold blue shadows, drifting smoke'],
+  ['Façon Fortnite (3D cartoon)', 'vibrant stylised 3D cartoon game seen from behind and above: a colourful island with exaggerated chunky buildings, wooden ramps and walls built in mid-air, a flying bus-like balloon in the sky, saturated colours, painterly textures, sunny', 'fortnite', '🪂', '#8e44ad,#f4d03f', 'jv3d', 'vibrant stylised 3D cartoon game, close view of chunky exaggerated props: an oversized glowing chest, a llama-shaped paper party figure, patched-up wooden walls, saturated colours, painterly textures, purple storm clouds closing in'],
+  ['Façon Overwatch (3D stylisé héroïque)', 'stylised heroic 3D team game art, clean painterly textures, bright optimistic near-future city street with rounded hover vehicles and a payload cart, dynamic low-angle view, polished rim lighting, warm saturated colours', 'overwatch', '🛡️', '#f39c12,#2e86c1', 'jv3d', 'stylised heroic 3D team game art, clean painterly textures, a high-tech mountain observatory or space-launch base at golden hour, rounded friendly robots, banners, polished rim lighting, optimistic saturated colours'],
+  ['Façon Portal (laboratoire blanc)', 'sterile white science test chamber seen in first person: large square white wall panels and dark metal panels, a glowing oval opening in one wall showing another part of the room, a single red light beam, a round door, cool even lighting, subtle orange and blue glows', 'portal', '🔵', '#f2f3f4,#f39c12', 'jv3d', 'the hidden back side of a science test facility: white panels pulled apart to reveal rusty catwalks, pipes and vast dark machinery behind them, one glowing white room far below, a few orange and blue lights, cold industrial atmosphere'],
   ['Rendu 3D de jeu mobile', 'casual mobile game 3D render, chunky glossy shapes, bright candy colors, soft lighting, cute stylized props', 'mobile', '📲', '#ff7eb9,#7afcff', '3d'],
   ['3D brute des années 90', 'late 1990s early 3D video game graphics, low-resolution blurry textures, jagged low-polygon models, distance fog', 'ps1', '💾', '#626567,#a3e4d7', '3d'],
   ['Isométrique de jeu de gestion', 'isometric city-builder game view, small detailed buildings and tiles, clean bright colors, 45-degree diorama look', 'iso', '🏙️', '#48c9b0,#f5cba7', '3d'],
@@ -1339,7 +1340,8 @@ function styleOf(v) {
   return STYLES[0];
 }
 function styleName(v) { return styleOf(v)[0]; }
-function styleText(v) { return styleOf(v)[1]; }
+// Points 745 et 748 : la version de consigne apprise par les pouces (js/pouces.js), aussi pour un style choisi à la main.
+function styleText(v) { var s = styleOf(v); return window.TMPouces && s[2] ? TMPouces.consigneStyle(s, TMPouces.versionStyle(s[2])) : s[1]; }
 // Point 538 : nom du style d'une image, '' s'il n'est pas connu (image importée, style jamais nommé).
 function nomDuStyle(it) { return it.nomStyle || (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : it.style != null ? styleName(it.style) : ''); }
 // Plusieurs styles cochés pour UNE image : la consigne les mélange.
@@ -1376,7 +1378,7 @@ var VIGNETTES_SITE = [
   'expression', 'cubisme', 'baroque', 'renaissance', 'preraph', 'surreal', 'naive', 'soie', 'fresque', 'velours', 'fusain', 'lavis', 'crayons',
   'bille', 'cahier', 'sepiaplume', 'pastel', 'trottoir', 'coupe', 'archi', 'lino', 'comics90', 'comics50', 'bdhumour', 'romangraph', 'shojo',
   'webtoon', 'chibi', 'rubber', 'anim60', 'samedi', 'marionnettes', 'anime80', 'bits8', 'zelda2d', 'sonic', 'stardew', 'cuphead', 'hollow',
-  'gtacouv', 'zeldacel', 'zeldasombre', 'zeldaouvert', 'gta2000', 'fallout', 'borderlands', 'mario', 'skyrim', 'fortnite', 'overwatch', 'portal',
+  'gtacouv', 'zeldacel', 'zeldasombre', 'zeldaouvert', 'gta2000', 'fallout', 'borderlands', 'mario', 'mario2d', 'skyrim', 'fortnite', 'overwatch', 'portal',
   'mobile', 'ps1', 'iso', 'argile', 'holo', 'artdeco', 'artnouveau', 'popart', 'bauhaus', 'riso', 'vecteur', 'infographie', 'pochoir', 'neon',
   'affiche80', 'pulp', 'voyage', 'timbre', 'cartejeu', 'caisse', 'collage', 'carton', 'origami', 'ombres', 'tapisserie', 'pointcroix', 'patchwork',
   'feutre', 'vitrail', 'verremosaique', 'mosaique', 'ceramique', 'basrelief', 'sable', 'rupestre', 'egypte', 'grec', 'enluminure', 'steampunk',
@@ -1934,34 +1936,33 @@ function images(newIdeas, n, autoUse, consigne) {
 }
 // Session 3, points 95-96 ; points 12 et 14 (13 décembre) : marge de 15 à 20 % sur chaque bord (Julien cadre ensuite),
 // image iconique qui suggère l'effet de la carte par la scène, sans texte ni chiffre, icônes du jeu rares et discrètes.
-var ART_RULES = 'Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, ' +
-  'through realistic objects, places and actions (not through symbols). ' +
+var ART_RULES = 'Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene makes the card title obvious and hints at what the card does, ' +
+  'without drawing game icons or quantities. Vivid, saturated, contrasting colours; never dull, greyish or static. ' +
   'Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); ' +
   'nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
   'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, ' +
-  'never a plain white, empty or transparent background. No card frame, no border. No text, letters, numbers or logo, except a word quoted in the description or the logo of a real brand named in it. ' +
+  'never a plain white, empty or transparent background. No card frame, no border. No text, letters, numbers or logo, except a word quoted in the description or the twisted logo of a brand named in it. ' +
   'A real person named in the description is painted as a dignified, stylised illustration, never as a realistic photograph. ' +
   'No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. ' +
   // Point 149 (Julien) : contraste fort, lumière dirigée, fond simple mais souple (pas de « peu de détails » ni de « cadrage serré »).
-  'The picture is printed about 6 cm wide: understood at a glance, few details, few objects. Good contrast around the main subject. Directed lighting from one clear light source that gives volume. ' +
+  'The picture is printed about 6 cm wide: understood at a glance, few details and few objects unless the description asks for more. Good contrast around the main subject. Directed lighting from one clear light source that gives volume. ' +
   'Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it).';
-// Point 14 (697 et 698 : la règle d'abord, lisible en petit) : consigne commune des idées d'images (Claude).
+// Consigne commune des idées d'images (Claude), réécrite pour la charte (points 743, 746, 747, 749) : le fond est dans la charte (sysImages),
+// il ne reste ici que la méthode, le climat, le contrôle et le cadrage.
 // sansMelange : l'auteur a écrit lui-même ce qu'il veut voir, aucune référence n'est ajoutée d'office.
 function iconicRule(nb, sansMelange) {
-  return 'Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) ' +
-    'et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). ' +
-    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. ' + REGLE_D_ABORD + IMAGE_PETITE + IMAGE_QUI_RACONTE +
+  return 'Chaque image suit la partie IMAGE de la charte. ' + REGLE_D_ABORD + IMAGE_PETITE +
+    'CLIMAT : lis le prérequis et le coût de la carte pour savoir quand un joueur expert la poserait, et donne ce climat à toute scène en extérieur sur Mars (voir la charte) ; ne montre pas Mars si l’idée ne le demande pas. ' +
     (sansMelange ? '' : melangeImages(nb, 'idées')) +
     (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
       : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +
     'Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
-    IMAGE_UNIVERS +   // point 729 (remplace le 122 : le décor ne suivait que le sujet)
-    REF_RULE_FR + ' ';
+    TMCharte.controle('images');
 }
 // Idées ET styles libres (E2, E3). garder = scènes déjà trouvées, à redessiner dans d'autres styles.
 var STYLE_LIBRE = '"style" = le nom du style en français (2 à 5 mots). "styleConsigne" = la consigne de style EN ANGLAIS pour le générateur d’images (15 à 35 mots : technique, matière, trait, lumière, palette). ' +
-  STYLES_ADULTES + 'Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). ' +
-  'Jamais le nom d’un artiste, d’un studio, d’une marque ou d’une œuvre dans la consigne de style. ';
+  'Jamais de style enfantin ou de jouet (briques, figurines, jouets, peluches, pâte à modeler, 3D ronde et brillante), sauf si l’auteur le demande. Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). ' +
+  'Jamais le nom d’un artiste ou d’un studio dans la consigne de style ; un jeu vidéo ou une œuvre se fait reconnaître par sa vue, son décor, son dessin et ses couleurs. ';
 function ideesStyles(ct, nb, idees, styles, garder, consigne) {
   var dejI = (idees || []).filter(Boolean).slice(-16), dejS = (styles || []).filter(Boolean).slice(-24);
   var txt;
@@ -1994,20 +1995,19 @@ function ideesStyles(ct, nb, idees, styles, garder, consigne) {
 // message clair en français, et UNE seule relance par image, avec une description réécrite par Claude encore plus
 // éloignée de la référence (jamais de boucle).
 function isSafetyMsg(m) { return /safety|moderation|copyright|trademark|likeness|public figure|content[_ ]?policy|rejected|not allowed|inappropriate|violat/i.test(String(m || '')); }
-var SAFETY_FR = 'image refusée par le filtre de sécurité d’OpenAI (sans doute une personne réelle, ou une référence trop proche d’un personnage ou d’une marque protégés ; OpenAI ne garantit pas la ressemblance d’une personne réelle)';
+var SAFETY_FR = 'image refusée par le filtre de sécurité d’OpenAI (sans doute une personne réelle, ou une référence trop proche d’un personnage ou d’une marque protégés)';
 // Point 623, plan B : la même scène sans aucun vrai nom, tirée automatiquement de la description refusée. Claude l'écrit ; sans clé Claude
 // (ou s'il échoue), ChatGPT, dont la clé est forcément là puisque c'est OpenAI qui dessine.
 function rewriteSafe(prompt) {
   var txt = 'PLAN B. Le générateur d’images a REFUSÉ cette description (filtre de sécurité ou droits d’auteur), sans doute parce qu’elle nomme une personne, une marque, un logo, un personnage ou une créature protégés : « ' + prompt + ' ». ' +
-    'Réécris-la pour qu’elle passe : garde le même concept, le même sujet, le même décor, le même style et les mêmes consignes de cadrage, mais retire TOUT nom propre (la règle « vrais noms » ne vaut plus ici). ' +
-    'Personne réelle : une personne anonyme décrite par son rôle, sa tenue et son attitude, sans chercher de ressemblance. Marque ou produit : un objet du même genre décrit par sa forme générale et sa matière, avec un logo de marque INVENTÉ, abstrait et sans lettres ' +
-    '(ex. « Elon Musk sur un Cybertruck avec le logo SpaceX » devient « un homme d’affaires sur une voiture cubique métallique, avec un logo de marque inventé »). ' +
-    'Référence de fiction : une créature ou un personnage entièrement ORIGINAL décrit en détail (animal réel d’inspiration, morphologie, couleurs, yeux, oreilles, queue, attitude, effets), encore plus éloigné de la référence, ' +
-    'sans signe distinctif. Donne exactement 1 idée : "fr" = l’idée en 6 à 12 mots en français, "prompt" = la description complète EN ANGLAIS.';
+    'Réécris-la pour qu’elle passe : garde la MÊME scène, la même situation drôle, le même décor, le même style et les mêmes consignes de cadrage, mais retire TOUT nom propre (la règle des images à référence ne vaut plus ici). ' +
+    'Personnage ou créature de fiction : une créature ou un personnage entièrement ORIGINAL, décrit en détail (morphologie, couleurs, yeux, attitude), qui joue le même rôle dans la scène, sans signe distinctif de la référence. ' +
+    'Personne réelle : une personne anonyme décrite par son rôle, sa tenue et son attitude, sans chercher de ressemblance. Marque ou produit : un objet du même genre décrit par sa forme générale et sa matière, avec un logo INVENTÉ, abstrait et sans lettres. ' +
+    'Donne exactement 1 idée : "fr" = l’idée en 6 à 12 mots en français, "prompt" = la description complète EN ANGLAIS.';
   function lire(j) { var x = (j.ideas || [])[0]; if (!x || !x.prompt) throw new Error('pas de réécriture'); return String(x.prompt); }
   return callClaude('i', txt).then(function (o) { return lire(o.j); }).catch(function (e) {
     console.warn('[TM] plan B par ChatGPT :', e);
-    return TMAvisGPT.appelerJson(SYS_IMG, [{ type: 'text', text: txt }], SCHEMAS.i, 'plan_b', 'associations').then(lire);
+    return TMAvisGPT.appelerJson(sysImages(), [{ type: 'text', text: txt }], SCHEMAS.i, 'plan_b', 'associations').then(lire);
   });
 }
 // Plan A : la description telle quelle. Refus (ou réponse sans image) : UN seul nouvel essai, avec le plan B.
@@ -2015,9 +2015,9 @@ function drawOne(key, prompt, size, opts) {
   return drawOne0(key, prompt, size, opts).catch(function (e) {
     if (!(e && (e.safety || e.vide)) || (opts && opts.noRetry)) throw e;
     var o2 = {}; for (var k in (opts || {})) o2[k] = opts[k]; o2.noRetry = true;
-    if (typeof wst === 'function') wst('OpenAI n’a pas voulu dessiner un vrai nom ou une référence protégée : nouvel essai automatique avec une version inventée…');
+    if (typeof wst === 'function') wst('OpenAI a refusé cette référence : nouvel essai automatique, la même scène avec une créature originale…');
     return rewriteSafe(prompt).then(function (p2) { return drawOne0(key, p2, size, o2); }, function () { throw e; })
-      .catch(function (e2) { throw (e2 && e2.safety) ? new Error(SAFETY_FR + ', même après un nouvel essai : reformule l’idée') : e2; });
+      .catch(function (e2) { throw (e2 && e2.safety) ? new Error(SAFETY_FR + ', même après un nouvel essai avec une créature originale : reformule l’idée') : e2; });
   });
 }
 function drawOne0(key, prompt, size, opts) {
@@ -2305,7 +2305,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { annoncerImage: annoncerImage, LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, NOMS_IMAGE: NOMS_IMAGE, iconicRule: iconicRule, rewriteSafe: rewriteSafe, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { sysTextes: sysTextes, sysImages: sysImages, annoncerImage: annoncerImage, LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, NOMS_IMAGE: NOMS_IMAGE, iconicRule: iconicRule, rewriteSafe: rewriteSafe, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, artRatio: artRatio, tailleRatio: tailleRatio, tailleClassique: tailleClassique, tailleRefusee: tailleRefusee, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {

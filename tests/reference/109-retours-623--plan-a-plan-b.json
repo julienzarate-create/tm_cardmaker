@@ -27,7 +27,7 @@
    ]
   ],
   "toutRefuse": [
-   "ERREUR image refusée par le filtre de sécurité d’OpenAI (sans doute une personne réelle, ou une référence trop proche d’un personnage ou d’une marque protégés ; OpenAI ne garantit pas la ressemblance d’une personne réelle), même après un nouvel essai : reformule l’idée",
+   "ERREUR image refusée par le filtre de sécurité d’OpenAI (sans doute une personne réelle, ou une référence trop proche d’un personnage ou d’une marque protégés), même après un nouvel essai avec une créature originale : reformule l’idée",
    [
     "image",
     "claude",

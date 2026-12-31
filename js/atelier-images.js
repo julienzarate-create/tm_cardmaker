@@ -847,7 +847,7 @@
   var DECRIRE = 'Tu regardes le brouillon d’une illustration de carte de jeu de société. Décris-le pour qu’un illustrateur en peigne une NOUVELLE version, plus belle, sans voir le brouillon. ' +
     '"scene" : EN ANGLAIS, 40 à 80 mots : le sujet principal (ce que c’est, ce qu’il fait, ses traits distinctifs), le décor en quelques mots seulement, la lumière et les 3 ou 4 couleurs dominantes. ' +
     'Garde l’idée, pas les défauts : ne parle ni des maladresses du dessin, ni des petits objets sans importance, ni des détails de l’arrière-plan. "style" : EN ANGLAIS, le style de dessin en 3 à 10 mots (technique, trait, rendu). ' +
-    'Aucun nom de jeu, d’artiste ni de personnage de fiction ; une marque ou une personne réelle seulement si l’idée de départ la nomme. Aucun texte écrit dans l’image, sauf le logo de cette marque ou un mot bien lisible dans le brouillon qui fait partie de l’idée (donne-le entre guillemets).';
+    'Aucun nom de jeu ni d’artiste ; une œuvre, un personnage parodié ou du domaine public, une marque détournée ou une personne réelle seulement si l’idée de départ les nomme ou si le brouillon en est clairement la parodie. Aucun texte écrit dans l’image, sauf le logo de cette marque ou un mot bien lisible dans le brouillon qui fait partie de l’idée (donne-le entre guillemets).';
   var DECRIRE_SCHEMA = { type: 'object', additionalProperties: false, required: ['scene', 'style'], properties: { scene: { type: 'string' }, style: { type: 'string' } } };
   // Rend { scene, style }, ou null si Claude n'est pas joignable.
   function decrire(it) {
@@ -1165,7 +1165,7 @@
     var a = A(), ct = TMErgo.cardTexts();
     if (!ct.description && !ct.effects.length && !ct.title) { status('Pose d’abord des icônes ou écris un titre : les idées partent de la carte.', true); return Promise.resolve(false); }
     if (!silencieux) occupe(true, 'Claude cherche 4 façons de suggérer l’effet de la carte…');
-    var txt = 'Propose 4 façons TRÈS différentes de suggérer l’effet de cette carte en image : 4 « messages » à faire passer, chacun avec une scène différente. ' + a.iconicRule(4) +
+    var txt = 'Propose 4 idées d’image TRÈS différentes pour cette carte : 4 « messages » à faire passer, chacun avec une scène différente et, si possible, une façon différente de la charte (action, conséquence, métaphore, objet symbole). ' + a.iconicRule(4) +
       '"fr" = le message en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
       '' + a.NOMS_IMAGE + '.';
     return a.callClaude('i', a.ask('i', ct, txt)).then(function (o) {

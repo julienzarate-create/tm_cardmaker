@@ -1,7 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "deux": "RÉFÉRENCES, AVEC RETENUE : AU PLUS 1 des 2 idées montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cet effet, jamais pour remplir un quota. ",
+  "deux": "RÉFÉRENCES, AVEC RETENUE : AU PLUS 1 des 2 idées montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cette carte, jamais pour remplir un quota. Prends-la dans les familles de la charte, en changeant de famille d’une fois à l’autre. Les autres idées sont LIBRES : la meilleure scène pour cette carte. Si le titre de la carte fait déjà une référence, une image peut coller exactement à celle-là. ",
   "filtres": [
    "saturate(140%)",
    "saturate(0%)",
@@ -23,7 +23,7 @@
     "v": 3
    }
   ],
-  "quatre": "RÉFÉRENCES, AVEC RETENUE : AU PLUS 1 des 4 idées montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cet effet, jamais pour remplir un quota. ",
-  "une": "Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cet effet, ou bien une scène libre. "
+  "quatre": "RÉFÉRENCES, AVEC RETENUE : AU PLUS 1 des 4 idées montre une référence connue, et SOUVENT AUCUNE : seulement si elle s’impose vraiment pour cette carte, jamais pour remplir un quota. Prends-la dans les familles de la charte, en changeant de famille d’une fois à l’autre. Les autres idées sont LIBRES : la meilleure scène pour cette carte. Si le titre de la carte fait déjà une référence, une image peut coller exactement à celle-là. ",
+  "une": "Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cette carte, ou bien une scène libre. "
  }
 }

@@ -37,6 +37,6 @@ module.exports = [
     const a = TMAssist.img, ct = TMErgo.cardTexts(), titres = a.ask('t', ct), lots = [...titres.matchAll(/^- (\d+) × .*\(angle « (\w+) »\)$/gm)].map(m => [Number(m[1]), m[2]]);
     const melange = t => (t.match(/MÉLANGE : [^:]*|RÉFÉRENCES, AVEC RETENUE : [^,]*/) || [''])[0];
     return { titres: lots, total: lots.reduce((s, x) => s + x[0], 0), images: [4, 2, 1].map(n => melange(a.iconicRule(n))), messageDeLAuteur: melange(a.iconicRule(4, true)),
-      fictionToujoursOriginale: /ORIGINAL/.test(a.iconicRule(4)), logoPermis: /the logo of a real brand/.test(a.ART_RULES) };
+      charteEnvoyee: /CHARTE DE CRÉATION DE L’AUTEUR/.test(a.sysImages()), parodiePermise: /parodi/i.test(IMAGE_REFERENCES) && !/ORIGINAL/.test(a.iconicRule(4)), logoDetourne: /twisted logo/.test(a.ART_RULES) };
   }) }
 ];

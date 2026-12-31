@@ -29,6 +29,9 @@ document.getElementById('settings-overlay').addEventListener('click', function(e
 function switchSettingsTab(tab) {
   document.getElementById('stab-params').style.display = tab === 'params' ? '' : 'none';
   document.getElementById('stab-optim').style.display = tab === 'optim' ? '' : 'none';   // point 712
+  document.getElementById('stab-charte').style.display = tab === 'charte' ? '' : 'none';   // points 745 et 750
+  if (tab === 'charte' && window.TMChartePage) TMChartePage.ouvrir();
+  document.getElementById('tab-charte').classList.toggle('active', tab === 'charte');
   document.getElementById('stab-help').style.display = tab === 'help' ? '' : 'none';
   document.getElementById('stab-tos').style.display = tab === 'tos' ? '' : 'none';
   document.getElementById('tab-params').classList.toggle('active', tab === 'params');

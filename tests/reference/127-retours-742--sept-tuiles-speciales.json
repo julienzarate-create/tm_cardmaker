@@ -1,0 +1,49 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "fiches": [
+   [
+    "sp_paradise_city",
+    "Cité paradisiaque",
+    "special_tiles",
+    "\"megacredit:1\""
+   ],
+   [
+    "sp_suburbs",
+    "Banlieue",
+    "special_tiles",
+    "\"megacredit:1\""
+   ],
+   [
+    "sp_pumping_hub",
+    "Station de pompage de Tharsis",
+    "special_tiles",
+    "\"power*2\""
+   ],
+   [
+    "sp_dish",
+    "Parabole",
+    "special_tiles",
+    "\"plant+microbe\""
+   ],
+   [
+    "sp_industrial_metropolis",
+    "Métropole industrielle",
+    "special_tiles",
+    "\"steel\""
+   ],
+   [
+    "sp_mobile_biodome",
+    "Biodôme mobile",
+    "special_tiles",
+    "\"plant\""
+   ],
+   [
+    "sp_sedimentary_rocks",
+    "Roches sédimentaires",
+    "special_tiles",
+    "\"titanium\""
+   ]
+  ]
+ }
+}
