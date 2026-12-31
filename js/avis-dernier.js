@@ -56,6 +56,7 @@
     a = propre(a); if (!a || !id) return;
     var o = tout(), e = o[id] || {};
     e[ia] = a; e.t = Date.now(); o[id] = e; ecrire(o);
+    document.dispatchEvent(new CustomEvent('tm-avis-recu', { detail: { carte: id, ia: ia, avis: a } }));   // point 723
   }
   // Point 212 : la proposition d'icônes change (icône forcée, composition) : rangée avec le dernier avis de la carte affichée.
   function garderIcone(ia, icone) {

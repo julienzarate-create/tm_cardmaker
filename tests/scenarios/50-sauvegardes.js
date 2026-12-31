@@ -337,6 +337,13 @@ const CONSTRUIRE = {
       TMNum.changeSerie('S'); TMNum.changeNumero('X71'); T.deselectionner(); TMErgo.refreshTexts(); drawProject(); saveToHistory(); autoSaveImmediately();
       if (!/\n/.test(aLayers[d].data) || !aLayers[d]._sautsMain || TMNum.tete().numLettre !== 'X') throw new Error('lettre ou retour absents du témoin');
     });
+  },
+  // Points 715 et 716 (31 décembre) : Cube or carré, pastille « PV −? » barrée (« barre » du calque) et non barrée.
+  'cube-or-carre-pv-inconnu-barre': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal'); T.deposer('resources/plant', 220, 780); const p = T.deposer('misc/vp_negatif_inconnu', 400, 790); T.deposer('misc/vp_negatif_inconnu', 560, 790); T.deposer('custom_assets/cube_or_carre', 700, 790); basculerBarre(p);
+      TMErgo.applyTitle('Corruption'); TMErgo.refreshTexts(); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately(); if (!aLayers[p].barre) throw new Error('pastille non barrée');
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

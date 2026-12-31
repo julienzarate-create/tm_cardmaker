@@ -2,7 +2,7 @@
  "erreursJs": [],
  "resultat": {
   "bande": [
-   "CHANT DES MIMES 3",
+   "CHANT DES MIMES 4",
    true
   ],
   "cinquieme": [
@@ -11,16 +11,16 @@
    "▶ demande une nouvelle proposition"
   ],
   "debut": [
-   "Proposition 1/4",
+   "Proposition 1/2",
    "▶",
    ""
   ],
   "derniereAmbiance": {
    "ecartLigne": 28,
-   "lignes": 3,
-   "taille": 22,
+   "lignes": 1,
+   "taille": 28,
    "tient": true,
-   "y": 983
+   "y": 1035
   },
   "dessins": 4,
   "dessinsEnsuite": 5,
@@ -58,17 +58,6 @@
     false
    ],
    [
-    "Chaque dôme est un morceau de printemps arraché au désert",
-    {
-     "ecartLigne": 28,
-     "lignes": 2,
-     "taille": 28,
-     "tient": true,
-     "y": 1003
-    },
-    false
-   ],
-   [
     "Court",
     {
      "ecartLigne": 28,
@@ -76,6 +65,17 @@
      "taille": 28,
      "tient": true,
      "y": 1035
+    },
+    false
+   ],
+   [
+    "Un printemps loué à la journée, livré sous cloche, avec garantie contre le gel et contre la nostalgie de la Terre, renouvelable chaque année",
+    {
+     "ecartLigne": 28,
+     "lignes": 3,
+     "taille": 22,
+     "tient": true,
+     "y": 983
     },
     false
    ]

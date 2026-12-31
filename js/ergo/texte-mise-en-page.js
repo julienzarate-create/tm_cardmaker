@@ -28,6 +28,7 @@ function bodyIconIds() {
     if (!(isIcon(l) || l.type === "production" || isBar || isOrL(l))) return false;
     var c = cat(l); if (c === "VPs" || c === "requisites" || c === "templates" || c === "icons_extensions") return false;
     if (c === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
+    if (E._corps && E._corps[id]) return true;   // point 719
     var rc = rectOf(l); if (!rc || rc.y + rc.h < bodyTop() - 20 || rc.y > 1060) return false;
     return true;
   });

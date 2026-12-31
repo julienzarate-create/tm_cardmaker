@@ -58,7 +58,7 @@ async function poserIA(page, plus = {}) {
       lot++; const n = lot > 1 ? ' ' + lot : '';
       o = { origine: { titre: 'Bactéries mimétiques', ambiance: 'z', effet: 'e', noteTitre: 6, noteAmbiance: 4, avis: 'Le titre dit le mimétisme, pas la récolte.', ...(plus.dessin ? { dessin: plus.dessin } : {}) },
         ...(plus.reel ? { ancrage: { possible: true, explication: '' } } : {}),
-        associations: TITRES.map((t, i) => ({ ...(plus.reel ? { ancree: i === 1, reel: i === 1 ? plus.reel : '' } : {}), titre: t[0] === 'Comète' ? t[0] : t[0] + n, titreGarde: false, ambiance: plus.ambiances ? plus.ambiances[(4 * (lot - 1) + i) % plus.ambiances.length] : t[1], ambianceGardee: false, synthese: 'Chaque badge joué devient un costume.', image: { idee: 'colonie qui change de peau', description: 'a colony ' + t[0], style: plus.codes ? plus.codes[i] : 'Gravure ancienne', styleConsigne: 'old engraving' } })) };
+        associations: TITRES.map((t, i) => ({ ...(plus.reel ? { ancree: i === 1, reel: i === 1 ? plus.reel : '' } : {}), titre: t[0] === 'Comète' ? t[0] : t[0] + n, titreGarde: false, ...(plus.genres ? { genre: plus.genres[i] } : {}), ambiance: plus.ambiances ? plus.ambiances[(4 * (lot - 1) + i) % plus.ambiances.length] : t[1], ambianceGardee: false, synthese: 'Chaque badge joué devient un costume.', image: { idee: 'colonie qui change de peau', description: 'a colony ' + t[0], style: plus.codes ? plus.codes[i] : 'Gravure ancienne', styleConsigne: 'old engraving' } })) };
       const m = c.messages[c.messages.length - 1].content;
       nom && journal.push('ChatGPT : ' + nom + (Array.isArray(m) && m.some(x => x.type === 'image_url') ? ' (avec l’image de la carte entière)' : ''));
     } else journal.push('ChatGPT : ' + nom);

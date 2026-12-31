@@ -1,0 +1,30 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "X239": {
+   "dispositions": 5,
+   "n": 18,
+   "pertes": [],
+   "ref": [
+    "Gagnez 3 plantes. Augmentez la température de 1. Placez une tuile Océan.",
+    "Action : Ajoutez 1 microbe sur cette carte et ajoutez 1 animal sur cette carte."
+   ]
+  },
+  "rouge": {
+   "dispositions": 2,
+   "n": 18,
+   "pertes": [],
+   "ref": [
+    "Gagnez 2 aciers. Piochez 1 carte. Placez une tuile Cité. Augmentez l’oxygène de 1."
+   ]
+  },
+  "verte": {
+   "dispositions": 3,
+   "n": 18,
+   "pertes": [],
+   "ref": [
+    "Gagnez 3 plantes. Augmentez la température de 1. Placez une tuile Océan."
+   ]
+  }
+ }
+}

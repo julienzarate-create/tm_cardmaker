@@ -281,6 +281,9 @@ var CATALOGUE = [
   {putUnder:"VPs", src:"5", fr:"5 PV"},
   {putUnder:"VPs", src:"blank", fr:"Fond PV", otherbg:"vp_otherbg"},
   {putUnder:"VPs", src:"VPnegative", fr:"−PV"},
+  // Point 716 : dessin seulement (aucune valeur, aucune phrase), se pose dans le corps ; « Barrer » = option du calque (layer.barre). Clé dans misc pour ne pas
+  // suivre les règles de la pastille PV native.
+  {putUnder:"misc", src:"vp_negatif_inconnu", fr:"PV −?", ia:"pastille ronde de points de victoire (planète Mars cerclée de gris) avec « −? » en noir : des PV négatifs, quel que soit leur nombre ; si elle est barrée d’une croix rouge, mettre misc/red_cross juste après", defW:120, defH:120, menuSection:"VPs"},
   {putUnder:"VPs", src:"n_for", fr:"/ PV", hidden:true},   // point 46 (après PR 43) : retiré de la barre, lu dans les anciens projets
   {putUnder:"VPs", src:"vp_bg", text:"vp_otherbg", hidden:true},
 
@@ -296,6 +299,7 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"cube_or", text:"Cube Or", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_argent_metal", text:"Cube Argent", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_blanc", text:"Cube blanc carré", ia:"carré blanc plat vu de face, en relief, à bord gris foncé, sans symbole (cube marqueur d’un joueur)", caW:78, caH:78},   // point 675 ; nom du bouton changé au point 706, clé inchangée
+  {putUnder:"custom_assets", src:"cube_or_carre", text:"Cube or carré", ia:"carré jaune doré plat vu de face, en relief, à bord brun foncé, sans symbole ni chiffre (cube marqueur, pas une pièce de M€)", caW:78, caH:78},   // point 715
   // Point 706 : trois vrais cubes, à la taille des autres cubes de couleur.
   {putUnder:"custom_assets", src:"cube_blanc_3d", text:"Cube blanc", ia:"cube blanc en volume (trois faces visibles)", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_gris", text:"Cube gris", ia:"cube gris en volume (trois faces visibles)", caW:100, caH:95},

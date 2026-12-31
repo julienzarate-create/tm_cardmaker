@@ -995,8 +995,8 @@ function generate(kind, around, one, encore) {
       var t1 = !x1 ? '' : kind === 't' ? titrePropose(x1) : ambiancePropre(x1.text);
       if (!t1) { saveW(); renderWritingKeep(); wst('Pas de proposition utilisable, réessaie.', true); return; }
       if (dejaVu(connus, t1)) { if (!encore) return generate(kind, around, one, true); saveW(); renderWritingKeep(); wst(TOUS_VUS, true); return; }   // point 657
-      if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); noterVus('t', [{ t: t1 }]); hist('t', [t1]); }
-      else { W.flavors = [{ t: t1, tone: x1.tone || '', angle: String(x1.angle || '') }].concat(W.flavors.filter(function (y) { return y.t !== t1; })); noterVus('f', [{ t: t1 }]); hist('f', [t1]); }
+      if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); noterVus('t', [{ t: t1 }]); hist('t', [t1]); annoncer('t', [{ t: t1, idea: x1.idea }], '', 'une seule, posée tout de suite'); }
+      else { W.flavors = [{ t: t1, tone: x1.tone || '', angle: String(x1.angle || '') }].concat(W.flavors.filter(function (y) { return y.t !== t1; })); noterVus('f', [{ t: t1 }]); hist('f', [t1]); annoncer('f', [{ t: t1, tone: x1.tone }], '', 'une seule, posée tout de suite'); }
       if (kind === 't' && corpName(t1)) { saveW(); return; }
       var ok1 = kind === 't' ? E.applyTitle(t1) : E.applyFlavor(t1);
       saveW(); renderWriting();
@@ -1011,7 +1011,7 @@ function generate(kind, around, one, encore) {
         .filter(function (x, i, l) { return x.t && !dejaVu(connus, x.t) && !locked.concat(l.slice(0, i)).some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, NB_PROPS);
       if (!fresh.length) { renderWritingKeep(); wst(TOUS_VUS, true); return; }
       if (W.titles.length) W.prevT = W.titles.slice();   // point 164
-      W.titles = locked.concat(fresh); noterVus('t', fresh); hist('t', fresh.map(function (x) { return x.t; }));
+      W.titles = locked.concat(fresh); noterVus('t', fresh); hist('t', fresh.map(function (x) { return x.t; })); annoncer('t', fresh, W.hint.t, around ? 'variantes de « ' + around.t + ' »' : '');
     } else if (kind === 'f') {
       if (around && W.lockF.indexOf(around.t) < 0) W.lockF.push(around.t);
       var lockedF = W.flavors.filter(function (x) { return W.lockF.indexOf(x.t) >= 0; });
@@ -1020,7 +1020,7 @@ function generate(kind, around, one, encore) {
         .filter(function (x) { return x.t && !dejaVu(connus, x.t); }).slice(0, around ? NB_VARIANTES : NB_PROPS);
       if (!freshF.length) { renderWritingKeep(); wst(TOUS_VUS, true); return; }
       if (W.flavors.length) W.prevF = W.flavors.slice();   // point 164
-      W.flavors = lockedF.concat(freshF); noterVus('f', freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; }));
+      W.flavors = lockedF.concat(freshF); noterVus('f', freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; })); annoncer('f', freshF, W.hint.f, around ? 'variantes de « ' + around.t + ' »' : '');
     } else W.check = { ok: !!o.j.ok, comment: String(o.j.comment || '') };
     saveW(); renderWriting();
     wst('Fait (' + S().fmtUsd(o.cost) + ').');
@@ -1113,7 +1113,7 @@ function regenerer(k, txt) {
     bons = bons.slice(0, nb);
     if (k === 't') { if (W.titles.length) W.prevT = W.titles.slice(); W.titles = bons; }
     else { if (W.flavors.length) W.prevF = W.flavors.slice(); W.flavors = W.flavors.filter(function (x) { return W.lockF.indexOf(x.t) >= 0; }).concat(bons); }
-    noterVus(k, bons); retenir(); saveW(); renderWriting();
+    noterVus(k, bons); retenir(); saveW(); renderWriting(); annoncer(k, bons, txt);
     wst('Fait' + (lv && (k === 'f' || lv.max === 1) ? ', longueur vérifiée' : '') + (bons.length < nb ? ' : ' + bons.length + ' proposition' + (bons.length > 1 ? 's' : '') : '') + ' (' + S().fmtUsd(total) + ').');
     return true;
   }).catch(function (e) {
@@ -1837,7 +1837,7 @@ function affinerProposition(it, q) {
   var liste = IMG.items, cid = carteId() || '';
   it.finit = true; it.finErr = ''; renderWritingKeep(); wst('OpenAI dessine la version finie du brouillon (20 secondes)…');
   return TMAtelier.finir(it, q).then(function (url) {
-    var n = { url: url, fr: it.fr, prompt: it.prompt, style: it.style, styles: it.styles, q: q };
+    var n = { url: url, fr: it.fr, prompt: it.prompt, style: it.style, styles: it.styles, q: q, source: 'version finie d’un brouillon' };
     galAdd(n); liste.splice(liste.indexOf(it) + 1, 0, n);
     var l = (carteId() || '') === cid && E.artLayer && E.artLayer();
     if (l && it.id && l._atlId === it.id) { TMAtelier.noterCadrage(it); useImage(n, { proposition: true }); if (window.TMOptim) TMOptim.imageRetouchee(n); }
@@ -1906,7 +1906,7 @@ function images(newIdeas, n, autoUse, consigne) {
     return Promise.all(items.map(function (it, i) {
       var idea = ids[i] || ids[0];
       var prompt = idea.prompt + '. Art style: ' + styleText(it.style) + '. ' + artRules();
-      return drawOne(key, prompt).then(function (url) { it.url = url; it.q = 'low'; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+      return drawOne(key, prompt).then(function (url) { it.url = url; it.q = 'low'; it.source = 'illustrations'; it.consigne = consigne || W.hint.i || ''; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
     var bad = items.filter(function (x) { return !x.url; }), ok = items.filter(function (x) { return x.url; });
@@ -1940,7 +1940,7 @@ var ART_RULES = 'Card illustration, iconic: one clear main subject with a readab
 function iconicRule(nb, sansMelange) {
   return 'Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) ' +
     'et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). ' +
-    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. ' + REGLE_D_ABORD + IMAGE_PETITE +
+    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. ' + REGLE_D_ABORD + IMAGE_PETITE + IMAGE_QUI_RACONTE +
     (sansMelange ? '' : melangeImages(nb, 'idées')) +
     (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
       : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +
@@ -2172,8 +2172,18 @@ function galThumb(url) {
     im.onerror = function () { ok(url); }; im.src = url;
   });
 }
-function galAdd(it) {
+// Point 723 : chaque proposition est annoncée au journal d'apprentissage (js/journal-histoire.js).
+function annoncer(k, l, consigne, demande) {
+  document.dispatchEvent(new CustomEvent('tm-propositions', { detail: { carte: carteId(), genre: k === 't' ? 'titre' : 'ambiance', source: 'Claude, titres et ambiances', consigne: consigne || '', demande: demande || '',
+    liste: l.map(function (x) { return k === 't' ? { titre: x.t, ambiance: x.f, pourquoi: x.idea, angle: x.angle } : { ambiance: x.t, ton: x.tone, angle: x.angle }; }) } }));
+}
+function annoncerImage(it, carte) {
+  document.dispatchEvent(new CustomEvent('tm-image-proposee', { detail: { carte: carte || carteId(), url: it.url, idee: it.fr, prompt: it.prompt, style: it.style ? styleName(it.style) : '', qualite: { low: 'brouillon', medium: 'finie', high: 'haute' }[it.q] || '', source: it.source || '', consigne: it.consigne || '' } }));
+}
+// deja : image déjà annoncée (carte préparée en arrière-plan).
+function galAdd(it, deja) {
   if (!it || !it.url) return;
+  if (!deja) annoncerImage(it);
   galThumb(it.url).then(function (thumb) {
     var rec = { id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', style: it.style, t: Date.now(), q: it.q };
     return galDb().then(function (db) {
@@ -2286,7 +2296,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, NOMS_IMAGE: NOMS_IMAGE, iconicRule: iconicRule, rewriteSafe: rewriteSafe, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { annoncerImage: annoncerImage, LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, NOMS_IMAGE: NOMS_IMAGE, iconicRule: iconicRule, rewriteSafe: rewriteSafe, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, artRatio: artRatio, tailleRatio: tailleRatio, tailleClassique: tailleClassique, tailleRefusee: tailleRefusee, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {

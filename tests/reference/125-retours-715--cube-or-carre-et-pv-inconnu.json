@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "etats": [
+   [
+    false,
+    ""
+   ],
+   [
+    true,
+    "on"
+   ],
+   [
+    false,
+    ""
+   ],
+   [
+    true,
+    "on"
+   ]
+  ],
+  "raw": true,
+  "rubriques": [
+   "custom_assets après « Cube blanc carré »",
+   "VPs après « −PV »"
+  ],
+  "textesInchanges": true
+ }
+}

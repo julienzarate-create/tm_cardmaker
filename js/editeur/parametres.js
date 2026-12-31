@@ -292,9 +292,31 @@ function supportsBarre(layer) {
   var b = blockList[layer.iNum];
   return !b.hidden && b.putUnder !== "templates" && b.putUnder !== "requisites";
 }
+// Point 716 : la pastille « PV −? » se barre comme sur la carte « Corruption » de Julien : deux traits rouges fins, effilés, qui dépassent un peu.
+function estPvInconnu(l) { var b = l && l.type === "block" && blockList[l.iNum]; return !!b && b.putUnder === "misc" && b.src === "vp_negatif_inconnu"; }
+function drawBarreRouge(ctx, x, y, w, h) {
+  function trait(x1, y1, x2, y2, e1, e2) {   // e1, e2 : épaisseur à chaque bout
+    var dx = x2 - x1, dy = y2 - y1, d = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / d / 2, ny = dx / d / 2;
+    ctx.beginPath(); ctx.moveTo(x1 + nx * e1, y1 + ny * e1); ctx.lineTo(x2 + nx * e2, y2 + ny * e2); ctx.lineTo(x2 - nx * e2, y2 - ny * e2); ctx.lineTo(x1 - nx * e1, y1 - ny * e1); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(x1, y1, e1 / 2, 0, 2 * Math.PI); ctx.arc(x2, y2, e2 / 2, 0, 2 * Math.PI); ctx.fill();
+  }
+  var m = Math.min(w, h);
+  ctx.save(); ctx.fillStyle = "#e30613";
+  trait(x + w * 0.10, y + h * 0.10, x + w * 0.90, y + h * 0.90, m * 0.024, m * 0.034);
+  trait(x + w * 0.10, y + h * 0.91, x + w * 0.91, y + h * 0.09, m * 0.030, m * 0.046);
+  ctx.restore();
+}
+// Bouton « Barrer » de la petite barre de la pastille (second clic : l'enlève). Même champ que « Barré » du panneau du calque.
+function basculerBarre(id) {
+  var l = aLayers[id]; if (!l) return;
+  if (l.barre) delete l.barre; else l.barre = true;
+  var cb = document.getElementById("inputbarre"); if (cb && selectedLayerId === id) { cb.checked = !!l.barre; if (typeof syncBascules === "function") syncBascules(); }
+  drawProject(); saveToHistory();
+}
 function drawBarre(ctx, layer) {
   var w = Number(layer.width) || 0, h = Number(layer.height) || 0; if (!(w > 0 && h > 0)) return;
   var m = Math.min(w, h), lw = Math.max(3, m * 0.09), x = layer.x, y = layer.y;
+  if (estPvInconnu(layer)) { drawBarreRouge(ctx, x, y, w, h); return; }
   ctx.save();
   ctx.strokeStyle = "#000"; ctx.lineWidth = lw; ctx.lineCap = "butt";
   ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y + h); ctx.moveTo(x + w, y); ctx.lineTo(x, y + h); ctx.stroke();

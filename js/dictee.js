@@ -67,7 +67,7 @@
         if (a !== moi) return;
         silence();   // on parle encore : le compte des 5 secondes repart de zéro
         var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
-        t = t.trim(); if (t) o.texte(t);
+        t = t.trim(); if (t) { o.texte(t); document.dispatchEvent(new CustomEvent('tm-dictee', { detail: { texte: t, bouton: vivant(moi) || b } })); }   // point 723 : journal d'apprentissage
       };
       r.onerror = function (e) {
         if (a !== moi) return;

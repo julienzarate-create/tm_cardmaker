@@ -122,7 +122,7 @@ function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && 
 var PS_FIN = "\u0002";
 var GP_BACK_RULE = "Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte";
 // Session 7, point 225 : symboles sans mot dans une phrase (jamais de nom interne écrit dans le texte).
-var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, research_phase: 1, generation: 1, steal: 1, eye: 1, arrow_black: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
+var NO_WORD = { plus_minus: 1, standard_projects: 1, purification: 1, action: 1, opponent_pawn: 1, research_phase: 1, generation: 1, steal: 1, eye: 1, arrow_black: 1, vp_negatif_inconnu: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
 function noWord(l) { return !!(l && l.type === "block" && (cat(l) === "parties" || (cat(l) !== "resources" && cat(l) !== "tiles" && NO_WORD[src(l)]))); }
 function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
 // Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
@@ -291,7 +291,7 @@ function clauseBase0(l, nOverride) {
   if (c === "misc" && s === "party_leader") return { imp: "Devenez chef d’un parti", inf: "devenir chef d’un parti" };
   if (c === "misc" && s === "influence") { var inf0 = n + (n > 1 ? " influences" : " influence"); return { imp: "Gagnez " + inf0, inf: "gagner " + inf0 }; }
   if (c === "misc" && (s === "first_player" || s === "first_player_marker")) return { imp: "Devenez le premier joueur à la génération suivante", inf: "devenir le premier joueur à la génération suivante" };
-  if (c === "misc" && (s === "eye" || s === "arrow_black")) return null;   // points 704 et 705 : dessin seulement
+  if (c === "misc" && (s === "eye" || s === "arrow_black" || s === "vp_negatif_inconnu")) return null;   // points 704, 705 et 716 : dessin seulement
   // Audit des textes 5.10 : un parti en gain = « placer 1 délégué dans le parti des Rouges ».
   if (c === "parties") { var dp = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dp + " dans " + partiNom(s), inf: "placer " + dp + " dans " + partiNom(s) }; }
   // Colonies (points 119 et 121).
@@ -622,14 +622,16 @@ function inTopRow(l, rows) { return rows.some(function (rw) { return rw.left.ind
 // visibles seulement dans l'éditeur : ce qu'on glisse dans une case est lié au lien (l._zone = { k: uid du lien, s: "L" | "R" }).
 // Sans dépôt explicite, les cases contiennent ce que la position des icônes donne (même lecture qu'avant).
 function zoneItem(l) { return !!(l && (l.type === "production" || canSmart(l)) && !(l._sm && l._sm.g) && !l._inReq && !l._inVP && !isOrL(l) && !isBarG(l) && !isAst(l)); }
+// Icône du corps de carte : d'après sa hauteur ; pendant « Optimiser la place », celles notées au départ le restent (point 719).
+function enBas(l, r, bt) { return !!(E._corps && E._corps[idOf(l)]) || (r.y >= 200 && r.y + r.h / 2 > bt - 30 && r.y < 1000); }
 function bodyCandidates(rows) {
   var bt = bodyTop();
   return ids().map(L).filter(function (l) {
     if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l) && !isBarG(l)) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
     if (isBarG(l) && boxOf(l)) return false;
     if (cat(l) === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
-    var rc = rectOf(l); if (!rc || rc.y < 200) return false;
-    return rc.y + rc.h / 2 > bt - 30 && rc.y < 1000;
+    var rc = rectOf(l); if (!rc) return false;
+    return enBas(l, rc, bt);
   });
 }
 function bodyLinks(rows) { return bodyCandidates(rows).filter(function (l) { return isBarG(l) || isOrL(l); }); }
@@ -1146,8 +1148,8 @@ function bodyClauses(rows, skip0) {
     if (skip0 && skip0.indexOf(l) >= 0) return false;
     if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l)) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
     if (l.type === "production" && l._inReq) return false;
-    var r = rectOf(l); if (!r || r.y < 200) return false;
-    return r.y + r.h / 2 > bt - 30 && r.y < 1000;
+    var r = rectOf(l); if (!r) return false;
+    return enBas(l, r, bt);
   }).sort(function (a, b) {
     // Même rangée = centres à la même hauteur (un « OU » est moins haut que les icônes, point 54).
     var ca = a.y + (Number(a.height) || 0) / 2, cb = b.y + (Number(b.height) || 0) / 2;
@@ -1157,7 +1159,7 @@ function bodyClauses(rows, skip0) {
   var perAfter = [], skip = [];
   ids().map(L).forEach(function (b) {
     if (!b || cat(b) !== "misc" || src(b) !== "bar" || boxOf(b) || b._inReq || inTopRow(b, rows)) return;
-    var br = rectOf(b), bcy = br.y + br.h / 2; if (br.y < 200 || bcy < bt - 30) return;
+    var br = rectOf(b); if (!(E._corps && E._corps[idOf(b)]) && (br.y < 200 || br.y + br.h / 2 < bt - 30)) return;
     // Cases du « / » (session 3, point 87) : avant = ce qu'on gagne (icônes identiques collées ou déposées), après = « par quoi ».
     var zb = linkZone(b, bodyCandidates(rows)), per = zb.R, left = zb.L;
     if (!per.length || !left.length) return;

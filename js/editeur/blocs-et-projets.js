@@ -149,13 +149,35 @@ function autoSave(layers) {
 function fetchBlock(num) {
   var imageObj = new Image();
   imageObj.onload  = onBlockLoad;
-  imageObj.onerror = function() { console.warn("Image introuvable :", blockList[this.dataindex].src); };
+  imageObj.onerror = function() { console.warn("Image introuvable :", blockList[this.dataindex].src); relancerImage(this.dataindex); };
   imageObj.src = blockList[num].putUnder + "/" + blockList[num].src + ".png";
   imageObj.dataindex = num;
   blockList[num].obj = imageObj;
   if (blockList[num].text.indexOf("otherbg") !== -1) {
     otherBgList[blockList[num].text] = imageObj;
   }
+}
+
+// Une image dont le chargement a échoué (coupure du réseau) est « complete » mais indessinable : la dessiner arrêtait TOUT le dessin de
+// la carte (« broken state », journal du 31 décembre). Elle est redemandée 5 fois (2, 4, 8, 16, 32 s), puis au retour du réseau.
+var IMAGES_RATEES = {};
+function relancerImage(num, tout_de_suite) {
+  var r = IMAGES_RATEES[num] || (IMAGES_RATEES[num] = { n: 0, t: 0 });
+  if (r.t) return;
+  if (tout_de_suite) r.n = 0;
+  if (r.n >= 5) return;
+  r.t = setTimeout(function () {
+    r.t = 0; r.n++;
+    var o = blockList[num].obj; if (o && o.complete && o.naturalWidth) return;
+    fetchBlock(num);
+  }, tout_de_suite ? 0 : 2000 * Math.pow(2, r.n));
+}
+window.addEventListener("online", function () { Object.keys(IMAGES_RATEES).forEach(function (n) { var o = blockList[n].obj; if (!(o && o.naturalWidth)) relancerImage(n, true); }); });
+// Image prête à dessiner, ou null (demandée si elle ne l'a jamais été).
+function imageLisible(num) {
+  var b = blockList[num]; if (!b) return null;
+  if (!b.obj) { fetchBlock(num); return null; }
+  return b.obj.complete && b.obj.naturalWidth ? b.obj : null;
 }
 
 // ---------- Sous-dossiers de la barre latérale ----------

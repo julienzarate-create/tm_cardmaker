@@ -28,15 +28,11 @@
    "Masquer la carte initiale",
    "Les boutons de droite (titres, illustration, avis) n’ont pas la place de s’afficher : masque la carte initiale ou replie une colonne.",
    "◀",
-   "Proposition 1/4",
+   "Proposition 1/2",
    "▶",
    "Caméléons moléculairesChaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
    "Chant des mimesElles ont appris à chanter comme les autres",
-   "Caméléons moléculaires 2Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
-   "Chant des mimes 2Elles ont appris à chanter comme les autres",
    "Chaque badge joué devient un costume.",
-   "Améliorer cette image",
-   "En haute qualité",
    "🎤",
    "Variante de celle-ci",
    "Autre proposition",
@@ -60,7 +56,7 @@
   "tropLongue": true,
   "variante": {
    "placeIntacte": true,
-   "titre": "CHANT DES MIMES 3"
+   "titre": "CHANT DES MIMES 2"
   }
  }
 }

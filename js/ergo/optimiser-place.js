@@ -631,6 +631,9 @@
     deselectAll(); E._silentHarmo = true; E._explicit++; E._natif = (E._natif || 0) + 1;
     var verrou = !f._place && f._tplVerrou, variante = Math.max(0, Math.round(Number(v0) || 0));
     try {
+      // Point 719 : icônes du bas notées AVANT de remettre l'image à sa hauteur normale. Une disposition en colonne monte plus haut que la zone
+      // normale : son icône du dessus n'était plus vue comme une icône du bas, et sa phrase disparaissait de la description.
+      E._corps = {}; bodyIconIds().forEach(function (id) { E._corps[id] = 1; });
       E.placeEffacer();
       var r = roles();
       delete f._imgH; f._hmode = 1;

@@ -1483,6 +1483,13 @@
     ""
    ],
    [
+    "VPs",
+    "a#image:misc/vp_negatif_inconnu.sb-icon",
+    "PV −?",
+    "",
+    ""
+   ],
+   [
     "sv",
     "a#vp-remove.sb-ready",
     "🗑️ Supprimer le point de victoire",
@@ -1598,6 +1605,13 @@
     "custom_assets",
     "a#image:custom_assets/cube_blanc.sb-icon",
     "Cube blanc carré",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_or_carre.sb-icon",
+    "Cube or carré",
     "",
     ""
    ],
@@ -2399,6 +2413,7 @@
    "Fond et PV négatifs",
    "Fond PV",
    "−PV",
+   "PV −?",
    "Textes",
    "▼",
    "Textes prêts à l’emploi (un clic = au bon endroit)",
@@ -2420,7 +2435,7 @@
    "▼",
    "Hors série",
    "Ajouter une carte et l’optimiser",
-   "≈ 0,12 €",
+   "≈ 0,22 €",
    "Mode : créatif",
    "Titre",
    "Ambiance",

@@ -39,7 +39,7 @@
    "onglet Équilibrage"
   ],
   "premier": {
-   "captures": 12,
+   "captures": 17,
    "fichiers": [
     "RESUME.txt",
     "cartes/Premiere/1-origine.jpg",
@@ -51,6 +51,7 @@
     "cartes/Premiere/etape1-avant.jpg",
     "cartes/Premiere/etape2-apres.jpg",
     "cartes/Premiere/etape2-avant.jpg",
+    "cartes/Premiere/histoire.txt",
     "journal.json"
    ],
    "tete": "JOURNAL D’APPRENTISSAGE"

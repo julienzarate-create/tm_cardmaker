@@ -1,0 +1,31 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "brouillonApres": "▶ demande une nouvelle proposition",
+  "consigne": [
+   true,
+   true,
+   true
+  ],
+  "deux": [
+   [
+    "high",
+    "Technologie avancée",
+    "action"
+   ],
+   [
+    "high",
+    "Le Chant des mimes",
+    "personnage"
+   ]
+  ],
+  "position": "Proposition 1/2",
+  "trois": [
+   [
+    "low",
+    "Caméléons moléculaires",
+    ""
+   ]
+  ]
+ }
+}
