@@ -5,7 +5,8 @@
   "images": {
    "apresAmelioration": {
     "boutons": [
-     "Revenir au brouillon",
+     "Brouillon",
+     "Version finie",
      "Améliorer",
      "Améliorer",
      "Améliorer"
@@ -22,7 +23,7 @@
    "brouillons": 4,
    "listeEncoreOuverte": 4,
    "retourAuBrouillon": {
-    "bouton": "Remettre la version finie",
+    "bouton": "Brouillon",
     "demandes": 5
    }
   },

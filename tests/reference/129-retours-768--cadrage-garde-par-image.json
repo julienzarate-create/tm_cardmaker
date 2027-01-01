@@ -1,0 +1,52 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "a": {
+   "h": 450,
+   "id": "essai-a",
+   "lum": null,
+   "w": 675,
+   "x": 76,
+   "y": 191
+  },
+  "aRevenue": {
+   "h": 585,
+   "id": "essai-a",
+   "lum": {
+    "c": 5,
+    "l": 12
+   },
+   "w": 878,
+   "x": 36,
+   "y": 166
+  },
+  "b": {
+   "h": 450,
+   "id": "essai-b",
+   "lum": null,
+   "w": 675,
+   "x": 76,
+   "y": 191
+  },
+  "bRevenue": {
+   "h": 450,
+   "id": "essai-b",
+   "lum": null,
+   "w": 675,
+   "x": 76,
+   "y": 191
+  },
+  "journal": {
+   "champArt": false,
+   "logo": false,
+   "posee": true,
+   "simpleImage": false
+  },
+  "recadree": {
+   "h": 585,
+   "w": 878,
+   "x": 36,
+   "y": 166
+  }
+ }
+}

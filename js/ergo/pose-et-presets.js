@@ -209,7 +209,7 @@ E.afterAddBlockCore = function (id, layer, b) {
   }
   if (layer._pvLibre) return;   // point 120 : icône PV libre, rien d'automatique
   if (c === "VPs") { handleVPChange(true); return; }
-  if (E.dropping) { tailleOfficielle(layer); return; }   // la position est choisie au moment du dépôt (afterDrop) ; la taille, ici (point 786)
+  if (E.dropping) return;   // la position est choisie au moment du dépôt (afterDrop), la taille aussi (point 786)
   if (c === "tags") {
     var k = tagMode === "top" ? freeTagSlot(id) : -1;
     if (k >= 0) { putTagInSlot(layer, k); return; }
@@ -300,6 +300,10 @@ E.afterDrop = function (id, layer, x, y) {
     }
   }
   if (L(id) && E.triSnap && E.triSnap(id)) { E.refreshTexts(); fixDescription(); return; }   // audit des textes 16 : triangle
+  // Point 786 : icône lâchée hors de toute zone (image, bord de la carte, corps) : taille imprimée officielle, centre gardé. Une icône rangée dans une
+  // boîte de production, une ligne du haut, le prérequis ou la pastille des PV garde la taille que sa zone lui donne.
+  var lib = L(id);
+  if (lib && !boxOf(lib) && !lib._inReq && !lib._inVP && !lib._top) { var cxl = lib.x + lib.width / 2, cyl = lib.y + lib.height / 2; if (tailleOfficielle(lib)) { lib.x = Math.round(cxl - lib.width / 2); lib.y = Math.round(cyl - lib.height / 2); } }
   if (L(id) && !boxOf(L(id)) && !L(id)._inReq) settleIcon(id);   // point 28
   E.refreshTexts();
   fixDescription();

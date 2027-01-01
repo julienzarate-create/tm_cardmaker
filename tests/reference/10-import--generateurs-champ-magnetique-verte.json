@@ -1,7 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Icône resources/plant non créée",
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
@@ -32,7 +32,7 @@
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv14",
      "nom": "Cadre : Verte Grand bas"
     },
     {
@@ -379,7 +379,7 @@
       "_sm": {
        "g": "",
        "n": 3,
-       "o": 1797000000056006,
+       "o": 1797000000049005,
        "row": "pos"
       },
       "_sw": 386,
@@ -394,7 +394,7 @@
       "x": 355,
       "y": 683
      },
-     "id": "dragdropdiv14",
+     "id": "dragdropdiv13",
      "nom": "NT"
     }
    ],
@@ -448,7 +448,7 @@
       {
        "adj": null,
        "detail": "3 × 10 M€",
-       "id": "dragdropdiv14",
+       "id": "dragdropdiv13",
        "key": "tr",
        "label": "3 NT",
        "manual": false,
@@ -513,7 +513,7 @@
         "qty": 2
        },
        {
-        "id": "dragdropdiv14",
+        "id": "dragdropdiv13",
         "key": "tr",
         "label": "3 NT",
         "qty": 3

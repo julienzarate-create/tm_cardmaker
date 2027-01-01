@@ -10,7 +10,7 @@
    "oublis": 0,
    "place": "74,344,780,521",
    "zone": [
-    "Revenir au brouillon"
+    "BrouillonVersion finie"
    ]
   },
   "avant": {
@@ -67,6 +67,7 @@
    "oublis": 1,
    "place": "49,335,780,520",
    "zone": [
+    "BrouillonVersion finie",
     "Brouillon Elle te plaît ?",
     "Améliorer cette image",
     "≈ 0,018 €",

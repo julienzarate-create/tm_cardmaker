@@ -634,5 +634,5 @@
   }
   suivreIA();
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
-  window.TMApprentissage = { outils: { courante: courante, ms: ms, masquer: masquer, sansCle: sansCle, reduire: reduire, garderImage: garderImage, suggestions: suggestions, duree: duree }, geste: geste, ecarts: ecarts, donnees: donnees, calquesIci: calquesIci, decrire: decrire, exporter: exporter, fabriquer: fabriquer, nettoyer: nettoyer, capturer: capturer, ecartsLecture: ecartsLecture, resume: resume, toutes: function () { return ecrire().then(toutes); }, fiche: fiche, modifier: modifier, ecrire: ecrire, maj: maj, compteur: compteur };
+  window.TMApprentissage = { outils: { estIllustration: estIllustration, courante: courante, ms: ms, masquer: masquer, sansCle: sansCle, reduire: reduire, garderImage: garderImage, suggestions: suggestions, duree: duree }, geste: geste, ecarts: ecarts, donnees: donnees, calquesIci: calquesIci, decrire: decrire, exporter: exporter, fabriquer: fabriquer, nettoyer: nettoyer, capturer: capturer, ecartsLecture: ecartsLecture, resume: resume, toutes: function () { return ecrire().then(toutes); }, fiche: fiche, modifier: modifier, ecrire: ecrire, maj: maj, compteur: compteur };
 })();

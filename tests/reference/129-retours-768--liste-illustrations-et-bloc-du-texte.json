@@ -1,0 +1,47 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresBascule": {
+   "aDroite": false,
+   "colonne": false,
+   "dansLEcran": true,
+   "dessous": true,
+   "listeVisible": true,
+   "nom": "Description",
+   "visible": true
+  },
+  "apresClicBrouillon": {
+   "brouillonSurLaCarte": true,
+   "demandes": 5,
+   "paire": [
+    "Brouillon (affichée)",
+    "Version finie"
+   ]
+  },
+  "brouillonSurLaCarte": false,
+  "colonne de droite ouverte": {
+   "aDroite": false,
+   "dansLEcran": true,
+   "dessous": true,
+   "listeVisible": true,
+   "nom": "Description",
+   "visible": true
+  },
+  "horsListe": [
+   "Améliorer cette image",
+   "En haute qualité"
+  ],
+  "paire": [
+   "Brouillon",
+   "Version finie (affichée)"
+  ],
+  "sansTexteChoisi": {
+   "aDroite": false,
+   "dansLEcran": true,
+   "dessous": false,
+   "listeVisible": true,
+   "nom": "",
+   "visible": false
+  }
+ }
+}

@@ -56,7 +56,9 @@
   var TURMOIL = [['parti', 'Prérequis de parti, de chef de parti ou de président'], ['politique', 'Agissent sur les partis, les délégués ou l’influence']];
   var COLONIES = [['flotte', 'Donnent une Flotte marchande'], ['commerce', 'Font commercer gratuitement'], ['colonie', 'Placent une colonie']];
   // Nombre de cartes qui sert au minimum d'une carte et demie : aucun pour une moyenne ; en badges (614), l'équivalent d'un badge et demi.
-  function nTol(m, N) { N = N === undefined ? m.N : N; return m.unite === 'badge' || m.unite === 'ratio' ? 100 * N : m.moyenne ? 0 : N; }
+  // Point 770 : un ratio d'énergie tient à quelques cartes : large tolérance. Un écart qui tient à ENERGIE_TOL énergies de plus ou de moins (trois ou quatre cartes) reste dans le vert.
+  var ENERGIE_TOL = 12;   // réglé sur des tirages de 72 et 120 cartes officielles : leur note ne doit presque pas baisser à cause de cette ligne
+  function nTol(m, N) { N = N === undefined ? m.N : N; return m.unite === 'ratio' ? 150 * N / ENERGIE_TOL : m.unite === 'badge' ? 100 * N : m.moyenne ? 0 : N; }
   function valeurPiste(par, v) { return par === 'ocean' ? pl(v, 'tuile') : (v < 0 ? '−' : v > 0 && par === 'temperature' ? '+' : '') + Math.abs(v) + (par === 'temperature' ? ' °C' : ' %'); }
   // « de plantes », « d’énergie », « de M€ »
   function de(nom) { var t = nom === 'M€' ? nom : nom.toLowerCase(); return (/^[aeiouyéèê]/.test(t) ? 'd’' : 'de ') + t; }
@@ -386,6 +388,7 @@
     var g = m.id.split(':')[0], k = m.id.split(':')[1], trop = m.serie > m.ref, n = trop ? enTrop(m) : manque(m), sur = pl(n, 'carte');
     if (m.id === 'rs:offre') return (trop ? 'Ajouter un prérequis Science à ' : 'Ajouter un badge Science à ') + pl(offreN(m), 'carte');
     if (g === 'ee') return trop ? 'Faire consommer ' + offreN(m) + ' énergie' + (offreN(m) > 1 ? 's' : '') + ' de plus (production d’énergie baissée, ou action qui dépense de l’énergie)' : 'Ajouter ' + offreN(m) + ' de production d’énergie';
+    if (g === 'rb' || m.id === 'es:espace') { n = trop ? enTrop(m) : ajout(m); sur = pl(n, 'carte'); }   // cartes à retoucher, pas à créer
     if (g === 'rb') return trop ? 'Rien à faire : ce badge tient son rôle plus souvent que dans le jeu officiel' : 'Donner ce rôle à ' + sur + ' ' + m.nom + ' (cartes qui ' + m.role2 + '), ou retirer ce badge de cartes qui ne le tiennent pas';
     if (m.id === 'es:espace') return trop ? 'Retirer le badge Espace de ' + sur + ' rouge' + (n > 1 ? 's' : '') : 'Ajouter le badge Espace à ' + sur + ' rouge' + (n > 1 ? 's' : '');
     if (m.id === 'rs:moy') return (trop ? 'Baisser' : 'Monter') + ' de 1 le prérequis Science de ' + pl(moyN(m), 'carte');

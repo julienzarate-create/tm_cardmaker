@@ -50,8 +50,8 @@
    "misc/arrow": [
     "Action",
     [
-     116,
-     55
+     99,
+     47
     ],
     "",
     []
@@ -59,8 +59,8 @@
    "misc/arrow_black": [
     "Flèche noire",
     [
-     116,
-     55
+     99,
+     47
     ],
     "",
     []
@@ -68,8 +68,8 @@
    "misc/eye": [
     "Œil",
     [
-     92,
-     56
+     79,
+     48
     ],
     "",
     []
@@ -77,8 +77,8 @@
    "misc/first_player": [
     "Premier joueur",
     [
-     90,
-     60
+     77,
+     51
     ],
     "(Devenez le premier joueur à la génération suivante.)",
     [
@@ -94,8 +94,8 @@
    "misc/first_player_marker": [
     "Marqueur premier joueur",
     [
-     106,
-     106
+     90,
+     90
     ],
     "(Devenez le premier joueur à la génération suivante.)",
     [

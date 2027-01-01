@@ -1,0 +1,28 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "cartes": [
+   {
+    "attente": false,
+    "num": 7,
+    "titre": "VAPEUR DE SOUS-CROÛTE"
+   },
+   {
+    "attente": false,
+    "num": 8,
+    "titre": "VAPEUR DE SOUS-CROÛTE"
+   }
+  ],
+  "dansLeFichier": {
+   "num": 7,
+   "serie": "B"
+  },
+  "doublons": [
+   [
+    27,
+    "B+C"
+   ]
+  ],
+  "memesNumeros": 0
+ }
+}

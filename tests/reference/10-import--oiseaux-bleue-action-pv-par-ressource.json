@@ -40,7 +40,7 @@
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv23",
+     "id": "dragdropdiv22",
      "nom": "Cadre : Carte Bleue"
     },
     {
@@ -118,6 +118,7 @@
      "calque": {
       "_ajustCadre": true,
       "_titleH": 50,
+      "_yAuto": 218,
       "color": "#000000",
       "data": "OISEAUX",
       "font": "Prototype",
@@ -409,8 +410,8 @@
       "_H": 78,
       "_ah": 102,
       "_auto": false,
-      "_aw": 246,
-      "_ax": 211,
+      "_aw": 252,
+      "_ax": 208,
       "_ay": 750,
       "_deco": [
        {
@@ -426,8 +427,7 @@
         "cy": 51,
         "h": 78,
         "items": [
-         "dragdropdiv17",
-         "dragdropdiv18"
+         "dragdropdiv17"
         ],
         "ln": 0,
         "per": false,
@@ -440,7 +440,7 @@
       "_nNeg": 1,
       "_ord": 0,
       "_pm": {},
-      "_px": 211,
+      "_px": 208,
       "_py": 750,
       "_sid": "pbmxj3ei3u367k",
       "_splitRel": null,
@@ -448,8 +448,8 @@
       "height": 102,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 246,
-      "x": 211,
+      "width": 252,
+      "x": 208,
       "y": 750
      },
      "id": "dragdropdiv16",
@@ -467,7 +467,7 @@
       "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3u367k",
-       "n": 1,
+       "n": 2,
        "neg": false,
        "o": 1797000000056005,
        "psg": "-",
@@ -480,43 +480,11 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 78,
-      "x": 270,
+      "width": 177,
+      "x": 267,
       "y": 762
      },
      "id": "dragdropdiv17",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "_appliedPreset": null,
-      "_ar": 1,
-      "_auto": false,
-      "_hidePresetMenu": true,
-      "_inReq": false,
-      "_resSrc": "plant",
-      "_rx": 152,
-      "_ry": 12,
-      "_sm": {
-       "g": "pbmxj3ei3u367k",
-       "n": 1,
-       "neg": false,
-       "o": 1797000000070007,
-       "psg": "-",
-       "row": "neg"
-      },
-      "element": "resources/plant",
-      "height": 78,
-      "name": "",
-      "obg": true,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 78,
-      "x": 363,
-      "y": 762
-     },
-     "id": "dragdropdiv18",
      "nom": "Plante"
     },
     {
@@ -535,7 +503,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv19",
+     "id": "dragdropdiv18",
      "nom": "Fond PV"
     },
     {
@@ -549,7 +517,7 @@
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000077008,
+       "o": 1797000000063006,
        "row": "pos"
       },
       "_vpSig": "1_for",
@@ -566,7 +534,7 @@
       "x": 655,
       "y": 911
      },
-     "id": "dragdropdiv21",
+     "id": "dragdropdiv20",
      "nom": "Animal"
     },
     {
@@ -584,7 +552,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv20",
+     "id": "dragdropdiv19",
      "nom": "1 PV par…"
     }
    ],
@@ -682,12 +650,6 @@
         "key": "zero",
         "label": "production de plantes d’un adversaire (0, barème)",
         "qty": 0
-       },
-       {
-        "id": "dragdropdiv18",
-        "key": "zero",
-        "label": "production de plantes d’un adversaire (0, barème)",
-        "qty": 0
        }
       ],
       "kind": "active",
@@ -706,7 +668,6 @@
     },
     "erreur": null,
     "zeros": [
-     "production de plantes d’un adversaire (0, barème)",
      "production de plantes d’un adversaire (0, barème)"
     ]
    },

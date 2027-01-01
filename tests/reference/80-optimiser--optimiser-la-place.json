@@ -111,6 +111,7 @@
      "calque": {
       "_ajustCadre": true,
       "_titleH": 50,
+      "_yAuto": 215,
       "color": "#000000",
       "data": "BACTÉRIES MIMÉTIQUES",
       "font": "Prototype",

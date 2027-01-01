@@ -17,7 +17,7 @@
     "Trop de badges Jovien, trop de badges Espace"
    ],
    "sans badge Espace": [
-    1.4,
+    0,
     "pas jouable",
     "Pas assez de badges Espace"
    ],
@@ -39,7 +39,7 @@
   },
   "tirages": {
    "V 120": {
-    "mediane": 10,
+    "mediane": 9.9,
     "sousSept": "0 sur 40"
    },
    "V 200": {
@@ -60,10 +60,10 @@
    },
    "VCT 72": {
     "mediane": 8.9,
-    "sousSept": "8 sur 40"
+    "sousSept": "9 sur 40"
    },
    "base 120": {
-    "mediane": 10,
+    "mediane": 9.9,
     "sousSept": "0 sur 40"
    },
    "base 200": {
@@ -71,8 +71,8 @@
     "sousSept": "0 sur 40"
    },
    "base 72": {
-    "mediane": 9.2,
-    "sousSept": "3 sur 40"
+    "mediane": 9.1,
+    "sousSept": "4 sur 40"
    }
   }
  }

@@ -1,0 +1,23 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": {
+   "carte": {
+    "brouillon": false,
+    "idee": "un brouillon"
+   },
+   "galerie": [
+    "un brouillon : low",
+    "un brouillon : medium",
+    "une image finie : medium"
+   ]
+  },
+  "boutonSeulementSurBrouillon": true,
+  "dessins": 1,
+  "fait": true,
+  "galerie": [
+   "un brouillon : low",
+   "une image finie : medium"
+  ]
+ }
+}

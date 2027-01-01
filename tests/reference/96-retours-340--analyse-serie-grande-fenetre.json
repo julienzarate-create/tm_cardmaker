@@ -181,6 +181,9 @@
    "Cartes vertes | Trop | Enlever 12 cartes | ignorer",
    "Cartes bleues | Pas assez | Créer 3 cartes | ignorer",
    "Cartes rouges | Pas assez | Créer 1 carte | ignorer",
+   "Événements avec un badge Espace | OK | ignorer",
+   "Événements avec un badge Terre | OK | ignorer",
+   "Événements sans autre badge | OK | ignorer",
    "Température | OK | ignorer",
    "Oxygène | Trop | Retirer 3 crans | ignorer",
    "Océans | OK | ignorer",
@@ -214,6 +217,11 @@
    "Animal | OK | ignorer",
    "Cité | OK | ignorer",
    "Joker | OK | ignorer",
+   "Cité | OK | ignorer",
+   "Énergie | OK | ignorer",
+   "Plante | Pas assez | Donner ce rôle à 5 cartes Plante (cartes qui donnent une production de plantes, des plantes ou une Forêt), ou retirer ce badge de cartes qui ne le tiennent pas | ignorer",
+   "Science | OK | ignorer",
+   "Microbe | Pas assez | Donner ce rôle à 1 carte Microbe (cartes qui posent des microbes ou donnent une production de plantes), ou retirer ce badge de cartes qui ne le tiennent pas | ignorer",
    "Sans badge | OK | ignorer",
    "1 badge | Pas assez | Créer 2 cartes | ignorer",
    "2 badges | Trop | Retirer un badge à 3 cartes | ignorer",
@@ -257,7 +265,7 @@
    "sousLaBande": true
   },
   "resume": [
-   "À faire en premier | 38 statistiques sur 65 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Retirer le badge Plante de 10 cartes | Passer 11 cartes de 10-12 à 9 M€"
+   "À faire en premier | 42 statistiques sur 71 sont dans le vert. | Ajouter 13 PV fixes en tout, sur 13 cartes | Retirer le badge Plante de 10 cartes | Passer 11 cartes de 10-12 à 9 M€"
   ],
   "solutions": [
    "Ajouter 13 PV fixes en tout, sur 13 cartes | Voir les 13 cartes | Impossible / je ne veux pas",

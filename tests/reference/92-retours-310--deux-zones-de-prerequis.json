@@ -6,26 +6,26 @@
    "requisites/max_big 180 92 174",
    "resources/plant 280 93 58 prérequis du haut",
    "requisites/min_medium 255 830 147 posé à la main",
-   "globalparameters/temperature 308 789 42"
+   "globalparameters/temperature 311 800 36"
   ],
   "carte": [
    "requisites/min_medium 180 92 96",
    "resources/plant 202 93 58 prérequis du haut",
    "requisites/min_medium 255 830 147 posé à la main",
-   "globalparameters/temperature 308 789 42"
+   "globalparameters/temperature 311 800 36"
   ],
   "memeFiche": [],
   "prerequisRemis": [
    "requisites/min_medium 180 92 147",
    "requisites/min_medium 255 830 147 posé à la main",
-   "globalparameters/temperature 308 789 42"
+   "globalparameters/temperature 311 800 36"
   ],
   "raw": [],
   "rouverteTroisFois": "identique",
   "sansPrerequis": [
    "requisites/normal 180 92 21",
    "requisites/min_medium 255 830 147 posé à la main",
-   "globalparameters/temperature 308 789 42"
+   "globalparameters/temperature 311 800 36"
   ]
  }
 }
