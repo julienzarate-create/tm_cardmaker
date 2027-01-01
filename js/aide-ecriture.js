@@ -1547,7 +1547,9 @@ function imagesHtml() {
     return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte">' + (it.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') + '<button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
       '<b>' + esc(styleName(it.style)) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
       // Point 125 : les mêmes boutons que les images du moment.
-      '<br><button class="as-btn alt as-refine as-compact" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button></div>';
+      // Point 785 : sous chaque BROUILLON, « Améliorer » avec son prix (payant, clic explicite) : l'image va sur la carte et sa version finie la remplace ; le brouillon reste dans la liste.
+      '<br>' + (it.q === 'low' ? (it.finit ? '<button class="as-btn as-compact" disabled>' + SPIN + 'Version finie en cours…</button>' : (it.finErr ? '<div class="as-warn">' + esc(it.finErr) + '</div>' : '') + '<button type="button" class="as-btn as-compact tm-paye" data-gal-aff="' + esc(it.id) + '" title="Met ce brouillon sur la carte, puis OpenAI en dessine la version finie : sujet net, arrière-plan simple. Le brouillon reste dans « Toutes mes images ».">Améliorer ' + TMAtelier.prixImage(1, 'medium') + '</button>') : '') +
+      '<button class="as-btn alt as-refine as-compact" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button></div>';
   }).join('') + '</div><div class="as-muted">Clic sur une image = elle revient sur la carte. Les ' + GAL_MAX + ' dernières sont gardées.</div></details>';
   return h;
 }
@@ -1834,6 +1836,7 @@ function wireImages(box) {
   var s = $('as-img-styles'); if (s) s.onclick = function () { images(false, IMG_LAST_N); };
   box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))], { proposition: true }); }; });
   box.querySelectorAll('[data-gal]').forEach(function (im) { im.onclick = function () { galGet(im.getAttribute('data-gal')).then(function (rec) { if (rec) useImage(rec, { proposition: true }); else wst('Image introuvable.', true); }); }; });
+  box.querySelectorAll('[data-gal-aff]').forEach(function (b) { b.onclick = function () { affinerGalerie(b.getAttribute('data-gal-aff')); }; });
   box.querySelectorAll('[data-gal-del]').forEach(function (b) { b.onclick = function () { galDel(b.getAttribute('data-gal-del')); }; });
   box.querySelectorAll('[data-aff]').forEach(function (b) { b.onclick = function () { affinerProposition(IMG.items[Number(b.getAttribute('data-aff-i'))], b.getAttribute('data-aff')); }; });
   var gb = $('as-gal-box'); if (gb) gb.ontoggle = function () { GAL.open = gb.open; };
@@ -2079,6 +2082,15 @@ function drawOne0(key, prompt, size, opts) {
 // l'Atelier d'images (retouches précises cochées une à une, phrase libre, un seul bouton « Générer »).
 // L'Atelier donne un cadrage neutre à toute image affichée : seul un cadrage changé compte comme réglé à la main.
 function cadree(it) { return !!(it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)); }
+// Point 782 : chaque image garde son dernier cadrage (zoom, place) et sa lumière, PARTOUT où l'on change d'image : liste des illustrations,
+// brouillon / version finie, dernières images essayées, galerie, Atelier, propositions d'optimisation. Au moment où une image en remplace une
+// autre sur la carte, le cadrage de celle qui part est noté ici (par identifiant d'image, le temps de la page) ; quand elle revient, elle le
+// retrouve tel quel, sans recadrage ni réglage automatiques. opts.cadrageDonne : l'appelant vient de régler le cadrage lui-même (Atelier).
+var CADRAGES = {};
+function noterCadrageCarte() {
+  var l = E.artLayer && E.artLayer(); if (!l || !l._atlId || !window.TMAtelier) return;
+  var m = { id: l._atlId }; TMAtelier.noterCadrage(m); if (m.cad) CADRAGES[l._atlId] = { cad: m.cad, lum: m.lum };
+}
 function useImage(it, opts) {
   if (!it || !it.url) return;
   var remplace = opts && opts.remplace;   // point 176 : calque image à remplacer (celui d'où l'Atelier a été ouvert)
@@ -2086,6 +2098,9 @@ function useImage(it, opts) {
   im.onload = function () {
     var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
     c.getContext('2d').drawImage(im, 0, 0);
+    var donne = !!(opts && opts.cadrageDonne), part = E.artLayer && E.artLayer(); if (!donne || (part && part._atlId !== it.id)) noterCadrageCarte();
+    var memo = (!donne && it.id && CADRAGES[it.id]) || null, prop = !!(opts && opts.proposition) && !memo;
+    if (memo) { it.cad = memo.cad; it.lum = memo.lum; }
     // L'illustration précédente, quelle qu'elle soit (générée, déposée, celle de la carte d'origine), est remplacée, jamais empilée (E4, 248).
     E.retirerIllustrations();
     if (remplace && !remplace._isReference && !remplace._hzLogo && !remplace._logo) Object.keys(aLayers).forEach(function (id) { if (aLayers[id] === remplace) E.removeLayer(id); });
@@ -2097,7 +2112,7 @@ function useImage(it, opts) {
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; var ns = nomDuStyle(it); if (ns) aLayers[ok]._artStyle = ns; }   // _artStyle : point 538, champ facultatif du RAW
     if (aLayers[ok] && it.q === 'low') aLayers[ok]._brouillon = true;   // point 491 : champ facultatif du RAW, seulement pour un brouillon
     // Point 142 : cadrage fait dans l'Atelier (déplacer, zoomer, dézoomer) appliqué tel quel sur la carte.
-    if (aLayers[ok] && cadree(it)) cadApply(aLayers[ok], it.cad);
+    if (aLayers[ok] && (cadree(it) || (memo && it.cad))) cadApply(aLayers[ok], it.cad);
     // Point 148 : image agrandie par IA : la pastille dpi de la carte le dit (jamais confondue avec une vraie haute résolution).
     if (aLayers[ok] && it.agr) aLayers[ok]._agr = { f: Math.round(it.agr.f * 100) / 100 };
     // Point 312 : luminosité et contraste de l'Atelier, gardés dans le RAW (l'image d'origine reste intacte).
@@ -2107,7 +2122,7 @@ function useImage(it, opts) {
     if (!it.id) it.id = idSuite('i');
     if (aLayers[ok]) aLayers[ok]._atlId = it.id;
     var pose = aLayers[ok], lumAuto = false;
-    if (opts && opts.proposition && pose && window.TMFinitions) {
+    if (prop && pose && window.TMFinitions) {
       if (it.sujet) { pose._sujet = it.sujet; TMFinitions.cadrer(pose, true); }
       else if (!cadree(it)) TMFinitions.cadrer(pose);   // point 604 : même départ qu'une image importée, en attendant que Claude repère le sujet
       // Synthèse du journal (solution 3, 26 décembre) : lumière de départ calculée sur l'image elle-même (« Réglage auto »), plus de valeur
@@ -2116,7 +2131,7 @@ function useImage(it, opts) {
     }
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
-    if (opts && opts.proposition && pose && !it.sujet && !cadree(it)) centrerApres(it, pose, lumAuto);
+    if (prop && pose && !it.sujet && !cadree(it)) centrerApres(it, pose, lumAuto);
     wst('Illustration mise sur la carte (style ' + (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : styleName(it.style)) + ').');
   };
   im.onerror = function () { wst('Image illisible.', true); };
@@ -2220,6 +2235,24 @@ function galAdd(it, deja) {
       setTimeout(function () { if (tab === 'wri') renderWritingKeep(); }, 0);
     });
   }).catch(function () {});
+}
+// Point 785 : « Améliorer » sous un brouillon de « Toutes mes images ». Le brouillon va sur la carte ; sa version finie le remplace dès qu'elle
+// arrive (si la carte n'a pas changé entre-temps) et s'ajoute à la galerie. Le brouillon reste dans la galerie.
+function affinerGalerie(id) {
+  var g = GAL.list.filter(function (x) { return x.id === id; })[0]; if (!g || g.finit) return Promise.resolve(false);
+  if (!lsGet(LS_OAI)) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
+  g.finit = true; g.finErr = ''; renderWritingKeep();
+  return galGet(id).then(function (rec) {
+    if (!rec) throw new Error('Image introuvable.');
+    var cid = carteId() || ''; useImage(rec, { proposition: true }); wst('OpenAI dessine la version finie du brouillon (20 secondes)…');
+    return TMAtelier.finir(rec, 'medium').then(function (url) {
+      var n = { url: url, fr: rec.fr, prompt: rec.prompt, style: rec.style, q: 'medium', de: rec.url, source: 'version finie d’un brouillon' };
+      galAdd(n);
+      var l = (carteId() || '') === cid && E.artLayer && E.artLayer(), pose = !!(l && l._atlId === rec.id);
+      if (pose) { useImage(n, { proposition: true }); if (window.TMOptim) TMOptim.imageRetouchee(n); }
+      wst('Version finie prête' + (pose ? ' et posée sur la carte' : ' : elle est dans « Toutes mes images »') + '. Le brouillon reste dans la liste.'); return true;
+    });
+  }).catch(function (e) { g.finErr = (e && e.message) || String(e); wst(g.finErr, true); return false; }).then(function (ok) { delete g.finit; renderWritingKeep(); return ok; });
 }
 function galGet(id) {
   return galDb().then(function (db) { return new Promise(function (ok) { var q = db.transaction('img').objectStore('img').get(id); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); }).catch(function () { return null; });

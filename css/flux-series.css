@@ -286,3 +286,5 @@ body #zone-rapide .zr-amel .zr-alv, body #zone-rapide .zr-amel .zr-err { font-si
 #crq-nom-mic { position: absolute; width: 30px; height: 28px; padding: 0; z-index: 2; }
 body .sg-mic, body .charte-mic { display: flex; gap: 6px; align-items: flex-start; } body .sg-mic > textarea, body .charte-mic > textarea { flex: 1; min-width: 0; }
 body .charte-mic > .as-mic { margin-top: 6px; min-height: 34px; }
+/* Point 782 : brouillon et version finie côte à côte (zone à droite de la carte). */
+body #zone-rapide .zr-paire { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 2px 0; } body #zone-rapide .zr-paire .zr-mini { padding: 2px; font-size: 10.5px; text-align: center; } body #zone-rapide .zr-paire .zr-mini.on { cursor: default; }
