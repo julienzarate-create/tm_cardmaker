@@ -56,7 +56,7 @@
   var TURMOIL = [['parti', 'Prérequis de parti, de chef de parti ou de président'], ['politique', 'Agissent sur les partis, les délégués ou l’influence']];
   var COLONIES = [['flotte', 'Donnent une Flotte marchande'], ['commerce', 'Font commercer gratuitement'], ['colonie', 'Placent une colonie']];
   // Nombre de cartes qui sert au minimum d'une carte et demie : aucun pour une moyenne ; en badges (614), l'équivalent d'un badge et demi.
-  function nTol(m, N) { N = N === undefined ? m.N : N; return m.unite === 'badge' ? 100 * N : m.moyenne ? 0 : N; }
+  function nTol(m, N) { N = N === undefined ? m.N : N; return m.unite === 'badge' || m.unite === 'ratio' ? 100 * N : m.moyenne ? 0 : N; }
   function valeurPiste(par, v) { return par === 'ocean' ? pl(v, 'tuile') : (v < 0 ? '−' : v > 0 && par === 'temperature' ? '+' : '') + Math.abs(v) + (par === 'temperature' ? ' °C' : ' %'); }
   // « de plantes », « d’énergie », « de M€ »
   function de(nom) { var t = nom === 'M€' ? nom : nom.toLowerCase(); return (/^[aeiouyéèê]/.test(t) ? 'd’' : 'de ') + t; }
@@ -81,6 +81,24 @@
 
   // ---------- Fourchettes officielles (points 430 à 436 et 444) ----------
   // Les nombres de equilibrage/reference-serie.js (TM_REFERENCE_COMBOS) : une référence complète par combinaison d'extensions.
+  // Point 768 : rôle de chaque badge dans le jeu officiel : [badge, nom, ce que font ses cartes, test]. MÊMES définitions que ROLES dans
+  // tests/outils/reference-serie.js (à garder identiques). Terre, Construction et Espace n'ont pas de rôle net : ils ne sont pas jugés.
+  function aPose(c, k) { return (c.pose || []).indexOf(k) >= 0; }
+  function prodDe(c, k) { return (c.prodRes || []).indexOf(k) >= 0 || ((c.prodNet || {})[k] || 0) > 0; }
+  var ROLES = [
+    ['jovian', 'Jovien', 'donnent des PV', function (c) { return (c.pvFixe || 0) > 0 || !!c.pvPar; }],
+    ['city', 'Cité', 'posent une Cité', function (c) { return !!c.ville; }],
+    ['animal', 'Animal', 'posent des animaux', function (c) { return aPose(c, 'animal'); }],
+    ['power', 'Énergie', 'donnent de la production d’énergie', function (c) { return prodDe(c, 'energy'); }],
+    ['plant', 'Plante', 'donnent une production de plantes, des plantes ou une Forêt', function (c) { return prodDe(c, 'plants') || (c.gains || []).indexOf('plants') >= 0 || !!c.foret; }],
+    ['science', 'Science', 'font piocher, demandent des badges Science ou ont une action ou un effet', function (c) { return !!c.pioche || (c.reqSci || 0) > 0 || !!(c.f && c.f.moteur); }],
+    ['venus', 'Vénus', 'montent Vénus ou posent des flotteurs, des microbes ou des animaux', function (c) { return ((c.params || {}).venus || 0) > 0 || aPose(c, 'floater') || aPose(c, 'microbe') || aPose(c, 'animal'); }],
+    ['microbe', 'Microbe', 'posent des microbes ou donnent une production de plantes', function (c) { return aPose(c, 'microbe') || prodDe(c, 'plants'); }]];
+  // Point 770 : énergie. donnée = production d'énergie gagnée ; retirée = production d'énergie baissée (à soi) ; dépensée = énergies payées par
+  // l'action de la carte, pour une utilisation par génération (c.energieAction ; la dépense libre « X énergies » n'y est pas).
+  function eDonnee(c) { return Math.max(0, (c.prodNet || {}).energy || 0); }
+  function eRetiree(c) { return Math.max(0, -((c.prodNet || {}).energy || 0)); }
+  function eAction(c) { return Math.max(0, Number(c.energieAction) || 0); }
   var _combos = {}, _fourch = {};
   function combinaison(lettres) {
     if (_combos[lettres]) return _combos[lettres];
@@ -130,12 +148,13 @@
     if (g[0] === 'cb') return B.coutBadge[g[1]].n || 0;
     if (g[0] === 'rs') return g[1] === 'tous' ? B.n : B.reqScience.cartes;   // aussi « offre » et « moy »
     if (g[0] === 'y') return B.n;
-    if (g[0] === 'hb') return c.badges[g[1]] || 0;
+    if (g[0] === 'hb' || g[0] === 'rb') return c.badges[g[1]] || 0;
+    if (g[0] === 'es') return c.badges.event || 0;
     if (d.id === 'h:action') return c.n * c.action / 100;
     return c.n;
   }
   function reunir(d, c, P) {
-    var B = d.compte ? P.filter(d.compte) : P, w = d.nul ? 0 : poids(d, c), v; if (d.refDe || !B.length) return d;
+    var B = d.compte ? P.filter(d.compte) : P, w = d.nul ? 0 : poids(d, c), v; if (d.refDe || d.den || !B.length) return d;
     if (d.quotient) { d.ref = (d.ref * w + P.filter(aBadgeSci).length) / (w + B.length); d.nul = false; return d; }
     v = d.moyenne ? (d.med ? mediane(B.map(d.moyenne).sort(function (a, b) { return a - b; })) : moyenne(B.map(d.moyenne))) : B.reduce(function (s, x) { return s + d.val(x); }, 0) * 100 / B.length;
     d.ref = (d.ref * w + v * B.length) / (w + B.length); d.nul = false; return d;
@@ -218,6 +237,28 @@
     add('v:jovien', 'pv', 'Cartes à PV par badge Jovien', function (c) { return un(c.pvJovien); }, R.pvJovien, { sur: 'pv:total', note: 'Ce sont elles qui récompensent un joueur qui accumule les badges Jovien.' });
     // 388, 396, 424 et 425 : production NETTE (donnée moins consommée) de toute la série, par carte.
     if (R.boites) RES.forEach(function (r) { add('y:' + r[0], 'production', 'Production ' + de(r[1]) + ' par carte', function (c) { return (c.prodNet && c.prodNet[r[0]]) || 0; }, R.boites.prodNette[r[0]] * 100, { unite: 'prod', court: r[1], note: 'Production nette de toute la série (donnée moins consommée), divisée par le nombre de cartes.' }); });
+    // Point 770 : l'énergie donnée face à l'énergie consommée. La première ligne compte ; les deux « dont » sont là pour information.
+    if (R.energie2) {
+      var E2 = R.energie2, conso = function (c) { return eRetiree(c) + eAction(c); };
+      add('ee:ratio', 'production', 'Production d’énergie donnée pour 1 énergie consommée', null, E2.ratio, { sur: 'y:energy', unite: 'ratio', quotient: true, moyenne: eDonnee, den: conso, compte: function (c) { return conso(c) > 0; },
+        note: 'Production d’énergie donnée par les cartes, divisée par ce qu’elles consomment : production d’énergie retirée à soi, plus énergies dépensées par les actions (une utilisation par génération). Une dépense unique en jouant la carte et une dépense libre « X énergies » ne comptent pas.' });
+      add('ee:retiree', 'production', 'dont donnée pour 1 production retirée', null, E2.retiree, { plein: 'Production d’énergie donnée pour 1 production d’énergie retirée', sur: 'y:energy', unite: 'ratio', quotient: true, role: 'discret', moyenne: eDonnee, den: eRetiree, compte: function (c) { return eRetiree(c) > 0; }, note: 'Pour information : ne pèse pas dans la note.' });
+      add('ee:action', 'production', 'dont donnée pour 1 énergie dépensée par une action', null, E2.action, { plein: 'Production d’énergie donnée pour 1 énergie dépensée par une action', sur: 'y:energy', unite: 'ratio', quotient: true, role: 'discret', moyenne: eDonnee, den: eAction, compte: function (c) { return eAction(c) > 0; }, note: 'Pour information : ne pèse pas dans la note.' });
+    }
+    // Point 768 : chaque badge tient-il son rôle ? Part des cartes du badge qui font ce que ce badge fait dans le jeu officiel.
+    if (R.roles) ROLES.forEach(function (r) {
+      if (r[0] === 'venus' && !venus) return;
+      var a = function (c) { return (c.tags || []).indexOf(r[0]) >= 0; };
+      add('rb:' + r[0], 'role', r[1], function (c) { return un(a(c) && r[3](c)); }, R.roles[r[0]], { compte: a, parmi: r[1], role2: r[2], horsRole: function (c) { return a(c) && !r[3](c); },
+        note: 'Cartes ' + r[1] + ' qui ' + r[2] + '. Seul l’écart de toute la série compte : une carte isolée hors de ce rôle n’est pas une erreur.' });
+    });
+    // Point 776 : les événements du jeu officiel viennent souvent de l'espace (astéroïdes, comètes). Terre et « aucun autre badge » : pour information.
+    if (R.evenements) {
+      var ev = function (c) { return COUL[c.kind] === 'rouge'; }, autres = function (c) { return (c.tags || []).filter(function (t) { return t !== 'event' && t !== 'wild'; }); };
+      add('es:espace', 'couleur', 'Événements avec un badge Espace', function (c) { return un(ev(c) && autres(c).indexOf('space') >= 0); }, R.evenements.espace, { sur: 'k:rouge', compte: ev, parmi: 'rouges', note: 'Part des cartes rouges qui portent le badge Espace.' });
+      add('es:terre', 'couleur', 'dont événements avec un badge Terre', function (c) { return un(ev(c) && autres(c).indexOf('earth') >= 0); }, R.evenements.terre, { plein: 'Événements avec un badge Terre', sur: 'k:rouge', compte: ev, parmi: 'rouges', role: 'discret', note: 'Pour information : ne pèse pas dans la note.' });
+      add('es:seul', 'couleur', 'dont événements sans autre badge', function (c) { return un(ev(c) && !autres(c).length); }, R.evenements.seul, { plein: 'Événements sans autre badge', sur: 'k:rouge', compte: ev, parmi: 'rouges', role: 'discret', note: 'Pour information : ne pèse pas dans la note.' });
+    }
     add('i:tous', 'gain', 'Ressources gagnées tout de suite', function (c) { return un(c.gains && c.gains.length); }, R.gains.total, { avance: true });
     RES.forEach(function (r) { add('i:' + r[0], 'gain', 'dont ' + r[1], function (c) { return un(c.gains && c.gains.indexOf(r[0]) >= 0); }, R.gains.types[r[0]], { sous: true, mere: 'i:tous', avance: true }); });
     // 388, 389 et 392 : pioche.
@@ -259,19 +300,21 @@
     var D = definitions(R, o); if (R.branchees && !R.combos) { var tout = melanges(R.branchees).pop(); D.forEach(function (d) { reunir(d, R, tout); }); }
     var F = R.combos ? bornes(R, o) : null, qui = {}; D.forEach(function (d) { qui[d.id] = d; });
     return D.filter(function (d) { return !(o && o.simple && d.avance); }).map(function (d) {
-      var B = d.moyenne ? P.filter(function (c) { return d.compte(c) && !horsDe(c, d.id); }) : d.compte ? P.filter(d.compte) : P, N = B.length, s = 0, mere = !!d.mere && ignoree(qui[d.mere], o), fixe = d.refDe ? d.refDe(B) : d.ref, f = (!d.refDe && F && F[d.id]) || [fixe, fixe], serie, val = d.val && function (c) { return horsDe(c, d.id) ? 0 : d.val(c); }, V = null, m;
+      var B = d.moyenne ? P.filter(function (c) { return d.compte(c) && !horsDe(c, d.id); }) : d.compte ? P.filter(d.compte) : P, N = B.length, s = 0, mere = !!d.mere && ignoree(qui[d.mere], o), fixe = d.refDe ? d.refDe(B) : d.ref, f = (!d.refDe && F && F[d.id]) || [fixe, fixe], serie, _rb = d.role2 ? (f = [f[0], 100]) : 0,   /* 768 : tenir son rôle plus souvent que l'officiel n'est jamais un écart */ val = d.val && function (c) { return horsDe(c, d.id) ? 0 : d.val(c); }, V = null, m;
       if (d.quotient) {
-        var offre = P.filter(function (c) { return aBadgeSci(c) && !horsDe(c, d.id); }); s = offre.length; serie = N ? s / N : 0;
-        val = function (c) { return un(!horsDe(c, d.id) && (serie > borner(serie, f[0], f[1]) ? aBadgeSci(c) : c.reqSci)); };   // cartes montrées : le côté en trop
+        // 770 : un quotient général = somme de d.moyenne(carte) divisée par la somme de d.den(carte) (sans d.den : par le nombre de cartes comptées).
+        s = 0; P.forEach(function (c) { if (!horsDe(c, d.id)) s += d.moyenne(c); }); if (d.den) { N = 0; B.forEach(function (c) { N += d.den(c); }); }
+        serie = N ? s / N : s ? Math.max(f[1], 1) * 3 : 0;   // rien de consommé : très au-dessus
+        val = function (c) { return un(!horsDe(c, d.id) && (serie > borner(serie, f[0], f[1]) ? d.moyenne(c) > 0 : d.compte(c))); };   // cartes montrées : le côté en trop
       } else if (d.moyenne) {
         V = B.map(d.moyenne).sort(function (a, b) { return a - b; }); s = N; serie = d.med ? mediane(V) : moyenne(V);
         // Cartes montrées par un clic : hors du vert, celles qui tirent du mauvais côté.
         var ref = borner(serie, f[0], f[1]), hors = N && verdict(serie, ref, o && o.tol, nTol(d, N)) !== 'ok' ? (serie > ref ? 1 : -1) : 0; val = function (c) { return un(d.compte(c) && !horsDe(c, d.id) && (!hors || (d.moyenne(c) - ref) * hors > 0)); };
       } else { B.forEach(function (c) { s += val(c); }); serie = N ? s * 100 / N : 0; }
       m = { id: d.id, bloc: d.bloc, nom: d.nom, court: d.court || '', plein: d.plein || '', unite: d.unite, role: d.role, sous: !!d.sous, mere: d.mere || '', sur: d.sur || d.mere || '', parMere: mere, avance: !!d.avance, vide: !!d.vide, note: d.note || '', parmi: d.parmi || '', cnt: s, N: N, serie: serie, ref0: d.ref, dispersion: ecartType(B, d.moyenne || (d.quotient ? null : val)), min: f[0], max: f[1],
-        ignoree: mere || ignoree(d, o), horsNote: !!(o && o.jouees !== undefined && extDe(d.id) && o.jouees.indexOf(extDe(d.id)) < 0), val: val, compte: d.compte || null, moyenne: d.moyenne || null, quotient: !!d.quotient, med: !!d.med, valeurs: V, hors: P.filter(function (c) { return horsDe(c, d.id); }).length };
+        ignoree: mere || ignoree(d, o), horsNote: !!(o && o.jouees !== undefined && extDe(d.id) && o.jouees.indexOf(extDe(d.id)) < 0), val: val, compte: d.compte || null, moyenne: d.moyenne || null, quotient: !!d.quotient, den: d.den || null, role2: d.role2 || '', horsRole: d.horsRole || null, med: !!d.med, valeurs: V, hors: P.filter(function (c) { return horsDe(c, d.id); }).length };
       return situer(m, o && o.tol, nTol(m));
-    }).filter(function (m) { return m.moyenne || m.parmi ? m.N : !m.vide || m.cnt || m.max; });
+    }).filter(function (m) { return m.den ? m.N || m.cnt : m.moyenne || m.parmi ? m.N : !m.vide || m.cnt || m.max; });
   }
   function ecartType(B, val) { if (!val || B.length < 2) return 0; var s = 0, s2 = 0; B.forEach(function (c) { var v = Number(val(c)) || 0; s += v; s2 += v * v; }); return Math.sqrt(Math.max(0, s2 / B.length - Math.pow(s / B.length, 2))); }
   function moyenne(V) { return V.length ? V.reduce(function (a, v) { return a + v; }, 0) / V.length : 0; }
@@ -342,6 +385,9 @@
     if (m.ignoree || m.verdict === 'ok') return '';
     var g = m.id.split(':')[0], k = m.id.split(':')[1], trop = m.serie > m.ref, n = trop ? enTrop(m) : manque(m), sur = pl(n, 'carte');
     if (m.id === 'rs:offre') return (trop ? 'Ajouter un prérequis Science à ' : 'Ajouter un badge Science à ') + pl(offreN(m), 'carte');
+    if (g === 'ee') return trop ? 'Faire consommer ' + offreN(m) + ' énergie' + (offreN(m) > 1 ? 's' : '') + ' de plus (production d’énergie baissée, ou action qui dépense de l’énergie)' : 'Ajouter ' + offreN(m) + ' de production d’énergie';
+    if (g === 'rb') return trop ? 'Rien à faire : ce badge tient son rôle plus souvent que dans le jeu officiel' : 'Donner ce rôle à ' + sur + ' ' + m.nom + ' (cartes qui ' + m.role2 + '), ou retirer ce badge de cartes qui ne le tiennent pas';
+    if (m.id === 'es:espace') return trop ? 'Retirer le badge Espace de ' + sur + ' rouge' + (n > 1 ? 's' : '') : 'Ajouter le badge Espace à ' + sur + ' rouge' + (n > 1 ? 's' : '');
     if (m.id === 'rs:moy') return (trop ? 'Baisser' : 'Monter') + ' de 1 le prérequis Science de ' + pl(moyN(m), 'carte');
     if (m.id === 'b:wild') return trop ? 'Retirer ce badge de ' + sur : 'Ajouter ce badge à ' + pl(ajout(m), 'carte');
     if (m.moyenne) return actionMoyenne(m, trop);
@@ -426,6 +472,7 @@
     if (g === 'i' && k !== 'pioche') return k === 'tous' ? 'sans gain de ressources' : 'sans gain ' + de(m.nom.replace(/^dont /, ''));
     if (m.id === 'h:action') return 'à action qui ne font pas piocher';
     if (g === 'hb') return m.parmi + ' qui ne font pas piocher';
+    if (g === 'rb') return m.parmi + ' hors de ce rôle'; if (g === 'es') return 'rouges sans ce badge'; if (g === 'ee') return 'sans énergie';
     if (g === 'h' || g === 'i') return 'qui ne font pas piocher';
     if (g === 'o') return k === 'action' ? 'sans action' : 'qui ne posent pas de ressources';
     if (g === 'co') return { flotte: 'sans Flotte marchande', commerce: 'sans commerce gratuit', colonie: 'qui ne placent pas de colonie' }[k];
@@ -451,9 +498,9 @@
 
   // ---------- Solutions (points 346, 347, 350 à 352) ----------
   function crans1(x) { return fr1(x) + (Math.abs(x) >= 2 ? ' crans' : ' cran'); }
-  function valeurFr(m, x) { return m.unite === 'cran' ? crans1(x * m.N / 100) : m.unite === 'pv' ? String(Math.round(x) / 100).replace('.', ',') + ' PV par carte' : m.unite === 'res' ? fr1(x * m.N / 100) : m.unite === 'prod' || m.unite === 'carte' ? String(Math.round(x) / 100).replace('.', ',') + ' par carte' : m.unite === 'mc' ? fr1(x) + ' M€' : m.unite === 'badge' ? fr1(x) + (Math.abs(x) >= 2 ? ' badges' : ' badge') : fr1(x) + ' %'; }
+  function valeurFr(m, x) { if (m.unite === 'ratio') return fr1(x) + ' pour 1'; return m.unite === 'cran' ? crans1(x * m.N / 100) : m.unite === 'pv' ? String(Math.round(x) / 100).replace('.', ',') + ' PV par carte' : m.unite === 'res' ? fr1(x * m.N / 100) : m.unite === 'prod' || m.unite === 'carte' ? String(Math.round(x) / 100).replace('.', ',') + ' par carte' : m.unite === 'mc' ? fr1(x) + ' M€' : m.unite === 'badge' ? fr1(x) + (Math.abs(x) >= 2 ? ' badges' : ' badge') : fr1(x) + ' %'; }
   // Chiffre officiel d'une statistique : « 54 % », ou « 24 à 32 % » si c'est une fourchette.
-  function officiel(m) { var a = valeurFr(m, m.min), b = valeurFr(m, m.max); return a === b ? a : a.replace(/ (%|M€|badges?|crans?|PV par carte|par carte)$/, '') + ' à ' + b; }
+  function officiel(m) { var a = valeurFr(m, m.min), b = valeurFr(m, m.max); return a === b ? a : a.replace(/ (%|M€|badges?|crans?|PV par carte|par carte|pour 1)$/, '') + ' à ' + b; }
   function solutions(P, R, o) {
     var M = mesures(P, R, o), m = parId(M), out = [], touchees = new Map();
     function suivie(id) { var x = m[id]; return x && !x.ignoree && x.verdict !== 'ok' ? x : null; }
@@ -935,7 +982,7 @@
   }
   // Effet d'une carte de plus sur une statistique : { gain, corrige }, { interdit, leger, perte } ou null (rien). leger : du vert à l'orange.
   function effetDe(m, c, tol) {
-    var compte = !m.compte || m.compte(c), apport, serie, N = m.N + un(compte), t, ref;
+    var compte = !m.compte || m.compte(c), apport, serie, N = m.N + (m.den ? m.den(c) : un(compte)), t, ref;
     if (m.quotient) {
       if (!compte && !m.moyenne(c)) return null;
       serie = N ? (m.cnt + m.moyenne(c)) / N : 0; apport = true; ref = borner(serie, m.min, m.max); t = tolerance(ref, tol, nTol(m, N));
@@ -1071,7 +1118,7 @@
     if (id === 'b:jovian' || id === 'v:jovien') return 'jovien';
     if (g === 'p') return { production: 'economie', ressources: 'economie', pv: 'pv' }[id.slice(2)] || 'reste';
     if (id === 'o:pv') return 'pv'; if (id === 'i:pioche') return 'pioche';
-    return { k: 'couleurs', b: 'badges', n: 'badges', g: 'globaux', c: 'couts', a: 'couts', cb: 'couts', y: 'economie', i: 'economie', h: 'pioche', hb: 'pioche', x: 'attaques', q: 'attaques', r: 'prerequis', m: 'prerequis', rs: 'prerequis', pv: 'pv', v: 'pv' }[g] || 'reste';
+    return { k: 'couleurs', b: 'badges', n: 'badges', g: 'globaux', c: 'couts', a: 'couts', cb: 'couts', y: 'economie', i: 'economie', h: 'pioche', hb: 'pioche', ee: 'economie', rb: 'badges', es: 'couleurs', x: 'attaques', q: 'attaques', r: 'prerequis', m: 'prerequis', rs: 'prerequis', pv: 'pv', v: 'pv' }[g] || 'reste';
   }
   // Importance d'une statistique dans sa famille : un petit badge ou un détail pèse moins qu'une grande part du jeu.
   function importance(m) {
@@ -1092,7 +1139,7 @@
     return 100 * Math.max(m.dispersion || 0, Math.sqrt(2 * Math.abs(m.ref) / 100)) / Math.sqrt(n);
   }
   // Écart relatif (0,5 = moitié de trop ou moitié en moins). Plancher : une part minuscule du jeu officiel ne donne pas un écart énorme pour une carte.
-  var PLANCHER = { '%': 5, cran: 5, res: 20, pv: 30, prod: 25, carte: 10, mc: 1, badge: 0.5 };
+  var PLANCHER = { '%': 5, cran: 5, res: 20, pv: 30, prod: 25, carte: 10, mc: 1, badge: 0.5, ratio: 0.5 };
   function relatif(m) { return Math.abs(m.ecart) / Math.max(Math.abs(m.ref), PLANCHER[m.unite] || 1) * (m.unite === 'mc' ? 2 : 1); }   // des M€ : une moyenne bouge deux fois moins
   // horsNote : extension pas jouée, mais ses cartes ou un Excel donnent la ligne.
   function compteNote(m) { return !m.ignoree && !m.acceptee && !m.horsNote; }

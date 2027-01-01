@@ -333,6 +333,9 @@
       return garderImages(cal.slice(1)).then(function (images) {
         if (id !== courant || ecritureSuspendue() || !O.tient(id)) return;
         var num = window.TMNum ? TMNum.etat() : {}, t = {};
+        // Point 778 : série et numéro de la fiche = ceux écrits dans la carte qu'on enregistre (sa tête), pas ceux de l'éditeur
+        // à cet instant : entre la demande d'enregistrement et l'écriture, une autre carte a pu commencer à s'ouvrir.
+        try { var vu = resume(json); if (cal[0] && cal[0]._jz) num = { serie: vu.num.serie, num: vu.num.num, numLettre: vu.num.numLettre }; } catch (e) { console.warn('[TM]', e); }
         try { t = E().cardTexts(); } catch (e) { console.warn(e); }
         var rec = ancienne || { id: id, cree: maintenant() };
         coche(rec, json, images);

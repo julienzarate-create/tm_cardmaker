@@ -552,7 +552,8 @@ function grouperGains(rangees) {
   function nu(l) { return JSON.stringify(l.map(function (it) { var o = {}; Object.keys(it).sort().forEach(function (c) { if (c !== 'box' && c !== 'boite') o[c] = it[c]; }); return o; })); }
   var out = [];
   rangees.forEach(function (r) {
-    var p = out[out.length - 1], a = p && p.zone === r.zone ? coupe(p) : null, b = a && coupe(r);
+    // Point 774 : jamais dans la zone d'effet d'une carte bleue : « titane : +1 M€ » et « acier : +1 M€ » restent deux rangées, comme imprimé.
+    var p = out[out.length - 1], a = p && p.zone === r.zone && r.zone !== 'effect' ? coupe(p) : null, b = a && coupe(r);
     if (b && a.s.value === b.s.value && nu(a.d) === nu(b.d) && nu(a.g) !== nu(b.g)) {
       p.items = a.g.concat([{ type: 'symbol', icon: '', value: '/', otherPlayer: false, marker: '', production: false, yellowOutline: false }], b.g, [a.s], a.d);
       if (b.g[0].box && a.g[0].box) p.boxes = (p.boxes || []).concat(r.items.map(function (it) { return it.box; }).filter(Boolean));   // la rangée reste centrée entre les deux lignes d'origine

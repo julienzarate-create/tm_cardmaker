@@ -836,7 +836,9 @@ function arrangeProd(box) {
       }
       function tail(a, per, tg) {
         if (!per.length && tg.length && prodSign(tg[0])) a.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
-        a.push({ k: "slash", w: H * SLASH_AR });
+        // Point 774 : badge seul dans la boîte, lu tel quel sur une carte (« Main-d'œuvre robotique ») : pas de « / » devant lui
+        // (champ facultatif `_sm.seul`, posé par l'import ; dès qu'une ressource le rejoint, le « / » revient).
+        if (!(!per.length && tg.length && tg.every(function (l) { return l._sm && l._sm.seul; }))) a.push({ k: "slash", w: H * SLASH_AR });
         tg.forEach(function (l) { if (l._sm) l._sm.ov = true; a.push(item(l, box._prodAncien ? (src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? PROD_TILE_IN : 0.92) : prodHF(l, 0.92, inReq))); });
       }
       var fixedAll = pg.fixed.concat(ors).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });

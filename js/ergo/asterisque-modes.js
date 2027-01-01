@@ -574,6 +574,7 @@ E.layoutTopRows = function () {
         // Point 225 (habillage 18) : « OU » à 100 % de sa taille officielle (46 pour une ressource de 92 ; avant 0,45 × H = 90 %).
         else if (isOrL(l)) { l.height = Math.round(H * 46 / 92); l.width = Math.round(l.height * natRatio(l)); }
         else if (isEgalG(l)) { l.height = Math.max(6, Math.round(30 * H / 92)); l.width = Math.max(4, Math.round(46 * H / 92)); }   // point 286
+        else if (isLien2(l)) { l.height = Math.max(6, Math.round(55 * H / 92)); l.width = Math.max(4, Math.round((src(l) === "arrow" ? 116 : 11) * H / 92)); }   // point 772
         else if (isBarG(l)) { l.height = Math.round(H); l.width = Math.max(4, Math.round(l.height * SLASH_AR)); }
         else if (cat(l) === "tiles") { ensureSm(l); l.height = vertUnit(l, topTileH(l, H)); l.width = smartWidth(l); }
         // Session 7, point 222 : chaque icône garde ses proportions officielles par rapport à une ressource

@@ -72,8 +72,9 @@
       var txt = window.TMReco ? TMReco.lireBloc(u8) : null;
       return dataUrl(f).then(function (src) {
         return image(src).then(function (im) {
-          if (estRaw(im)) return { genre: 'raw', src: src, im: im };
-          if (txt) { try { return { genre: 'site', couches: JSON.parse(txt), src: src, im: im }; } catch (e) { console.warn('[TM]', e); } }
+          // Point 773 : la tête du fichier ({ _jz, serie, num }) est lue tout de suite, pour que la carte garde son numéro.
+          if (estRaw(im)) return (window.TMComparaison ? TMComparaison.lireRaw(f).then(function (cal) { return cal && cal[0] && cal[0]._jz ? cal[0] : null; }, function () { return null; }) : Promise.resolve(null)).then(function (tete) { return { genre: 'raw', src: src, im: im, tete: tete }; });
+          if (txt) { try { var cs = JSON.parse(txt); return { genre: 'site', couches: cs, src: src, im: im, tete: cs && cs[0] && cs[0]._jz ? cs[0] : null }; } catch (e) { console.warn('[TM]', e); } }
           return { genre: 'image', src: src, im: im };
         });
       });
@@ -135,7 +136,7 @@
         return p.then(function () {
           majPanneau('Préparation des fichiers… ' + (k + 1) + ' sur ' + lot.items.length, k / lot.items.length);
           return classer(it.f).then(function (r) {
-            it.genre = r.genre; it.src = r.src; it.im = r.im; it.couches = r.couches;
+            it.genre = r.genre; it.src = r.src; it.im = r.im; it.couches = r.couches; it.tete = r.tete || null;
             it.vignette = petite(r.im, 170, 0.75);
           }, function (e) { it.etat = 'erreur'; it.err = e.message; });
         });
@@ -145,7 +146,21 @@
       var prec = 0;
       // Point 115 (habillage 7) : « Ajouter une carte » (bouton ou glisser-déposer sur la bande) : la carte va en BOUT de
       // série, numéro = plus grand numéro de la série + 1 (comme « Dupliquer »), quel que soit le nom du fichier.
-      if (opts.aLaSuite && code) lot.items.forEach(function (it) { if (it.etat !== 'erreur') it.num = ++maxNum; });
+      // Point 773 (remplace le 115 pour les fichiers du site) : un RAW (ou une image exportée par le site) qui contient un numéro le
+      // GARDE, s'il est libre dans la série. Numéro lu dans le fichier (sa tête), nom du fichier en secours. Numéro déjà pris,
+      // ou carte sans numéro : au bout de la série, comme avant. Rien n'est écrasé.
+      if (opts.aLaSuite && code) {
+        var pris = {};
+        lot.items.forEach(function (it) {
+          if (it.etat === 'erreur' || (it.genre !== 'raw' && it.genre !== 'site')) return;
+          var n = it.tete && typeof it.tete.num === 'number' ? it.tete.num : null, d = n === null && window.TMNum ? TMNum.depuisNom(it.nom) : null;
+          if (n === null && d) n = d.num;
+          if (typeof n !== 'number' || !isFinite(n) || n < 1 || n !== Math.floor(n) || existants[n] || pris[n]) return;
+          pris[n] = 1; it.num = n; it.numGarde = true;
+        });
+        Object.keys(pris).forEach(function (n) { if (+n > maxNum) maxNum = +n; });
+        lot.items.forEach(function (it) { if (it.etat !== 'erreur' && !it.numGarde) it.num = ++maxNum; });
+      }
       else lot.items.forEach(function (it) {
         var n = numeroDe(it.nom, code && code.length === 1 ? code : '');
         if (n === null && code) n = prec + 1;
@@ -276,6 +291,9 @@
     return new Promise(function (ok) { var t0 = performance.now(); (function b() { if (cond() || performance.now() - t0 > (max || 6000)) ok(); else setTimeout(b, 40); })(); });
   }
   // Point 688 : une carte à construire l'est par un seul onglet ; elle est relue une fois réservée (l'autre vient peut-être de la finir).
+  var _dblDit = '';
+  var _ratees = {};   // point 778 : cartes en attente dont l'ouverture a échoué (2 échecs : plus ouverte toute seule, seulement au clic)
+  function ouvrable(c) { return (_ratees[c.id] || 0) < 2; }
   function construire(id) {
     return C().lire(id).then(function (rec) {
       if (!rec || !rec.attente) return rec;
@@ -309,6 +327,10 @@
         });
       }
       return fait.then(function () {
+        // Point 778 : la carte n'a pas pu être ouverte (fichier illisible, autre carte ouverte entre-temps) : on ne touche à RIEN.
+        // Avant, son numéro et sa fiche étaient quand même écrits… sur la carte restée à l'écran (026 devenait 027).
+        if (C().courante() !== id) { C().preparer(null); _ratees[id] = (_ratees[id] || 0) + 1; throw new Error('le fichier n’a pas pu être lu' + (_ratees[id] < 2 ? ' (nouvel essai dans un instant)' : '')); }
+        delete _ratees[id];
         // Série et numéro repris du nom du fichier (sinon ceux du fichier du site).
         if (window.TMNum && rec.serie && typeof rec.num === 'number') { TMNum.depuisSauvegarde({ serie: rec.serie, num: rec.num, numLettre: rec.numLettre !== undefined ? rec.numLettre : TMNum.tete().numLettre }); TMNum.reserve(); }   // point 709 : la lettre d'un RAW reste
         // Point 168 : « Hors série » : la carte ne garde pas la série qui était ouverte (un RAW de cette série compris).
@@ -509,6 +531,20 @@
     while (i < l.length) { var j = i; while (j + 1 < l.length && l[j + 1] === l[j] + 1) j++; out.push(j > i + 1 ? l[i] + ' à ' + l[j] : j === i + 1 ? l[i] + ', ' + l[j] : String(l[i])); i = j + 1; }
     return out.length > 1 ? out.slice(0, -1).join(', ') + ' et ' + out[out.length - 1] : out[0];
   }
+  // Point 778 : deux cartes de la série avec le même numéro (« Attention : les cartes « A » et « B » ont toutes les deux le n° 27 »).
+  function memesNumeros(liste) {
+    var par = {}, out = [];
+    liste.forEach(function (c) { if (typeof c.num === 'number' && c.num > 0) (par[c.num] = par[c.num] || []).push(c); });
+    Object.keys(par).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) { if (par[n].length > 1) out.push({ num: n, cartes: par[n] }); });
+    return out;
+  }
+  function memesNumerosTexte(liste) {
+    var d = memesNumeros(liste); if (!d.length) return '';
+    return d.slice(0, 4).map(function (x) {
+      var noms = x.cartes.map(function (c) { return '« ' + (c.titre || 'sans titre') + ' »'; });
+      return 'Attention : ' + noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] + ' ont le même n° ' + x.num;
+    }).join(' ; ') + (d.length > 4 ? ' ; et ' + (d.length - 4) + ' autre' + (d.length > 5 ? 's' : '') + ' numéro' + (d.length > 5 ? 's' : '') + ' en double' : '') + '. Change le numéro de l’une d’elles (champ « Numéro de la carte » du menu Fichier).';
+  }
   function trousTexte(liste) {
     var t = trous(liste); if (!t.length) return '';
     return t.length === 1 ? 'Attention : la carte n° ' + t[0] + ' n’existe pas' : 'Attention : les cartes n° ' + plages(t) + ' n’existent pas';
@@ -700,7 +736,7 @@
     if (lot && !lot.fini) return Promise.resolve(0);   // la lecture en cours construit elle-même ses cartes
     var retour = null, histo = null, faites = 0;
     _ouvr = TMOnglets.unSeul('ouverture', function () { return cartesDeLaSerie(codeS).then(function (l) {
-      var att = l.filter(function (c) { return c.attente && !(saufOptim && c.aOptimiser); });
+      var att = l.filter(function (c) { return c.attente && !(saufOptim && c.aOptimiser) && ouvrable(c); });
       if (!att.length) return;
       var s = $('start-screen'), surAccueil = !!(s && s.style.display !== 'none');
       retour = C().courante();
@@ -734,7 +770,7 @@
   // Toutes les ~1,5 s : une carte en attente dans la série en cours, et personne n'a touché à rien depuis 4 secondes.
   function ouvertureAuto() {
     if (_ouvr || enLot() || (lot && !lot.fini) || !vue.serie) return;
-    if (!vue.cartes || !vue.cartes.some(function (c) { return c.attente && !c.aOptimiser; })) return;
+    if (!vue.cartes || !vue.cartes.some(function (c) { return c.attente && !c.aOptimiser && ouvrable(c); })) return;
     if (performance.now() - _derniereAction < 4000) return;
     if (document.querySelector('.overlay:not(.hidden)')) return;
     if (window.TMErgo && TMErgo.texteEnEdition && TMErgo.texteEnEdition()) return;
@@ -932,7 +968,11 @@
     if (nl) nl.style.display = vue.serie ? '' : 'none';
     if (ni && document.activeElement !== ni) ni.value = vue.serie ? (vue.serie.nom || '') : '';
     var tr = $('serie-trous');
-    if (tr) { var t = vue.serie ? trousTexte(vue.cartes) : ''; tr.textContent = t; tr.style.display = t ? '' : 'none'; }
+    var dbl = vue.serie ? memesNumerosTexte(vue.cartes) : '';
+    if (tr) { var t = vue.serie ? [trousTexte(vue.cartes), dbl].filter(Boolean).join('. ') : ''; tr.textContent = t; tr.style.display = t ? '' : 'none'; }
+    // Point 778 : dit une fois, en bas de l'écran, dès qu'un numéro en double apparaît (le rappel reste dans le menu Fichier).
+    if (dbl && dbl !== _dblDit && !enLot() && !_ouvr) toast(dbl);
+    if (!enLot() && !_ouvr) _dblDit = dbl;
   }
 
   // ---------- Point 87 : « Appliquer à toutes les cartes de la série » (icônes d'extension) ----------
@@ -1210,6 +1250,6 @@
   window.TMSeries = { prochaine: prochaine, importerFichiers: importerFichiers, importerDepuisMenu: importerDepuisMenu, ouvrir: ouvrirFenetre, enLot: enLot, construire: construire, convertirInconnues: convertirInconnues,
     numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande, ouvertureEnCours: function () { return !!_ouvr || _enLot > 0; },
     enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie,
-    ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, filtrer: filtrer, trous: trous,
+    ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, filtrer: filtrer, trous: trous, memesNumeros: memesNumeros,
     ouvrirDepuisBilan: ouvrirDepuisBilan, ajouterUneCarte: ajouterUneCarte, serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); } };
 })();

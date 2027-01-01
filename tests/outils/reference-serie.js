@@ -119,6 +119,8 @@ const MAIN = {
   'Promo|weatherballoons': (c) => { c.action = c.f.moteur = true; c.pose = ['res_floater']; }, 'Promo|projectinspection': (c) => { c.action = false; }, 'Promo|interplanetarytrade': (c) => { c.prod = ['megacredits']; c.f.production = true; },
   'Promo|energymarket': (c) => { c.action = c.f.moteur = true; }, 'Promo|asteroidrights': (c) => { c.action = c.f.moteur = true; }, 'Prélude 2|unexpectedapplication': (c) => { c.j.venus = 1; c.crans = 1; }
 };
+// Point 770 : énergies dépensées par l'ACTION d'une carte, pour une utilisation (dépense libre « X énergies » non comptée : Power Infrastructure, Hi-Tech Lab).
+const ENERGIE_ACTION = { martianrails: 1, ironworks: 4, steelworks: 4, oreprocessor: 4, developmentcenter: 1, physicscomplex: 6, watersplittingplant: 3, bioprintingfacility: 2 };
 const NOUVELLES = ['Turmoil', 'Prélude 2', 'Promo'];
 function features(r) { const c = lire(r), m = MAIN[cleCarte(r.extension, r['nom EN'])]; if (NOUVELLES.indexOf(r.extension) >= 0) c.pioche = !!(c.pi.jeu || c.pi.action || c.pi.effet); if (m) m(c); return c; }
 // Point 708 : « Ajoutez 2 microbes à une AUTRE carte » compte aussi (Azote importé, Astéroïde d'ammoniac…), comme sur une carte du site : la liste des éléments ne le disait pas.
@@ -181,7 +183,7 @@ function lire(r) {
     prod: ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'].filter((k) => x.indexOf('prod_' + k) >= 0),
     pioche: pioche0, action: x.indexOf('eng_action') >= 0,
     pose: pose0, prodAutres: /decrease any [^.]*production|-\d any [^.]*production|and any [^.]*production/i.test(String(r['effet EN'] || '')),
-    speciale: x.indexOf('special_tile') >= 0, pvFixe, net: prodNette(r), pi: PIOCHE[cle(r['nom EN'])] || {} };
+    speciale: x.indexOf('special_tile') >= 0, pvFixe, net: prodNette(r), pi: PIOCHE[cle(r['nom EN'])] || {}, eAct: ENERGIE_ACTION[cle(r['nom EN'])] || 0 };
 }
 // Points 391, 393 et 396 : coût moyen par badge et production nette par carte : TOUTES les boîtes de référence de Julien, sans « Ère des corporations »,
 // quelle que soit la référence choisie dans la fenêtre (peu de cartes par badge dans une seule boîte).
@@ -209,6 +211,16 @@ function boites(L) {
   o.energie = { donnee: m3(L.reduce((s, c) => s + Math.max(0, c.net.energy || 0), 0) / n), consommee: m3(L.reduce((s, c) => s + Math.max(0, -(c.net.energy || 0)), 0) / n) };
   return o;
 }
+// Point 768 : rôle de chaque badge (MÊMES définitions que ROLES dans js/serie-conseils.js, sur les mêmes cases). Terre, Construction et Espace
+// n'ont pas de rôle net dans le jeu officiel : ils ne sont pas jugés.
+const ROLES = {
+  jovian: (c) => c.pvFixe > 0 || !!c.pvPar, city: (c) => c.j.ville > 0, animal: (c) => c.pose.indexOf('res_animal') >= 0,
+  power: (c) => c.prod.indexOf('energy') >= 0 || c.net.energy > 0,
+  plant: (c) => c.prod.indexOf('plants') >= 0 || c.net.plants > 0 || !!c.j.gains.plants || c.j.foret > 0,
+  science: (c) => !!c.pioche || c.reqSci > 0 || !!c.f.moteur,
+  venus: (c) => c.j.venus > 0 || ['res_floater', 'res_microbe', 'res_animal'].some((k) => c.pose.indexOf(k) >= 0),
+  microbe: (c) => c.pose.indexOf('res_microbe') >= 0 || c.prod.indexOf('plants') >= 0 || c.net.plants > 0
+};
 function calculer(L, avecT) {
   const n = L.length;
   const couts = L.map((c) => c.cout);
@@ -245,6 +257,12 @@ function calculer(L, avecT) {
   const avecCo = L.some((c) => c.co.colonie); o.colonies = {}; ['flotte', 'commerce', 'colonie'].forEach((k) => { o.colonies[k] = avecCo ? pc(cnt((c) => c.co[k]), n) : null; });
   // Point 708 : null sans l'extension Turmoil (Prélude 2 a quelques prérequis de parti : seuls, ils ne disent rien d'une partie avec Turmoil).
   o.turmoil = {}; ['parti', 'action'].forEach((k) => { o.turmoil[k] = avecT ? pc(cnt((c) => c.tu[k]), n) : null; }); o.pvJovien = pc(cnt((c) => c.pvJov), n);
+  // Points 768, 770 et 776.
+  o.roles = {}; Object.keys(ROLES).forEach((b) => { o.roles[b] = pcOu(cnt((c) => c.tags.indexOf(b) >= 0 && ROLES[b](c)), cnt((c) => c.tags.indexOf(b) >= 0)); });
+  const EV = L.filter((c) => c.couleur === 'rouge'), evn = (fn) => pcOu(EV.filter(fn).length, EV.length);
+  o.evenements = { espace: evn((c) => c.tags.indexOf('space') >= 0), terre: evn((c) => c.tags.indexOf('earth') >= 0), seul: evn((c) => c.tags.filter((t) => t !== 'event').length === 0) };
+  const eDon = L.reduce((s, c) => s + Math.max(0, c.net.energy || 0), 0), eRet = L.reduce((s, c) => s + Math.max(0, -(c.net.energy || 0)), 0), eAct = L.reduce((s, c) => s + (c.eAct || 0), 0), q2 = (a, b) => (b ? Math.round(a * 100 / b) / 100 : null);
+  o.energie2 = { ratio: q2(eDon, eRet + eAct), retiree: q2(eDon, eRet), action: q2(eDon, eAct), consommee: eRet + eAct, depensee: eAct, baissee: eRet };
   function reqD(est) { const L1 = ['temperature', 'oxygene', 'ocean', 'venus', 'badge'], o = { par: {}, moment: {} }; L1.forEach((t) => { o.par[t] = pc(cnt((c) => est(c) && c.reqPar === t), n); }); ['debut', 'milieu', 'fin'].forEach((t) => { o.moment[t] = pc(cnt((c) => est(c) && c.reqMoment === t), n); }); return o; }
   function r3(v) { return Math.round(v * 1000) / 1000; }
   function par(k, l) { return r3(l.reduce((s, c) => s + c.j[k], 0) / n); }
@@ -288,4 +306,4 @@ Object.keys(out).forEach((k) => console.log(k, out[k].n, JSON.stringify(out[k].c
 if (process.env.LUES) fs.writeFileSync(process.env.LUES, '[\n' + CARTES.map(({ r, c }) => JSON.stringify({ boite: r.extension, origine: r.origine || undefined, titre: r['nom EN'], kind: { vert: 'automated', bleu: 'active', rouge: 'event' }[c.couleur], tags: c.tags, cout: c.cout, f: c.f,
   req: c.req, reqPar: c.reqPar, reqMoment: c.reqMoment, reqSci: c.reqSci, params: { temperature: c.j.temperature, oxygene: c.j.oxygene, ocean: c.j.ocean, venus: c.j.venus }, retire: Object.keys(c.j.retire), retireQ: c.j.retire, retireProd: c.prodAutres,
   prodRes: c.prod, prodNet: c.net, gains: Object.keys(c.j.gains), pioche: !!c.pioche, piocheAction: !!c.pi.action, piocheN: c.pi.jeu || 0, action: !!c.action, pose: c.pose.map((x) => x.replace('res_', '')), pvFixe: c.pvFixe, pvPar: c.pvPar, pvTaux: c.pvPar ? (JSON.parse(r.pvVar).each || 1) / (JSON.parse(r.pvVar).per || 1) : 0, pvK: c.pvK, pvJovien: c.pvJov,
-  ville: c.j.ville > 0, speciale: c.speciale, foret: c.j.foret > 0, flotte: !!c.co.flotte, commerce: !!c.co.commerce, colonie: !!c.co.colonie, parti: !!c.tu.parti, politique: !!c.tu.action, horsBareme: ['carte officielle'], textes: { req: r.req, effet: r['effet FR'] } })).join(',\n') + '\n]\n');
+  ville: c.j.ville > 0, speciale: c.speciale, foret: c.j.foret > 0, energieAction: c.eAct || undefined, flotte: !!c.co.flotte, commerce: !!c.co.commerce, colonie: !!c.co.colonie, parti: !!c.tu.parti, politique: !!c.tu.action, horsBareme: ['carte officielle'], textes: { req: r.req, effet: r['effet FR'] } })).join(',\n') + '\n]\n');

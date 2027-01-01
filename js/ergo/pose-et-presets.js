@@ -48,6 +48,18 @@ function zoneRowPlace(id, layer, z) {
   E.layoutTopRows(); E.refreshTexts(); E.layoutTopRows(); fixDescription();
   return true;
 }
+// Point 786 : taille imprimée officielle d'une icône du corps (ressource 78, carte 1/3 plus haute…), donnée dès la pose,
+// que l'icône soit cliquée ou glissée, aimant allumé ou coupé. Avant, une icône glissée gardait 92 px (118 %).
+function tailleOfficielle(layer) {
+  if (!layer || layer.type !== "block" || layer._pvLibre) return false;
+  var c = cat(layer), s = src(layer);
+  if (!BODY_CATS[c] || c === "tags" || c === "VPs" || c === "requisites") return false;
+  if (c === "misc" && (s === "effect" || s === "corp_tag_holder")) return false;
+  var o = officialSize(layer), f = bodyF(); if (!o) return false;
+  layer._defW = o.w; layer._defH = o.h; layer.height = Math.round(o.h * f);
+  layer.width = canSmart(layer) ? (ensureSm(layer), smartWidth(layer)) : Math.round(o.w * f);
+  return true;
+}
 // ---------- Crochets appelés par l'éditeur ----------
 // Aimant coupé : une icône cliquée dans la barre latérale arrive au milieu de la zone grise (en cascade), sans rien ranger.
 function magnetPlace(id, layer, b) {
@@ -57,6 +69,7 @@ function magnetPlace(id, layer, b) {
   if (!layer.width) layer.width = 92; if (!layer.height) layer.height = 92;
   if (c === "tags") { layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL; }
   if (!layer._defW) { layer._defW = layer.width; layer._defH = layer.height; }
+  tailleOfficielle(layer);   // point 786 : l'aimant coupé ne règle que la PLACE, jamais la taille
   if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer.width = smartWidth(layer); }
   layer._auto = false;
   if (E.dropping) return true;   // glissée depuis la barre latérale : elle reste où on la lâche
@@ -196,7 +209,7 @@ E.afterAddBlockCore = function (id, layer, b) {
   }
   if (layer._pvLibre) return;   // point 120 : icône PV libre, rien d'automatique
   if (c === "VPs") { handleVPChange(true); return; }
-  if (E.dropping) return;   // la position est choisie au moment du dépôt (afterDrop)
+  if (E.dropping) { tailleOfficielle(layer); return; }   // la position est choisie au moment du dépôt (afterDrop) ; la taille, ici (point 786)
   if (c === "tags") {
     var k = tagMode === "top" ? freeTagSlot(id) : -1;
     if (k >= 0) { putTagInSlot(layer, k); return; }
