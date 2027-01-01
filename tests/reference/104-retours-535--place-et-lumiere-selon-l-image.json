@@ -23,7 +23,7 @@
    "modele": "icônes au-dessus du texte"
   },
   "portrait": {
-   "fenetre": 406,
+   "fenetre": 498,
    "image": [
     743,
     1115
@@ -32,7 +32,7 @@
     "c": 6,
     "l": 23
    },
-   "modele": "icônes au-dessus du texte"
+   "modele": "icônes à gauche"
   },
   "sombre": {
    "fenetre": 406,

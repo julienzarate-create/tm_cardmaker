@@ -136,7 +136,7 @@
   }
   function reglerTexte(a, v) {
     var t = texteChoisi(); if (!t) return;
-    if (t.genre === 'prod') { var pr = /^pm-(taille|h|b|c)-(plus|moins)$/.exec(a); if (pr) E.prodRegler(t.l, pr[1], pr[2] === 'plus' ? 1 : -1); else if (a === 'pm-defaut') E.prodRegler(t.l, 'defaut'); champs(t.id); return; }
+    if (t.genre === 'prod') { var pr = /^pm-(taille|h|b|c)-(plus|moins)$/.exec(a); if (pr) E.prodRegler(t.l, pr[1], pr[2] === 'plus' ? 1 : -1); else if (a === 'pm-defaut') E.prodRegler(t.l, 'defaut'); else if (a === 'pm-al-g' || a === 'pm-al-c') E.prodAligner(t.l, a === 'pm-al-c' ? 'c' : 'g'); champs(t.id); return; }
     // Point 607 : position de la ligne d'ambiance, évitement des icônes et des bords de carte, sans ouvrir la colonne des calques.
     var li = /^li-(haut|bas)$/.exec(a), ev = /^ev-(icones|bords)-(plus|moins)$/.exec(a);
     if (li) { var ln = L(roles().line); if (ln) ln.y = Number(ln.y) + (li[1] === 'haut' ? -1 : 1); }
@@ -153,6 +153,7 @@
     else if (a === 'centrer') { if (t.genre === 'titre') E.centrerTitre(t.id); else E.centrerCadre(t.id); }
     else if (ALIGNER[a]) { E.setAlign(t.id, a); var m = el('inputjustify'); if (m) m.value = a; }
     else if (a === 'ligne') E.adapterLigneAmbiance();
+    else if (a === 'regle') { E.texteRegle(t.id, !E.texteRegleOn(t.l)); var pf = el('inputfont'); if (pf) pf.value = t.l.font; }
     else if (a === 'police') choisirPolice(t.l, v);
     else if (a === 'maj' && !E.majTexte(t.id)) { E.toast('Aucune icône de la carte ne donne de phrase pour ce texte : il n’a pas changé.'); return; }
     var d = el('inputdata'); if (a === 'maj' && d) d.value = t.l.data;
@@ -184,6 +185,10 @@
         return '<div class="zr-tx-taille zr-pm"><em title="' + x[3] + '">' + x[1] + '</em>' + bt('pm-' + x[0] + '-moins', '−', aide || (tl ? 'Plus petite' : 'Rapprocher les icônes du bord'), non || x[2] <= (tl ? 30 : 0), false, x[1] + ' : moins') +
           '<span>' + x[2] + ' px</span>' + bt('pm-' + x[0] + '-plus', '+', aide || (tl ? 'Plus grande' : 'Éloigner les icônes du bord'), non || x[2] >= (tl ? 120 : 60), false, x[1] + ' : plus') + '</div>';
       }).join('') + bt('pm-defaut', 'Par défaut', 'Taille normale et marges automatiques', r.defaut);
+      // Point 788 : lignes de la boîte à gauche (d'office) ou centrées, mêmes petites icônes que pour un texte.
+      var al = E.prodAlign(t.l);
+      h += '<div class="zr-tx-align">' + bt('pm-al-g', icoAlign('left'), 'À gauche : les lignes de la boîte commencent au même endroit', r.vide, al === 'g', 'À gauche') +
+        bt('pm-al-c', icoAlign('center'), 'Centré : chaque ligne au milieu de la boîte, avec son signe', r.vide, al === 'c', 'Centré') + '</div>';
       ecrire(b, h); return;
     }
     // Réglages à pas fixe : nom, −, valeur, +.
@@ -195,6 +200,7 @@
     }
     if (g === 'ligne') { ecrire(b, h + ligne()); return; }
     if (g === 'groupe') { ecrire(b, h + bt('centrer', 'Centrer', 'L’ensemble au milieu de la carte. Chaque élément garde sa place dans le groupe, et sa hauteur')); return; }
+    if (g === 'description' && vertical()) h += bt('regle', 'Texte de règle', 'Gros, gras, en majuscules, sans parenthèses et centré, comme sur les cartes officielles sans icône. Un nouveau clic remet la description normale', false, E.texteRegleOn(t.l), 'Texte de règle');   // point 794
     if (g === 'effet' || g === 'description') h += bt('maj', 'Mettre à jour le texte', 'Réécrit seulement ce texte d’après les icônes actuelles. Rien d’autre ne change');
     if (g === 'titre' || g === 'ambiance' || libre) {
       var n = tailles(t), reduit = n.v < n.r - 0.05, force = g === 'titre' && !!t.l._tailleForcee, bute = g === 'titre' ? n.v >= TITRE_MAX : reduit;

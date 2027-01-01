@@ -294,6 +294,8 @@ function drawProject() {
   if (window.TMSerie && TMSerie.dessinerPrixCible && !window.TM_CLEAN) { try { TMSerie.dessinerPrixCible(ctx); } catch (e) { console.warn("[TM]", e); } }
   // Points 217, 241, 242 : liste des calques (mode Allégé, tuiles compactes, surbrillance de la sélection).
   if (!window.TM_CLEAN && !layerToDrag && typeof majVueCalques === "function") { try { majVueCalques(); } catch (e) { console.warn("[TM]", e); } }
+  // Point 798 : mots collés soulignés par-dessus la carte (éléments de la page, jamais dans l'image).
+  if (window.TMMots && !window.TM_CLEAN) TMMots.apresDessin();
 }
 
 // Épaisseur de départ du fond rouge : celui de Vénus suit la forme de l'icône, un peu plus épais (mesuré sur l'ancienne carte de Julien).

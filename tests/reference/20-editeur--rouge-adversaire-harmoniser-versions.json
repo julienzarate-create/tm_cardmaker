@@ -6,17 +6,18 @@
     {
      "calque": {
       "_amb": 1,
-      "_bodyF": 0.85,
+      "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": 17,
+       "b": -41,
        "t": 0,
        "tpl": "red_normal"
       },
       "_place": 1,
       "_placeAmb": 1,
-      "_placeN": 2,
+      "_placeN": 3,
+      "_placeV": 2,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -86,7 +87,7 @@
      "calque": {
       "_ajustCadre": true,
       "_titleH": 50,
-      "_yAuto": 214,
+      "_yAuto": 221,
       "color": "#000000",
       "data": "COMÈTE",
       "font": "Prototype",
@@ -102,7 +103,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 221
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -124,57 +125,64 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 702
+      "y": 644
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
     },
     {
      "calque": {
+      "_align": "left",
+      "_alignPlace": true,
       "_autoFull": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
       "_autoText": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
       "_evit": 4,
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|22|0|Pagella|normal|normal|664|0",
+       "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|304|0",
        "lines": [
         {
-         "by": 773,
-         "cx": 578,
-         "t": "(Augmentez la température de 1."
+         "by": 864,
+         "cx": 267,
+         "t": "(Augmentez la"
         },
         {
-         "by": 795,
-         "cx": 578,
-         "t": "Placez une tuile Océan. Retirez"
+         "by": 896,
+         "cx": 328,
+         "t": "température de 1. Placez"
         },
         {
-         "by": 817,
-         "cx": 578,
-         "t": "jusqu’à 3 plantes à n’importe quel"
+         "by": 928,
+         "cx": 324,
+         "t": "une tuile Océan. Retirez"
         },
         {
-         "by": 977,
-         "cx": 312,
-         "t": "joueur.)"
+         "by": 960,
+         "cx": 290,
+         "t": "jusqu’à 3 plantes à"
+        },
+        {
+         "by": 992,
+         "cx": 318,
+         "t": "n’importe quel joueur.)"
         }
        ],
-       "x0": 414,
-       "y0": 773
+       "x0": 178,
+       "y0": 864
       },
       "_frame": {
-       "dy": -0.5,
-       "h": 129.15999999999997,
-       "ty": -17
+       "dy": -4,
+       "h": 225.15999999999997,
+       "ty": -25
       },
-      "_overflow": true,
+      "_overflow": false,
       "color": "#000000",
       "data": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
       "font": "Pagella",
-      "height": 22,
-      "justify": "center",
-      "lineSpace": 0,
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
       "locked": false,
       "name": "Description",
       "params": "allimages color alltext allpreset",
@@ -182,9 +190,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
-      "x": 414,
-      "y": 773
+      "width": 304,
+      "x": 178,
+      "y": 864
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -276,8 +284,8 @@
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
       "_auto": true,
-      "_ax": 211,
-      "_ay": 751,
+      "_ax": 192,
+      "_ay": 693,
       "_defH": 132,
       "_defW": 40,
       "_gpSrc": "temperature",
@@ -289,15 +297,15 @@
        "o": 1797000000007001,
        "row": "pos"
       },
-      "_sw": 33,
+      "_sw": 39,
       "element": "globalparameters/temperature",
-      "height": 112,
+      "height": 132,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 33,
-      "x": 211,
-      "y": 751
+      "width": 39,
+      "x": 192,
+      "y": 693
      },
      "id": "dragdropdiv11",
      "nom": "Température"
@@ -307,8 +315,8 @@
       "_appliedPreset": "Corps de carte",
       "_ar": 0.865424430641822,
       "_auto": true,
-      "_ax": 304,
-      "_ay": 750,
+      "_ax": 291,
+      "_ay": 692,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 133,
@@ -321,35 +329,37 @@
        "o": 1797000000014002,
        "row": "pos"
       },
-      "_sw": 98,
+      "_sw": 115,
       "_tileSrc": "ocean",
       "element": "tiles/ocean",
-      "height": 113,
+      "height": 133,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 98,
-      "x": 304,
-      "y": 750
+      "width": 115,
+      "x": 291,
+      "y": 692
      },
      "id": "dragdropdiv12",
      "nom": "Océan"
     },
     {
      "calque": {
+      "_affPlace": true,
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 156,
-      "_ay": 877,
+      "_ax": 472,
+      "_ay": 716,
       "_defH": 86,
       "_defW": 86,
       "_hidePresetMenu": true,
       "_ord": 2,
       "_resSrc": "plant",
       "_sm": {
+       "aff": "chiffre",
        "g": "",
        "n": 3,
        "neg": true,
@@ -357,17 +367,17 @@
        "pos": false,
        "row": "pos"
       },
-      "_sw": 301,
+      "_sw": 159,
       "element": "resources/plant",
-      "height": 73,
+      "height": 86,
       "name": "",
       "obg": true,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 301,
-      "x": 156,
-      "y": 877
+      "width": 159,
+      "x": 472,
+      "y": 716
      },
      "id": "dragdropdiv13",
      "nom": "Plante"
@@ -606,13 +616,13 @@
        "_ergoVP": true,
        "_hmode": 1,
        "_imgH": {
-        "b": 17,
+        "b": 25,
         "t": 0,
         "tpl": "red_normal"
        },
        "_place": 1,
        "_placeAmb": 1,
-       "_placeN": 2,
+       "_placeN": 3,
        "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
@@ -682,7 +692,7 @@
       "calque": {
        "_ajustCadre": true,
        "_titleH": 50,
-       "_yAuto": 214,
+       "_yAuto": 221,
        "color": "#000000",
        "data": "COMÈTE",
        "font": "Prototype",
@@ -698,7 +708,7 @@
        "weight": "normal",
        "width": 665,
        "x": 413,
-       "y": 214
+       "y": 221
       },
       "id": "dragdropdiv4",
       "nom": "Titre"
@@ -720,7 +730,7 @@
        "weight": "normal",
        "width": 150,
        "x": 413,
-       "y": 702
+       "y": 710
       },
       "id": "dragdropdiv5",
       "nom": "Fan made"
@@ -872,8 +882,8 @@
        "_appliedPreset": "Corps de carte (Temp)",
        "_ar": 0.2978723404255319,
        "_auto": false,
-       "_ax": 84,
-       "_ay": 724,
+       "_ax": 87,
+       "_ay": 732,
        "_defH": 120,
        "_defW": 36,
        "_gpSrc": "temperature",
@@ -892,8 +902,8 @@
        "params": "allimages allpreset",
        "type": "block",
        "width": 36,
-       "x": 84,
-       "y": 724
+       "x": 87,
+       "y": 732
       },
       "id": "dragdropdiv11",
       "nom": "Température"
@@ -903,8 +913,8 @@
        "_appliedPreset": "Corps de carte",
        "_ar": 0.865424430641822,
        "_auto": false,
-       "_ax": 140,
-       "_ay": 723,
+       "_ax": 143,
+       "_ay": 731,
        "_bodyHeight": 142,
        "_bodyWidth": 142,
        "_defH": 121,
@@ -927,8 +937,8 @@
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
        "width": 105,
-       "x": 140,
-       "y": 723
+       "x": 143,
+       "y": 731
       },
       "id": "dragdropdiv12",
       "nom": "Océan"
@@ -938,8 +948,8 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": false,
-       "_ax": 271,
-       "_ay": 745,
+       "_ax": 274,
+       "_ay": 753,
        "_defH": 78,
        "_defW": 78,
        "_hidePresetMenu": true,
@@ -953,7 +963,7 @@
         "pos": false,
         "row": "pos"
        },
-       "_sw": 320,
+       "_sw": 302,
        "element": "resources/plant",
        "height": 78,
        "name": "",
@@ -961,9 +971,9 @@
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 320,
-       "x": 271,
-       "y": 745
+       "width": 302,
+       "x": 274,
+       "y": 753
       },
       "id": "dragdropdiv13",
       "nom": "Plante"
@@ -1109,7 +1119,7 @@
       "calque": {
        "_ajustCadre": true,
        "_titleH": 50,
-       "_yAuto": 214,
+       "_yAuto": 221,
        "color": "#000000",
        "data": "COMÈTE",
        "font": "Prototype",
@@ -1125,7 +1135,7 @@
        "weight": "normal",
        "width": 665,
        "x": 413,
-       "y": 214
+       "y": 221
       },
       "id": "dragdropdiv4",
       "nom": "Titre"
@@ -1162,35 +1172,50 @@
        "_evitBord": -4,
        "_evitPlace": -12,
        "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|485|0",
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|328|0",
         "lines": [
          {
-          "by": 792,
-          "cx": 462,
-          "t": "(Augmentez la température de 1."
+          "by": 740,
+          "cx": 507,
+          "t": "(Augmentez la"
          },
          {
-          "by": 824,
-          "cx": 498,
-          "t": "Placez une tuile Océan. Retirez jusqu’à"
+          "by": 772,
+          "cx": 568,
+          "t": "température de 1. Placez"
          },
          {
-          "by": 856,
-          "cx": 419,
-          "t": "3 plantes à n’importe quel"
+          "by": 804,
+          "cx": 564,
+          "t": "une tuile Océan. Retirez"
          },
          {
-          "by": 888,
-          "cx": 306,
+          "by": 836,
+          "cx": 519,
+          "t": "jusqu’à 3 plantes"
+         },
+         {
+          "by": 868,
+          "cx": 487,
+          "t": "à n’importe"
+         },
+         {
+          "by": 900,
+          "cx": 443,
+          "t": "quel"
+         },
+         {
+          "by": 932,
+          "cx": 463,
           "t": "joueur.)"
          }
         ],
-        "x0": 261,
-        "y0": 792
+        "x0": 418,
+        "y0": 740
        },
        "_frame": {
         "dy": -3,
-        "h": 129.15999999999997,
+        "h": 225.15999999999997,
         "ty": -24
        },
        "_overflow": false,
@@ -1207,9 +1232,9 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 485,
-       "x": 261,
-       "y": 779
+       "width": 328,
+       "x": 418,
+       "y": 727
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1364,7 +1389,6 @@
      },
      {
       "calque": {
-       "_affPlace": true,
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": false,
@@ -1376,7 +1400,6 @@
        "_ord": 2,
        "_resSrc": "plant",
        "_sm": {
-        "aff": "chiffre",
         "g": "",
         "n": 3,
         "neg": true,
@@ -1384,7 +1407,7 @@
         "pos": false,
         "row": "pos"
        },
-       "_sw": 320,
+       "_sw": 302,
        "element": "resources/plant",
        "height": 78,
        "name": "",
@@ -1392,7 +1415,7 @@
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 145,
+       "width": 302,
        "x": 90,
        "y": 900
       },
@@ -1463,13 +1486,14 @@
        "_ergoVP": true,
        "_hmode": 1,
        "_imgH": {
-        "b": 17,
+        "b": -41,
         "t": 0,
         "tpl": "red_normal"
        },
        "_place": 1,
        "_placeAmb": 1,
-       "_placeN": 2,
+       "_placeN": 3,
+       "_placeV": 2,
        "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
@@ -1539,7 +1563,7 @@
       "calque": {
        "_ajustCadre": true,
        "_titleH": 50,
-       "_yAuto": 214,
+       "_yAuto": 221,
        "color": "#000000",
        "data": "COMÈTE",
        "font": "Prototype",
@@ -1555,7 +1579,7 @@
        "weight": "normal",
        "width": 665,
        "x": 413,
-       "y": 214
+       "y": 221
       },
       "id": "dragdropdiv4",
       "nom": "Titre"
@@ -1577,7 +1601,453 @@
        "weight": "normal",
        "width": 150,
        "x": 413,
-       "y": 702
+       "y": 644
+      },
+      "id": "dragdropdiv5",
+      "nom": "Fan made"
+     },
+     {
+      "calque": {
+       "_align": "left",
+       "_alignPlace": true,
+       "_autoFull": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
+       "_autoText": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
+       "_evit": 4,
+       "_evitBord": -4,
+       "_evitPlace": -12,
+       "_flow": {
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|304|0",
+        "lines": [
+         {
+          "by": 720,
+          "cx": 531,
+          "t": "(Augmentez la"
+         },
+         {
+          "by": 752,
+          "cx": 592,
+          "t": "température de 1. Placez"
+         },
+         {
+          "by": 784,
+          "cx": 588,
+          "t": "une tuile Océan. Retirez"
+         },
+         {
+          "by": 816,
+          "cx": 554,
+          "t": "jusqu’à 3 plantes à"
+         },
+         {
+          "by": 848,
+          "cx": 501,
+          "t": "n’importe"
+         },
+         {
+          "by": 880,
+          "cx": 467,
+          "t": "quel"
+         },
+         {
+          "by": 912,
+          "cx": 487,
+          "t": "joueur.)"
+         }
+        ],
+        "x0": 442,
+        "y0": 720
+       },
+       "_frame": {
+        "dy": -3,
+        "h": 225.15999999999997,
+        "ty": -24
+       },
+       "_overflow": false,
+       "color": "#000000",
+       "data": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
+       "font": "Pagella",
+       "height": 28,
+       "justify": "left",
+       "lineSpace": 4,
+       "locked": false,
+       "name": "Description",
+       "params": "allimages color alltext allpreset",
+       "role": "description",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 304,
+       "x": 442,
+       "y": 707
+      },
+      "id": "dragdropdiv6",
+      "nom": "Description"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Flavor 1 ligne + PV",
+       "angle": 0,
+       "color": "#000000",
+       "len": 333,
+       "locked": true,
+       "name": "Ligne d’ambiance",
+       "opacity": 1,
+       "params": "allangle alllen allpreset color",
+       "type": "line",
+       "width": 2,
+       "x": 155,
+       "y": 1007
+      },
+      "id": "dragdropdiv7",
+      "nom": "Ligne d’ambiance"
+     },
+     {
+      "calque": {
+       "_frame": {
+        "h": 34,
+        "ty": -23
+       },
+       "_overflow": false,
+       "color": "#000000",
+       "data": "Préparez-vous à être servis !",
+       "font": "Pagella",
+       "height": 28,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": false,
+       "name": "Texte d’ambiance",
+       "params": "allimages color alltext allpreset",
+       "role": "flavor",
+       "style": "italic",
+       "type": "text",
+       "weight": "bold",
+       "width": 482,
+       "x": 321,
+       "y": 1035
+      },
+      "id": "dragdropdiv8",
+      "nom": "Texte d’ambiance"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Standard",
+       "_hidePresetMenu": true,
+       "element": "VPs/blank",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "obg": false,
+       "obgSize": 2,
+       "params": "allimages vp_otherbg allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv9",
+      "nom": "Fond PV"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Positif",
+       "_hidePresetMenu": true,
+       "_vpSrc": "1",
+       "element": "VPs/1",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv10",
+      "nom": "1 PV"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Corps de carte (Temp)",
+       "_ar": 0.2978723404255319,
+       "_auto": false,
+       "_ax": 84,
+       "_ay": 815,
+       "_defH": 120,
+       "_defW": 36,
+       "_gpSrc": "temperature",
+       "_hidePresetMenu": true,
+       "_ord": 0,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000007001,
+        "row": "pos"
+       },
+       "_sw": 36,
+       "element": "globalparameters/temperature",
+       "height": 120,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 36,
+       "x": 84,
+       "y": 815
+      },
+      "id": "dragdropdiv11",
+      "nom": "Température"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Corps de carte",
+       "_ar": 0.865424430641822,
+       "_auto": false,
+       "_ax": 140,
+       "_ay": 814,
+       "_bodyHeight": 142,
+       "_bodyWidth": 142,
+       "_defH": 121,
+       "_defW": 121,
+       "_hidePresetMenu": true,
+       "_ord": 1,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000014002,
+        "row": "pos"
+       },
+       "_sw": 105,
+       "_tileSrc": "ocean",
+       "element": "tiles/ocean",
+       "height": 121,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tiles_otherbg allpreset",
+       "type": "block",
+       "width": 105,
+       "x": 140,
+       "y": 814
+      },
+      "id": "dragdropdiv12",
+      "nom": "Océan"
+     },
+     {
+      "calque": {
+       "_affPlace": true,
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": false,
+       "_ax": 271,
+       "_ay": 836,
+       "_defH": 78,
+       "_defW": 78,
+       "_hidePresetMenu": true,
+       "_ord": 2,
+       "_resSrc": "plant",
+       "_sm": {
+        "aff": "chiffre",
+        "g": "",
+        "n": 3,
+        "neg": true,
+        "o": 1797000000021003,
+        "pos": false,
+        "row": "pos"
+       },
+       "_sw": 302,
+       "element": "resources/plant",
+       "height": 78,
+       "name": "",
+       "obg": true,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 145,
+       "x": 271,
+       "y": 836
+      },
+      "id": "dragdropdiv13",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "First Tag",
+       "_ar": 1,
+       "_auto": false,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000028004,
+        "row": "pos"
+       },
+       "_tagSrc": true,
+       "element": "tags/space",
+       "height": 110,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tag_otherbg allpreset",
+       "type": "block",
+       "width": 110,
+       "x": 642,
+       "y": 67
+      },
+      "id": "dragdropdiv14",
+      "nom": "Espace"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Second Tag",
+       "_ar": 1,
+       "_auto": false,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000035005,
+        "row": "pos"
+       },
+       "_tagSrc": true,
+       "element": "tags/event",
+       "height": 110,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tag_otherbg allpreset",
+       "type": "block",
+       "width": 110,
+       "x": 531,
+       "y": 67
+      },
+      "id": "dragdropdiv15",
+      "nom": "Événement"
+     }
+    ],
+    "v": 1
+   },
+   {
+    "calques": [
+     {
+      "calque": {
+       "_amb": 1,
+       "_bodyF": 1,
+       "_ergoVP": true,
+       "_hmode": 1,
+       "_imgH": {
+        "b": 25,
+        "t": 0,
+        "tpl": "red_normal"
+       },
+       "_place": 1,
+       "_placeAmb": 1,
+       "_placeH": 1,
+       "_placeN": 3,
+       "_t28": 1,
+       "color": "#ffffff",
+       "height": 1126,
+       "params": "color",
+       "type": "base",
+       "width": 826
+      },
+      "id": "dragdropdiv0",
+      "nom": "Base"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Vertical Card",
+       "element": "templates/red_normal",
+       "height": 1126,
+       "locked": true,
+       "name": "Cadre : Carte Rouge",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 826,
+       "x": 0,
+       "y": 0
+      },
+      "id": "dragdropdiv1",
+      "nom": "Cadre : Carte Rouge"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "No Req",
+       "_hidePresetMenu": true,
+       "element": "requisites/normal",
+       "height": 60,
+       "locked": true,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 21,
+       "x": 180,
+       "y": 92
+      },
+      "id": "dragdropdiv3",
+      "nom": "Sans prérequis"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "21",
+       "font": "Prototype",
+       "height": 66,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Coût",
+       "params": "allimages color alltext allpreset",
+       "role": "cost",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 100,
+       "x": 118,
+       "y": 147
+      },
+      "id": "dragdropdiv2",
+      "nom": "Coût"
+     },
+     {
+      "calque": {
+       "_ajustCadre": true,
+       "_titleH": 50,
+       "_yAuto": 221,
+       "color": "#000000",
+       "data": "COMÈTE",
+       "font": "Prototype",
+       "height": 50,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": false,
+       "name": "Titre",
+       "params": "allimages color alltext allpreset",
+       "role": "title",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 665,
+       "x": 413,
+       "y": 221
+      },
+      "id": "dragdropdiv4",
+      "nom": "Titre"
+     },
+     {
+      "calque": {
+       "color": "#c36a17",
+       "data": "FAN MADE",
+       "font": "Prototype",
+       "height": 24,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Fan made",
+       "params": "allimages color alltext allpreset",
+       "role": "fanmade",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 150,
+       "x": 413,
+       "y": 710
       },
       "id": "dragdropdiv5",
       "nom": "Fan made"
@@ -1637,7 +2107,7 @@
        "weight": "normal",
        "width": 664,
        "x": 414,
-       "y": 885
+       "y": 887
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1729,8 +2199,8 @@
        "_appliedPreset": "Corps de carte (Temp)",
        "_ar": 0.2978723404255319,
        "_auto": false,
-       "_ax": 84,
-       "_ay": 724,
+       "_ax": 96,
+       "_ay": 739,
        "_defH": 120,
        "_defW": 36,
        "_gpSrc": "temperature",
@@ -1749,8 +2219,8 @@
        "params": "allimages allpreset",
        "type": "block",
        "width": 36,
-       "x": 84,
-       "y": 724
+       "x": 96,
+       "y": 739
       },
       "id": "dragdropdiv11",
       "nom": "Température"
@@ -1760,8 +2230,8 @@
        "_appliedPreset": "Corps de carte",
        "_ar": 0.865424430641822,
        "_auto": false,
-       "_ax": 140,
-       "_ay": 723,
+       "_ax": 146,
+       "_ay": 738,
        "_bodyHeight": 142,
        "_bodyWidth": 142,
        "_defH": 121,
@@ -1784,8 +2254,8 @@
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
        "width": 105,
-       "x": 140,
-       "y": 723
+       "x": 146,
+       "y": 738
       },
       "id": "dragdropdiv12",
       "nom": "Océan"
@@ -1796,7 +2266,7 @@
        "_ar": 1,
        "_auto": false,
        "_ax": 271,
-       "_ay": 745,
+       "_ay": 760,
        "_defH": 78,
        "_defW": 78,
        "_hidePresetMenu": true,
@@ -1810,7 +2280,7 @@
         "pos": false,
         "row": "pos"
        },
-       "_sw": 320,
+       "_sw": 302,
        "element": "resources/plant",
        "height": 78,
        "name": "",
@@ -1818,440 +2288,9 @@
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 320,
+       "width": 302,
        "x": 271,
-       "y": 745
-      },
-      "id": "dragdropdiv13",
-      "nom": "Plante"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "First Tag",
-       "_ar": 1,
-       "_auto": false,
-       "_sm": {
-        "g": "",
-        "n": 1,
-        "o": 1797000000028004,
-        "row": "pos"
-       },
-       "_tagSrc": true,
-       "element": "tags/space",
-       "height": 110,
-       "name": "",
-       "obg": false,
-       "obgSize": 6,
-       "params": "allimages tag_otherbg allpreset",
-       "type": "block",
-       "width": 110,
-       "x": 642,
-       "y": 67
-      },
-      "id": "dragdropdiv14",
-      "nom": "Espace"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "Second Tag",
-       "_ar": 1,
-       "_auto": false,
-       "_sm": {
-        "g": "",
-        "n": 1,
-        "o": 1797000000035005,
-        "row": "pos"
-       },
-       "_tagSrc": true,
-       "element": "tags/event",
-       "height": 110,
-       "name": "",
-       "obg": false,
-       "obgSize": 6,
-       "params": "allimages tag_otherbg allpreset",
-       "type": "block",
-       "width": 110,
-       "x": 531,
-       "y": 67
-      },
-      "id": "dragdropdiv15",
-      "nom": "Événement"
-     }
-    ],
-    "v": 1
-   },
-   {
-    "calques": [
-     {
-      "calque": {
-       "_amb": 1,
-       "_bodyF": 1,
-       "_ergoVP": true,
-       "_hmode": 1,
-       "_imgH": {
-        "b": -77,
-        "t": 0,
-        "tpl": "red_normal"
-       },
-       "_place": 1,
-       "_placeAmb": 1,
-       "_placeN": 3,
-       "_placeV": 1,
-       "_t28": 1,
-       "color": "#ffffff",
-       "height": 1126,
-       "params": "color",
-       "type": "base",
-       "width": 826
-      },
-      "id": "dragdropdiv0",
-      "nom": "Base"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "Vertical Card",
-       "element": "templates/red_normal",
-       "height": 1126,
-       "locked": true,
-       "name": "Cadre : Carte Rouge",
-       "params": "allimages allpreset",
-       "type": "block",
-       "width": 826,
-       "x": 0,
-       "y": 0
-      },
-      "id": "dragdropdiv1",
-      "nom": "Cadre : Carte Rouge"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "No Req",
-       "_hidePresetMenu": true,
-       "element": "requisites/normal",
-       "height": 60,
-       "locked": true,
-       "name": "",
-       "params": "allimages allpreset",
-       "type": "block",
-       "width": 21,
-       "x": 180,
-       "y": 92
-      },
-      "id": "dragdropdiv3",
-      "nom": "Sans prérequis"
-     },
-     {
-      "calque": {
-       "color": "#000000",
-       "data": "21",
-       "font": "Prototype",
-       "height": 66,
-       "justify": "center",
-       "lineSpace": 4,
-       "locked": true,
-       "name": "Coût",
-       "params": "allimages color alltext allpreset",
-       "role": "cost",
-       "style": "normal",
-       "type": "text",
-       "weight": "normal",
-       "width": 100,
-       "x": 118,
-       "y": 147
-      },
-      "id": "dragdropdiv2",
-      "nom": "Coût"
-     },
-     {
-      "calque": {
-       "_ajustCadre": true,
-       "_titleH": 50,
-       "_yAuto": 214,
-       "color": "#000000",
-       "data": "COMÈTE",
-       "font": "Prototype",
-       "height": 50,
-       "justify": "center",
-       "lineSpace": 4,
-       "locked": false,
-       "name": "Titre",
-       "params": "allimages color alltext allpreset",
-       "role": "title",
-       "style": "normal",
-       "type": "text",
-       "weight": "normal",
-       "width": 665,
-       "x": 413,
-       "y": 214
-      },
-      "id": "dragdropdiv4",
-      "nom": "Titre"
-     },
-     {
-      "calque": {
-       "color": "#c36a17",
-       "data": "FAN MADE",
-       "font": "Prototype",
-       "height": 24,
-       "justify": "center",
-       "lineSpace": 4,
-       "locked": true,
-       "name": "Fan made",
-       "params": "allimages color alltext allpreset",
-       "role": "fanmade",
-       "style": "normal",
-       "type": "text",
-       "weight": "normal",
-       "width": 150,
-       "x": 413,
-       "y": 608
-      },
-      "id": "dragdropdiv5",
-      "nom": "Fan made"
-     },
-     {
-      "calque": {
-       "_align": "left",
-       "_alignPlace": true,
-       "_autoFull": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
-       "_autoText": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
-       "_evit": 4,
-       "_evitBord": -4,
-       "_evitPlace": -12,
-       "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|485|0",
-        "lines": [
-         {
-          "by": 792,
-          "cx": 462,
-          "t": "(Augmentez la température de 1."
-         },
-         {
-          "by": 824,
-          "cx": 498,
-          "t": "Placez une tuile Océan. Retirez jusqu’à"
-         },
-         {
-          "by": 856,
-          "cx": 419,
-          "t": "3 plantes à n’importe quel"
-         },
-         {
-          "by": 888,
-          "cx": 306,
-          "t": "joueur.)"
-         }
-        ],
-        "x0": 261,
-        "y0": 792
-       },
-       "_frame": {
-        "dy": -3,
-        "h": 129.15999999999997,
-        "ty": -24
-       },
-       "_overflow": false,
-       "color": "#000000",
-       "data": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
-       "font": "Pagella",
-       "height": 28,
-       "justify": "left",
-       "lineSpace": 4,
-       "locked": false,
-       "name": "Description",
-       "params": "allimages color alltext allpreset",
-       "role": "description",
-       "style": "normal",
-       "type": "text",
-       "weight": "normal",
-       "width": 485,
-       "x": 261,
-       "y": 779
-      },
-      "id": "dragdropdiv6",
-      "nom": "Description"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "Flavor 1 ligne + PV",
-       "angle": 0,
-       "color": "#000000",
-       "len": 333,
-       "locked": true,
-       "name": "Ligne d’ambiance",
-       "opacity": 1,
-       "params": "allangle alllen allpreset color",
-       "type": "line",
-       "width": 2,
-       "x": 155,
-       "y": 1007
-      },
-      "id": "dragdropdiv7",
-      "nom": "Ligne d’ambiance"
-     },
-     {
-      "calque": {
-       "_frame": {
-        "h": 34,
-        "ty": -23
-       },
-       "_overflow": false,
-       "color": "#000000",
-       "data": "Préparez-vous à être servis !",
-       "font": "Pagella",
-       "height": 28,
-       "justify": "center",
-       "lineSpace": 4,
-       "locked": false,
-       "name": "Texte d’ambiance",
-       "params": "allimages color alltext allpreset",
-       "role": "flavor",
-       "style": "italic",
-       "type": "text",
-       "weight": "bold",
-       "width": 482,
-       "x": 321,
-       "y": 1035
-      },
-      "id": "dragdropdiv8",
-      "nom": "Texte d’ambiance"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "Standard",
-       "_hidePresetMenu": true,
-       "element": "VPs/blank",
-       "height": 223,
-       "locked": true,
-       "name": "",
-       "obg": false,
-       "obgSize": 2,
-       "params": "allimages vp_otherbg allpreset",
-       "type": "block",
-       "width": 223,
-       "x": 542,
-       "y": 836
-      },
-      "id": "dragdropdiv9",
-      "nom": "Fond PV"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "Positif",
-       "_hidePresetMenu": true,
-       "_vpSrc": "1",
-       "element": "VPs/1",
-       "height": 223,
-       "locked": true,
-       "name": "",
-       "params": "allimages allpreset",
-       "type": "block",
-       "width": 223,
-       "x": 542,
-       "y": 836
-      },
-      "id": "dragdropdiv10",
-      "nom": "1 PV"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "Corps de carte (Temp)",
-       "_ar": 0.2978723404255319,
-       "_auto": false,
-       "_ax": 84,
-       "_ay": 629,
-       "_defH": 120,
-       "_defW": 36,
-       "_gpSrc": "temperature",
-       "_hidePresetMenu": true,
-       "_ord": 0,
-       "_sm": {
-        "g": "",
-        "n": 1,
-        "o": 1797000000007001,
-        "row": "pos"
-       },
-       "_sw": 36,
-       "element": "globalparameters/temperature",
-       "height": 120,
-       "name": "",
-       "params": "allimages allpreset",
-       "type": "block",
-       "width": 36,
-       "x": 84,
-       "y": 629
-      },
-      "id": "dragdropdiv11",
-      "nom": "Température"
-     },
-     {
-      "calque": {
-       "_appliedPreset": "Corps de carte",
-       "_ar": 0.865424430641822,
-       "_auto": false,
-       "_ax": 84,
-       "_ay": 761,
-       "_bodyHeight": 142,
-       "_bodyWidth": 142,
-       "_defH": 121,
-       "_defW": 121,
-       "_hidePresetMenu": true,
-       "_ord": 1,
-       "_sm": {
-        "g": "",
-        "n": 1,
-        "o": 1797000000014002,
-        "row": "pos"
-       },
-       "_sw": 105,
-       "_tileSrc": "ocean",
-       "element": "tiles/ocean",
-       "height": 121,
-       "name": "",
-       "obg": false,
-       "obgSize": 6,
-       "params": "allimages tiles_otherbg allpreset",
-       "type": "block",
-       "width": 105,
-       "x": 84,
-       "y": 761
-      },
-      "id": "dragdropdiv12",
-      "nom": "Océan"
-     },
-     {
-      "calque": {
-       "_affPlace": true,
-       "_appliedPreset": null,
-       "_ar": 1,
-       "_auto": false,
-       "_ax": 90,
-       "_ay": 900,
-       "_defH": 78,
-       "_defW": 78,
-       "_hidePresetMenu": true,
-       "_ord": 2,
-       "_resSrc": "plant",
-       "_sm": {
-        "aff": "chiffre",
-        "g": "",
-        "n": 3,
-        "neg": true,
-        "o": 1797000000021003,
-        "pos": false,
-        "row": "pos"
-       },
-       "_sw": 320,
-       "element": "resources/plant",
-       "height": 78,
-       "name": "",
-       "obg": true,
-       "obgSize": 6,
-       "params": "allimages res_otherbg allpreset",
-       "type": "block",
-       "width": 145,
-       "x": 90,
-       "y": 900
+       "y": 760
       },
       "id": "dragdropdiv13",
       "nom": "Plante"

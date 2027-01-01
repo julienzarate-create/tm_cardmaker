@@ -1,0 +1,42 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "boite": [
+   "À gauche (allumé)",
+   "Centré"
+  ],
+  "centre": [
+   "c",
+   [
+    "À gauche",
+    "Centré (allumé)"
+   ]
+  ],
+  "description": [
+   "Texte de règle"
+  ],
+  "gauche": [
+   true,
+   [
+    "À gauche (allumé)",
+    "Centré"
+   ]
+  ],
+  "normale": [
+   false,
+   "Pagella",
+   false,
+   true
+  ],
+  "regle": [
+   [
+    true,
+    "RobotoCondensed",
+    true
+   ],
+   [
+    "Texte de règle (allumé)"
+   ]
+  ]
+ }
+}

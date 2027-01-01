@@ -1,0 +1,20 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "alignement": "g",
+  "icones": {
+   "chaleur": [
+    256,
+    119
+   ],
+   "energie": [
+    297,
+    78
+   ]
+  },
+  "signes": [
+   "cy=50.9 k=sgn s=- t=6.6 w=26.5 x=15.6",
+   "cy=146.1 k=sgn s=+ t=6.6 w=26.5 x=15.6"
+  ]
+ }
+}

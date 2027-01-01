@@ -336,7 +336,7 @@ E.updateHarmoLabel = updateHarmoLabel;
 // le site mettrait la description, et centre le texte dedans (en largeur et en hauteur).
 function centerFrameAt(t2, cx, cy) {
   var fw = Number(t2.width) || 300, fh = t2._frame ? t2._frame.h : 0, f0 = E.frameRect(t2);
-  t2.justify = "center"; if (t2.role === "description" || t2.role === "effect" || t2.role === "effect2") t2.height = DESC_H;
+  t2.justify = "center"; if ((t2.role === "description" && !t2._regle) || t2.role === "effect" || t2.role === "effect2") t2.height = DESC_H;
   cx = Math.max(SIDE_L + fw / 2, Math.min(SIDE_R - fw / 2, cx));
   if (cy === null || cy === undefined) cy = f0.y + f0.h / 2;
   t2.x = Math.round(cx);

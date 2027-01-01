@@ -142,7 +142,7 @@ function astRule(t) { var a = astsOf(t)[0]; return a && a._ast.rule ? a._ast : n
 // Audit des textes 16 : l'astérisque d'une tuile collée se loge dans le coin vide de l'hexagone voisin (aucune place réservée).
 // Point 577 : image en triangle : l'astérisque tient dans son propre rectangle (coin vide en haut à droite), aucune place à réserver.
 function enTriangle(t) { return !!(t && t.type === "block" && (bl(t) || {}).triangle); }
-function astW(t) { var a = astsOf(t)[0]; if (enTriangle(t)) return 0; if (a && a._ast && a._ast.m === "adj" && cat(t) === "tiles") return 0; return a && cat(t) !== "VPs" ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
+function astW(t) { var a = astsOf(t)[0]; if (enTriangle(t)) return 0; if (a && a._ast && a._ast.m === "adj" && cat(t) === "tiles") return 0; return a && cat(t) !== "VPs" ? Math.max(0, AST_GAP + AST_GLYPH_PX + 6 - astCoin(t).x) : 0; }
 function isIcon(l) { return !!(l && !isAst(l) && (l.type === "production" || canSmart(l))); }
 function nearestIcon(x, y, exceptId) {
   var best = null;
@@ -166,7 +166,12 @@ function lastIcon(exceptId) {
 // de 30 px) : il fait toujours ~26 px de haut (28 % d'une ressource), quelle que soit l'icône ou sa taille.
 // Point 165 (15 décembre) : audit contre l’officiel : « * » = 30 % d’une ressource native (78 px), soit 23 px.
 var AST_PAD = 40 / 193, AST_GLYPH_PX = 23, AST_LAYER = Math.round(AST_GLYPH_PX / (113 / 193));
-var AST_GAP = 2, AST_UP = 4;   // le signe démarre juste à droite de l'icône, son haut un peu au-dessus d'elle
+// Point 797 (1er janvier 2027) : l'astérisque un peu plus près de son icône, partout (création, import, cartes rouvertes) : 3 px de moins
+// à côté d'une icône carrée ou ronde ; sur une tuile hexagonale, il se loge dans le coin vide en haut à droite de l'hexagone (15,5 % de la
+// hauteur de la tuile plus près, 5 % plus haut : les gestes de Julien sur OF059 et OF067). Dessin et place seulement : rien ne
+// change dans le RAW. Un astérisque libre (sans icône liée) ou posé aimant coupé ne bouge pas.
+var AST_GAP = -1, AST_UP = 4, AST_TUILE = { x: 0.155, y: 0.05 };   // le signe démarre juste à droite de l'icône, son haut un peu au-dessus d'elle
+function astCoin(t) { return !!(t && t.type === "block" && cat(t) === "tiles" && !enTriangle(t)) ? { x: Math.round((Number(t.height) || 0) * AST_TUILE.x), y: Math.round((Number(t.height) || 0) * AST_TUILE.y) } : { x: 0, y: 0 }; }
 function sizeAst(a, t) { a.width = AST_LAYER; a.height = AST_LAYER; a.lockedRatio = true; }
 function attachAsterisk(id, target, dropped, force) {
   var a = L(id); if (!a) return;
@@ -206,7 +211,8 @@ function followAsterisks() {
     // Pastille PV : le signe se met juste après le chiffre, dans le rond (« 1* », Search for Life, session 2 point 20).
     if (cat(t) === "VPs") { a.x = Math.round(r.x + r.w * 0.62 - pad); a.y = Math.round(r.y + r.h * 0.28 - pad); return; }
     if (enTriangle(t)) { a.x = Math.round(r.x + r.w - a.width + pad); a.y = Math.round(r.y - pad); return; }
-    a.x = Math.round(r.x + r.w + AST_GAP - pad); a.y = Math.round(r.y - AST_UP - pad);
+    var coin = astCoin(t);   // point 797
+    a.x = Math.round(r.x + r.w + AST_GAP - coin.x - pad); a.y = Math.round(r.y - AST_UP - coin.y - pad);
   });
 }
 E.followAsterisks = followAsterisks;
@@ -560,8 +566,13 @@ E.layoutTopRows = function () {
   // Points 243 et 250 : « OU » nettement écarté des icônes, surtout quand il ouvre la deuxième ligne (écart d'avant si la
   // rangée ne tient plus à la largeur de la carte).
   var orK = 1;
+  // Point 795 (1er janvier 2027) : longue rangée qui ne tient pas sur une ligne : d'abord les icônes se RAPPROCHENT (`serre` : écarts à 55 %,
+  // l'astérisque d'une icône se loge dans le coin vide du « / » qui la suit) ; si cela ne suffit pas, TOUTES les icônes de la rangée baissent un
+  // peu, à taille égale (jusqu'à 80 % sur une carte optimisée) ; la partie droite ne passe sur deux lignes qu'ensuite.
+  var serre = 0, SERRE_F = 0.55, SERRE_AST = 10;
   function gapOf(a, b, gap) {
     if (adjOn(a, b, true)) return 0;
+    if (serre && isBarG(b) && !isBarG(a) && astW(a) > SERRE_AST) return Math.round(gap * 0.45) - (astW(a) - SERRE_AST);
     if (orK && (isOrL(a) || isOrL(b))) return Math.round(gap * (isOrL(a) && a._lead ? OU_GAP_LIGNE : OU_GAP));
     return (isBarG(a) || isBarG(b)) ? Math.round(gap * 0.45) : gap;
   }
@@ -592,7 +603,7 @@ E.layoutTopRows = function () {
     });
   }
   function plan(H, noSplit) {
-    var gap = Math.round(H * 0.18 * (MV.gapF || 1)), agap = Math.round(H * 0.22 * (MV.gapF ? Math.sqrt(MV.gapF) : 1)), out = [];
+    var gap = Math.round(H * 0.18 * (MV.gapF || 1) * (serre ? SERRE_F : 1)), agap = Math.round(H * 0.22 * (MV.gapF ? Math.sqrt(MV.gapF) : 1) * (serre ? 0.75 : 1)), out = [];
     rows.forEach(function (rw) {
       var left = rw.left.filter(function (l) { return !l._man; }), right = rw.right.filter(function (l) { return !l._man; });
       var Lw = left.length ? lineW(left, gap) + agap : agap, r1 = right, r2 = [];
@@ -619,6 +630,16 @@ E.layoutTopRows = function () {
   for (var k0 = 0; k0 < STEPS.length && (STEPS[k0][0] >= 0.7 || MV.single) && (!(prop || natif) || k0 === 0) && !oneLine; k0++) {
     var H0 = Math.round(baseH * STEPS[k0][0] * uf); sizeAll(H0);
     oneLine = plan(H0, true).every(function (q) { return q.Lw + q.rw.a.width + q.Rw <= 660; });
+  }
+  // Point 795 : pas à la taille normale avec les écarts habituels : écarts serrés, à la taille normale puis un peu plus petit.
+  var tientNormal = false; if (oneLine) { sizeAll(Math.round(baseH * uf)); tientNormal = plan(Math.round(baseH * uf), true).every(function (q) { return q.Lw + q.rw.a.width + q.Rw <= 660; }); }
+  if (!tientNormal && !MV.above && !MV.big && rows.some(function (rw) { return rw.right.length > 1; })) {
+    serre = 1; var ok795 = false;
+    for (var k5 = 0; k5 < STEPS.length && STEPS[k5][0] >= 0.8 && !ok795; k5++) {
+      var H5 = Math.round(baseH * STEPS[k5][0] * uf); sizeAll(H5);
+      ok795 = plan(H5, true).every(function (q) { return q.Lw + q.rw.a.width + q.Rw <= 660; });
+    }
+    if (ok795) oneLine = true; else serre = 0;
   }
   if (MV.above) oneLine = false;
   for (var k = 0; k < STEPS.length; k++) {
@@ -673,6 +694,7 @@ E.layoutTopRows = function () {
       var next = rows[i + 1], limit = stack ? bt[1] - 4 : next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
       if (orText() && next && orText().y > a.y && orText().y < next.a.y) limit = orText().y - 30;
       t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = alignFor(t2, false); t2.width = TEXT_W; t2.x = t2.justify === "left" ? 413 - TEXT_W / 2 : t2.justify === "right" ? 413 + TEXT_W / 2 : 413; delete t2._flow;
+      if (t2._cale && E.calerTexteEffet) E.calerTexteEffet(t2);   // point 796 : texte d'effet calé à la lecture de la carte (lignes équilibrées)
       TOP_PLACED.add(t2);
       var top = rowBottom + 8;   // point 55 (après PR 43) : un vrai espace entre les icônes et le texte d'action
       t2.y = Math.round(top + t2.height * 0.75);

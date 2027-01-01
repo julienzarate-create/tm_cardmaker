@@ -3,7 +3,7 @@
  "resultat": {
   "auto1": "15",
   "auto2": "29",
-  "avant": "center",
+  "avant": "left",
   "droite": {
    "justify": "right",
    "x": 746

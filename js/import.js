@@ -1184,7 +1184,13 @@ function finishCreate(f) {
     report = TMGenBuild.build(f, { import: true, onRow: function (row, a, b) { rows.push({ row: row, a: a, b: b }); } }) || [];
     placeRows(rows, f);
     placeDescription(f);
-    fitDescription();
+    // Point 794 : carte sans icône dans le corps : description en « Texte de règle » (gros, gras, majuscules, sans parenthèses), placée par le site.
+    var regle = false; try { regle = !(f.unknowns || []).some(function (u) { return u && u.zone !== 'extension'; }) && !!(window.TMErgo && TMErgo.texteRegleAuto && TMErgo.texteRegleAuto()); } catch (e) { console.warn('[TM]', e); }
+    // Point 796 : corps fait seulement de boîtes de production : boîte et description rangées par le site (côte à côte si la place le permet).
+    var range = false; try { range = !regle && !(f.unknowns || []).some(function (u) { return u && u.zone !== 'extension'; }) && !!(window.TMErgo && TMErgo.boiteEtDescription && TMErgo.boiteEtDescription()); } catch (e) { console.warn('[TM]', e); }
+    if (!regle && !range) fitDescription();
+    // Point 796 : texte d'action / d'effet des cartes bleues centré, lignes équilibrées (largeur la plus étroite qui garde le nombre de lignes).
+    try { if (window.TMErgo && TMErgo.calerTextesEffet) TMErgo.calerTextesEffet(); } catch (e) { console.warn('[TM]', e); }
     if (f.artBox) {
       var art = cropArt(f.artBox);
       if (art) placeArt(art, templateKey(f), 'illustration de la carte d’origine');

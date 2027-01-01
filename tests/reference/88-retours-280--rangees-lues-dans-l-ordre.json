@@ -4,10 +4,10 @@
   "actionPlusMoins": {
    "harmonise": "megacredit [arrow] plant heat",
    "icones": [
-    "179/78/78",
-    "274/98/47",
-    "389/122/78",
-    "525/122/78"
+    "195/78/78",
+    "290/98/47",
+    "405/101/78",
+    "520/112/78"
    ],
    "imprime": "(Action : x)",
    "ordre": "megacredit [arrow] plant heat",

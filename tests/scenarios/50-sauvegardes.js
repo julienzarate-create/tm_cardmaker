@@ -344,6 +344,23 @@ const CONSTRUIRE = {
       await T.demarrer('green_normal'); T.deposer('resources/plant', 220, 780); const p = T.deposer('misc/vp_negatif_inconnu', 400, 790); T.deposer('misc/vp_negatif_inconnu', 560, 790); T.deposer('custom_assets/cube_or_carre', 700, 790); basculerBarre(p);
       TMErgo.applyTitle('Corruption'); TMErgo.refreshTexts(); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately(); if (!aLayers[p].barre) throw new Error('pastille non barrée');
     });
+  },
+  // Points 787 à 800 (1er janvier 2027) : signes d'une boîte de production avec leur épaisseur (box._deco : w, t), lignes centrées (_al),
+  // description en « Texte de règle » (_regle), illustration à scène large posée agrandie (_large), titre centré (_yAuto = 221).
+  'signes-centre-texte-de-regle': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal'); const b = T.deposerBoite('production', 300, 800), l = aLayers[b];
+      const i = T.deposer('resources/power', Math.round(l.x + l.width / 2), Math.round(l.y + l.height * 0.2)); TMErgo.toggleSm(i, 'neg'); T.deselectionner();
+      const k = T.deposer('resources/heat', Math.round(l.x + l.width / 2), Math.round(l.y + l.height * 0.9)); TMErgo.changeN(k, 1); TMErgo.changeN(k, 1); TMErgo.toggleSm(k, 'pos');
+      TMErgo.prodAligner(aLayers[b], 'c'); T.deselectionner();
+      TMErgo.applyCost(12); TMErgo.applyTitle('Four à plasma'); TMErgo.placerTitre(); TMErgo.refreshTexts();
+      const d = TMErgo.roles().description; TMErgo.texteRegle(d, true);
+      const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#35507f'; x.fillRect(0, 0, 384, 256); x.fillStyle = '#ffd257'; x.fillRect(140, 80, 100, 100);
+      const u = c.toDataURL('image/png'); TMAssist.img.noterLarge(u); TMAssist.img.useImage({ id: 'temoin-large', url: u, fr: 'Four', prompt: 'p', style: 'charte' }, { proposition: true }); await T.pause(700);
+      TMNum.changeSerie('S'); TMNum.changeNumero(12); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+      const a = TMErgo.artLayer(), t = aLayers[TMErgo.roles().title];
+      if (aLayers[b]._al !== 'c' || !(aLayers[b]._deco || []).some(q => typeof q.t === 'number' && typeof q.w === 'number') || !aLayers[d]._regle || !a || a._large !== 1.43 || t._yAuto !== 221) throw new Error('réglages absents du témoin');
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

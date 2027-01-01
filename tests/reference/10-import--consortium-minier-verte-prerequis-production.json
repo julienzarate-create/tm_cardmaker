@@ -288,22 +288,24 @@
       "_H": 78,
       "_ah": 197,
       "_auto": true,
-      "_aw": 153,
-      "_ax": 338,
+      "_aw": 145,
+      "_ax": 342,
       "_ay": 562,
       "_deco": [
        {
         "cy": 50.91999999999996,
         "k": "sgn",
         "s": "-",
-        "w": 31.200000000000003,
+        "t": 6.630000000000001,
+        "w": 26.520000000000003,
         "x": 15.600000000000023
        },
        {
         "cy": 146.07999999999993,
         "k": "sgn",
         "s": "+",
-        "w": 31.200000000000003,
+        "t": 6.630000000000001,
+        "w": 26.520000000000003,
         "x": 15.600000000000023
        }
       ],
@@ -336,7 +338,7 @@
       "_nNeg": 1,
       "_ord": 0,
       "_pm": {},
-      "_px": 338,
+      "_px": 342,
       "_py": 562,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": 98,
@@ -344,8 +346,8 @@
       "height": 197,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 153,
-      "x": 338,
+      "width": 145,
+      "x": 342,
       "y": 562
      },
      "id": "dragdropdiv13",
@@ -359,7 +361,7 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "titanium",
-      "_rx": 59,
+      "_rx": 51,
       "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3g931e",
@@ -377,7 +379,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 397,
+      "x": 393,
       "y": 574
      },
      "id": "dragdropdiv14",
@@ -391,7 +393,7 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "titanium",
-      "_rx": 59,
+      "_rx": 51,
       "_ry": 107,
       "_sm": {
        "g": "pbmxj3ei3g931e",
@@ -410,7 +412,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 397,
+      "x": 393,
       "y": 669
      },
      "id": "dragdropdiv15",

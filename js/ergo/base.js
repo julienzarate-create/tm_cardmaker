@@ -134,6 +134,15 @@ E.textBounds = function (layer) {
   var top = layer.y - asc, bottom = layer.y + (lines.length - 1) * (h + ls) + desc;
   return { x: x, y: top, w: maxW, h: bottom - top, lines: lines.length };
 };
+// Point 798 : lignes d'un texte telles qu'elles sont dessinées : [{ t, x (début de la ligne), by (ligne de base) }], et largeur d'un morceau.
+E.lignesPosees = function (layer) {
+  layer = E.titreVue(layer); setFont(layer);
+  var fl = E.flowLines ? E.flowLines(layer) : null;
+  if (fl && fl.length) return fl.map(function (ln) { var w = _mctx.measureText(ln.t).width; return { t: ln.t, x: ln.cx - w / 2, by: ln.by }; });
+  var h = Number(layer.height) || 20, ls = Number(layer.lineSpace) || 0;
+  return wrapLines(layer).map(function (t, i) { var w = _mctx.measureText(t).width; return { t: t, x: layer.justify === "center" ? layer.x - w / 2 : layer.justify === "right" ? layer.x - w : Number(layer.x), by: Number(layer.y) + i * (h + ls) }; });
+};
+E.largeurTexte = function (layer, t) { setFont(E.titreVue(layer)); return _mctx.measureText(t).width; };
 // Encadré d'un texte (session 2, point 1) : la zone d'écriture (largeur de retour à la ligne × hauteur choisie).
 // Sans encadré réglé à la main, c'est la largeur de retour à la ligne et la hauteur du texte.
 // Point 286 : « exact » = sans arrondi. Le recalcul du cadre (alignement, « Écriture auto ») part de la position exacte :
@@ -158,7 +167,7 @@ E.textHasHandles = function (layer) {
 E.setFrame = function (layer, f) {
   if (E.clampFrame) f = E.clampFrame(layer, f);
   var g = layer.role || guessRole(layer);
-  if (g === "description" || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 27, même si l'encadré est petit
+  if ((g === "description" && !layer._regle) || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 27, même si l'encadré est petit (point 794 : sauf « Texte de règle »)
   var suit = g === "flavor" && E.ligneSuit ? E.ligneSuit(layer) : undefined;   // point 283
   layer.width = f.w;
   if (layer.justify === "center") layer.x = f.x + f.w / 2; else if (layer.justify === "right") layer.x = f.x + f.w; else layer.x = f.x;

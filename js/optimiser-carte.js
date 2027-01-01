@@ -110,6 +110,7 @@
     if (it.prompt) l._artPrompt = it.prompt;
     if (it.style && it.style.nom && !it.conservee) l._artStyle = it.style.nom;   // point 538 : nom du style, champ facultatif du RAW
     else if (it.nomStyle) l._artStyle = it.nomStyle;
+    var lz = A().largeDe && A().largeDe(it); if (lz) l._large = lz;   // point 800
     if (it.sujet) { l._sujet = it.sujet; TMFinitions.cadrer(l, true); }
     else if (!it.conservee) TMFinitions.cadrer(l);   // point 604 : sujet pas repéré, départ habituel
     if (it.lum) l._lum = it.lum;
@@ -279,7 +280,7 @@
     else l.push('Ambiance : l’auteur garde son texte d’origine. Recopie-le dans chaque association ("ambianceGardee" = true).');
     if (o.illustration) l.push('Dessin : TOUJOURS nouveau, jamais celui de la carte d’origine. "idee" = l’idée en 6 à 12 mots en français. "description" = la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans parler du style. "style" = nom du style en français (2 à 5 mots). "styleConsigne" = consigne de style EN ANGLAIS (15 à 35 mots : technique, matière, trait, lumière, palette).');
     // Point 720 : les deux belles images de la carte (genresVoulus) ; deux idées de chaque, la relecture garde la meilleure.
-    if (o.illustration && !une) l.push('LES DEUX MEILLEURES IMAGES : le créateur recevra DEUX images en haute qualité, elles doivent lui plaire du premier coup. Les 4 dessins prennent des façons DIFFÉRENTES de la charte (action, conséquence, métaphore, objet symbole). DEUX des 4 associations ont "genre" = "action" : il s’y passe quelque chose que l’on comprend d’un coup d’œil. ' +
+    if (o.illustration && !une) l.push('LES DEUX MEILLEURES IMAGES : le créateur recevra DEUX images en haute qualité, elles doivent lui plaire du premier coup. Les 4 dessins prennent des façons DIFFÉRENTES de la charte (action, conséquence, objet symbole). DEUX des 4 associations ont "genre" = "action" : il s’y passe quelque chose que l’on comprend d’un coup d’œil. ' +
       'Les deux autres ont "genre" = "personnage" SEULEMENT si un personnage a un vrai rôle dans l’idée (parodie et personnages du domaine public permis, voir la charte) ; sinon "genre" = "libre" et aucun personnage. ' +
       'Pour chacune : UNE idée, des couleurs vives' + (styles ? ', et parmi les styles permis le plus coloré qui aille à la scène' : '') + '.');
     else l.push('"genre" : ' + (o.illustration ? '"action" si le dessin est d’abord une action, "personnage" s’il repose sur un personnage, sinon "libre".' : 'toujours "libre".'));

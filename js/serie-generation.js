@@ -109,7 +109,7 @@
     var tpl = window.TMImport && TMImport.templateKey ? TMImport.templateKey(item.fiche) : '';
     var style = A.STYLES && A.STYLES[0] ? A.styleText(A.STYLES[0][2]) : '';
     var idee = item.fiche.artPrompt || ((item.fiche.title && item.fiche.title.fr) || 'science-fiction scene on Mars');
-    var prompt = idee + '. Art style: ' + style + '. ' + (A.artRules ? A.artRules(tpl) : A.ART_RULES) +
+    var prompt = idee + '. Art style: ' + style + '. ' + (A.artRules ? A.artRules(tpl, true) : A.ART_RULES) +
       ' Never draw the face or the likeness of a real person. A well-known fictional character may only appear as an obvious parody redrawn in our own style, in a funny offbeat situation, never as an exact copy.';
     return A.drawOne(key, prompt, A.artSize ? A.artSize(tpl) : undefined);
   }

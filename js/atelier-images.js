@@ -334,6 +334,7 @@
       }
       var it = { id: uid(), url: url, fr: l._artIdea || 'Illustration actuelle de la carte', prompt: l._artPrompt || '', style: null, styles: [], nomStyle: l._artStyle || '', importe: !l._artPrompt, styleLib: l._artPrompt ? '' : 'Image de la carte' };
       if (l._brouillon) it.q = BROUILLON;
+      if (l._large) it.large = l._large;   // point 800
       etatDepuisCouche(it, l);
       l._atlId = it.id;
       ST.hist.push(it);
@@ -620,7 +621,7 @@
     });
   }
   // Cadrage d'une image (point 142.1) : z = zoom, dx / dy = décalage en pixels de carte (voir TMAssist.img.cadRect).
-  function cad(it) { if (!it.cad) it.cad = { z: 1, dx: 0, dy: 0 }; return it.cad; }
+  function cad(it) { if (!it.cad) it.cad = { z: (A().largeDe && A().largeDe(it)) || 1, dx: 0, dy: 0 }; return it.cad; }   // point 800 : scène large = posée agrandie
   // Point 142.3 : rectangle tracé sur l'image seule (coordonnées de l'image d'origine).
   function tracerZone(cv) {
     cv.addEventListener('pointerdown', function (ev) {
@@ -845,7 +846,7 @@
   var REPARTIR = 'This picture is only a rough first idea for a card illustration. Paint a new and clearly better picture of the same idea: keep the main subject, the mood and the art style, ' +
     'but feel free to change the pose, the viewpoint, the composition and the setting to make it stronger. Do not trace the sketch and do not simply sharpen it.';
   var DECRIRE = 'Tu regardes le brouillon d’une illustration de carte de jeu de société. Décris-le pour qu’un illustrateur en peigne une NOUVELLE version, plus belle, sans voir le brouillon. ' +
-    '"scene" : EN ANGLAIS, 40 à 80 mots : le sujet principal (ce que c’est, ce qu’il fait, ses traits distinctifs), le décor en quelques mots seulement, la lumière et les 3 ou 4 couleurs dominantes. ' +
+    '"scene" : EN ANGLAIS, 40 à 80 mots : le sujet principal (ce que c’est, ce qu’il fait, ses traits distinctifs), le décor en quelques mots seulement, la lumière et les vraies couleurs des principaux éléments (celle du sujet, celle du fond, celles qui tranchent). ' +
     'Garde l’idée, pas les défauts : ne parle ni des maladresses du dessin, ni des petits objets sans importance, ni des détails de l’arrière-plan. "style" : EN ANGLAIS, le style de dessin en 3 à 10 mots (technique, trait, rendu). ' +
     'Aucun nom de jeu ni d’artiste ; une œuvre, un personnage parodié ou du domaine public, une marque détournée ou une personne réelle seulement si l’idée de départ les nomme ou si le brouillon en est clairement la parodie. Aucun texte écrit dans l’image, sauf le logo de cette marque ou un mot bien lisible dans le brouillon qui fait partie de l’idée (donne-le entre guillemets).';
   var DECRIRE_SCHEMA = { type: 'object', additionalProperties: false, required: ['scene', 'style'], properties: { scene: { type: 'string' }, style: { type: 'string' } } };
@@ -1165,7 +1166,7 @@
     var a = A(), ct = TMErgo.cardTexts();
     if (!ct.description && !ct.effects.length && !ct.title) { status('Pose d’abord des icônes ou écris un titre : les idées partent de la carte.', true); return Promise.resolve(false); }
     if (!silencieux) occupe(true, 'Claude cherche 4 façons de suggérer l’effet de la carte…');
-    var txt = 'Propose 4 idées d’image TRÈS différentes pour cette carte : 4 « messages » à faire passer, chacun avec une scène différente et, si possible, une façon différente de la charte (action, conséquence, métaphore, objet symbole). ' + a.iconicRule(4) +
+    var txt = 'Propose 4 idées d’image TRÈS différentes pour cette carte : 4 « messages » à faire passer, chacun avec une scène différente et, si possible, une façon différente de la charte (action, conséquence, objet symbole). ' + a.iconicRule(4) +
       '"fr" = le message en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
       '' + a.NOMS_IMAGE + '.';
     // Point 753 : l'Atelier suit les pouces (images aimées et refusées de cette carte).
@@ -1243,12 +1244,13 @@
     var secours = function () {
       var c = COMPOS.slice().sort(function () { return Math.random() - 0.5; }), out = [];
       var p0 = base ? base.prompt : 'An evocative card illustration for "' + (ct.title || 'a science-fiction card') + '"' + (ct.description ? ', suggesting this effect: ' + ct.description : '');
-      for (var i = 0; i < nb; i++) out.push({ fr: (base ? base.fr : ct.title || 'Idée d’après la carte') + (nb > 1 ? ' (idée ' + (i + 1) + ')' : ''), prompt: p0 + '. Composition: ' + c[i % c.length] + '. A completely different subject, place and viewpoint from any other version.' });
+      for (var i = 0; i < nb; i++) out.push({ fr: (base ? base.fr : ct.title || 'Idée d’après la carte') + (nb > 1 ? ' (idée ' + (i + 1) + ')' : ''), prompt: p0 + '. Composition: ' + c[i % c.length] + (base ? '. Exactly the subject and scene described, nothing replaced or added.' : '. A completely different subject, place and viewpoint from any other version.') });
       return out;
     };
     if (!base && !ct.title && !ct.description && !ct.effects.length) return Promise.reject(new Error('Écris ce que tu veux voir dans « 1. Ce que tu veux voir », ou pose des icônes / un titre sur la carte.'));
-    var txt = 'Propose exactement ' + nb + ' idée' + (nb > 1 ? 's' : '') + ' d’image ' + (nb > 1 ? 'TRÈS différentes les unes des autres : sujet principal, lieu, cadrage, point de vue, moment et composition changent d’une idée à l’autre (pas la même scène vue autrement). ' : 'COMPLÈTEMENT nouvelle. ') +
-      (base ? 'Toutes restent dans l’esprit de cette description de l’auteur : « ' + (base.fr || base.prompt) + ' ». ' : 'Elles illustrent cette carte. ') +
+    // Point 790 : ce que l'auteur a écrit est suivi à la lettre sur toutes les images ; seuls le cadrage, le moment et le style changent.
+    var txt = 'Propose exactement ' + nb + ' idée' + (nb > 1 ? 's' : '') + ' d’image ' + (base ? '' : nb > 1 ? 'TRÈS différentes les unes des autres : sujet principal, lieu, cadrage, point de vue, moment et composition changent d’une idée à l’autre (pas la même scène vue autrement). ' : 'COMPLÈTEMENT nouvelle. ') +
+      (base ? 'pour cette description de l’auteur : « ' + (base.fr || base.prompt) + ' ». ' + a.suivreConsigne(nb).replace(/Ce que la consigne ne dit pas[^.]*\. $/, '') : 'Elles illustrent cette carte. ') +
       (eviter ? 'Surtout PAS cette scène déjà dessinée (ni son sujet, ni sa composition) : « ' + eviter + ' ». ' : '') +
       a.iconicRule(nb, !!base) + '"fr" = l’idée en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés, cadrage), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
       '' + a.NOMS_IMAGE + '.';
@@ -1483,7 +1485,7 @@
   function auFormat(it) {
     var a = A(), W = a.artFrameRect(); if (!W) return blobDe(it.url);
     return charger(it.url).then(function (im) {
-      var T = tailleArt(); if (Math.abs(im.naturalWidth / im.naturalHeight / (T.w / T.h) - 1) < 0.03) return blobDe(it.url);
+      var T = tailleArt(); if (Math.abs(im.naturalWidth / im.naturalHeight / (T.w / T.h) - 1) < 0.03) return blobDe(it.url).then(function (b) { try { b._entiere = true; } catch (e) {} return b; });
       var r = placeImage(im, it, W), plein = r.x < 0.01 && r.y < 0.01 && r.x + r.w > 0.99 && r.y + r.h > 0.99;
       return canBlob(TMCroquis.image({ fond: 'image', formes: [] }, T.w, T.h, im, plein ? r : placeImage(im, {}, W)));
     });
@@ -1492,7 +1494,9 @@
   // opt.image / opt.mask (point 142) : image et masque préparés (zones transparentes du masque = à redessiner).
   function editer(key, it, consigneRet, opt) {
     var a = A(), lg = !!it.logo; opt = opt || {};
+    var entiere = false;   // point 800 : l'image part entière, au format de la carte : le résultat garde sa scène large
     return (opt.image || opt.images ? Promise.resolve(opt.image) : lg || opt.taille ? blobDe(it.url) : auFormat(it)).then(function (blob) {
+      entiere = !lg && !opt.image && !opt.images && !opt.taille && !!blob && !!blob._entiere;
       function envoyer(taille) {
       var fd = new FormData();
       fd.append('model', a.oaiModel()); fd.append('prompt', consigneRet);
@@ -1511,6 +1515,7 @@
       if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', a.priceOne(opt.q || (lg ? FINIE : BROUILLON)) || TMCost.DEFAUT.images);
       var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
       if (!u) throw new Error('réponse sans image');
+      if (entiere && a.largeDe && a.largeDe(it)) a.noterLarge(u, a.largeDe(it));
       return lg ? a.detourer(u) : u;
     });
   }

@@ -1,0 +1,21 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "resources/microbe": {
+   "ecart": -9,
+   "haut": -12
+  },
+  "tiles/greenery": {
+   "ecart": -28,
+   "haut": -18
+  },
+  "tiles/ocean": {
+   "ecart": -28,
+   "haut": -18
+  },
+  "tiles/sp_mining_area": {
+   "ecart": -28,
+   "haut": -18
+  }
+ }
+}

@@ -1893,15 +1893,28 @@ function artRatio(tpl) {
   var W = artFrameRect(tpl); return W && W.h > 0 ? W.w / W.h : 1.5;
 }
 function artSize(tpl) { return tailleRatio(artRatio(tpl)); }
-function artCompo(tpl) {
+function artCompo(tpl, classique) {
   var r = artRatio(tpl), t = r.toFixed(2);
   // Bandeau des Préludes : plus large que ce qu'OpenAI accepte (3:1) : le haut et le bas dépassent un peu de la carte.
   if (r > 3.05) return 'Framing: this image goes into a very wide horizontal banner (' + t + ':1): the full width stays visible but only a central band of about ' + Math.round(300 / r) + '% of the height is kept. ' +
     'Keep the whole main subject, complete and uncut, inside that central band; only plain background scenery above and below it. ';
+  // Point 800 (1er janvier 2027) : scène dessinée PLUS LARGE que la fenêtre, sujet plus petit dedans. L'image est ensuite posée agrandie
+  // (ZOOM_LARGE) : environ 15 % dépasse de chaque côté, le sujet garde sa taille d'avant sur la carte, et l'image peut être déplacée sans trou.
+  if (!classique && !/^(corporation|prelude)/.test(tpl || E.templateName() || '')) return 'Framing: ' + MARQUE_LARGE + ' the illustration window of the card (' + t + ':1' + (r > 2.5 ? ', a wide panoramic band' : r < 0.9 ? ', taller than wide' : '') + '). ' +
+    'Only the central 70% of the width and of the height is visible at first; the outer band (15% on every side) is spare scenery kept so the picture can be moved around. ' +
+    'Compose a wide shot: the whole main subject, complete and uncut, in the middle, fairly small, filling about 40 to 45% of the image height and never more than 55% of its width. ' +
+    'The scene simply continues to the four edges (same ground, sky and scenery, same level of finish): nothing important in the outer band, no vignette, no dark or blurred border, no frame. ';
   return 'Framing: this image has the exact proportions of the illustration window of the card (' + t + ':1' + (r > 2.5 ? ', a wide panoramic band' : r < 0.9 ? ', taller than wide' : '') + '): it is shown whole, nothing is cropped. ' +
     'Compose for these proportions: put the whole main subject, complete and uncut, in the middle, filling about 60 to 70% of the height, with plain background scenery all around it. ';
 }
-function artRules(tpl) { return (ART_RULES + ' ' + artCompo(tpl)).trim(); }
+// Point 800 : une image dessinée avec la scène large est reconnue à sa consigne (MARQUE_LARGE) au moment du dessin, puis suivie par son adresse
+// le temps de la page ; l'image, sa fiche de galerie (`large`) et son calque (`_large`, champ facultatif du RAW) gardent le zoom de pose.
+// Absent = image d'avant, posée comme avant. classique = true : ancienne composition (cartes de série dessinées en coulisses).
+var ZOOM_LARGE = 1.43, MARQUE_LARGE = 'this image is placed enlarged behind', LARGES = {};
+function cleLarge(u) { u = String(u || ''); return u.length + ':' + u.slice(-80); }
+function noterLarge(u, z) { if (u) LARGES[cleLarge(u)] = z || ZOOM_LARGE; }
+function largeDe(it) { var z = it && (Number(it.large) || LARGES[cleLarge(it.url)]); return z > 1 && z < 3 ? z : 0; }
+function artRules(tpl, classique) { return (ART_RULES + ' ' + artCompo(tpl, classique)).trim(); }
 function images(newIdeas, n, autoUse, consigne) {
   var key = lsGet(LS_OAI);
   if (!key) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
@@ -1977,6 +1990,14 @@ function iconicRule(nb, sansMelange) {
     'Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
     TMCharte.controle('images');
 }
+// Point 790 (1er janvier 2027, journal : 28 images pour une seule consigne sur OF060) : une consigne écrite par l'auteur est suivie À LA LETTRE
+// sur toutes les images. La variété ne vient plus que du cadrage, du moment et du style : plus d'idée voisine « pour varier ».
+function suivreConsigne(nb) {
+  return (nb > 1 ? 'Les ' + nb + ' images appliquent TOUTES cette consigne À LA LETTRE : le même sujet et la même scène, exactement ce qu’elle demande, avec chaque détail qu’elle donne (objet, personnage, lieu, couleur, action). ' +
+    'Seuls changent d’une image à l’autre : le cadrage ou le point de vue, le moment précis de la scène, et le style. ' : 'L’image applique cette consigne À LA LETTRE : exactement ce qu’elle demande, avec chaque détail qu’elle donne. ') +
+    'N’interprète pas, ne remplace rien par une idée voisine, n’ajoute ni gag ni autre sujet, et ne t’écarte jamais de la consigne pour faire varié ou pour suivre une autre règle. ' +
+    'Ce que la consigne ne dit pas reste comme sur les illustrations affichées. ';
+}
 // Idées ET styles libres (E2, E3). garder = scènes déjà trouvées, à redessiner dans d'autres styles.
 var STYLE_LIBRE = '"style" = le nom du style en français (2 à 5 mots). "styleConsigne" = la consigne de style EN ANGLAIS pour le générateur d’images (15 à 35 mots : technique, matière, trait, lumière, palette). ' +
   'Jamais de style enfantin ou de jouet (briques, figurines, jouets, peluches, pâte à modeler, 3D ronde et brillante), sauf si l’auteur le demande. Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). ' +
@@ -1987,12 +2008,13 @@ function ideesStyles(ct, nb, idees, styles, garder, consigne) {
   if (garder) txt = 'Voici ' + (garder.length > 1 ? garder.length + ' scènes déjà choisies' : 'une scène déjà choisie') + ' pour cette carte : ' + garder.map(function (x, i) { return (i + 1) + ') « ' + x.fr + ' » : ' + x.prompt; }).join(' ') +
     ' Garde ces scènes telles quelles, dans le même ordre ("fr" et "prompt" recopiés), et donne à chacune un NOUVEAU style, très différent des autres. ';
   else txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte' : 'Imagine ' + nb + ' illustrations pour cette carte') + ', à partir du titre, du type de carte, des effets et du texte d’ambiance. ' +
-    (nb > 1 ? 'Les ' + nb + ' dessins doivent être VRAIMENT différents : ' + nb + ' idées différentes (autre sujet, autre moment, autre point de vue), pas quatre fois le même sujet habillé autrement, et ' + nb + ' styles pertinents pour la carte. ' : '') +
+    // Point 790 (1er janvier 2027) : avec une consigne écrite, les images ne cherchent plus à être des idées différentes (voir plus bas).
+    (nb > 1 && !consigne ? 'Les ' + nb + ' dessins doivent être VRAIMENT différents : ' + nb + ' idées différentes (autre sujet, autre moment, autre point de vue), pas quatre fois le même sujet habillé autrement, et ' + nb + ' styles pertinents pour la carte. ' : '') +
     'On doit comprendre le sujet au premier coup d’œil, sur une carte tenue en main. ' + iconicRule(nb);
   if (consigne) txt += 'CONSIGNE DE L’AUTEUR, prioritaire sur tout le reste (sujet, style, cadrage) : « ' + consigne + ' ». Elle répond aux illustrations affichées en ce moment : ' +
-    IMG.items.filter(function (x) { return x.prompt; }).map(function (x, i) { return (i + 1) + ') « ' + x.fr + ' » (' + TMPouces.stylePourIA(styleName(x.style)) + ') : ' + x.prompt; }).join(' ') + ' Chacun des dessins la respecte vraiment. ' + consignesAvant('i', consigne) +
+    IMG.items.filter(function (x) { return x.prompt; }).map(function (x, i) { return (i + 1) + ') « ' + x.fr + ' » (' + TMPouces.stylePourIA(styleName(x.style)) + ') : ' + x.prompt; }).join(' ') + ' ' + suivreConsigne(nb) + consignesAvant('i', consigne) +
     'Si elle demande de garder ou de modifier une de ces illustrations, repars de sa scène ou de son style malgré les listes ci-dessous. ';
-  if (dejI.length && !garder) txt += 'Ces idées ont DÉJÀ été proposées pour cette carte : n’en reprends AUCUNE, ni la même scène ni le même sujet principal, trouve des angles neufs : ' + dejI.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ';
+  if (dejI.length && !garder && !consigne) txt += 'Ces idées ont DÉJÀ été proposées pour cette carte : n’en reprends AUCUNE, ni la même scène ni le même sujet principal, trouve des angles neufs : ' + dejI.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ';
   if (dejS.length) txt += 'Styles déjà utilisés pour cette carte, à ne pas reprendre (sauf pouce vert) : ' + dejS.map(TMPouces.stylePourIA).join(', ') + '. ';
   var pouces = TMPouces.consigne(['i']); if (pouces) txt += '\n' + pouces;   // point 535
   txt += '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, ' + NOMS_IMAGE + ', sans parler du style. ';
@@ -2069,6 +2091,7 @@ function drawOne0(key, prompt, size, opts) {
     if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne(q || 'medium') || TMCost.DEFAUT.images);   // point 267 : prix de la qualité réellement demandée
     var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
     if (!u) { var ve = new Error('réponse sans image'); ve.vide = true; throw ve; }
+    if (prompt.indexOf(MARQUE_LARGE) >= 0 && !(opts && opts.transparent)) noterLarge(u);   // point 800
     if (!(opts && (opts.transparent || opts.strictQuality))) TMCouleurs.noter(u);   // point 765 : couleur dominante retenue (illustrations seulement : ni logos, ni vignettes de style)
     return opts && opts.transparent ? detourer(u) : u;
   }).catch(function (e) {
@@ -2081,7 +2104,8 @@ function drawOne0(key, prompt, size, opts) {
 // Point 133 (14 décembre) : « Variantes de cette idée » (4 variantes au hasard) est retiré : on peaufine une image dans
 // l'Atelier d'images (retouches précises cochées une à une, phrase libre, un seul bouton « Générer »).
 // L'Atelier donne un cadrage neutre à toute image affichée : seul un cadrage changé compte comme réglé à la main.
-function cadree(it) { return !!(it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)); }
+// Point 800 : le cadrage neutre d'une image à scène large est son zoom de pose.
+function cadree(it) { return !!(it.cad && (it.cad.z !== (largeDe(it) || 1) || it.cad.dx || it.cad.dy)); }
 // Point 782 : chaque image garde son dernier cadrage (zoom, place) et sa lumière, PARTOUT où l'on change d'image : liste des illustrations,
 // brouillon / version finie, dernières images essayées, galerie, Atelier, propositions d'optimisation. Au moment où une image en remplace une
 // autre sur la carte, le cadrage de celle qui part est noté ici (par identifiant d'image, le temps de la page) ; quand elle revient, elle le
@@ -2101,6 +2125,7 @@ function useImage(it, opts) {
     var donne = !!(opts && opts.cadrageDonne), part = E.artLayer && E.artLayer(); if (!donne || (part && part._atlId !== it.id)) noterCadrageCarte();
     var memo = (!donne && it.id && CADRAGES[it.id]) || null, prop = !!(opts && opts.proposition) && !memo;
     if (memo) { it.cad = memo.cad; it.lum = memo.lum; }
+    var lz = largeDe(it); if (lz) it.large = lz;
     // L'illustration précédente, quelle qu'elle soit (générée, déposée, celle de la carte d'origine), est remplacée, jamais empilée (E4, 248).
     E.retirerIllustrations();
     if (remplace && !remplace._isReference && !remplace._hzLogo && !remplace._logo) Object.keys(aLayers).forEach(function (id) { if (aLayers[id] === remplace) E.removeLayer(id); });
@@ -2112,7 +2137,9 @@ function useImage(it, opts) {
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; var ns = nomDuStyle(it); if (ns) aLayers[ok]._artStyle = ns; }   // _artStyle : point 538, champ facultatif du RAW
     if (aLayers[ok] && it.q === 'low') aLayers[ok]._brouillon = true;   // point 491 : champ facultatif du RAW, seulement pour un brouillon
     // Point 142 : cadrage fait dans l'Atelier (déplacer, zoomer, dézoomer) appliqué tel quel sur la carte.
+    if (aLayers[ok] && lz) aLayers[ok]._large = lz;   // point 800 : champ facultatif du RAW
     if (aLayers[ok] && (cadree(it) || (memo && it.cad))) cadApply(aLayers[ok], it.cad);
+    else if (aLayers[ok] && lz && !(opts && opts.proposition)) { cadApply(aLayers[ok], { z: lz }); if (aLayers[ok]._cadreAuto) aLayers[ok]._cadreAuto = [aLayers[ok].x, aLayers[ok].y, aLayers[ok].width, aLayers[ok].height]; }
     // Point 148 : image agrandie par IA : la pastille dpi de la carte le dit (jamais confondue avec une vraie haute résolution).
     if (aLayers[ok] && it.agr) aLayers[ok]._agr = { f: Math.round(it.agr.f * 100) / 100 };
     // Point 312 : luminosité et contraste de l'Atelier, gardés dans le RAW (l'image d'origine reste intacte).
@@ -2225,7 +2252,7 @@ function galAdd(it, deja) {
   if (!it || !it.url) return;
   if (!deja) annoncerImage(it);
   galThumb(it.url).then(function (thumb) {
-    var rec = { id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', style: it.style, t: Date.now(), q: it.q };
+    var rec = { id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', style: it.style, t: Date.now(), q: it.q }; if (largeDe(it)) rec.large = largeDe(it);
     return galDb().then(function (db) {
       var tx = db.transaction('img', 'readwrite'), os = tx.objectStore('img');
       os.put(rec);
@@ -2355,7 +2382,7 @@ function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHist
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
 var IMG_API = { galerie: { ajouter: galAdd, liste: function () { return GAL.list; }, ameliorer: affinerGalerie }, sysTextes: sysTextes, sysImages: sysImages, annoncerImage: annoncerImage, LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, STYLES: STYLES, styleOf: styleOf, nomDuStyle: nomDuStyle, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, NOMS_IMAGE: NOMS_IMAGE, iconicRule: iconicRule, rewriteSafe: rewriteSafe, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
-  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, artRatio: artRatio, tailleRatio: tailleRatio, tailleClassique: tailleClassique, tailleRefusee: tailleRefusee, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
+  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, artSize: artSize, artRatio: artRatio, suivreConsigne: suivreConsigne, largeDe: largeDe, noterLarge: noterLarge, tailleRatio: tailleRatio, tailleClassique: tailleClassique, tailleRefusee: tailleRefusee, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
   try { if (!E || !E.balanceInput || !TB()) return null; lireEquil(); var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }

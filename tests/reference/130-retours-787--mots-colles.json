@@ -1,0 +1,66 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresIgnorer": 0,
+  "avantIgnorer": 1,
+  "bulle": [
+   "« quelle production »",
+   "Ignorer"
+  ],
+  "corrige": "(Nécessite au moins 13% d’oxygène. Diminuez n’importe quelle production de plantes de 2. 1 PV par animal sur cette carte.)",
+  "essais": [
+   [
+    "Diminuez n’importe quelleproduction de plantes",
+    [
+     "quelleproduction -> quelle production"
+    ]
+   ],
+   [
+    "La surface de Mars, autrefois désertique, accueille aujourd’hui des mégacrédits et Ganymède",
+    []
+   ],
+   [
+    "Piochezune carte",
+    [
+     "Piochezune -> Piochez une"
+    ]
+   ],
+   [
+    "PLACEZ VOTREMARQUEUR SUR UNE ZONE",
+    [
+     "VOTREMARQUEUR -> VOTRE MARQUEUR"
+    ]
+   ],
+   [
+    "Terraformation jovienne puisque toutefois longtemps parfois",
+    []
+   ],
+   [
+    "Augmentez votreproduction de M€ de 2",
+    [
+     "votreproduction -> votre production"
+    ]
+   ],
+   [
+    "Les Phobolog sont arrivés",
+    []
+   ],
+   [
+    "Chaqueville vous rapporte",
+    [
+     "Chaqueville -> Chaque ville"
+    ]
+   ],
+   [
+    "vous pouvezdéfausser",
+    [
+     "pouvezdéfausser -> pouvez défausser"
+    ]
+   ]
+  ],
+  "imageInchangee": true,
+  "restants": 0,
+  "soulignes": 1,
+  "texteGarde": "(Piochezune carte.)"
+ }
+}

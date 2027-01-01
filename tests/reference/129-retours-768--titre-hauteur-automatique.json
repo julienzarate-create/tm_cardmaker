@@ -4,32 +4,32 @@
   "Colonie interstellaire géante": {
    "aLaMain": {
     "refait": false,
-    "y": 225
+    "y": 228
    },
    "fait": true,
    "taille": 39.1,
-   "y": 218,
-   "yAuto": 218
+   "y": 221,
+   "yAuto": 221
   },
   "Dunes": {
    "aLaMain": {
     "refait": false,
-    "y": 225
+    "y": 228
    },
    "fait": true,
    "taille": 50,
-   "y": 218,
-   "yAuto": 218
+   "y": 221,
+   "yAuto": 221
   },
   "Réserve du chasma d’Eos": {
    "aLaMain": {
     "refait": false,
-    "y": 224
+    "y": 228
    },
    "fait": true,
-   "taille": 40.8,
-   "y": 217,
-   "yAuto": 217
+   "taille": 41.3,
+   "y": 221,
+   "yAuto": 221
   }
  }
 }

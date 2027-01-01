@@ -139,7 +139,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 872
+     "y": 761
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -189,7 +189,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
      "_auto": true,
-     "_ax": 90,
+     "_ax": 89,
      "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -213,7 +213,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 90,
+     "x": 89,
      "y": 629
     },
     "id": "dragdropdiv9",
@@ -235,8 +235,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 168,
-     "y": 617
+     "x": 149,
+     "y": 612
     },
     "id": "dragdropdiv10",
     "nom": "Astérisque"
@@ -247,7 +247,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 265,
+     "_ax": 219,
      "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -271,7 +271,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 265,
+     "x": 219,
      "y": 629
     },
     "id": "dragdropdiv11",
@@ -293,8 +293,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 343,
-     "y": 617
+     "x": 279,
+     "y": 612
     },
     "id": "dragdropdiv12",
     "nom": "Astérisque"
@@ -304,7 +304,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 438,
+     "_ax": 342,
      "_ay": 647,
      "_defH": 78,
      "_defW": 78,
@@ -325,7 +325,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 62,
-     "x": 438,
+     "x": 342,
      "y": 647
     },
     "id": "dragdropdiv13",
@@ -336,7 +336,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.865424430641822,
      "_auto": true,
-     "_ax": 558,
+     "_ax": 430,
      "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -359,7 +359,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 180,
-     "x": 558,
+     "x": 430,
      "y": 629
     },
     "id": "dragdropdiv14",
@@ -371,8 +371,8 @@
      "_ar": 0.8661087866108786,
      "_astRule": "SANS AUGMENTER L’OXYGÈNE",
      "_auto": true,
-     "_ax": 357,
-     "_ay": 740,
+     "_ax": 643,
+     "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_defH": 121,
@@ -395,8 +395,8 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 357,
-     "y": 740
+     "x": 643,
+     "y": 629
     },
     "id": "dragdropdiv15",
     "nom": "Forêt sans O₂"
@@ -417,8 +417,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 435,
-     "y": 728
+     "x": 703,
+     "y": 612
     },
     "id": "dragdropdiv16",
     "nom": "Astérisque"

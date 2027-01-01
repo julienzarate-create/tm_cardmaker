@@ -24,6 +24,7 @@
    },
    "vue": {
     "boutons": [
+     "Texte de règle",
      "Mettre à jour le texte",
      "Centrer",
      "Aligné à gauche",
@@ -121,7 +122,7 @@
   "title": {
    "avant": {
     "aligne": "center",
-    "hauteur": 43,
+    "hauteur": 48,
     "largeur": 665,
     "milieu": 414,
     "police": 50,
@@ -129,7 +130,7 @@
    },
    "centre": {
     "aligne": "center",
-    "hauteur": 43,
+    "hauteur": 48,
     "largeur": 665,
     "milieu": 414,
     "police": 50,
@@ -137,14 +138,14 @@
    },
    "defaut": {
     "aligne": "center",
-    "hauteur": 43,
+    "hauteur": 48,
     "largeur": 665,
     "milieu": 414,
     "police": 50,
     "selection": true
    },
-   "moins2": 43,
-   "plus1": 44,
+   "moins2": 48,
+   "plus1": 49,
    "vue": {
     "boutons": [
      "−",
@@ -153,7 +154,7 @@
      "Centrer le titre"
     ],
     "sousLesAvis": true,
-    "taille": "45 pxréduit pour tenir"
+    "taille": "50 px"
    }
   }
  }

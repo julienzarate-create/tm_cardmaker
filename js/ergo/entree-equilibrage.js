@@ -658,6 +658,7 @@ E.refreshTexts = function (force) {
   var changed = false, r = roles(), d = r.description ? L(r.description) : null;
   if (d && (force || isAutoable(d, "description"))) {
     var full = E.paren(E.generateDescription()); SHORT = true; var sh = E.paren(E.generateDescription()); SHORT = false;
+    if (d._regle) { full = sansParen(full); sh = sansParen(sh); }   // point 794 : « Texte de règle », sans parenthèses
     var was = d._autoFull;
     d._autoShort = sh !== full ? sh : undefined;
     // Point 711 : seuls des retours à la ligne ont été ajoutés à la main : le texte est déjà le bon.

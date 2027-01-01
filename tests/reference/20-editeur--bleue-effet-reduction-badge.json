@@ -219,7 +219,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 9,
-     "x": 390,
+     "x": 401,
      "y": 287
     },
     "id": "dragdropdiv11",
@@ -253,7 +253,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 289,
+     "x": 300,
      "y": 269
     },
     "id": "dragdropdiv12",
@@ -286,8 +286,8 @@
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 122,
-     "x": 416,
+     "width": 101,
+     "x": 427,
      "y": 272
     },
     "id": "dragdropdiv14",
