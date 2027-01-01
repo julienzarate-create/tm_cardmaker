@@ -1,0 +1,10 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "charte": true,
+  "element": true,
+  "exemple": true,
+  "scene": true,
+  "theme": true
+ }
+}

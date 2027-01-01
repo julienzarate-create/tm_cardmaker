@@ -31,7 +31,7 @@
    "Proposition 1/2",
    "▶",
    "Caméléons moléculairesChaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars",
-   "Chant des mimesElles ont appris à chanter comme les autres",
+   "Le Chant des mimesElles ont appris à chanter comme les autres",
    "Chaque badge joué devient un costume.",
    "🎤",
    "Variante de celle-ci",
@@ -51,12 +51,12 @@
   },
   "suivante": {
    "placeIntacte": true,
-   "titre": "CHANT DES MIMES"
+   "titre": "LE CHANT DES MIMES"
   },
   "tropLongue": true,
   "variante": {
    "placeIntacte": true,
-   "titre": "CHANT DES MIMES 2"
+   "titre": "LE CHANT DES MIMES 2"
   }
  }
 }

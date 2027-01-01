@@ -1,0 +1,35 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "fermeeParLaCroix": 0,
+  "images": {
+   "apresAmelioration": {
+    "boutons": [
+     "Revenir au brouillon",
+     "Améliorer",
+     "Améliorer",
+     "Améliorer"
+    ],
+    "cases": 4,
+    "demandes": 5
+   },
+   "boutons": [
+    "Améliorer",
+    "Améliorer",
+    "Améliorer",
+    "Améliorer"
+   ],
+   "brouillons": 4,
+   "listeEncoreOuverte": 4,
+   "retourAuBrouillon": {
+    "bouton": "Remettre la version finie",
+    "demandes": 5
+   }
+  },
+  "titre": {
+   "deuxieme": "TITRE 2",
+   "listeEncoreOuverte": 4,
+   "pose": "TITRE 1"
+  }
+ }
+}

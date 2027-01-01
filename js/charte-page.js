@@ -33,7 +33,8 @@
       'Modifie-les librement : chaque changement est gardé tout de suite dans ce navigateur et vaut dès la demande suivante. Les propositions déjà prêtes ne changent pas.</div>' +
       TMCharte.SECTIONS.map(function (s) {
         return '<div class="charte-partie"><div class="charte-nom">' + esc(s[1]) + '</div><div class="smod-label">' + AIDE[s[0]] + '</div>' +
-          '<textarea class="as-in charte-texte" id="charte-texte-' + s[0] + '" data-charte="' + s[0] + '" rows="9" spellcheck="true" aria-label="Charte : ' + esc(s[1]) + '"></textarea>' +
+          '<div class="charte-mic"><textarea class="as-in charte-texte" id="charte-texte-' + s[0] + '" data-charte="' + s[0] + '" rows="9" spellcheck="true" aria-label="Charte : ' + esc(s[1]) + '"></textarea>' +
+          (window.TMMicro && TMMicro.possible() ? '<button type="button" class="as-mic" data-charte-mic="' + s[0] + '" title="Dicter une règle : elle s’ajoute à la fin de cette partie. Clic pour parler, reclic pour arrêter.">🎤</button>' : '') + '</div>' +
           '<div class="charte-pied"><div class="smod-label charte-etat" id="charte-etat-' + s[0] + '"></div>' +
           '<button type="button" class="btn btn-g" id="charte-origine-' + s[0] + '" data-charte-origine="' + s[0] + '" title="Remet le texte d’origine de cette partie. Ton texte actuel est perdu.">Revenir à la version d’origine</button></div></div>';
       }).join('') +
@@ -65,6 +66,8 @@
       host.addEventListener('click', function (ev) {
         var b = ev.target.closest && ev.target.closest('button'); if (!b) return;
         var k = b.getAttribute('data-charte-origine'), o = b.getAttribute('data-style-oublier');
+        var mic = b.getAttribute('data-charte-mic');   // point 766 : la phrase dictée s'ajoute sur une nouvelle ligne, et elle est gardée comme une frappe
+        if (mic) { TMAssist.dicter(b, function (t) { var z = el('charte-texte-' + mic); if (!z) return; z.value = z.value.replace(/\s+$/, '') + (z.value.trim() ? '\n' : '') + '- ' + t.charAt(0).toUpperCase() + t.slice(1); z.dispatchEvent(new Event('input', { bubbles: true })); z.scrollTop = z.scrollHeight; }); return; }
         if (k) { TMCharte.ecrire(k, null); el('charte-texte-' + k).value = TMCharte.lire(k); majEtat(k); }
         else if (b.id === 'charte-origine-tout') TMDialogue.confirmer('Remettre les cinq parties de la charte à leur version d’origine ? Tes modifications seront perdues.', { oui: 'Remettre la version d’origine', danger: true }).then(function (ok) { if (ok) { TMCharte.origine(); remplir(); } });
         else if (o) { TMPouces.rangerStyle(o, ''); rendreStyles(); }

@@ -289,7 +289,7 @@
     var elems = [];
     restes.concat(dansBoites).forEach(function (t) {
       var sb = sombre(D, W, t);
-      if (t.h < 31 && !(sb > 0.5 && t.h <= 16 && t.w >= 12 && t.w <= 50 && t.w > t.h * 1.6)) return;   // texte, traits fins
+      if (t.h < 31 && !(sb > 0.5 && t.h <= 16 && t.w >= 9 && t.w <= 50 && t.w > t.h * 1.6)) return;   // texte, traits fins
       if (t.h < 31) { elems.push({ t: t, moins: true }); return; }   // signe « − »
       if (t.w < 12 && t.boite === undefined) return;   // parenthèse, trait
       if (sb > 0.45 && t.w > t.h * 2.6 && t.boite === undefined) return;   // ligne de texte

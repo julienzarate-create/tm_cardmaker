@@ -140,6 +140,15 @@ var SIGN_F = 0.4, SIGN_GAP = 0.16;
 // Point 165 (15 décembre) : le signe a une taille NATIVE unique, celle des cartes officielles (12 px pour une ressource
 // de 30 px) : 40 % d'une ressource à 100 %, quelle que soit l'icône qu'il précède (oxygène, tuile, carte…). Il suit
 // seulement l'agrandissement ou la réduction de son icône par rapport à la taille native de celle-ci.
+// Point 767 : proportions du « − » collé à un chiffre, en part de la hauteur du chiffre (mesurées sur la carte officielle X81).
+// CHIFFRE_HAUT = hauteur d'un chiffre de la police Prototype pour une taille de police de 1 ; l'écart tient compte du blanc
+// que la police laisse à gauche du chiffre.
+var MOINS_COURT = { long: 0.40, ecart: 0.13 - 0.04, epais: 0.17 }, CHIFFRE_HAUT = 0.72;   // 0,04 = blanc de la police à gauche du chiffre
+function signeCourt(l, k) {
+  var sm = l && l._sm; if (!sm || (k !== "icon" && k !== "gp") || l._inReq || l._inVP || sm.g) return false;
+  if (sm.x) return !maxDit(l);
+  return affChiffre(l, smCount(l));
+}
 function signRef(l, h) {
   var o = null;
   try { o = typeof officialSize === "function" && l && l.type === "block" ? officialSize(l) : null; } catch (e) { o = null; }
@@ -166,8 +175,8 @@ var PROD_TILE_IN = 1.15;
 // depuis, bouton « Par défaut ») ; { h, b, c } = vide en px (haut, bas, côtés) réglé à la main entre le bord de la boîte et ce
 // qu'elle contient de plus proche, fond rouge « autre joueur » compris : 0 au minimum, donc rien ne dépasse jamais.
 var PROD_PADY_SERRE = 0.15, PROD_VIDE_MIN = 2, PROD_MARGE_MAX = 60, PROD_H_MIN = 30, PROD_H_MAX = 120;
-function drawSign(ctx, s, x, cy, w) {
-  var t = Math.max(2, w / 6);
+function drawSign(ctx, s, x, cy, w, ep) {
+  var t = ep || Math.max(2, w / 6);
   ctx.save(); ctx.fillStyle = "#000000";
   ctx.fillRect(x, cy - t / 2, w, t);
   if (s === "+") ctx.fillRect(x + w / 2 - t / 2, cy - w / 2, t, w);
@@ -389,7 +398,14 @@ function smParts0(l, h) {
     parts.push({ k: "in", s: vpLabel(l), x: 0, w: iw, vp: true });
     return { w: iw, parts: parts };
   }
-  if (neg || pos) { var sr1 = signRef(l, h); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: sr1 * SIGN_F }); x += sr1 * (SIGN_F + SIGN_GAP); }
+  // Point 767 (31 décembre 2026) : un « − » collé à un chiffre (« −3 [plante] ») est court, épais et tout près du chiffre, comme sur
+  // les cartes officielles (X81) : trait long de 40 % de la hauteur du chiffre, épais de 17 %, à 13 % du chiffre. Dessin seulement :
+  // rien ne change dans le RAW, la largeur du calque est recalculée à l'ouverture (centre conservé, voir drawSmart). Le « − » seul
+  // devant une icône, le « + », la pièce M€ et les boîtes de production gardent le grand signe.
+  if (neg && signeCourt(l, k)) {
+    var hc = chiffreRef(l, h) * 0.7 * CHIFFRE_HAUT;
+    parts.push({ k: "sgn", s: "-", x: 0, w: hc * MOINS_COURT.long, t: hc * MOINS_COURT.epais }); x += hc * (MOINS_COURT.long + MOINS_COURT.ecart);
+  } else if (neg || pos) { var sr1 = signRef(l, h); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: sr1 * SIGN_F }); x += sr1 * (SIGN_F + SIGN_GAP); }
   if (l._inReq && cat(l) === "tags") gap = h * 0.085;   // point 578 : badges répétés du prérequis presque collés, comme sur les cartes officielles
   if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
   var n = smCount(l);
@@ -561,7 +577,7 @@ function moinsPiece(ctx, txt, x, y0, w, hh) {
   ctx.fillRect(x0, yc - ep / 2 + fs * 0.03, tr, ep);
   ctx.fillText(txt, x0 + tr + ec, yc + fs * 0.06);
 }
-E.moinsPiece = moinsPiece;
+E.moinsPiece = moinsPiece; E.smParts = smParts;   // smParts : lu par les essais (point 767)
 // Contour du chiffre des PV (orange puis jaune, comme le « 1 » de la pastille) ; le remplissage noir vient après.
 E.drawSmart = function (ctx, l, img) {
   if (!needsSmartDraw(l)) return false;
@@ -592,7 +608,7 @@ E.drawSmart = function (ctx, l, img) {
     } else if (p.k === "res") {
       var ri = smImg("resources", p.src); if (ri) ctx.drawImage(ri, x, y0 + p.y * s, w, p.h * s);
     } else if (p.k === "sgn") {
-      drawSign(ctx, p.s, x, y0 + hh / 2, w);
+      drawSign(ctx, p.s, x, y0 + hh / 2, w, p.t ? p.t * s : 0);
     } else if (p.k === "sub") {
       drawSub(ctx, p.sub, x, y0 + p.y * s, w);
     } else if (p.k === "subslash") {   // « ou » entre deux symboles : petit « / » fin
@@ -1296,6 +1312,7 @@ function mcBoite(l) { var b = l && boxOf(l); return !!(b && !b._inReq && smKind(
 E.changeN = function (id, d, bouton) {
   var l = L(id); if (!l) return;
   ensureSm(l);
+  if (!l._sm) return;   // audit A4 (31 décembre 2026) : élément sans compteur (badge de la zone badge, plaque « Objectif ») : rien à changer, pas de plantage
   // Point 694 : … 2, 1, 0, −1, −2… partout (remplace « jamais 0 » des points 279, 332 et 652).
   if (bouton && mcSuite(l)) {
     var signeDevant = !boxOf(l) && !l._inReq && l._sm.neg && !l._sm.negIn;   // « − » devant la pièce : ◀ ▶ règle le nombre écrit dedans

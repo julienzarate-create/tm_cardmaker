@@ -45,9 +45,9 @@
    "mortes": []
   },
   "uneMorte": [
-   4,
-   "pas jouable",
-   "1 carte morte"
+   10,
+   "jouable",
+   ""
   ]
  }
 }

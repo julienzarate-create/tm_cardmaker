@@ -285,9 +285,6 @@ function _isEffectText(lyr) {
 
 
 // La carte en cours n'est jamais perdue : elle reste dans « 🗂️ Mes cartes » (plus de question « Nouveau projet ? »).
-function clickNew() {
-  resetProject(false); if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
-}
 
 function clickLoadNewProject() {
   clickLoadProject();

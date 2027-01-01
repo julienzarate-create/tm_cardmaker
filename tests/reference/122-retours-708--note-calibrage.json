@@ -22,7 +22,7 @@
     "Pas assez de badges Espace"
    ],
    "sans cartes rouges": [
-    2,
+    1.9,
     "pas jouable",
     "Pas assez de cartes rouges"
    ],
@@ -51,7 +51,7 @@
     "sousSept": "3 sur 40"
    },
    "VCT 120": {
-    "mediane": 9.9,
+    "mediane": 9.8,
     "sousSept": "1 sur 40"
    },
    "VCT 200": {

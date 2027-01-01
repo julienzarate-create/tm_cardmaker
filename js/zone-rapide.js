@@ -72,12 +72,15 @@
     else if (a === 'fermer') ouvert = null;
     else if (a === 'poser') {
       var i = Number(b.getAttribute('data-i')), x = R().liste(ouvert)[i]; if (!x) return;
-      if (R().poser(ouvert, i)) { choisi[ouvert] = x; ouvert = null; }   // la liste se ferme après un choix ; son bouton la rouvre
+      if (R().poser(ouvert, i)) choisi[ouvert] = x;   // point 764 : la liste reste ouverte (✕ ou changement de carte la ferment), la proposition choisie reste entourée
     } else if (a === 'modif') ouvert = ouvert === 'm' ? null : 'm';
     else if (a === 'modif-go') modifier();
     else if (a === 'modif-mode') M.zero = b.getAttribute('data-v') === '1';
     else if (a === 'modif-style') { choisirStyle(b.getAttribute('data-v')); }
     else if (a === 'affiner') affiner(b.getAttribute('data-q'));
+    // Point 763 : sous chaque brouillon de la liste « Illustrations » : « Améliorer » (payant, clic explicite), puis « Revenir au brouillon ».
+    else if (a === 'aff-prop') { var ia = Number(b.getAttribute('data-i')), xa = R().liste('i')[ia], sel = choisi.i === xa; R().affiner(ia, b.getAttribute('data-q')).then(function (ok) { if (ok && sel) choisi.i = R().liste('i')[ia]; sigs = {}; maj(); }); }
+    else if (a === 'ech-prop') { var ie = Number(b.getAttribute('data-i')), xe = R().liste('i')[ie], se = choisi.i === xe; if (R().echanger(ie) && se) choisi.i = R().liste('i')[ie]; }
     else if (a === 'modif-essai' || a === 'brouillon') { var x2 = lesEssais()[Number(b.getAttribute('data-i'))]; if (x2) poserEssai(x2); }
     else if (a === 'atelier') TMAtelier.open(null);
     else if (a === 'remplir') remplir();
@@ -420,6 +423,16 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
   }
 
   // ---------- Propositions (241) ----------
+  // Point 763 : le bouton sous chaque image de la liste. Brouillon : « Améliorer » avec son prix (ou « Remettre la version finie », déjà payée) ;
+  // version finie venue d'un brouillon : « Revenir au brouillon ». Clic sur l'image = essai sur la carte ; clic sur le bouton = version finie.
+  function ameliorer(x, i) {
+    if (!x.url) return '';
+    if (x.finit) return '<div class="zr-amel"><span class="zr-alv"><span class="as-spin"></span>Version finie en cours (20 secondes)…</span></div>';
+    if (x.brouillon) return '<div class="zr-amel"><button type="button" class="as-btn alt as-compact" data-zr="ech-prop" data-i="' + i + '" title="Remet le brouillon dans cette case (et sur la carte s’il y était). La version finie n’est pas perdue : le même bouton la remettra, sans rien payer.">Revenir au brouillon</button></div>';
+    if (x.q !== 'low') return '';
+    if (x.finie) return '<div class="zr-amel"><button type="button" class="as-btn alt as-compact" data-zr="ech-prop" data-i="' + i + '" title="Remet la version finie déjà dessinée, sans rien payer.">Remettre la version finie</button></div>';
+    return '<div class="zr-amel">' + (x.finErr ? '<div class="zr-err">' + esc(x.finErr) + '</div>' : '') + '<button type="button" class="as-btn as-compact tm-paye" data-zr="aff-prop" data-q="medium" data-i="' + i + '" title="OpenAI dessine la version finie de ce brouillon : sujet net, arrière-plan simple. Elle prend la place du brouillon dans cette case, et sur la carte s’il y est posé. « Revenir au brouillon » reste possible.">Améliorer ' + TMAtelier.prixImage(1, 'medium') + '</button></div>';
+  }
   function propositions() {
     var p = el('zr-props'); p.classList.toggle('cache', !ouvert || ouvert === 'm'); panneauModif();
     ['titre', 'avis', 'image', 'ambiance', 'texte'].forEach(function (n) { q('[data-z="' + n + '"]').style.visibility = ouvert ? 'hidden' : ''; });
@@ -430,7 +443,7 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
       '<button type="button" class="as-btn alt" data-zr="fermer" title="Fermer la liste (les propositions restent)">✕</button></div>';
     if (k === 'i') h += '<div class="zr-imgs">' + l.slice(0, 4).map(function (x, i) {
       var ns = R().styleName(x.style);
-      return '<div class="zr-case"><button type="button" class="zr-img' + (choisi.i === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '"' + (x.url ? '' : ' disabled') + ' title="' + esc(x.fr || '') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' + (x.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') : '<div class="zr-att">' + (x.err ? esc(x.err) : '<span class="as-spin big"></span>') + '</div>') + '<span class="lg">' + esc(x.fr || ns) + '</span>' + (x.url ? '<span class="lg sty">' + esc(ns) + '</span>' : '') + '</button>' + (x.url ? TMPouces.html(TMPouces.image(x.fr, ns)) : '') + '</div>';
+      return '<div class="zr-case"><button type="button" class="zr-img' + (choisi.i === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '"' + (x.url ? '' : ' disabled') + ' title="' + esc(x.fr || '') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' + (x.q === 'low' ? '<span class="tm-brouillon">Brouillon</span>' : '') : '<div class="zr-att">' + (x.err ? esc(x.err) : '<span class="as-spin big"></span>') + '</div>') + '<span class="lg">' + esc(x.fr || ns) + '</span>' + (x.url ? '<span class="lg sty">' + esc(ns) + '</span>' : '') + '</button>' + (x.url ? TMPouces.html(TMPouces.image(x.fr, ns)) : '') + ameliorer(x, i) + '</div>';
     }).join('') + '</div>';
     else h += '<div class="zr-liste">' + l.map(function (x, i) {
       return '<div class="zr-ligne"><button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + (k === 't' && x.f ? '<span class="zr-amb">' + esc(x.f) + '</span>' : '') + '</button>' + TMPouces.html({ k: k, c: x.t }) + '</div>';

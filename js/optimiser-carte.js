@@ -230,10 +230,10 @@
       'Une carte réussie est ICONIQUE : en lisant seulement le titre, ou en voyant seulement le dessin, on devine ce que fait la carte, et on s’en souvient après la partie. Cherche LE titre, celui qui donne l’impression que la carte a toujours porté ce nom.',
       REGLE_D_ABORD,
       'Ton critère le plus sévère : la SPÉCIFICITÉ. Relis chaque titre et chaque dessin en l’imaginant sur dix autres cartes du jeu ; s’il leur irait aussi bien, ce n’est pas encore le bon : continue à chercher.',
-      REGLE_ARTICLE, REGLE_COULEUR,
+      REGLE_COULEUR,
       'Le titre tient en principe en 22 caractères, espaces compris (au-delà, il faut réduire la police) ; un titre plus long est accepté s’il est vraiment exceptionnel. Le texte d’ambiance tient dans la place libre donnée avec la carte.',
       'Interdit : un titre qui existe déjà sur une carte officielle de Terraforming Mars, ou exactement identique à une autre carte de la série (une variante est permise). Tout est écrit en français, avec les accents.',
-      'Pour le dessin, tu es aussi directeur artistique : un style graphique choisi pour CETTE carte. ' + IMAGE_PETITE + 'CLIMAT : le prérequis et le coût disent quand un joueur expert poserait la carte ; une scène en extérieur sur Mars a ce climat (voir la charte). La description ne cite aucun studio ni artiste, et pas le nom du jeu. Pas d’icône de jeu dans le dessin.',
+      'Pour le dessin, tu es aussi directeur artistique : un style graphique choisi pour CETTE carte. ' + IMAGE_PETITE + 'CLIMAT : le prérequis et le coût disent quand un joueur expert poserait la carte ; une scène en extérieur sur Mars a ce climat (voir la charte). ' + TMCouleurs.consigne(4) + 'La description ne cite aucun studio ni artiste, et pas le nom du jeu. Pas d’icône de jeu dans le dessin.',
       IMAGE_REFERENCES,
       TMCharte.controle('textes') + TMCharte.controle('images')
     ].filter(Boolean).join('\n');

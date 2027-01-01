@@ -51,22 +51,35 @@
   }
 
   // ---------- Jauge de Paramètres ----------
+  // Audit A3 (31 décembre 2026) : « stockage persistant ». Sans cette demande, un navigateur a le droit d'effacer « Mes cartes » quand le
+  // disque de l'ordinateur est presque plein. Une seule demande au démarrage (sans fenêtre dans Chrome et Edge) ; Paramètres dit le résultat.
+  // null = le navigateur ne sait pas répondre.
+  var _protege = null;
+  function proteger() {
+    var st = navigator.storage; if (!st || !st.persisted) return Promise.resolve(null);
+    return st.persisted().then(function (ok) { return ok || !st.persist ? ok : st.persist(); }).then(function (ok) { _protege = !!ok; return _protege; }, function () { return null; });
+  }
+  function ligneProtection() {
+    return '<div class="smod-label" id="memoire-protection">' + (_protege === true ? '🔒 Protection active : ce navigateur n’effacera pas « Mes cartes » tout seul, même si le disque est presque plein.'
+      : _protege === false ? '⚠ Protection non accordée par ce navigateur : il pourrait effacer « Mes cartes » si le disque de l’ordinateur devenait presque plein. Tes fichiers RAW et ton dossier de sauvegarde ne risquent rien.'
+      : 'Ce navigateur ne dit pas s’il protège « Mes cartes » contre un effacement automatique.') + '</div>';
+  }
   function jauge() {
     var host = document.getElementById('stab-params'); if (!host) return;
     var d = document.getElementById('memoire-section');
     if (!d) { d = document.createElement('div'); d.className = 'smod-section'; d.id = 'memoire-section'; host.appendChild(d); }
     mesurer().then(function (m) {
-      if (!m) { d.innerHTML = '<div class="smod-section-title">Mémoire du navigateur</div><div class="smod-label">Ce navigateur ne dit pas combien de place est utilisée.</div>'; return; }
+      if (!m) { d.innerHTML = '<div class="smod-section-title">Mémoire du navigateur</div><div class="smod-label">Ce navigateur ne dit pas combien de place est utilisée.</div>' + ligneProtection(); return; }
       var p = Math.min(100, m.utilise / m.total * 100);
       d.innerHTML = '<div class="smod-section-title">Mémoire du navigateur</div><div class="mem-jauge' + (serree(m) ? ' pleine' : '') + '"><i style="width:' + Math.max(1, p).toFixed(1) + '%"></i></div>' +
-        '<div class="smod-label">' + taille(m.utilise) + ' utilisés sur ' + taille(m.total) + ' (' + (p < 1 ? 'moins de 1' : Math.round(p)) + ' %) pour « Mes cartes », les illustrations et les propositions.</div>';
+        '<div class="smod-label">' + taille(m.utilise) + ' utilisés sur ' + taille(m.total) + ' (' + (p < 1 ? 'moins de 1' : Math.round(p)) + ' %) pour « Mes cartes », les illustrations et les propositions.</div>' + ligneProtection();
     });
   }
   function init() {
-    jauge();
+    jauge(); proteger().then(jauge);
     var b = document.getElementById('settings-btn'); if (b) b.addEventListener('click', jauge);
     setTimeout(function () { surveiller(true); }, 5000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.TMMemoire = { echec: echec, reussi: reussi, mesurer: mesurer, jauge: jauge, surveiller: surveiller };
+  window.TMMemoire = { echec: echec, reussi: reussi, mesurer: mesurer, jauge: jauge, surveiller: surveiller, proteger: proteger, protege: function () { return _protege; } };
 })();

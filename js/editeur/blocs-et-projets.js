@@ -388,6 +388,11 @@ function resetProject(loadautosave) {
   document.getElementById("layerlist").innerHTML = "";
   ddcount = 0; aLayers = {}; tagCount = 0;
   undoHistory = []; undoIndex = -1;
+  // Audit A2 (31 décembre 2026) : les images de la carte quittée ne restent plus en mémoire jusqu'au prochain F5. Plus aucun calque ni aucune
+  // étape d'« Annuler » ne les montre (les deux viennent d'être vidés) ; la carte qui s'ouvre apporte les siennes, à la suite. Les cases sont
+  // vidées, jamais retirées : un numéro d'image n'est donc jamais réutilisé pour une autre image. « Remettre l'image d'origine » et « Mes cartes »
+  // gardent leurs propres copies.
+  for (var iLib = 0; iLib < userImageList.length; iLib++) userImageList[iLib] = null;
   if (window.TMAssist && TMAssist.figerPrix) TMAssist.figerPrix(false);
   antiOverlapCounters = {}; wrapPositions = {};
   groupSelection = [];

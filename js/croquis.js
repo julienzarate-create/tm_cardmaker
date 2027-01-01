@@ -128,10 +128,10 @@
         '<span class="crq-traits">' + TRAITS.map(function (t, i) { return '<button type="button" data-trait="' + t[0] + '" title="Trait ' + t[1].toLowerCase() + '"><i style="height:' + (2 + i * 2) + 'px"></i></button>'; }).join('') + '</span>' +
         '<button type="button" class="atl-mini" id="crq-annuler" title="Annuler (Ctrl+Z)">Annuler</button><button type="button" class="atl-mini" id="crq-refaire" title="Rétablir (Ctrl+Y)">Rétablir</button>' +
         '<button type="button" class="atl-mini" id="crq-vider">Tout effacer</button></div>' +
-        '<div class="crq-surface" id="crq-surface"><canvas id="crq-cv"></canvas><input type="text" id="crq-nom" maxlength="60" autocomplete="off" hidden></div>' +
+        '<div class="crq-surface" id="crq-surface"><canvas id="crq-cv"></canvas><input type="text" id="crq-nom" maxlength="60" autocomplete="off" hidden>' + (window.TMMicro && TMMicro.possible() ? '<button type="button" class="as-mic" id="crq-nom-mic" hidden title="Dicter le nom de cet élément : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div>' +
         '<div class="atl-prev" id="crq-aide"></div></div>' +
       '<div class="crq-droite"><div class="atl-step"><h4>Éléments du croquis</h4><div id="crq-liste"></div></div>' +
-        '<div class="atl-step"><h4>La scène (facultatif)</h4><textarea id="crq-msg" rows="3" placeholder="Le décor, l’ambiance, l’heure… ex. « désert martien au coucher du soleil »"></textarea></div>' +
+        '<div class="atl-step"><h4>La scène (facultatif)</h4><div class="atl-mic"><textarea id="crq-msg" rows="3" placeholder="Le décor, l’ambiance, l’heure… ex. « nuit froide, lumière bleue des projecteurs »"></textarea>' + (window.TMMicro && TMMicro.possible() ? '<button type="button" class="as-mic" id="crq-msg-mic" title="Dicter la scène : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : '') + '</div></div>' +
         '<div class="atl-step"><div class="atl-prev" id="crq-style"></div><button type="button" class="atl-btn gros tm-paye" id="crq-go"></button><div class="atl-prev">L’illustration arrive dans l’Atelier, en brouillon. Les traits et les étiquettes n’y apparaissent pas.</div></div></div></div>';
     o.parent.appendChild(d);
     C = { o: o, d: d, e: e, outil: 'rect', c: e.fond === 'image' ? '#e53935' : '#1b1b1b', trait: TRAITS[1][0], sel: null, passe: [], futur: [], im: null, r: null };
@@ -150,7 +150,15 @@
       finirNom(); if (!C.e.formes.length) return;
       var c = C, m = q('#crq-msg').value.trim(); fermer(); c.o.generer(copie(c.e), m);
     };
-    C.nom.addEventListener('blur', finirNom);
+    // Point 766 : micro sur « La scène (facultatif) », et sur le nom d'un élément du croquis (le clic sur ce micro ne ferme pas le champ du nom).
+    var micScene = q('#crq-msg-mic'); if (micScene) micScene.onclick = function () { TMAssist.dicter(micScene, function (t) { var m = C && C.d.querySelector('#crq-msg'); if (m) TMMicro.ajouter(m, t); }); };
+    C.micNom = q('#crq-nom-mic');
+    if (C.micNom) {
+      C.micNom.addEventListener('mousedown', function (ev) { ev.preventDefault(); ev.stopPropagation(); });   // le champ du nom garde la main
+      C.micNom.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+      C.micNom.onclick = function (ev) { ev.stopPropagation(); TMAssist.dicter(C.micNom, function (t) { if (C && C.nomme) { C.nom.value = (C.nom.value.trim() ? C.nom.value.trim() + ' ' : '') + t.slice(0, 60); placerNom(); } }); };
+    }
+    C.nom.addEventListener('blur', function (ev) { if (C && C.micNom && ev.relatedTarget === C.micNom) return; finirNom(); });
     C.nom.addEventListener('input', placerNom);
     brancher(C.cv);
     window.addEventListener('keydown', clavier, true); window.addEventListener('paste', coller, true); window.addEventListener('resize', taille);
@@ -233,11 +241,14 @@
   function placerNom() {
     if (!C || !C.nomme) return;
     var c = cadre(C.nomme, C.W, C.H), l = borne((C.nom.value || C.nom.placeholder).length * 7.6 + 24, 120, Math.max(120, C.W - 8));
-    C.nom.style.width = l + 'px'; C.nom.style.left = borne((c.x + c.w / 2) * C.W - l / 2, 0, Math.max(0, C.W - l)) + 'px'; C.nom.style.top = borne((c.y + c.h / 2) * C.H - 14, 0, C.H - 28) + 'px';
+    var gauche = borne((c.x + c.w / 2) * C.W - l / 2, 0, Math.max(0, C.W - l)), haut = borne((c.y + c.h / 2) * C.H - 14, 0, C.H - 28);
+    C.nom.style.width = l + 'px'; C.nom.style.left = gauche + 'px'; C.nom.style.top = haut + 'px';
+    if (C.micNom) { C.micNom.hidden = false; C.micNom.style.left = (gauche + l + 34 <= C.W ? gauche + l + 4 : Math.max(0, gauche - 34)) + 'px'; C.micNom.style.top = haut + 'px'; }
   }
   function finirNom() {
     if (!C || !C.nomme) return;
     var f = C.nomme, t = C.nom.value.trim(); C.nomme = null; C.nom.hidden = true;
+    if (C.micNom) { C.micNom.hidden = true; if (window.TMMicro && TMMicro.actif() === C.micNom) TMMicro.arreter(); }
     if (t !== (f.txt || '')) { if (!C.nomNeuf) photo(); f.txt = t; }
     // Étiquette posée dans une forme sans nom : elle la nomme.
     var dans = f.t === 'texte' && t && C.nomNeuf && sous(f.x, f.y, C.W, C.H, function (g) { return (g.t === 'rect' || g.t === 'ovale') && !g.txt; });

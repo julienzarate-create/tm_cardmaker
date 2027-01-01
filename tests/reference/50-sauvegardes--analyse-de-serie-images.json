@@ -20,7 +20,7 @@
      "parametres": false,
      "production": true,
      "pv": true,
-     "ressources": false,
+     "ressources": true,
      "tuiles": false
     },
     "fichier": "CardA01_Fourmiliere.png",
@@ -52,7 +52,7 @@
      "parametres": false,
      "production": true,
      "pv": true,
-     "ressources": false,
+     "ressources": true,
      "tuiles": false
     },
     "fichier": "fourmiliere-sans-donnees.png",

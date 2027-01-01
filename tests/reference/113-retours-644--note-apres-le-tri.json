@@ -29,7 +29,7 @@
   ],
   "toutCreer": {
    "creer": [
-    "20 cartes à créer"
+    "21 cartes à créer"
    ],
    "note": "0 / 10",
    "ouvert": true,
@@ -37,33 +37,33 @@
     "Badge Plante : tropRetirer ce badge de 9 cartesRetirerIgnorer",
     "Gain chaleur : tropRetirer ce gain de 3 cartesIgnorer",
     "Valeur moyenne d’une carte : trop basRenforcer 16 cartes d’environ 6 M€Ignorer",
-    "Cartes à PV par badge : tropRetirer ces PV de 7 cartesIgnorer",
     "Prérequis minimum : oxygène : tropRetirer ce prérequis de 6 cartesIgnorer",
-    "Prérequis minimum : milieu de partie : tropRetirer ce prérequis de 5 cartesRetirerIgnorer",
-    "Coût 0 à 9 M€ : pas assezCréer 9 cartesIgnorer",
-    "Coût moyen : trop hautBaisser de 3 M€ le coût de 18 cartesIgnorer",
-    "PV fixes par carte : pas assezAjouter 9 PV en toutIgnorer",
-    "Cartes à PV par ressource : pas assezCréer 2 cartesIgnorer"
+    "Cartes à PV par badge : tropRetirer ces PV de 1 carteIgnorer",
+    "Prérequis minimum : milieu de partie : tropRetirer ce prérequis de 4 cartesRetirerIgnorer",
+    "Mixtes (2 types d’effets ou plus) : pas assezCréer 5 cartesIgnorer",
+    "Coût 0 à 9 M€ : pas assezCréer 8 cartesIgnorer",
+    "Coût moyen : trop hautBaisser de 3 M€ le coût de 15 cartesIgnorer",
+    "Coût moyen des cartes Jovien : trop basMonter de 11 M€ le coût de 1 carteIgnorer"
    ],
-   "si": "Note de la série : 0 → 1,4 / 10"
+   "si": "Note de la série : 0 → 1,8 / 10"
   },
   "toutRefuser": {
    "creer": [
-    "20 cartes à créer"
+    "21 cartes à créer"
    ],
-   "note": "0,2 / 10",
+   "note": "0 / 10",
    "ouvert": true,
    "reste": [
     "Gain chaleur : tropRetirer ce gain de 3 cartesIgnorer",
     "Valeur moyenne d’une carte : trop basRenforcer 16 cartes d’environ 6 M€Ignorer",
     "Prérequis minimum : oxygène : tropRetirer ce prérequis de 6 cartesIgnorer",
-    "Cartes à PV par badge : tropRetirer ces PV de 7 cartesIgnorer",
-    "Coût 0 à 9 M€ : pas assezCréer 9 cartesIgnorer",
-    "Coût moyen : trop hautBaisser de 3 M€ le coût de 18 cartesIgnorer",
-    "PV fixes par carte : pas assezAjouter 9 PV en toutIgnorer",
-    "Cartes à PV par ressource : pas assezCréer 2 cartesIgnorer"
+    "Cartes à PV par badge : tropRetirer ces PV de 1 carteIgnorer",
+    "Mixtes (2 types d’effets ou plus) : pas assezCréer 5 cartesIgnorer",
+    "Coût 0 à 9 M€ : pas assezCréer 8 cartesIgnorer",
+    "Coût moyen : trop hautBaisser de 3 M€ le coût de 15 cartesIgnorer",
+    "Coût moyen des cartes Jovien : trop basMonter de 11 M€ le coût de 1 carteIgnorer"
    ],
-   "si": "Note de la série : 0,2 → 4 / 10"
+   "si": "Note de la série : 0 → 4 / 10"
   }
  }
 }

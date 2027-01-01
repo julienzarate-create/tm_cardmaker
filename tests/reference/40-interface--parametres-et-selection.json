@@ -190,6 +190,7 @@
    "Aucune dépense notée pour l’instant.",
    "Mémoire du navigateur",
    "(mémoire du navigateur)",
+   "⚠ Protection non accordée par ce navigateur : il pourrait effacer « Mes cartes » si le disque de l’ordinateur devenait presque plein. Tes fichiers RAW et ton dossier de sauvegarde ne risquent rien.",
    "Enregistrement",
    "Dossiers d’arrivée automatiques (Chrome ou Edge) : bouton « Enregistrer les deux » qui écrit le RAW et l’image dans deux dossiers choisis une fois",
    "Dossier de backup : à chaque carte validée, une copie datée de l’image et du RAW (jamais d’écrasement)",

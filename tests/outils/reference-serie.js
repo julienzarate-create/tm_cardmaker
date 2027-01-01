@@ -110,7 +110,8 @@ const PIOCHE = {};
   'Atalanta Planitia Lab': 2, 'Io Sulphur Research': 1, 'Solarnet': 2, 'Sponsored Academies': 2, 'Red Spot Observatory': 2, 'Research Colony': 2, 'Solar Probe': 1,
   'Ishtar Expedition': 2, 'Stratospheric Expedition': 2, 'Summit Logistics': 2, 'Supported Research': 2, 'Weather Balloons': 1, 'Bactoviral Research': 1, 'Aqueduct Systems': 3, 'Kaguya Tech': 1 }],
 ['action', { "Inventors' Guild": 1, 'Development Center': 1, 'Restricted Area': 1, 'AI Central': 1, 'Business Network': 1, 'Aerial Mappers': 1, 'Red Spot Observatory': 1, 'Venus Orbital Survey': 1, 'Hi-Tech Lab': 1, 'Sub-Crust Measurements': 1 }],
-['effet', { 'Mars University': 1, 'Olympus Conference': 1 }]].forEach(([t, l]) => { Object.keys(l).forEach((n) => { (PIOCHE[cle(n)] = PIOCHE[cle(n)] || {})[t] = l[n]; }); });
+['effet', { 'Mars University': 1, 'Olympus Conference': 1, 'Solar Logistics': 1 }]   // point 759 : X63 pioche quand un joueur joue un événement Espace
+].forEach(([t, l]) => { Object.keys(l).forEach((n) => { (PIOCHE[cle(n)] = PIOCHE[cle(n)] || {})[t] = l[n]; }); });
 // Turmoil, Prélude 2 et Promo (448) : cartes dont le texte est absent ou à la phrase inhabituelle, corrigées à la main.
 const MAIN = {
   'Colonies|titanfloatinglaunchpad': (c) => { c.co.commerce = 1; },   // « Dépensez 1 flotteur ici pour commercer gratuitement » (texte absent du CSV)
@@ -140,6 +141,15 @@ function lire(r) {
     production: has(/^prod_(?!.*_neg$)/), pv: pv, parametres: has(/^(tr|temperature|oxygen|venus|ocean|greenery)$/),
     ressources: has(/^(megacredits|steel|titanium|plants|energy|heat|card|res_)/), tuiles: has(/^(city|special_tile|colony)$/) || j.ville > 0, moteur: has(/^eng_/) || (!!c && has(/^discount$/))
   };
+  // Point 760 (31 décembre 2026) : la case « ressources » suit aussi ce que la base lit elle-même ailleurs (ressource posée sur une AUTRE carte,
+  // pioche ou gain dans un effet) : 24 cartes (Aerobraked Ammonia Asteroid, Mars University, Standard Technology…) n'étaient pas comptées, alors que
+  // le site les compte sur une carte de l'auteur. Trouvé par l'essai « cartes officielles construites sur le site » (tests/scenarios/128-retours-751.js).
+  const pose0 = poseDe(x, r), pioche0 = x.indexOf('card') >= 0 || /\bdraw\b/i.test(String(r['effet EN'] || ''));
+  if (pose0.length || pioche0 || PIOCHE[cle(r['nom EN'])] || Object.keys(j.gains || {}).some((k) => j.gains[k])) f.ressources = true;
+  // Même idée pour deux autres cases : une production nette positive est une production (Artificial Photosynthesis, Energy Tapping…), un cran de
+  // paramètre au moment de jouer la carte est un paramètre (Flooding, Atmoscoop).
+  if (j.temperature + j.oxygene + j.ocean + j.venus > 0) f.parametres = true;
+  if (Object.keys(prodNette(r)).some((k) => prodNette(r)[k] > 0)) f.production = true;
   const accel = f.parametres || f.tuiles || r.pvFixe > 0;
   const invest = f.production || f.moteur || /resourcesHere/.test(r.pvVar);
   const q = r.req;
@@ -169,8 +179,8 @@ function lire(r) {
   return { co, tu, pvJov, tags, reqSci, reqPar, reqMoment, pvPar, pvTotal: pvFixe + (pvPar ? taux * EST[pvPar] : 0), cout: r.cout, couleur: r.type, f, famille: accel ? 'accelere' : invest ? 'investit' : 'neutre', req, pvK, trouvee: !!c, j,
     crans: j.temperature + j.oxygene + j.ocean + j.venus,
     prod: ['megacredits', 'steel', 'titanium', 'plants', 'energy', 'heat'].filter((k) => x.indexOf('prod_' + k) >= 0),
-    pioche: x.indexOf('card') >= 0 || /\bdraw\b/i.test(String(r['effet EN'] || '')), action: x.indexOf('eng_action') >= 0,
-    pose: poseDe(x, r), prodAutres: /decrease any [^.]*production|-\d any [^.]*production|and any [^.]*production/i.test(String(r['effet EN'] || '')),
+    pioche: pioche0, action: x.indexOf('eng_action') >= 0,
+    pose: pose0, prodAutres: /decrease any [^.]*production|-\d any [^.]*production|and any [^.]*production/i.test(String(r['effet EN'] || '')),
     speciale: x.indexOf('special_tile') >= 0, pvFixe, net: prodNette(r), pi: PIOCHE[cle(r['nom EN'])] || {} };
 }
 // Points 391, 393 et 396 : coût moyen par badge et production nette par carte : TOUTES les boîtes de référence de Julien, sans « Ère des corporations »,

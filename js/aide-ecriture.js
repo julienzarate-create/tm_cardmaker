@@ -883,7 +883,7 @@ function sysTextes(kind) {
     'TITRES : le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration et de l’idée de l’auteur.',
     'Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan).',
     'Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les titres d’une série sont TOUS différents',
-    '(pas des variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_ARTICLE, REGLE_COULEUR, REGLE_D_ABORD,
+    '(pas des variantes du même mot). Pas de phrase d’explication : "idea" reste vide.', REGLE_COULEUR, REGLE_D_ABORD,
     'CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline,',
     'Credicor, Guilde minière), jamais un titre de carte projet.',
     'TEXTES D’AMBIANCE : un texte écrit pour un titre à référence prolonge cette référence. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande) et le ton demandé. Pas de guillemets autour du texte.',
@@ -1843,18 +1843,30 @@ function wireImages(box) {
 }
 // Point 491 : version finie d'un brouillon de la liste. Elle se range juste après lui (rien n'est perdu) ; si ce brouillon est sur la carte,
 // elle prend sa place, cadrée et éclairée automatiquement (nouvelle composition, point 601).
-function affinerProposition(it, q) {
+// Point 763 : dans la liste « Illustrations » à droite de la carte (remplace = true), la version finie PREND LA PLACE du brouillon dans sa case ;
+// le brouillon est gardé sur elle (n.brouillon) pour « Revenir au brouillon », et elle sur lui (it.finie) pour la remettre sans rien repayer.
+function affinerProposition(it, q, remplace) {
   if (!it || !it.url || it.finit) return Promise.resolve(false);
   if (!lsGet(LS_OAI)) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
   var liste = IMG.items, cid = carteId() || '';
   it.finit = true; it.finErr = ''; renderWritingKeep(); wst('OpenAI dessine la version finie du brouillon (20 secondes)…');
   return TMAtelier.finir(it, q).then(function (url) {
     var n = { url: url, fr: it.fr, prompt: it.prompt, style: it.style, styles: it.styles, q: q, source: 'version finie d’un brouillon' };
-    galAdd(n); liste.splice(liste.indexOf(it) + 1, 0, n);
+    galAdd(n); var pos = liste.indexOf(it);
+    if (remplace && pos >= 0) { liste.splice(pos, 1, n); Object.defineProperty(n, 'brouillon', { value: it, enumerable: false, writable: true }); Object.defineProperty(it, 'finie', { value: n, enumerable: false, writable: true }); }
+    else liste.splice(pos + 1, 0, n);
     var l = (carteId() || '') === cid && E.artLayer && E.artLayer();
     if (l && it.id && l._atlId === it.id) { TMAtelier.noterCadrage(it); useImage(n, { proposition: true }); if (window.TMOptim) TMOptim.imageRetouchee(n); }
-    wst('Version finie prête' + (n.id ? ' et posée sur la carte' : '') + '. Le brouillon reste juste avant.'); return true;
+    wst('Version finie prête' + (n.id ? ' et posée sur la carte' : '') + (remplace ? '. « Revenir au brouillon » le remet à sa place.' : '. Le brouillon reste juste avant.')); return true;
   }, function (e) { it.finErr = (e && e.message) || String(e); wst(it.finErr, true); return false; }).then(function (ok) { delete it.finit; renderWritingKeep(); return ok; });
+}
+// Point 763 : la case i de la liste repasse au brouillon, ou revient à sa version finie déjà payée. L'image de la carte suit si c'est elle.
+function echangerBrouillon(i) {
+  var liste = IMG.items, x = liste[i], y = x && (x.brouillon || x.finie); if (!y || !y.url) return false;
+  liste.splice(i, 1, y);
+  var l = E.artLayer && E.artLayer();
+  if (l && x.id && l._atlId === x.id) useImage(y, { proposition: true });
+  renderWritingKeep(); return true;
 }
 // Point 112 (habillage 6) : les fonctions de cadrage acceptent un modèle de carte (tpl) pour dessiner l'illustration d'une
 // carte de série générée en arrière-plan, avant qu'elle ne soit ouverte (sinon : modèle de la carte à l'écran).
@@ -1938,6 +1950,8 @@ function images(newIdeas, n, autoUse, consigne) {
 // image iconique qui suggère l'effet de la carte par la scène, sans texte ni chiffre, icônes du jeu rares et discrètes.
 var ART_RULES = 'Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene makes the card title obvious and hints at what the card does, ' +
   'without drawing game icons or quantities. Vivid, saturated, contrasting colours; never dull, greyish or static. ' +
+  // Point 765 : pas de voile orangé ; la dominante vient de la scène décrite, pas d'un réflexe « Mars = orange ».
+  'No orange, red or rust-coloured haze, tint or filter laid over the whole picture: the dominant colour is the one the scene description asks for, and a red or orange Martian ground appears only when the description says so. ' +
   'Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); ' +
   'nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
   'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, ' +
@@ -1953,6 +1967,7 @@ var ART_RULES = 'Card illustration, iconic: one clear main subject with a readab
 function iconicRule(nb, sansMelange) {
   return 'Chaque image suit la partie IMAGE de la charte. ' + REGLE_D_ABORD + IMAGE_PETITE +
     'CLIMAT : lis le prérequis et le coût de la carte pour savoir quand un joueur expert la poserait, et donne ce climat à toute scène en extérieur sur Mars (voir la charte) ; ne montre pas Mars si l’idée ne le demande pas. ' +
+    TMCouleurs.consigne(nb) +
     (sansMelange ? '' : melangeImages(nb, 'idées')) +
     (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
       : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +
@@ -2051,6 +2066,7 @@ function drawOne0(key, prompt, size, opts) {
     if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne(q || 'medium') || TMCost.DEFAUT.images);   // point 267 : prix de la qualité réellement demandée
     var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
     if (!u) { var ve = new Error('réponse sans image'); ve.vide = true; throw ve; }
+    if (!(opts && (opts.transparent || opts.strictQuality))) TMCouleurs.noter(u);   // point 765 : couleur dominante retenue (illustrations seulement : ni logos, ni vignettes de style)
     return opts && opts.transparent ? detourer(u) : u;
   }).catch(function (e) {
     if (e && (e.safety || e.vide || e.stopSerie || e.status)) throw e;   // point 299 : erreur d’API déjà en français, code gardé
@@ -2318,6 +2334,7 @@ var RAPIDE = {
   liste: function (k) { propsSuivre(); return k === 't' ? W.titles : k === 'f' ? W.flavors : IMG.items; },
   occupe: function (k) { return !!(k === 'i' ? IMG.busy : busy[k] || busy[k + '1']); },
   demander: function (k) { return k === 'i' ? images(true, 4) : generate(k); },
+  affiner: function (i, q) { return affinerProposition(IMG.items[i], q, true); }, echanger: echangerBrouillon,   // point 763
   poser: function (k, i) {
     if (k === 'i') { useImage(IMG.items[i], { proposition: true }); return true; }
     return poserProp(k, i) !== false;

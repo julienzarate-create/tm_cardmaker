@@ -49,7 +49,7 @@
     "rang 2 : piocher 2 cartes, science, max-temperature-milieu => a:moy i:pioche h:effet h:total b:science c:0 r:max p:ressources hb:science cb:science m:max-milieu n:1 r:max-temperature",
     "rang 2 : gain de titane, en baissant la température de 1 cran, event earth building, max-oxygene-milieu => k:rouge a:moy b:event c:0 r:max p:ressources g:temperature b:earth n:3 cb:building cb:event m:max-milieu i:tous r:max-oxygene b:building cb:earth i:titanium",
     "rang 2 : gain de plantes, en baissant la température de 1 cran, event power building, max-temperature-debut => k:rouge a:moy b:event c:0 r:max p:ressources g:temperature n:3 cb:building cb:event cb:power i:tous i:plants b:power b:building r:max-temperature m:max-debut",
-    "rang 2 : retirer 2 acier aux autres joueurs, event earth power, max-oxygene-milieu => k:rouge a:moy b:event c:0 r:max b:earth x:tous n:3 cb:event cb:power m:max-milieu b:power r:max-oxygene q:steel cb:earth x:steel"
+    "rang 2 : retirer 3 plantes aux autres joueurs, event earth power, max-oxygene-debut => k:rouge a:moy b:event c:0 r:max b:earth x:tous n:3 cb:event cb:power q:plants b:power r:max-oxygene cb:earth m:max-debut"
    ],
    "rapide": true
   }

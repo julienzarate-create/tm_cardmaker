@@ -29,12 +29,6 @@ function getWrapPosition(putUnder, elemW, elemH) {
   return { x: posX, y: posY };
 }
 
-function getAntiOverlapOffset(putUnder) {
-  if (!antiOverlapCounters[putUnder]) antiOverlapCounters[putUnder] = 0;
-  var offset = antiOverlapCounters[putUnder];
-  antiOverlapCounters[putUnder]++;
-  return offset;
-}
 
 function applyDefaultPreset(layer, putUnder, srcName) {
   if ((!blockDefaults[putUnder] || !blockDefaults[putUnder].length) && putUnder !== "icons_extensions" && putUnder !== "custom_assets") return;
@@ -178,10 +172,6 @@ function applyDefaultPreset(layer, putUnder, srcName) {
 function openOverlay(id)  { document.getElementById(id).classList.remove("hidden"); }
 function closeOverlay(id) { document.getElementById(id).classList.add("hidden"); }
 
-// Alias conservés pour la compatibilité avec l'ancien code HTML inline
-function clickLoadWebImage() { openOverlay("overlay"); }
-function cancelOverlay()     { closeOverlay("overlay"); }
-
 // ============================================================
 // SIDEBAR
 // ============================================================
@@ -233,7 +223,6 @@ function startTemplate(name) {
   if (window.TMCartes) TMCartes.apresNouvelleCarte();   // carte d'une série : son icône d'extension
 }
 
-function startLoad() { hideStart(); clickLoadNewProject(); }
 
 function toggleSec(btn, id) {
   var el = document.getElementById(id);

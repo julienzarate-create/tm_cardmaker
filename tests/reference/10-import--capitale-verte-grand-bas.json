@@ -452,18 +452,18 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 10.955555555555554,
+     "adjusted": 10.31111111111111,
      "big": 0,
      "bigPerso": false,
      "bigTier": "",
-     "cost": 8,
+     "cost": 7,
      "count": 0,
-     "delta": 18,
-     "ecart": -18,
-     "exact": 7.955555555555554,
-     "gain": 31,
-     "gained": 24.955555555555556,
-     "headline": "Valeur 11 M€ · prix réel 29 M€ (26 imprimés + 3 d’achat) · écart -18 M€.",
+     "delta": 19,
+     "ecart": -19,
+     "exact": 7.31111111111111,
+     "gain": 30,
+     "gained": 24.31111111111111,
+     "headline": "Valeur 10 M€ · prix réel 29 M€ (26 imprimés + 3 d’achat) · écart -19 M€.",
      "lines": [
       {
        "adj": null,
@@ -499,7 +499,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4 M€",
+       "detail": "1 × 3 M€",
        "id": "dragdropdiv18",
        "key": "special_tile",
        "label": "1 tuile capital",
@@ -508,9 +508,9 @@
        "nm": null,
        "qty": 1,
        "uncounted": false,
-       "unit": 4,
+       "unit": 3,
        "unknown": false,
-       "v": 4,
+       "v": 3,
        "vp": false
       },
       {
@@ -528,22 +528,22 @@
      ],
      "loss": 14,
      "mode": "project",
-     "net": -18.044444444444444,
+     "net": -18.68888888888889,
      "paid": 43,
      "price": 29,
      "redBig": 0,
-     "redReq": 6.044444444444444,
+     "redReq": 5.688888888888889,
      "req": {
       "detail": "4 océan(s) : avancement 44,44 % (piste de 0 à 9) × coefficient 80 %",
       "rate": 0.35555555555555557
      },
      "reqCost": {
       "big": 0,
-      "cost": 8,
-      "eur": 6.044444444444444,
+      "cost": 7,
+      "eur": 5.688888888888889,
       "rate": 0.35555555555555557,
-      "value0": 17,
-      "value1": 10.955555555555556,
+      "value0": 16,
+      "value1": 10.31111111111111,
       "vp": 0
      },
      "reqLabel": "océans minimum : coefficient",
@@ -551,7 +551,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 10.955555555555554,
+     "value": 10.31111111111111,
      "verdict": [
       "bad",
       "Trop chère"

@@ -29,12 +29,13 @@ var TMCharte = {
       '- La scène reste logique dans la vraie vie : une broyeuse ne recrache pas de pièces d’or. Une exagération passe si elle représente un élément de la carte et se comprend tout de suite : des nuages derrière les vitres d’un vaisseau pour l’oxygène, le diable pour les enfers.',
       '- Elle suggère la règle sans la paraphraser : elle ne redessine ni les icônes ni les quantités de la carte.',
       '- L’idée de la carte choisit la scène : un objet, un intérieur, l’espace ou un paysage. Mars n’a pas à apparaître.',
-      '- Si la scène est dehors sur Mars, le climat est celui du moment où un joueur expert poserait la carte. Début de partie : sol rouge et dômes. Milieu : premières plantes et premiers lacs. Fin de partie (le cas le plus fréquent) : verdure, océans, villes ouvertes. Un prérequis utile donne le climat : « −10 °C au maximum » veut dire une Mars encore froide, avec du gel ou de la neige. Une carte jouable à tout moment laisse le choix.',
+      '- Si la scène est dehors sur Mars, le climat est celui du moment où un joueur expert poserait la carte. Début de partie : Mars n’est pas encore transformée, sans verdure ni océan. Le décor varie : nuit, aube froide, coucher de soleil bleu, glace, roche sombre, intérieur d’une base, orbite. Le sol rouge est une possibilité parmi d’autres, jamais un réflexe. Milieu : premières plantes et premiers lacs. Fin de partie (le cas le plus fréquent) : verdure, océans, villes ouvertes. Un prérequis utile donne le climat : « −10 °C au maximum » veut dire une Mars encore froide, avec du gel ou de la neige. Une carte jouable à tout moment laisse le choix.',
       '- Un prérequis purement technique ne compte pas pour le décor : « 8 océans au maximum » sur une carte qui retire un océan évite seulement une situation impossible.',
       '- L’univers reste celui de Terraforming Mars (conquête et transformation de Mars, espace, corporations, science-fiction crédible), sauf pour une image poétique.',
       '- Un personnage a toujours un rôle dans l’idée. Si l’image marche aussi bien sans lui, il disparaît.',
       '- Peu de détails en général, davantage quand la carte le demande.',
       '- Des couleurs vives et un sujet bien détaché du fond, lisible sur une petite carte imprimée. Une image figée ou terne est toujours refusée.',
+      '- Les couleurs varient d’une image à l’autre : sur 4 images, 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge.',
       '- Les styles varient : des styles déjà aimés, et toujours une part de surprise. Un style mal noté devient rare sans être banni. Les styles enfantins (jouets, briques, peluches, figurines, 3D ronde et brillante) ne viennent jamais d’eux-mêmes : seulement si l’auteur les demande.',
       'CONTRÔLE AVANT DE DESSINER. Écarte et remplace toute idée qui : irait aussi bien à dix autres cartes ; montre un objet sans lien évident avec le titre ou l’effet ; contient un personnage sans rôle ; serait illogique dans la vraie vie ; ne fait que redessiner les icônes.',
       'Exemples pour une carte « Économie de budget » (s’en inspirer, ne jamais les recopier). BONS : des ciseaux qui coupent le plan d’une fusée ; un feutre rouge qui barre le plan d’une base ; un chantier arrêté avec le panneau « Budget épuisé ». MAUVAIS : une montgolfière-tirelire (sans lien), un laboratoire éteint (générique), une broyeuse qui recrache de l’or (illogique).'
@@ -47,6 +48,7 @@ var TMCharte = {
       '- Le titre colle aussi au décor de la carte : un titre de banque est hors sujet pour des pirates de l’espace.',
       '- Pas d’expression toute faite.',
       '- Les longueurs varient : beaucoup de titres courts, quelques longs.',
+      '- Un article au début (Le, La, Les) seulement quand le titre sonne mieux avec lui : « Le Monolithe ». Sinon, pas d’article : « Moulin à carbone », « Dunes ».',
       'EXEMPLES (s’en inspirer, ne jamais les recopier), avec entre parenthèses la carte d’origine.',
       'Aimés : Tchernobyl-sur-Mars, Voisinage toxique, Périmètre irradié (Zone contaminée) ; Marée très basse, Évaporation massive (Sécheresse) ; Cités siamoises, Double agglomération (Mégalopole) ; Coupe budgétaire, Régime sec, Plan de rigueur (Économie de budget) ; Racket orbital, Abordage orbital, Flibustiers stellaires, Corsaires de Mars, Embuscade en orbite (Pirates de l’espace) ; Louvre martien, Cabinet de curiosités, Collection universelle (Musée planétaire) ; Robots hors la loi, Allergie au progrès, Terminator, Panique technologique (Technophobie) ; Taxe balnéaire, Front de mer (Pipeline).',
       'Refusés : Pas dans mon jardin, Se serrer la ceinture, Voisins de palier, Le grand plongeon annulé, La bourse ou le vide (expressions toutes faites) ; Mer d’Aral, Budapest martienne, Riviera martienne, Barberousse (référence inconnue ou faible) ; Prélèvement automatique (oublie le décor de pirates) ; Saint-Tropez-sur-Mars, Une nuit au musée ; Airbnb forcé, Butagaz martien (marque plaquée).'
@@ -87,6 +89,28 @@ var TMCharte = {
       '- Limite : jamais la copie exacte, trait pour trait, d’un personnage protégé ou d’une image existante.'
     ].join('\n')
   },
+  // Points 751 et 765 : règles ajoutées à la charte d'origine APRÈS sa première version. Une partie que l'auteur a modifiée dans « Ma charte » est gardée
+  // telle quelle dans son navigateur : sans ce rattrapage, elle ne recevrait jamais la nouvelle règle. Au chargement (une seule fois par numéro de
+  // version, `tm_charte_v`) : `ancien` présent dans SON texte → remplacé par `nouveau` ; sinon `nouveau` est ajouté après sa dernière règle (ligne « - »).
+  // Rien d'autre de son texte ne change. Toute nouvelle règle validée par Julien s'ajoute ICI (numéro suivant) en plus d'ORIGINE.
+  LS_V: 'tm_charte_v',
+  MAJ: [
+    { v: 1, k: 'titre', nouveau: '- Un article au début (Le, La, Les) seulement quand le titre sonne mieux avec lui : « Le Monolithe ». Sinon, pas d’article : « Moulin à carbone », « Dunes ».' },
+    { v: 1, k: 'image', ancien: 'Début de partie : sol rouge et dômes.', nouveau: 'Début de partie : Mars n’est pas encore transformée, sans verdure ni océan. Le décor varie : nuit, aube froide, coucher de soleil bleu, glace, roche sombre, intérieur d’une base, orbite. Le sol rouge est une possibilité parmi d’autres, jamais un réflexe.' },
+    { v: 1, k: 'image', nouveau: '- Les couleurs varient d’une image à l’autre : sur 4 images, 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge.' }
+  ],
+  mettreAJour: function () {
+    var vu = Number(lsGet(TMCharte.LS_V)) || 0, max = TMCharte.MAJ.reduce(function (m, x) { return Math.max(m, x.v); }, 0); if (vu >= max) return;
+    var o = TMCharte.tout(), change = false;
+    TMCharte.MAJ.forEach(function (m) {
+      var t = o[m.k]; if (m.v <= vu || typeof t !== 'string' || !t.trim() || t.indexOf(m.nouveau) >= 0) return;
+      if (m.ancien) { if (t.indexOf(m.ancien) >= 0) { o[m.k] = t.replace(m.ancien, m.nouveau); change = true; } return; }
+      var l = t.split('\n'), i = l.length - 1; while (i >= 0 && !/^\s*- /.test(l[i])) i--;
+      l.splice(i < 0 ? l.length : i + 1, 0, m.nouveau); o[m.k] = l.join('\n'); change = true;
+    });
+    if (change) { Object.keys(o).forEach(function (k) { if (TMCharte.ORIGINE[k] && o[k].trim() === TMCharte.ORIGINE[k].trim()) delete o[k]; }); lsSet(TMCharte.LS, Object.keys(o).length ? JSON.stringify(o) : null); }
+    lsSet(TMCharte.LS_V, String(max));
+  },
   tout: function () { try { var o = JSON.parse(lsGet(TMCharte.LS) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } },
   modifiee: function (k) { return typeof TMCharte.tout()[k] === 'string'; },
   // Texte d'une section tel que l'auteur le voit (le sien s'il l'a modifiée, sinon celui d'origine).
@@ -115,20 +139,55 @@ var TMCharte = {
       : 'tout titre qui irait aussi bien à dix autres cartes, qui est une expression toute faite, une référence à expliquer ou qui oublie le décor de la carte ; et tout texte d’ambiance qui redit la carte, qui est flou ou faussement profond, ou qui contredit le sens exact du titre. ');
   }
 };
-// Point 342 : un titre PROPOSÉ par l'IA ne commence pas par un article (« Moulin à carbone », pas « Le moulin à carbone »), sauf s'il est
-// une référence ou une expression figée (« Les bronzés font du ski », « Le Caire »). Les titres déjà posés sur une carte n'y passent jamais.
-// Point 545 : la couleur de la carte décide du genre de titre (titres, associations, avis, générateur).
-// Ces deux règles de Julien ne sont pas dans la charte et ne la contredisent pas : elles restent (tableau avant / après).
+try { TMCharte.mettreAJour(); } catch (e) {}   // points 751 et 765 : la charte modifiée par l'auteur reçoit les nouvelles règles, une seule fois
+// Point 545 : la couleur de la carte décide du genre de titre (titres, associations, avis, générateur). Règle de Julien gardée hors charte.
 var REGLE_COULEUR = 'COULEUR ET TITRE : une carte VERTE ou BLEUE reste en jeu ; son titre nomme quelque chose qui DURE : une entité, un métier, un lieu, une machine, une technologie (« Ferrailleur », « Fonderie orbitale »), jamais une action faite une seule fois (« Ferraille à vendre »). ' +
   'Une carte ROUGE (événement) se joue une fois : son titre nomme un événement ou une action ponctuelle (« Ferraille à vendre », « Pluie de comètes »).';
-var REGLE_ARTICLE = 'ARTICLE : un titre ne commence PAS par un article (Le, La, Les, L’, Un, Une, Des) : « Moulin à carbone », « Dunes », « Orage », et non « Le moulin à carbone », « Les dunes », « L’orage ». ' +
-  'Seule exception : le titre reprend tel quel le nom d’une œuvre ou d’un lieu, ou une expression figée, qui perdrait son sens sans son article (« Les bronzés font du ski », « Le Caire ») : alors "reference" = true. Dans tous les autres cas "reference" = false.';
+// Point 751 (remplace le 342) : l'article en début de titre est permis quand il sonne mieux (« Le Monolithe ») : la règle est dans la charte, partie
+// Titre, et le site ne retire plus rien du titre proposé. REGLE_ARTICLE n'existe plus ; le champ "reference" des réponses reste lu par compatibilité mais ne change plus rien.
 // Point 697 (30 décembre 2026), réécrit pour la charte : la méthode. On part de la règle de la carte ; le titre la dit, l'image colle d'abord au titre.
 var REGLE_D_ABORD = 'MÉTHODE : avant toute idée, dis-toi en une phrase simple ce que la règle de la carte change pour le joueur (ce qu’elle permet, donne, retire ou interdit, et ce qu’elle a de particulier). ' +
   'Le TITRE dit cette règle. L’IMAGE colle d’abord au titre, puis à l’esprit de la règle, sans jamais redessiner les icônes. Rien ne part d’un thème voisin ni d’un simple mot de la carte. ' +
   'Exemple validé : une carte permet de réclamer un QUATRIÈME objectif alors que la partie n’en prévoit que trois ; bon dessin : un podium à trois marches et un quatrième qui fait la fête à côté ; mauvais dessin : une fusée ou un trophée, qui iraient à n’importe quelle carte. ';
 // Personnes réelles : règle inchangée par la charte (point 749).
 var PERSONNES_REELLES = 'PERSONNE RÉELLE : elle garde son vrai nom et elle est évoquée ou montrée avec respect : ni insulte, ni accusation, ni fait inventé qui lui nuirait, jamais ridiculisée ni dans une situation dégradante. ';
+// Point 765 (31 décembre 2026) : images trop souvent orangées. La règle de fond est dans la charte (partie Image) ; ici, la MÉMOIRE des couleurs :
+// le site mesure la couleur dominante de chaque illustration dessinée (noter, appelé par drawOne) et garde les dernières dans ce navigateur
+// (`tm_couleurs_recentes`), comme il garde les styles récents. consigne(nb) les donne à l'IA qui imagine les scènes, pour qu'elle change de dominante.
+// Mesure : petite copie de l'image, teinte de chaque point pesée par sa vivacité ; rien n'est envoyé nulle part, rien n'est écrit dans la carte.
+var TMCouleurs = {
+  LS: 'tm_couleurs_recentes', MAX: 8,
+  recentes: function () { try { var l = JSON.parse(lsGet(TMCouleurs.LS) || '[]'); return Array.isArray(l) ? l.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } },
+  // Nom de la famille de couleur d'une teinte (0 à 360).
+  famille: function (h) { return h < 50 || h >= 335 ? 'orange ou rouge' : h < 75 ? 'jaune' : h < 165 ? 'vert' : h < 200 ? 'turquoise' : h < 265 ? 'bleu' : 'violet ou rose'; },
+  // data : pixels RGBA. Rend la famille dominante, ou « gris ou sombre » quand l'image a peu de couleur.
+  dominante: function (data) {
+    var poids = {}, total = 0, n = 0;
+    for (var i = 0; i < data.length; i += 4) {
+      var r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; n++;
+      if (d < 0.08 || mx < 0.12) continue;
+      var h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4, f = TMCouleurs.famille(h * 60), w = d * mx;
+      poids[f] = (poids[f] || 0) + w; total += w;
+    }
+    if (!n || total / n < 0.04) return 'gris ou sombre';
+    return Object.keys(poids).sort(function (a, b) { return poids[b] - poids[a]; })[0];
+  },
+  mesurer: function (url) {
+    return new Promise(function (ok) {
+      var im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = function () { try { var c = document.createElement('canvas'); c.width = 48; c.height = 32; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 48, 32); ok(TMCouleurs.dominante(x.getImageData(0, 0, 48, 32).data)); } catch (e) { ok(null); } };
+      im.onerror = function () { ok(null); }; im.src = url;
+    });
+  },
+  noter: function (url) { return TMCouleurs.mesurer(url).then(function (f) { if (f) lsSet(TMCouleurs.LS, JSON.stringify(TMCouleurs.recentes().concat([f]).slice(-TMCouleurs.MAX))); return f; }); },
+  // nb : nombre d'images demandées d'un coup.
+  consigne: function (nb) {
+    var l = TMCouleurs.recentes(), chaud = l.slice(-3).indexOf('orange ou rouge') >= 0;
+    return 'COULEURS (voir la charte) : ' + (nb > 1 ? 'les ' + nb + ' images ont ' + nb + ' couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge. ' : 'la couleur dominante change d’une image à l’autre. ') +
+      (l.length ? 'Couleurs dominantes des dernières images dessinées sur ce site, de la plus ancienne à la plus récente : ' + l.join(', ') + '. ' + (chaud ? 'L’orange et le rouge viennent de servir : ' + (nb > 1 ? 'aucune de ces images n’a de dominante orange ou rouge, sauf si la carte l’exige vraiment (lave, incendie). ' : 'pas de dominante orange ou rouge cette fois, sauf si la carte l’exige vraiment (lave, incendie). ') : 'Prends d’autres dominantes que les plus récentes. ') : '') +
+      'Écris la couleur dominante voulue et la lumière dans la description de chaque scène (ex. « deep blue night », « pale green dawn », « cold white ice »). Jamais de voile orangé sur toute l’image. ';
+  }
+};
 // Point 698 : images lisibles sur une petite carte imprimée (réglage technique : taille d'impression, mots écrits dans l'image).
 var IMAGE_PETITE = 'PETITE CARTE IMPRIMÉE : l’image est vue en 6 cm de large et comprise d’un coup d’œil : une seule idée, un sujet assez grand. VARIE la composition d’une image à l’autre : ce n’est pas une recette. ' +
   'Un mot ou une marque écrits dans l’image sont permis s’ils restent discrets, ou s’ils sont la blague elle-même (ex. un panneau « Budget épuisé ») ; donne alors le mot exact entre guillemets dans la description de la scène. Sinon, pas de texte. ';
@@ -149,11 +208,7 @@ function melangeImages(nb, mot) {
     'Si le titre de la carte fait déjà une référence, une image peut coller exactement à celle-là. '
     : 'Si le titre de la carte fait une référence connue, l’image colle exactement à elle ; sinon, une référence connue seulement si elle s’impose pour cette carte, ou bien une scène libre. ';
 }
-function sansArticle(titre, reference) {
-  var t = String(titre || '').trim(); if (reference) return t;
-  var r = t.replace(/^(?:(?:les?|la|une?|des)\s+|l\s*['’]\s*)(?=\S)/i, '');
-  return r === t || !r ? t : r.charAt(0).toLocaleUpperCase('fr') + r.slice(1);
-}
+function sansArticle(titre) { return String(titre || '').trim(); }
 // Points 713 et 724 (31 décembre 2026) : « Ton des textes d'ambiance » (Paramètres, « Ajouter une carte et l'optimiser »), relu à chaque demande.
 // Absent = « Au hasard » : tons mélangés, selon la carte. Un ton choisi est imposé à TOUT texte d'ambiance proposé par une IA (Écriture, optimisation
 // et préchargement, avis, générateur) ; seule une consigne écrite pour la carte y fait exception.

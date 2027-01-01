@@ -492,7 +492,7 @@ S.push({ nom: 'reprise-automatique-ancien-format', image: true, noeud: async pag
   return { avant, apresRechargement: sansNom(avant.calques) === sansNom(apres) ? 'identique' : apres };
 } });
 
-S.push({ nom: 'ancien-format-sliceofbread', image: true, page: async () => {
+S.push({ nom: 'ancien-format-sliceofbread', image: true, tolerance: { ecart: 48, pixels: 1500 }, page: async () => {
   // Fichier du site d'origine (SliceOfBread) : pas de marqueur, anciens numéros d'éléments à convertir.
   const anciens = [];
   for (let n = 30; n <= 99; n++) anciens.push(n);

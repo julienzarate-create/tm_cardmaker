@@ -112,7 +112,7 @@ module.exports = [
     await page.click('#opt-valider'); await page.waitForTimeout(1500);
     Object.assign(out, await page.evaluate(async () => {
       const z = await TMApprentissage.fabriquer(), t = f => new TextDecoder().decode(f.octets), de = n => z.fichiers.filter(f => f.nom.endsWith(n))[0], j = JSON.parse(t(de('journal.json'))).cartes[0], ia = JSON.parse(t(z.fichiers.filter(f => f.nom.endsWith('demandes-ia.json')).pop()));
-      return { fichiers: z.fichiers.map(f => f.nom.replace(/^cartes\/[^/]+\//, '')).filter(n => !/capture|etape/.test(n)), histoire: t(de('histoire.txt')).replace(/\[\+[^\]]*\]/g, '[+…]').split('\r\n'), resume: t(de('RESUME.txt')).split('\r\n').filter(x => /gardée?s :|POUCE|^- titre «/.test(x)),
+      return { fichiers: z.fichiers.map(f => f.nom.replace(/^cartes\/[^/]+\//, '')).filter(n => !/capture|etape/.test(n)).map(n => n.replace(/images\/\d+-/, 'images/N-')).sort()/* audit A1 : le numéro d'une image dépend de l'ordre d'arrivée, pas du site */, histoire: t(de('histoire.txt')).replace(/\[\+[^\]]*\]/g, '[+…]').replace(/images\/\d+-/g, 'images/N-').split('\r\n'), resume: t(de('RESUME.txt')).split('\r\n').filter(x => /gardée?s :|POUCE|^- titre «/.test(x)),
         suites: j.consignesEtSuites, cle: z.fichiers.some(f => /txt|json/.test(f.nom) && /SECRETE/.test(t(f))), demandes: ia.map(a => [a.service, a.adresse, a.statut, a.demande.length > 20, a.reponse.length > 10].join(' ')), siens: TMTon.siens() };
     })); out.focus = focus; return out;
   } }
