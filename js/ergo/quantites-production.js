@@ -136,7 +136,16 @@ function maxOk(l) {
 // La limite se colle au X : à gauche de l'icône quand elle est du côté coût (à gauche de la flèche), sinon à droite.
 function maxOnLeft(l) { var rw = typeof topRowOf === "function" ? topRowOf(l) : null; return !!(rw && rw.left.indexOf(l) >= 0); }
 // Signes « − » / « + » : dessinés comme les images officielles (barre de 1/6 de leur largeur), 40 % d'une ressource (point 42).
-var SIGN_F = 0.4, SIGN_GAP = 0.16;
+var SIGN_F = 0.34, SIGN_GAP = 0.10;
+// Icône à fond rouge : le signe reste hors du liseré rouge (il dépasse l'icône de `obgSize`, 6 d'office).
+function fondRouge(l) { return l && l.obg ? (Number(l.obgSize) || 6) + 4 : 0; }
+// Point 787 (1er janvier 2027) : UN seul « − » et UN seul « + » partout (corps, rangées, boîtes de production), avec ou sans chiffre,
+// en part du côté d'une ressource : « − » long 0,20, épais 0,08 ; « + » 0,34, épais 0,08 ; écart 0,10 jusqu'à l'icône. Exception
+// validée : une boîte de production qui porte un « − » ET un « + » : les deux font 0,34, épais 0,085 (`mixte`). Devant un chiffre,
+// le signe se colle au chiffre (SIGNE_COLLE, le reste du vide vient du blanc de la police). Dessin seulement : aucune clé ne change
+// dans le RAW ; une carte d'avant est mise à jour à l'ouverture (drawSmart hors boîte, E.signes787 dans les boîtes).
+var SIGNE_DIM = { "-": { long: 0.20, epais: 0.08 }, "+": { long: SIGN_F, epais: 0.08 }, mixte: { long: 0.34, epais: 0.085 } }, SIGNE_COLLE = { "-": 0.045, "+": 0.03 };
+function signeDim(s, H, mixte) { var d = mixte ? SIGNE_DIM.mixte : SIGNE_DIM[s === "+" ? "+" : "-"]; return { w: H * d.long, t: H * d.epais }; }
 // Point 165 (15 décembre) : le signe a une taille NATIVE unique, celle des cartes officielles (12 px pour une ressource
 // de 30 px) : 40 % d'une ressource à 100 %, quelle que soit l'icône qu'il précède (oxygène, tuile, carte…). Il suit
 // seulement l'agrandissement ou la réduction de son icône par rapport à la taille native de celle-ci.
@@ -378,7 +387,7 @@ function smParts0(l, h) {
     if (neg && mcNegIn(l)) neg = false;   // point 279 : le signe est écrit dans la pièce, rien devant
     // Signes « − » / « + » officiels (minus.png 12×8, plus.png 12×12 pour une ressource de 30 : 40 % de sa hauteur),
     // posés devant la pièce, jamais dans la pièce (session 2, points 42 et 51).
-    if (pos || neg) { var sr0 = signRef(l, h); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: sr0 * SIGN_F }); x = sr0 * (SIGN_F + SIGN_GAP); }
+    if (pos || neg) { var sr0 = signRef(l, h), d0 = signeDim(neg ? "-" : "+", sr0); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: d0.w, t: d0.t }); x = d0.w + Math.max(sr0 * SIGN_GAP, fondRouge(l)); }
     parts.push({ k: "img", x: x, w: iw });
     parts.push({ k: "in", s: mcLabel(l), x: x, w: iw });
     x += iw;
@@ -405,7 +414,10 @@ function smParts0(l, h) {
   if (neg && signeCourt(l, k)) {
     var hc = chiffreRef(l, h) * 0.7 * CHIFFRE_HAUT;
     parts.push({ k: "sgn", s: "-", x: 0, w: hc * MOINS_COURT.long, t: hc * MOINS_COURT.epais }); x += hc * (MOINS_COURT.long + MOINS_COURT.ecart);
-  } else if (neg || pos) { var sr1 = signRef(l, h); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: sr1 * SIGN_F }); x += sr1 * (SIGN_F + SIGN_GAP); }
+  } else if (neg || pos) {   // point 787 : même signe avec ou sans chiffre ; le « + » se colle à son chiffre
+    var sr1 = signRef(l, h), d1 = signeDim(neg ? "-" : "+", sr1);
+    parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: d1.w, t: d1.t }); x += d1.w + (pos && signeCourt(l, k) ? sr1 * SIGNE_COLLE["+"] : Math.max(sr1 * SIGN_GAP, signeCourt(l, k) ? 0 : fondRouge(l)));
+  }
   if (l._inReq && cat(l) === "tags") gap = h * 0.085;   // point 578 : badges répétés du prérequis presque collés, comme sur les cartes officielles
   if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
   var n = smCount(l);
@@ -816,13 +828,23 @@ function arrangeProd(box) {
   var neuf = !!box._pm && !inReq && !vpc, pm = neuf ? box._pm : {};
   function px(v) { return isFinite(Number(v)) && v !== null && v !== undefined ? Math.max(0, Math.min(PROD_MARGE_MAX, Math.round(Number(v)))) : null; }
   function marge(base) { return obgPad ? Math.max(base, obgPad + 8) : base; }
-  function ecart(H, a, b) { return Math.max(H * 0.16, a.op || b.op ? (a.op || 0) + (b.op || 0) + 3 : 0); }   // entre deux éléments d'une ligne
+  // Entre deux éléments d'une ligne. Point 787 : un signe est à 0,10 de son icône, et collé à son chiffre ; le vide d'alignement
+  // (« pad ») ne compte pas : l'écart est celui du signe qui le précède.
+  function ecart(H, a, b) {
+    if (b.k === "pad") return 0;
+    if (a.k === "pad") a = a.avant;
+    if (a.k === "sign" && b.k === "item") return avantIcone(b.l) > 0 ? H * SIGNE_COLLE[a.s === "+" ? "+" : "-"] : Math.max(H * SIGN_GAP, b.op ? b.op + 3 : 0);
+    return Math.max(H * 0.16, a.op || b.op ? (a.op || 0) + (b.op || 0) + 3 : 0);
+  }
+  // Largeur de ce qui est écrit devant l'icône d'un élément (chiffre, X) : 0 = l'icône commence la ligne.
+  function avantIcone(l) { var p = smParts(l, Number(l.height) || 60).parts.filter(function (q) { return q.k === "img"; })[0]; return p ? p.x : 0; }
   function build(H) {
     function item(l, hf) { l.height = Math.round(H * hf); l.width = smartWidth(l); return { k: "item", l: l, w: l.width + astW(l), op: l.obg ? (Number(l.obgSize) || 6) : 0 }; }
     // Une rangée (baisse ou hausse) donne une ou deux lignes. Comme sur les cartes officielles (Advanced Power Grid,
     // Gyropolis) : la production fixe sur une ligne, la production « par badge » (ressource / badge) sur la suivante.
     // Session 4, point 113 : chaque icône porte son signe ; un signe n'est dessiné qu'au changement de signe dans la ligne.
     // Point 116 : un « OU » peut se poser dans la boîte (Lunar Exports : 2 plantes OU 5 M€ dans une seule boîte).
+    function signe(sg) { var d = signeDim(sg, H); return { k: "sign", s: sg, w: d.w, t: d.t }; }
     function rowLines(list, rowKey) {
       // Points 19-20, 31, 32 (13 décembre) : une ligne par numéro de ligne (_sm.ln) ; une ligne qui porte des badges
       // (_sm.pl) s'écrit « ressources / badges » ; l'ancienne ligne « par badge » unique reste la dernière.
@@ -831,11 +853,11 @@ function arrangeProd(box) {
       function put(a, l, hf) {
         if (isOrL(l)) { a._sg = ""; a.push(item(l, 0.45)); return; }
         var sg = mcNegIn(l) ? "" : prodSign(l);   // point 626 : « −1 » dans la pièce, rien devant
-        if (sg && sg !== a._sg) a.push({ k: "sign", s: sg, w: H * SIGN_F });
+        if (sg && sg !== a._sg) a.push(signe(sg));
         a._sg = sg; a.push(item(l, hf));
       }
       function tail(a, per, tg) {
-        if (!per.length && tg.length && prodSign(tg[0])) a.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
+        if (!per.length && tg.length && prodSign(tg[0])) a.push(signe(prodSign(tg[0])));
         // Point 774 : badge seul dans la boîte, lu tel quel sur une carte (« Main-d'œuvre robotique ») : pas de « / » devant lui
         // (champ facultatif `_sm.seul`, posé par l'import ; dès qu'une ressource le rejoint, le « / » revient).
         if (!(!per.length && tg.length && tg.every(function (l) { return l._sm && l._sm.seul; }))) a.push({ k: "slash", w: H * SLASH_AR });
@@ -871,13 +893,33 @@ function arrangeProd(box) {
     box._nLines = box._lay === "h" ? 1 : nL.length + pL.length;   // lignes de baisse (en haut), pour savoir où tombe une icône lâchée
     // Point 1 (13 décembre) : comme sur les cartes officielles, les lignes sont alignées à gauche et les signes − / +
     // forment une colonne : une ligne sans signe en tête commence à la hauteur de la 1re icône des lignes signées.
+    // Point 787 : boîte qui porte un « − » ET un « + » : les deux signes à la même taille (0,34 d'une icône).
+    var sgs = []; lines.forEach(function (els) { els.forEach(function (e) { if (e.k === "sign") sgs.push(e); }); });
+    if (sgs.some(function (e) { return e.s === "+"; }) && sgs.some(function (e) { return e.s !== "+"; })) sgs.forEach(function (e) { var d = signeDim(e.s, H, true); e.w = d.w; e.t = d.t; });
+    // Point 788 : lignes centrées dans la boîte (champ facultatif box._al = "c" ; absent = à gauche, comme avant).
+    var centre = box._al === "c" && lines.length > 1;
+    // Point 787 : lignes signées l'une sous l'autre : les icônes s'alignent même si une seule ligne porte un chiffre (« − énergie » au-dessus
+    // de « +4 chaleur », cartes officielles 126 et 043) : un vide de la largeur du chiffre après le signe de la ligne sans chiffre.
+    if (!centre && lines.length > 1) {
+      var deb = lines.map(function (els) { return els[0] && els[0].k === "sign" && els[1] && els[1].k === "item" ? els[0].w + ecart(H, els[0], els[1]) + avantIcone(els[1].l) : -1; });
+      var cible = Math.max.apply(null, deb);
+      // Jamais si cela élargit la boîte (« −4 énergie » au-dessus de « + plante plante » : les plantes restent contre leur « + »).
+      var largeur = function (els) { var w = 0; els.forEach(function (e, i) { w += e.w + (i ? ecart(H, els[i - 1], e) : 0); }); return w; };
+      var plusLarge = Math.max.apply(null, lines.map(largeur));
+      lines.forEach(function (els, i) {
+        if (!(deb[i] >= 0 && cible - deb[i] > 1 && avantIcone(els[1].l) === 0)) return;
+        var essai = els.slice(); essai.splice(1, 0, { k: "pad", w: cible - deb[i], avant: els[0] });
+        if (largeur(essai) <= plusLarge + 1) els.splice(1, 0, essai[1]);
+      });
+    }
     lines = lines.map(function (els) {
       var w = 0, ov = 0;
       els.forEach(function (e, i) { w += e.w + (i ? ecart(H, els[i - 1], e) : 0); if (e.k === "item") ov = Math.max(ov, (e.l.height - H) / 2); });
       return { els: els, w: w, row: els._row, ln: els._ln, per: !!els._per, pl: !!els._pl, lead: !!(els[0] && els[0].k === "sign"), ov: Math.max(0, ov) };
     });
-    var col = lines.some(function (ln) { return ln.lead; }) ? H * SIGN_F + H * 0.16 : 0;
+    var tete = lines.filter(function (ln) { return ln.lead; })[0], col = tete && !centre ? tete.els[0].w + H * SIGN_GAP : 0;
     var W = 0; lines.forEach(function (ln) { ln.ind = ln.lead ? 0 : col; W = Math.max(W, ln.w + ln.ind); });
+    if (centre) lines.forEach(function (ln) { ln.ind = (W - ln.w) / 2; });
     // Point 8 : une tuile (1,55 × une ressource) déborde dans la marge de la boîte ; entre deux lignes, on lui laisse la place.
     // Audit F3 : une icône plus haute qu'une ressource (carte, température) agrandit la boîte au lieu d'en déborder.
     // Points 304 et 305 : place réellement prise autour de la hauteur de ligne (icône plus haute, fond rouge).
@@ -948,7 +990,7 @@ function arrangeProd(box) {
       if (e.k === "item") {
         e.l.x = Math.round(x); e.l.y = Math.round(cy - e.l.height / 2);
         e.l._rx = e.l.x - box.x; e.l._ry = e.l.y - box.y; e.l._auto = false; e.l._inReq = false;
-      } else if (e.k === "sign") deco.push({ k: "sgn", s: e.s, x: x - box.x, cy: cy - box.y, w: lay.H * SIGN_F });
+      } else if (e.k === "sign") deco.push({ k: "sgn", s: e.s, x: x - box.x, cy: cy - box.y, w: e.w, t: e.t });
       else if (e.k === "slash") deco.push({ k: "slash", x: x - box.x, cy: cy - box.y, w: e.w, h: lay.H });
       x += e.w;
     });
@@ -963,6 +1005,30 @@ function arrangeProd(box) {
   if (box._auto && !inReq) { box._ax = box.x; box._ay = box.y; }
   followAsterisks();
 }
+// Point 787 : à l'ouverture d'une carte, les boîtes dont les signes ont été rangés avant ce point (signes gardés dans le RAW, box._deco,
+// sans épaisseur `t`) sont rangées une fois : centre de la boîte gardé, rien d'autre ne bouge. Une boîte étirée à la main garde sa taille
+// (arrangeProd), une boîte du prérequis ou de la pastille PV reste à sa place. Renvoie le nombre de boîtes mises à jour.
+E.signes787 = function () {
+  var n = 0;
+  ids().forEach(function (id) {
+    var b = L(id); if (!b || b.type !== "production" || !b._sid || !(b._deco || []).some(function (d) { return d.k === "sgn" && d.t === undefined; })) return;
+    if (!members(b).length) return;
+    var cx = b.x + b.width / 2, cy = b.y + b.height / 2, libre = !b._inReq && !b._inVP;
+    try { arrangeProd(b); } catch (e) { console.warn("[TM]", e); return; }
+    if (libre) { b.x = Math.round(cx - b.width / 2); b.y = Math.round(cy - b.height / 2); followBox(b); if (b._auto) { b._ax = b.x; b._ay = b.y; } }
+    n++;
+  });
+  if (n) followAsterisks();
+  return n;
+};
+// Point 788 : alignement des lignes d'une boîte de production : "g" (à gauche, d'office) ou "c" (centré). Champ facultatif box._al.
+E.prodAlign = function (box) { return box && box._al === "c" ? "c" : "g"; };
+E.prodAligner = function (box, al) {
+  if (!box || box.type !== "production" || E.prodAlign(box) === (al === "c" ? "c" : "g")) return false;
+  if (al === "c") box._al = "c"; else delete box._al;
+  sid(box); arrangeProd(box); if (box._inReq) arrangeReq();
+  followAsterisks(); drawProject(); saveToHistory(); return true;
+};
 // ---------- Point 305 : taille et marges d'une boîte de production (zone à droite de la carte) ----------
 // Vide réel, en px, entre chaque bord de la boîte et ce qu'elle contient de plus proche (fond rouge compris).
 function prodVides(box) {
@@ -1012,14 +1078,14 @@ E.prodRegler = function (box, quoi, d) {
 };
 // Signe « − » / « + » devant une boîte de production (point 40 m) : il prend sa place à gauche de la boîte.
 // Taille du signe devant la boîte = celle devant une icône : 40 % d'une icône de la boîte (point 42).
-function signSize(b) { return (b._H || BODY_H) * SIGN_F; }
-function preW(l) { if (!l || l.type !== "production" || !l._sign) return 0; return Math.round((l._H || BODY_H) * (SIGN_F + SIGN_GAP)); }
+function signSize(b) { return signeDim(b._sign, b._H || BODY_H).w; }
+function preW(l) { if (!l || l.type !== "production" || !l._sign) return 0; return Math.round(signSize(l) + (l._H || BODY_H) * SIGN_GAP); }
 E.preW = preW;
 E.drawProdDeco = function (ctx, box) {
-  if (box._sign) drawSign(ctx, box._sign, box.x - preW(box), box.y + box.height / 2, signSize(box));
+  if (box._sign) drawSign(ctx, box._sign, box.x - preW(box), box.y + box.height / 2, signSize(box), signeDim(box._sign, box._H || BODY_H).t);
   (box._deco || []).forEach(function (d) {
     var x = box.x + d.x, cy = box.y + d.cy;
-    if (d.k === "sgn") drawSign(ctx, d.s, x, cy, d.w);
+    if (d.k === "sgn") drawSign(ctx, d.s, x, cy, d.w, d.t);   // d.t absent = signe d'avant le point 787
     else if (d.k === "txt") {
       ctx.save(); ctx.font = "normal normal " + Math.round(d.size) + "px Prototype"; ctx.fillStyle = "#000000";
       ctx.textAlign = "left"; ctx.textBaseline = "middle";

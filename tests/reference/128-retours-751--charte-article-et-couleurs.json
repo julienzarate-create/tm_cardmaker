@@ -8,9 +8,9 @@
    "Moulin à carbone"
   ],
   "consigneCouleurs": [
-   "COULEURS (voir la charte) : les 4 images ont 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge. Écris la couleur dominante voulue et la lumière dans la description de chaque scène (ex. « deep blue night », « pale green dawn », « cold white ice »). Jamais de voile orangé sur toute l’image. ",
-   "COULEURS (voir la charte) : les 4 images ont 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge. Couleurs dominantes des dernières images dessinées sur ce site, de la plus ancienne à la plus récente : orange ou rouge, orange ou rouge, bleu. L’orange et le rouge viennent de servir : aucune de ces images n’a de dominante orange ou rouge, sauf si la carte l’exige vraiment (lave, incendie). Écris la couleur dominante voulue et la lumière dans la description de chaque scène (ex. « deep blue night », « pale green dawn », « cold white ice »). Jamais de voile orangé sur toute l’image. ",
-   "COULEURS (voir la charte) : la couleur dominante change d’une image à l’autre. Couleurs dominantes des dernières images dessinées sur ce site, de la plus ancienne à la plus récente : orange ou rouge, orange ou rouge, bleu. L’orange et le rouge viennent de servir : pas de dominante orange ou rouge cette fois, sauf si la carte l’exige vraiment (lave, incendie). Écris la couleur dominante voulue et la lumière dans la description de chaque scène (ex. « deep blue night », « pale green dawn », « cold white ice »). Jamais de voile orangé sur toute l’image. "
+   "COULEURS (voir la charte) : chaque image a des couleurs NATURELLES et au moins trois teintes bien distinctes (chaque chose garde sa vraie couleur) ; jamais une image baignée d’une seule teinte, et le sujet a une autre teinte ou une autre luminosité que le fond. L’ambiance change d’une image à l’autre (heure, lumière, lieu), et une seule au plus tire vers l’orange ou le rouge. Écris dans la description de chaque scène la lumière et les couleurs des principaux éléments : celle du sujet, celle du fond, et une troisième qui tranche (ex. « a green fern in a white ceramic pot, warm yellow lamp, deep blue window behind »). Jamais de voile coloré sur toute l’image. ",
+   "COULEURS (voir la charte) : chaque image a des couleurs NATURELLES et au moins trois teintes bien distinctes (chaque chose garde sa vraie couleur) ; jamais une image baignée d’une seule teinte, et le sujet a une autre teinte ou une autre luminosité que le fond. L’ambiance change d’une image à l’autre (heure, lumière, lieu), et une seule au plus tire vers l’orange ou le rouge. Teinte la plus présente des dernières images dessinées sur ce site, de la plus ancienne à la plus récente : orange ou rouge, orange ou rouge, bleu. L’orange et le rouge viennent de servir : aucune de ces images ne tire vers l’orange ou le rouge, sauf si la carte l’exige vraiment (lave, incendie). Écris dans la description de chaque scène la lumière et les couleurs des principaux éléments : celle du sujet, celle du fond, et une troisième qui tranche (ex. « a green fern in a white ceramic pot, warm yellow lamp, deep blue window behind »). Jamais de voile coloré sur toute l’image. ",
+   "COULEURS (voir la charte) : chaque image a des couleurs NATURELLES et au moins trois teintes bien distinctes (chaque chose garde sa vraie couleur) ; jamais une image baignée d’une seule teinte, et le sujet a une autre teinte ou une autre luminosité que le fond. L’ambiance change d’une image à l’autre. Teinte la plus présente des dernières images dessinées sur ce site, de la plus ancienne à la plus récente : orange ou rouge, orange ou rouge, bleu. L’orange et le rouge viennent de servir : pas d’image qui tire vers l’orange ou le rouge cette fois, sauf si la carte l’exige vraiment (lave, incendie). Écris dans la description de chaque scène la lumière et les couleurs des principaux éléments : celle du sujet, celle du fond, et une troisième qui tranche (ex. « a green fern in a white ceramic pot, warm yellow lamp, deep blue window behind »). Jamais de voile coloré sur toute l’image. "
   ],
   "couleurs": true,
   "debut": true,
@@ -33,7 +33,7 @@
     "- Ma règle à moi.",
     "Début de partie : Mars n’est pas encore transf",
     "- Autre règle.",
-    "- Les couleurs varient d’une image à l’autre :",
+    "- Les couleurs sont NATURELLES et variées DANS",
     "- Le sujet se détache nettement du fond par la",
     "- Les badges de la carte ne sont pas un sujet ",
     "- L’humour dépend de la carte, sans proportion",
@@ -43,7 +43,7 @@
     "- Titres courts.",
     "- Un article au début (Le, La, Les) seulement "
    ],
-   "version": "2"
+   "version": "3"
   },
   "plusDeSolRouge": true,
   "regleHorsCharte": "undefined",

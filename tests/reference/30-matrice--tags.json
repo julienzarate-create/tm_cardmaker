@@ -148,8 +148,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -546,8 +546,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -767,7 +767,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejmovs70",
@@ -785,7 +785,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Animal en votre possession.)",
@@ -1011,8 +1011,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -1409,8 +1409,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -1640,7 +1640,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ei4f367k",
@@ -1658,7 +1658,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Construction en votre possession.)",
@@ -1884,8 +1884,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -2282,8 +2282,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -2513,7 +2513,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejspbbd9",
@@ -2531,7 +2531,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Cité en votre possession.)",
@@ -2757,8 +2757,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -3155,8 +3155,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -3386,7 +3386,7 @@
      "_ar": 1.002202643171806,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3eisjtkny",
@@ -3404,7 +3404,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Terre en votre possession.)",
@@ -3630,8 +3630,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -4028,8 +4028,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -4259,7 +4259,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3eiykjcbq",
@@ -4277,7 +4277,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Événement en votre possession.)",
@@ -4503,8 +4503,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -4901,8 +4901,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -5132,7 +5132,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekasozsh",
@@ -5150,7 +5150,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Galactique en votre possession.)",
@@ -5376,8 +5376,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 168,
-     "x": 613,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -5774,8 +5774,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 168,
-     "x": 613,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -6005,7 +6005,7 @@
      "_ar": 1.0067567567567568,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekgt5ihp",
@@ -6023,7 +6023,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 85,
-     "x": 413,
+     "x": 404,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Infrastructure en votre possession.)",
@@ -6249,8 +6249,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -6647,8 +6647,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -6878,7 +6878,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ej4lp2j3",
@@ -6896,7 +6896,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Jovien en votre possession.)",
@@ -7122,8 +7122,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -7520,8 +7520,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -7751,7 +7751,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekmuqw5r",
@@ -7769,7 +7769,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Mars en votre possession.)",
@@ -7995,8 +7995,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -8393,8 +8393,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -8624,7 +8624,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ekywww8r",
@@ -8642,7 +8642,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Mercure en votre possession.)",
@@ -8868,8 +8868,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -9266,8 +9266,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -9487,7 +9487,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejgne0od",
@@ -9505,7 +9505,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Microbe en votre possession.)",
@@ -9731,8 +9731,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -10129,8 +10129,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -10360,7 +10360,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3eksvssew",
@@ -10378,7 +10378,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Lune en votre possession.)",
@@ -10604,8 +10604,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -11002,8 +11002,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -11233,7 +11233,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3elgzxp1p",
@@ -11251,7 +11251,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge différent que vous avez en jeu.)",
@@ -11475,8 +11475,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -11861,8 +11861,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -12092,7 +12092,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3eln00wv4",
@@ -12110,7 +12110,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque carte sans badge que vous avez en jeu.)",
@@ -12334,8 +12334,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -12732,8 +12732,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -12963,7 +12963,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3elayp859",
@@ -12981,7 +12981,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Planète en votre possession.)",
@@ -13207,8 +13207,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -13605,8 +13605,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -13836,7 +13836,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejam6wb0",
@@ -13854,7 +13854,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Plante en votre possession.)",
@@ -14080,8 +14080,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -14478,8 +14478,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -14709,7 +14709,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3eimiw0r2",
@@ -14727,7 +14727,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Énergie en votre possession.)",
@@ -14953,8 +14953,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -15351,8 +15351,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -15582,7 +15582,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3el4x0g3w",
@@ -15600,7 +15600,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Radioactif en votre possession.)",
@@ -15826,8 +15826,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -16224,8 +16224,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -16445,7 +16445,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3eighv0g3",
@@ -16463,7 +16463,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Science en votre possession.)",
@@ -16689,8 +16689,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -17087,8 +17087,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -17318,7 +17318,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3eiag49iv",
@@ -17336,7 +17336,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Espace en votre possession.)",
@@ -17562,8 +17562,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -17960,8 +17960,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -18191,7 +18191,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ejyqfl40",
@@ -18209,7 +18209,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Vénus en votre possession.)",
@@ -18435,8 +18435,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -18833,8 +18833,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 167,
-     "x": 614,
+     "width": 141,
+     "x": 627,
      "y": 67
     },
     "description": "",
@@ -19064,7 +19064,7 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 9,
      "_sm": {
       "g": "pbmxj3ek4r8rm4",
@@ -19082,7 +19082,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 84,
-     "x": 414,
+     "x": 405,
      "y": 712
     },
     "description": "(Diminuez votre production pour chaque badge Joker en votre possession.)",

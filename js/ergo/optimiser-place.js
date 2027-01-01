@@ -62,39 +62,36 @@
   };
 
   // ---------- Titre (C2) ----------
-  // Titre court : centré dans le bandeau, un peu plus haut. Titre long qui passe sous la case du coût : quelques pixels plus bas,
-  // le haut des lettres juste sous la case. Mesuré sur les cartes de Julien. La police ne change pas.
+  // Point 793 (1er janvier 2027), RÈGLE DE JULIEN, qui remplace la recherche de hauteur du point 781 :
+  //   1) le titre est centré en hauteur dans son bandeau de couleur : c'est la priorité ;
+  //   2) ensuite seulement, la plus grande police possible à cette hauteur (E.titreVue : le titre rétrécit s'il dépasse du bandeau ou
+  //      touche la case du coût ou un badge ; il ne descend plus pour l'éviter).
+  // Centre du bandeau = TITRE_CENTRE : le bandeau de couleur va de y = 164 à y = 232 environ sur les modèles (son bas remonte à 226 sous
+  // la languette du milieu). C'est le titre ENTIER, accents compris, qui est centré (E.titreVue centre déjà ce qui est écrit autour du Y du
+  // calque) : cela donne Y = 221 pour tous les titres, la hauteur de référence de Julien (point 189). Vérifié sur ses 41 cartes validées du
+  // 1er janvier : il laisse à 221 les titres avec accent comme les autres ; centrer les seules capitales (point 781) les remontait de 4 px.
+  // Un titre déplacé à la main depuis le dernier rangement ne bouge plus : `_yAuto` (champ facultatif du RAW) garde la hauteur donnée ici.
+  var TITRE_CENTRE = 198;
   E.placerTitre = function () {
     var r = roles(), t = r.title ? L(r.title) : null; if (!t || t._autoOff || Math.abs(Number(t.x) - 413) >= 30) return false;
-    // Le centre calculé par titreVue tient compte des accents : on vise le centre des CAPITALES.
-    // Point 596 : un titre qui toucherait la case du coût ou un badge descend un peu dans le bandeau, tant que sa police y gagne vraiment.
-    function poser(yc) {
-      for (var i = 0; i < 2; i++) {   // la taille dépend de la hauteur, et la hauteur de la taille
-        var v = E.titreVue(t); setFont(v); var h = Number(v.height) || 46, capH = _mctx.measureText("H").actualBoundingBoxAscent || h * 0.72, m = _mctx.measureText(capsText(v, String(v.data)).trim());
-        var asc = m.actualBoundingBoxAscent || capH, desc = Math.max(0, m.actualBoundingBoxDescent || 0);
-        t.y = Math.round(yc + capH / 2 - (asc - desc) / 2 - TITRE_YC_DEFAUT + TITRE_Y_DEFAUT);
-      }
-      return { h: Number(E.titreVue(t).height), capH: capH };
-    }
-    // Point 781 (1er janvier 2027) : le geste de Julien. Le titre prend la hauteur LA PLUS PROCHE DU CENTRE du bandeau où il garde sa plus
-    // grande taille : on le descend (ou on le monte) seulement si sa police y gagne vraiment (plus d'un demi-point), et jamais plus loin qu'il
-    // ne faut. Avant : 3 px de descente « gratuits », puis une pénalité par pixel (titres descendus pour rien, ou pas assez).
-    // Un titre déplacé à la main depuis le dernier rangement ne bouge plus : `_yAuto` (champ facultatif du RAW) garde la hauteur donnée ici.
     if (t._yAuto !== undefined && Number(t.y) !== Number(t._yAuto)) return false;
-    var essais = [], y0 = t.y;
-    for (var dy = -TITRE_MONTE; dy <= TITRE_DESCEND; dy++) {
-      var p = poser(TITRE_YC_DEFAUT + dy);
-      if (dy > 0 && TITRE_YC_DEFAUT + dy + p.capH / 2 > TITRE_BANDE.y1 - 9.5) break;
-      if (dy < 0 && TITRE_YC_DEFAUT + dy - p.capH / 2 < TITRE_BANDE.y0 + 9.5) continue;
-      essais.push({ dy: dy, h: p.h, y: t.y });
-    }
-    if (!essais.length) { t.y = y0; return false; }
-    var hmax = Math.max.apply(null, essais.map(function (e) { return e.h; }));
-    var best = essais.filter(function (e) { return e.h >= hmax - TITRE_GAIN; }).sort(function (a, b) { return Math.abs(a.dy) - Math.abs(b.dy) || b.dy - a.dy; })[0];
-    t.y = best.y; t._yAuto = t.y;
+    // La police suit la place (jamais au-dessus de la taille du calque). Le réglage général « Taille automatique du titre » le fait déjà, en
+    // évitant aussi la case du coût : on ne pose l'ajustement propre au titre que s'il est coupé.
+    if (!t._tailleForcee && !E.titreAuto()) t._ajustCadre = true;
+    t.y = Math.round(TITRE_CENTRE - TITRE_YC_DEFAUT + TITRE_Y_DEFAUT);
+    t._yAuto = t.y;
     return true;
   };
-  var TITRE_MONTE = 4, TITRE_DESCEND = 10, TITRE_GAIN = 0.5;
+  // Point 793 : la même règle à l'ouverture d'une carte PAS ENCORE VALIDÉE (appelée par « Mes cartes » ; jamais pour une carte validée).
+  // Seulement si le titre est encore à une hauteur donnée par le site : celle d'un modèle (218 ou 221) ou celle du dernier rangement
+  // (`_yAuto`). Un titre placé à la main ne bouge pas. Renvoie vrai si le titre a changé de hauteur.
+  E.titreOuverture = function () {
+    if (!vertical() || magnetOff()) return false;
+    var r = roles(), t = r.title ? L(r.title) : null; if (!t || !String(t.data || "").trim()) return false;
+    var y = Number(t.y);
+    if (t._yAuto === undefined && y !== TITRE_Y_DEFAUT && y !== 221) return false;
+    return E.placerTitre() && Number(t.y) !== y;
+  };
 
   // ---------- Texte d'ambiance (C4) ----------
   function cordeVP(y0, y1, m) {   // bord gauche du rond des PV entre deux hauteurs (null : le rond n'est pas à cette hauteur)
@@ -322,7 +319,7 @@
     if (d._evitPlace === undefined && !(Number(d._evit) >= EVIT)) { d._evitPlace = d._evit === undefined ? "" : d._evit; d._evit = EVIT; }
     delete d._flow; d.width = Math.round(R.w); d._frame = { h: R.h };
     fitFrame(d, idOf(d), { x: R.x, y: R.y, w: R.w, h: R.h });
-    return !d._overflow && Number(d.height) === DESC_H && Number(d.lineSpace) === 4;
+    return !d._overflow && (Number(d.height) === DESC_H || (!!d._regle && Number(d.height) > DESC_H)) && Number(d.lineSpace) === 4;
   }
   // Plus petite hauteur de cadre, calé en bas sur y1, où le texte tient à sa taille native.
   function hauteurTexte(d, x, w, y1, max) {

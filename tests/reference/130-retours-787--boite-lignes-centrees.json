@@ -1,0 +1,22 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "centre": [
+   279,
+   192,
+   319
+  ],
+  "champ": "c",
+  "champRetire": true,
+  "gauche": [
+   192,
+   192,
+   319
+  ],
+  "retour": [
+   192,
+   192,
+   319
+  ]
+ }
+}

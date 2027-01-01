@@ -324,8 +324,8 @@
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 122,
-      "x": 82,
+      "width": 101,
+      "x": 93,
       "y": 840
      },
      "id": "dragdropdiv13",

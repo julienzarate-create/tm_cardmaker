@@ -287,22 +287,24 @@
       "_H": 78,
       "_ah": 197,
       "_auto": true,
-      "_aw": 240,
-      "_ax": 212,
+      "_aw": 231,
+      "_ax": 216,
       "_ay": 562,
       "_deco": [
        {
         "cy": 50.91999999999996,
         "k": "sgn",
         "s": "-",
-        "w": 31.200000000000003,
+        "t": 6.630000000000001,
+        "w": 26.520000000000003,
         "x": 15.599999999999994
        },
        {
         "cy": 146.07999999999993,
         "k": "sgn",
         "s": "+",
-        "w": 31.200000000000003,
+        "t": 6.630000000000001,
+        "w": 26.520000000000003,
         "x": 15.599999999999994
        }
       ],
@@ -335,7 +337,7 @@
       "_nNeg": 1,
       "_ord": 0,
       "_pm": {},
-      "_px": 212,
+      "_px": 216,
       "_py": 562,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": 98,
@@ -343,8 +345,8 @@
       "height": 197,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 240,
-      "x": 212,
+      "width": 231,
+      "x": 216,
       "y": 562
      },
      "id": "dragdropdiv14",
@@ -358,7 +360,7 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "power",
-      "_rx": 59,
+      "_rx": 50,
       "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei3g931e",
@@ -376,7 +378,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 165,
-      "x": 271,
+      "x": 266,
       "y": 574
      },
      "id": "dragdropdiv15",
@@ -389,7 +391,7 @@
       "_auto": false,
       "_inReq": false,
       "_miscReqSrc": "megacredit",
-      "_rx": 59,
+      "_rx": 50,
       "_ry": 107,
       "_sm": {
        "g": "pbmxj3ei3g931e",
@@ -408,7 +410,7 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 271,
+      "x": 266,
       "y": 669
      },
      "id": "dragdropdiv16",
@@ -419,7 +421,7 @@
       "_appliedPreset": "Corps de carte",
       "_ar": 0.8665254237288136,
       "_auto": true,
-      "_ax": 512,
+      "_ax": 507,
       "_ay": 600,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -443,7 +445,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 512,
+      "x": 507,
       "y": 600
      },
      "id": "dragdropdiv17",

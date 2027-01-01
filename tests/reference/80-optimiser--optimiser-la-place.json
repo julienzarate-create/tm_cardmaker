@@ -111,7 +111,7 @@
      "calque": {
       "_ajustCadre": true,
       "_titleH": 50,
-      "_yAuto": 215,
+      "_yAuto": 221,
       "color": "#000000",
       "data": "BACTÉRIES MIMÉTIQUES",
       "font": "Prototype",
@@ -127,7 +127,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 215
+      "y": 221
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -211,6 +211,7 @@
     },
     {
      "calque": {
+      "_cale": true,
       "_evit": 4,
       "_evitBord": -4,
       "_evitPlace": -12,
@@ -320,7 +321,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 9,
-      "x": 522,
+      "x": 523,
       "y": 258
      },
      "id": "dragdropdiv11",
@@ -391,7 +392,7 @@
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
       "width": 84,
-      "x": 171,
+      "x": 172,
       "y": 240
      },
      "id": "dragdropdiv14",
@@ -410,7 +411,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 29,
-      "x": 261,
+      "x": 262,
       "y": 243
      },
      "id": "dragdropdiv16",
@@ -439,7 +440,7 @@
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
       "width": 84,
-      "x": 296,
+      "x": 297,
       "y": 240
      },
      "id": "dragdropdiv17",
@@ -458,7 +459,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 29,
-      "x": 386,
+      "x": 387,
       "y": 243
      },
      "id": "dragdropdiv18",
@@ -487,7 +488,7 @@
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
       "width": 84,
-      "x": 421,
+      "x": 422,
       "y": 240
      },
      "id": "dragdropdiv19",
@@ -522,7 +523,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 548,
+      "x": 549,
       "y": 243
      },
      "id": "dragdropdiv20",
@@ -544,7 +545,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 620,
+      "x": 618,
       "y": 231
      },
      "id": "dragdropdiv21",

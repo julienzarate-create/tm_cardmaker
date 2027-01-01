@@ -1,0 +1,31 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avecConsigne": {
+   "aLaLettre": true,
+   "consigne": true,
+   "dejaProposees": false,
+   "seulsChangent": true,
+   "variees": false
+  },
+  "charte": {
+   "couleursRemplacees": true,
+   "lignes": 4,
+   "origine": true,
+   "regleReecriteNonTouchee": true,
+   "sesReglesGardees": true,
+   "version": "3"
+  },
+  "demandes": {
+   "claude": 2,
+   "openai": 8
+  },
+  "sansConsigne": {
+   "aLaLettre": false,
+   "naturelles": true,
+   "quatreDominantes": false,
+   "variees": true
+  },
+  "sceneLarge": true
+ }
+}

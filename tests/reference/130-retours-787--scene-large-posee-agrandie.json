@@ -1,0 +1,114 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "blue_normal": {
+   "consigneLarge": true,
+   "imageDAvant": {
+    "bas": 25,
+    "champ": null,
+    "droite": 24,
+    "gauche": 53,
+    "haut": 16,
+    "zoom": 1.11
+   },
+   "posee": {
+    "bas": 91,
+    "champ": 1.43,
+    "droite": 145,
+    "gauche": 146,
+    "haut": 90,
+    "zoom": 1.43
+   },
+   "proposee": {
+    "bas": 91,
+    "champ": 1.43,
+    "droite": 132,
+    "gauche": 161,
+    "haut": 81,
+    "zoom": 1.43
+   }
+  },
+  "corporation": {
+   "consigneLarge": false,
+   "imageDAvant": {
+    "bas": 0,
+    "champ": null,
+    "droite": 4,
+    "gauche": 4,
+    "haut": 0,
+    "zoom": 1.01
+   },
+   "posee": {
+    "bas": 6,
+    "champ": null,
+    "droite": 0,
+    "gauche": 0,
+    "haut": 5,
+    "zoom": 1
+   },
+   "proposee": {
+    "bas": 1,
+    "champ": null,
+    "droite": 0,
+    "gauche": 0,
+    "haut": 0,
+    "zoom": 1
+   }
+  },
+  "green_normal": {
+   "consigneLarge": true,
+   "imageDAvant": {
+    "bas": 7,
+    "champ": null,
+    "droite": 23,
+    "gauche": 53,
+    "haut": 31,
+    "zoom": 1.11
+   },
+   "posee": {
+    "bas": 84,
+    "champ": 1.43,
+    "droite": 145,
+    "gauche": 145,
+    "haut": 84,
+    "zoom": 1.43
+   },
+   "proposee": {
+    "bas": 68,
+    "champ": 1.43,
+    "droite": 131,
+    "gauche": 161,
+    "haut": 92,
+    "zoom": 1.43
+   }
+  },
+  "prelude": {
+   "consigneLarge": false,
+   "imageDAvant": {
+    "bas": 32,
+    "champ": null,
+    "droite": 0,
+    "gauche": 0,
+    "haut": 31,
+    "zoom": 1
+   },
+   "posee": {
+    "bas": 36,
+    "champ": null,
+    "droite": 0,
+    "gauche": 0,
+    "haut": 36,
+    "zoom": 1
+   },
+   "proposee": {
+    "bas": 33,
+    "champ": null,
+    "droite": 0,
+    "gauche": 0,
+    "haut": 32,
+    "zoom": 1
+   }
+  },
+  "serieEnCoulisses": true
+ }
+}

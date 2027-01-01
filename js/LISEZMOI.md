@@ -141,6 +141,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `memoire-navigateur.js` | jauge de mémoire dans Paramètres, alerte visible seulement si un enregistrement échoue ou si la limite approche (`TMMemoire`) |
 | `colonnes-repliables.js` | boutons ◀ ▶ qui replient la colonne de gauche et la colonne des calques (`TMColonnes`) |
 | `mes-cartes.js` | 🗂️ « Mes cartes » (audit D4) : historique automatique dans le navigateur (IndexedDB `tm_mes_cartes` : cartes, images, séries), illustration gardée après F5, pastilles vert / rouge, suppression, séries (icône d’extension, style d’illustration), « Dupliquer pour la carte suivante », export de toute une série (ZIP + planches A4), analyse de série. N’utilise jamais `Date.now` ni `Math.random` (essais reproductibles) |
+| `mots-colles.js` | mots collés (point 798) : un mot inconnu du dictionnaire qui se coupe en deux mots connus (« quelleproduction ») est souligné en rouge SUR la carte, à l'écran seulement (calque `#mots-colles` posé sur le canevas, jamais dans l'image exportée) ; un clic propose la correction ou « Ignorer » (`TMIgnore`). Gratuit, sans IA : `donnees/mots-fr.js` (332 000 formes françaises en filtre de Bloom, fabriqué par `node tests/outils/mots-fr.js`, chargé seulement au premier texte à vérifier). N'expose que `TMMots` |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,

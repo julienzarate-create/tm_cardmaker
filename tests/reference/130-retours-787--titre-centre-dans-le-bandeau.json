@@ -1,0 +1,36 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "Captage d’astéroïdes azotés de la grande ceinture": {
+   "ajuste": true,
+   "apres": 221,
+   "avant": 218,
+   "note": 221,
+   "taille": 50
+  },
+  "Mine": {
+   "ajuste": true,
+   "apres": 221,
+   "avant": 218,
+   "note": 221,
+   "taille": 50
+  },
+  "deplaceALaMain": 230,
+  "ouvertureDOffice": [
+   221,
+   false,
+   221
+  ],
+  "ouvertureDeplace": [
+   false,
+   205
+  ],
+  "Élevage de bétail": {
+   "ajuste": true,
+   "apres": 221,
+   "avant": 218,
+   "note": 221,
+   "taille": 50
+  }
+ }
+}

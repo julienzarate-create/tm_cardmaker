@@ -226,6 +226,73 @@ function flowDesc(d, z, exceptId) {
 }
 // Encadré réglé à la main = limite stricte (point 58) : le texte coule dedans autour des icônes qui le touchent ;
 // s'il ne tient pas, l'interligne baisse (4 -> 0) puis la police (28 -> 22). Toujours rien : contour rouge.
+// Point 794 (1er janvier 2027) : style « Texte de règle » de la description, comme sur les cartes officielles sans icône (006, 066, 110,
+// 111, 192) : gros, gras, majuscules, sans parenthèses, centré, police du texte officiel. Champ facultatif `_regle` sur le calque de la
+// description = { h, ls, al } : ce qu'il faut remettre quand on enlève le style ; absent = description normale. Le texte lui-même n'est pas
+// mis en majuscules dans le fichier (champ `caps` du point 69 : affichage seulement). Taille : REGLE_STEPS, la plus grande qui tient, puis
+// les tailles habituelles d'une description.
+var REGLE_STEPS = [35, 33, 31, 30];
+// Point 796 : carte tout juste lue (import, « Ajouter une carte et l'optimiser ») dont le corps ne porte que des boîtes de production : la boîte
+// et la description sont rangées par le site (boîte à gauche et texte à côté quand la place le permet, sinon texte dessous), texte à 28,
+// au lieu de garder des places lues approximativement sur l'image. Jamais sur une carte rouverte.
+E.boiteEtDescription = function () {
+  if (!vertical() || magnetOff()) return false;
+  var r = roles(), d = r.description ? L(r.description) : null; if (!d || d._regle || !String(d.data || "").trim()) return false;
+  var ic = bodyIconIds().map(L); if (!ic.length || ic.some(function (l) { return l.type !== "production" || l._manual || l.locked; })) return false;
+  ic.forEach(function (l) { l._auto = true; l._ax = l.x; l._ay = l.y; });
+  delete d._frame; delete d._flow; delete d._overflow; delete d._align; d.height = DESC_H; d.lineSpace = 4;
+  relayoutAuto(); followAsterisks();
+  return E.autoDescription(r.description, true);
+};
+// Point 796 : texte d'action / d'effet centré sur la carte, à la largeur la plus étroite qui garde le même nombre de lignes (lignes de
+// longueur voisine, loin des bords), comme Julien le règle à la main (OF070, OF071, OF073). Seulement à la lecture d'une carte.
+E.calerTexteEffet = function (t) {
+  if (!t || t.type !== "text" || t._frame || !vertical()) return false;
+  if ((t.justify || "center") !== "center") return false;
+  t._cale = true;   // champ facultatif du RAW : le rangement de la ligne du haut (layoutTopRows) garde ce calage
+  t.x = 413; t.width = TEXT_W; delete t._flow;
+  var n = countLines(t), best = TEXT_W; if (n < 2) return true;
+  for (var w = TEXT_W - 12; w >= 380; w -= 12) { t.width = w; delete t._flow; if (countLines(t) !== n) break; best = w; }
+  t.width = best; delete t._flow;
+  return true;
+};
+// Carte tout juste lue : chaque texte d'action / d'effet des lignes du haut est calé (jamais un encadré réglé à la main), puis les lignes rangées.
+E.calerTextesEffet = function () {
+  if (!vertical() || magnetOff()) return false;
+  var rows = topRows(), n = 0; if (!rows.length) return false;
+  topTextFor(rows).forEach(function (t) { if (t && !t._frame && !t.locked && (t.justify || "center") === "center") { t._cale = true; n++; } });
+  if (n) E.layoutTopRows();
+  return n > 0;
+};
+function sansParen(t) { t = String(t || "").trim(); return /^\([^()]*\)$/.test(t) ? t.slice(1, -1).trim() : t; }
+E.texteRegleOn = function (l) { return !!(l && l._regle); };
+E.texteRegle = function (id, on) {
+  var r = roles(); id = id || r.description; var d = L(id); if (!d || d.type !== "text" || !vertical() || !!d._regle === !!on) return false;
+  var auto = d._autoText !== undefined && d.data === d._autoText;
+  if (on) {
+    d._regle = { h: Number(d.height) || DESC_H, ls: Number(d.lineSpace) || 0, al: d._align || d.justify || "center" };
+    setCaps(d, true); d.data = sansParen(d.data); d._align = "center"; d.justify = "center"; d.height = REGLE_STEPS[0]; d.lineSpace = 4;
+  } else {
+    var av = d._regle; delete d._regle;
+    setCaps(d, false); d.data = E.paren(d.data); d._align = av.al; d.justify = av.al; d.height = DESC_H; d.lineSpace = 4;
+  }
+  if (auto) d._autoText = d.data;
+  delete d._flow;
+  if (!magnetOff()) { if (d._frame) fitFrame(d, id); else E.autoDescription(id, true); }
+  return true;
+};
+// Carte sans aucune icône dans le corps ni rangée d'action / d'effet, avec une description écrite : le style se met d'office (import,
+// « Ajouter une carte et l'optimiser »). Jamais sur une carte rouverte : les cartes existantes ne changent pas seules.
+E.texteRegleAuto = function () {
+  if (!vertical()) return false;
+  var r = roles(), d = r.description ? L(r.description) : null; if (!d || d._regle || !String(d.data || "").trim()) return false;
+  if (knownTexts("description").concat(DESC_PLACEHOLDERS).indexOf(d.data) >= 0) return false;
+  if (bodyIconIds().length || topRows().length) return false;
+  // Une description qui ne dit que le prérequis (« L’oxygène doit être de 5 % ou moins. ») ou les PV n'est pas une règle : elle reste en petit.
+  var phrases = sansParen(d.data).split(/[.!?]+\s*/).filter(function (p) { return p.trim(); });
+  if (!phrases.some(function (p) { return !/^\s*(Nécessite|Requiert)\b|\b(doit|doivent) être\b|^\s*\d+ PV\b/i.test(p); })) return false;
+  return E.texteRegle(r.description, true);
+};
 var FRAME_STEPS = [[28, 4], [28, 3], [28, 2], [28, 1], [28, 0], [27, 0], [26, 0], [25, 0], [24, 0], [23, 0], [22, 0]];
 function fitFrame(d, id, R) {
   if (!d || !d._frame) return false;
@@ -268,8 +335,9 @@ function fitFrame(d, id, R) {
   var done = null, wasOver = !!d._overflow;
   // Pas de mot isolé dans un coin (à côté de l'onglet FAN MADE, par exemple) : une ligne demande un tiers de la largeur.
   var minS = flowR !== R ? Math.max(110, Math.min(flowR.w * 0.34, 240)) : undefined;
-  for (var k = 0; k < FRAME_STEPS.length && !done; k++) {
-    d.height = FRAME_STEPS[k][0]; d.lineSpace = FRAME_STEPS[k][1];
+  var pas = d._regle && g === "description" ? REGLE_STEPS.map(function (h) { return [h, 4]; }).concat(FRAME_STEPS) : FRAME_STEPS;   // point 794
+  for (var k = 0; k < pas.length && !done; k++) {
+    d.height = pas[k][0]; d.lineSpace = pas[k][1];
     var res = flowIn(d, flowR, obs, flowR.y, minS, undefined, true);
     if (res.fits) {
       // Centré en hauteur dans le cadre quand il reste de la place.
@@ -377,7 +445,8 @@ E.centrerGroupe = function (list) {
 //  3. la mise en page repart toujours de la taille native : dès que la place revient, tout reprend sa taille.
 function imgReglee() { var d = E.imgDecal ? E.imgDecal() : null; return !!(d && (d.b || d.t)); }
 var PROP_F = [0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35, 0.3, 0.25, 0.2];
-function descSteps(M, full, short) {
+function descSteps(M, full, short, regle) {
+  if (regle) return REGLE_STEPS.map(function (h) { return { f: 1, ls: 4, h: h, t: full }; }).concat(descSteps(M, full, short));   // point 794 : d'abord en grand
   var t0 = short || full, st = [{ f: 1, ls: 4, h: DESC_H, t: full }];
   if (short) st.push({ f: 1, ls: 4, h: DESC_H, t: short });
   if (imgReglee()) {
@@ -502,7 +571,10 @@ E.autoDescription = function (id, silent) {
     // Point 9 (13 décembre) : deux mises en page, comme les cartes officielles. Texte court : à droite des icônes
     // (Carbonatation) ; texte long : dessous, sur toute la largeur (Vers). « Court » = il tient à côté des icônes
     // sans dépasser leur hauteur (ou 3 lignes).
-    function shortOK(o) { var tb = E.textBounds(d), lh = (Number(d.height) || DESC_H) + (Number(d.lineSpace) || 0); return tb.lines <= 3 && tb.h <= Math.max(o.h + lh * 0.5, lh * 2 + d.height); }
+    // Point 796 : quand le corps ne porte que des boîtes de production, la description se met à côté de la boîte dès que la place le permet
+    // (5 lignes au plus, toujours à la taille normale), comme Julien le fait à la main (OF058, OF061, OF072).
+    var queBoites = icons.length === 0 && pboxes.length > 0 && pboxes.length === bodyIconIds().length;
+    function shortOK(o) { var tb = E.textBounds(d), lh = (Number(d.height) || DESC_H) + (Number(d.lineSpace) || 0); if (queBoites && Number(d.height) >= DESC_H) return tb.lines <= 5; return tb.lines <= 3 && tb.h <= Math.max(o.h + lh * 0.5, lh * 2 + d.height); }
     // Point 303 : la place gagnée au-dessus du rond des PV ne change pas la disposition choisie : « court » se juge à gauche du rond.
     function courtAvant(x0, x1, o) { putDesc(d, x0, x1, topFor(z, x0, x1), true); return shortOK(o); }
     var S2 = function () { A2.short = true; try { return A2(); } finally { A2.short = false; } };
@@ -514,7 +586,7 @@ E.autoDescription = function (id, silent) {
     return false;
   }
   var bH = aLayers.dragdropdiv0; if (bH) delete bH._hOff;   // point 79 : recalculé à chaque mise en page
-  var placed = false, steps = descSteps(M, full, short);
+  var placed = false, steps = descSteps(M, full, short, !!d._regle);
   for (var k = 0; k < steps.length && !placed; k++) {
     var st = steps[k];
     if (st.f < 1 && st.h === DESC_H && st.ls === 4 && !st.flow && !icons.length && !pboxes.length) continue;

@@ -428,36 +428,63 @@
     {
      "calque": {
       "_H": 22,
-      "_ah": 57,
-      "_aw": 73,
+      "_ah": 61,
+      "_aw": 65,
       "_deco": [
        {
-        "cy": 15.080000000000041,
+        "cy": 17.08000000000004,
         "k": "sgn",
         "s": "-",
-        "w": 8.8,
-        "x": 19.339999999999975
+        "t": 1.87,
+        "w": 7.48,
+        "x": 4.399999999999977
        },
        {
-        "cy": 41.92000000000007,
+        "cy": 43.92000000000007,
         "k": "sgn",
         "s": "+",
-        "w": 8.8,
-        "x": 6.839999999999975
+        "t": 1.87,
+        "w": 7.48,
+        "x": 4.399999999999977
        }
       ],
+      "_geo": [
+       {
+        "cy": 17.08000000000004,
+        "h": 22,
+        "items": [
+         "dragdropdiv20"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "neg"
+       },
+       {
+        "cy": 43.92000000000007,
+        "h": 22,
+        "items": [
+         "dragdropdiv21"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "pos"
+       }
+      ],
+      "_nLines": 2,
       "_nNeg": 1,
       "_prodAncien": true,
-      "_px": 268,
-      "_py": 843,
+      "_px": 272,
+      "_py": 841,
       "_sid": "pbmxj3ei48ks5m",
-      "_splitRel": 29,
-      "height": 57,
+      "_splitRel": 31,
+      "height": 61,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 73,
-      "x": 268,
-      "y": 843
+      "width": 65,
+      "x": 272,
+      "y": 841
      },
      "id": "dragdropdiv19",
      "nom": "Production"
@@ -470,8 +497,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "power",
-      "_rx": 32,
-      "_ry": 4,
+      "_rx": 14,
+      "_ry": 6,
       "_sm": {
        "g": "pbmxj3ei48ks5m",
        "n": 1,
@@ -487,7 +514,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 22,
-      "x": 300,
+      "x": 286,
       "y": 847
      },
      "id": "dragdropdiv20",
@@ -501,8 +528,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 19,
-      "_ry": 31,
+      "_rx": 14,
+      "_ry": 33,
       "_sm": {
        "g": "pbmxj3ei48ks5m",
        "n": 2,
@@ -518,7 +545,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 47,
-      "x": 287,
+      "x": 286,
       "y": 874
      },
      "id": "dragdropdiv21",
@@ -575,8 +602,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 269,
-      "y": 812
+      "x": 261,
+      "y": 810
      },
      "id": "dragdropdiv23",
      "nom": "Astérisque"
@@ -608,8 +635,8 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 34,
-      "x": 335,
+      "width": 36,
+      "x": 334,
       "y": 830,
       "yob": true
      },
@@ -1317,36 +1344,63 @@
     {
      "calque": {
       "_H": 22,
-      "_ah": 57,
-      "_aw": 73,
+      "_ah": 61,
+      "_aw": 65,
       "_deco": [
        {
-        "cy": 15.080000000000041,
+        "cy": 17.08000000000004,
         "k": "sgn",
         "s": "-",
-        "w": 8.8,
-        "x": 19.339999999999975
+        "t": 1.87,
+        "w": 7.48,
+        "x": 4.399999999999977
        },
        {
-        "cy": 41.92000000000007,
+        "cy": 43.92000000000007,
         "k": "sgn",
         "s": "+",
-        "w": 8.8,
-        "x": 6.839999999999975
+        "t": 1.87,
+        "w": 7.48,
+        "x": 4.399999999999977
        }
       ],
+      "_geo": [
+       {
+        "cy": 17.08000000000004,
+        "h": 22,
+        "items": [
+         "dragdropdiv20"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "neg"
+       },
+       {
+        "cy": 43.92000000000007,
+        "h": 22,
+        "items": [
+         "dragdropdiv21"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "pos"
+       }
+      ],
+      "_nLines": 2,
       "_nNeg": 1,
       "_prodAncien": true,
-      "_px": 268,
-      "_py": 843,
+      "_px": 272,
+      "_py": 841,
       "_sid": "pbmxj3ei48ks5m",
-      "_splitRel": 29,
-      "height": 57,
+      "_splitRel": 31,
+      "height": 61,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 73,
-      "x": 268,
-      "y": 843
+      "width": 65,
+      "x": 272,
+      "y": 841
      },
      "id": "dragdropdiv19",
      "nom": "Production"
@@ -1359,8 +1413,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "power",
-      "_rx": 32,
-      "_ry": 4,
+      "_rx": 14,
+      "_ry": 6,
       "_sm": {
        "g": "pbmxj3ei48ks5m",
        "n": 1,
@@ -1376,7 +1430,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 22,
-      "x": 300,
+      "x": 286,
       "y": 847
      },
      "id": "dragdropdiv20",
@@ -1390,8 +1444,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 19,
-      "_ry": 31,
+      "_rx": 14,
+      "_ry": 33,
       "_sm": {
        "g": "pbmxj3ei48ks5m",
        "n": 2,
@@ -1407,7 +1461,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 47,
-      "x": 287,
+      "x": 286,
       "y": 874
      },
      "id": "dragdropdiv21",
@@ -1464,8 +1518,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 269,
-      "y": 812
+      "x": 261,
+      "y": 810
      },
      "id": "dragdropdiv23",
      "nom": "Astérisque"
@@ -1497,8 +1551,8 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 34,
-      "x": 335,
+      "width": 36,
+      "x": 334,
       "y": 830,
       "yob": true
      },

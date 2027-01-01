@@ -462,6 +462,9 @@
         poser(cal, images);
         dernier = rec.h || null; _quand = rec.modifie || 0; noterVu(rec.json); if (O.tient(id)) noterLignee(rec.onglet ? [rec.onglet] : []);
         if (window.TMSeries && !opts.fidele) TMSeries.convertirInconnues();   // point 44 bis
+        // Point 793 : carte pas encore validée : titre centré dans son bandeau (jamais une carte validée, jamais un titre placé à la main).
+        // Aussi pour l'enregistrement d'une série en coulisses (opts.fidele) : le fichier enregistré est celui qu'on verrait en ouvrant la carte.
+        try { if (!rec.valide && window.TMErgo && TMErgo.titreOuverture && TMErgo.titreOuverture() && typeof drawProject === 'function') drawProject(); } catch (e) { console.warn('[TM]', e); }
         if (typeof saveToHistory === 'function') { saveToHistory(); _depart = undoHistory[undoIndex]; }
       });
     });

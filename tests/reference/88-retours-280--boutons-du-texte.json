@@ -3,6 +3,7 @@
  "resultat": {
   "description": {
    "boutons": [
+    "Texte de règle",
     "Mettre à jour le texte",
     "Centrer",
     "Aligné à gauche",
@@ -135,7 +136,7 @@
   },
   "groupe": {
    "deplacements": [
-    "65 / 0"
+    "64 / 0"
    ],
    "milieu": 414,
    "zone": [

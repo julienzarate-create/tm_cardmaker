@@ -1,0 +1,80 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "boite": {
+   "boite": {
+    "hauteur": 102,
+    "largeur": 196,
+    "x": 82,
+    "y": 792
+   },
+   "coteACote": true,
+   "description": {
+    "largeur": 446,
+    "lignes": [
+     {
+      "by": 834,
+      "t": "Augmentez votre production",
+      "x": 300
+     },
+     {
+      "by": 866,
+      "t": "d’énergie de 2.",
+      "x": 300
+     }
+    ],
+    "regle": false,
+    "taille": 28,
+    "texte": "Augmentez votre production d’énergie de 2.",
+    "x": 300,
+    "y": 834
+   }
+  },
+  "effet": {
+   "effet": {
+    "largeur": 484,
+    "lignes": [
+     {
+      "by": 382,
+      "t": "(Effet : Quand vous jouez un badge",
+      "x": 195.330078125
+     },
+     {
+      "by": 414,
+      "t": "Animal, ajoutez 1 animal à cette carte.)",
+      "x": 172.9697265625
+     }
+    ],
+    "x": 413,
+    "y": 382
+   }
+  },
+  "regle": {
+   "description": {
+    "largeur": 664,
+    "lignes": [
+     {
+      "by": 904,
+      "t": "PLACEZ VOTRE MARQUEUR SUR UNE ZONE",
+      "x": 109.946044921875
+     },
+     {
+      "by": 943,
+      "t": "NON RÉSERVÉE. VOUS SEUL POUVEZ PLACER",
+      "x": 91.7880859375
+     },
+     {
+      "by": 982,
+      "t": "UNE TUILE SUR CETTE ZONE.",
+      "x": 207.84521484375
+     }
+    ],
+    "regle": true,
+    "taille": 35,
+    "texte": "Placez votre marqueur sur une zone non réservée. Vous seul pouvez placer une tuile sur cette zone.",
+    "x": 414,
+    "y": 904
+   }
+  }
+ }
+}

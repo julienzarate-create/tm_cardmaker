@@ -1,0 +1,25 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "optimisee": [
+   {
+    "hauteurs": [
+     75,
+     70
+    ],
+    "lignes": 1,
+    "rangee": "microbe bar animal bar plant [colon] plant bar microbe bar animal"
+   }
+  ],
+  "rangee": [
+   {
+    "hauteurs": [
+     78,
+     72
+    ],
+    "lignes": 1,
+    "rangee": "microbe bar animal bar plant [colon] plant bar microbe bar animal"
+   }
+  ]
+ }
+}

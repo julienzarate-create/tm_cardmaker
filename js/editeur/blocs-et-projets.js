@@ -562,6 +562,8 @@ function loadFrom(saved, autoload, origine) {
       if (_c28 && origine !== "modele" && window.TMConv28) TMConv28.noter(_c28);
     }
   } catch (e) { console.warn("[TM]", e); }
+  // Point 787 : signes « − » / « + » des boîtes de production redessinés à la nouvelle taille (une fois, centre de chaque boîte gardé).
+  try { if (window.TMErgo && TMErgo.signes787) TMErgo.signes787(); } catch (e) { console.warn("[TM]", e); }
   // Point 477 : ouvrir une carte ne change jamais son prix, même avec « Auto ».
   if (origine !== "modele" && window.TMAssist && TMAssist.figerPrix) TMAssist.figerPrix(true);
   drawProject();

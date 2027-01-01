@@ -150,7 +150,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 130,
      "_tileSrc": "any_tile",
      "height": 121,
      "name": "",
@@ -158,7 +158,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -630,7 +630,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 128,
      "_tileSrc": "any_tile",
      "height": 121,
      "name": "",
@@ -638,7 +638,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -892,7 +892,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3et1latix",
@@ -910,7 +910,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile que vous possédez.)",
@@ -1150,7 +1150,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 130,
      "_tileSrc": "city",
      "height": 121,
      "name": "",
@@ -1158,7 +1158,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -1630,7 +1630,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 128,
      "_tileSrc": "city",
      "height": 121,
      "name": "",
@@ -1638,7 +1638,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -1892,7 +1892,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ei4f367k",
@@ -1910,7 +1910,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile Cité que vous possédez.)",
@@ -2150,7 +2150,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 130,
      "_tileSrc": "city_or_special",
      "height": 121,
      "name": "",
@@ -2158,7 +2158,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -2630,7 +2630,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 128,
      "_tileSrc": "city_or_special",
      "height": 121,
      "name": "",
@@ -2638,7 +2638,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -2892,7 +2892,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3esvduxw9",
@@ -2910,7 +2910,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale ou Cité que vous possédez.)",
@@ -3150,7 +3150,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 161,
+     "_sw": 143,
      "_tileSrc": "colony",
      "height": 102,
      "name": "",
@@ -3158,7 +3158,7 @@
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 161,
+     "width": 143,
      "x": 88,
      "y": 733
     },
@@ -3630,7 +3630,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 161,
+     "_sw": 141,
      "_tileSrc": "colony",
      "height": 102,
      "name": "",
@@ -3638,7 +3638,7 @@
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 161,
+     "width": 141,
      "x": 82,
      "y": 679
     },
@@ -3893,7 +3893,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eian49iv",
@@ -3911,7 +3911,7 @@
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
      "width": 104,
-     "x": 404,
+     "x": 395,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
@@ -4147,7 +4147,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 230,
+     "_sw": 212,
      "_tileSrc": "colony_plus1",
      "height": 93,
      "name": "",
@@ -4155,7 +4155,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
+     "width": 212,
      "x": 88,
      "y": 733
     },
@@ -4613,13 +4613,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 230,
+     "_sw": 209,
      "_tileSrc": "colony_plus1",
      "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
+     "width": 209,
      "x": 82,
      "y": 679
     },
@@ -4865,7 +4865,7 @@
      "_bodyWidth": 218,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3esixvhpi",
@@ -4881,7 +4881,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 180,
-     "x": 366,
+     "x": 357,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
@@ -5115,7 +5115,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 186,
+     "_sw": 168,
      "_tileSrc": "colony_tile",
      "height": 71,
      "name": "",
@@ -5123,7 +5123,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 186,
+     "width": 168,
      "x": 88,
      "y": 733
     },
@@ -5581,13 +5581,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 186,
+     "_sw": 165,
      "_tileSrc": "colony_tile",
      "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 186,
+     "width": 165,
      "x": 82,
      "y": 679
     },
@@ -5834,7 +5834,7 @@
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3escpsgn1",
@@ -5850,7 +5850,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 180,
-     "x": 366,
+     "x": 357,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
@@ -6092,7 +6092,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 130,
      "_tileSrc": "empty",
      "height": 121,
      "name": "",
@@ -6100,7 +6100,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -6578,7 +6578,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 128,
      "_tileSrc": "empty",
      "height": 121,
      "name": "",
@@ -6586,7 +6586,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -6840,7 +6840,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eigvv0g3",
@@ -6858,7 +6858,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque ZONE VIDE ADJACENTE À VOS TUILES.)",
@@ -7098,7 +7098,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 168,
+     "_sw": 150,
      "_tileSrc": "greenery",
      "height": 121,
      "name": "",
@@ -7106,7 +7106,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 168,
+     "width": 150,
      "x": 88,
      "y": 733
     },
@@ -7578,7 +7578,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 168,
+     "_sw": 148,
      "_tileSrc": "greenery",
      "height": 121,
      "name": "",
@@ -7586,7 +7586,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 168,
+     "width": 148,
      "x": 82,
      "y": 679
     },
@@ -7840,7 +7840,7 @@
      "_bodyWidth": 169,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eiuotvmm",
@@ -7858,7 +7858,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 93,
-     "x": 409,
+     "x": 400,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile Forêt que vous possédez.)",
@@ -8100,7 +8100,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 130,
      "_tileSrc": "greenery_no_O2",
      "_uid": "umxj3einajswsd",
      "height": 121,
@@ -8109,7 +8109,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -8216,7 +8216,7 @@
      "_ar": 0.8661087866108786,
      "_astRule": "SANS AUGMENTER L’OXYGÈNE",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -8238,7 +8238,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et une tuile Forêt SANS AUGMENTER L’OXYGÈNE. Gagnez 1 plante.)",
@@ -8616,7 +8616,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 128,
      "_tileSrc": "greenery_no_O2",
      "_uid": "umxj3eimw6hy6h",
      "height": 121,
@@ -8625,7 +8625,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -8879,7 +8879,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eio2xyaa",
@@ -8897,7 +8897,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile Forêt que vous possédez.)",
@@ -9142,7 +9142,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 130,
      "_tileSrc": "mars_space",
      "height": 121,
      "name": "",
@@ -9150,7 +9150,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -9568,7 +9568,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
      "_auto": true,
-     "_ax": 340,
+     "_ax": 350,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -9589,8 +9589,8 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
-     "x": 340,
+     "width": 128,
+     "x": 350,
      "y": 679
     },
     "description": "",
@@ -9835,7 +9835,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ete18qct",
@@ -9853,7 +9853,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -10080,7 +10080,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 217,
+     "_sw": 199,
      "_tileSrc": "mars_space_group3",
      "height": 175,
      "name": "",
@@ -10088,7 +10088,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 217,
+     "width": 199,
      "x": 88,
      "y": 733
     },
@@ -10508,13 +10508,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 217,
+     "_sw": 197,
      "_tileSrc": "mars_space_group3",
      "height": 175,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 217,
+     "width": 197,
      "x": 82,
      "y": 679
     },
@@ -10752,7 +10752,7 @@
      "_bodyWidth": 230,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3etk92jfq",
@@ -10768,7 +10768,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 89,
-     "x": 411,
+     "x": 402,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -10996,7 +10996,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
+     "_sw": 126,
      "_tileSrc": "merchant_fleet",
      "height": 99,
      "name": "",
@@ -11004,7 +11004,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 144,
+     "width": 126,
      "x": 88,
      "y": 733
     },
@@ -11462,13 +11462,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
+     "_sw": 124,
      "_tileSrc": "merchant_fleet",
      "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 144,
+     "width": 124,
      "x": 82,
      "y": 679
     },
@@ -11714,7 +11714,7 @@
      "_bodyWidth": 118,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3esp51l3f",
@@ -11730,7 +11730,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 91,
-     "x": 410,
+     "x": 401,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -11962,7 +11962,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 291,
+     "_sw": 272,
      "_tileSrc": "nid_19_foret",
      "height": 229,
      "name": "",
@@ -11970,7 +11970,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 291,
+     "width": 272,
      "x": 88,
      "y": 733
     },
@@ -12390,13 +12390,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 291,
+     "_sw": 270,
      "_tileSrc": "nid_19_foret",
      "height": 229,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 291,
+     "width": 270,
      "x": 82,
      "y": 679
     },
@@ -12634,7 +12634,7 @@
      "_bodyWidth": 290,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3etqh2dr4",
@@ -12650,7 +12650,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 97,
-     "x": 407,
+     "x": 398,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -12850,7 +12850,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 291,
+     "_sw": 272,
      "_tileSrc": "nid_19_ville",
      "height": 229,
      "name": "",
@@ -12858,7 +12858,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 291,
+     "width": 272,
      "x": 88,
      "y": 733
     },
@@ -13278,13 +13278,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 291,
+     "_sw": 270,
      "_tileSrc": "nid_19_ville",
      "height": 229,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 291,
+     "width": 270,
      "x": 82,
      "y": 679
     },
@@ -13522,7 +13522,7 @@
      "_bodyWidth": 290,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3etx3klpe",
@@ -13538,7 +13538,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 97,
-     "x": 407,
+     "x": 398,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -13744,7 +13744,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 130,
      "_tileSrc": "ocean",
      "height": 121,
      "name": "",
@@ -13752,7 +13752,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -14224,7 +14224,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 128,
      "_tileSrc": "ocean",
      "height": 121,
      "name": "",
@@ -14232,7 +14232,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -14487,7 +14487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ej0wplxg",
@@ -14505,7 +14505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile Océan en jeu.)",
@@ -14745,7 +14745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_bio_fertilizer",
      "height": 121,
      "name": "",
@@ -14753,7 +14753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -15225,7 +15225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_bio_fertilizer",
      "height": 121,
      "name": "",
@@ -15233,7 +15233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -15487,7 +15487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3enmrsmw3",
@@ -15505,7 +15505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -15745,7 +15745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_bramble",
      "height": 121,
      "name": "",
@@ -15753,7 +15753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -16225,7 +16225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_bramble",
      "height": 121,
      "name": "",
@@ -16233,7 +16233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -16487,7 +16487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3emlf98aq",
@@ -16505,7 +16505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -16745,7 +16745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_capital",
      "height": 121,
      "name": "",
@@ -16753,7 +16753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -17225,7 +17225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_capital",
      "height": 121,
      "name": "",
@@ -17233,7 +17233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -17487,7 +17487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejjkyetg",
@@ -17505,7 +17505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -17745,7 +17745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_commercial_district",
      "height": 121,
      "name": "",
@@ -17753,7 +17753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -18225,7 +18225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_commercial_district",
      "height": 121,
      "name": "",
@@ -18233,7 +18233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -18487,7 +18487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ensz0b06",
@@ -18505,7 +18505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -18745,7 +18745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_crater",
      "height": 121,
      "name": "",
@@ -18753,7 +18753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -19225,7 +19225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_crater",
      "height": 121,
      "name": "",
@@ -19233,7 +19233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -19487,7 +19487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3er3s9l3d",
@@ -19505,7 +19505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -19745,7 +19745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_deimos_down",
      "height": 121,
      "name": "",
@@ -19753,7 +19753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -20225,7 +20225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_deimos_down",
      "height": 121,
      "name": "",
@@ -20233,7 +20233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -20487,7 +20487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3en438ehw",
@@ -20505,7 +20505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -20745,7 +20745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_dish",
      "height": 121,
      "name": "",
@@ -20753,7 +20753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -21225,7 +21225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_dish",
      "height": 121,
      "name": "",
@@ -21233,7 +21233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -21487,7 +21487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3engjiu12",
@@ -21505,7 +21505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -21745,7 +21745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_dome",
      "height": 121,
      "name": "",
@@ -21753,7 +21753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -22225,7 +22225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_dome",
      "height": 121,
      "name": "",
@@ -22233,7 +22233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -22487,7 +22487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekg11n0p",
@@ -22505,7 +22505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -22745,7 +22745,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_dust_storm",
      "height": 121,
      "name": "",
@@ -22753,7 +22753,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -23225,7 +23225,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_dust_storm",
      "height": 121,
      "name": "",
@@ -23233,7 +23233,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -23487,7 +23487,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3emxvjzf8",
@@ -23505,7 +23505,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -23746,7 +23746,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_ecological_zone",
      "_uid": "umxj3enze49s5y",
      "height": 121,
@@ -23755,7 +23755,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -23857,7 +23857,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À UNE TUILE FORÊT",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -23879,7 +23879,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile ADJACENTE À UNE TUILE FORÊT. Gagnez 1 plante.)",
@@ -24109,7 +24109,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À UNE TUILE FORÊT",
      "_auto": true,
-     "_ax": 227,
+     "_ax": 82,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -24131,7 +24131,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 227,
+     "x": 82,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles ADJACENTE À UNE TUILE FORÊT.)",
@@ -24236,7 +24236,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_ecological_zone",
      "_uid": "umxj3enz0lsbps",
      "height": 121,
@@ -24245,7 +24245,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -24499,7 +24499,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eo06kkqm",
@@ -24517,7 +24517,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -24759,7 +24759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_energy_nexus",
      "height": 121,
      "name": "",
@@ -24767,7 +24767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -25239,7 +25239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_energy_nexus",
      "height": 121,
      "name": "",
@@ -25247,7 +25247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -25501,7 +25501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eos63sft",
@@ -25519,7 +25519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -25759,7 +25759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_erosion",
      "height": 121,
      "name": "",
@@ -25767,7 +25767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -26239,7 +26239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_erosion",
      "height": 121,
      "name": "",
@@ -26247,7 +26247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -26501,7 +26501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3emrnljt4",
@@ -26519,7 +26519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -26759,7 +26759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_esoteric",
      "height": 121,
      "name": "",
@@ -26767,7 +26767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -27239,7 +27239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_esoteric",
      "height": 121,
      "name": "",
@@ -27247,7 +27247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -27501,7 +27501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eph2oyjl",
@@ -27519,7 +27519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -27759,7 +27759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_evacuation",
      "height": 121,
      "name": "",
@@ -27767,7 +27767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -28239,7 +28239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_evacuation",
      "height": 121,
      "name": "",
@@ -28247,7 +28247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -28501,7 +28501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekshbdkm",
@@ -28519,7 +28519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -28759,7 +28759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_floater_office",
      "height": 121,
      "name": "",
@@ -28767,7 +28767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -29239,7 +29239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_floater_office",
      "height": 121,
      "name": "",
@@ -29247,7 +29247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -29501,7 +29501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3es09h6vl",
@@ -29519,7 +29519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -29759,7 +29759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_ghg_factory",
      "height": 121,
      "name": "",
@@ -29767,7 +29767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -30239,7 +30239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_ghg_factory",
      "height": 121,
      "name": "",
@@ -30247,7 +30247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -30501,7 +30501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ep4mv2f2",
@@ -30519,7 +30519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -30759,7 +30759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_giant_dome",
      "height": 121,
      "name": "",
@@ -30767,7 +30767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -31239,7 +31239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_giant_dome",
      "height": 121,
      "name": "",
@@ -31247,7 +31247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -31501,7 +31501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3erntcwru",
@@ -31519,7 +31519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -31759,7 +31759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_great_dam",
      "height": 121,
      "name": "",
@@ -31767,7 +31767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -32239,7 +32239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_great_dam",
      "height": 121,
      "name": "",
@@ -32247,7 +32247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -32501,7 +32501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3es6hq8za",
@@ -32519,7 +32519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -32759,7 +32759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_great_harbor",
      "height": 121,
      "name": "",
@@ -32767,7 +32767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -33239,7 +33239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_great_harbor",
      "height": 121,
      "name": "",
@@ -33247,7 +33247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -33501,7 +33501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3epaugnbl",
@@ -33519,7 +33519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -33759,7 +33759,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_imperative",
      "height": 121,
      "name": "",
@@ -33767,7 +33767,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -34239,7 +34239,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_imperative",
      "height": 121,
      "name": "",
@@ -34247,7 +34247,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -34501,7 +34501,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ek3ltes2",
@@ -34519,7 +34519,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -34760,7 +34760,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_industrial_center",
      "_uid": "umxj3eo6zvg8yu",
      "height": 121,
@@ -34769,7 +34769,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -34871,7 +34871,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À UNE TUILE CITÉ",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -34893,7 +34893,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile ADJACENTE À UNE TUILE CITÉ. Gagnez 1 plante.)",
@@ -35123,7 +35123,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À UNE TUILE CITÉ",
      "_auto": true,
-     "_ax": 227,
+     "_ax": 82,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -35145,7 +35145,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 227,
+     "x": 82,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles ADJACENTE À UNE TUILE CITÉ.)",
@@ -35250,7 +35250,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_industrial_center",
      "_uid": "umxj3eo6lvasqe",
      "height": 121,
@@ -35259,7 +35259,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -35513,7 +35513,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eo7r3ag5",
@@ -35531,7 +35531,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -35773,7 +35773,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_industrial_metropolis",
      "height": 121,
      "name": "",
@@ -35781,7 +35781,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -36253,7 +36253,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_industrial_metropolis",
      "height": 121,
      "name": "",
@@ -36261,7 +36261,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -36515,7 +36515,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekypd77v",
@@ -36533,7 +36533,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -36773,7 +36773,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_invak",
      "height": 121,
      "name": "",
@@ -36781,7 +36781,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -37253,7 +37253,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_invak",
      "height": 121,
      "name": "",
@@ -37261,7 +37261,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -37515,7 +37515,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejxdp4dp",
@@ -37533,7 +37533,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -37774,7 +37774,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_lava_flows",
      "_uid": "umxj3eqcdzz3wq",
      "height": 121,
@@ -37783,7 +37783,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -37885,7 +37885,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE VOLCANIQUE",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -37907,7 +37907,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE VOLCANIQUE. Gagnez 1 plante.)",
@@ -38137,7 +38137,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE VOLCANIQUE",
      "_auto": true,
-     "_ax": 227,
+     "_ax": 82,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -38159,7 +38159,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 227,
+     "x": 82,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles SUR UNE ZONE VOLCANIQUE.)",
@@ -38264,7 +38264,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_lava_flows",
      "_uid": "umxj3eqbznbspl",
      "height": 121,
@@ -38273,7 +38273,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -38527,7 +38527,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqd57flv",
@@ -38545,7 +38545,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -38787,7 +38787,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_mars_wonders",
      "height": 121,
      "name": "",
@@ -38795,7 +38795,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -39267,7 +39267,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_mars_wonders",
      "height": 121,
      "name": "",
@@ -39275,7 +39275,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -39529,7 +39529,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eru15jxr",
@@ -39547,7 +39547,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -39787,7 +39787,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_massive_solar_farm",
      "height": 121,
      "name": "",
@@ -39795,7 +39795,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -40267,7 +40267,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_massive_solar_farm",
      "height": 121,
      "name": "",
@@ -40275,7 +40275,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -40529,7 +40529,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eoyepxsy",
@@ -40547,7 +40547,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -40787,7 +40787,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_military_base",
      "height": 121,
      "name": "",
@@ -40795,7 +40795,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -41267,7 +41267,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_military_base",
      "height": 121,
      "name": "",
@@ -41275,7 +41275,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -41529,7 +41529,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3emf713p0",
@@ -41547,7 +41547,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -41774,7 +41774,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 324,
+     "_ax": 88,
      "_ay": 733,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -41788,7 +41788,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_mining_area",
      "_uid": "umxj3eoksskgg3",
      "height": 121,
@@ -41797,8 +41797,8 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
-     "x": 324,
+     "width": 130,
+     "x": 88,
      "y": 733
     },
     "description": "(Retirez 1 de vos tuiles spéciales SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE.)",
@@ -41836,7 +41836,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 415,
+     "_ax": 426,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -41858,7 +41858,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 415,
+     "x": 426,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Placez cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE.)",
@@ -41899,7 +41899,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -41921,7 +41921,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 plante.)",
@@ -42151,7 +42151,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 227,
+     "_ax": 238,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -42173,7 +42173,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 227,
+     "x": 238,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE.)",
@@ -42278,7 +42278,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_mining_area",
      "_uid": "umxj3eoke501ay",
      "height": 121,
@@ -42287,7 +42287,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -42541,7 +42541,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eolk85xq",
@@ -42559,7 +42559,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -42801,7 +42801,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_mobile_biodome",
      "height": 121,
      "name": "",
@@ -42809,7 +42809,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -43281,7 +43281,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_mobile_biodome",
      "height": 121,
      "name": "",
@@ -43289,7 +43289,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -43543,7 +43543,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3epzqpqy3",
@@ -43561,7 +43561,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -43802,7 +43802,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_mohole_area",
      "_uid": "umxj3era7w6mst",
      "height": 121,
@@ -43811,7 +43811,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -43850,7 +43850,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 415,
+     "_ax": 426,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -43872,7 +43872,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 415,
+     "x": 426,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Placez cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN.)",
@@ -43913,7 +43913,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -43935,7 +43935,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN. Gagnez 1 plante.)",
@@ -44165,7 +44165,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 227,
+     "_ax": 238,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -44187,7 +44187,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 227,
+     "x": 238,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN.)",
@@ -44292,7 +44292,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_mohole_area",
      "_uid": "umxj3er9te35o5",
      "height": 121,
@@ -44301,7 +44301,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -44555,7 +44555,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eraz83ae",
@@ -44573,7 +44573,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -44816,7 +44816,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_natural_preserve",
      "_uid": "umxj3eqjy4kolj",
      "height": 121,
@@ -44825,7 +44825,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -44927,7 +44927,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À AUCUNE AUTRE TUILE",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -44949,7 +44949,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile ADJACENTE À AUCUNE AUTRE TUILE. Gagnez 1 plante.)",
@@ -45179,7 +45179,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À AUCUNE AUTRE TUILE",
      "_auto": true,
-     "_ax": 227,
+     "_ax": 238,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -45201,7 +45201,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 227,
+     "x": 238,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles ADJACENTE À AUCUNE AUTRE TUILE.)",
@@ -45306,7 +45306,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_natural_preserve",
      "_uid": "umxj3eqjkr9lrz",
      "height": 121,
@@ -45315,7 +45315,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -45569,7 +45569,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqkqdk8a",
@@ -45587,7 +45587,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -45829,7 +45829,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_neutronia",
      "height": 121,
      "name": "",
@@ -45837,7 +45837,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -46309,7 +46309,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_neutronia",
      "height": 121,
      "name": "",
@@ -46317,7 +46317,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -46571,7 +46571,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ekm9dx0z",
@@ -46589,7 +46589,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -46829,7 +46829,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_nuclear_zone",
      "height": 121,
      "name": "",
@@ -46837,7 +46837,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -47309,7 +47309,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_nuclear_zone",
      "height": 121,
      "name": "",
@@ -47317,7 +47317,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -47571,7 +47571,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3elqb9677",
@@ -47589,7 +47589,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -47829,7 +47829,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_nuclear_zone_brune",
      "height": 121,
      "name": "",
@@ -47837,7 +47837,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -48309,7 +48309,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_nuclear_zone_brune",
      "height": 121,
      "name": "",
@@ -48317,7 +48317,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -48571,7 +48571,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3elwjwjq4",
@@ -48589,7 +48589,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -48830,7 +48830,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_ocean_farm",
      "_uid": "umxj3elbcxaltp",
      "height": 121,
@@ -48839,7 +48839,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -48941,7 +48941,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE TUILE OCÉAN",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -48963,7 +48963,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 plante.)",
@@ -49320,7 +49320,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_ocean_farm",
      "_uid": "umxj3elaykkha1",
      "height": 121,
@@ -49329,7 +49329,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -49583,7 +49583,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3elc496r1",
@@ -49601,7 +49601,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -49844,7 +49844,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_ocean_sanctuary",
      "_uid": "umxj3elixc7ogz",
      "height": 121,
@@ -49853,7 +49853,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -49955,7 +49955,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE TUILE OCÉAN",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -49977,7 +49977,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 plante.)",
@@ -50334,7 +50334,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_ocean_sanctuary",
      "_uid": "umxj3elij1sei1",
      "height": 121,
@@ -50343,7 +50343,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -50597,7 +50597,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eljprl6n",
@@ -50615,7 +50615,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -50858,7 +50858,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_oceanic_city",
      "_uid": "umxj3ejpzx6a54",
      "height": 121,
@@ -50867,7 +50867,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -50906,7 +50906,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 415,
+     "_ax": 426,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -50928,7 +50928,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 415,
+     "x": 426,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Placez cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN.)",
@@ -50969,7 +50969,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 360,
+     "_ax": 371,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -50991,7 +50991,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 360,
+     "x": 371,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN. Gagnez 1 plante.)",
@@ -51221,7 +51221,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 227,
+     "_ax": 238,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -51243,7 +51243,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 227,
+     "x": 238,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN.)",
@@ -51348,7 +51348,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_oceanic_city",
      "_uid": "umxj3ejpl3pgan",
      "height": 121,
@@ -51357,7 +51357,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -51611,7 +51611,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejqrfl40",
@@ -51629,7 +51629,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -51871,7 +51871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_paradise_city",
      "height": 121,
      "name": "",
@@ -51879,7 +51879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -52351,7 +52351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_paradise_city",
      "height": 121,
      "name": "",
@@ -52359,7 +52359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -52613,7 +52613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3epnap2jy",
@@ -52631,7 +52631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -52871,7 +52871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_primal_park",
      "height": 121,
      "name": "",
@@ -52879,7 +52879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -53351,7 +53351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_primal_park",
      "height": 121,
      "name": "",
@@ -53359,7 +53359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -53613,7 +53613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqrcgzdk",
@@ -53631,7 +53631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -53871,7 +53871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_pumping_hub",
      "height": 121,
      "name": "",
@@ -53879,7 +53879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -54351,7 +54351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_pumping_hub",
      "height": 121,
      "name": "",
@@ -54359,7 +54359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -54613,7 +54613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3epti6dse",
@@ -54631,7 +54631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -54871,7 +54871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_radiative_deflux",
      "height": 121,
      "name": "",
@@ -54879,7 +54879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -55351,7 +55351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_radiative_deflux",
      "height": 121,
      "name": "",
@@ -55359,7 +55359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -55613,7 +55613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3em8z0v6w",
@@ -55631,7 +55631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -55871,7 +55871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_radioactive",
      "height": 121,
      "name": "",
@@ -55879,7 +55879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -56351,7 +56351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_radioactive",
      "height": 121,
      "name": "",
@@ -56359,7 +56359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -56613,7 +56613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3em2rs963",
@@ -56631,7 +56631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -56871,7 +56871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_restricted_area",
      "height": 121,
      "name": "",
@@ -56879,7 +56879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -57351,7 +57351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_restricted_area",
      "height": 121,
      "name": "",
@@ -57359,7 +57359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -57613,7 +57613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3erhlzn1h",
@@ -57631,7 +57631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -57871,7 +57871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_sedimentary_rocks",
      "height": 121,
      "name": "",
@@ -57879,7 +57879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -58351,7 +58351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_sedimentary_rocks",
      "height": 121,
      "name": "",
@@ -58359,7 +58359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -58613,7 +58613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eq5y8fv5",
@@ -58631,7 +58631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -58871,7 +58871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_solar_farm",
      "height": 121,
      "name": "",
@@ -58879,7 +58879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -59351,7 +59351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_solar_farm",
      "height": 121,
      "name": "",
@@ -59359,7 +59359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -59613,7 +59613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eoedg18m",
@@ -59631,7 +59631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -59871,7 +59871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_suburbs",
      "height": 121,
      "name": "",
@@ -59879,7 +59879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -60351,7 +60351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_suburbs",
      "height": 121,
      "name": "",
@@ -60359,7 +60359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -60613,7 +60613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ek9tjfli",
@@ -60631,7 +60631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -60871,7 +60871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_wetlands",
      "height": 121,
      "name": "",
@@ -60879,7 +60879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -61351,7 +61351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_wetlands",
      "height": 121,
      "name": "",
@@ -61359,7 +61359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -61613,7 +61613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3eqxk9e3c",
@@ -61631,7 +61631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -61871,7 +61871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "sp_wilderness",
      "height": 121,
      "name": "",
@@ -61879,7 +61879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -62351,7 +62351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "sp_wilderness",
      "height": 121,
      "name": "",
@@ -62359,7 +62359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -62613,7 +62613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3el4xlq7l",
@@ -62631,7 +62631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -62871,7 +62871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "special",
      "height": 121,
      "name": "",
@@ -62879,7 +62879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -63351,7 +63351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "special",
      "height": 121,
      "name": "",
@@ -63359,7 +63359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -63613,7 +63613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ej74g3sw",
@@ -63631,7 +63631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -63871,7 +63871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 130,
      "_tileSrc": "special_antenna",
      "height": 121,
      "name": "",
@@ -63879,7 +63879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -64351,7 +64351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 149,
+     "_sw": 128,
      "_tileSrc": "special_antenna",
      "height": 121,
      "name": "",
@@ -64359,7 +64359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 149,
+     "width": 128,
      "x": 82,
      "y": 679
     },
@@ -64613,7 +64613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3enabts6j",
@@ -64631,7 +64631,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -64871,7 +64871,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 161,
+     "_sw": 143,
      "_tileSrc": "trade",
      "height": 102,
      "name": "",
@@ -64879,7 +64879,7 @@
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 161,
+     "width": 143,
      "x": 88,
      "y": 733
     },
@@ -65351,7 +65351,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 161,
+     "_sw": 141,
      "_tileSrc": "trade",
      "height": 102,
      "name": "",
@@ -65359,7 +65359,7 @@
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 161,
+     "width": 141,
      "x": 82,
      "y": 679
     },
@@ -65613,7 +65613,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3ejdc7rmx",
@@ -65631,7 +65631,7 @@
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
      "width": 104,
-     "x": 404,
+     "x": 395,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
@@ -65869,7 +65869,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 130,
      "_tileSrc": "volcanic_area",
      "height": 121,
      "name": "",
@@ -65877,7 +65877,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
+     "width": 130,
      "x": 88,
      "y": 733
     },
@@ -66295,7 +66295,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
      "_auto": true,
-     "_ax": 340,
+     "_ax": 350,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -66316,8 +66316,8 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 148,
-     "x": 340,
+     "width": 128,
+     "x": 350,
      "y": 679
     },
     "description": "",
@@ -66563,7 +66563,7 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 101,
+     "_rx": 85,
      "_ry": 6,
      "_sm": {
       "g": "pbmxj3et7tsnqx",
@@ -66581,7 +66581,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 417,
+     "x": 408,
      "y": 709
     },
     "description": "(Diminuez votre production pour chaque tuile sur une zone volcanique que vous possédez.)",

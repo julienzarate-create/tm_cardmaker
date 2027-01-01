@@ -57,7 +57,7 @@ module.exports = [
     const out = {}, l = await openai(page, true); await atelier(page);
     out.modeles = await page.evaluate(() => ['green_normal', 'blue_normal', 'red_normal', 'corporation_normal', 'prelude_normal'].map(t => { const [w, h] = TMAssist.img.artSize(t).split('x').map(Number), r = Math.min(3, TMAssist.img.artRatio(t)); return [t, w + 'x' + h, Math.abs(w / h / r - 1) < 0.01, w % 16 + h % 16, w * h <= 1536 * 1024 * 1.02]; }));
     out.hauteurReglee = await page.evaluate(() => { const a = TMAssist.img.artRatio(); TMErgo.setImgH('b', 60); const b = TMAssist.img.artRatio(), t = TMAssist.img.artSize().split('x'); TMErgo.setImgH('b', 0); return [a !== b, Math.abs(t[0] / t[1] / b - 1) < 0.01]; });
-    await page.fill('#atl-own', 'une serre'); await page.click('#atl-go'); await fini(page, 1); out.refusee = l.map(d => d.taille); out.consigne = /exact proportions of the illustration window/.test(l[0].prompt); return out;
+    await page.fill('#atl-own', 'une serre'); await page.click('#atl-go'); await fini(page, 1); out.refusee = l.map(d => d.taille); out.consigne = /this image is placed enlarged behind the illustration window/.test(l[0].prompt); return out;
   } },
   // 586, 589, 590 : validée = ni pouces ni avis, le bouton reste enfoncé ; le moindre changement la dévalide ; un reclic aussi.
   { nom: 'validee-puis-modifiee', noeud: async page => {

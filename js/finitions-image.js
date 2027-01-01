@@ -27,11 +27,11 @@
   // Synthèse du journal (26 décembre) : sur ses cartes validées, Julien ramène l'image à 1,00 à 1,15 fois la taille minimale, centrée en
   // largeur : le sujet ne fait plus grossir l'image au-delà (avant : 1,6 et 1,8).
   var ZOOM_MAX = 1.1, ZOOM_CENTRE = 1.15, PART = 0.8, PART_MAX = 0.94;
-  function rectCentre(iw, ih, s, F) {
+  function rectCentre(iw, ih, s, F, zl) {
     var W = F.W, V = F.V, sx = s[0] * iw, sy = s[1] * ih, sw = Math.max(1, (s[2] - s[0]) * iw), sh = Math.max(1, (s[3] - s[1]) * ih);
     var cx = sx + sw / 2, cy = sy + sh / 2, vx = V.x + V.w / 2, vy = V.y + V.h / 2;
     var k0 = Math.max(W.w / iw, W.h / ih), kSujet = Math.min(PART * V.w / sw, PART * V.h / sh);
-    var k = Math.max(k0 * ZOOM_DEPART, Math.min(k0 * ZOOM_MAX, kSujet));
+    var k = zl ? k0 * zl : Math.max(k0 * ZOOM_DEPART, Math.min(k0 * ZOOM_MAX, kSujet));
     if (s.length === 6) {
       var fx = s[4] * iw, fy = s[5] * ih, mx = sw / 2 - PART_MAX * V.w / k / 2, my = sh / 2 - PART_MAX * V.h / k / 2;
       if (mx > 0) cx = Math.max(cx - mx, Math.min(cx + mx, fx));
@@ -39,7 +39,7 @@
     }
     // Sujet décalé dans l'image : un peu de zoom en plus si c'est ce qui permet de le mettre vraiment au milieu.
     var kC = Math.max((vx - W.x) / Math.max(1, cx), (W.x + W.w - vx) / Math.max(1, iw - cx), (vy - W.y) / Math.max(1, cy), (W.y + W.h - vy) / Math.max(1, ih - cy));
-    if (kC > k) k = Math.max(k, Math.min(kC, k0 * ZOOM_CENTRE, Math.max(k, kSujet * PART_MAX / PART)));
+    if (kC > k) k = Math.max(k, Math.min(kC, k0 * (zl ? zl * 1.05 : ZOOM_CENTRE), Math.max(k, kSujet * PART_MAX / PART)));
     var w = iw * k, h = ih * k, x = vx - cx * k, y = vy - cy * k;
     x = Math.min(W.x, Math.max(W.x + W.w - w, x)); y = Math.min(W.y, Math.max(W.y + W.h - h, y));
     return { x: Math.floor(x), y: Math.floor(y), w: Math.ceil(w) + 1, h: Math.ceil(h) + 1 };
@@ -51,10 +51,12 @@
   // Point 604 (27 décembre) : mesuré sur ses cartes validées, Julien agrandit l'image de 10 % (valeur médiane, toutes formes) et la fait
   // glisser un peu à gauche. Elle part donc ainsi ; elle couvre toujours toute la fenêtre (un vrai décalage de 100 px laisserait un vide à droite).
   var ZOOM_DEPART = 1.1, GLISSE = 15;
+  // Point 800 : image à scène large (champ facultatif _large du calque = son zoom de pose) : posée agrandie, environ 15 % dépasse de chaque côté.
+  function large(l) { var z = l && Number(l._large); return z > 1 && z < 3 ? z : 0; }
   function centrer(l) {
     if (!l || valide(l._sujet) || bouge(l, '_cadreAuto') || !(l.width > 0) || !(l.height > 0)) return false;
     var F = fenetre(); if (!F) return false;
-    var W = F.W, V = F.V, k = Math.max(W.w / l.width, W.h / l.height) * ZOOM_DEPART, w = Math.ceil(l.width * k), h = Math.ceil(l.height * k);
+    var W = F.W, V = F.V, k = Math.max(W.w / l.width, W.h / l.height) * (large(l) || ZOOM_DEPART), w = Math.ceil(l.width * k), h = Math.ceil(l.height * k);
     l.x = Math.round(W.x + (W.w - w) / 2 - Math.min(GLISSE, (w - W.w) / 2)); l.y = Math.round(Math.min(W.y, Math.max(W.y + W.h - h, V.y + V.h / 2 - h / 2))); l.width = w; l.height = h;
     l._cadreAuto = [l.x, l.y, w, h]; return true;
   }
@@ -63,7 +65,7 @@
     if (!l || !valide(l._sujet) || !(l.swidth > 0) || !(l.sheight > 0)) return false;
     if (!force && bouge(l)) return false;
     var F = fenetre(); if (!F) return false;
-    var r = rectCentre(l.swidth, l.sheight, l._sujet, F);
+    var r = rectCentre(l.swidth, l.sheight, l._sujet, F, large(l));
     l.x = r.x; l.y = r.y; l.width = r.w; l.height = r.h; l._sujetPos = [r.x, r.y, r.w, r.h];
     return true;
   }

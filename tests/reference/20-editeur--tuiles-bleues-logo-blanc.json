@@ -191,7 +191,7 @@
       "_ar": 0.8665254237288136,
       "_astRule": "SUR UNE TUILE OCÉAN",
       "_auto": true,
-      "_ax": 88,
+      "_ax": 96,
       "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -216,7 +216,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 88,
+      "x": 96,
       "y": 679
      },
      "id": "dragdropdiv9",
@@ -238,8 +238,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 187,
-      "y": 667
+      "x": 173,
+      "y": 661
      },
      "id": "dragdropdiv10",
      "nom": "Astérisque"
@@ -250,7 +250,7 @@
       "_ar": 0.8665254237288136,
       "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
       "_auto": true,
-      "_ax": 260,
+      "_ax": 270,
       "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -274,7 +274,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 260,
+      "x": 270,
       "y": 679
      },
      "id": "dragdropdiv11",
@@ -296,8 +296,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 359,
-      "y": 667
+      "x": 347,
+      "y": 661
      },
      "id": "dragdropdiv12",
      "nom": "Astérisque"
@@ -308,7 +308,7 @@
       "_ar": 0.8665254237288136,
       "_astRule": "SUR UNE TUILE OCÉAN",
       "_auto": true,
-      "_ax": 432,
+      "_ax": 444,
       "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -333,7 +333,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 432,
+      "x": 444,
       "y": 679
      },
      "id": "dragdropdiv13",
@@ -355,8 +355,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 531,
-      "y": 667
+      "x": 521,
+      "y": 661
      },
      "id": "dragdropdiv14",
      "nom": "Astérisque"
@@ -367,7 +367,7 @@
       "_ar": 0.8665254237288136,
       "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
       "_auto": true,
-      "_ax": 604,
+      "_ax": 618,
       "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -391,7 +391,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 604,
+      "x": 618,
       "y": 679
      },
      "id": "dragdropdiv15",
@@ -413,8 +413,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 703,
-      "y": 667
+      "x": 695,
+      "y": 661
      },
      "id": "dragdropdiv16",
      "nom": "Astérisque"

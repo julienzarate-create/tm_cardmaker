@@ -390,7 +390,7 @@
      "calque": {
       "_appliedPreset": null,
       "_auto": false,
-      "_ax": 196,
+      "_ax": 198,
       "_ay": 826,
       "_defH": 39,
       "_defW": 62,
@@ -403,7 +403,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 62,
-      "x": 196,
+      "x": 198,
       "y": 826
      },
      "id": "dragdropdiv15",
@@ -414,7 +414,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": false,
-      "_ax": 292,
+      "_ax": 294,
       "_ay": 806,
       "_defH": 78,
       "_defW": 78,
@@ -437,7 +437,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 119,
-      "x": 292,
+      "x": 294,
       "y": 806
      },
      "id": "dragdropdiv16",
@@ -459,7 +459,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 405,
+      "x": 404,
       "y": 794
      },
      "id": "dragdropdiv17",

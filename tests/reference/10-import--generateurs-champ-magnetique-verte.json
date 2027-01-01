@@ -236,7 +236,7 @@
       "_H": 78,
       "_ah": 197,
       "_auto": true,
-      "_aw": 240,
+      "_aw": 231,
       "_ax": 87,
       "_ay": 629,
       "_deco": [
@@ -244,14 +244,16 @@
         "cy": 50.91999999999996,
         "k": "sgn",
         "s": "-",
-        "w": 31.200000000000003,
+        "t": 6.630000000000001,
+        "w": 26.520000000000003,
         "x": 15.599999999999994
        },
        {
         "cy": 146.07999999999993,
         "k": "sgn",
         "s": "+",
-        "w": 31.200000000000003,
+        "t": 6.630000000000001,
+        "w": 26.520000000000003,
         "x": 15.599999999999994
        }
       ],
@@ -292,7 +294,7 @@
       "height": 197,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 240,
+      "width": 231,
       "x": 87,
       "y": 629
      },
@@ -307,7 +309,7 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "power",
-      "_rx": 59,
+      "_rx": 46,
       "_ry": 12,
       "_sm": {
        "g": "pbmxj3ei32931e",
@@ -325,7 +327,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 119,
-      "x": 146,
+      "x": 133,
       "y": 641
      },
      "id": "dragdropdiv11",
@@ -339,7 +341,7 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 59,
+      "_rx": 50,
       "_ry": 107,
       "_sm": {
        "g": "pbmxj3ei32931e",
@@ -358,7 +360,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 165,
-      "x": 146,
+      "x": 137,
       "y": 736
      },
      "id": "dragdropdiv12",

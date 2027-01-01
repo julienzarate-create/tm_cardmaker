@@ -39,7 +39,7 @@ module.exports = [
     const C = TMCharte, out = {}, o = C.ORIGINE;
     out.article = /- Un article au début \(Le, La, Les\) seulement quand le titre sonne mieux avec lui : « Le Monolithe »\. Sinon, pas d’article : « Moulin à carbone », « Dunes »\./.test(o.titre);
     out.debut = o.image.includes('Début de partie : Mars n’est pas encore transformée, sans verdure ni océan. Le décor varie : nuit, aube froide, coucher de soleil bleu, glace, roche sombre, intérieur d’une base, orbite. Le sol rouge est une possibilité parmi d’autres, jamais un réflexe.');
-    out.couleurs = o.image.includes('Les couleurs varient d’une image à l’autre : sur 4 images, 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge.');
+    out.couleurs = o.image.includes('Les couleurs sont NATURELLES et variées DANS chaque image');   // point 791 : remplace « 4 couleurs dominantes différentes »
     out.plusDeSolRouge = !/sol rouge et dômes/.test(o.image); out.regleHorsCharte = typeof REGLE_ARTICLE; out.articleGarde = ['Le Monolithe', 'Les dunes', 'Moulin à carbone'].map(t => sansArticle(t));
     // Une charte modifiée AVANT cette version : la phrase remplacée et les deux règles ajoutées, le texte de l'auteur gardé.
     localStorage.setItem('tm_charte', JSON.stringify({ image: '- Ma règle à moi.\nDébut de partie : sol rouge et dômes.\n- Autre règle.', titre: '- Titres courts.' })); localStorage.removeItem('tm_charte_v'); C.mettreAJour();

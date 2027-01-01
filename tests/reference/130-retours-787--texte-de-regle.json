@@ -1,0 +1,38 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allume": {
+   "alignement": "center",
+   "gras": "bold",
+   "maj": true,
+   "police": "RobotoCondensed",
+   "regle": {
+    "al": "center",
+    "h": 28,
+    "ls": 4
+   },
+   "taille": 35,
+   "texte": "Placez votre marqueur sur une zone non réservée. Vous seul pouvez placer une tuile sur cette zone."
+  },
+  "avant": {
+   "alignement": "center",
+   "gras": "normal",
+   "maj": false,
+   "police": "Pagella",
+   "regle": null,
+   "taille": 28,
+   "texte": "(Placez votre marqueur sur une zone non réservée. Vous seul pouvez placer une tuile sur cette zone.)"
+  },
+  "eteint": false,
+  "pareil": true,
+  "retour": {
+   "alignement": "center",
+   "gras": "normal",
+   "maj": false,
+   "police": "Pagella",
+   "regle": null,
+   "taille": 28,
+   "texte": "(Placez votre marqueur sur une zone non réservée. Vous seul pouvez placer une tuile sur cette zone.)"
+  }
+ }
+}

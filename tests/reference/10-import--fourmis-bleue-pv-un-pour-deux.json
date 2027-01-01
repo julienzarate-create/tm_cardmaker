@@ -213,6 +213,7 @@
     },
     {
      "calque": {
+      "_cale": true,
       "_evit": -12,
       "_evitBord": -4,
       "color": "#000000",
@@ -228,7 +229,7 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
+      "width": 580,
       "x": 413,
       "y": 379
      },
