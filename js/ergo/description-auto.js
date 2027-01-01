@@ -594,6 +594,11 @@ function topRows() {
   // cette rangée, pas une rangée de plus.
   var forts = anchors.filter(function (a) { return src(a) !== "equals"; });
   var egaux = anchors.filter(function (l) { return src(l) === "equals" && forts.some(function (a) { return (l._rowA && l._rowA === a._uid) || Math.abs(a.y + a.height / 2 - (l.y + l.height / 2)) < 40; }); });
+  // Point 772 : deuxième flèche ou deux-points d'une rangée (« 1 M€ → microbe* : science ») : rattaché par `_rowA` à la flèche ou aux
+  // deux-points qui tiennent la rangée, c'est un élément de cette rangée, comme le « = ».
+  // (cherché sur toute la carte : sur la deuxième ligne de sa rangée, il peut dépasser le bas de la zone du haut.)
+  var liens2 = ids().map(L).filter(function (l) { return isLien2(l) && forts.some(function (a) { return a !== l && !a._rowA && a._uid === l._rowA; }); });
+  egaux = egaux.concat(liens2);
   anchors = anchors.filter(function (l) { return egaux.indexOf(l) < 0; });
   var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : src(a) === "equals" ? "equals" : "effect", left: [], right: [] }; });
   ids().forEach(function (id) {
@@ -619,6 +624,7 @@ function topRows() {
 }
 E.topRows = function () { return topRows(); };
 // « / » posé dans une rangée d'effet (session 2, point 71) : rangé et mis à l'échelle avec les icônes, sans texte propre.
+function isLien2(l) { return !!(l && l.type === "block" && l._rowA && cat(l) === "misc" && (src(l) === "arrow" || src(l) === "colon")); }
 function isEgalG(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "equals"); }
 function isBarG(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "bar"); }
 function inTopRow(l, rows) { return rows.some(function (rw) { return rw.left.indexOf(l) >= 0 || rw.right.indexOf(l) >= 0; }); }

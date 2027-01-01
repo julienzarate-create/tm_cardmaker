@@ -1,0 +1,42 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "base": [
+   "ee:ratio ; Production d’énergie donnée pour 1 énergie consommée ; 0.87 ; 47 ; 54 ; 0.87 ; 0.87 ; conseil ; production",
+   "ee:retiree ; dont donnée pour 1 production retirée ; 1.52 ; 47 ; 31 ; 1.52 ; 1.52 ; discret ; production",
+   "ee:action ; dont donnée pour 1 énergie dépensée par une action ; 2.04 ; 47 ; 23 ; 2.04 ; 2.04 ; discret ; production",
+   "rb:jovian ; Jovien ; 100 ; 12 ; 12 ; 100 ; 100 ; conseil ; role",
+   "rb:city ; Cité ; 100 ; 13 ; 13 ; 100 ; 100 ; conseil ; role",
+   "rb:animal ; Animal ; 90 ; 9 ; 10 ; 90 ; 100 ; conseil ; role",
+   "rb:power ; Énergie ; 96.3 ; 26 ; 27 ; 96.3 ; 100 ; conseil ; role",
+   "rb:plant ; Plante ; 90.91 ; 20 ; 22 ; 90.9 ; 100 ; conseil ; role",
+   "rb:science ; Science ; 70.59 ; 24 ; 34 ; 70.6 ; 100 ; conseil ; role",
+   "rb:microbe ; Microbe ; 76.47 ; 13 ; 17 ; 76.5 ; 100 ; conseil ; role",
+   "es:espace ; Événements avec un badge Espace ; 46.15 ; 18 ; 39 ; 46.2 ; 46.2 ; conseil ; couleur",
+   "es:terre ; dont événements avec un badge Terre ; 23.08 ; 9 ; 39 ; 23.1 ; 23.1 ; discret ; couleur",
+   "es:seul ; dont événements sans autre badge ; 35.9 ; 14 ; 39 ; 35.9 ; 35.9 ; discret ; couleur"
+  ],
+  "deformee": [
+   "rb:jovian ; 0 ; 100 ; 100 ; bad ; Donner ce rôle à 11 cartes Jovien (cartes qui donnent des PV), ou retirer ce badge de cartes qui ne le tiennent pas",
+   "ee:ratio ; 0 ; 0.87 ; 0.87 ; bad ; Ajouter 35 de production d’énergie",
+   "es:espace ; 0 ; 46.2 ; 46.2 ; bad ; Ajouter le badge Espace à 17 cartes rouges"
+  ],
+  "horsRole": 12,
+  "toutes": [
+   "ee:ratio ; Production d’énergie donnée pour 1 énergie consommée ; 0.79 ; 57 ; 72 ; 0.75 ; 0.93 ; conseil ; production",
+   "ee:retiree ; dont donnée pour 1 production retirée ; 1.21 ; 57 ; 47 ; 1.15 ; 1.59 ; discret ; production",
+   "ee:action ; dont donnée pour 1 énergie dépensée par une action ; 2.28 ; 57 ; 25 ; 2.04 ; 2.28 ; discret ; production",
+   "rb:jovian ; Jovien ; 100 ; 25 ; 25 ; 100 ; 100 ; conseil ; role",
+   "rb:city ; Cité ; 95.83 ; 23 ; 24 ; 93.8 ; 100 ; conseil ; role",
+   "rb:animal ; Animal ; 88.24 ; 15 ; 17 ; 81.8 ; 100 ; conseil ; role",
+   "rb:power ; Énergie ; 83.78 ; 31 ; 37 ; 83.3 ; 100 ; conseil ; role",
+   "rb:plant ; Plante ; 75.68 ; 28 ; 37 ; 74.3 ; 100 ; conseil ; role",
+   "rb:science ; Science ; 75.86 ; 44 ; 58 ; 69.8 ; 100 ; conseil ; role",
+   "rb:venus ; Vénus ; 69.05 ; 29 ; 42 ; 69 ; 100 ; conseil ; role",
+   "rb:microbe ; Microbe ; 66.67 ; 20 ; 30 ; 58.3 ; 100 ; conseil ; role",
+   "es:espace ; Événements avec un badge Espace ; 38.75 ; 31 ; 80 ; 36.5 ; 50 ; conseil ; couleur",
+   "es:terre ; dont événements avec un badge Terre ; 18.75 ; 15 ; 80 ; 16.1 ; 26.1 ; discret ; couleur",
+   "es:seul ; dont événements sans autre badge ; 35 ; 28 ; 80 ; 30.2 ; 42.3 ; discret ; couleur"
+  ]
+ }
+}

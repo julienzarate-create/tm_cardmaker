@@ -252,6 +252,8 @@
     out.pvJovien = out.pvPar === 'badge' && src(vi) === 'jovian' && out.pvTaux > 0;   // 708
     var eng = r.engine || {}, gk = (eng.keys || []).concat(eng.gains || []);
     out.action = eng.kind === 'action';
+    // Point 770 : énergies dépensées par l'action, pour une utilisation (icônes Énergie à gauche de la flèche rouge ; « X énergies » : dépense libre, non comptée).
+    out.energieAction = 0; rows.forEach(function (rw) { if (rw.kind === 'action') rw.left.forEach(function (l) { if (l && l.type === 'block' && cat(l) === 'resources' && src(l) === 'power' && !l.obg && !(l._sm && l._sm.x)) out.energieAction += nOf(l); }); });
     ['flotte', 'trade_fleet', 'commerce', 'free_trade', 'colonie', 'colony'].forEach(function (k, i, l) { if (i % 2) return; out[k] = gk.indexOf(l[i + 1]) >= 0 || (r.items || []).some(function (it) { return it.key === l[i + 1] && Number(it.qty) > 0; }); });   // 616
     var gc = gk.some(function (k) { return /^card/.test(k); }); out.piocheAction = out.action && gc; out.pioche = !!out.pioche || gc;
     // 708 : un BADGE Science, Microbe ou Animal porte le même nom que la ressource : il ne pose rien. Le prérequis non plus.
@@ -551,7 +553,7 @@
 
   // ---------- Jauges (points 104, 344 et 355) ----------
   // Repère blanc = officiel (au milieu), pastille = la série. Vert au centre, orange puis rouge vers les bords.
-  var NOM_BLOC = { couleur: 'Couleur des cartes', param: 'Paramètres globaux', production: 'Production par ressource', pioche: 'Pioche de cartes', cout: 'Coût affiché', coutbadge: 'Coût moyen par badge', badge: 'Badges', nb: 'Nombre de badges par carte', req: 'Prérequis',
+  var NOM_BLOC = { couleur: 'Couleur des cartes', param: 'Paramètres globaux', production: 'Production par ressource', pioche: 'Pioche de cartes', cout: 'Coût affiché', coutbadge: 'Coût moyen par badge', badge: 'Badges', role: 'Rôle des badges', nb: 'Nombre de badges par carte', req: 'Prérequis',
     pv: 'Points de victoire', retire: 'Attaques contre les autres joueurs', effet: 'Effets des cartes', pose: 'Actions et ressources posées', gain: 'Gains immédiats', valeur: 'Valeur au barème du site', tuile: 'Tuiles posées', colonies: 'Colonies', turmoil: 'Turmoil' };
   // 395 : icônes du site devant chaque titre. Points 631 à 641 : une icône devant chaque statistique, fabriquée avec les images du site.
   function im(f, cl) { return '<img src="' + f + '.png" alt=""' + (cl ? ' class="' + cl + '"' : '') + '>'; }
@@ -582,12 +584,12 @@
   function iconesDe(m) {
     if (I_FIXE[m.id]) return I_FIXE[m.id];
     var i = m.id.split(':'), g = i[0], k = i[1], q = k.split('-');
-    if (g === 'k') return iCarte(k); if (g === 'b' || g === 'cb') return im('tags/' + k); if (g === 'hb') return images(['tags/' + k, CARTE]);
+    if (g === 'k') return iCarte(k); if (g === 'b' || g === 'cb' || g === 'rb') return im('tags/' + k); if (g === 'es') return iCarte('rouge') + (k === 'seul' ? '' : im('tags/' + (k === 'terre' ? 'earth' : 'space'))); if (g === 'ee') return iProd(I_RES.energy); if (g === 'hb') return images(['tags/' + k, CARTE]);
     if (g === 'g') return im(I_PAR[k]); if (g === 'y') return iProd(I_RES[k]); if (g === 'i' || g === 'o') return im(I_RES[k]); if (g === 'x' || g === 'q') return iPas(im(I_RES[k]));
     if (g === 'r') return iReq(q[0] === 'max', (q[0] === 'max' ? iMot('max') : '') + im(I_PAR[q[1]])); if (g === 'm') return iReq(q[0] === 'max', iMot(MOMENT_JEU[q[1]])); if (g === 'rs') return iReq(false, iMot(k + (k === '5' ? '+' : '')) + im(SCIENCE));
     return '';
   }
-  var ICO_BLOC = { couleur: iCarte('vert') + iCarte('bleu') + iCarte('rouge'), param: parametres(), production: iProd('misc/megacredit'), pioche: im(CARTE), cout: iMC(), coutbadge: iMC() + '/' + im('tags/wild'), badge: images(['tags/building', 'tags/space', SCIENCE]), nb: images(['tags/wild', 'tags/wild']),
+  var ICO_BLOC = { couleur: iCarte('vert') + iCarte('bleu') + iCarte('rouge'), param: parametres(), production: iProd('misc/megacredit'), pioche: im(CARTE), cout: iMC(), coutbadge: iMC() + '/' + im('tags/wild'), badge: images(['tags/building', 'tags/space', SCIENCE]), role: images(['tags/jovian', PV]), nb: images(['tags/wild', 'tags/wild']),
     req: iReq(false, ''), pv: im(PV), retire: iPas(im(JOKER)), effet: iProd(JOKER) + images([I_PAR.temperature, PV]), pose: images([FLECHE, 'resources/microbe']), gain: images(['resources/steel', 'resources/titanium']), valeur: iMC(), tuile: im('tiles/city'), colonies: images(['tiles/merchant_fleet', 'tiles/colony']), turmoil: images(['misc/delegate', 'misc/chairman']) };
   function iconeBloc(b) { return '<span class="sr-ico">' + (ICO_BLOC[b] || '') + '</span>'; }
   // Icône d'une statistique précise (lignes et aide de la tolérance).
@@ -612,6 +614,7 @@
   // Nom d'un filtre de la bande : une moyenne hors du vert montre les cartes qui la tirent du mauvais côté.
   function nomFiltre(m) {
     if (m.id === 'rs:offre') return m.serie > m.max ? 'Badge Science' : 'Prérequis Science';
+    if (m.horsRole) return 'Cartes ' + m.nom + ' hors de leur rôle'; if (m.unite === 'ratio') return m.serie > m.max ? 'Donnent de la production d’énergie' : 'Consomment de l’énergie';
     if (m.id === 'rs:moy') return 'Prérequis Science' + (m.verdict === 'ok' ? '' : ' ' + (m.ecart > 0 ? 'au-dessus' : 'en dessous') + ' de ' + fr1(m.ref));
     if (m.moyenne) return (m.bloc === 'coutbadge' ? 'Cartes ' + m.nom : m.bloc === 'valeur' ? 'Valeur au barème' : 'Coût') + (m.verdict === 'ok' ? m.bloc === 'coutbadge' ? '' : ' : toutes' : ' ' + (m.ecart > 0 ? 'au-dessus' : 'en dessous') + ' de ' + fr1(m.ref) + ' M€');
     if (m.unite === 'prod') return 'Donnent de la production ' + (m.court === 'M€' ? 'de M€' : /^É/.test(m.court) ? 'd’énergie' : 'd' + (/^A/.test(m.court) ? '’' : 'e ') + m.court.toLowerCase());
@@ -641,6 +644,7 @@
     if (m.unite === 'cran') return m.cnt + ' cran' + (m.cnt > 1 ? 's' : '') + ', il en faudrait ' + entre(m, enTout) + ' (' + fr2(m.serie / 100) + ' par carte, officiel ' + entre(m, c100) + ')';
     if (m.unite === 'pv') return fr2(m.serie / 100) + ' PV par carte, officiel ' + entre(m, c100) + ' (' + fr1(m.cnt) + ' PV en tout, il en faudrait ' + entre(m, enTout) + ')';
     if (m.unite === 'prod' || m.unite === 'carte') return fr2(m.serie / 100) + ' par carte, officiel ' + entre(m, c100) + ' (' + fr1(m.cnt) + ' en tout, il en faudrait ' + entre(m, function (v) { return fr1(v * m.N / 100); }) + ')';
+    if (m.unite === 'ratio') return fr1(m.cnt) + ' de production d’énergie donnée pour ' + fr1(m.N) + ' ' + (m.id === 'ee:retiree' ? 'retirée' : m.id === 'ee:action' ? 'dépensée par des actions' : 'consommée') + ', soit ' + fr2(m.serie) + ' pour 1, officiel ' + entre(m, fr2);
     if (m.id === 'rs:offre') return pl(m.cnt, 'badge') + ' Science pour ' + pl(m.N, 'carte') + ' à prérequis Science, soit ' + fr1(m.serie) + ' pour 1, officiel ' + entre(m, fr1);
     if (m.id === 'rs:moy') return fr1(m.serie) + ' badges demandés en moyenne par ' + pl(m.N, 'carte') + ', officiel ' + entre(m, fr1);
     if (m.moyenne) return (m.bloc === 'coutbadge' ? pl(m.N, 'carte') + ', ' : '') + fr1(m.serie) + ' M€, ' + (m.bloc === 'valeur' ? 'pour un prix moyen de ' : 'officiel ') + entre(m, fr1) + ' M€' + (m.ref && (m.ecart || m.min === m.max) ? ' (' + sgn(m.ecart * 100 / m.ref, ' %') + ')' : '');
@@ -660,12 +664,12 @@
   }
   function enUnites(m, pts, entier) {
     if (m.unite === '%') { var n = pts * m.N / 100; if (entier) n = Math.max(1, entier === 'haut' ? Math.ceil(n - 1e-9) : Math.round(n)); return (entier ? n : fr1(n)) + ' ' + unites(m, n); }
-    var x = m.unite === 'mc' || m.unite === 'badge' ? fr1(pts) : m.unite === 'pv' ? fr2(pts / 100) : fr1(pts * m.N / 100), v = pts * m.N / 100;
-    return x + { cran: ' cran' + (v >= 2 ? 's' : ''), pv: ' PV par carte', res: '', prod: ' de production', carte: ' piochée' + (v >= 2 ? 's' : ''), mc: ' M€', badge: ' badge' + (pts >= 2 ? 's' : '') }[m.unite];
+    var x = m.unite === 'mc' || m.unite === 'badge' || m.unite === 'ratio' ? fr1(pts) : m.unite === 'pv' ? fr2(pts / 100) : fr1(pts * m.N / 100), v = pts * m.N / 100;
+    return x + { cran: ' cran' + (v >= 2 ? 's' : ''), pv: ' PV par carte', res: '', prod: ' de production', carte: ' piochée' + (v >= 2 ? 's' : ''), mc: ' M€', badge: ' badge' + (pts >= 2 ? 's' : ''), ratio: ' pour 1' }[m.unite];
   }
   function verdictTxt(m, ex) {
     if (m.verdict === 'ok') return '<span class="sr-j-txt ok">OK</span>';
-    var trop = m.ecart > 0, d = Math.abs(m.ecart), reste = Math.max(m.unite === 'mc' || m.unite === 'badge' ? 0.1 : m.unite === 'pv' ? 1 : 10 / m.N, d - m.tol.vert);
+    var trop = m.ecart > 0, d = Math.abs(m.ecart), reste = Math.max(m.unite === 'mc' || m.unite === 'badge' || m.unite === 'ratio' ? 0.1 : m.unite === 'pv' ? 1 : 10 / m.N, d - m.tol.vert);
     return '<span class="sr-j-txt ' + (trop ? 'trop' : 'peu') + '">' + (ex && trop && m.unite === '%' ? enUnites(m, d, 'rond') + ' en trop' : (trop ? 'Trop' : 'Pas assez') + (ex ? ' : ' + (m.unite === '%' ? 'il manque ' + enUnites(m, d, 'rond') : (trop ? '+' : '−') + enUnites(m, d)) : '')) + (ex ? '<small>encore ' + enUnites(m, reste, 'haut') + ' pour passer au vert</small>' : '') + '</span>';
   }
   // 360 : quoi faire. Un clic montre la solution complète, plus bas.
@@ -676,9 +680,10 @@
     return '<span class="sr-j-act">' + (s ? '<button type="button" class="sr-lien" data-sr-va="' + esc(s.id) + '" title="Voir cette solution en détail">' + esc(s.id === l[0].id && !s.court ? t : s.court || s.t) + '</button>' : esc(t)) + '</span>';
   }
   // 427 : ligne que le curseur ne resserre plus (minimum d'une carte et demie).
-  function limiteTxt(m) { return '1,5 ' + ({ cran: 'cran', pv: 'PV', res: 'ressource', prod: 'de production', carte: 'carte piochée', badge: 'badge' }[m.unite] || 'carte'); }
+  function limiteTxt(m) { return '1,5 ' + ({ cran: 'cran', pv: 'PV', res: 'ressource', prod: 'de production', carte: 'carte piochée', badge: 'badge', ratio: 'énergie' }[m.unite] || 'carte'); }
   // Cartes d'une statistique. 466 : pour un paramètre global, celles qui le baissent aussi.
-  function dedans(m) { return function (c) { var v = m.val(c); return v > 0 || (v < 0 && m.bloc === 'param'); }; }
+  function dedans(m) { if (m.horsRole) return m.horsRole;   /* 768 : un clic montre les cartes du badge qui sortent de son rôle */
+    return function (c) { var v = m.val(c); return v > 0 || (v < 0 && m.bloc === 'param'); }; }
   function jauge(m, L, ex) {
     var k = filtreDe(m.id, nomFiltre(m), dedans(m)), mere = m.contexte, icones = enIcones();
     var ign = '<label class="sr-j-ign" title="' + (m.parMere ? 'Ignorée avec la statistique dont elle fait partie' : 'Ignorer : cette statistique ne compte plus dans la note et ne propose plus de solution. Décoche pour la recompter. Gardé pour toujours.') + '"><input type="checkbox" data-sr-ign="' + m.id + '"' + (m.ignoree ? ' checked' : '') + (m.parMere ? ' disabled' : '') + '> ignorer</label>';
@@ -712,6 +717,7 @@
       if (b === 'badge' || b === 'coutbadge') l = l.slice().sort(function (x, y) { return Math.abs(y.ecart) / y.tol.vert - Math.abs(x.ecart) / x.tol.vert; });
       if (b === 'cout') pied = 'Moins chère ' + o.cout.min + ' M€ (officiel ' + entre(bouts(o.R, function (r) { return r.cout.min; }), String) + '), plus chère ' + o.cout.max + ' M€ (officiel ' + entre(bouts(o.R, function (r) { return r.cout.max; }), String) + ').';
       if (b === 'coutbadge') pied = 'Officiel : ' + (o.R.combos ? 'les ' + entre(boites, String) + ' cartes des boîtes comptées' : 'les ' + o.R.boites.n + ' cartes des boîtes de base, Prélude 1 et 2, Vénus, Colonies, Turmoil et Promo') + sansEre(o.R) + '.';
+      if (b === 'role') pied = 'Part des cartes d’un badge qui font ce que ce badge fait dans le jeu officiel. Terre, Construction et Espace n’ont pas de rôle net : ils ne sont pas jugés. Un clic sur une ligne montre les cartes du badge qui sortent de ce rôle. Seul l’écart de toute la série est signalé, jamais une carte isolée.';
       if (b === 'production') pied = '« Par carte » : production donnée moins production consommée, comparée aux mêmes ' + entre(boites, String) + ' cartes que le coût par badge. La production « par badge » ou « par tuile » et celle des actions ne comptent pas.';
       if (b === 'req') pied = 'Début, milieu et fin de partie : chaque piste (température, oxygène, océans, Vénus) est coupée en trois parts égales. Minimum −24 °C = début, minimum +4 °C = fin. Pour un maximum, c’est le moment jusqu’où la carte se joue. Les prérequis de badges n’ont pas de moment.' + piedScience(o);
       if (b === 'param') pied = 'Au total : ' + fr1(M.reduce(function (a, m) { return a + (m.bloc === 'param' ? m.cnt : 0); }, 0)) + ' crans, il en faudrait ' + entre(crans, parN) + '. On compte ce que les cartes font quand on les joue, pas leurs actions. Une Forêt compte pour 1 cran d’oxygène.';
@@ -993,7 +999,7 @@
   }
   // 376 : pastille de couleur avant → après.
   function rond(v) { return '<span class="sr-rond ' + VCL[v] + '" title="' + { ok: 'dans le vert', warn: 'orange', bad: 'rouge' }[v] + '">' + VTX[v] + '</span>'; }
-  function valSi(m) { return m.unite === '%' || m.unite === 'badge' ? fr1(m.serie) : m.moyenne ? fr1(m.serie) + ' M€' : m.unite === 'prod' || m.unite === 'carte' ? fr2(m.serie / 100) : m.unite === 'pv' ? fr2(m.serie / 100) : fr1(m.cnt) + ' sur ' + entre(m, function (v) { return String(Math.round(v * m.N / 100)); }); }   // crans et quantités : le nombre voulu grandit avec la série
+  function valSi(m) { return m.unite === '%' || m.unite === 'badge' || m.unite === 'ratio' ? fr1(m.serie) : m.moyenne ? fr1(m.serie) + ' M€' : m.unite === 'prod' || m.unite === 'carte' ? fr2(m.serie / 100) : m.unite === 'pv' ? fr2(m.serie / 100) : fr1(m.cnt) + ' sur ' + entre(m, function (v) { return String(Math.round(v * m.N / 100)); }); }   // crans et quantités : le nombre voulu grandit avec la série
   // 646 : ce qui retient encore la note une fois tout ce qui est coché fait. Sous 7 (708) : liste ouverte ; sinon repliée.
   function htmlFreins(M, n, L) {
     var l = K().freins(M), haut = 6; if (!l.length) return '';

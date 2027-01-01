@@ -7,10 +7,18 @@
    "texte": "Placez une tuile Forêt."
   },
   "choixSuivant": [
-   "b:jovian"
+   "b:jovian",
+   "ee:retiree",
+   "ee:action",
+   "es:terre",
+   "es:seul"
   ],
   "migration": [
    "b:jovian",
+   "ee:retiree",
+   "ee:action",
+   "es:terre",
+   "es:seul",
    "t:foret"
   ],
   "serie": {
@@ -29,6 +37,10 @@
     ]
    },
    "ignoreesDOffice": [
+    "ee:retiree",
+    "ee:action",
+    "es:terre",
+    "es:seul",
     "t:foret"
    ],
    "produisent": 0,

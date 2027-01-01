@@ -199,7 +199,7 @@
       if (!ST.cur) { status('Choisis ou génère d’abord ' + (logo() ? 'un logo' : 'une image') + '.', true); return; }
       if (logo()) { A().useLogo(ST.cur); status('Logo mis sur la carte (Ctrl+Z pour annuler).'); }
       else if (remettreSurCouche(ST.cur)) status('Image remise sur la carte (Ctrl+Z pour annuler).');
-      else { A().useImage(ST.cur, { remplace: estImage(ST.source) ? ST.source : null }); status('Image mise sur la carte (Ctrl+Z pour annuler).'); }
+      else { A().useImage(ST.cur, { remplace: estImage(ST.source) ? ST.source : null, cadrageDonne: true }); status('Image mise sur la carte (Ctrl+Z pour annuler).'); }
       // Point 12 (habillage) : c'est l'action finale : l'Atelier se ferme tout seul.
       o.classList.add('hidden');
     };

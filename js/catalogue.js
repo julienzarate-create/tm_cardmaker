@@ -173,6 +173,8 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"sp_ocean_sanctuary", adj:"animal", fr:"Sanctuaire océanique", ia:"tuile spéciale bleue : queue de baleine sur des vagues (Sanctuaire océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Rouges
   {putUnder:"tiles", src:"sp_nuclear_zone", adj:"megacredit:-2", fr:"Zone nucléaire", ia:"tuile spéciale rouge : symbole radioactif (Zone nucléaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Point 775 : Zone nucléaire du jeu de base (brune). Variante de la rouge, qui reste telle quelle ; sans le malus d'adjacence −2 M€, propre à Arès.
+  {putUnder:"tiles", src:"sp_nuclear_zone_brune", fr:"Zone nucléaire (brune)", ia:"tuile spéciale brune : symbole radioactif (Zone nucléaire du jeu de base)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Habillage 14 : Radioactif = UNE tuile, chiffre 1 ou 2 réglé sur le calque (_sm.rn), malus −1 ou −2 M€.
   {putUnder:"tiles", src:"sp_radioactive", adj:"megacredit:-1", fr:"Radioactif", ia:"tuile spéciale rouge : disque noir avec un trèfle radioactif rouge et un chiffre blanc 1 ou 2 (Radioactif)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_radiative_deflux", adj:"-wild", fr:"Défluxeur radiatif", ia:"tuile spéciale rouge : tour de refroidissement avec un trèfle radioactif (Défluxeur radiatif, Radiative Deflux)", otherbg:"tiles_otherbg", folder:"special_tiles"},

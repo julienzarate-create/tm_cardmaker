@@ -14,6 +14,7 @@
     "Coût affiché : 0",
     "/\nCoût moyen par badge : 1",
     "Badges : 3",
+    "Rôle des badges : 2",
     "Nombre de badges par carte : 2",
     "Prérequis : 0",
     "Points de victoire : 1",
@@ -25,7 +26,7 @@
    ],
    "colonnes": 4,
    "deborde": true,
-   "lignes": 89,
+   "lignes": 98,
    "ok": 0
   },
   "titres": [
@@ -42,6 +43,7 @@
     "Coût affiché : 0",
     "/\nCoût moyen par badge : 1",
     "Badges : 3",
+    "Rôle des badges : 2",
     "Nombre de badges par carte : 2",
     "Prérequis : 0",
     "Points de victoire : 1",
@@ -54,7 +56,7 @@
    ],
    "colonnes": 4,
    "deborde": true,
-   "lignes": 111,
+   "lignes": 124,
    "ok": 21
   }
  }

@@ -33,13 +33,17 @@
     "- Ma règle à moi.",
     "Début de partie : Mars n’est pas encore transf",
     "- Autre règle.",
-    "- Les couleurs varient d’une image à l’autre :"
+    "- Les couleurs varient d’une image à l’autre :",
+    "- Le sujet se détache nettement du fond par la",
+    "- Les badges de la carte ne sont pas un sujet ",
+    "- L’humour dépend de la carte, sans proportion",
+    "- Une ambiance violette est une possibilité se"
    ],
    "titre": [
     "- Titres courts.",
     "- Un article au début (Le, La, Les) seulement "
    ],
-   "version": "1"
+   "version": "2"
   },
   "plusDeSolRouge": true,
   "regleHorsCharte": "undefined",

@@ -1,0 +1,52 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresOubli": [
+   "et sans vaisseaux",
+   "enlève la planète du fond"
+  ],
+  "avant": [
+   0,
+   ""
+  ],
+  "deuxCartes": [
+   [
+    "fond plus simple, sans planète",
+    "et sans vaisseaux",
+    "enlève la planète du fond"
+   ],
+   "[CORRECTIONS DÉJÀ DEMANDÉES PAR L’AUTEUR]\nSur ses dernières images, l’auteur a demandé ces corrections, et il a gardé l’image corrigée : « fond plus simple, sans planète » ; « et sans vaisseaux » ; « enlève la planète du fond ».\nQuand plusieurs disent la même chose, applique-la d’office aux nouvelles images. Une correction qui ne valait que pour sa carte (un objet précis à ajouter ou à retirer) ne se reporte pas.",
+   true,
+   false
+  ],
+  "migree": {
+   "lignes": [
+    "- Ma règle à moi.",
+    "- Le sujet se détache nettement du fond ",
+    "- Les badges de la carte ne sont pas un ",
+    "- L’humour dépend de la carte, sans prop",
+    "- Une ambiance violette est une possibil",
+    "Une note."
+   ],
+   "version": "2"
+  },
+  "regles": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "uneCarte": [
+   [
+    "fond plus simple, sans planète",
+    "et sans vaisseaux"
+   ],
+   ""
+  ],
+  "uneSeuleFois": true
+ }
+}

@@ -276,10 +276,12 @@
     if (M.enCours) return;
     M.err = !txt && !M.styles.length ? 'Dis d’abord ce que tu veux changer, ou choisis un style.' : '';
     if (M.err) { sigs = {}; maj(); return; }
-    M.enCours = id;
+    M.enCours = id; var zero0 = M.zero || !art();
     TMAtelier.retoucherCarte({ texte: txt, styles: M.styles.slice(), zero: M.zero }).then(function (r) {
       if (carteId() !== id) { essais[id] = (essais[id] || []).concat(r.avant || [], r.toutes).filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(-ESSAIS_MAX); E.toast('L’image modifiée est prête : elle t’attend dans « Modifier l’illustration » de l’autre carte.'); return; }
       retenir(r.avant); r.toutes.forEach(retenir); poserEssai(r.apres); M.err = r.manque;
+      // Point 777 : une correction écrite ou dictée (pas une nouvelle image, pas un simple changement de style) est notée ; elle sera « gardée » si la carte est validée avec cette image.
+      if (txt && !zero0 && r.avant && window.TMCorrections) r.toutes.forEach(function (it) { if (!it.id) it.id = idSuite('i'); TMCorrections.noter(id, txt, it.id, r.avant.id || ''); });
       if (r.toutes.length > 1) E.toast(r.toutes.length + ' images prêtes, une par style : la première est sur la carte, clique sur les autres pour les comparer.');
       if (t.value.trim() === txt) t.value = '';
     }).catch(function (e) { M.err = (e && e.message) || String(e); }).then(function () { M.enCours = null; sigs = {}; maj(); });
@@ -300,14 +302,21 @@
   }
   // Ce bloc se voit ici, ou dans le panneau « Optimisation de la carte » quand il est ouvert (js/optimiser-carte.js) : l'écran avant / après ne
   // laisse pas toujours de place à droite de la carte.
+  // Point 782 : le brouillon et sa version finie côte à côte ; celle qui est affichée est entourée, un clic sur l'autre la met à sa place.
+  function paire(b, f, montre, attr) {
+    function mini(x, nom, on, aide) { return '<button type="button" class="zr-essai zr-mini' + (on ? ' on' : '') + '" aria-pressed="' + on + '" ' + (on ? 'data-zr="rien"' : attr) + ' title="' + aide + '"><img src="' + x.url + '" alt=""><span>' + nom + '</span></button>'; }
+    return '<div class="zr-paire">' + mini(b, 'Brouillon', montre === 'b', montre === 'b' ? 'Le brouillon : c’est l’image affichée' : 'Revenir au brouillon ; la version finie n’est pas perdue') + mini(f, 'Version finie', montre === 'f', montre === 'f' ? 'La version finie : c’est l’image affichée' : 'Remettre la version finie déjà dessinée, sans rien payer') + '</div>';
+  }
   function affinerBloc() {
     var l = art(), h = '', es = lesEssais();
     if (M.affine && M.enCours === carteId()) h = '<div class="zr-alv"><span class="as-spin"></span>Version finie en cours (20 secondes)…</div>';
     else if (l && l._brouillon) {
-      h = '<div class="zr-alv"><span class="tm-brouillon">Brouillon</span> Elle te plaît ?</div>' + '<div class="zr-aff-b">' + TMAtelier.affinerHtml('data-zr="affiner" data-q', 'as-btn', !!M.enCours) + '</div>' + (affErr ? '<div class="zr-err">' + esc(affErr) + '</div>' : '');
+      var moi = es.filter(function (y) { return y.id === l._atlId; })[0], jf = moi ? es.map(function (y) { return y.de || ''; }).lastIndexOf(moi.url) : -1;
+      h = (jf >= 0 ? paire(moi, es[jf], 'b', 'data-zr="modif-essai" data-i="' + jf + '"') : '') +
+        '<div class="zr-alv"><span class="tm-brouillon">Brouillon</span> Elle te plaît ?</div>' + '<div class="zr-aff-b">' + TMAtelier.affinerHtml('data-zr="affiner" data-q', 'as-btn', !!M.enCours) + '</div>' + (affErr ? '<div class="zr-err">' + esc(affErr) + '</div>' : '');
     } else if (l) {
       var x = es.filter(function (y) { return y.id === l._atlId; })[0], i = x && x.de ? es.map(function (y) { return y.url; }).indexOf(x.de) : -1;
-      if (i >= 0) h = '<button type="button" class="as-btn alt" data-zr="brouillon" data-i="' + i + '" title="Remet le brouillon sur la carte ; la version finie reste dans « Modifier l’illustration »">Revenir au brouillon</button>';
+      if (i >= 0) h = paire(es[i], x, 'f', 'data-zr="brouillon" data-i="' + i + '"');
     }
     return h;
   }
@@ -428,14 +437,35 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
   function ameliorer(x, i) {
     if (!x.url) return '';
     if (x.finit) return '<div class="zr-amel"><span class="zr-alv"><span class="as-spin"></span>Version finie en cours (20 secondes)…</span></div>';
-    if (x.brouillon) return '<div class="zr-amel"><button type="button" class="as-btn alt as-compact" data-zr="ech-prop" data-i="' + i + '" title="Remet le brouillon dans cette case (et sur la carte s’il y était). La version finie n’est pas perdue : le même bouton la remettra, sans rien payer.">Revenir au brouillon</button></div>';
+    if (x.brouillon && x.brouillon.url) return '<div class="zr-amel">' + paire(x.brouillon, x, 'f', 'data-zr="ech-prop" data-i="' + i + '"') + '</div>';
     if (x.q !== 'low') return '';
-    if (x.finie) return '<div class="zr-amel"><button type="button" class="as-btn alt as-compact" data-zr="ech-prop" data-i="' + i + '" title="Remet la version finie déjà dessinée, sans rien payer.">Remettre la version finie</button></div>';
+    if (x.finie && x.finie.url) return '<div class="zr-amel">' + paire(x, x.finie, 'b', 'data-zr="ech-prop" data-i="' + i + '"') + '</div>';
     return '<div class="zr-amel">' + (x.finErr ? '<div class="zr-err">' + esc(x.finErr) + '</div>' : '') + '<button type="button" class="as-btn as-compact tm-paye" data-zr="aff-prop" data-q="medium" data-i="' + i + '" title="OpenAI dessine la version finie de ce brouillon : sujet net, arrière-plan simple. Elle prend la place du brouillon dans cette case, et sur la carte s’il y est posé. « Revenir au brouillon » reste possible.">Améliorer ' + TMAtelier.prixImage(1, 'medium') + '</button></div>';
+  }
+  // Point 784 : pendant qu'une liste de propositions est ouverte (Illustrations, Titres, Textes d'ambiance), les réglages du texte sélectionné
+  // (« Description », texte d'effet, titre, ambiance : police, centrer, alignements, évitements) restent accessibles. Le bloc se range dans la
+  // place libre à DROITE de la liste, sans la fermer ni la déplacer ; sans place à droite, SOUS la liste, qui se raccourcit d'autant.
+  // Rend true quand le bloc reste visible. placer() l'a déjà rangé pour le cas où aucune liste n'est ouverte.
+  var PLACE_TEXTE = 230;
+  function caserTexte() {
+    var p = el('zr-props'), bx = q('[data-z="texte"]'); p.style.bottom = '';
+    if (!ouvert || ouvert === 'm' || bx.classList.contains('cache')) return false;
+    var tx = texteChoisi(); if (!tx) return false;
+    var zr = z.getBoundingClientRect(), W = zr.width, H = zr.height, d = el('layer-panel').getBoundingClientRect(), libre = (d.left || window.innerWidth) - 14 - zr.right;
+    if (libre >= PLACE_TEXTE) {
+      bx.style.left = Math.round(W + 10) + 'px'; bx.style.width = Math.round(Math.min(300, libre - 10)) + 'px'; bx.style.maxHeight = Math.floor(H) + 'px';
+      var cv = el('cmcanvas').getBoundingClientRect(), r = tx.l && rectOf(tx.l), y = r ? cv.top - zr.top + r.y * cv.height / el('cmcanvas').height : 0;
+      bx.style.top = Math.round(Math.max(0, Math.min(y, H - bx.offsetHeight))) + 'px';
+    } else {
+      bx.style.left = '0px'; bx.style.width = Math.round(W) + 'px'; bx.style.maxHeight = Math.max(90, Math.floor(H * 0.45)) + 'px';
+      bx.style.top = Math.round(H - bx.offsetHeight) + 'px'; p.style.bottom = bx.offsetHeight + 8 + 'px';
+    }
+    return true;
   }
   function propositions() {
     var p = el('zr-props'); p.classList.toggle('cache', !ouvert || ouvert === 'm'); panneauModif();
-    ['titre', 'avis', 'image', 'ambiance', 'texte'].forEach(function (n) { q('[data-z="' + n + '"]').style.visibility = ouvert ? 'hidden' : ''; });
+    var garde = caserTexte();
+    ['titre', 'avis', 'image', 'ambiance', 'texte'].forEach(function (n) { q('[data-z="' + n + '"]').style.visibility = ouvert && !(garde && n === 'texte') ? 'hidden' : ''; });
     if (!ouvert || ouvert === 'm') return;
     var k = ouvert, l = R().liste(k), occ = R().occupe(k), m = R().message(), h = '';
     h += '<div class="zr-tete"><b>' + (k === 't' ? 'Titres' : k === 'f' ? 'Textes d’ambiance' : 'Illustrations') + '</b>' +
@@ -448,6 +478,9 @@ var sty = gen && !vuLa ? nomStyle(l) : ''; ecrire(zs, sty ? '<span>Style graphiq
     else h += '<div class="zr-liste">' + l.map(function (x, i) {
       return '<div class="zr-ligne"><button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + (k === 't' && x.f ? '<span class="zr-amb">' + esc(x.f) + '</span>' : '') + '</button>' + TMPouces.html({ k: k, c: x.t }) + '</div>';
     }).join('') + '</div>';
+    // Point 785 : l'image de la carte est un brouillon qui ne fait plus partie des 4 images affichées (nouveau lot demandé) : son bouton « Améliorer cette image » reste là.
+    var la = art(), hors = k === 'i' && la && !l.slice(0, 4).some(function (x) { return x.id && x.id === la._atlId; }) && (la._brouillon || (M.affine && M.enCours === carteId()));
+    if (hors) h += '<div class="zr-hors"><div class="zr-alv">L’image posée sur la carte n’est plus dans cette liste.</div>' + affinerBloc() + '</div>';
     if (m.m && (occ || m.err || !l.length)) h += '<div class="' + (m.err ? 'zr-err' : 'zr-alv') + '">' + esc(m.m) + '</div>';
     // Point 297 : consigne sous les propositions ; le texte tapé et le curseur survivent quand la liste est redessinée.
     if (l.length) h += '<div class="zr-idee zr-cons"><textarea class="as-in" id="zr-consigne" rows="2" placeholder="' + esc(R().exemple(k)) + '"></textarea>' + (TMMicro.possible() ? '<button type="button" class="as-mic" id="zr-cons-mic" title="Dicter la consigne : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div>' +

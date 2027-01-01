@@ -41,12 +41,8 @@
    "Retirer ce badge de 16 cartes",
    "ou créer 140 cartes sans badge Plante (103 pour passer à l’orange)",
    "ou un mélange : en retirer 3 et créer 113 cartes, ou 6 et 86, ou 10 et 50, ou 13 et 23",
-   "Paramètre Oxygène : trop (18 crans, officiel 5,4 crans). | Retirer 12 crans | ou créer 11 cartes qui baissent l’oxygène de 1 cran | ou créer 344 cartes qui ne montent pas l’oxygène (278 pour passer à l’orange) | ou un mélange : en retirer 2 et créer 286 cartes, ou 5 et 192, ou 7 et 129, ou 10 et 36",
-   "Retirer 12 crans",
-   "ou créer 11 cartes qui baissent l’oxygène de 1 cran",
-   "ou créer 344 cartes qui ne montent pas l’oxygène (278 pour passer à l’orange)",
-   "ou un mélange : en retirer 2 et créer 286 cartes, ou 5 et 192, ou 7 et 129, ou 10 et 36",
-   "Prérequis Science : pas assez (0 %, officiel 4,8 %). Créer 7 cartes avec ce prérequis."
+   "Cité : pas assez (0 %, officiel 100 %). Donner ce rôle à 9 cartes Cité (cartes qui posent une Cité), ou retirer ce badge de cartes qui ne le tiennent pas.",
+   "Animal : pas assez (0 %, officiel 90 à 100 %). Donner ce rôle à 9 cartes Animal (cartes qui posent des animaux), ou retirer ce badge de cartes qui ne le tiennent pas."
   ]
  }
 }

@@ -14,56 +14,68 @@
     "Solutions écartées (1)"
    ],
    "encoreLa": false,
-   "id": "b:plant"
+   "id": "p:ressources"
   },
   "problemes": [
    "Coût 0 à 9 M€",
    "Ressources, cartes",
-   "Donnent des PV"
+   "Plante"
   ],
   "remise": true,
   "sansSolution": [
    "r:min-oxygene",
    false,
-   "Solutions écartées (2)RemettreRetirer le badge Plante de 10 cartesRemettreÉcart accepté : Prérequis minimum : oxygène"
+   "Solutions écartées (2)RemettreCréer 8 cartes qui gagnent des ressourcesRemettreÉcart accepté : Prérequis minimum : oxygène"
   ],
   "toutCreer": {
    "creer": [
-    "21 cartes à créer"
+    "19 cartes à créer"
    ],
    "note": "0 / 10",
    "ouvert": true,
    "reste": [
-    "Badge Plante : tropRetirer ce badge de 9 cartesRetirerIgnorer",
+    "Vénus : pas assezDonner ce rôle à 2 cartes Vénus (cartes qui montent Vénus ou posent des flotteurs, des microbes ou des animaux), ou retirer ce badge de cartes qui ne le tiennent pasIgnorer",
     "Gain chaleur : tropRetirer ce gain de 3 cartesIgnorer",
     "Valeur moyenne d’une carte : trop basRenforcer 16 cartes d’environ 6 M€Ignorer",
+    "Cartes à PV par badge : tropRetirer ces PV de 2 cartesIgnorer",
+    "Badge Plante : tropRetirer ce badge de 9 cartesRetirerIgnorer",
     "Prérequis minimum : oxygène : tropRetirer ce prérequis de 6 cartesIgnorer",
-    "Cartes à PV par badge : tropRetirer ces PV de 1 carteIgnorer",
-    "Prérequis minimum : milieu de partie : tropRetirer ce prérequis de 4 cartesRetirerIgnorer",
+    "Prérequis minimum : milieu de partie : tropRetirer ce prérequis de 5 cartesRetirerIgnorer",
     "Mixtes (2 types d’effets ou plus) : pas assezCréer 5 cartesIgnorer",
-    "Coût 0 à 9 M€ : pas assezCréer 8 cartesIgnorer",
-    "Coût moyen : trop hautBaisser de 3 M€ le coût de 15 cartesIgnorer",
-    "Coût moyen des cartes Jovien : trop basMonter de 11 M€ le coût de 1 carteIgnorer"
+    "Coût moyen des cartes Espace : trop basMonter de 6 M€ le coût de 9 cartesIgnorer",
+    "Coût 0 à 9 M€ : pas assezCréer 9 cartesIgnorer",
+    "Ressources, cartes : pas assezCréer 6 cartesIgnorer",
+    "Coût moyen : trop hautBaisser de 3 M€ le coût de 18 cartesIgnorer",
+    "Coût moyen des cartes Animal : trop hautBaisser de 21 M€ le coût de 1 carteIgnorer",
+    "Coût moyen des cartes Jovien : trop basMonter de 11 M€ le coût de 1 carteIgnorer",
+    "Plante : pas assezDonner ce rôle à 5 cartes Plante (cartes qui donnent une production de plantes, des plantes ou une Forêt), ou retirer ce badge de cartes qui ne le tiennent pasIgnorer",
+    "Microbe : pas assezDonner ce rôle à 1 carte Microbe (cartes qui posent des microbes ou donnent une production de plantes), ou retirer ce badge de cartes qui ne le tiennent pasIgnorer"
    ],
-   "si": "Note de la série : 0 → 1,8 / 10"
+   "si": "Note de la série : 0 → 0 / 10"
   },
   "toutRefuser": {
    "creer": [
-    "21 cartes à créer"
+    "19 cartes à créer"
    ],
    "note": "0 / 10",
    "ouvert": true,
    "reste": [
+    "Vénus : pas assezDonner ce rôle à 2 cartes Vénus (cartes qui montent Vénus ou posent des flotteurs, des microbes ou des animaux), ou retirer ce badge de cartes qui ne le tiennent pasIgnorer",
+    "Plante : pas assezDonner ce rôle à 5 cartes Plante (cartes qui donnent une production de plantes, des plantes ou une Forêt), ou retirer ce badge de cartes qui ne le tiennent pasIgnorer",
     "Gain chaleur : tropRetirer ce gain de 3 cartesIgnorer",
+    "Microbe : pas assezDonner ce rôle à 1 carte Microbe (cartes qui posent des microbes ou donnent une production de plantes), ou retirer ce badge de cartes qui ne le tiennent pasIgnorer",
     "Valeur moyenne d’une carte : trop basRenforcer 16 cartes d’environ 6 M€Ignorer",
     "Prérequis minimum : oxygène : tropRetirer ce prérequis de 6 cartesIgnorer",
-    "Cartes à PV par badge : tropRetirer ces PV de 1 carteIgnorer",
+    "Cartes à PV par badge : tropRetirer ces PV de 2 cartesIgnorer",
     "Mixtes (2 types d’effets ou plus) : pas assezCréer 5 cartesIgnorer",
-    "Coût 0 à 9 M€ : pas assezCréer 8 cartesIgnorer",
-    "Coût moyen : trop hautBaisser de 3 M€ le coût de 15 cartesIgnorer",
+    "Coût moyen des cartes Espace : trop basMonter de 6 M€ le coût de 9 cartesIgnorer",
+    "Coût 0 à 9 M€ : pas assezCréer 9 cartesIgnorer",
+    "Ressources, cartes : pas assezCréer 6 cartesIgnorer",
+    "Coût moyen : trop hautBaisser de 3 M€ le coût de 18 cartesIgnorer",
+    "Coût moyen des cartes Animal : trop hautBaisser de 21 M€ le coût de 1 carteIgnorer",
     "Coût moyen des cartes Jovien : trop basMonter de 11 M€ le coût de 1 carteIgnorer"
    ],
-   "si": "Note de la série : 0 → 4 / 10"
+   "si": "Note de la série : 0 → 0,5 / 10"
   }
  }
 }

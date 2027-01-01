@@ -76,15 +76,25 @@
       }
       return { h: Number(E.titreVue(t).height), capH: capH };
     }
-    var best = null;
-    for (var dy = 0; dy <= 10; dy++) {
-      var p = poser(TITRE_YC_DEFAUT + dy); if (dy && TITRE_YC_DEFAUT + dy + p.capH / 2 > TITRE_BANDE.y1 - 9.5) break;
-      var note = p.h - dy * 0.05 - Math.max(0, dy - 3) * 0.6;   // jusqu'à 3 px plus bas : rien ne se voit
-      if (!best || note > best.note + 0.01) best = { note: note, y: t.y };
+    // Point 781 (1er janvier 2027) : le geste de Julien. Le titre prend la hauteur LA PLUS PROCHE DU CENTRE du bandeau où il garde sa plus
+    // grande taille : on le descend (ou on le monte) seulement si sa police y gagne vraiment (plus d'un demi-point), et jamais plus loin qu'il
+    // ne faut. Avant : 3 px de descente « gratuits », puis une pénalité par pixel (titres descendus pour rien, ou pas assez).
+    // Un titre déplacé à la main depuis le dernier rangement ne bouge plus : `_yAuto` (champ facultatif du RAW) garde la hauteur donnée ici.
+    if (t._yAuto !== undefined && Number(t.y) !== Number(t._yAuto)) return false;
+    var essais = [], y0 = t.y;
+    for (var dy = -TITRE_MONTE; dy <= TITRE_DESCEND; dy++) {
+      var p = poser(TITRE_YC_DEFAUT + dy);
+      if (dy > 0 && TITRE_YC_DEFAUT + dy + p.capH / 2 > TITRE_BANDE.y1 - 9.5) break;
+      if (dy < 0 && TITRE_YC_DEFAUT + dy - p.capH / 2 < TITRE_BANDE.y0 + 9.5) continue;
+      essais.push({ dy: dy, h: p.h, y: t.y });
     }
-    t.y = best.y;
+    if (!essais.length) { t.y = y0; return false; }
+    var hmax = Math.max.apply(null, essais.map(function (e) { return e.h; }));
+    var best = essais.filter(function (e) { return e.h >= hmax - TITRE_GAIN; }).sort(function (a, b) { return Math.abs(a.dy) - Math.abs(b.dy) || b.dy - a.dy; })[0];
+    t.y = best.y; t._yAuto = t.y;
     return true;
   };
+  var TITRE_MONTE = 4, TITRE_DESCEND = 10, TITRE_GAIN = 0.5;
 
   // ---------- Texte d'ambiance (C4) ----------
   function cordeVP(y0, y1, m) {   // bord gauche du rond des PV entre deux hauteurs (null : le rond n'est pas à cette hauteur)

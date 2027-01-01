@@ -36,6 +36,11 @@ var TMCharte = {
       '- Peu de détails en général, davantage quand la carte le demande.',
       '- Des couleurs vives et un sujet bien détaché du fond, lisible sur une petite carte imprimée. Une image figée ou terne est toujours refusée.',
       '- Les couleurs varient d’une image à l’autre : sur 4 images, 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge.',
+      // Points 777, 779 et 780 (1er janvier 2027), tirés du journal de 34 cartes officielles illustrées.
+      '- Le sujet se détache nettement du fond par la COULEUR ou par la LUMINOSITÉ : jamais un sujet verdâtre sur un fond verdâtre. L’arrière-plan est simple et peu détaillé ; il n’a pas à être sombre (un fond rougeâtre va très bien). Rien n’est ajouté pour décorer : ni planète, ni aurore, ni coucher de soleil, ni petits vaisseaux au loin.',
+      '- Les badges de la carte ne sont pas un sujet : un badge Terre ne fait pas dessiner la Terre (de même Jovien, Vénus, Espace…), sauf si le titre en parle.',
+      '- L’humour dépend de la carte, sans proportion fixe, et l’image montre toujours ce que dit le titre. Un gag réussi est un PERSONNAGE qui vit la situation (un liftier blasé, un livreur d’iceberg, un diable qui grelotte) ; un objet du quotidien mis à la place du sujet (boule de bowling, frein de vélo, moulin à poivre) est refusé. Cités, bâtiments et vaisseaux : une scène directe. Animaux et microbes : l’humour est plus libre.',
+      '- Une ambiance violette est une possibilité seulement quand la carte DÉPENSE de l’énergie ou en diminue la production : sur une image des 4 au plus, et pas à chaque carte. Jamais pour une simple production d’énergie.',
       '- Les styles varient : des styles déjà aimés, et toujours une part de surprise. Un style mal noté devient rare sans être banni. Les styles enfantins (jouets, briques, peluches, figurines, 3D ronde et brillante) ne viennent jamais d’eux-mêmes : seulement si l’auteur les demande.',
       'CONTRÔLE AVANT DE DESSINER. Écarte et remplace toute idée qui : irait aussi bien à dix autres cartes ; montre un objet sans lien évident avec le titre ou l’effet ; contient un personnage sans rôle ; serait illogique dans la vraie vie ; ne fait que redessiner les icônes.',
       'Exemples pour une carte « Économie de budget » (s’en inspirer, ne jamais les recopier). BONS : des ciseaux qui coupent le plan d’une fusée ; un feutre rouge qui barre le plan d’une base ; un chantier arrêté avec le panneau « Budget épuisé ». MAUVAIS : une montgolfière-tirelire (sans lien), un laboratoire éteint (générique), une broyeuse qui recrache de l’or (illogique).'
@@ -97,7 +102,11 @@ var TMCharte = {
   MAJ: [
     { v: 1, k: 'titre', nouveau: '- Un article au début (Le, La, Les) seulement quand le titre sonne mieux avec lui : « Le Monolithe ». Sinon, pas d’article : « Moulin à carbone », « Dunes ».' },
     { v: 1, k: 'image', ancien: 'Début de partie : sol rouge et dômes.', nouveau: 'Début de partie : Mars n’est pas encore transformée, sans verdure ni océan. Le décor varie : nuit, aube froide, coucher de soleil bleu, glace, roche sombre, intérieur d’une base, orbite. Le sol rouge est une possibilité parmi d’autres, jamais un réflexe.' },
-    { v: 1, k: 'image', nouveau: '- Les couleurs varient d’une image à l’autre : sur 4 images, 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge.' }
+    { v: 1, k: 'image', nouveau: '- Les couleurs varient d’une image à l’autre : sur 4 images, 4 couleurs dominantes différentes, et une seule au plus tire vers l’orange ou le rouge.' },
+    { v: 2, k: 'image', nouveau: '- Le sujet se détache nettement du fond par la COULEUR ou par la LUMINOSITÉ : jamais un sujet verdâtre sur un fond verdâtre. L’arrière-plan est simple et peu détaillé ; il n’a pas à être sombre (un fond rougeâtre va très bien). Rien n’est ajouté pour décorer : ni planète, ni aurore, ni coucher de soleil, ni petits vaisseaux au loin.' },
+    { v: 2, k: 'image', nouveau: '- Les badges de la carte ne sont pas un sujet : un badge Terre ne fait pas dessiner la Terre (de même Jovien, Vénus, Espace…), sauf si le titre en parle.' },
+    { v: 2, k: 'image', nouveau: '- L’humour dépend de la carte, sans proportion fixe, et l’image montre toujours ce que dit le titre. Un gag réussi est un PERSONNAGE qui vit la situation (un liftier blasé, un livreur d’iceberg, un diable qui grelotte) ; un objet du quotidien mis à la place du sujet (boule de bowling, frein de vélo, moulin à poivre) est refusé. Cités, bâtiments et vaisseaux : une scène directe. Animaux et microbes : l’humour est plus libre.' },
+    { v: 2, k: 'image', nouveau: '- Une ambiance violette est une possibilité seulement quand la carte DÉPENSE de l’énergie ou en diminue la production : sur une image des 4 au plus, et pas à chaque carte. Jamais pour une simple production d’énergie.' }
   ],
   mettreAJour: function () {
     var vu = Number(lsGet(TMCharte.LS_V)) || 0, max = TMCharte.MAJ.reduce(function (m, x) { return Math.max(m, x.v); }, 0); if (vu >= max) return;
@@ -130,6 +139,7 @@ var TMCharte = {
     var l = [];
     TMCharte.SECTIONS.forEach(function (s) { if (sections.indexOf(s[0]) < 0) return; var t = TMCharte.envoyee(s[0]); if (t) l.push('[' + s[1].toUpperCase() + ']\n' + t); });
     if (!l.length) return '';
+    if (sections.indexOf('image') >= 0 && window.TMCorrections) { var c = TMCorrections.consigne(); if (c) l.push(c); }   // point 777
     return 'CHARTE DE CRÉATION DE L’AUTEUR. Ce sont SES règles : elles passent avant tes habitudes, et seule une consigne qu’il écrit pour cette carte passe avant elles. Les exemples montrent l’esprit voulu : inspire-t’en, ne les recopie jamais.\n' + l.join('\n') + '\nFIN DE LA CHARTE.\n';
   },
   // Point 747 : le contrôle se fait dans la même demande, sans appel payant de plus. quoi : 'textes' ou 'images'.
@@ -139,6 +149,38 @@ var TMCharte = {
       : 'tout titre qui irait aussi bien à dix autres cartes, qui est une expression toute faite, une référence à expliquer ou qui oublie le décor de la carte ; et tout texte d’ambiance qui redit la carte, qui est flou ou faussement profond, ou qui contredit le sens exact du titre. ');
   }
 };
+// Point 777 (1er janvier 2027) : les CORRECTIONS D'IMAGE de l'auteur servent aux images suivantes. Quand il écrit ou dicte une correction dans
+// « Modifier l'illustration » (à droite de la carte) et que la carte est ensuite validée avec l'image corrigée, la phrase est « gardée ».
+// Dès que des corrections gardées viennent d'au moins DEUX cartes, les dernières partent avec la partie Image de la charte : l'IA applique
+// d'office celles qui se répètent, pas celles qui ne valaient que pour une carte. Liste visible et effaçable dans ⚙️ Paramètres → « Ma charte ».
+// Mémoire : ce navigateur seulement (`tm_corrections_image`), jamais le RAW. { c: carte, t: phrase, i: image obtenue, b: image de départ, g: gardée, d: date }
+var TMCorrections = {
+  LS: 'tm_corrections_image', MAX: 60, ENVOI: 12,
+  lire: function () { try { var l = JSON.parse(lsGet(TMCorrections.LS) || '[]'); return Array.isArray(l) ? l.filter(function (x) { return x && typeof x.t === 'string'; }) : []; } catch (e) { return []; } },
+  ecrire: function (l) { lsSet(TMCorrections.LS, l.length ? JSON.stringify(l.slice(-TMCorrections.MAX)) : null); document.dispatchEvent(new CustomEvent('tm-corrections')); },
+  noter: function (carte, texte, image, base) {
+    texte = String(texte || '').replace(/\s+/g, ' ').trim().slice(0, 240); if (!texte || !carte || !image) return;
+    TMCorrections.ecrire(TMCorrections.lire().concat([{ c: carte, t: texte, i: image, b: base || '', g: 0, d: Date.now() }]));
+  },
+  // La carte est validée avec l'image `image` : cette correction est gardée, et celles dont elle est la suite (correction d'une image déjà corrigée).
+  garder: function (carte, image) {
+    var l = TMCorrections.lire(), cur = image, change = false, tours = 0;
+    while (cur && tours++ < 20) { var e = l.filter(function (x) { return x.c === carte && x.i === cur; })[0]; if (!e) break; if (!e.g) { e.g = 1; change = true; } cur = e.b; }
+    if (change) TMCorrections.ecrire(l);
+  },
+  gardees: function () { return TMCorrections.lire().filter(function (x) { return x.g; }); },
+  oublier: function (d) { TMCorrections.ecrire(TMCorrections.lire().filter(function (x) { return x.d !== d; })); },
+  consigne: function () {
+    var l = TMCorrections.gardees(), cartes = {}; l.forEach(function (x) { cartes[x.c] = 1; });
+    if (Object.keys(cartes).length < 2) return '';
+    return '[CORRECTIONS DÉJÀ DEMANDÉES PAR L’AUTEUR]\nSur ses dernières images, l’auteur a demandé ces corrections, et il a gardé l’image corrigée : ' + l.slice(-TMCorrections.ENVOI).map(function (x) { return '« ' + x.t + ' »'; }).join(' ; ') +
+      '.\nQuand plusieurs disent la même chose, applique-la d’office aux nouvelles images. Une correction qui ne valait que pour sa carte (un objet précis à ajouter ou à retirer) ne se reporte pas.';
+  }
+};
+document.addEventListener('tm-carte-validee', function (e) {
+  try { var r = e.detail; if (!r || !r.json || !TMCorrections.lire().some(function (x) { return x.c === r.id && !x.g; })) return;
+    JSON.parse(r.json).forEach(function (l) { if (l && l._atlId) TMCorrections.garder(r.id, l._atlId); }); } catch (err) { console.warn('[TM]', err); }
+});
 try { TMCharte.mettreAJour(); } catch (e) {}   // points 751 et 765 : la charte modifiée par l'auteur reçoit les nouvelles règles, une seule fois
 // Point 545 : la couleur de la carte décide du genre de titre (titres, associations, avis, générateur). Règle de Julien gardée hors charte.
 var REGLE_COULEUR = 'COULEUR ET TITRE : une carte VERTE ou BLEUE reste en jeu ; son titre nomme quelque chose qui DURE : une entité, un métier, un lieu, une machine, une technologie (« Ferrailleur », « Fonderie orbitale »), jamais une action faite une seule fois (« Ferraille à vendre »). ' +

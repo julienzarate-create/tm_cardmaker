@@ -66,16 +66,17 @@ var oLoadedProject;
 function userImageLoaded() {
   if (projectLoad) {
     try {
-      var c = document.getElementById("cmcanvas");
-      var ctx = c.getContext("2d");
+      // Point 778 : le fichier est lu sur un canevas à lui, et tout de suite. Avant, il était posé sur le canevas de la carte puis
+      // relu 50 ms plus tard : le moindre dessin de la carte entre les deux (clic, carte précédente qui finit de s'afficher)
+      // effaçait le fichier, la lecture échouait sans rien dire, et la carte restée à l'écran prenait le numéro de celle-ci.
+      var c = document.createElement("canvas");
+      var ctx = c.getContext("2d", { willReadFrequently: true });
       c.width = this.width; c.height = this.height;
       ctx.drawImage(this, 0, 0);
       oLoadedProject = this;
-      setTimeout(function() {
+      (function() {
         try {
-          var c2 = document.getElementById("cmcanvas");
-          var ctx2 = c2.getContext("2d");
-          var imgData = ctx2.getImageData(0, 0, c2.width, c2.height);
+          var imgData = ctx.getImageData(0, 0, c.width, c.height);
           var tmp = "tm_cmV01";
           var p   = 0;
           var ob  = array2string(imgData.data, p, 8);
@@ -131,7 +132,7 @@ function userImageLoaded() {
           projectLoad = false;
           console.warn("Erreur de chargement projet :", err);
         }
-      }, 50);
+      })();
     } catch(e) {
       projectLoad = false;
     }

@@ -355,6 +355,7 @@
     if (id && id === avant.id && avant.im && im) etape(id, 'Illustration remplacée', null, { image: photo() }, false);
   }
 
+  function estIllustration(x) { return !!x && /^(embedded|userFile|webFile)$/.test(x.type) && !x._logo && !x._hzLogo && !x._isReference && !x._inconnu && x.alpha !== 0 && !!(x._art || x._origine || x._artIdea || x._artPrompt || x._atlId || /^illustration /.test(x.filename || '')); }
   function ideeImage(l) { return !l ? '' : l._origine ? 'Illustration d’origine' : l._artIdea || ''; }
   function origineImage(l) { return l._origine ? 'image de la carte d’origine' : l._artIdea || l._artPrompt || l._brouillon || /générée/.test(l.filename || '') ? 'proposée par le site' : 'fichier « ' + (l.filename || 'image') + ' » mis par Julien'; }
 
@@ -442,7 +443,8 @@
         if (window.TMRegles) TMRegles.observer(f, ici ? TMRegles.caracteristiques() : null);
         f.ecartsRangement = ecartsRangement(f);
         f.reglages = reglages(fond); if (p) f.propositions = p; if (a) f.avis = a;
-        var ill = cal.filter(function (x) { return x && x._art; })[0]; TMHistoire.inscrire(f, { t: ms(), type: 'validee', titre: d.titre, ambiance: d.ambiance, effet: d.effet, description: d.description, cout: d.cout, idee: ideeImage(ill) });
+        // Point 783 : une image posée depuis la colonne Écriture ou la zone à droite n'a pas le champ _art (réservé aux images déposées) : on la reconnaît aussi à son idée, à son nom ou à son origine.
+        var ill = cal.filter(estIllustration)[0]; TMHistoire.inscrire(f, { t: ms(), type: 'validee', titre: d.titre, ambiance: d.ambiance, effet: d.effet, description: d.description, cout: d.cout, idee: ideeImage(ill) || (ill ? origineImage(ill) : '') });
         var mien = TMHistoire.siens(f); if (mien) TMTon.retenir(mien);   // point 722
         var neuve = !f.fin; f.fin = ms();
         if (neuve) { var c = compteur(); c.validees++; ecrireCompteur(c); }
@@ -632,5 +634,5 @@
   }
   suivreIA();
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
-  window.TMApprentissage = { outils: { courante: courante, ms: ms, masquer: masquer, sansCle: sansCle, reduire: reduire, garderImage: garderImage, suggestions: suggestions, duree: duree }, geste: geste, ecarts: ecarts, donnees: donnees, calquesIci: calquesIci, decrire: decrire, exporter: exporter, fabriquer: fabriquer, nettoyer: nettoyer, capturer: capturer, ecartsLecture: ecartsLecture, resume: resume, toutes: function () { return ecrire().then(toutes); }, fiche: fiche, modifier: modifier, ecrire: ecrire, maj: maj, compteur: compteur };
+  window.TMApprentissage = { outils: { estIllustration: estIllustration, courante: courante, ms: ms, masquer: masquer, sansCle: sansCle, reduire: reduire, garderImage: garderImage, suggestions: suggestions, duree: duree }, geste: geste, ecarts: ecarts, donnees: donnees, calquesIci: calquesIci, decrire: decrire, exporter: exporter, fabriquer: fabriquer, nettoyer: nettoyer, capturer: capturer, ecartsLecture: ecartsLecture, resume: resume, toutes: function () { return ecrire().then(toutes); }, fiche: fiche, modifier: modifier, ecrire: ecrire, maj: maj, compteur: compteur };
 })();

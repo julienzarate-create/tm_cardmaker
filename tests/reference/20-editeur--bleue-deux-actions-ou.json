@@ -327,6 +327,8 @@
     "calque": {
      "_appliedPreset": "MC",
      "_ar": 1,
+     "_defH": 78,
+     "_defW": 78,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
@@ -335,15 +337,15 @@
       "row": "pos"
      },
      "element": "misc/megacredit",
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 239,
-     "y": 352
+     "width": 78,
+     "x": 246,
+     "y": 359
     },
     "id": "dragdropdiv15",
     "nom": "M€"
@@ -352,6 +354,8 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
+     "_defH": 120,
+     "_defW": 120,
      "_gpSrc": "oxygen",
      "_hidePresetMenu": true,
      "_sm": {
@@ -361,13 +365,13 @@
       "row": "pos"
      },
      "element": "globalparameters/oxygen",
-     "height": 141,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 141,
-     "x": 470,
-     "y": 327
+     "width": 120,
+     "x": 481,
+     "y": 338
     },
     "id": "dragdropdiv16",
     "nom": "Oxygène"

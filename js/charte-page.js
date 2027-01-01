@@ -54,6 +54,15 @@
       '<select class="as-in" id="styles-liste" aria-label="Liste">' + LISTES.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="btn btn-g" id="styles-ranger">Ranger ce style</button></div></div>';
   }
+  // Point 777 : corrections d'image gardées (TMCorrections, js/outils.js), avec une croix pour en oublier une.
+  function corrections() {
+    var l = window.TMCorrections ? TMCorrections.gardees() : [], cartes = {}; l.forEach(function (x) { cartes[x.c] = 1; });
+    return '<div class="smod-section" id="corrections-section"><div class="smod-section-title">Corrections d’image retenues</div>' +
+      '<div class="smod-label">Quand tu corriges une image dans « Modifier l’illustration » et que tu valides la carte avec l’image corrigée, le site retient ta phrase. Dès que deux cartes au moins en ont, les ' + TMCorrections.ENVOI + ' dernières partent à l’IA avec la partie Image : elle applique d’office celles qui se répètent. Une croix en oublie une.</div>' +
+      '<div class="charte-puces" id="corrections-liste">' + (l.length ? l.slice().reverse().map(function (x) { return '<span class="charte-puce">' + esc(x.t) + '<button type="button" data-correction-oublier="' + x.d + '" title="Oublier cette correction : elle ne sera plus envoyée." aria-label="Oublier cette correction">✕</button></span>'; }).join('') : '<span class="smod-label">Aucune pour le moment.</span>') + '</div>' +
+      (l.length && Object.keys(cartes).length < 2 ? '<div class="smod-label">Elles viennent toutes de la même carte : rien n’est encore envoyé.</div>' : '') + '</div>';
+  }
+  function rendreCorrections() { var s = el('corrections-section'); if (!s) return; var d = document.createElement('div'); d.innerHTML = corrections(); if (d.firstChild) s.replaceWith(d.firstChild); }
   function rendreStyles() { var s = el('styles-appris-section'); if (!s) return; var d = document.createElement('div'); d.innerHTML = styles(); if (d.firstChild) s.replaceWith(d.firstChild); }
   function remplir() {
     TMCharte.SECTIONS.forEach(function (s) { var t = el('charte-texte-' + s[0]); if (t && document.activeElement !== t) t.value = TMCharte.lire(s[0]); majEtat(s[0]); });
@@ -61,11 +70,12 @@
   function ouvrir() {
     var host = el('stab-charte'); if (!host) return;
     if (!el('charte-section')) {
-      host.innerHTML = charte() + styles();
+      host.innerHTML = charte() + corrections() + styles();
       host.addEventListener('input', function (ev) { var k = ev.target.getAttribute && ev.target.getAttribute('data-charte'); if (!k) return; TMCharte.ecrire(k, ev.target.value); majEtat(k); });
       host.addEventListener('click', function (ev) {
         var b = ev.target.closest && ev.target.closest('button'); if (!b) return;
-        var k = b.getAttribute('data-charte-origine'), o = b.getAttribute('data-style-oublier');
+        var k = b.getAttribute('data-charte-origine'), o = b.getAttribute('data-style-oublier'), co = b.getAttribute('data-correction-oublier');
+        if (co) { TMCorrections.oublier(Number(co)); rendreCorrections(); return; }
         var mic = b.getAttribute('data-charte-mic');   // point 766 : la phrase dictée s'ajoute sur une nouvelle ligne, et elle est gardée comme une frappe
         if (mic) { TMAssist.dicter(b, function (t) { var z = el('charte-texte-' + mic); if (!z) return; z.value = z.value.replace(/\s+$/, '') + (z.value.trim() ? '\n' : '') + '- ' + t.charAt(0).toUpperCase() + t.slice(1); z.dispatchEvent(new Event('input', { bubbles: true })); z.scrollTop = z.scrollHeight; }); return; }
         if (k) { TMCharte.ecrire(k, null); el('charte-texte-' + k).value = TMCharte.lire(k); majEtat(k); }
@@ -74,7 +84,7 @@
         else if (b.id === 'styles-ranger' && el('styles-choix').value) { TMPouces.rangerStyle(el('styles-choix').value, el('styles-liste').value); rendreStyles(); }
       });
       document.addEventListener('tm-styles-appris', function () { if (el('stab-charte').style.display !== 'none') rendreStyles(); });
-    } else rendreStyles();
+    } else { rendreStyles(); rendreCorrections(); }
     remplir();
   }
   window.TMChartePage = { ouvrir: ouvrir };

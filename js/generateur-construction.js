@@ -47,8 +47,22 @@ function decorate(id, t) {
 function limite(v) { var m = /max(?:imum)?\.?\s*:?\s*(\d+)/i.exec(v) || /(\d+)\s*max/i.exec(v); return m ? Number(m[1]) : 0; }
 function tokens(items) {
   var out = [], num = null, sign = '', max = 0, maxSeul = false;
-  (items || []).forEach(function (it) {
-    if (it.type === 'number') {
+  // Point 774 : le signe lu reste valable pour les icônes qui le suivent (suite = { s : signe, prod, boite }) : dans une boîte de production,
+  // toutes les icônes jusqu'au signe suivant ; ailleurs, les icônes identiques (« + chaleur chaleur chaleur » = + 3 chaleurs).
+  // Un nombre écrit APRÈS son icône (« titane 3 »), sans icône derrière lui, revient à cette icône (apres()).
+  var suite = null;
+  function apres() {
+    var p = out[out.length - 1];
+    if (num !== null && p && p.k === 'icon' && !p.explicit && p.n === 1 && !p.x) { if (num === 'X') p.x = 'X'; else if (num > 0) p.n = num; if (sign === '-' && !p.sign) p.sign = '-'; p.explicit = true; }
+  }
+  (items || []).forEach(function (it, rang) {
+    if (rang === items.length - 1 && it.type === 'number') { chiffre(it); apres(); return; }
+    if (it.type === 'number') { chiffre(it); return; }
+    jeton(it);
+  });
+  return out;
+  function chiffre(it) {
+    {
       var v = String(it.value || '').trim().replace(/^[−–]\s*/, '-');
       var li = limite(v); if (li) { max = li; if (num !== 'X') num = null; maxSeul = !/x/i.test(v.replace(/max(imum)?/ig, '')); return; }
       if (/^max(imum)?\.?$/i.test(v)) { maxSeul = true; return; }
@@ -57,9 +71,12 @@ function tokens(items) {
       else if (/x/i.test(v)) num = 'X';
       return;
     }
+  }
+  function jeton(it) {
     if (it.type === 'symbol') {
-      if (it.value === '-' || it.value === '+') { sign = it.value; return; }
-      out.push({ k: 'sym', v: it.value, prod: !!it.production, boite: it.boite || 0 }); num = null; sign = ''; max = 0; maxSeul = false; return;
+      if (it.value === '-' || it.value === '+') { if (num !== null) { apres(); num = null; } sign = it.value; suite = null; return; }
+      apres();
+      out.push({ k: 'sym', v: it.value, prod: !!it.production, boite: it.boite || 0 }); num = null; sign = ''; max = 0; maxSeul = false; suite = null; return;
     }
     if (it.type !== 'icon' || !it.icon) return;
     // Point 716 : une croix rouge lue juste après la pastille « PV −? » = la pastille est barrée.
@@ -73,18 +90,21 @@ function tokens(items) {
     }
     var v2 = String(it.value || '').trim().replace(/^[−–]\s*/, '-'), l2 = limite(v2);
     if (l2) { max = l2; maxSeul = !/x/i.test(v2.replace(/max(imum)?/ig, '')); v2 = ''; }
-    if (/^[+-]?\d+$/.test(v2)) { t.n = Math.abs(parseInt(v2, 10)) || 1; if (v2.charAt(0) === '-') { t.sign = '-'; if (t.key === 'misc/megacredit' && !t.prod) t.dedans = true; } }
+    if (/^[+-]?\d+$/.test(v2)) { t.n = Math.abs(parseInt(v2, 10)) || 1; if (v2.charAt(0) === '-') { t.sign = '-'; if (t.key === 'misc/megacredit' && !t.prod) t.dedans = true; } else if (v2.charAt(0) === '+' && !t.sign) t.sign = '+'; }
     else if (/x/i.test(v2)) t.x = 'X';
     if (t.key === 'misc/megacredit' && (v2 === '0' || num === 0)) t.x = '0';   // point 694 : pièce « 0 »
     if (num === 'X') t.x = 'X'; else if (num) t.n = num;
     if (max) { t.max = max; if (num === null) { t.x = 'X'; t.maxDit = maxSeul; } t.explicit = true; max = 0; maxSeul = false; }
     var p = out[out.length - 1];
+    // Signe hérité (point 774) : même boîte de production, ou même icône que celle d'avant.
+    if (!t.sign && suite && suite.prod === t.prod && suite.boite === t.boite && (t.prod || (p && p.k === 'icon' && p.key === t.key))) { t.sign = suite.s; t.herite = true; }
     if (num === null && !v2 && p && p.k === 'icon' && p.key === t.key && p.prod === t.prod && p.boite === t.boite && p.obg === t.obg && p.marker === t.marker && p.free === t.free && p.sign === t.sign && !p.x && !p.explicit) p.n++;
     else { if (num !== null || v2) t.explicit = true; out.push(t); }
+    suite = t.sign ? { s: t.sign, prod: t.prod, boite: t.boite } : null;
     num = null; sign = '';
-  });
-  return out;
+  }
 }
+function plusDevant(id) { var l = aLayers[id]; if (l && l.type === 'block' && l._sm && !l._sm.pos && !l._sm.neg) E().toggleSm(id, 'pos'); }
 // Ligne du corps de carte.
 // perdu(clé) (facultatif) : la carte dit « Diminuez votre production de … » pour cette ressource (point 526).
 function buildBodyRow(items, report, perdu) {
@@ -101,9 +121,14 @@ function buildBodyRow(items, report, perdu) {
         else if (t.v === 'OR') { var o = add('misc/or', lastProd || box); if (o) lastProd = o; }
         return;
       }
+      var seule = lastProd === box;
       var id = add(t.key, lastProd || box);
       if (!id) { report.push('Icône ' + t.key + ' non créée'); return; }
       var l = aLayers[id];
+      // Point 774 : un badge seul dans une boîte de production (« Main-d'œuvre robotique ») : pas de « / » ajouté devant lui.
+      if (_import && seule && t.key.indexOf('tags/') === 0 && l._sm) l._sm.seul = 1;
+      // Signe hérité de l'icône d'avant (point 774) : il cède devant le texte de la carte, qui dit ce qui est perdu (point 526).
+      if (t.herite && t.sign === '-' && _import && perdu && !perdu(t.key)) t.sign = '';
       if (l._sm && l._sm.g && t.sign === '-') { l._sm.row = 'neg'; l._sm.psg = '-'; }
       // Point 526 : une icône posée après une perte la suivait dans la ligne « − » (« −1 énergie, +3 M€ » devenait « −3 M€ »).
       else if (_import && perdu && l._sm && l._sm.g && l._sm.row === 'neg' && (t.sign === '+' || !perdu(t.key))) { l._sm.row = 'pos'; if (t.sign === '+') l._sm.psg = '+'; else delete l._sm.psg; }
@@ -124,6 +149,7 @@ function buildBodyRow(items, report, perdu) {
     var id2 = add(t.key, null);
     if (!id2) { report.push('Icône ' + t.key + ' non créée'); return; }
     if (t.sign === '-') E().toggleSm(id2, 'neg');
+    else if (t.sign === '+' && _import && !t.herite) plusDevant(id2);   // point 774 : « + » imprimé hors d'une boîte de production
     decorate(id2, t);
     lastIcon = exists(id2) ? id2 : lastIcon;
   });
@@ -140,6 +166,21 @@ function rangerDansLOrdre(suite, anchor, cote) {
     l.x = cote === 'L' ? anchor.x - 1200 + i : anchor.x + anchor.width + 1 + i;   // la rangée est triée par le bord gauche
     l.y = cy - l.height / 2; l._rowA = uidOf(anchor);
   });
+}
+// Point 772 : flèche ou deux-points de plus dans une rangée qui a déjà son signe principal. Posé sans passer par le clic de la barre
+// de gauche (qui en ferait une rangée de plus) ; `_rowA` le rattache à la rangée, `topRows()` le range avec les icônes.
+function lien2(v, anchor) {
+  var i = Catalogue.numero(v === 'arrow' ? 'misc/arrow' : 'misc/colon'); if (i < 0) return null;
+  var avant = E().quiet, before = ddcount, id = null;
+  E().quiet = true;
+  try { deselectAll(); E().zone = null; addBlock(i); } finally { E().quiet = avant; }
+  for (var n = before; n < ddcount; n++) { var k = 'dragdropdiv' + n; if (exists(k) && aLayers[k].type === 'block' && aLayers[k].iNum === i) { id = k; break; } }
+  if (!id) return null;
+  var l = aLayers[id], ar = v === 'arrow';
+  l.height = Math.round(anchor.height * (ar ? 1 : 1)); l.width = ar ? Math.round(l.height * 116 / 55) : Math.max(4, Math.round(l.height * 11 / 55));
+  l._rowA = uidOf(anchor); l._auto = false; l._top = true;
+  l.y = Math.round(anchor.y + anchor.height / 2 - l.height / 2); l.x = anchor.x + anchor.width + 1;
+  return id;
 }
 // Rangée d'action / d'effet d'une carte bleue : chaque élément va du bon côté de la flèche (ou des deux-points).
 function buildTopRow(items, anchor, report) {
@@ -165,11 +206,15 @@ function buildTopRow(items, anchor, report) {
         else if (t.v === '*') add('misc/asterisc', last);
         else if (t.v === '/') suite.push(add('misc/bar', last));
         else if (t.v === '=' && last) suite.push(add('misc/equals', last));   // point 286 : « plante : plante = 3 M€ »
+        // Point 772 : deuxième flèche ou deux-points de la rangée (« 1 M€ → microbe* : science », « → microbe OU 2 microbes → oxygène ») :
+        // un élément de la rangée, à sa place dans l'ordre imprimé (avant, il était perdu).
+        else if (t.v === 'arrow' || t.v === ':') { var l2 = lien2(t.v, anchor); if (l2) suite.push(l2); }
         return;
       }
       var id2 = add(t.key, last && sd[0] === 'L' ? last : null, last && sd[0] === 'L' ? null : zone);
       if (!id2) { report.push('Icône ' + t.key + ' non créée'); return; }
       if (t.sign === '-') E().toggleSm(id2, 'neg');
+      else if (t.sign === '+' && _import && !t.herite) plusDevant(id2);   // point 774
       decorate(id2, t);
       if (exists(id2)) { last = id2; suite.push(id2); }
     });
@@ -226,7 +271,10 @@ function buildPanelRow(items, panel, report) {
 }
 function rowKind(row) {
   var s = (row.items || []).filter(function (it) { return it.type === 'symbol'; }).map(function (it) { return it.value; });
-  return s.indexOf(':') >= 0 || s.indexOf('=') >= 0 ? 'e' : 'a';
+  // Point 772 : flèche ET deux-points dans la même rangée : le premier des deux tient la rangée (« 1 M€ → microbe* : science » = action).
+  var f = s.indexOf('arrow'), d = s.indexOf(':');
+  if (f >= 0 && d >= 0) return f < d ? 'a' : 'e';
+  return d >= 0 || s.indexOf('=') >= 0 ? 'e' : 'a';
 }
 function anchors() {
   var bt = BLUE_TOP[E().templateName()]; if (!bt) return [];
