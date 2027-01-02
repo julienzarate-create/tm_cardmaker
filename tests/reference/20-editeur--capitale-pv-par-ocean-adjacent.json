@@ -6,6 +6,7 @@
     "calque": {
      "_amb": 1,
      "_bodyF": 1,
+     "_caleTout": 1,
      "_ergoVP": true,
      "_t28": 1,
      "color": "#ffffff",
@@ -276,8 +277,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 705,
-     "y": 885
+     "x": 711,
+     "y": 883
     },
     "id": "dragdropdiv14",
     "nom": "Astérisque"

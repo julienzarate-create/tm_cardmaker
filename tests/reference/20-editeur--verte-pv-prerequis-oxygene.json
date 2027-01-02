@@ -6,6 +6,7 @@
     "calque": {
      "_amb": 1,
      "_bodyF": 1,
+     "_caleTout": 1,
      "_ergoVP": true,
      "_t28": 1,
      "color": "#ffffff",
@@ -156,6 +157,23 @@
      "_autoText": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.)",
      "_evit": -12,
      "_evitBord": -4,
+     "_flow": {
+      "key": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.)|28|4|Pagella|normal|normal|664|0",
+      "lines": [
+       {
+        "by": 835,
+        "cx": 414,
+        "t": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes."
+       },
+       {
+        "by": 867,
+        "cx": 328,
+        "t": "Placez une tuile Forêt.)"
+       }
+      ],
+      "x0": 414,
+      "y0": 835
+     },
      "color": "#000000",
      "data": "(Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.)",
      "font": "Pagella",

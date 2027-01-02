@@ -602,8 +602,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 261,
-      "y": 810
+      "x": 267,
+      "y": 807
      },
      "id": "dragdropdiv23",
      "nom": "Astérisque"
@@ -1518,8 +1518,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 261,
-      "y": 810
+      "x": 267,
+      "y": 807
      },
      "id": "dragdropdiv23",
      "nom": "Astérisque"

@@ -1,0 +1,20 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancienneCarte": 34,
+  "ancienneCarteCadre": 34,
+  "cadreChange": 36,
+  "cadreChangeEncore": 36,
+  "cadreSansTaille": 28,
+  "choisie": [
+   36,
+   36
+  ],
+  "jamaisTouchee": 28,
+  "parDefaut": [
+   28,
+   true
+  ],
+  "texteChange": 36
+ }
+}

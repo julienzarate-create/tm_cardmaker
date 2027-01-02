@@ -26,6 +26,9 @@
     "boutons": [
      "Texte de règle",
      "Mettre à jour le texte",
+     "−",
+     "+",
+     "Taille par défaut (28) (grisé)",
      "Centrer",
      "Aligné à gauche",
      "Centré",
@@ -36,7 +39,7 @@
      "+"
     ],
     "sousLesAvis": true,
-    "taille": "4 px"
+    "taille": "28 px"
    }
   },
   "deselection": "absente",
@@ -44,7 +47,7 @@
    "avant": {
     "aligne": "center",
     "hauteur": 97,
-    "largeur": 664,
+    "largeur": 628,
     "milieu": 413,
     "police": 28,
     "selection": true
@@ -52,14 +55,18 @@
    "centre": {
     "aligne": "center",
     "hauteur": 97,
-    "largeur": 664,
+    "largeur": 628,
     "milieu": 413,
     "police": 28,
     "selection": true
    },
    "vue": {
     "boutons": [
+     "Texte de règle",
      "Mettre à jour le texte",
+     "−",
+     "+",
+     "Taille par défaut (28) (grisé)",
      "Centrer",
      "Aligné à gauche",
      "Centré",
@@ -70,7 +77,7 @@
      "+"
     ],
     "sousLesAvis": true,
-    "taille": "4 px"
+    "taille": "28 px"
    }
   },
   "flavor": {
@@ -122,7 +129,7 @@
   "title": {
    "avant": {
     "aligne": "center",
-    "hauteur": 48,
+    "hauteur": 43,
     "largeur": 665,
     "milieu": 414,
     "police": 50,
@@ -130,7 +137,7 @@
    },
    "centre": {
     "aligne": "center",
-    "hauteur": 48,
+    "hauteur": 43,
     "largeur": 665,
     "milieu": 414,
     "police": 50,
@@ -138,14 +145,14 @@
    },
    "defaut": {
     "aligne": "center",
-    "hauteur": 48,
+    "hauteur": 43,
     "largeur": 665,
     "milieu": 414,
     "police": 50,
     "selection": true
    },
-   "moins2": 48,
-   "plus1": 49,
+   "moins2": 43,
+   "plus1": 44,
    "vue": {
     "boutons": [
      "−",
@@ -154,7 +161,7 @@
      "Centrer le titre"
     ],
     "sousLesAvis": true,
-    "taille": "50 px"
+    "taille": "45 pxréduit pour tenir"
    }
   }
  }

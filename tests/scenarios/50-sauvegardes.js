@@ -361,6 +361,18 @@ const CONSTRUIRE = {
       const a = TMErgo.artLayer(), t = aLayers[TMErgo.roles().title];
       if (aLayers[b]._al !== 'c' || !(aLayers[b]._deco || []).some(q => typeof q.t === 'number' && typeof q.w === 'number') || !aLayers[d]._regle || !a || a._large !== 1.43 || t._yAuto !== 221) throw new Error('réglages absents du témoin');
     });
+  },
+  // Points 801 à 812 (2 janvier 2027) : description à une taille choisie à la main (_tailleMain), texte d'effet en « Texte de règle » (_regle),
+  // carte déjà rangée d'office (_office sur le fond), titre accentué d'une carte bleue (_yAuto = 217).
+  'taille-main-regle-effet-office': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('blue_normal'); T.clic('resources/plant'); T.deselectionner(); TMErgo.applyCost(9); TMErgo.applyTitle('Pépinière'); TMErgo.placerTitre(); TMErgo.refreshTexts();
+      const r = TMErgo.roles(), d = r.description, ef = Object.keys(aLayers).filter(i => aLayers[i].type === 'text' && /^effect/.test(aLayers[i].role || ''))[0];
+      aLayers[ef].data = '(Action : Ajoutez 1 plante sur cette carte.)'; TMErgo.texteRegle(ef, true); TMErgo.poserTailleMain(d, 34); TMErgo.officeMarquer();
+      TMNum.changeSerie('S'); TMNum.changeNumero(13); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+      const t = aLayers[r.title];
+      if (aLayers[d]._tailleMain !== 34 || aLayers[d].height !== 34 || !aLayers[ef]._regle || !aLayers.dragdropdiv0._office || t._yAuto !== 217) throw new Error('réglages absents du témoin : ' + JSON.stringify([aLayers[d]._tailleMain, aLayers[d].height, !!aLayers[ef]._regle, aLayers.dragdropdiv0._office, t._yAuto]));
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

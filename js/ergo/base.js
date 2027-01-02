@@ -90,7 +90,11 @@ function bodyTop(tpl) { return BODY_TOP[tpl || E.templateName()] || 700; }
 var _mctx = document.createElement("canvas").getContext("2d");
 function setFont(layer) { _mctx.font = (layer.style || "normal") + " " + (layer.weight || "normal") + " " + layer.height + "px " + layer.font; }
 // Retour à la ligne exactement comme drawProject.
+function cleSerre(l) { return [l.data, l.height, l.font, l.weight, l.style, l.caps ? 1 : 0].join("|"); }
 function wrapLines(layer) {
+  // Point 805 : texte resserré d'office, puis changé sans remise en page : sa largeur d'avant revient (sinon il gagnerait une ligne).
+  var sr = layer._serre;
+  if (sr && sr.k !== cleSerre(layer)) { if (Number(layer.width) === sr.w && !layer._frame) { layer.width = sr.w0; delete layer._flow; } layer._serre = null; }
   setFont(layer);
   var fl0 = E.flowLines ? E.flowLines(layer) : null; if (fl0) return fl0.map(function (ln) { return ln.t; });
   var out = [];
@@ -164,10 +168,35 @@ E.textHasHandles = function (layer) {
   var g = layer.role || guessRole(layer);
   return !(g === "cost" || g === "title" || g === "fanmade" || g === "req" || E.isTitle(layer));
 };
+// Point 812 (2 janvier 2027) : description et texte d'effet, taille CHOISIE À LA MAIN (champ « Taille » du calque, boutons − / + de la zone de
+// droite). Champ facultatif `_tailleMain` sur le calque = cette taille : elle est gardée quand le cadre ou le texte change, jusqu'au bouton
+// « Taille par défaut ». Absent = 28 comme avant (les textes jamais touchés ne changent pas). Une taille au-dessus de 28 trouvée sur une
+// ancienne carte (le site ne l'a jamais donnée seul, hors « Texte de règle ») compte comme choisie à la main.
+E.tailleMain = function (l) {
+  if (!l || l._regle) return 0;
+  var v = Number(l._tailleMain); if (v > 0) return v;
+  var g = l.role || guessRole(l), h = Number(l.height);
+  return (g === "description" || g === "effect" || g === "effect2") && h > DESC_H ? h : 0;
+};
+E.tailleVoulue = function (l) { return E.tailleMain(l) || DESC_H; };
+E.noterTailleMain = function (l) {
+  var g = l && (l.role || guessRole(l)); if (!(g === "description" || g === "effect" || g === "effect2") || l._regle || !vertical()) return;
+  var h = Math.round(Number(l.height) * 10) / 10; if (h > 0 && h !== DESC_H) l._tailleMain = h; else delete l._tailleMain;
+};
+// Taille posée à la main (h) ou rendue au site (h vide) ; le texte est remis en page là où il est.
+E.poserTailleMain = function (id, h) {
+  var l = L(id); if (!l || l.type !== "text") return false;
+  h = Math.round(Number(h)); if (h > 0) h = Math.max(14, Math.min(60, h));
+  if (h > 0 && h !== DESC_H) l._tailleMain = h; else { delete l._tailleMain; h = DESC_H; }
+  if (!l._regle) l.height = h;
+  if (E.apresPolice) E.apresPolice(l);
+  return true;
+};
 E.setFrame = function (layer, f) {
   if (E.clampFrame) f = E.clampFrame(layer, f);
   var g = layer.role || guessRole(layer);
-  if ((g === "description" && !layer._regle) || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 27, même si l'encadré est petit (point 794 : sauf « Texte de règle »)
+  // Toujours à la taille normale, même si l'encadré est petit (point 794 : sauf « Texte de règle » ; point 812 : sauf taille choisie à la main).
+  if ((g === "description" || g === "effect" || g === "effect2") && !layer._regle) layer.height = E.tailleVoulue(layer);
   var suit = g === "flavor" && E.ligneSuit ? E.ligneSuit(layer) : undefined;   // point 283
   layer.width = f.w;
   if (layer.justify === "center") layer.x = f.x + f.w / 2; else if (layer.justify === "right") layer.x = f.x + f.w; else layer.x = f.x;

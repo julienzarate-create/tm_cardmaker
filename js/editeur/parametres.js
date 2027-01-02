@@ -65,6 +65,8 @@ function updateValue(th) {
       }
     }
     aLayers[layerName][fieldName] = newValue;
+    // Point 812 : « Taille » d'une description ou d'un texte d'effet tapée à la main : gardée quand le cadre ou le texte change.
+    if (fieldName === "height" && !reloading && aLayers[layerName].type === "text" && window.TMErgo && TMErgo.noterTailleMain) TMErgo.noterTailleMain(aLayers[layerName]);
   } else if (th.type === "checkbox") {
     aLayers[layerName][fieldName] = th.checked;
     // Persister l'état du ratio fixe par calque

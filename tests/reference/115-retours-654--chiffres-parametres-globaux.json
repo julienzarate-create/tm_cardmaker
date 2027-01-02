@@ -3,58 +3,58 @@
  "resultat": {
   "ancienne": [
    [
-    "2 50px Prototype"
+    "2 40px Prototype"
    ],
    true,
    true
   ],
   "globalparameters/oxygen": {
-   "hauteur": 96,
-   "largeur": 132,
+   "hauteur": 77,
+   "largeur": 106,
    "police": [
-    "2 50px Prototype"
+    "2 40px Prototype"
    ],
-   "taille": 80
+   "taille": 64
   },
   "globalparameters/temperature": {
-   "hauteur": 96,
-   "largeur": 65,
+   "hauteur": 77,
+   "largeur": 52,
    "police": [
-    "2 50px Prototype"
+    "2 40px Prototype"
    ],
-   "taille": 80
+   "taille": 64
   },
   "globalparameters/venus": {
-   "hauteur": 62,
-   "largeur": 145,
+   "hauteur": 50,
+   "largeur": 117,
    "police": [
-    "2 50px Prototype"
+    "2 41px Prototype"
    ],
-   "taille": 79
+   "taille": 64
   },
   "resources/TR": {
-   "hauteur": 72,
-   "largeur": 132,
+   "hauteur": 58,
+   "largeur": 106,
    "police": [
-    "2 51px Prototype"
+    "2 40px Prototype"
    ],
-   "taille": 80
+   "taille": 64
   },
   "resources/animal": {
-   "hauteur": 62,
-   "largeur": 92,
+   "hauteur": 50,
+   "largeur": 74,
    "police": [
-    "2 44px Prototype"
+    "2 35px Prototype"
    ],
-   "taille": 79
+   "taille": 64
   },
   "tiles/ocean": {
-   "hauteur": 97,
-   "largeur": 139,
+   "hauteur": 77,
+   "largeur": 110,
    "police": [
-    "2 51px Prototype"
+    "2 40px Prototype"
    ],
-   "taille": 80
+   "taille": 64
   }
  }
 }

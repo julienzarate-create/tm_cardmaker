@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "histoire": [
+   "- image « Un champignon atomique » (Photo) : essayée puis remplacée → images/001-proposee.jpg",
+   "- image « fichier « illustration déposée » mis par Julien » : gardée sur la carte validée (déposée par Julien) → images/003-image-posee.jpg"
+  ],
+  "resume": [
+   "PROPOSITIONS DU SITE SUR LES CARTES VALIDÉES (détail : histoire.txt de chaque carte)",
+   "- titres : 0 ; gardés : 0",
+   "- textes d’ambiance : 0 ; gardés : 0",
+   "- images dessinées : 1 ; gardées : 0",
+   "- cartes validées avec une image déposée par Julien (gardée) : 1"
+  ],
+  "resumeSansDepot": [
+   "PROPOSITIONS DU SITE SUR LES CARTES VALIDÉES (détail : histoire.txt de chaque carte)",
+   "- titres : 0 ; gardés : 0",
+   "- textes d’ambiance : 0 ; gardés : 0",
+   "- images dessinées : 1 ; gardées : 1"
+  ],
+  "sansDepot": [
+   "Un champignon atomique : gardée sur la carte validée"
+  ],
+  "sort": [
+   "Un champignon atomique : essayée puis remplacée → images/001-proposee.jpg",
+   "fichier « illustration déposée » mis par Julien : gardée sur la carte validée (déposée par Julien) → images/003-image-posee.jpg"
+  ]
+ }
+}

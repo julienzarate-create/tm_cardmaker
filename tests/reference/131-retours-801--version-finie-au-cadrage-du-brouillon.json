@@ -1,0 +1,38 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "deplace": {
+   "aLaMain": {
+    "dx": 6.5,
+    "dy": 22,
+    "z": 1.4311
+   },
+   "brouillon": {
+    "dx": -15,
+    "dy": -12.5,
+    "z": 1.1007
+   },
+   "estLaVersionFinie": true,
+   "faite": true,
+   "versionFinie": {
+    "dx": 6.5,
+    "dy": 22.5,
+    "z": 1.4311
+   }
+  },
+  "pasTouche": {
+   "brouillon": {
+    "dx": -15,
+    "dy": -12.5,
+    "z": 1.1007
+   },
+   "estLaVersionFinie": true,
+   "faite": true,
+   "versionFinie": {
+    "dx": -15,
+    "dy": -12.5,
+    "z": 1.1007
+   }
+  }
+ }
+}

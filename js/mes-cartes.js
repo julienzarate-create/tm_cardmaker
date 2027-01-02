@@ -340,6 +340,7 @@
         var rec = ancienne || { id: id, cree: maintenant() };
         coche(rec, json, images);
         rec.modifie = maintenant(); rec.json = json; rec.h = h; rec.images = images; rec.onglet = O.jeton;
+        if (_touchees[id] || aBouge()) rec.main = 1;   // point 806 : la carte a été modifiée dans l'éditeur (jamais retiré)
         rec.titre = t.title || (window.TMNum && TMNum.nomDonne()) || ''; rec.modele = t.template || ''; rec.serie = num.serie || ''; rec.num = typeof num.num === 'number' ? num.num : null;
         if (num.numLettre) rec.numLettre = num.numLettre; else delete rec.numLettre;   // point 709
         // Point 83 (habillage 6) : la carte est rattachée à la FICHE de sa série (identifiant), plus seulement à sa lettre :
@@ -445,13 +446,40 @@
     loadFrom(calques, false); _perdues = perdues;
     if (perdues) toast(perdues === 1 ? 'Une image n’a pas pu être retrouvée dans « Mes cartes ».' : perdues + ' images n’ont pas pu être retrouvées dans « Mes cartes ».');
   }
+  // Point 806 : une carte « jamais retouchée » = pas validée, jamais modifiée dans l'éditeur depuis ce lot (`main` sur sa fiche, posé plus bas à
+  // l'enregistrement), et sans travail noté par le journal d'apprentissage (moins de 5 secondes de gestes, carte pas finie). Une carte sans fiche
+  // dans le journal n'y a droit que si elle est née après lui (26 décembre 2026) : pour une carte plus ancienne, on ne sait pas, donc on ne
+  // touche à rien. Le journal est lu directement (il ne tourne pas partout) ; il est ouvert avec SON schéma, pour ne jamais le créer vide.
+  var JOURNAL_NE = Date.UTC(2026, 11, 25, 23), TRAVAIL_MIN = 5000;
+  function ficheJournal(id) {
+    return new Promise(function (ok) {
+      var r; try { r = indexedDB.open('tm_apprentissage', 1); } catch (e) { ok(undefined); return; }
+      r.onupgradeneeded = function () { r.result.createObjectStore('cartes', { keyPath: 'id' }); r.result.createObjectStore('images'); };
+      r.onerror = function () { ok(undefined); };
+      r.onsuccess = function () {
+        var d = r.result, f = null;
+        try { var t = d.transaction('cartes', 'readonly'), q = t.objectStore('cartes').get(id); q.onsuccess = function () { f = q.result || null; }; t.oncomplete = function () { d.close(); ok(f); }; t.onerror = t.onabort = function () { d.close(); ok(undefined); }; }
+        catch (e) { d.close(); ok(undefined); }
+      };
+    });
+  }
+  function jamaisRetouchee(rec) {
+    if (!rec || rec.valide || rec.main || rec.attente) return Promise.resolve(false);
+    return ficheJournal(rec.id).then(function (f) {
+      if (f === undefined) return false;   // journal illisible : dans le doute, on ne touche à rien
+      if (f) return !f.fin && !f.dejaValidee && !(Number(f.actif) >= TRAVAIL_MIN);
+      return Number(rec.cree) >= JOURNAL_NE;
+    });
+  }
   function ouvrirCarte(id, opts) {
     opts = opts || {};   // fiche : version à ouvrir ; fidele : aucun remplacement d'icône (js/coulisses.js, point 310)
     return (opts.fiche ? Promise.resolve(opts.fiche) : lire('cartes', id)).then(function (rec) {
       if (!rec) { toast('Cette carte n’existe plus.'); return; }
       // Points 42 et 43 (habillage 4) : carte lue par un import de plusieurs cartes, pas encore construite.
       if (rec.attente && window.TMSeries) return TMSeries.construire(id);
-      return O.prendre(id).then(function () { return opts.fiche ? rec : lire('cartes', id); }).then(function (r) { rec = r || rec; return imagesDe(rec); }).then(function (images) {
+      var office = false;
+      return O.prendre(id).then(function () { return opts.fiche ? rec : lire('cartes', id); }).then(function (r) { rec = r || rec; return opts.fiche || opts.fidele || opts.sansOffice || opts.garderCourante ? false : jamaisRetouchee(rec); })
+      .then(function (j) { office = j; return imagesDe(rec); }).then(function (images) {
         var cal = JSON.parse(rec.json);
         if (!opts.garderCourante) enregistrer();
         if (id !== courant) delete _touchees[id];
@@ -464,8 +492,20 @@
         if (window.TMSeries && !opts.fidele) TMSeries.convertirInconnues();   // point 44 bis
         // Point 793 : carte pas encore validée : titre centré dans son bandeau (jamais une carte validée, jamais un titre placé à la main).
         // Aussi pour l'enregistrement d'une série en coulisses (opts.fidele) : le fichier enregistré est celui qu'on verrait en ouvrant la carte.
-        try { if (!rec.valide && window.TMErgo && TMErgo.titreOuverture && TMErgo.titreOuverture() && typeof drawProject === 'function') drawProject(); } catch (e) { console.warn('[TM]', e); }
+        // Point 806 : première ouverture d'une carte pas validée et jamais retouchée (jamaisRetouchee) : mise en page d'office (titre, boîte de
+        // production, textes resserrés, rangées sur une ligne, « Texte de règle »). La carte telle qu'elle était est gardée juste avant dans
+        // Annuler : un seul « Annuler » la rend. Le champ `_office` du fond de carte dit que c'est fait : jamais deux fois.
+        var E2 = window.TMErgo, fait = false;
+        try {
+          if (office && E2 && E2.officeOuverture && !E2.officeFait()) {
+            E2.officeMarquer(); if (typeof saveToHistory === 'function') { saveToHistory(); _depart = undoHistory[undoIndex]; }
+            fait = E2.officeOuverture();
+            if (fait) { if (typeof drawProject === 'function') drawProject(); if (E2.placerPoigneesImage) E2.placerPoigneesImage(); toast('Carte jamais retouchée : mise en page d’office appliquée (titre, boîte de production, textes, rangées). Un seul « Annuler » (Ctrl+Z) rend la carte d’avant.'); }
+          } else if (!rec.valide && E2 && E2.titreOuverture && E2.titreOuverture() && typeof drawProject === 'function') drawProject();
+        } catch (e) { console.warn('[TM]', e); }
         if (typeof saveToHistory === 'function') { saveToHistory(); _depart = undoHistory[undoIndex]; }
+        // Point 806 : la mise en page d'office est enregistrée tout de suite (avec sa marque _office) : la carte se rouvre telle qu'on vient de la voir.
+        if (fait) { try { delete _touchees[id]; autoSaveImmediately(); delete _touchees[id]; enregistrer(true); } catch (e) { console.warn('[TM]', e); } }
       });
     });
   }
@@ -780,7 +820,7 @@
         return l.reduce(function (p, c, k) {
           return p.then(function () {
             voile('Vignettes : carte ' + (k + 1) + ' sur ' + l.length + '…');
-            return ouvrirCarte(c.id).then(function () { return new Promise(function (ok2) { setTimeout(ok2, 250); }); }).then(function () {
+            return ouvrirCarte(c.id, { sansOffice: true }).then(function () { return new Promise(function (ok2) { setTimeout(ok2, 250); }); }).then(function () {
               return lire('cartes', c.id).then(function (r) { if (!r) return; r.vignette = vignette(); r.vd = VERSION_SITE; return ecrire('cartes', r); });
             }).catch(function (e) { console.warn('[TM] vignette', e); });
           });

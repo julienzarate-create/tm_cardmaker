@@ -8,6 +8,7 @@
      "calque": {
       "_amb": 1,
       "_bodyF": 1,
+      "_caleTout": 1,
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
@@ -167,27 +168,27 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|28|4|Pagella|normal|normal|664|0",
+       "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|28|4|Pagella|normal|normal|604|0",
        "lines": [
         {
          "by": 892,
-         "cx": 317,
-         "t": "Requiert 13 % d’oxygène. Diminuez la"
+         "cx": 332,
+         "t": "Requiert 13 % d’oxygène. Diminuez"
         },
         {
          "by": 924,
-         "cx": 312,
-         "t": "production de plantes de n’importe"
+         "cx": 327,
+         "t": "la production de plantes de"
         },
         {
          "by": 956,
-         "cx": 311,
-         "t": "quel joueur de 2. 1 PV par animal sur"
+         "cx": 326,
+         "t": "n’importe quel joueur de 2. 1 PV"
         },
         {
          "by": 988,
-         "cx": 312,
-         "t": "cette carte."
+         "cx": 327,
+         "t": "par animal sur cette carte."
         }
        ],
        "x0": 414,
@@ -212,7 +213,7 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
+      "width": 604,
       "x": 414,
       "y": 885
      },

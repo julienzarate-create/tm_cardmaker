@@ -1,0 +1,150 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "annonce": "Carte jamais retouchée : mise en page d’office appliquée (titre, boîte de production, textes, rangées). Un seul « Annuler » (Ctrl+Z) rend la carte d’avant.",
+  "deuxiemeOuverture": {
+   "boite": {
+    "hauteur": 102,
+    "largeur": 196,
+    "x": 316,
+    "y": 792
+   },
+   "boiteAuDessus": true,
+   "description": {
+    "largeur": 664,
+    "lignes": [
+     {
+      "by": 929,
+      "t": "Augmentez votre production d’énergie de 2.",
+      "x": 140.15234375
+     }
+    ],
+    "regle": false,
+    "taille": 28,
+    "x": 414,
+    "y": 929
+   },
+   "office": true,
+   "titre": {
+    "taille": 50,
+    "y": 221
+   }
+  },
+  "enregistree": {
+   "marque": true,
+   "retouchee": false
+  },
+  "jamaisRetouchee": {
+   "boite": {
+    "hauteur": 102,
+    "largeur": 196,
+    "x": 316,
+    "y": 792
+   },
+   "boiteAuDessus": true,
+   "description": {
+    "largeur": 664,
+    "lignes": [
+     {
+      "by": 929,
+      "t": "Augmentez votre production d’énergie de 2.",
+      "x": 140.15234375
+     }
+    ],
+    "regle": false,
+    "taille": 28,
+    "x": 414,
+    "y": 929
+   },
+   "office": true,
+   "titre": {
+    "taille": 50,
+    "y": 221
+   }
+  },
+  "retouchee": {
+   "boite": {
+    "hauteur": 102,
+    "largeur": 196,
+    "x": 110,
+    "y": 800
+   },
+   "boiteAuDessus": true,
+   "description": {
+    "largeur": 664,
+    "lignes": [
+     {
+      "by": 940,
+      "t": "Augmentez votre production d’énergie de 2.",
+      "x": 140.15234375
+     }
+    ],
+    "regle": false,
+    "taille": 28,
+    "x": 414,
+    "y": 940
+   },
+   "office": false,
+   "titre": {
+    "taille": 50,
+    "y": 221
+   }
+  },
+  "unSeulAnnuler": {
+   "boite": {
+    "hauteur": 102,
+    "largeur": 196,
+    "x": 110,
+    "y": 800
+   },
+   "boiteAuDessus": true,
+   "description": {
+    "largeur": 664,
+    "lignes": [
+     {
+      "by": 940,
+      "t": "Augmentez votre production d’énergie de 2.",
+      "x": 140.15234375
+     }
+    ],
+    "regle": false,
+    "taille": 28,
+    "x": 414,
+    "y": 940
+   },
+   "office": true,
+   "titre": {
+    "taille": 50,
+    "y": 221
+   }
+  },
+  "validee": {
+   "boite": {
+    "hauteur": 102,
+    "largeur": 196,
+    "x": 110,
+    "y": 800
+   },
+   "boiteAuDessus": true,
+   "description": {
+    "largeur": 664,
+    "lignes": [
+     {
+      "by": 940,
+      "t": "Augmentez votre production d’énergie de 2.",
+      "x": 140.15234375
+     }
+    ],
+    "regle": false,
+    "taille": 28,
+    "x": 414,
+    "y": 940
+   },
+   "office": false,
+   "titre": {
+    "taille": 50,
+    "y": 221
+   }
+  }
+ }
+}

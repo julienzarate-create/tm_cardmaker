@@ -8,16 +8,9 @@
      "calque": {
       "_amb": 1,
       "_bodyF": 1,
+      "_caleTout": 1,
       "_ergoVP": true,
       "_hmode": 1,
-      "_imgH": {
-       "b": -76,
-       "t": 0,
-       "tpl": "green_normal"
-      },
-      "_place": 1,
-      "_placeAmb": 1,
-      "_placeN": 2,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -118,7 +111,6 @@
      "calque": {
       "_ajustCadre": true,
       "_titleH": 50,
-      "_yAuto": 221,
       "color": "#000000",
       "data": "IMPACT DE SABOTAGE DIRIGÉ",
       "font": "Prototype",
@@ -156,39 +148,32 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 536
+      "y": 612
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
     },
     {
      "calque": {
-      "_evit": 4,
+      "_evit": -12,
       "_evitBord": -4,
-      "_evitPlace": -12,
       "_flow": {
        "key": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 956,
-         "cx": 311,
+         "by": 867,
+         "cx": 328,
          "t": "Placez une tuile spéciale. Retirez"
         },
         {
-         "by": 988,
-         "cx": 312,
+         "by": 899,
+         "cx": 318,
          "t": "jusqu’à 6 M€ à n’importe quel joueur."
         }
        ],
        "x0": 414,
-       "y0": 956
+       "y0": 867
       },
-      "_frame": {
-       "dy": -3,
-       "h": 65.15999999999997,
-       "ty": -24
-      },
-      "_overflow": false,
       "color": "#000000",
       "data": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.",
       "font": "Pagella",
@@ -204,7 +189,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 949
+      "y": 867
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -221,7 +206,7 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 155,
+      "x": 160,
       "y": 1007
      },
      "id": "dragdropdiv7",
@@ -229,11 +214,6 @@
     },
     {
      "calque": {
-      "_frame": {
-       "h": 35,
-       "ty": -24
-      },
-      "_overflow": false,
       "color": "#000000",
       "data": "Personne ne pourra jamais le prouver",
       "font": "Pagella",
@@ -247,8 +227,8 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 482,
-      "x": 321,
+      "width": 487,
+      "x": 326,
       "y": 1035
      },
      "id": "dragdropdiv8",
@@ -322,9 +302,9 @@
      "calque": {
       "_appliedPreset": "Corps de carte",
       "_ar": 0.8665254237288136,
-      "_auto": false,
-      "_ax": 123,
-      "_ay": 585,
+      "_auto": true,
+      "_ax": 93,
+      "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
@@ -348,8 +328,8 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 123,
-      "y": 585
+      "x": 93,
+      "y": 679
      },
      "id": "dragdropdiv14",
      "nom": "Antenne"
@@ -358,9 +338,9 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
-      "_auto": false,
-      "_ax": 248,
-      "_ay": 607,
+      "_auto": true,
+      "_ax": 209,
+      "_ay": 701,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -381,8 +361,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 248,
-      "y": 607
+      "x": 209,
+      "y": 701
      },
      "id": "dragdropdiv15",
      "nom": "Acier"
@@ -391,9 +371,9 @@
      "calque": {
       "_appliedPreset": "Corps de carte",
       "_ar": 0.865424430641822,
-      "_auto": false,
-      "_ax": 352,
-      "_ay": 585,
+      "_auto": true,
+      "_ax": 304,
+      "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
@@ -416,8 +396,8 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 352,
-      "y": 585
+      "x": 304,
+      "y": 679
      },
      "id": "dragdropdiv16",
      "nom": "Océan"
@@ -426,9 +406,9 @@
      "calque": {
       "_appliedPreset": "MC",
       "_ar": 1,
-      "_auto": false,
-      "_ax": 489,
-      "_ay": 607,
+      "_auto": true,
+      "_ax": 432,
+      "_ay": 701,
       "_defH": 78,
       "_defW": 78,
       "_miscReqSrc": "megacredit",
@@ -450,8 +430,8 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 104,
-      "x": 489,
-      "y": 607
+      "x": 432,
+      "y": 701
      },
      "id": "dragdropdiv17",
      "nom": "M€"
@@ -460,9 +440,9 @@
      "calque": {
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
-      "_auto": false,
-      "_ax": 619,
-      "_ay": 594,
+      "_auto": true,
+      "_ax": 553,
+      "_ay": 688,
       "_defH": 104,
       "_defW": 75,
       "_hidePresetMenu": true,
@@ -484,8 +464,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 94,
-      "x": 619,
-      "y": 594
+      "x": 553,
+      "y": 688
      },
      "id": "dragdropdiv18",
      "nom": "Carte"
@@ -494,9 +474,9 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 0.9939577039274925,
-      "_auto": false,
-      "_ax": 375,
-      "_ay": 750,
+      "_auto": true,
+      "_ax": 658,
+      "_ay": 701,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -517,8 +497,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 375,
-      "y": 750
+      "x": 658,
+      "y": 701
      },
      "id": "dragdropdiv19",
      "nom": "Microbe"

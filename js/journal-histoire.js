@@ -111,11 +111,19 @@
       if (e.type === 'illustration' && e.idee) poses['image' + normal(e.idee)] = 1;
       if (e.type === 'pouce') pouces[e.genre + normal(e.texte)] = e.valeur;
     });
-    return elements(f).map(function (x) {
+    var liste = elements(f).map(function (x) {
       var k = x.genre + normal(x.texte), o = Object.assign({}, x, { sort: fin && normal(fin[x.genre]) === normal(x.texte) && x.texte ? 'gardée sur la carte validée' : poses[k] ? (fin ? 'essayée puis remplacée' : 'essayée sur la carte') : x.genre === 'image' && !x.fichier ? 'idée jamais dessinée' : fin ? 'refusée (jamais posée)' : 'pas posée' });
       if (pouces[k] && pouces[k] !== 'retiré') o.pouce = pouces[k]; return o;
     });
+    // Point 801 : l'image que Julien a déposée lui-même et qui est sur la carte validée est notée « gardée » elle aussi (sans numéro de
+    // proposition : elle ne compte ni dans les propositions du site, ni dans les chaînes de consignes).
+    if (fin && DEPOSEE.test(fin.image)) {
+      var pose = ''; (f.histoire || []).forEach(function (e) { if (e.type === 'illustration' && DEPOSEE.test(e.origine || '') && e.images) (e.images || []).forEach(function (x, k) { if (/posee/.test(x.nom)) pose = nomImage(e, k); }); });
+      liste.push({ genre: 'image', texte: fin.image, deposee: true, sort: 'gardée sur la carte validée (déposée par Julien)', fichier: pose });
+    }
+    return liste;
   }
+  var DEPOSEE = /mis par Julien/;
   // Proposition refusée → consigne → nouvelle proposition → gardée ou non.
   function chaines(f) {
     var h = f.histoire || [], b = bilan(f), out = [];
@@ -168,14 +176,15 @@
     return t.join('\r\n') + '\r\n';
   }
   function resume(l) {
-    var o = { titre: [0, 0], ambiance: [0, 0], image: [0, 0] }, vert = [], rouge = [], ch = 0, gard = 0;
+    var o = { titre: [0, 0], ambiance: [0, 0], image: [0, 0] }, vert = [], rouge = [], ch = 0, gard = 0, dep = 0;
     l.forEach(function (f) {
       var fini = !!f.fin; if (!f.histoire) return;
-      bilan(f).forEach(function (x) { if (fini && x.sort !== 'idée jamais dessinée') { o[x.genre][0]++; if (/^gardée/.test(x.sort)) o[x.genre][1]++; } if (x.pouce) (x.pouce === 'vert' ? vert : rouge).push(x.genre + ' « ' + x.texte + ' »' + (x.style ? ' (' + x.style + ')' : '')); });
+      bilan(f).forEach(function (x) { if (x.deposee) { if (fini) dep++; return; } if (fini && x.sort !== 'idée jamais dessinée') { o[x.genre][0]++; if (/^gardée/.test(x.sort)) o[x.genre][1]++; } if (x.pouce) (x.pouce === 'vert' ? vert : rouge).push(x.genre + ' « ' + x.texte + ' »' + (x.style ? ' (' + x.style + ')' : '')); });
       chaines(f).forEach(function (c) { ch++; if (c.gardee) gard++; });
     });
     var t = []; if (o.titre[0] + o.ambiance[0] + o.image[0]) t.push('', 'PROPOSITIONS DU SITE SUR LES CARTES VALIDÉES (détail : histoire.txt de chaque carte)', '- titres : ' + o.titre[0] + ' ; gardés : ' + o.titre[1], '- textes d’ambiance : ' + o.ambiance[0] + ' ; gardés : ' + o.ambiance[1], '- images dessinées : ' + o.image[0] + ' ; gardées : ' + o.image[1]);
     function uniques(x) { return x.filter(function (y, i) { return x.indexOf(y) === i; }); }
+    if (dep) { if (!t.length) t.push('', 'PROPOSITIONS DU SITE SUR LES CARTES VALIDÉES (détail : histoire.txt de chaque carte)'); t.push('- cartes validées avec une image déposée par Julien (gardée) : ' + dep); }
     if (ch) t.push('- propositions refaites après une consigne : ' + ch + ' ; gardées : ' + gard);
     [['POUCES VERTS', vert], ['POUCES ROUGES', rouge]].forEach(function (x) { var u = uniques(x[1]); if (u.length) t.push('', x[0]); u.forEach(function (y) { t.push('- ' + y); }); });
     return t;
