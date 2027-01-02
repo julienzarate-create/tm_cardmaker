@@ -1,0 +1,193 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "codes": [
+   [
+    "V2",
+    70,
+    "V2-070",
+    "CARTE_V2-070_CatapulteTerrestre",
+    "RAW_V2-070_CatapulteTerrestre"
+   ],
+   [
+    "V2",
+    7,
+    "V2-007",
+    "CARTE_V2-007_CatapulteTerrestre",
+    "RAW_V2-007_CatapulteTerrestre"
+   ],
+   [
+    "B",
+    7,
+    "B07",
+    "CARTE_B07_CatapulteTerrestre",
+    "RAW_B07_CatapulteTerrestre"
+   ],
+   [
+    "Souscroute",
+    1,
+    "Souscroute001",
+    "CARTE_Souscroute001_CatapulteTerrestre",
+    "RAW_Souscroute001_CatapulteTerrestre"
+   ],
+   [
+    "",
+    12,
+    "012",
+    "CARTE_012_CatapulteTerrestre",
+    "RAW_012_CatapulteTerrestre"
+   ],
+   [
+    "OF",
+    70,
+    "OF070",
+    "CARTE_OF070_CatapulteTerrestre",
+    "RAW_OF070_CatapulteTerrestre"
+   ],
+   [
+    "S3B",
+    5,
+    "S3B005",
+    "CARTE_S3B005_CatapulteTerrestre",
+    "RAW_S3B005_CatapulteTerrestre"
+   ],
+   [
+    "V2",
+    null,
+    "",
+    "CARTE_CatapulteTerrestre",
+    "RAW_CatapulteTerrestre"
+   ]
+  ],
+  "depuisLeNom": [
+   "V2",
+   70,
+   "RAW_V2-070_CatapulteTerrestre"
+  ],
+  "editeur": {
+   "case": "070",
+   "image": "CARTE_V2-070_CatapulteTerrestre.png",
+   "raw": "RAW_V2-070_CatapulteTerrestre.png"
+  },
+  "lus": [
+   [
+    "CARTE_V2-070_CatapulteTerrestre.png",
+    {
+     "num": 70,
+     "serie": "V2"
+    }
+   ],
+   [
+    "RAW_V2-070_CatapulteTerrestre.png",
+    {
+     "num": 70,
+     "serie": "V2"
+    }
+   ],
+   [
+    "RAW_V2-070_X (1).png",
+    {
+     "num": 70,
+     "serie": "V2"
+    }
+   ],
+   [
+    "CARTE_V2070_Ancien.png",
+    {
+     "num": 2070,
+     "serie": "V"
+    }
+   ],
+   [
+    "CARTE_B07_X.png",
+    {
+     "num": 7,
+     "serie": "B"
+    }
+   ],
+   [
+    "RAW_Souscroute001_X.png",
+    {
+     "num": 1,
+     "serie": "Souscroute"
+    }
+   ],
+   [
+    "CardB07_X.png",
+    {
+     "num": 7,
+     "serie": "B"
+    }
+   ],
+   [
+    "Card012_X.png",
+    {
+     "num": 12,
+     "serie": ""
+    }
+   ],
+   [
+    "CARTE_OF070_X.png",
+    {
+     "num": 70,
+     "serie": "OF"
+    }
+   ],
+   [
+    "RAW_S3-005_X.png",
+    {
+     "num": 5,
+     "serie": "S3"
+    }
+   ],
+   [
+    "C:\\cartes\\RAW_V2-070_X.png",
+    {
+     "num": 70,
+     "serie": "V2"
+    }
+   ],
+   [
+    "Vapeur.png",
+    null
+   ]
+  ],
+  "numeroDe": [
+   [
+    "CARTE_V2-070_X.png",
+    "V2",
+    70
+   ],
+   [
+    "CARTE_V2070_Ancien.png",
+    "V2",
+    70
+   ],
+   [
+    "carte V2 12.png",
+    "V2",
+    12
+   ],
+   [
+    "V2_7.png",
+    "V2",
+    7
+   ],
+   [
+    "CARTE_OF070_X.png",
+    "OF",
+    70
+   ],
+   [
+    "CARTE_B07_X.png",
+    "B",
+    7
+   ],
+   [
+    "Titre sans numéro.png",
+    "V2",
+    null
+   ]
+  ]
+ }
+}

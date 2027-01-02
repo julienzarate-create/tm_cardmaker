@@ -10,9 +10,11 @@ var B_DEFAULT = {
   prod_megacredits: [5, 'production de M€'], prod_steel: [8, 'production d’acier'], prod_titanium: [10, 'production de titane'],
   prod_plants: [10, 'production de plantes'], prod_energy: [7, 'production d’énergie'], prod_heat: [6, 'production de chaleur'],
   megacredits: [1, 'M€'], steel: [2, 'acier'], titanium: [3, 'titane'], plants: [2.375, 'plante'], energy: [1.5, 'énergie'], heat: [1, 'chaleur'],
-  card: [2, 'carte piochée'],
-  // Session 4, points 135 et 137 : pioche ciblée, mesurée sur les cartes officielles (Système d'aqueducs 2,6, Agence spatiale rachetée 2,5…).
-  card_targeted: [2.5, 'carte piochée avec un badge ou un type imposé'], card_choice: [4, 'carte piochée avec un badge au choix (Joker)'],
+  // Points 816 et 817 (Julien, 2 janvier 2027) : carte piochée 4 (2 avant : vendue 1, ou gardée 3 économisés + son bénéfice) ; carte regardée
+  // que l'on peut acheter 2 (nouvelle valeur : il reste 3 M€ à payer) ; badge ou type imposé 5 (2,5 avant) ; badge au choix 6 (4 avant) ;
+  // échange de carte 3 (1 avant : 4 reçue − 1 jetée).
+  card: [4, 'carte piochée'], card_look: [2, 'carte regardée que l’on peut acheter (Guilde des inventeurs)'],
+  card_targeted: [5, 'carte piochée avec un badge ou un type imposé'], card_choice: [6, 'carte piochée avec un badge au choix (Joker)'],
   temperature: [10, 'cran de température'], oxygen: [10, 'cran d’oxygène'], venus: [10, 'cran de Vénus'], tr: [10, 'NT'],
   ocean: [14, 'tuile Océan'], greenery: [19, 'tuile Forêt'], city: [16, 'tuile Cité'], space_city: [3, 'Cité dans l’espace'],
   special_tile: [3, 'tuile spéciale'],   // point 762 : 3 M€ (4 avant), mesuré sur Grand barrage, Générateurs de champ magnétique, Zone nucléaire
@@ -33,7 +35,7 @@ var B_DEFAULT = {
   ore: [3, 'minerai (aucune carte officielle)'], radiation: [3, 'radiation (aucune carte officielle)'], cathedral: [5, 'Cathédrale (aucune carte officielle)'],
   prelude_card: [23, 'carte Prélude jouée'], corp_card: [65, 'carte Corporation jouée (Merger : 23 + 42)'],
   colony_track: [2.75, 'cran sur toutes les pistes de colonie (Early Colonization)'], any_tile: [3, 'tuile au choix (comme une tuile spéciale)'],
-  milestone: [8, 'Objectif'], award: [20, 'Récompense'], card_swap: [1, 'échange de carte']
+  milestone: [8, 'Objectif'], award: [20, 'Récompense'], card_swap: [3, 'échange de carte']
 };
 var TAGS = ['building', 'space', 'science', 'power', 'earth', 'jovian', 'venus', 'plant', 'microbe', 'animal', 'city', 'event', 'wild', 'moon', 'mars', 'clone', 'crime'];
 var TAG_FR = { building: 'Construction', space: 'Espace', science: 'Science', power: 'Énergie', earth: 'Terre', jovian: 'Jovien', venus: 'Vénus',
@@ -241,7 +243,7 @@ function buildSystemPrompt() {
     'RÈGLES',
     '1. "items" = uniquement les effets immédiats de la carte (quand on la joue) : productions, ressources, crans de paramètres, NT, tuiles, PV fixes, ressources ajoutées sur une AUTRE carte, colonies, délégués… qty négative pour une perte (ex. -2 energy). Un effet qui retire des ressources à un adversaire ne compte pas.',
     '   EFFETS PERMANENTS À VALEUR FIXE : mets-les dans "items" (jamais dans "engine"), qty = ampleur de l’effet : titanium_value (« chaque titane vaut 1 M€ de plus » = qty 1, +2 = qty 2), steel_value (idem pour l’acier), discount_all (« vos cartes coûtent N M€ de moins » = qty N), discount_space / discount_venus / discount_earth (réduction de N M€ sur les cartes de ce badge = qty N), req_adjust (« prérequis ajustés de ±2 » = qty 1, ±4 = qty 2), sp_bonus (« gagnez 3 M€ après chaque projet standard » = qty 1). Si la carte n’a pas d’autre action ou effet, "engine" = null.',
-    '   CARTES PIOCHÉES : card = pioche normale ; card_targeted = cartes révélées jusqu’à en avoir N avec un badge ou un type imposé (« 2 cartes avec un badge Espace », « 2 cartes Événement ») ; card_choice = même chose mais le joueur choisit le badge.',
+    '   CARTES PIOCHÉES : card = pioche normale ; card_targeted = cartes révélées jusqu’à en avoir N avec un badge ou un type imposé (« 2 cartes avec un badge Espace », « 2 cartes Événement ») ; card_choice = même chose mais le joueur choisit le badge ; card_look = carte regardée (ou révélée) que le joueur peut ensuite ACHETER en payant son prix d’achat (« Regardez la première carte de la pioche : achetez-la ou défaussez-la », Guilde des inventeurs, Réseau professionnel) : ce n’est pas une pioche gratuite.',
     '   Une tuile Océan ou Forêt inclut déjà son cran de paramètre et son NT : ne les ajoute pas en plus. Les PV fixes de la carte vont dans la clé vp.',
     '   LIS AUSSI TOUS LES TEXTES de la carte (description, texte d’action ou d’effet) : un effet écrit qui n’a pas d’icône (« vous payez 1 M€ de moins… », « chaque titane vaut… », etc.) compte aussi. Ne compte jamais deux fois un effet montré à la fois en icône et en texte.',
     '   Ressource ajoutée sur une AUTRE carte : clés animal, microbe, floater (valeur du meilleur usage officiel). Pour une autre ressource ajoutée ailleurs, utilise "other".',

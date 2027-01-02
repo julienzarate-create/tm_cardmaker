@@ -1,0 +1,37 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "card": [
+   4,
+   "carte piochée"
+  ],
+  "card_choice": [
+   6,
+   "carte piochée avec un badge au choix (Joker)"
+  ],
+  "card_look": [
+   2,
+   "carte regardée que l’on peut acheter (Guilde des inventeurs)"
+  ],
+  "card_swap": [
+   3,
+   "échange de carte"
+  ],
+  "card_targeted": [
+   5,
+   "carte piochée avec un badge ou un type imposé"
+  ],
+  "megacredits": [
+   1,
+   "M€"
+  ],
+  "special_tile": [
+   3,
+   "tuile spéciale"
+  ],
+  "vp": [
+   5,
+   "PV"
+  ]
+ }
+}

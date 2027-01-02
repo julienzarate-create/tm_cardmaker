@@ -339,18 +339,18 @@
   ],
   "equilibrage": {
    "calcul": {
-    "adjusted": 11.5,
-    "big": 0,
+    "adjusted": 13.299999999999999,
+    "big": 0.05,
     "bigPerso": false,
-    "bigTier": "",
-    "cost": 9,
+    "bigTier": "b10",
+    "cost": 10,
     "count": 0,
-    "delta": -2,
-    "ecart": 2,
-    "exact": 8.5,
-    "gain": 11.5,
-    "gained": 11.5,
-    "headline": "Valeur 12 M€ · prix réel 10 M€ (7 imprimés + 3 d’achat) · écart +2 M€.",
+    "delta": -3,
+    "ecart": 3,
+    "exact": 10.299999999999999,
+    "gain": 14,
+    "gained": 13.3,
+    "headline": "Valeur 13 M€ · prix réel 10 M€ (7 imprimés + 3 d’achat) · écart +3 M€.",
     "lines": [
      {
       "adj": null,
@@ -386,7 +386,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 2,5 M€",
+      "detail": "1 × 5 M€",
       "id": "dragdropdiv13",
       "key": "card_targeted",
       "label": "1 carte avec un badge Espace",
@@ -395,18 +395,18 @@
       "nm": null,
       "qty": 1,
       "uncounted": false,
-      "unit": 2.5,
+      "unit": 5,
       "unknown": false,
-      "v": 2.5,
+      "v": 5,
       "vp": false
      }
     ],
     "loss": 0,
     "mode": "project",
-    "net": 1.5,
+    "net": 3.3000000000000007,
     "paid": 10,
     "price": 10,
-    "redBig": 0,
+    "redBig": 0.7000000000000001,
     "redReq": 0,
     "req": {
      "detail": "",
@@ -417,7 +417,7 @@
     "uncounted": [],
     "unknown": [],
     "uses": 0,
-    "value": 11.5,
+    "value": 13.299999999999999,
     "verdict": [
      "warn",
      "Un peu forte"

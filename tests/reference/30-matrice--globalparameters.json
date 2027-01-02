@@ -39,7 +39,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -8,
+      "gain": -6,
       "keys": [
        "card"
       ],
@@ -934,7 +934,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -8,
+      "gain": -6,
       "keys": [
        "card"
       ],
@@ -1831,7 +1831,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -8,
+      "gain": -6,
       "keys": [
        "card"
       ],

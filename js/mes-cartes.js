@@ -169,7 +169,7 @@
   var _vu = null;
   function resume(json) {
     var cal = JSON.parse(json), t = cal[0] && cal[0]._jz ? cal[0] : {}, f = cal.filter(function (l) { return l && l.type === 'base'; })[0] || {};
-    return { num: { serie: t.serie || '', num: typeof t.num === 'number' ? t.num : null, numLettre: t.numLettre }, _horsCompte: f._horsCompte, _nomCarte: f._nomCarte };
+    return { num: { serie: t.serie || '', num: typeof t.num === 'number' ? t.num : null, numLettre: t.numLettre, rectifiee: t.rectifiee === true ? true : undefined }, _horsCompte: f._horsCompte, _nomCarte: f._nomCarte };
   }
   function noterVu(json) { try { _vu = resume(json); } catch (e) { _vu = null; } }
   function adopter(rec) {

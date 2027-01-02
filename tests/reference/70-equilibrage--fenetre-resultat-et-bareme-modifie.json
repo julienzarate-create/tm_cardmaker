@@ -100,19 +100,23 @@
     "Récompense"
    ],
    "card": [
-    2,
+    4,
     "carte piochée"
    ],
    "card_choice": [
-    4,
+    6,
     "carte piochée avec un badge au choix (Joker)"
    ],
+   "card_look": [
+    2,
+    "carte regardée que l’on peut acheter (Guilde des inventeurs)"
+   ],
    "card_swap": [
-    1,
+    3,
     "échange de carte"
    ],
    "card_targeted": [
-    2.5,
+    5,
     "carte piochée avec un badge ou un type imposé"
    ],
    "cathedral": [

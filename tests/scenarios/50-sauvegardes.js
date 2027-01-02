@@ -373,6 +373,15 @@ const CONSTRUIRE = {
       const t = aLayers[r.title];
       if (aLayers[d]._tailleMain !== 34 || aLayers[d].height !== 34 || !aLayers[ef]._regle || !aLayers.dragdropdiv0._office || t._yAuto !== 217) throw new Error('réglages absents du témoin : ' + JSON.stringify([aLayers[d]._tailleMain, aLayers[d].height, !!aLayers[ef]._regle, aLayers.dragdropdiv0._office, t._yAuto]));
     });
+  },
+  // Points 813 à 815 (2 janvier 2027) : bouton « Carte rectifiée » allumé (rectifiee en tête), icône d'extension V2, série « V2 » numéro 70
+  // (fichier « V2-070 »), sur une carte bleue (mention plus petite et plus basse, sous la bande).
+  'carte-rectifiee-icone-v2': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('blue_normal'); T.clic('resources/steel'); T.deselectionner(); TMErgo.applyCost(23); TMErgo.applyTitle('Catapulte'); TMErgo.extPoser('25_V2'); TMErgo.refreshTexts();
+      TMNum.changeSerie('V2'); TMNum.changeNumero(70); TMNum.changeRectifiee(true); await T.attendreImages(); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+      if (TMNum.tete().rectifiee !== true || TMNum.nomFichier('RAW') !== 'RAW_V2-070_Catapulte' || !T.trouver('icons_extensions/25_V2')) throw new Error('réglages absents du témoin : ' + JSON.stringify([TMNum.tete(), TMNum.nomFichier('RAW')]));
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

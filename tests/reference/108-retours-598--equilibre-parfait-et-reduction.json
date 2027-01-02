@@ -2,23 +2,20 @@
  "erreursJs": [],
  "resultat": {
   "avant": [
-   "Équilibre parfait : 23 M€",
-   "Carte à 20-29 M€ — ",
+   "Équilibre parfait : 44 M€",
    "→ Équilibre parfait"
   ],
   "raw": {
    "adj": {
-    "b20": 7
+    "b30": 9
    }
   },
   "remise": [
-   "Équilibre parfait : 23 M€",
-   "Carte à 20-29 M€ — ",
+   "Équilibre parfait : 44 M€",
    "→ Équilibre parfait"
   ],
   "trois": [
-   "Équilibre parfait : 24 M€",
-   "Carte à 20-29 M€ — ",
+   "Équilibre parfait : 45 M€",
    "→ Équilibre parfait"
   ]
  }

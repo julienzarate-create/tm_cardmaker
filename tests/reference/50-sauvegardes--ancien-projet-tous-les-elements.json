@@ -2898,18 +2898,18 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 136.57600000000002,
+     "adjusted": 137.984,
      "big": 0.12,
      "bigPerso": false,
      "bigTier": "b30",
-     "cost": 134,
+     "cost": 135,
      "count": 0,
-     "delta": -124,
-     "ecart": 124,
-     "exact": 133.57600000000002,
-     "gain": 191.5,
-     "gained": 136.576,
-     "headline": "Valeur 137 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart +124 M€.",
+     "delta": -125,
+     "ecart": 125,
+     "exact": 134.984,
+     "gain": 193.5,
+     "gained": 137.984,
+     "headline": "Valeur 138 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart +125 M€.",
      "lines": [
       {
        "adj": null,
@@ -3281,7 +3281,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 1 M€",
+       "detail": "1 × 3 M€",
        "id": "dragdropdiv147",
        "key": "card_swap",
        "label": "1 échange",
@@ -3290,9 +3290,9 @@
        "nm": null,
        "qty": 1,
        "uncounted": false,
-       "unit": 1,
+       "unit": 3,
        "unknown": false,
-       "v": 1,
+       "v": 3,
        "vp": false
       },
       {
@@ -3394,22 +3394,22 @@
      ],
      "loss": 0,
      "mode": "project",
-     "net": 123.576,
+     "net": 124.98400000000001,
      "paid": 13,
      "price": 13,
-     "redBig": 18.624000000000002,
-     "redReq": 36.300000000000004,
+     "redBig": 18.816,
+     "redReq": 36.7,
      "req": {
       "detail": "réduction fixe",
       "rate": 0.2
      },
      "reqCost": {
-      "big": 18.624000000000002,
-      "cost": 134,
-      "eur": 36.300000000000004,
+      "big": 18.816,
+      "cost": 135,
+      "eur": 36.7,
       "rate": 0.2,
-      "value0": 191.5,
-      "value1": 155.2,
+      "value0": 193.5,
+      "value1": 156.8,
       "vp": 10
      },
      "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
@@ -3419,7 +3419,7 @@
      ],
      "unknown": [],
      "uses": 0,
-     "value": 136.57600000000002,
+     "value": 137.984,
      "verdict": [
       "bad",
       "Trop forte"

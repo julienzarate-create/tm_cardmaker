@@ -32,7 +32,10 @@ Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : 
 | 1 plante | 2,375 | une Forêt = 8 plantes = 19 |
 | 1 énergie | 1,5 | |
 | 1 chaleur | 1 | |
-| 1 carte piochée | 2 | moyenne entre garder (3) et vendre (1) |
+| 1 carte piochée | 4 | décidé par Julien le 02/01/2027, point 816 (avant : 2). Vendue 1 M€, ou gardée : 3 M€ économisés + son bénéfice |
+| 1 carte regardée avec le droit de l'acheter | 2 | point 816, conséquence de la ligne précédente : il reste 3 M€ à payer (Guilde des inventeurs, Réseau professionnel) |
+| 1 carte piochée avec un badge ou un type imposé | 5 | Julien, 02/01/2027, point 817 (avant : 2,5) |
+| 1 carte piochée avec un badge au choix | 6 | Julien, 02/01/2027, point 817 (avant : 4) |
 | 1 PV | 5 | |
 | -1 PV | -5 | |
 | Badge Science | 5 | |
@@ -63,7 +66,7 @@ Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : 
 | Flotte marchande | 3 | |
 | Objectif | 8 | |
 | Récompense | 20 | |
-| Échange de carte | 1 | |
+| Échange de carte | 3 | Julien, 02/01/2027, point 817 (avant : 1) : carte reçue 4 − carte jetée 1 |
 | Badges sans prix (Galactique, Infrastructure…) | 1 chacun | |
 | Pastilles Projets standards, Génération, croix rouge, partis Turmoil | 0 | |
 

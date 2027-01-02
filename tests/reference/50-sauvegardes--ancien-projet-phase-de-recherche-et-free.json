@@ -350,15 +350,15 @@
      "big": 0.05,
      "bigPerso": false,
      "bigTier": "b10",
-     "cost": 14,
+     "cost": 24,
      "count": 0,
-     "ecart": 4,
+     "ecart": 14,
      "gain": 8,
-     "gain1": 2.5,
+     "gain1": 5,
      "gainNeeded": 1.4210526315789473,
-     "gainUses": 10,
-     "gained": 18,
-     "headline": "Avec 4 utilisations : valeur 17 M€ · prix réel 13 M€ · écart +4 M€. Rentable au bout de 3 utilisations.",
+     "gainUses": 20,
+     "gained": 28,
+     "headline": "Avec 4 utilisations : valeur 27 M€ · prix réel 13 M€ · écart +14 M€. Rentable au bout de 2 utilisations.",
      "lines": [
       {
        "adj": null,
@@ -379,12 +379,12 @@
      ],
      "loss": 0,
      "mode": "engine",
-     "net": 4.099999999999998,
-     "netMinus": -0.6500000000000004,
-     "netPlus": 8.849999999999998,
+     "net": 13.599999999999998,
+     "netMinus": 4.099999999999998,
+     "netPlus": 23.1,
      "paid": 13,
      "price": 13,
-     "redBig": 0.9,
+     "redBig": 1.4000000000000001,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -403,9 +403,9 @@
      "usesDef": 4,
      "usesRange": false,
      "usesTest": false,
-     "value": 17.099999999999998,
-     "valueRaw": 18,
-     "variance": true,
+     "value": 26.599999999999998,
+     "valueRaw": 28,
+     "variance": false,
      "verdict": [
       "bad",
       "Trop forte"
@@ -413,7 +413,7 @@
      "vp": 0,
      "vpDef": 5,
      "vpUnit": 5,
-     "x": 3
+     "x": 2
     },
     "entree": {
      "notes": [],
@@ -422,7 +422,7 @@
       "costId": "dragdropdiv3",
       "engine": {
        "confident": true,
-       "gain": 2.5,
+       "gain": 5,
        "keys": [
         "card_targeted"
        ],
@@ -823,15 +823,15 @@
      "big": 0.05,
      "bigPerso": false,
      "bigTier": "b10",
-     "cost": 14,
+     "cost": 24,
      "count": 0,
-     "ecart": 4,
+     "ecart": 14,
      "gain": 8,
-     "gain1": 2.5,
+     "gain1": 5,
      "gainNeeded": 1.4210526315789473,
-     "gainUses": 10,
-     "gained": 18,
-     "headline": "Avec 4 utilisations : valeur 17 M€ · prix réel 13 M€ · écart +4 M€. Rentable au bout de 3 utilisations.",
+     "gainUses": 20,
+     "gained": 28,
+     "headline": "Avec 4 utilisations : valeur 27 M€ · prix réel 13 M€ · écart +14 M€. Rentable au bout de 2 utilisations.",
      "lines": [
       {
        "adj": null,
@@ -852,12 +852,12 @@
      ],
      "loss": 0,
      "mode": "engine",
-     "net": 4.099999999999998,
-     "netMinus": -0.6500000000000004,
-     "netPlus": 8.849999999999998,
+     "net": 13.599999999999998,
+     "netMinus": 4.099999999999998,
+     "netPlus": 23.1,
      "paid": 13,
      "price": 13,
-     "redBig": 0.9,
+     "redBig": 1.4000000000000001,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -876,9 +876,9 @@
      "usesDef": 4,
      "usesRange": false,
      "usesTest": false,
-     "value": 17.099999999999998,
-     "valueRaw": 18,
-     "variance": true,
+     "value": 26.599999999999998,
+     "valueRaw": 28,
+     "variance": false,
      "verdict": [
       "bad",
       "Trop forte"
@@ -886,7 +886,7 @@
      "vp": 0,
      "vpDef": 5,
      "vpUnit": 5,
-     "x": 3
+     "x": 2
     },
     "entree": {
      "notes": [],
@@ -895,7 +895,7 @@
       "costId": "dragdropdiv3",
       "engine": {
        "confident": true,
-       "gain": 2.5,
+       "gain": 5,
        "keys": [
         "card_targeted"
        ],

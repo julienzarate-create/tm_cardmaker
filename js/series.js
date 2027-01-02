@@ -89,11 +89,16 @@
 
   // ---------- Numéro repris du nom du fichier (point 42) ----------
   // « carte B12.png », « B-12 », « B012_titre » → 12 pour la série B ; CARTE_B07_… / RAW_B07_… ; sinon le dernier nombre.
-  function numeroDe(nom, lettre) {
+  function numeroDe(nom, lettre, serie) {
     var n = String(nom || '').replace(/^.*[\\\/]/, '').replace(/\.[a-z0-9]+$/i, '');
     if (lettre) {
       var m = new RegExp('(?:^|[^A-Za-z])' + lettre.replace(/[^A-Za-z0-9]/g, '') + '[\\s_-]*0*(\\d{1,4})(?!\\d)', 'i').exec(n);
       if (m) return parseInt(m[1], 10);
+    }
+    // Point 815 : série qui finit par un chiffre (« V2 ») : « V2-070 », « V2 070 », et l'ancien nom collé « V2070 » (3 chiffres) = 70.
+    if (serie && /\d$/.test(serie)) {
+      var m2 = new RegExp('(?:^|[^A-Za-z0-9])' + serie.replace(/[^A-Za-z0-9]/g, '') + '(?:[\\s_-]+0*(\\d{1,4})|(\\d{3}))(?!\\d)', 'i').exec(n);
+      if (m2) return parseInt(m2[1] || m2[2], 10);
     }
     var d = window.TMNum ? TMNum.depuisNom(nom) : null;
     if (d) return d.num;
@@ -162,7 +167,7 @@
         lot.items.forEach(function (it) { if (it.etat !== 'erreur' && !it.numGarde) it.num = ++maxNum; });
       }
       else lot.items.forEach(function (it) {
-        var n = numeroDe(it.nom, code && code.length === 1 ? code : '');
+        var n = numeroDe(it.nom, code && code.length === 1 ? code : '', code);
         if (n === null && code) n = prec + 1;
         if (opts.optimiser && !opts.numeros) n = null;   // hors série, sans numéro : la bande garde l'ordre du choix
         it.num = n; if (typeof n === 'number') prec = n;
@@ -332,7 +337,7 @@
         if (C().courante() !== id) { C().preparer(null); _ratees[id] = (_ratees[id] || 0) + 1; throw new Error('le fichier n’a pas pu être lu' + (_ratees[id] < 2 ? ' (nouvel essai dans un instant)' : '')); }
         delete _ratees[id];
         // Série et numéro repris du nom du fichier (sinon ceux du fichier du site).
-        if (window.TMNum && rec.serie && typeof rec.num === 'number') { TMNum.depuisSauvegarde({ serie: rec.serie, num: rec.num, numLettre: rec.numLettre !== undefined ? rec.numLettre : TMNum.tete().numLettre }); TMNum.reserve(); }   // point 709 : la lettre d'un RAW reste
+        if (window.TMNum && rec.serie && typeof rec.num === 'number') { TMNum.depuisSauvegarde({ serie: rec.serie, num: rec.num, numLettre: rec.numLettre !== undefined ? rec.numLettre : TMNum.tete().numLettre, rectifiee: TMNum.tete().rectifiee }); TMNum.reserve(); }   // point 709 : la lettre d'un RAW reste
         // Point 168 : « Hors série » : la carte ne garde pas la série qui était ouverte (un RAW de cette série compris).
         if (window.TMNum && rec.horsSerie && String(TMNum.etat().serie || '').toUpperCase() === String(rec.horsSerie).toUpperCase()) TMNum.quitterSerie();
         convertirInconnues();
