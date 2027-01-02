@@ -692,6 +692,7 @@ E.onSelect = function (id, layer) {
 E.afterStart = function (name) {
   E._startSeq = (E._startSeq || 0) + 1;   // une nouvelle carte : les images par défaut encore en chargement de l'ancienne sont ignorées
   var base = aLayers.dragdropdiv0; if (base) base._ergoVP = false;
+  if (E.calerTout) E.calerTout();   // point 805 : carte neuve : textes d'effet resserrés d'office
   var r = roles();
   ["description", "flavor", "effect", "title", "cost", "fanmade"].forEach(function (k) { if (r[k]) L(r[k]).role = k; });
   refreshNames();

@@ -78,10 +78,27 @@
     // La police suit la place (jamais au-dessus de la taille du calque). Le réglage général « Taille automatique du titre » le fait déjà, en
     // évitant aussi la case du coût : on ne pose l'ajustement propre au titre que s'il est coupé.
     if (!t._tailleForcee && !E.titreAuto()) t._ajustCadre = true;
-    t.y = Math.round(TITRE_CENTRE - TITRE_YC_DEFAUT + TITRE_Y_DEFAUT);
+    var y0 = Math.round(TITRE_CENTRE - TITRE_YC_DEFAUT + TITRE_Y_DEFAUT);
+    t.y = y0;
+    // Point 803 (2 janvier 2027), retouche du 793 d'après ses 59 cartes validées depuis :
+    //  - carte BLEUE dont le titre porte un accent (É, È, Ê, À…) : 4 px plus haut (8 cartes sur 8 : le bandeau bleu est plus bas sous la
+    //    languette, l'accent y paraît tassé). Cartes vertes et rouges avec accent : ses gestes sont irréguliers, elles restent à 221 ;
+    //  - titre long SANS accent que la case du coût ou un badge fait rétrécir à 221 : il descend, de TITRE_DESCEND px au plus, à la hauteur
+    //    la plus proche du centre qui lui rend la plus grande taille, et seulement si la taille y gagne (OF114 : 42,5 → 50) ;
+    //  - tous les autres : 221.
+    var accent = titreAccent(t);
+    if (accent && /^blue/.test(E.templateName() || "")) t.y = y0 - TITRE_MONTE_ACCENT;
+    else if (!accent && !t._tailleForcee) {
+      var h0 = Number(E.titreVue(t).height), best = h0, yb = y0;
+      if (h0 < Number(t.height) - 0.05) for (var dy = 1; dy <= TITRE_DESCEND; dy++) { t.y = y0 + dy; var h = Number(E.titreVue(t).height); if (h > best + 0.05) { best = h; yb = t.y; } }
+      t.y = yb;
+    }
     t._yAuto = t.y;
     return true;
   };
+  var TITRE_MONTE_ACCENT = 4, TITRE_DESCEND = 5;
+  // Une capitale du titre porte-t-elle un accent au-dessus d'elle ? (la cédille, sous la lettre, ne compte pas)
+  function titreAccent(t) { return /[\u0300-\u0326\u0328-\u036f]/.test(capsText(t, String(t.data || "")).normalize("NFD")); }
   // Point 793 : la même règle à l'ouverture d'une carte PAS ENCORE VALIDÉE (appelée par « Mes cartes » ; jamais pour une carte validée).
   // Seulement si le titre est encore à une hauteur donnée par le site : celle d'un modèle (218 ou 221) ou celle du dernier rangement
   // (`_yAuto`). Un titre placé à la main ne bouge pas. Renvoie vrai si le titre a changé de hauteur.
@@ -319,7 +336,17 @@
     if (d._evitPlace === undefined && !(Number(d._evit) >= EVIT)) { d._evitPlace = d._evit === undefined ? "" : d._evit; d._evit = EVIT; }
     delete d._flow; d.width = Math.round(R.w); d._frame = { h: R.h };
     fitFrame(d, idOf(d), { x: R.x, y: R.y, w: R.w, h: R.h });
-    return !d._overflow && (Number(d.height) === DESC_H || (!!d._regle && Number(d.height) > DESC_H)) && Number(d.lineSpace) === 4;
+    return !d._overflow && (Number(d.height) === E.tailleVoulue(d) || (!!d._regle && Number(d.height) > DESC_H)) && Number(d.lineSpace) === 4;
+  }
+  // Point 805 (2 janvier 2027) : texte centré resserré d'office : le cadre R rétrécit autour de son milieu tant que le texte garde le même
+  // nombre de lignes et tient toujours à sa taille (lignes de longueur voisine, pas de mot seul sur la dernière). Une ligne : rien à faire.
+  function affiner(d, R) {
+    ecrire(d, R);
+    if ((d.justify || "center") !== "center" || !d._flow) return R;
+    var n = lignes(d).length, cx = R.x + R.w / 2, best = R.w; if (n < 2) return R;
+    for (var w = Math.round(R.w) - 12; w >= 300; w -= 12) { if (!ecrire(d, { x: cx - w / 2, y: R.y, w: w, h: R.h }) || lignes(d).length !== n) break; best = w; }
+    var out = { x: cx - best / 2, y: R.y, w: best, h: R.h }; ecrire(d, out);
+    return out;
   }
   // Plus petite hauteur de cadre, calé en bas sur y1, où le texte tient à sa taille native.
   function hauteurTexte(d, x, w, y1, max) {
@@ -371,7 +398,7 @@
       if (dernier) { E._placeTextes = []; bons.forEach(function (e) { if (!E._placeTextes.some(function (o) { return o.n === e.n && Math.abs(o.w - e.w) < 90; })) E._placeTextes.push(e); }); }
       var best = (dernier && E._placeTextes[choixTexte]) || bons[0] || { w: 664, h: 330, txt: plat };
       t.data = best.txt;
-      ecrire(t, { x: 413 - best.w / 2, y: y0, w: best.w, h: best.h });
+      affiner(t, { x: 413 - best.w / 2, y: y0, w: best.w, h: best.h });   // point 805 (écrit le texte, puis le resserre)
       serrer(t);
       var tb = E.textBounds(t); y = tb.y + tb.h + 12;
       lignes(t).forEach(function (q) { rects.push(q); });
@@ -529,8 +556,8 @@
           if (!best || note > best.note + 3 || (note > best.note - 3 && ec < best.ec - 20)) best = { note: note, x: x, w: w, h: h, top: top, ec: ec };
         });
         if (!best) return;
-        ecrire(d, { x: best.x, y: plancher - best.h, w: best.w, h: best.h });
-        y1 = best.top - 12;
+        affiner(d, { x: best.x, y: plancher - best.h, w: best.w, h: best.h });   // point 805
+        y1 = 1e9; lignes(d).forEach(function (q) { y1 = Math.min(y1, q.y); }); y1 -= 12;
       }
       if (gs.length) {
         // Une rangée plus large que la place à côté du rond des PV se pose au-dessus de lui.
@@ -572,11 +599,15 @@
       var fait = false; gs.forEach(function (g) { g.forEach(function (id) { if (empiler(id)) fait = true; }); });
       return fait ? colonne(gs) : null;
     }
-    dessous("icônes au-dessus du texte", null, 0);
-    if (rgs.length > 1) dessous("une rangée au-dessus du texte", uneLigne, 0);
-    acote("icônes à gauche", null, 0);
-    if (rgs.length > 1) acote("une rangée à gauche", uneLigne, 0);
-    if (rgs.length) { acote("icônes en colonne", colonne, 4); acote("icônes à la verticale", vertical1, 4); }
+    // Point 804 (corrige le 796) : le corps ne porte que des boîtes de production : boîte d'une ligne = centrée au-dessus de la description,
+    // boîte de deux lignes = à gauche de la description. L'autre disposition passe après (elle reste dans les flèches ◀ ▶).
+    var toutes = rgs.reduce(function (t, g) { return t.concat(g); }, []), queBoites = !!d && toutes.length > 0 && toutes.every(function (id) { return L(id).type === "production"; });
+    var dessus = queBoites && toutes.every(function (id) { return (Number(L(id)._nLines) || 1) < 2; }), mD = queBoites && !dessus ? 1000 : 0, mC = queBoites && dessus ? 1000 : 0;
+    dessous("icônes au-dessus du texte", null, mD);
+    if (rgs.length > 1) dessous("une rangée au-dessus du texte", uneLigne, mD);
+    acote("icônes à gauche", null, mC);
+    if (rgs.length > 1) acote("une rangée à gauche", uneLigne, mC);
+    if (rgs.length) { acote("icônes en colonne", colonne, 4 + mC); acote("icônes à la verticale", vertical1, 4 + mC); }
     if (!cands.length) { remettrePhoto(ph); if (d) { d.data = data0; delete d._frame; delete d._flow; } return null; }
     cands.sort(function (a, b) { return b.note - a.note; });
     var vus = {}; cands = cands.filter(function (q) { var k = JSON.stringify([q.ph.map(function (p) { return [p.x, p.y, p.w]; }), q.d && [q.d.x, q.d.y, q.d.width]]); if (vus[k]) return false; vus[k] = 1; return true; });
@@ -765,6 +796,41 @@
         : "Place optimisée : textes et icônes à leur taille native, illustration à la bonne taille pour la forme de ton image.");
     }
     return res;
+  };
+
+  // ---------- Point 806 (2 janvier 2027) : mise en page d'office à la PREMIÈRE ouverture d'une carte jamais retouchée ----------
+  // Les règles de mise en page arrivées après la lecture d'une carte (794 « Texte de règle », 795 rangée d'effet sur une ligne, 796 corrigé par
+  // le 804 boîte de production, 803 titre, 805 textes resserrés, 810 rangée du corps sur une ligne) ne s'appliquaient qu'à l'import : une carte
+  // déjà montée (OF167 à OF208) ne les recevait jamais. Ici, la carte est rangée une fois par le moteur qui l'avait rangée : « Optimiser la
+  // place » si elle était optimisée (même disposition), sinon la mise en page native. C'est l'APPELANT (« Mes cartes », ouvrirCarte) qui décide
+  // si la carte y a droit : pas validée, jamais retouchée à la main. Champ facultatif `_office` sur le fond de carte : fait, ne se refait jamais
+  // (ni après « Annuler », qui rend la carte d'avant avec ce champ en moins : l'appelant le repose).
+  // Renvoie vrai si quelque chose a changé sur la carte.
+  function empreinte() {
+    return JSON.stringify(ids().map(function (id) { var l = L(id); return [id, l.x, l.y, l.width, l.height, l.data, l.lineSpace, l.justify, l._frame, l._regle ? 1 : 0, l.caps ? 1 : 0, l._H]; }).concat([base()._imgH || 0, E.templateName()]));
+  }
+  E.officeFait = function () { var f = base(); return !!(f && f._office); };
+  E.officeMarquer = function () { var f = base(); if (f) f._office = 1; };
+  E.officeOuverture = function () {
+    var f = base(); if (!f || Object.keys(aLayers).length < 3) return false;
+    f._office = 1;
+    if (!vertical() || magnetOff() || !BAS[famille()]) return false;
+    var av = empreinte(), silence = E._silentHarmo, muetAvant = E.quiet;
+    E._silentHarmo = true;
+    try {
+      // Carte optimisée : même disposition qu'avant ; sauf quand le corps ne porte que des boîtes de production : la règle du 804 choisit.
+      var corps = bodyIconIds().filter(function (id) { var l = L(id); return !(l._sm && l._sm.g) && !isAst(l); }), queBoites = corps.length > 0 && corps.every(function (id) { return L(id).type === "production"; });
+      if (f._place) E.optimiserPlace(true, f._placeH ? "harmonieux" : queBoites ? 0 : f._placeV);
+      else {
+        var r = roles(), d = r.description ? L(r.description) : null;
+        if (!E.texteRegleAuto() && !E.boiteEtDescription() && d && !d._frame && String(d.data || "").trim()) E.autoDescription(r.description, true);
+        E.calerTout();
+        if (BLUE_TOP[E.templateName()] && topRows().length) E.layoutTopRows();
+        E.titreOuverture();
+        followAsterisks();
+      }
+    } catch (e) { console.warn("[TM]", e); } finally { E._silentHarmo = silence; E.quiet = muetAvant; }
+    return empreinte() !== av;
   };
 
   // Point 228 : carte optimisée, flèches ◀ ▶ de la barre « Harmoniser » : les autres dispositions trouvées par l'optimisation (icônes

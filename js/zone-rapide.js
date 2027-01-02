@@ -121,8 +121,12 @@
   // Tailles : r = réglée, v = celle qu'on voit (un texte trop long est réduit pour tenir), d = par défaut.
   function tailles(t) {
     if (t.genre === 'titre') return { r: Number(t.l.height), v: Number(E.titreVue(t.l).height), d: E.titreDefaut(t.l) };
-    var h = Number(t.l.height) || AMBIANCE_H; return { r: vertical() ? h : Number(t.l._hzH0) || h, v: h, d: AMBIANCE_H };
+    var h = Number(t.l.height) || AMBIANCE_H;
+    if (tailleMain(t)) return { r: E.tailleVoulue(t.l), v: h, d: AMBIANCE_H };   // point 812
+    return { r: vertical() ? h : Number(t.l._hzH0) || h, v: h, d: AMBIANCE_H };
   }
+  // Point 812 : description et texte d'effet d'une carte projet : la taille se choisit ici aussi, et elle est gardée (`_tailleMain`).
+  function tailleMain(t) { return (t.genre === 'effet' || t.genre === 'description') && vertical() && !E.texteRegleOn(t.l); }
   function poserTaille(t, h) {
     if (t.genre === 'libre') {   // point 293 : le haut du texte ne bouge pas, son cadre s'allonge s'il le faut
       var f = E.frameRect(t.l, true); t.l.height = Math.max(8, Math.min(200, Math.round(h)));
@@ -131,6 +135,7 @@
       return;
     }
     h = Math.max(t.genre === 'titre' ? 20 : 18, Math.min(t.genre === 'titre' ? 90 : 48, Math.round(h)));
+    if (tailleMain(t)) { E.poserTailleMain(t.id, h); return; }
     t.l.height = h;
     if (t.genre === 'ambiance') { if (vertical()) E.layoutFlavor(); else { t.l._hzH0 = h; E.hzLayoutAll(); } }
   }
@@ -200,9 +205,9 @@
     }
     if (g === 'ligne') { ecrire(b, h + ligne()); return; }
     if (g === 'groupe') { ecrire(b, h + bt('centrer', 'Centrer', 'L’ensemble au milieu de la carte. Chaque élément garde sa place dans le groupe, et sa hauteur')); return; }
-    if (g === 'description' && vertical()) h += bt('regle', 'Texte de règle', 'Gros, gras, en majuscules, sans parenthèses et centré, comme sur les cartes officielles sans icône. Un nouveau clic remet la description normale', false, E.texteRegleOn(t.l), 'Texte de règle');   // point 794
+    if ((g === 'description' || g === 'effet') && vertical()) h += bt('regle', 'Texte de règle', 'Gros, gras, en majuscules, sans parenthèses et centré, comme sur les cartes officielles sans icône. Un nouveau clic remet ' + (g === 'effet' ? 'le texte d’effet normal' : 'la description normale'), false, E.texteRegleOn(t.l), 'Texte de règle');   // points 794 et 809
     if (g === 'effet' || g === 'description') h += bt('maj', 'Mettre à jour le texte', 'Réécrit seulement ce texte d’après les icônes actuelles. Rien d’autre ne change');
-    if (g === 'titre' || g === 'ambiance' || libre) {
+    if (g === 'titre' || g === 'ambiance' || libre || tailleMain(t)) {
       var n = tailles(t), reduit = n.v < n.r - 0.05, force = g === 'titre' && !!t.l._tailleForcee, bute = g === 'titre' ? n.v >= TITRE_MAX : reduit;
       h += '<div class="zr-tx-taille">' + bt('moins', '−', 'Plus petit') + '<span title="' + (force ? 'Taille forcée : le titre dépasse du bandeau' : reduit ? 'Réglé à ' + px(n.r) + ' px, réduit pour tenir sur la carte' : 'Taille du texte') + '">' + px(n.v) + ' px' + (force ? '<small>forcée (dépasse)</small>' : reduit ? '<small>réduit pour tenir</small>' : '') + '</span>' +
         bt('plus', '+', g === 'titre' ? (bute ? 'Taille maximale : ' + TITRE_MAX + ' px' : reduit ? 'Agrandir quand même : le titre dépassera du bandeau' : 'Plus grand') : reduit ? 'Le texte touche déjà les bords : raccourcis-le pour l’agrandir' : 'Plus grand', bute) + '</div>' + bt('defaut', 'Taille par défaut (' + n.d + ')', g === 'titre' ? 'Remet le titre à sa taille normale, réduite toute seule s’il dépasse du bandeau' : 'Remet le texte à sa taille normale', n.r === n.d && !force);

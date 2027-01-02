@@ -1,0 +1,78 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "blue « Elevage de betail »": {
+   "taille": 50,
+   "tailleA221": 50,
+   "vue": 50,
+   "y": 221
+  },
+  "blue « Façade »": {
+   "taille": 50,
+   "tailleA221": 50,
+   "vue": 50,
+   "y": 221
+  },
+  "blue « Élevage de bétail »": {
+   "taille": 50,
+   "tailleA221": 50,
+   "vue": 50,
+   "y": 217
+  },
+  "deplaceALaMain": 230,
+  "green « Captage d’astéroïdes azotés de la grande ceinture »": {
+   "taille": 50,
+   "tailleA221": 22.8,
+   "vue": 22.8,
+   "y": 221
+  },
+  "green « Centrale geothermique profonde »": {
+   "taille": 50,
+   "tailleA221": 34.8,
+   "vue": 34.8,
+   "y": 221
+  },
+  "green « Exploitation miniere des lunes »": {
+   "taille": 50,
+   "tailleA221": 39.2,
+   "vue": 39.2,
+   "y": 221
+  },
+  "green « Grand captage de roches de la ceinture principale »": {
+   "taille": 50,
+   "tailleA221": 23.3,
+   "vue": 23.3,
+   "y": 221
+  },
+  "green « Mine »": {
+   "taille": 50,
+   "tailleA221": 50,
+   "vue": 50,
+   "y": 221
+  },
+  "green « Satellites de cartographie »": {
+   "taille": 50,
+   "tailleA221": 42.7,
+   "vue": 43.2,
+   "y": 222
+  },
+  "green « Élevage de bétail »": {
+   "taille": 50,
+   "tailleA221": 50,
+   "vue": 50,
+   "y": 221
+  },
+  "red « Importation de gaz a effet de serre venus de loin »": {
+   "taille": 50,
+   "tailleA221": 23.6,
+   "vue": 23.6,
+   "y": 221
+  },
+  "red « Industrie lourde de Ganymede »": {
+   "taille": 50,
+   "tailleA221": 39,
+   "vue": 39,
+   "y": 221
+  }
+ }
+}

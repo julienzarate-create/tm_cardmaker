@@ -7,6 +7,7 @@
      "calque": {
       "_amb": 1,
       "_bodyF": 1,
+      "_caleTout": 1,
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
@@ -613,6 +614,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 1,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_hmode": 1,
        "_imgH": {
@@ -743,27 +745,27 @@
        "_evitBord": -4,
        "_evitPlace": -12,
        "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|664|0",
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|448|0",
         "lines": [
          {
           "by": 892,
-          "cx": 317,
-          "t": "(Augmentez la température de 1."
+          "cx": 371,
+          "t": "(Augmentez la température"
          },
          {
           "by": 924,
-          "cx": 312,
-          "t": "Placez une tuile Océan. Retirez"
+          "cx": 366,
+          "t": "de 1. Placez une tuile Océan."
          },
          {
           "by": 956,
-          "cx": 311,
-          "t": "jusqu’à 3 plantes à n’importe quel"
+          "cx": 365,
+          "t": "Retirez jusqu’à 3 plantes à"
          },
          {
           "by": 988,
-          "cx": 312,
-          "t": "joueur.)"
+          "cx": 366,
+          "t": "n’importe quel joueur.)"
          }
         ],
         "x0": 414,
@@ -788,7 +790,7 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 664,
+       "width": 448,
        "x": 414,
        "y": 885
       },
@@ -1039,6 +1041,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 1,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_hmode": 1,
        "_imgH": {
@@ -1483,6 +1486,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 1,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_hmode": 1,
        "_imgH": {
@@ -1929,6 +1933,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 1,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_hmode": 1,
        "_imgH": {
@@ -2060,27 +2065,27 @@
        "_evitBord": -4,
        "_evitPlace": -12,
        "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|664|0",
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|28|4|Pagella|normal|normal|448|0",
         "lines": [
          {
           "by": 892,
-          "cx": 317,
-          "t": "(Augmentez la température de 1."
+          "cx": 371,
+          "t": "(Augmentez la température"
          },
          {
           "by": 924,
-          "cx": 312,
-          "t": "Placez une tuile Océan. Retirez"
+          "cx": 366,
+          "t": "de 1. Placez une tuile Océan."
          },
          {
           "by": 956,
-          "cx": 311,
-          "t": "jusqu’à 3 plantes à n’importe quel"
+          "cx": 365,
+          "t": "Retirez jusqu’à 3 plantes à"
          },
          {
           "by": 988,
-          "cx": 312,
-          "t": "joueur.)"
+          "cx": 366,
+          "t": "n’importe quel joueur.)"
          }
         ],
         "x0": 414,
@@ -2105,7 +2110,7 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 664,
+       "width": 448,
        "x": 414,
        "y": 887
       },

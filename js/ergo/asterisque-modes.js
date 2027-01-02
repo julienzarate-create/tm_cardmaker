@@ -170,7 +170,10 @@ var AST_PAD = 40 / 193, AST_GLYPH_PX = 23, AST_LAYER = Math.round(AST_GLYPH_PX /
 // à côté d'une icône carrée ou ronde ; sur une tuile hexagonale, il se loge dans le coin vide en haut à droite de l'hexagone (15,5 % de la
 // hauteur de la tuile plus près, 5 % plus haut : les gestes de Julien sur OF059 et OF067). Dessin et place seulement : rien ne
 // change dans le RAW. Un astérisque libre (sans icône liée) ou posé aimant coupé ne bouge pas.
-var AST_GAP = -1, AST_UP = 4, AST_TUILE = { x: 0.155, y: 0.05 };   // le signe démarre juste à droite de l'icône, son haut un peu au-dessus d'elle
+// Point 808 (2 janvier 2027), retouche du 797 d'après les gestes de Julien sur OF133, OF134, OF140, OF142 et OF163 : le signe était trop près.
+// Icône carrée : 6 px plus à droite (4 cartes : +3 à +6) et 5 px plus haut (−1 à −11, moins net). Tuile à six côtés : 6 px plus à droite
+// aussi (OF140 +8, OF142 +6), hauteur inchangée (aucune des 6 tuiles n'a été montée) : `AST_TUILE.y` rend ce que `AST_UP` ajoute.
+var AST_GAP = 5, AST_UP = 9, AST_TUILE = { x: 0.155, y: 0.01 };   // le signe démarre un peu à droite de l'icône, son haut au-dessus d'elle
 function astCoin(t) { return !!(t && t.type === "block" && cat(t) === "tiles" && !enTriangle(t)) ? { x: Math.round((Number(t.height) || 0) * AST_TUILE.x), y: Math.round((Number(t.height) || 0) * AST_TUILE.y) } : { x: 0, y: 0 }; }
 function sizeAst(a, t) { a.width = AST_LAYER; a.height = AST_LAYER; a.lockedRatio = true; }
 function attachAsterisk(id, target, dropped, force) {
@@ -693,12 +696,24 @@ E.layoutTopRows = function () {
       if (t2._frame) { fitFrame(t2); return; }   // encadré réglé à la main : limite stricte, le texte coule dedans (point 58)
       var next = rows[i + 1], limit = stack ? bt[1] - 4 : next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
       if (orText() && next && orText().y > a.y && orText().y < next.a.y) limit = orText().y - 30;
-      t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = alignFor(t2, false); t2.width = TEXT_W; t2.x = t2.justify === "left" ? 413 - TEXT_W / 2 : t2.justify === "right" ? 413 + TEXT_W / 2 : 413; delete t2._flow;
-      if (t2._cale && E.calerTexteEffet) E.calerTexteEffet(t2);   // point 796 : texte d'effet calé à la lecture de la carte (lignes équilibrées)
+      var tm2 = E.tailleMain(t2);   // point 812 : taille choisie à la main gardée (les réductions de dernier recours partent d'elle)
+      var hT = tm2 ? Math.round(tm2 * STEPS[k][1] / DESC_H * 10) / 10 : STEPS[k][1];
+      // Point 809 : « Texte de règle » sur un texte d'action ou d'effet : la plus grande taille du style qui tient sous la rangée, sinon la taille normale.
+      var essaisT = t2._regle ? REGLE_STEPS.map(function (h) { return [h, 4]; }).concat([[hT, STEPS[k][2]]]) : [[hT, STEPS[k][2]]], b = null;
       TOP_PLACED.add(t2);
       var top = rowBottom + 8;   // point 55 (après PR 43) : un vrai espace entre les icônes et le texte d'action
-      t2.y = Math.round(top + t2.height * 0.75);
-      var b = E.textBounds(t2); t2.y = Math.round(t2.y + (top - b.y)); b = E.textBounds(t2);
+      for (var q8 = 0; q8 < essaisT.length; q8++) {
+        t2.height = essaisT[q8][0]; t2.lineSpace = essaisT[q8][1]; t2.justify = alignFor(t2, false); t2.width = TEXT_W; t2.x = t2.justify === "left" ? 413 - TEXT_W / 2 : t2.justify === "right" ? 413 + TEXT_W / 2 : 413; delete t2._flow;
+        // Points 796 et 805 : texte d'action / d'effet resserré d'office (lignes de longueur voisine, même nombre de lignes), puis centré.
+        var poserT = function () { delete t2._flow; t2.y = Math.round(top + t2.height * 0.75); b = E.textBounds(t2); t2.y = Math.round(t2.y + (top - b.y)); b = E.textBounds(t2); };
+        // Seulement sur une carte née ou rangée d'office depuis ce lot (`_caleTout` sur le fond) ou un texte calé à la lecture (`_cale`) : une carte
+        // plus ancienne, validée ou non, se rouvre telle qu'elle était.
+        if (E.calerTexteEffet && (t2._cale || (aLayers.dragdropdiv0 || {})._caleTout) && (t2.justify || "center") === "center") E.calerTexteEffet(t2, true);
+        poserT();
+        // Le texte suit le bord arrondi de la zone : si le resserrer lui coûte une ligne, il reprend toute sa largeur.
+        if (t2.width < TEXT_W) { var wS = t2.width, nS = E.lignesReelles(t2); t2.width = TEXT_W; poserT(); if (nS <= E.lignesReelles(t2)) { t2.width = wS; poserT(); } }
+        if (rows.length === 1 && !a._man ? b.y + b.h - (cy0 - q.hMax / 2) <= limit - (bt[0] + 4) : b.y + b.h <= limit) break;
+      }
       // Une seule rangée : le bloc [icônes + texte] est centré en hauteur dans la zone du haut, pour garder
       // les icônes aussi grandes que possible (point 45).
       if (rows.length === 1 && !a._man) {

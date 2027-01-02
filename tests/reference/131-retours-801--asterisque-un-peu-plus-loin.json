@@ -1,0 +1,21 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "resources/card": {
+   "ecart": -3,
+   "haut": -17
+  },
+  "resources/microbe": {
+   "ecart": -3,
+   "haut": -17
+  },
+  "tiles/greenery": {
+   "ecart": -22,
+   "haut": -18
+  },
+  "tiles/ocean": {
+   "ecart": -22,
+   "haut": -18
+  }
+ }
+}

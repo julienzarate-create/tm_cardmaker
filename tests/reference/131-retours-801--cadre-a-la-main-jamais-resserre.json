@@ -1,0 +1,17 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "aLaMain": {
+   "cadre": {
+    "dy": -45,
+    "h": 150,
+    "ty": -66
+   },
+   "lignes": 2
+  },
+  "dOffice": {
+   "largeur": 436,
+   "lignes": 2
+  }
+ }
+}

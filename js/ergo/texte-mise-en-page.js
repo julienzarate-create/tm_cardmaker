@@ -1,7 +1,17 @@
 "use strict";
 // ---------- Description : réglage automatique (point 15) ----------
 // Point 205 : le cadre garde toute la largeur disponible (plus de rétrécissement pour équilibrer les lignes).
-function balanceCentered(d) { return d; }
+// Point 805 (2 janvier 2027, remplace ce choix) : une description CENTRÉE est resserrée d'office à la largeur la plus étroite qui garde son
+// nombre de lignes (lignes équilibrées, pas de mot seul sur la dernière), comme Julien le faisait à la main sur 34 cartes. Jamais un texte
+// aligné à gauche ou à droite, jamais un cadre réglé à la main (il ne passe pas par ici).
+function balanceCentered(d) { if (d.justify === "center" && !d._frame && vertical() && !texteDAttente(d)) resserrerLignes(d, 240); return d; }
+// Texte d'exemple d'un modèle vide (« Description de la carte : ajoute des icônes ici… », « Effet : lorsque… ») : laissé tel quel.
+function texteDAttente(t) {
+  var d = String(t.data || "").replace(/^\(|\)$/g, ""), brut = String(t.data || "");
+  try {
+    return [DESC_PLACEHOLDERS, EFFECT_PLACEHOLDERS, knownTexts("description"), knownTexts("effect_action")].some(function (l) { return l.indexOf(d) >= 0 || l.indexOf(brut) >= 0; });
+  } catch (e) { return false; }
+}
 // Place la description centrée entre x0 et x1, haut du texte en « top ». Renvoie le bas du texte.
 // Point 2 (13 décembre) : alignement gauche / centré / droite choisi dans le panneau (d._align) ou lu à l'import.
 // Sans choix : texte centré sous les icônes, et aligné à gauche quand il est à côté des icônes (cartes officielles).
@@ -11,13 +21,20 @@ function putDesc(d, x0, x1, top, side) {
   var al = alignFor(d, side);
   d.justify = al; d.width = Math.max(120, Math.round(x1 - x0));
   d.x = Math.round(al === "left" ? x0 : al === "right" ? x0 + d.width : (x0 + x1) / 2);
-  balanceCentered(d);
-  d.y = Math.round(top + d.height * 0.75);
-  var b = E.textBounds(d);
-  d.y = Math.round(d.y + (top - b.y));   // le haut des lettres tombe pile sur « top »
-  b = E.textBounds(d);
+  var w0 = d.width, b;
+  function poser() {
+    delete d._flow; d.y = Math.round(top + d.height * 0.75);
+    b = E.textBounds(d);
+    d.y = Math.round(d.y + (top - b.y));   // le haut des lettres tombe pile sur « top »
+    b = E.textBounds(d);
+  }
+  balanceCentered(d); poser();
+  // Point 805 : là où le texte contourne un obstacle (rond des PV, encoche), le resserrer peut lui coûter une ligne : il reprend alors toute sa largeur.
+  if (d.width < w0) { var w1 = d.width, n1 = lignesReelles(d); d.width = w0; poser(); if (n1 <= lignesReelles(d)) { d.width = w1; poser(); } }
   return b.y + b.h;
 }
+function lignesReelles(t) { try { return E.lignesPosees(t).length; } catch (e) { return countLines(t); } }
+E.lignesReelles = lignesReelles;
 // ---------- Taille commune des icônes du corps de carte (session 2, points 2 et 3) ----------
 // Chaque icône garde sa taille de base (_defW/_defH : taille officielle, × réglage fin du bouton −/+).
 // Toutes les icônes du corps sont affichées à « base × facteur commun » : jamais de tailles qui dérivent.
@@ -33,7 +50,7 @@ function bodyIconIds() {
     return true;
   });
 }
-function bodyF() { var b = aLayers.dragdropdiv0; return b && b._bodyF ? b._bodyF : 1; }
+function bodyF() { var b = aLayers.dragdropdiv0; return (b && b._bodyF ? b._bodyF : 1) * (b && b._rangF ? b._rangF : 1); }   // `_rangF` : point 810
 function ensureDef(l) {
   if (l._defW && l._defH) return;
   if (l._natW && l._natH) { l._defW = l._natW; l._defH = l._natH; }
@@ -53,7 +70,7 @@ function sizeIcon(l, f) {
   l.x = Math.round(cx - l.width / 2); l.y = Math.round(cy - l.height / 2);
 }
 function applyBodyF(f) {
-  var b = aLayers.dragdropdiv0; if (b) b._bodyF = f;
+  var b = aLayers.dragdropdiv0; if (b) { b._bodyF = f; delete b._rangF; }
   bodyIconIds().forEach(function (id) {
     var l = L(id), wasAuto = stillAuto(l);
     sizeIcon(l, f);
@@ -240,25 +257,41 @@ E.boiteEtDescription = function () {
   var r = roles(), d = r.description ? L(r.description) : null; if (!d || d._regle || !String(d.data || "").trim()) return false;
   var ic = bodyIconIds().map(L); if (!ic.length || ic.some(function (l) { return l.type !== "production" || l._manual || l.locked; })) return false;
   ic.forEach(function (l) { l._auto = true; l._ax = l.x; l._ay = l.y; });
-  delete d._frame; delete d._flow; delete d._overflow; delete d._align; d.height = DESC_H; d.lineSpace = 4;
+  delete d._frame; delete d._flow; delete d._overflow; delete d._align; d.height = E.tailleVoulue(d); d.lineSpace = 4;
   relayoutAuto(); followAsterisks();
   return E.autoDescription(r.description, true);
 };
 // Point 796 : texte d'action / d'effet centré sur la carte, à la largeur la plus étroite qui garde le même nombre de lignes (lignes de
 // longueur voisine, loin des bords), comme Julien le règle à la main (OF070, OF071, OF073). Seulement à la lecture d'une carte.
-E.calerTexteEffet = function (t) {
+// Point 805 (2 janvier 2027) : ce calage est fait D'OFFICE à chaque rangement de la ligne du haut (appel `sansMarque` de layoutTopRows) sur
+// toute carte née depuis ce lot, lue, ou rangée d'office à sa première ouverture : champ facultatif `_caleTout` sur le fond de carte
+// (E.calerTout). Une carte plus ancienne garde ses textes d'effet tels quels (seul `_cale`, posé à la lecture, y compte).
+E.calerTout = function () { var b = aLayers.dragdropdiv0; if (b && vertical()) b._caleTout = 1; };
+E.calerTexteEffet = function (t, sansMarque) {
   if (!t || t.type !== "text" || t._frame || !vertical()) return false;
   if ((t.justify || "center") !== "center") return false;
-  t._cale = true;   // champ facultatif du RAW : le rangement de la ligne du haut (layoutTopRows) garde ce calage
+  if (!sansMarque) t._cale = true;
   t.x = 413; t.width = TEXT_W; delete t._flow;
-  var n = countLines(t), best = TEXT_W; if (n < 2) return true;
-  for (var w = TEXT_W - 12; w >= 380; w -= 12) { t.width = w; delete t._flow; if (countLines(t) !== n) break; best = w; }
-  t.width = best; delete t._flow;
+  if (!sansMarque || !texteDAttente(t)) resserrerLignes(t, 380);
   return true;
 };
+// Points 796 et 805 : la largeur la plus étroite qui garde le même nombre de lignes : les lignes ont alors des longueurs voisines, et le
+// dernier mot ne reste pas seul sur sa ligne. Le centre du texte ne bouge pas. Texte d'une ligne : rien à faire.
+function resserrerLignes(t, min) {
+  delete t._flow;
+  var w0 = Math.round(Number(t.width)), n = countLines(t), best = w0; if (n < 2 || !(w0 > min)) return false;
+  for (var w = w0 - 12; w >= min; w -= 12) { t.width = w; if (countLines(t) !== n) break; best = w; }
+  t.width = best;
+  // Si le texte change ensuite sans être remis en page, il reprend sa largeur d'avant (voir wrapLines, js/ergo/base.js). Marque le temps de la
+  // page seulement (jamais écrite dans le RAW).
+  if (best < w0) Object.defineProperty(t, "_serre", { value: { k: cleSerre(t), w: best, w0: w0 }, enumerable: false, writable: true, configurable: true });
+  return best < w0;
+}
+E.resserrerLignes = resserrerLignes;
 // Carte tout juste lue : chaque texte d'action / d'effet des lignes du haut est calé (jamais un encadré réglé à la main), puis les lignes rangées.
 E.calerTextesEffet = function () {
   if (!vertical() || magnetOff()) return false;
+  E.calerTout();
   var rows = topRows(), n = 0; if (!rows.length) return false;
   topTextFor(rows).forEach(function (t) { if (t && !t._frame && !t.locked && (t.justify || "center") === "center") { t._cale = true; n++; } });
   if (n) E.layoutTopRows();
@@ -274,11 +307,13 @@ E.texteRegle = function (id, on) {
     setCaps(d, true); d.data = sansParen(d.data); d._align = "center"; d.justify = "center"; d.height = REGLE_STEPS[0]; d.lineSpace = 4;
   } else {
     var av = d._regle; delete d._regle;
-    setCaps(d, false); d.data = E.paren(d.data); d._align = av.al; d.justify = av.al; d.height = DESC_H; d.lineSpace = 4;
+    setCaps(d, false); d.data = E.paren(d.data); d._align = av.al; d.justify = av.al; d.height = E.tailleVoulue(d); d.lineSpace = 4;
   }
   if (auto) d._autoText = d.data;
   delete d._flow;
-  if (!magnetOff()) { if (d._frame) fitFrame(d, id); else E.autoDescription(id, true); }
+  // Point 809 : le même style sur un texte d'action ou d'effet (OF110) : « Action : » reste écrit, en majuscules comme le reste.
+  var gR = d.role || guessRole(d), effet = gR === "effect" || gR === "effect2";
+  if (!magnetOff()) { if (d._frame) fitFrame(d, id); else if (effet) E.layoutTopRows(); else E.autoDescription(id, true); }
   return true;
 };
 // Carte sans aucune icône dans le corps ni rangée d'action / d'effet, avec une description écrite : le style se met d'office (import,
@@ -335,7 +370,10 @@ function fitFrame(d, id, R) {
   var done = null, wasOver = !!d._overflow;
   // Pas de mot isolé dans un coin (à côté de l'onglet FAN MADE, par exemple) : une ligne demande un tiers de la largeur.
   var minS = flowR !== R ? Math.max(110, Math.min(flowR.w * 0.34, 240)) : undefined;
-  var pas = d._regle && g === "description" ? REGLE_STEPS.map(function (h) { return [h, 4]; }).concat(FRAME_STEPS) : FRAME_STEPS;   // point 794
+  var pas = d._regle && (g === "description" || g === "effect" || g === "effect2") ? REGLE_STEPS.map(function (h) { return [h, 4]; }).concat(FRAME_STEPS) : FRAME_STEPS;   // point 794
+  // Point 812 : taille choisie à la main : elle est gardée, seul l'interligne se resserre ; si le texte ne tient pas, contour rouge.
+  var tm = g === "description" || g === "effect" || g === "effect2" ? E.tailleMain(d) : 0;
+  if (tm) pas = [4, 3, 2, 1, 0].map(function (ls) { return [tm, ls]; });
   for (var k = 0; k < pas.length && !done; k++) {
     d.height = pas[k][0]; d.lineSpace = pas[k][1];
     var res = flowIn(d, flowR, obs, flowR.y, minS, undefined, true);
@@ -347,7 +385,7 @@ function fitFrame(d, id, R) {
     }
   }
   d._overflow = !done;
-  if (!done) { d.height = 22; d.lineSpace = 0; done = flowIn(d, { x: flowR.x, y: flowR.y, w: flowR.w, h: 4000 }, obs, flowR.y, minS, undefined, true); }
+  if (!done) { d.height = tm || 22; d.lineSpace = 0; done = flowIn(d, { x: flowR.x, y: flowR.y, w: flowR.w, h: 4000 }, obs, flowR.y, minS, undefined, true); }
   applyFlow(d, done, R.x + R.w / 2, R.w);
   var tb = E.textBounds(d);
   d._frame = { h: R.h, dy: R.y - tb.y, ty: R.y - Number(d.y) };   // points 239 et 286 : écart exact, le haut du cadre ne dérive plus
@@ -405,7 +443,7 @@ E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(lay
   // Point 231 : carte optimisée, cadre rendu plus étroit à la souris : le texte passe à la ligne et le cadre s'allonge vers le bas,
   // le texte reste à 28. Seul un cadre raccourci exprès en hauteur le fait rétrécir.
   if (!R || !E.placeOptimisee || !E.placeOptimisee() || typeof resizeStartFrame === "undefined" || !resizeStartFrame || R.h < resizeStartFrame.h - 8) return;
-  for (var h = R.h; h < 330 && (layer._overflow || Number(layer.height) < DESC_H || Number(layer.lineSpace) < 4); h += 4) fitFrame(layer, null, E.clampFrame(layer, { x: R.x, y: R.y, w: R.w, h: h }));
+  for (var h = R.h; h < 330 && (layer._overflow || Number(layer.height) < E.tailleVoulue(layer) || Number(layer.lineSpace) < 4); h += 4) fitFrame(layer, null, E.clampFrame(layer, { x: R.x, y: R.y, w: R.w, h: h }));
 } };
 // Point 294 : bouton « Centrer » d'un texte : le cadre glisse au milieu de la carte, et RIEN d'autre ne change (largeur, hauteur,
 // lignes, alignement, taille). Aucun évitement des icônes n'est recalculé ici (avant, point 246 : le cadre visait la place libre, puis
@@ -473,7 +511,7 @@ E.autoDescription = function (id, silent) {
   var r = roles(); id = id || r.description;
   var d = L(id); if (!d) return false;
   if (!vertical()) { if (hzFam() && !magnetOff()) { hzLayoutAll(); return true; } return false; }
-  var z = bodyZone(), vp = z.vp, h0 = DESC_H, M = hm();
+  var z = bodyZone(), vp = z.vp, h0 = E.tailleVoulue(d), M = hm();
   // Texte automatique : version complète, et version courte sans les précisions facultatives (point 18).
   var auto = d._autoText !== undefined && d.data === d._autoText, full = auto && d._autoFull ? d._autoFull : d.data;
   var short = auto && d._autoShort && d._autoShort !== full ? d._autoShort : null;
@@ -574,12 +612,15 @@ E.autoDescription = function (id, silent) {
     // Point 796 : quand le corps ne porte que des boîtes de production, la description se met à côté de la boîte dès que la place le permet
     // (5 lignes au plus, toujours à la taille normale), comme Julien le fait à la main (OF058, OF061, OF072).
     var queBoites = icons.length === 0 && pboxes.length > 0 && pboxes.length === bodyIconIds().length;
-    function shortOK(o) { var tb = E.textBounds(d), lh = (Number(d.height) || DESC_H) + (Number(d.lineSpace) || 0); if (queBoites && Number(d.height) >= DESC_H) return tb.lines <= 5; return tb.lines <= 3 && tb.h <= Math.max(o.h + lh * 0.5, lh * 2 + d.height); }
+    function shortOK(o) { var tb = E.textBounds(d), lh = (Number(d.height) || DESC_H) + (Number(d.lineSpace) || 0); if (queBoites && Number(d.height) >= h0) return tb.lines <= 5; return tb.lines <= 3 && tb.h <= Math.max(o.h + lh * 0.5, lh * 2 + d.height); }
     // Point 303 : la place gagnée au-dessus du rond des PV ne change pas la disposition choisie : « court » se juge à gauche du rond.
     function courtAvant(x0, x1, o) { putDesc(d, x0, x1, topFor(z, x0, x1), true); return shortOK(o); }
     var S2 = function () { A2.short = true; try { return A2(); } finally { A2.short = false; } };
     var SB = function () { B.short = true; try { return B(); } finally { B.short = false; } };
-    var cands = M.above ? [TOP, A, FLOW] : M.align === "left" ? [B, A, FLOW] : M.align === "right" ? [C, A, FLOW] : M.single || M.big ? [A, A2, B, C, D] : [S2, SB, A, A2, B, C, D];
+    // Point 804 (2 janvier 2027, corrige le 796) : boîte de production d'UNE ligne = centrée au-dessus de la description (36 de ses 42 cartes) ;
+    // boîte de DEUX lignes = à gauche de la description (10 sur 12), comme au 796. Les autres dispositions restent dans les flèches ◀ ▶.
+    var boiteDessus = queBoites && pboxes.every(function (l) { return (Number(l._nLines) || 1) < 2; });
+    var cands = M.above ? [TOP, A, FLOW] : M.align === "left" ? [B, A, FLOW] : M.align === "right" ? [C, A, FLOW] : M.single || M.big ? [A, A2, B, C, D] : boiteDessus ? [A, S2, SB, A2, B, C, D] : [S2, SB, A, A2, B, C, D];
     if (allowFlow && cands.indexOf(FLOW) < 0) cands.push(FLOW);
     if (!allowFlow) cands = cands.filter(function (c0) { return c0 !== FLOW; });
     for (var i = 0; i < cands.length; i++) { if (M.above && cands[i] !== TOP) relayoutAuto(); if (cands[i]()) return true; }
@@ -587,9 +628,11 @@ E.autoDescription = function (id, silent) {
   }
   var bH = aLayers.dragdropdiv0; if (bH) delete bH._hOff;   // point 79 : recalculé à chaque mise en page
   var placed = false, steps = descSteps(M, full, short, !!d._regle);
+  // Point 812 : taille choisie à la main = la taille de départ (les réductions de dernier recours partent d'elle).
+  if (h0 !== DESC_H) steps.forEach(function (s0) { s0.h = Math.round(h0 * s0.h / DESC_H * 10) / 10; });
   for (var k = 0; k < steps.length && !placed; k++) {
     var st = steps[k];
-    if (st.f < 1 && st.h === DESC_H && st.ls === 4 && !st.flow && !icons.length && !pboxes.length) continue;
+    if (st.f < 1 && st.h === h0 && st.ls === 4 && !st.flow && !icons.length && !pboxes.length) continue;
     setTxt(st.t); delete d._flow;
     applyBodyF(st.f); relayoutAuto(); followAsterisks(); d.height = st.h; d.lineSpace = st.ls;
     placed = tryAll(!!st.flow) && layoutViable(id);

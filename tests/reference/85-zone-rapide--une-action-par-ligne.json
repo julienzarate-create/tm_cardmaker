@@ -7,6 +7,7 @@
      "calque": {
       "_amb": 1,
       "_bodyF": 1,
+      "_caleTout": 1,
       "_ergoVP": false,
       "_hmode": 1,
       "_imgH": {
@@ -86,7 +87,7 @@
      "calque": {
       "_ajustCadre": true,
       "_titleH": 50,
-      "_yAuto": 221,
+      "_yAuto": 217,
       "color": "#000000",
       "data": "BACTÉRIES ANTIOXYDANTES",
       "font": "Prototype",
@@ -102,7 +103,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 221
+      "y": 217
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -199,7 +200,7 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "(Action : Ajoutez 1 microbe sur cette carte\nou retirez 2 microbes de cette carte pour augmenter l’oxygène de 1 cran.)|28|4|Pagella|normal|normal|616|0",
+       "key": "(Action : Ajoutez 1 microbe sur cette carte\nou retirez 2 microbes de cette carte pour augmenter l’oxygène de 1 cran.)|28|4|Pagella|normal|normal|520|0",
        "lines": [
         {
          "by": 478,
@@ -239,7 +240,7 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 616,
+      "width": 520,
       "x": 413,
       "y": 478
      },

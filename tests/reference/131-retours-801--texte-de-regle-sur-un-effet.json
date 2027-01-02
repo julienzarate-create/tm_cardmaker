@@ -1,0 +1,46 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allume": {
+   "lignes": [
+    {
+     "by": 381,
+     "t": "EFFET : QUAND VOUS JOUEZ UN BADGE",
+     "x": 132.427490234375
+    },
+    {
+     "by": 420,
+     "t": "ANIMAL, AJOUTEZ 1 ANIMAL À CETTE CARTE.",
+     "x": 82.730224609375
+    }
+   ],
+   "maj": true,
+   "police": "RobotoCondensed",
+   "regle": true,
+   "taille": 35,
+   "texte": "Effet : Quand vous jouez un badge Animal, ajoutez 1 animal à cette carte."
+  },
+  "avant": {
+   "lignes": [
+    {
+     "by": 382,
+     "t": "(Effet : Quand vous jouez un badge",
+     "x": 195.330078125
+    },
+    {
+     "by": 414,
+     "t": "Animal, ajoutez 1 animal à cette carte.)",
+     "x": 172.9697265625
+    }
+   ],
+   "maj": false,
+   "police": "Pagella",
+   "regle": false,
+   "taille": 28,
+   "texte": "(Effet : Quand vous jouez un badge Animal, ajoutez 1 animal à cette carte.)"
+  },
+  "bouton": [
+   "Texte de règle"
+  ]
+ }
+}

@@ -6,6 +6,7 @@
     "calque": {
      "_amb": 1,
      "_bodyF": 1,
+     "_caleTout": 1,
      "_ergoVP": false,
      "_t28": 1,
      "color": "#ffffff",
@@ -176,7 +177,7 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 664,
+     "width": 412,
      "x": 413,
      "y": 371
     },
@@ -235,7 +236,7 @@
      "type": "block",
      "width": 9,
      "x": 369,
-     "y": 451
+     "y": 452
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -257,9 +258,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 664,
+     "width": 616,
      "x": 413,
-     "y": 545
+     "y": 546
     },
     "id": "dragdropdiv12",
     "nom": "Texte d’effet (2ᵉ)"
@@ -359,7 +360,7 @@
      "type": "block",
      "width": 84,
      "x": 268,
-     "y": 432
+     "y": 433
     },
     "id": "dragdropdiv16",
     "nom": "Jovien"
@@ -392,7 +393,7 @@
      "type": "block",
      "width": 78,
      "x": 395,
-     "y": 435
+     "y": 436
     },
     "id": "dragdropdiv17",
     "nom": "Flotteur"

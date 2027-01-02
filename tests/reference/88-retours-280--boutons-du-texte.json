@@ -5,6 +5,9 @@
    "boutons": [
     "Texte de règle",
     "Mettre à jour le texte",
+    "−",
+    "+",
+    "Taille par défaut (28)",
     "Centrer",
     "Aligné à gauche",
     "Centré",
@@ -49,7 +52,11 @@
   },
   "effect": {
    "boutons": [
+    "Texte de règle",
     "Mettre à jour le texte",
+    "−",
+    "+",
+    "Taille par défaut (28)",
     "Centrer",
     "Aligné à gauche",
     "Centré",
@@ -136,7 +143,7 @@
   },
   "groupe": {
    "deplacements": [
-    "64 / 0"
+    "67 / 0"
    ],
    "milieu": 414,
    "zone": [

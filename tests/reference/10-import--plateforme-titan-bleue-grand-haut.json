@@ -8,11 +8,12 @@
      "calque": {
       "_amb": 1,
       "_bodyF": 1,
+      "_caleTout": 1,
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
-       "b": 18,
-       "t": 140,
+       "b": 29,
+       "t": 153,
        "tpl": "blue_normal"
       },
       "_place": 1,
@@ -86,7 +87,7 @@
      "calque": {
       "_ajustCadre": true,
       "_titleH": 50,
-      "_yAuto": 221,
+      "_yAuto": 225,
       "color": "#000000",
       "data": "QUAI FLOTTANT DE TITAN",
       "font": "Prototype",
@@ -102,7 +103,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 221
+      "y": 225
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -124,7 +125,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 816
+      "y": 827
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -179,7 +180,7 @@
       "weight": "normal",
       "width": 501,
       "x": 245,
-      "y": 879
+      "y": 886
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -210,7 +211,7 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "(Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.)|28|4|Pagella|normal|normal|640|0",
+       "key": "(Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.)|28|4|Pagella|normal|normal|568|0",
        "lines": [
         {
          "by": 460,
@@ -220,12 +221,12 @@
         {
          "by": 492,
          "cx": 413,
-         "t": "QUELLE CARTE JOVIENNE ou dépensez 1 flotteur"
+         "t": "QUELLE CARTE JOVIENNE ou dépensez"
         },
         {
          "by": 524,
          "cx": 413,
-         "t": "d’ici pour commercer gratuitement.)"
+         "t": "1 flotteur d’ici pour commercer gratuitement.)"
         }
        ],
        "x0": 413,
@@ -250,7 +251,7 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 640,
+      "width": 568,
       "x": 413,
       "y": 460
      },
@@ -490,7 +491,7 @@
       "_ar": 1,
       "_auto": false,
       "_ax": 131,
-      "_ay": 822,
+      "_ay": 829,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -516,7 +517,7 @@
       "type": "block",
       "width": 94,
       "x": 131,
-      "y": 822
+      "y": 829
      },
      "id": "dragdropdiv19",
      "nom": "Flotteur"

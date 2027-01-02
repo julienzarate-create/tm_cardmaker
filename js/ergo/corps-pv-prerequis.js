@@ -28,9 +28,10 @@ function relayoutAuto() {
     if (isBarL(a) || isBarL(b)) return GAP_SLASH;
     if (b && isTriTile(b) && a && cat(a) === "tiles") return -wOf(b);   // audit des textes 16 : la 3ᵉ tuile du triangle va dessous
     if (b && b._sm && b._sm.adj && cat(a) === "tiles" && cat(b) === "tiles") return 0;   // tuiles collées = adjacence (point 61)
-    if (isOrL(a) || isOrL(b)) return Math.round(GAP * 1.7);   // points 243 et 250 : « OU » plus écarté
-    return cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP;
+    if (isOrL(a) || isOrL(b)) return Math.round(GAP * 1.7 * serreK);   // points 243 et 250 : « OU » plus écarté
+    return Math.round((cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP) * serreK);
   }
+  var serreK = 1;   // point 810 : écarts resserrés pour garder la rangée sur une ligne
   function wOf(l) { return (Number(l.width) || 92) + astW(l) + preW(l) + (l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0); }
   // Session 3, point 87 : une icône déposée dans une case d'un « / » ou d'un « OU » est rangée de son côté du lien.
   autos.slice().forEach(function (lid) {
@@ -86,12 +87,13 @@ function relayoutAuto() {
   function unitW(u) { var w = 0; u.forEach(function (id, k) { w += wOf(L(id)) + (k ? gapBetween(L(u[k - 1]), L(id)) : 0); }); return w; }
   function unitH(u) { var h = 0; u.forEach(function (id) { h = Math.max(h, Number(L(id).height) || 92); }); return h; }
   var b0 = aLayers.dragdropdiv0, y = E._startY || (HMo.above && b0 && b0._hTop) || z.topCenter, rows = [], row = null;
+  if (b0 && b0._rangF) { var fB = b0._bodyF || 1; delete b0._rangF; autos.forEach(function (id) { sizeIcon(L(id), fB); }); }   // point 810 : on repart de la taille commune
   // Point 79 (14 décembre) : versions 3/4 et 4/4 : l'ensemble icônes + texte est recentré dans la zone grise (décalage mémorisé).
   var hOff = b0 && b0._hOff && (HMo.align === "left" || HMo.single) ? b0._hOff : null;
   if (hOff && !E._startY) y += hOff.dy;
   // Largeur utile d'une rangée qui commence en y : on s'arrête avant la pastille PV si la rangée la touche.
   function span(yy, h) { return (z.vp && yy + h > z.vp.top) ? [z.left, z.vp.left] : [z.left, z.right]; }
-  units.forEach(function (u) {
+  function couper() { rows = []; row = null; units.forEach(function (u) {
     var w = unitW(u), h = unitH(u);
     var g = row ? gapBetween(L(row.ids[row.ids.length - 1]), L(u[0])) : 0;
     var sp = span(row ? row.y : y, Math.max(h, row ? row.h : 0)), maxW = sp[1] - sp[0] - 10;
@@ -107,7 +109,22 @@ function relayoutAuto() {
     }
     row.ids = row.ids.concat(u); row.w += g + w; row.h = Math.max(row.h, h);
     if (u.length === 1 && isTriTile(L(u[0]))) row.extra = Math.max(row.extra || 0, Math.round(h * 0.75));
-  });
+  }); }
+  couper();
+  // Point 810 (2 janvier 2027, méthode du 795, cas OF143 « Grand convoi ») : une rangée qui passe sur deux lignes reste sur UNE ligne quand
+  // elle y tient : d'abord les icônes se rapprochent (écarts à 80 %, puis 55 %) ; si cela ne suffit pas, TOUTES les icônes du corps baissent
+  // un peu, à taille égale (95, 90, 85, 80 %). Rien de tout cela ne suffit : deux lignes, comme avant. Champ facultatif `_rangF` sur le
+  // fond de carte = cette baisse (lue par bodyF) ; jamais dans les dispositions « à gauche », « une seule ligne » ou en colonne.
+  if (rows.length > 1 && !HMo.align && !HMo.single && !HMo.col && !HMo.above && !HMo.big && b0 && !units.some(function (u) { return u.some(function (id) { return isTriTile(L(id)); }); })) {
+    var fB0 = b0._bodyF || 1, fait = false;
+    [[1, 0.8], [1, 0.55], [0.95, 0.55], [0.9, 0.55], [0.85, 0.55], [0.8, 0.55]].some(function (e) {
+      if (e[0] < 1) autos.forEach(function (id) { sizeIcon(L(id), fB0 * e[0]); });
+      serreK = e[1]; couper();
+      if (rows.length === 1) { if (e[0] < 1) b0._rangF = e[0]; fait = true; }
+      return fait;
+    });
+    if (!fait) { autos.forEach(function (id) { sizeIcon(L(id), fB0); }); serreK = 1; couper(); }
+  }
   // Point 592 : 20 px, c'est le minimum. Entre deux icônes DIFFÉRENTES d'une rangée centrée, l'écart monte jusqu'à 60 px tant que la rangée tient
   // en largeur (le réglage que Julien faisait à la main). Rien ne change autour d'un « / », d'une flèche, d'un « = », d'un « : », entre tuiles collées ou superposées
   // et entre deux icônes identiques. E._ecartAvant : ce qui a été ajouté devant chaque icône (js/ergo/optimiser-place.js le retire s'il manque de place).

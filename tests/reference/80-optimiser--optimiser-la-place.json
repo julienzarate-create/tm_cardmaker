@@ -4,7 +4,7 @@
   "annulations": 1,
   "annule": true,
   "apres": {
-   "image": 280,
+   "image": 278,
    "textes": [
     66,
     50,
@@ -15,7 +15,7 @@
    ]
   },
   "avant": {
-   "image": 280,
+   "image": 278,
    "textes": [
     66,
     50,
@@ -32,11 +32,12 @@
      "calque": {
       "_amb": 1,
       "_bodyF": 1,
+      "_caleTout": 1,
       "_ergoVP": true,
       "_hmode": 1,
       "_imgH": {
        "b": -20,
-       "t": 49,
+       "t": 51,
        "tpl": "blue_normal"
       },
       "_place": 1,
@@ -111,7 +112,7 @@
      "calque": {
       "_ajustCadre": true,
       "_titleH": 50,
-      "_yAuto": 221,
+      "_yAuto": 217,
       "color": "#000000",
       "data": "BACTÉRIES MIMÉTIQUES",
       "font": "Prototype",
@@ -127,7 +128,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 221
+      "y": 217
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -216,21 +217,21 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "(Effet : Lorsque vous jouez une carte avec un badge Plante, Animal ou Microbe, y compris celui-ci, ajoutez 1 microbe à N’IMPORTE QUELLE carte.)|28|4|Pagella|normal|normal|664|0",
+       "key": "(Effet : Lorsque vous jouez une carte avec un badge Plante, Animal ou Microbe, y compris celui-ci, ajoutez 1 microbe à N’IMPORTE QUELLE carte.)|28|4|Pagella|normal|normal|628|0",
        "lines": [
         {
          "by": 352,
-         "cx": 414,
+         "cx": 413,
          "t": "(Effet : Lorsque vous jouez une carte avec un badge"
         },
         {
          "by": 384,
-         "cx": 414,
+         "cx": 413,
          "t": "Plante, Animal ou Microbe, y compris celui-ci,"
         },
         {
          "by": 416,
-         "cx": 414,
+         "cx": 413,
          "t": "ajoutez 1 microbe à N’IMPORTE QUELLE carte.)"
         }
        ],
@@ -256,7 +257,7 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
+      "width": 628,
       "x": 413,
       "y": 352
      },
@@ -321,7 +322,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 9,
-      "x": 523,
+      "x": 520,
       "y": 258
      },
      "id": "dragdropdiv11",
@@ -392,7 +393,7 @@
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
       "width": 84,
-      "x": 172,
+      "x": 169,
       "y": 240
      },
      "id": "dragdropdiv14",
@@ -411,7 +412,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 29,
-      "x": 262,
+      "x": 259,
       "y": 243
      },
      "id": "dragdropdiv16",
@@ -440,7 +441,7 @@
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
       "width": 84,
-      "x": 297,
+      "x": 294,
       "y": 240
      },
      "id": "dragdropdiv17",
@@ -459,7 +460,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 29,
-      "x": 387,
+      "x": 384,
       "y": 243
      },
      "id": "dragdropdiv18",
@@ -488,7 +489,7 @@
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
       "width": 84,
-      "x": 422,
+      "x": 419,
       "y": 240
      },
      "id": "dragdropdiv19",
@@ -523,7 +524,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 549,
+      "x": 546,
       "y": 243
      },
      "id": "dragdropdiv20",
@@ -545,8 +546,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 39,
-      "x": 618,
-      "y": 231
+      "x": 621,
+      "y": 226
      },
      "id": "dragdropdiv21",
      "nom": "Astérisque"

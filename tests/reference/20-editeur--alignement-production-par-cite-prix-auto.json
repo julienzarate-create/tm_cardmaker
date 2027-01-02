@@ -3,10 +3,10 @@
  "resultat": {
   "auto1": "15",
   "auto2": "29",
-  "avant": "left",
+  "avant": "center",
   "droite": {
    "justify": "right",
-   "x": 746
+   "x": 692
   },
   "echelle": {
    "count": 2.5,

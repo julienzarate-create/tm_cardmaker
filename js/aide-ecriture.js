@@ -1859,7 +1859,13 @@ function affinerProposition(it, q, remplace) {
     if (remplace && pos >= 0) { liste.splice(pos, 1, n); Object.defineProperty(n, 'brouillon', { value: it, enumerable: false, writable: true }); Object.defineProperty(it, 'finie', { value: n, enumerable: false, writable: true }); }
     else liste.splice(pos + 1, 0, n);
     var l = (carteId() || '') === cid && E.artLayer && E.artLayer();
-    if (l && it.id && l._atlId === it.id) { TMAtelier.noterCadrage(it); useImage(n, { proposition: true }); if (window.TMOptim) TMOptim.imageRetouchee(n); }
+    if (l && it.id && l._atlId === it.id) {
+      TMAtelier.noterCadrage(it);
+      // Point 807 : le brouillon a été déplacé ou zoomé à la main : la version finie est posée au même endroit, au même zoom (même format d'image).
+      // Sinon elle garde sa place d'office (point 601 : c'est une nouvelle composition).
+      if (cadrageMain(l) && it.cad) n.cad = { z: it.cad.z, dx: it.cad.dx, dy: it.cad.dy };
+      useImage(n, { proposition: true }); if (window.TMOptim) TMOptim.imageRetouchee(n);
+    }
     wst('Version finie prête' + (n.id ? ' et posée sur la carte' : '') + (remplace ? '. « Revenir au brouillon » le remet à sa place.' : '. Le brouillon reste juste avant.')); return true;
   }, function (e) { it.finErr = (e && e.message) || String(e); wst(it.finErr, true); return false; }).then(function (ok) { delete it.finit; renderWritingKeep(); return ok; });
 }
@@ -2111,6 +2117,13 @@ function cadree(it) { return !!(it.cad && (it.cad.z !== (largeDe(it) || 1) || it
 // autre sur la carte, le cadrage de celle qui part est noté ici (par identifiant d'image, le temps de la page) ; quand elle revient, elle le
 // retrouve tel quel, sans recadrage ni réglage automatiques. opts.cadrageDonne : l'appelant vient de régler le cadrage lui-même (Atelier).
 var CADRAGES = {};
+// Point 807 : l'illustration de la carte n'est plus là où le site l'a posée (ni son cadrage d'office, ni celui de son sujet repéré).
+function cadrageMain(l) {
+  if (!l) return false;
+  var pos = [l.x, l.y, l.width, l.height], reperes = [l._cadreAuto, l._sujetPos].filter(Array.isArray);
+  if (!reperes.length) { var m = { id: l._atlId, url: l.src, large: l._large }; TMAtelier.noterCadrage(m); return cadree(m); }
+  return !reperes.some(function (p) { return pos.every(function (v, i) { return Math.abs(v - p[i]) < 1.5; }); });
+}
 function noterCadrageCarte() {
   var l = E.artLayer && E.artLayer(); if (!l || !l._atlId || !window.TMAtelier) return;
   var m = { id: l._atlId }; TMAtelier.noterCadrage(m); if (m.cad) CADRAGES[l._atlId] = { cad: m.cad, lum: m.lum };

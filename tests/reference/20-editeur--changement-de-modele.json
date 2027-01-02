@@ -8,6 +8,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 0.45,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_t28": 1,
        "color": "#ffffff",
@@ -447,6 +448,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 0.62,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_t28": 1,
        "color": "#ffffff",
@@ -886,6 +888,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 1,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_t28": 1,
        "color": "#ffffff",
@@ -1050,7 +1053,7 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 664,
+       "width": 568,
        "x": 414,
        "y": 790
       },
@@ -1308,6 +1311,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 1,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_t28": 1,
        "color": "#ffffff",
@@ -1752,6 +1756,7 @@
       "calque": {
        "_amb": 1,
        "_bodyF": 0.9,
+       "_caleTout": 1,
        "_ergoVP": true,
        "_t28": 1,
        "color": "#ffffff",
@@ -2197,6 +2202,7 @@
      "calque": {
       "_amb": 1,
       "_bodyF": 1,
+      "_caleTout": 1,
       "_ergoVP": true,
       "_t28": 1,
       "color": "#ffffff",

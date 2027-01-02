@@ -645,6 +645,7 @@ E.majTexte = function (id, neuf) {
   else if (vertical()) { var g = phrasesRangees(topRows())[effectTexts().indexOf(l)]; txt = g && g.txt ? E.paren(g.txt + ".") : ""; }
   else txt = E.hzPhrase(l);
   if (!txt) return false;
+  if (l._regle && !neuf) txt = sansParen(txt);   // points 794 et 809 : « Texte de règle », sans parenthèses
   var suivi = !!E.flowLines(l), y = l.y, x = l.x, w = l.width, h = l.height, ls = l.lineSpace;
   var main = !!l._sautsMain; l.data = main && !neuf ? avecSauts(l, txt) : txt; if (auto) { l._autoText = txt; if (d) { l._autoFull = txt; delete l._autoShort; } }
   delete l._fmt; delete l._flow; if (String(l.data).indexOf("\n") < 0 || !main) delete l._sautsMain;   // point 711
@@ -674,7 +675,7 @@ E.refreshTexts = function (force) {
   var rows = topRows(), texts = effectTexts(), groups = phrasesRangees(rows);
   groups.forEach(function (g, i) {
     var t2 = texts[i]; if (!t2 || !g.txt) return;
-    if (force || isAutoable(t2, "effect")) { if (setAuto(t2, E.paren(g.txt + "."))) { changed = true; if (t2.width > 700) { t2.width = TEXT_W; t2.x = 413; } } }
+    if (force || isAutoable(t2, "effect")) { if (setAuto(t2, t2._regle ? sansParen(g.txt + ".") : E.paren(g.txt + "."))) { changed = true; if (t2.width > 700) { t2.width = TEXT_W; t2.x = 413; } } }
   });
   // Texte d'action / d'effet toujours en 27, icônes et texte réduits ensemble seulement si la place manque (point 10).
   if (changed && rows.length && !E._inTopLayout) { E._inTopLayout = true; try { E.layoutTopRows(); } finally { E._inTopLayout = false; } }

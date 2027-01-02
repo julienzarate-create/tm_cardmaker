@@ -6,6 +6,7 @@
     "calque": {
      "_amb": 1,
      "_bodyF": 1,
+     "_caleTout": 1,
      "_ergoVP": false,
      "_t28": 1,
      "color": "#ffffff",
@@ -137,7 +138,7 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 664,
+     "width": 628,
      "x": 414,
      "y": 818
     },

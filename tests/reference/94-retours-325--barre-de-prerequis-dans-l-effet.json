@@ -2,11 +2,16 @@
  "erreursJs": [],
  "resultat": {
   "bilan": [
-   "1 carte enregistrée et vérifiée",
+   "Aucune carte sur 1 enregistrée et vérifiée",
    "2 fichiers enregistrés :",
    "1 image dans « Images »",
    "1 RAW dans « Projets »",
-   "Rien à faire, tu peux fermer.",
+   "Cette carte est enregistrée, mais le site a un doute : elle a perdu sa coche verte. Clique sur son nom et regarde. Rien ne te gêne : clique « Valider la carte », c’est fini. Sinon, corrige, valide et relance l’enregistrement.",
+   "À regarder (1)",
+   "B83 MARÉE RÉGLABLE : enregistrée, mais le fichier est différent de la carte de la bande : texte « MARÉE RÉGLABLE » à une autre place",
+   "« Fermer » efface la liste, « Réduire » la garde dans un coin, « Enregistrer la liste » en fait un fichier texte.",
+   "Enregistrer la liste",
+   "Réduire",
    "Fermer"
   ],
   "libre": 1

@@ -8,6 +8,7 @@
      "calque": {
       "_amb": 1,
       "_bodyF": 1,
+      "_caleTout": 1,
       "_ergoVP": false,
       "_hmode": 1,
       "_imgH": {
@@ -135,22 +136,22 @@
       "_evitBord": -4,
       "_evitPlace": -12,
       "_flow": {
-       "key": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.|28|4|Pagella|normal|normal|600|0",
+       "key": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.|28|4|Pagella|normal|normal|564|0",
        "lines": [
         {
          "by": 924,
          "cx": 414,
-         "t": "Augmentez votre NT de 2 et la température de"
+         "t": "Augmentez votre NT de 2 et la température"
         },
         {
          "by": 956,
          "cx": 414,
-         "t": "1. Augmentez votre production de plantes de 1,"
+         "t": "de 1. Augmentez votre production de plantes"
         },
         {
          "by": 988,
          "cx": 414,
-         "t": "ou de 4 si vous avez 3 badges Plante."
+         "t": "de 1, ou de 4 si vous avez 3 badges Plante."
         }
        ],
        "x0": 414,
@@ -175,7 +176,7 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 600,
+      "width": 564,
       "x": 414,
       "y": 917
      },

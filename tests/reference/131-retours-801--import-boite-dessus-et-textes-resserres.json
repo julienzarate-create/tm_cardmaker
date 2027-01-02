@@ -1,0 +1,102 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "deuxLignes": {
+   "boite": {
+    "hauteur": 197,
+    "largeur": 220,
+    "x": 82,
+    "y": 679
+   },
+   "boiteAGauche": true,
+   "boiteAuDessus": false,
+   "boiteCentree": false,
+   "description": {
+    "largeur": 422,
+    "lignes": [
+     {
+      "by": 752,
+      "t": "Réduisez votre production",
+      "x": 324
+     },
+     {
+      "by": 784,
+      "t": "d’énergie de 1 et augmentez votre",
+      "x": 324
+     },
+     {
+      "by": 816,
+      "t": "production d’acier de 2.",
+      "x": 324
+     }
+    ],
+    "regle": false,
+    "taille": 28,
+    "x": 324,
+    "y": 752
+   },
+   "descriptionCentree": "left",
+   "office": false,
+   "titre": {
+    "taille": 50,
+    "y": 221
+   }
+  },
+  "effet": {
+   "effet": {
+    "largeur": 484,
+    "lignes": [
+     {
+      "by": 382,
+      "t": "(Effet : Quand vous jouez un badge",
+      "x": 195.330078125
+     },
+     {
+      "by": 414,
+      "t": "Animal, ajoutez 1 animal à cette carte.)",
+      "x": 172.9697265625
+     }
+    ],
+    "taille": 28,
+    "x": 413,
+    "y": 382
+   },
+   "office": false,
+   "titre": {
+    "taille": 50,
+    "y": 221
+   }
+  },
+  "uneLigne": {
+   "boite": {
+    "hauteur": 102,
+    "largeur": 196,
+    "x": 316,
+    "y": 792
+   },
+   "boiteAGauche": false,
+   "boiteAuDessus": true,
+   "boiteCentree": true,
+   "description": {
+    "largeur": 664,
+    "lignes": [
+     {
+      "by": 929,
+      "t": "Augmentez votre production d’énergie de 2.",
+      "x": 140.15234375
+     }
+    ],
+    "regle": false,
+    "taille": 28,
+    "x": 414,
+    "y": 929
+   },
+   "descriptionCentree": "center",
+   "office": false,
+   "titre": {
+    "taille": 50,
+    "y": 221
+   }
+  }
+ }
+}

@@ -1572,7 +1572,6 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 201,
      "height": 43,
      "name": "",
      "params": "allimages allpreset",
@@ -3118,8 +3117,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 151,
-     "y": 667
+     "x": 157,
+     "y": 662
     },
     "description": "(Gagnez 1 acier.)",
     "effets": [],
@@ -3163,7 +3162,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 159,
+     "x": 165,
      "y": 661
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
@@ -3292,8 +3291,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 411,
-     "y": 273
+     "x": 414,
+     "y": 268
     },
     "description": "",
     "effets": [],
@@ -3547,8 +3546,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 458,
-     "y": 691
+     "x": 464,
+     "y": 686
     },
     "description": "",
     "effets": [],
@@ -3586,8 +3585,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 39,
-     "x": 458,
-     "y": 691
+     "x": 464,
+     "y": 686
     },
     "description": "",
     "effets": [],
@@ -3660,7 +3659,7 @@
      "type": "block",
      "width": 161,
      "x": 231,
-     "y": 292
+     "y": 291
     },
     "description": "",
     "effets": [
@@ -5087,7 +5086,7 @@
      "type": "block",
      "width": 61,
      "x": 281,
-     "y": 273
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -5815,6 +5814,7 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 61,
      "height": 78,
      "name": "",
      "params": "allimages allpreset",
@@ -6702,6 +6702,7 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 61,
      "height": 78,
      "name": "",
      "params": "allimages allpreset",
@@ -6861,7 +6862,7 @@
      "type": "block",
      "width": 61,
      "x": 281,
-     "y": 273
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -7589,6 +7590,7 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 61,
      "height": 78,
      "name": "",
      "params": "allimages allpreset",
@@ -7749,7 +7751,7 @@
      "type": "block",
      "width": 68,
      "x": 277,
-     "y": 270
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -9385,7 +9387,7 @@
      "type": "block",
      "width": 54,
      "x": 284,
-     "y": 285
+     "y": 284
     },
     "description": "",
     "effets": [
@@ -12455,17 +12457,18 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 125,
-     "_ay": 771,
+     "_ax": 192,
+     "_ay": 679,
      "_defH": 100,
      "_defW": 578,
-     "height": 100,
+     "_sw": 549,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 578,
-     "x": 125,
-     "y": 771
+     "width": 549,
+     "x": 192,
+     "y": 679
     },
     "description": "(Gagnez 1 acier. Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
     "effets": [],
@@ -12503,17 +12506,18 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 87,
-     "_ay": 780,
+     "_ax": 194,
+     "_ay": 688,
      "_defH": 100,
      "_defW": 578,
-     "height": 100,
+     "_sw": 462,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 578,
-     "x": 87,
-     "y": 780
+     "width": 462,
+     "x": 194,
+     "y": 688
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante. Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
     "effets": [],
@@ -14413,6 +14417,7 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 79,
      "height": 48,
      "name": "",
      "params": "allimages allpreset",
@@ -14524,7 +14529,7 @@
      "type": "block",
      "width": 77,
      "x": 273,
-     "y": 286
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -20946,6 +20951,7 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 89,
      "height": 116,
      "name": "",
      "params": "allimages allpreset",
@@ -23386,6 +23392,7 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 49,
      "height": 47,
      "name": "",
      "params": "allimages allpreset",
@@ -24322,7 +24329,7 @@
      "type": "block",
      "width": 68,
      "x": 277,
-     "y": 278
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -25739,7 +25746,6 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 215,
      "height": 70,
      "name": "",
      "params": "allimages allpreset",
