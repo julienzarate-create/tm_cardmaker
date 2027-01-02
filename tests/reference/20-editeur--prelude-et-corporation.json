@@ -448,11 +448,11 @@
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": -47,
-     "effectNeeded": 47,
+     "ecart": -45,
+     "effectNeeded": 45,
      "engineValue": 0,
-     "gain": 16,
-     "headline": "Valeur : 18 M€ · valeur visée : 65 M€ · écart : -47 M€.",
+     "gain": 18,
+     "headline": "Valeur : 20 M€ · valeur visée : 65 M€ · écart : -45 M€.",
      "lines": [
       {
        "adj": null,
@@ -472,7 +472,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2 M€",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv17",
        "key": "card",
        "label": "1 carte",
@@ -481,9 +481,9 @@
        "nm": null,
        "qty": 1,
        "uncounted": false,
-       "unit": 2,
+       "unit": 4,
        "unknown": false,
-       "v": 2,
+       "v": 4,
        "vp": false
       },
       {
@@ -506,7 +506,7 @@
       57,
       74
      ],
-     "rangeAlert": "Hors fourchette : 39 M€ sous le minimum de 57 M€ des corporations officielles.",
+     "rangeAlert": "Hors fourchette : 37 M€ sous le minimum de 57 M€ des corporations officielles.",
      "req": {
       "detail": "",
       "rate": 0
@@ -514,13 +514,13 @@
      "reqLabel": "aucun",
      "scaling": null,
      "start": 2,
-     "startAdvice": 49,
+     "startAdvice": 47,
      "target": 65,
-     "total": 18,
+     "total": 20,
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 16,
+     "value": 18,
      "verdict": [
       "bad",
       "Corporation beaucoup trop faible"

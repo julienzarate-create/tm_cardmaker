@@ -67,7 +67,7 @@ function balItems0(l, ctx, opt) {
     if (other && (neg || s === "card")) { push("zero", 0, lab + " (adversaire : 0, barème)"); return out; }
     if (CARD_RES[s] && ctx && ctx.vpRes === s) { push("vp", sgn * n * ctx.vpPer, lab + " sur cette carte (" + fr2(ctx.vpPer) + " PV chacun)"); return out; }
     var k = BAL_RES[s];
-    // Session 4, points 135 et 137 : carte piochée avec un badge imposé (2,5) ou un badge au choix, Joker en coin (4).
+    // Session 4, points 135 et 137 : carte piochée avec un badge imposé (5) ou un badge au choix, Joker en coin (6) ; valeurs du point 817.
     if (s === "card" && !neg && subList(l).length) { k = subList(l).indexOf("wild") >= 0 ? "card_choice" : "card_targeted"; lab += k === "card_choice" ? " (badge au choix)" : cardSubLabel(l, n); }
     if (k && B_HAS(k)) push(k, sgn * n, lab); else push("other", 0, lab);
     return out;

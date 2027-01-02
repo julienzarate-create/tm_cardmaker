@@ -543,18 +543,18 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 23.93770072992701,
+     "adjusted": 25.584963503649636,
      "big": 0.1,
      "bigPerso": false,
      "bigTier": "b20",
-     "cost": 21,
+     "cost": 23,
      "count": 0,
-     "delta": -7,
-     "ecart": 7,
-     "exact": 20.93770072992701,
-     "gain": 34.5,
-     "gained": 23.93770072992701,
-     "headline": "Valeur 24 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +7 M€.",
+     "delta": -9,
+     "ecart": 9,
+     "exact": 22.584963503649636,
+     "gain": 37,
+     "gained": 25.584963503649636,
+     "headline": "Valeur 26 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +9 M€.",
      "lines": [
       {
        "adj": null,
@@ -622,7 +622,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2,5 M€",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv18",
        "key": "card_targeted",
        "label": "1 carte avec un badge Espace",
@@ -631,9 +631,9 @@
        "nm": null,
        "qty": 1,
        "uncounted": false,
-       "unit": 2.5,
+       "unit": 5,
        "unknown": false,
-       "v": 2.5,
+       "v": 5,
        "vp": false
       },
       {
@@ -667,22 +667,22 @@
      ],
      "loss": 0,
      "mode": "project",
-     "net": 6.937700729927009,
+     "net": 8.584963503649636,
      "paid": 17,
      "price": 17,
-     "redBig": 2.6597445255474454,
-     "redReq": 7.902554744525547,
+     "redBig": 2.8427737226277374,
+     "redReq": 8.572262773722628,
      "req": {
       "detail": "2 badges Science : environ 14 % des cartes ont ce badge (1 sur 7)",
       "rate": 0.2678832116788321
      },
      "reqCost": {
-      "big": 2.6597445255474454,
-      "cost": 21,
-      "eur": 7.902554744525547,
+      "big": 2.8427737226277374,
+      "cost": 23,
+      "eur": 8.572262773722628,
       "rate": 0.2678832116788321,
-      "value0": 34.5,
-      "value1": 26.597445255474454,
+      "value0": 37,
+      "value1": 28.427737226277372,
       "vp": 5
      },
      "reqLabel": "badges minimum",
@@ -690,7 +690,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 23.93770072992701,
+     "value": 25.584963503649636,
      "verdict": [
       "bad",
       "Trop forte"

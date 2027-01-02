@@ -277,10 +277,10 @@
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": -11,
+     "ecart": -9,
      "engineValue": 0,
-     "gain": 12,
-     "headline": "Valeur : 12 M€ · valeur visée : 23 M€ · écart : -11 M€.",
+     "gain": 14,
+     "headline": "Valeur : 14 M€ · valeur visée : 23 M€ · écart : -9 M€.",
      "lines": [
       {
        "adj": null,
@@ -316,7 +316,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2 M€",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv11",
        "key": "card",
        "label": "1 carte",
@@ -325,9 +325,9 @@
        "nm": null,
        "qty": 1,
        "uncounted": false,
-       "unit": 2,
+       "unit": 4,
        "unknown": false,
-       "v": 2,
+       "v": 4,
        "vp": false
       },
       {
@@ -344,7 +344,7 @@
       18,
       28
      ],
-     "rangeAlert": "Hors fourchette : 6 M€ sous le minimum de 18 M€ (aucun Prélude officiel courant ne vaut si peu).",
+     "rangeAlert": "Hors fourchette : 4 M€ sous le minimum de 18 M€ (aucun Prélude officiel courant ne vaut si peu).",
      "req": {
       "detail": "",
       "rate": 0
@@ -355,7 +355,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 12,
+     "value": 14,
      "verdict": [
       "bad",
       "Prélude beaucoup trop faible"

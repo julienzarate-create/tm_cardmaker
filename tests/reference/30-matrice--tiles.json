@@ -43,7 +43,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -52,16 +52,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1043,7 +1041,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -14,
+      "gain": -12,
       "keys": [
        "card"
       ],
@@ -2043,7 +2041,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -2052,16 +2050,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -3043,7 +3039,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -11,
+      "gain": -9,
       "keys": [
        "card"
       ],
@@ -4042,7 +4038,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -0.75,
+      "gain": 1.25,
       "keys": [
        "card"
       ],
@@ -4051,16 +4047,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4.75,
      "zeros": []
     },
     "nbCalques": 14,
@@ -5010,7 +5004,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -11,
+      "gain": -9,
       "keys": [
        "card"
       ],
@@ -5981,7 +5975,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": 4,
       "keys": [
        "card"
       ],
@@ -5997,7 +5991,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7.6,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -6991,7 +6985,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -17,
+      "gain": -15,
       "keys": [
        "card"
       ],
@@ -7991,7 +7985,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -27,
+      "gain": -25,
       "keys": [
        "card"
       ],
@@ -9037,7 +9031,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": 4,
       "keys": [
        "card"
       ],
@@ -9053,7 +9047,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7.6,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -9977,7 +9971,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": 4,
       "keys": [
        "card"
       ],
@@ -9993,7 +9987,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7.6,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -10891,7 +10885,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -10900,16 +10894,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -11859,7 +11851,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": 4,
       "keys": [
        "card"
       ],
@@ -11875,7 +11867,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7.6,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -12747,7 +12739,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": 4,
       "keys": [
        "card"
       ],
@@ -12763,7 +12755,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7.6,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -13637,7 +13629,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -12,
+      "gain": -10,
       "keys": [
        "card"
       ],
@@ -14638,7 +14630,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -14647,16 +14639,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -15638,7 +15628,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -15647,16 +15637,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16638,7 +16626,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -16647,16 +16635,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17638,7 +17624,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -17647,16 +17633,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -18638,7 +18622,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -18647,16 +18631,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -19638,7 +19620,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -19647,16 +19629,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -20638,7 +20618,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -20647,16 +20627,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -21638,7 +21616,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -21647,16 +21625,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -22638,7 +22614,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -22647,16 +22623,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23638,7 +23612,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -23647,16 +23621,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -24652,7 +24624,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -24661,16 +24633,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -25652,7 +25622,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -25661,16 +25631,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -26652,7 +26620,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -26661,16 +26629,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -27652,7 +27618,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -27661,16 +27627,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -28652,7 +28616,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -28661,16 +28625,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -29652,7 +29614,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -29661,16 +29623,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -30652,7 +30612,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -30661,16 +30621,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -31652,7 +31610,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -31661,16 +31619,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -32652,7 +32608,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -32661,16 +32617,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -33652,7 +33606,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -33661,16 +33615,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -34652,7 +34604,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -34661,16 +34613,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -35666,7 +35616,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -35675,16 +35625,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -36666,7 +36614,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -36675,16 +36623,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -37666,7 +37612,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -37675,16 +37621,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -38680,7 +38624,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -38689,16 +38633,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -39680,7 +39622,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -39689,16 +39631,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -40680,7 +40620,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -40689,16 +40629,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -41680,7 +41618,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -41689,16 +41627,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -42694,7 +42630,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -42703,16 +42639,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -43694,7 +43628,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -43703,16 +43637,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -44708,7 +44640,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -44717,16 +44649,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -45722,7 +45652,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -45731,16 +45661,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -46722,7 +46650,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -46731,16 +46659,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -47722,7 +47648,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -47731,16 +47657,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -48722,7 +48646,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -48731,16 +48655,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -49736,7 +49658,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -49745,16 +49667,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -50750,7 +50670,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -50759,16 +50679,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -51764,7 +51682,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -51773,16 +51691,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -52764,7 +52680,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -52773,16 +52689,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -53764,7 +53678,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -53773,16 +53687,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -54764,7 +54676,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -54773,16 +54685,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -55764,7 +55674,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -55773,16 +55683,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -56764,7 +56672,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -56773,16 +56681,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -57764,7 +57670,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -57773,16 +57679,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -58764,7 +58668,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -58773,16 +58677,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -59764,7 +59666,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -59773,16 +59675,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -60764,7 +60664,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -60773,16 +60673,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -61764,7 +61662,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -61773,16 +61671,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -62764,7 +62660,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -62773,16 +62669,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -63764,7 +63658,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
+      "gain": 1,
       "keys": [
        "card"
       ],
@@ -63773,16 +63667,14 @@
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -64764,7 +64656,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -3,
+      "gain": -1,
       "keys": [
        "card"
       ],
@@ -65764,7 +65656,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": 4,
       "keys": [
        "card"
       ],
@@ -65780,7 +65672,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7.6,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,

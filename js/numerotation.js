@@ -35,7 +35,8 @@
 
   // ---------- Carte en cours ----------
   // auto = numéro proposé tout seul (jamais enregistré, jamais tapé à la main, pas lu dans un fichier).
-  var carte = { serie: '', num: null, lettre: '', auto: false, enregistre: false };
+  // Point 813 (2 janvier 2027) : rectifiee = bouton « Carte rectifiée » allumé pour cette carte (mention grise à gauche de la case).
+  var carte = { serie: '', num: null, lettre: '', auto: false, enregistre: false, rectifiee: false };
 
   function nettoieSerie(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20); }
   function lettre(s) { return /^[A-Za-z]$/.test(s); }
@@ -85,9 +86,12 @@
   // Audit D2 (15 décembre) : un seul dossier, deux préfixes. CARTE_B07_Titre.png = l'image à imprimer,
   // RAW_B07_Titre.png = le projet modifiable. Triés par nom, les deux groupes se séparent tout seuls.
   // Les anciens noms (CardB07_Titre.png) restent lus (depuisNom).
+  // Point 815 (2 janvier 2027) : une série qui finit par un chiffre (« V2 ») prend un tiret avant le numéro : « V2-070 », et non
+  // « V2070 » (relu série V, carte 2070). Les autres séries gardent leurs noms ; nettoieSerie ne laisse jamais de tiret dans une série.
+  function tiret(serie) { return /\d$/.test(String(serie || '')) ? '-' : ''; }
   function codePour(serie, num) {
     if (num === null || num === undefined || !isFinite(num)) return '';
-    return (lettre(serie) ? String(serie).toUpperCase() : (serie || '')) + numTexte(serie, num);
+    return (lettre(serie) ? String(serie).toUpperCase() : (serie || '')) + tiret(serie) + numTexte(serie, num);
   }
   function nomPour(genre, serie, num, t) {
     var c = codePour(serie, num);
@@ -102,7 +106,7 @@
   // sans nouvelle carte (démarrage, reprise automatique) propose le numéro sans le réserver.
   function nouvelleCarte(reserver) {
     var c = lireCompteurs();
-    carte.serie = c.serie; carte.lettre = '';
+    carte.serie = c.serie; carte.lettre = ''; carte.rectifiee = false;
     carte.enregistre = false;
     // Numérotation active seulement quand une série a été choisie (ou un numéro tapé sans série et enregistré).
     if (c.serie || (c.prochain[''] !== undefined && !c.horsSerie)) { carte.num = c.prochain[c.serie] || 1; carte.auto = true; }
@@ -121,7 +125,9 @@
   // Numéro lu dans un nom de fichier : CARTE_B07_Titre, RAW_B07_Titre, RAW_Souscroute001_Titre ; anciens noms
   // CardB07_Titre, CardSouscroute001_Titre, Card007_Titre (et « (1) » ajouté par le navigateur).
   function depuisNom(nom) {
-    var m = /^(?:Card|CARTE_|RAW_)([A-Za-z]*?)(\d{1,4})(?:_|\.|\s|$)/.exec(String(nom || '').replace(/^.*[\\\/]/, ''));
+    var n = String(nom || '').replace(/^.*[\\\/]/, '');
+    // Point 815 : « CARTE_V2-070_Titre » = série V2, carte 70 (le tiret ne suit qu'une série qui finit par un chiffre).
+    var m = /^(?:Card|CARTE_|RAW_)([A-Za-z0-9]*\d)-(\d{1,4})(?:_|\.|\s|$)/.exec(n) || /^(?:Card|CARTE_|RAW_)([A-Za-z]*?)(\d{1,4})(?:_|\.|\s|$)/.exec(n);
     if (!m) return null;
     return { serie: m[1], num: parseInt(m[2], 10) };
   }
@@ -129,6 +135,7 @@
   function depuisSauvegarde(tete, nomFichierOuvert) {
     tete = tete || {};
     carte.enregistre = false; carte.auto = false; carte.lettre = '';
+    carte.rectifiee = tete.rectifiee === true;   // point 813 : champ facultatif, absent = éteint
     if (typeof tete.num === 'number' && isFinite(tete.num)) { carte.serie = nettoieSerie(tete.serie); carte.num = tete.num; carte.lettre = lettreTete(tete.numLettre); }
     else {
       var d = nomFichierOuvert ? depuisNom(nomFichierOuvert) : null;
@@ -144,6 +151,7 @@
     if (carte.serie) o.serie = carte.serie;
     if (carte.num !== null) o.num = carte.num;
     if (carte.num !== null && carte.lettre) o.numLettre = carte.lettre;
+    if (carte.rectifiee) o.rectifiee = true;
     return o;
   }
   // Un fichier (RAW ou image) a été enregistré pour la carte en cours : la carte suivante prendra le numéro d'après.
@@ -169,8 +177,10 @@
       nc.value = te || nomDonne(); nc.readOnly = !!te;
       nc.title = te ? 'C’est le titre écrit sur la carte. Ce champ se remplit à la main quand la carte n’a pas de titre écrit (logo à la place du titre).' : 'La carte n’a pas de titre écrit : ce nom sert dans la bande de la série et dans le nom des fichiers. Il n’est pas écrit sur la carte.';
     }
+    var br = $('num-rectifiee');
+    if (br) { br.classList.toggle('on', carte.rectifiee); br.setAttribute('aria-pressed', carte.rectifiee ? 'true' : 'false'); }
     if (v) { v.textContent = verrou ? '🔒' : '🔓'; v.title = verrou ? 'Numéro verrouillé (proposé tout seul). Clic : le modifier à la main.' : 'Numéro modifiable. Clic : le verrouiller.'; }
-    if (a) a.textContent = carte.num === null ? 'Pas de numéro sur la carte (série vide).' : 'Case sur la carte : ' + caseTexte();
+    if (a) a.textContent = (carte.num === null ? 'Pas de numéro sur la carte (série vide).' : 'Case sur la carte : ' + caseTexte()) + (carte.rectifiee ? (caseRect(modele()) ? ' · mention « CARTE RECTIFIÉE » à sa gauche' : ' · pas de mention sur une corporation') : '');
     // Audit D9 : le nom exact du fichier juste à côté de chaque bouton d'export.
     var nr = $('nom-export-raw'), ni = $('nom-export-image'), nd = $('nom-export-deux');
     if (nr) nr.textContent = nomFichier('RAW') + '.png';
@@ -227,11 +237,19 @@
     if (carte.num !== null) { var c = lireCompteurs(); if (c.prochain[carte.serie] === undefined) { c.prochain[carte.serie] = carte.num; ecrireCompteurs(c); } }
     redessiner();
   }
+  // Point 813 : bouton on / off, propre à chaque carte, gardé dans la tête de la sauvegarde et du RAW (rectifiee: true).
+  function changeRectifiee(on) {
+    on = !!on; if (on === carte.rectifiee) return;
+    carte.rectifiee = on;
+    redessiner();
+    try { saveToHistory(); } catch (e) { console.warn("[TM]", e); }
+  }
   function construire() {
     var sf = $('sf'); if (!sf || $('num-bloc')) return;
     var d = document.createElement('div'); d.id = 'num-bloc';
     d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B : numéro à 2 chiffres, « 07 ») ou un mot (3 chiffres, « 001 »). La case de la carte affiche le numéro seul ; la série reste dans le nom des fichiers">' +
-      '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" maxlength="5" readonly autocomplete="off" spellcheck="false" title="Un numéro (210), ou une lettre et un numéro (X71) : la case de la carte affiche ce que tu tapes, pour cette carte seulement"><button type="button" id="num-verrou">🔒</button></div>' +
+      '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" maxlength="5" readonly autocomplete="off" spellcheck="false" title="Un numéro (210), ou une lettre et un numéro (X71) : la case de la carte affiche ce que tu tapes, pour cette carte seulement"><button type="button" id="num-verrou">🔒</button>' +
+      '<button type="button" class="btn-bascule" id="num-rectifiee" aria-pressed="false" title="Allumé : la mention grise « CARTE RECTIFIÉE » s’écrit à gauche de la case du numéro, comme sur les cartes officielles corrigées. Réglage propre à cette carte, gardé dans son RAW">Carte rectifiée</button></div>' +
       '<div class="num-apercu" id="num-apercu"></div>' +
       '<div class="num-ligne-nom"><label for="num-nom">Nom de la carte (bande et fichiers)</label><input id="num-nom" type="text" maxlength="80" placeholder="Titre en image ? Écris le nom ici" autocomplete="off" spellcheck="false"></div>' +
       // Point 134 (habillage 9) : « Valider la carte » est ici, au-dessus des exports (plus dans la bande du haut).
@@ -250,6 +268,7 @@
     var nc = $('num-nom');
     nc.addEventListener('change', function () { changeNom(nc.value); });
     nc.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') nc.blur(); });
+    $('num-rectifiee').onclick = function () { changeRectifiee(!carte.rectifiee); };
     $('num-verrou').onclick = function () { verrou = !verrou; majChamps(); if (!verrou) n.focus(); };
     $('btn-export-raw').onclick = function (e) { e.preventDefault(); verifierAvant('raw').then(function (ok) { if (ok) clickSaveProject(); }); };
     $('btn-export-image').onclick = function (e) { e.preventDefault(); verifierAvant('image').then(function (ok) { if (ok) saveProjectCont(false); }); };
@@ -276,7 +295,26 @@
     try { if (window.TMErgo && TMErgo.templateName) return TMErgo.templateName(); } catch (e) { console.warn("[TM]", e); }
     return typeof currentTemplateName !== 'undefined' ? currentTemplateName : '';
   }
+  // Point 813 : « CARTE RECTIFIÉE », sur une ligne, à gauche de la case (placement A choisi par Julien) : Pagella 17, gris #353535
+  // à 47 % (« qu'on la devine à peine », jamais noire), alignée à droite 8 px avant la case, à mi-hauteur de la case.
+  // MENTION_BLEUE : sur les cartes bleues, la bande courbe descend jusqu'à la case : mention plus petite et un peu plus basse.
+  var MENTION = { taille: 17, ecart: 8, couleur: '#353535', alpha: 0.47 }, MENTION_BLEUE = { taille: 14, dy: 7 };
+  function mentionRegle(tpl) { return /^blue_/.test(tpl) ? MENTION_BLEUE : null; }
+  function mention(tpl) {
+    var r = caseRect(tpl); if (!r || !carte.rectifiee) return null;
+    var g = mentionRegle(tpl) || {};
+    return { texte: 'CARTE RECTIFIÉE', taille: g.taille || MENTION.taille, x: r.x - MENTION.ecart, y: r.y + r.h / 2 + (g.dy || 0) };
+  }
+  function dessinerMention(ctx) {
+    var m = mention(modele()); if (!m) return;
+    ctx.save();
+    ctx.font = m.taille + 'px Pagella'; ctx.fillStyle = MENTION.couleur; ctx.globalAlpha = MENTION.alpha;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(m.texte, m.x, m.y + 1);
+    ctx.restore();
+  }
   function dessiner(ctx) {
+    dessinerMention(ctx);
     var t = caseTexte(); if (!t) return;
     var r = caseRect(modele()); if (!r) return;
     ctx.save();
@@ -342,7 +380,7 @@
   }
   // Idée incluse : reprendre après le plus grand numéro de la série trouvé dans les dossiers.
   function plusGrandNumero() {
-    var s = carte.serie, re = new RegExp('^(?:Card|CARTE_|RAW_)' + (lettre(s) ? s.toUpperCase() : s) + '(\\d{1,4})_', lettre(s) ? 'i' : ''), max = 0;
+    var s = carte.serie, re = new RegExp('^(?:Card|CARTE_|RAW_)' + (lettre(s) ? s.toUpperCase() : s) + tiret(s) + '(\\d{1,4})_', lettre(s) ? 'i' : ''), max = 0;
     var listes = [dossiers.raw, dossiers.image].filter(Boolean).map(function (d) {
       return (async function () { try { for await (var k of d.keys()) { var m = re.exec(k); if (m) max = Math.max(max, parseInt(m[1], 10)); } } catch (e) { console.warn("[TM]", e); } })();
     });
@@ -449,8 +487,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.TMNum = { titre: titre, nomDonne: nomDonne, nouvelleCarte: nouvelleCarte, reserve: reserve, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
-    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, codeVu: codeVu, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie, fixerProchain: fixerProchain, auMoins: auMoins,
-    etat: function () { var o = { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; if (carte.lettre) o.numLettre = carte.lettre; return o; },
+    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, codeVu: codeVu, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, changeRectifiee: changeRectifiee, mention: mention, quitterSerie: quitterSerie, choisirSerie: choisirSerie, fixerProchain: fixerProchain, auMoins: auMoins,
+    etat: function () { var o = { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; if (carte.lettre) o.numLettre = carte.lettre; if (carte.rectifiee) o.rectifiee = true; return o; },
     disque: { possible: possible, lire: dossierGarde, garder: garderDossier, permission: permission, ecrire: ecrire },
     activerOption: activerOption, majChamps: majChamps, cheminTexte: cheminTexte };
 })();

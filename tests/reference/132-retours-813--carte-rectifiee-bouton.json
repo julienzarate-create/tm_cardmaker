@@ -1,0 +1,62 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allume": {
+   "allume": true,
+   "appuye": "true",
+   "mention": {
+    "taille": 17,
+    "texte": "CARTE RECTIFIÉE",
+    "x": 684,
+    "y": 661
+   },
+   "tete": true
+  },
+  "ancienRaw": {
+   "allume": false,
+   "appuye": "false",
+   "mention": null,
+   "tete": false
+  },
+  "apercu": "Case sur la carte : 070 · mention « CARTE RECTIFIÉE » à sa gauche",
+  "bouton": {
+   "pres": true,
+   "texte": "Carte rectifiée"
+  },
+  "eteint": {
+   "allume": false,
+   "appuye": "false",
+   "mention": null,
+   "tete": false
+  },
+  "nouvelleCarte": {
+   "allume": false,
+   "appuye": "false",
+   "mention": null,
+   "tete": false
+  },
+  "parDefaut": {
+   "allume": false,
+   "appuye": "false",
+   "mention": null,
+   "tete": false
+  },
+  "rouverte": {
+   "allume": true,
+   "appuye": "true",
+   "mention": {
+    "taille": 17,
+    "texte": "CARTE RECTIFIÉE",
+    "x": 684,
+    "y": 661
+   },
+   "tete": true
+  },
+  "sansNumero": {
+   "case": "",
+   "mention": true
+  },
+  "teteEnregistree": true,
+  "teteEteinte": false
+ }
+}

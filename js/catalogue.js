@@ -382,6 +382,8 @@ var CATALOGUE = [
   {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter"},
   {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}},
   {putUnder:"icons_extensions", src:"24_J", text:"J (série perso)", ia:"hexagone bleu à liseré blanc et rouge avec un J blanc"},
+  // Point 814 (2 janvier 2027) : cartes officielles rééquilibrées de Julien (série « V2 », numéro officiel inchangé).
+  {putUnder:"icons_extensions", src:"25_V2", text:"V2 (carte rééquilibrée)", ia:"hexagone noir à contour doré avec « V2 » en blanc"},
   {putUnder:"icons_extensions", src:"off_agendas", text:"Agendas (officielle)"},
   {putUnder:"icons_extensions", src:"off_ceo", text:"PDG (officielle)"},
   {putUnder:"icons_extensions", src:"off_community", text:"Communauté (officielle)"},

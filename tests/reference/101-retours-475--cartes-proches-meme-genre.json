@@ -3,14 +3,14 @@
  "resultat": {
   "actionPiocheEtProduction": [
    "prix | P | Navettes d'Immigration | 31",
+   "effet | A | Pépinière d'Entreprises | 10",
    "effet | P | Hôtels spatiaux | 12",
    "effet | A | Mesure de la Sous-croûte | 20",
-   "effet | P | Contrat de Terraformation | 8",
-   "effet | A | Centre de Développement | 11 | Claude",
    "effet | P | Pénitencier Minier de Callisto | 24",
+   "effet | A | Centre de Développement | 11 | Claude",
+   "effet | P | Contrat de Terraformation | 8",
    "effet | A | Zone Interdite | 11",
-   "effet | P | Quartier Commercial | 16",
-   "effet | A | Robots Auto-réplicants | 7"
+   "effet | P | Capitale | 26"
   ],
   "corporation": [
    "effet | C | Manutech | 35",
@@ -24,12 +24,14 @@
   ],
   "prelude": [
    "effet | R | Banque Partenaire | 0",
-   "effet | R | Empire Financier | 0",
-   "effet | R | Accession au pouvoir | 0",
    "effet | R | Réseau de Recherche | 0",
+   "effet | R | Empire Financier | 0",
+   "effet | R | Laboratoire de Biologie | 0",
+   "effet | R | Accession au pouvoir | 0",
+   "effet | R | Bactéries du sol | 0",
    "effet | R | Culture en Dôme | 0",
-   "effet | R | Campement Autonome | 0",
-   "effet | R | Nouveau partenaire | 0"
+   "effet | R | Archives de la Corporation | 0",
+   "effet | R | Campement Autonome | 0"
   ],
   "productionMC1": [
    "prix | A | Supercondensateurs | 4",
